@@ -2049,8 +2049,6 @@ void WORLD_MAN::GO(int f)
                 position[3] = 0.0f;
                 minx = 0.0f;
                 miny = 0.0f;
-                maxx = 48000.0f;
-                maxy = 48000.0f;
                 if (world == 0) {
                     world = new WORLD();
                     world->SetHackFlag(hackFlag);
@@ -2060,8 +2058,13 @@ void WORLD_MAN::GO(int f)
                     }
 
                     world->Init();
+                    // Generate places objects within the field extent
+                    maxx = world->field->maxx;
+                    maxy = world->field->maxy;
                     world->Generate();
                 }
+                maxx = world->field->maxx;
+                maxy = world->field->maxy;
             }
             else if (info->model == 0) {
                 seed = fieldSeed;
@@ -2073,8 +2076,6 @@ void WORLD_MAN::GO(int f)
                 position[3] = 0.0f;
                 minx = 0.0f;
                 miny = 0.0f;
-                maxx = 48000.0f;
-                maxy = 48000.0f;
                 if (world == 0) {
                     world = new WORLD();
                     world->SetHackFlag(info->flag);
@@ -2085,8 +2086,13 @@ void WORLD_MAN::GO(int f)
                     }
 
                     world->Init();
+                    // Generate places objects within the field extent
+                    maxx = world->field->maxx;
+                    maxy = world->field->maxy;
                     world->Generate();
                 }
+                maxx = world->field->maxx;
+                maxy = world->field->maxy;
             }
             else {
                 eventAreaFlag = 1;

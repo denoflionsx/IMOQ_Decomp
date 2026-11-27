@@ -1566,7 +1566,23 @@ const char* field_c_etcObj[3] = {
     "CMP_sfc4roc3_00",
 };
 
-// Field cell to minimap pixel, across both map halves
+// The field minimap texture holds an 80x80 height image next to its icons, so fields of any size
+// are scaled into it: positions below are in minimap quads (80 across) or half quads (160 across).
+constexpr int kMiniMapQuads = 80;
+
+// Field quad coordinate to minimap quad
+static inline int MiniMapQuad(const FIELD* field, int q)
+{
+    return q * kMiniMapQuads / field->quads;
+}
+
+// World units to minimap half quads (300 units each at the retail field size)
+static inline float MiniMapUnits(const FIELD* field, float w)
+{
+    return w * (2 * kMiniMapQuads) / field->maxx;
+}
+
+// Minimap quad to minimap pixel, across both map halves
 static inline int MiniMapPos(int m, int* pos)
 {
     if (m >= 40) {
@@ -1588,8 +1604,8 @@ void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
             minimap->SetSize(KeyIconTBL[fieldType][fobj2[i]->idx].w, KeyIconTBL[fieldType][fobj2[i]->idx].h);
             minimap->SetAlpha(64.0f * rate);
 
-            circleX = MiniMapPos(imoq::kMapQuadGrid - 1 - fobj2[i]->mx, xpos);
-            circleY = MiniMapPos(fobj2[i]->my, ypos);
+            circleX = MiniMapPos(kMiniMapQuads - 1 - MiniMapQuad(field, fobj2[i]->mx), xpos);
+            circleY = MiniMapPos(MiniMapQuad(field, fobj2[i]->my), ypos);
 
             minimap->SetDrawPos(circleX - subx - KeyIconTBL[fieldType][fobj2[i]->idx].ofsx, circleY - suby - KeyIconTBL[fieldType][fobj2[i]->idx].ofsy);
             minimap->SetCenter(0.0f, 0.0f);
@@ -1600,8 +1616,8 @@ void WORLD::DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
             minimap->SetSize(SubIconTBL[fieldType][fobj2[i]->idx].w, SubIconTBL[fieldType][fobj2[i]->idx].h);
             minimap->SetAlpha(64.0f * rate);
 
-            circleX = MiniMapPos(imoq::kMapQuadGrid - 1 - fobj2[i]->mx, xpos);
-            circleY = MiniMapPos(fobj2[i]->my, ypos);
+            circleX = MiniMapPos(kMiniMapQuads - 1 - MiniMapQuad(field, fobj2[i]->mx), xpos);
+            circleY = MiniMapPos(MiniMapQuad(field, fobj2[i]->my), ypos);
 
             minimap->SetDrawPos(circleX - subx - SubIconTBL[fieldType][fobj2[i]->idx].ofsx, circleY - suby - SubIconTBL[fieldType][fobj2[i]->idx].ofsy);
             minimap->SetCenter(0.0f, 0.0f);
@@ -1617,16 +1633,16 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
     int circleX;
     int circleY;
 
-    for (i = 0; i < std::ssize(fobj); i++) {
-        for (j = 0; j < std::ssize(fobj[0]); j++) {
+    for (i = 0; i < fobj.Width(); i++) {
+        for (j = 0; j < fobj.Height(); j++) {
             if (fobj[i][j]) {
                 if (fobj[i][j]->type == 3) {
                     minimap->SetTexPos(BaseIconTBL[fieldType][fobj[i][j]->idx].x, BaseIconTBL[fieldType][fobj[i][j]->idx].y, 1);
                     minimap->SetSize(BaseIconTBL[fieldType][fobj[i][j]->idx].w, BaseIconTBL[fieldType][fobj[i][j]->idx].h);
                     minimap->SetAlpha(64.0f * rate);
 
-                    circleX = MiniMapPos(imoq::kMapQuadGrid - 1 - fobj[i][j]->mx, xpos);
-                    circleY = MiniMapPos(fobj[i][j]->my, ypos);
+                    circleX = MiniMapPos(kMiniMapQuads - 1 - MiniMapQuad(field, fobj[i][j]->mx), xpos);
+                    circleY = MiniMapPos(MiniMapQuad(field, fobj[i][j]->my), ypos);
 
                     minimap->SetDrawPos(circleX - subx - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsx, circleY - suby - BaseIconTBL[fieldType][fobj[i][j]->idx].ofsy);
                     minimap->SetCenter(0.0f, 0.0f);
@@ -1638,8 +1654,8 @@ void WORLD::DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, flo
                     minimap->SetCenter(TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx, TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy);
                     minimap->SetAlpha(64.0f * rate);
 
-                    circleX = MiniMapPos(imoq::kMapQuadGrid - 1 - fobj[i][j]->mx, xpos);
-                    circleY = MiniMapPos(fobj[i][j]->my, ypos);
+                    circleX = MiniMapPos(kMiniMapQuads - 1 - MiniMapQuad(field, fobj[i][j]->mx), xpos);
+                    circleY = MiniMapPos(MiniMapQuad(field, fobj[i][j]->my), ypos);
 
                     minimap->SetDrawPos(circleX - subx - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsx, circleY - suby - TreeIconTBL[fieldType][fobj[i][j]->idx].ofsy);
                     minimap->SetCenter(0.0f, 0.0f);
@@ -1666,15 +1682,15 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 
     if (worldman->fieldMapMode == 1) {
         sceVu0CopyVector(pos, plw.pw->pos);
-        x = pos[0] / 300.0f;
-        y = pos[1] / 300.0f;
+        x = MiniMapUnits(field, pos[0]);
+        y = MiniMapUnits(field, pos[1]);
         subx = x;
 
         suby = 80 - y;
 
-        x = fobj2[water]->wp[0] / 300.0f;
+        x = MiniMapUnits(field, fobj2[water]->wp[0]);
         x = 160 - x;
-        y = fobj2[water]->wp[1] / 300.0f;
+        y = MiniMapUnits(field, fobj2[water]->wp[1]);
 
         for (i = 0; i < 9; i++) {
             minimap->SetDrawPos(x + (int)(subx - 80) - 9 + posofs[i * 2], y + suby - 9 + posofs[i * 2 + 1]);
@@ -1683,8 +1699,8 @@ void WORLD::DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         }
     }
     else {
-        circleX = MiniMapPos(imoq::kMapQuadGrid - 1 - fobj2[water]->mx, xpos);
-        circleY = MiniMapPos(fobj2[water]->my, ypos);
+        circleX = MiniMapPos(kMiniMapQuads - 1 - MiniMapQuad(field, fobj2[water]->mx), xpos);
+        circleY = MiniMapPos(MiniMapQuad(field, fobj2[water]->my), ypos);
 
         minimap->SetDrawPos(circleX - subx - 9, circleY - suby - 9);
         minimap->SetCenter(0.0f, 0.0f);
@@ -1707,8 +1723,8 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
     minimap->SetSize(16, 16);
     if (worldman->fieldMapMode == 1) {
         sceVu0CopyVector(pos, plw.pw->pos);
-        x = pos[0] / 300.0f;
-        y = pos[1] / 300.0f;
+        x = MiniMapUnits(field, pos[0]);
+        y = MiniMapUnits(field, pos[1]);
         subx = x - 80;
         suby = 80 - y;
         minimap->SetTexPos(88, 8, 1);
@@ -1717,9 +1733,9 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 
     for (temp = g_entCtrl->mcHead; temp; temp = temp->next) {
         if (worldman->fieldMapMode == 1) {
-            x = temp->entParam.x * 2;
+            x = MiniMapQuad(field, temp->entParam.x) * 2;
             x = 160 - x;
-            y = temp->entParam.y * 2;
+            y = MiniMapQuad(field, temp->entParam.y) * 2;
             for (i = 0; i < 9; i++) {
                 minimap->SetDrawPos(x + subx - 1 + posofs[i * 2], y + suby - 1 + posofs[i * 2 + 1]);
                 minimap->SetCenter(0.0f, 0.0f);
@@ -1739,8 +1755,8 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
             }
         }
         else {
-            circleX = imoq::kMapQuadGrid - 1 - temp->entParam.x;
-            circleY = temp->entParam.y;
+            circleX = kMiniMapQuads - 1 - MiniMapQuad(field, temp->entParam.x);
+            circleY = MiniMapQuad(field, temp->entParam.y);
             circleX = MiniMapPos(circleX, xpos);
             circleY = MiniMapPos(circleY, ypos);
             minimap->SetDrawPos(circleX - subx - 8, circleY - suby - 8);
@@ -1777,15 +1793,15 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
 
     if (worldman->fieldMapMode == 1) {
         sceVu0CopyVector(pos, plw.pw->pos);
-        x = pos[0] / 300.0f;
-        y = pos[1] / 300.0f;
+        x = MiniMapUnits(field, pos[0]);
+        y = MiniMapUnits(field, pos[1]);
         subx = x;
 
         suby = 80 - y;
 
-        x = dx[0] * 2;
+        x = MiniMapQuad(field, dx[0]) * 2;
         x = 160 - x;
-        y = dy[0] * 2;
+        y = MiniMapQuad(field, dy[0]) * 2;
 
         for (i = 0; i < 9; i++) {
             minimap->SetTexPos(FP_DUNGEON.x, FP_DUNGEON.y, 1);
@@ -1803,8 +1819,8 @@ void WORLD::DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         }
     }
     else {
-        circleX = imoq::kMapQuadGrid - 1 - dx[0];
-        circleY = dy[0];
+        circleX = kMiniMapQuads - 1 - MiniMapQuad(field, dx[0]);
+        circleY = MiniMapQuad(field, dy[0]);
         circleX = MiniMapPos(circleX, xpos);
         circleY = MiniMapPos(circleY, ypos);
 
@@ -1829,8 +1845,8 @@ void WORLD::DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float 
     float y;
     if (worldman->fieldMapMode == 1) {
         sceVu0CopyVector(pos, plw.pw->pos);
-        x = pos[0] / 300.0f;
-        y = pos[1] / 300.0f;
+        x = MiniMapUnits(field, pos[0]);
+        y = MiniMapUnits(field, pos[1]);
         subx = x;
         suby = y;
 
@@ -1986,8 +2002,8 @@ void WORLD::DrawMiniMap()
 
         sceVu0CopyVector(direc, plw.pw->dirc);
         plw.pw->GetPos(pos);
-        x = pos[0] / 300.0f;
-        y = pos[1] / 300.0f;
+        x = MiniMapUnits(field, pos[0]);
+        y = MiniMapUnits(field, pos[1]);
         MiniMapCellIndices(x, y, subx, suby);
         subx = 80 - subx;
         xpos[0] = -80;
@@ -2116,8 +2132,8 @@ void WORLD::Quit()
         delete thunder.eff[3];
     }
 
-    for (i = 0; i < std::ssize(chip); i++) {
-        for (j = 0; j < std::ssize(chip[0]); j++) {
+    for (i = 0; i < chip.Width(); i++) {
+        for (j = 0; j < chip.Height(); j++) {
             delete chip[i][j];
             if (fobj[i][j] != 0) {
                 delete fobj[i][j];
@@ -2125,8 +2141,8 @@ void WORLD::Quit()
         }
     }
 
-    for (i = 0; i < std::ssize(fcover); i++) {
-        for (j = 0; j < std::ssize(fcover[0]); j++) {
+    for (i = 0; i < fcover.Width(); i++) {
+        for (j = 0; j < fcover.Height(); j++) {
             if (fcover[i][j] != 0) {
                 delete fcover[i][j];
             }
@@ -2314,6 +2330,9 @@ void WORLD::Init()
     texChunk = 0;
     fireNum = 0;
     field = new FIELD;
+    chip.Resize(field->chips, field->chips);
+    fobj.Resize(field->chips, field->chips);
+    fcover.Resize(field->chips, field->chips);
     fieldType = worldman->GetFieldType();
     bgNum = worldman->GetBG();
     mountNum = KeyObjNum = dungeonNum = 0;
@@ -2367,15 +2386,15 @@ void WORLD::Init()
     thunder.eff[2] = 0;
     thunder.eff[3] = 0;
     field->SetCCS(ccs);
-    for (i = 0; i < std::ssize(fobj); i++) {
-        for (j = 0; j < std::ssize(fobj[0]); j++) {
+    for (i = 0; i < fobj.Width(); i++) {
+        for (j = 0; j < fobj.Height(); j++) {
             fobj[i][j] = 0;
             chip[i][j] = 0;
         }
     }
 
-    for (i = 0; i < std::ssize(fcover); i++) {
-        for (j = 0; j < std::ssize(fcover[0]); j++) {
+    for (i = 0; i < fcover.Width(); i++) {
+        for (j = 0; j < fcover.Height(); j++) {
             fcover[i][j] = 0;
         }
     }
@@ -2521,8 +2540,8 @@ void WORLD::Init()
         break;
     }
 
-    for (i = 0; i < std::ssize(chip); i++) {
-        for (j = 0; j < std::ssize(chip[0]); j++) {
+    for (i = 0; i < chip.Width(); i++) {
+        for (j = 0; j < chip.Height(); j++) {
             chip[i][j] = new FIELD_MESH;
             chip[i][j]->SetParent(field);
         }
@@ -2638,8 +2657,8 @@ int WORLD::MakeHill(int size)
     fractal = new FRACTAL2(size);
     fractal->Generate();
     do {
-        x = fieldrand(80 - size);
-        y = fieldrand(80 - size);
+        x = fieldrand(field->quads - size);
+        y = fieldrand(field->quads - size);
 
         int half = size / 2;
         if (!CheckMountSquare(field, x / 2 * 2 / 2, y / 2 * 2 / 2, half)) {
@@ -2674,7 +2693,7 @@ void WORLD::Generate()
     int cnt;
     int small = 0;
     int large;
-    sceVu0FVECTOR pos = { 24000.0f, 24000.0f, 0.0f, 1.0f };
+    sceVu0FVECTOR pos = { field->maxx / 2, field->maxy / 2, 0.0f, 1.0f };
     sceVu0FVECTOR startPos;
     sceVu0FVECTOR ambient;
     float percent;
@@ -2690,15 +2709,17 @@ void WORLD::Generate()
     water = 0;
     field->MakeField(0);
     if (game->field) {
+        // Event fields keep the centre chip and its neighbours flat and clear
+        const int centre = field->chips / 2;
         for (j = -1; j < 2; j++) {
             for (i = -1; i < 2; i++) {
-                field->check[20 + i][20 + j] = 1;
-                field->mnt[20 + i][20 + j] = 1;
+                field->check[centre + i][centre + j] = 1;
+                field->mnt[centre + i][centre + j] = 1;
             }
         }
 
-        field->Flat(20, 20, 3, 3);
-        field->CalcWorldMeshPosition(pos, 20, 20);
+        field->Flat(centre, centre, 3, 3);
+        field->CalcWorldMeshPosition(pos, centre, centre);
         worldman->SetStartPos(pos);
     }
 
@@ -2734,8 +2755,8 @@ void WORLD::Generate()
     }
 
     cc3d->GetAmbient(ambient);
-    for (i = 0; i < std::ssize(chip); i++) {
-        for (j = 0; j < std::ssize(chip[0]); j++) {
+    for (i = 0; i < chip.Width(); i++) {
+        for (j = 0; j < chip.Height(); j++) {
             chip[i][j]->SetClump(ccs, BaseMeshName[fieldType].p[0]);
         }
     }
@@ -2819,10 +2840,19 @@ void WORLD::Generate()
     }
 
     SetCover();
+    // The start search looks one chip past the last row and column. Those reads follow the retail
+    // memory layout (the next column, then check2) so start positions and the random sequence match.
+    auto occupied = [this](int x, int y) {
+        if (y >= field->chips) {
+            x++;
+            y -= field->chips;
+        }
+        return x >= field->chips ? field->check2[x - field->chips][y] : field->check[x][y];
+    };
     for (;;) {
-        for (j = 0; j < std::ssize(field->check[0]); j++) {
-            for (i = 0; i < std::ssize(field->check); i++) {
-                if (!field->check[i][j] && !field->check[i + 1][j] && !field->check[i][j + 1] && !field->check[i + 1][j + 1] && fieldrand(100) > 95) {
+        for (j = 0; j < field->chips; j++) {
+            for (i = 0; i < field->chips; i++) {
+                if (!occupied(i, j) && !occupied(i + 1, j) && !occupied(i, j + 1) && !occupied(i + 1, j + 1) && fieldrand(100) > 95) {
                     field->CalcWorldMeshPosition(startPos, i, j);
                     if (!worldman->IsProtectArea()) {
                         goto found;
@@ -2838,7 +2868,7 @@ void WORLD::Generate()
     }
 found:
     if (game->field) {
-        field->CalcWorldMeshPosition(startPos, 20, 20);
+        field->CalcWorldMeshPosition(startPos, field->chips / 2, field->chips / 2);
     }
 
     worldman->SetStartPos(startPos);
@@ -2904,10 +2934,11 @@ found:
     tex = (ccTexChunk*)ccs->GetChunkAdrsF(fieldminimap[fieldType], 0);
     texp = tex->bltData ? (unsigned char*)tex->bltData->dataAdrs : nullptr;
 
-    for (j = 0; j < imoq::kMapQuadGrid; j++) {
-        k = imoq::kMapQuadGrid - 1;
-        for (i = 0; i < imoq::kMapQuadGrid; i++) {
-            h = field->GetHeight(i, j);
+    // Height image for the minimap, mirrored in x; the field is resampled to the image size
+    for (j = 0; j < kMiniMapQuads; j++) {
+        k = kMiniMapQuads - 1;
+        for (i = 0; i < kMiniMapQuads; i++) {
+            h = field->GetHeight(i * field->quads / kMiniMapQuads, j * field->quads / kMiniMapQuads);
             h *= 0.12402344f;
             texp[k + ((255 - j) << 8)] = (unsigned char)h + 128;
             k--;
@@ -3038,21 +3069,6 @@ void WORLD::DrawBG()
     ccLayer::active = worldman->bgLayer[0];
 }
 
-static inline int WrapChip(int n)
-{
-    int r;
-
-    r = n;
-    if (n >= 40) {
-        r = n - 40;
-    }
-    else if (n < 0) {
-        r = n + 40;
-    }
-
-    return r;
-}
-
 void WORLD::DrawObject()
 {
     int i;
@@ -3061,8 +3077,8 @@ void WORLD::DrawObject()
     int y;
     int k;
     int l;
-    x = ofs_x / 1200.0f;
-    y = ofs_y / 1200.0f;
+    x = ofs_x / FIELD::kChipUnits;
+    y = ofs_y / FIELD::kChipUnits;
 
     for (i = 0; i < KeyObjNum; i++) {
         if (fobj2[i]->type != 0 && fobj2[i]->type != 1 && fobj2[i]->type != 6) {
@@ -3072,8 +3088,8 @@ void WORLD::DrawObject()
 
     for (i = x - 6; i < x + 6; i++) {
         for (j = y - 6; j < y + 6; j++) {
-            k = WrapChip(i);
-            l = WrapChip(j);
+            k = field->WrapChip(i);
+            l = field->WrapChip(j);
 
             if (fobj[k][l] != 0) {
                 if (fobj[k][l]->clump != 0) {
@@ -3105,19 +3121,19 @@ void WORLD::DrawMesh()
         }
     }
 
-    x = ofs_x / 1200.0f;
-    y = ofs_y / 1200.0f;
+    x = ofs_x / FIELD::kChipUnits;
+    y = ofs_y / FIELD::kChipUnits;
 
     for (i = x - 6; i < x + 6; i++) {
         for (j = y - 6; j < y + 6; j++) {
-            chip[WrapChip(i)][WrapChip(j)]->draw();
+            chip[field->WrapChip(i)][field->WrapChip(j)]->draw();
         }
     }
 
     for (i = x - 6; i < x + 6; i++) {
         for (j = y - 6; j < y + 6; j++) {
-            k = WrapChip(i);
-            l = WrapChip(j);
+            k = field->WrapChip(i);
+            l = field->WrapChip(j);
 
             if (fcover[chip[k][l]->mx][chip[k][l]->my] != 0) {
                 sceVu0AddVector(lp, fcover[chip[k][l]->mx][chip[k][l]->my]->pos, chip[k][l]->wp);
@@ -3632,10 +3648,10 @@ void WORLD::SetCenter(float x, float y)
     ofs_x = x;
     ofs_y = y;
 
-    field->mx = x / 600.0f;
-    field->my = y / 600.0f;
-    for (i = 0; i < std::ssize(chip); i++) {
-        for (j = 0; j < std::ssize(chip[0]); j++) {
+    field->mx = x / FIELD::kQuadUnits;
+    field->my = y / FIELD::kQuadUnits;
+    for (i = 0; i < chip.Width(); i++) {
+        for (j = 0; j < chip.Height(); j++) {
             chip[i][j]->RelocateMesh(i, j);
         }
     }
@@ -3680,15 +3696,15 @@ float WORLD::GetHeight(float xpos, float ypos)
     x = xpos;
     y = ypos;
 
-    mx = x / 600.0f;
-    my = y / 600.0f;
+    mx = x / FIELD::kQuadUnits;
+    my = y / FIELD::kQuadUnits;
 
-    if (field->check3[mx / 2][my / 2] == 1) {
+    if (field->check3[field->WrapChip(mx / 2)][field->WrapChip(my / 2)] == 1) {
         return -500.0f;
     }
 
-    xofs = fmod(x, 600.0);
-    yofs = fmod(y, 600.0);
+    xofs = fmod(x, FIELD::kQuadUnits);
+    yofs = fmod(y, FIELD::kQuadUnits);
 
     sceVu0FVECTOR v[6] = {
         { 0.0f, 600.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f },     { 600.0f, 600.0f, 0.0f, 1.0f },
@@ -3833,9 +3849,9 @@ void WORLD::SetFood()
         placeFood(fobj2[i]);
     }
     // Preserve the retail traversal order so existing fields keep their random sequence.
-    for (unsigned int j = 0; j < std::size(fobj[0]); ++j) {
-        for (const auto& column : fobj) {
-            placeFood(column[j]);
+    for (int j = 0; j < fobj.Height(); ++j) {
+        for (int i = 0; i < fobj.Width(); ++i) {
+            placeFood(fobj[i][j]);
         }
     }
 }
@@ -3915,8 +3931,8 @@ void WORLD::SetSpecialObj()
         }
     }
 
-    for (j = 0; j < std::ssize(fobj[0]); j++) {
-        for (i = 0; i < std::ssize(fobj); i++) {
+    for (j = 0; j < fobj.Height(); j++) {
+        for (i = 0; i < fobj.Width(); i++) {
             result.entries.clear();
             if (fobj[i][j]) {
                 if (fobj[i][j]->anm) {
@@ -3943,8 +3959,8 @@ void WORLD::SetSpecialObj()
     }
 
     if (worldman->GetFieldType() == 7) {
-        for (j = 0; j < std::ssize(fobj[0]); j++) {
-            for (i = 0; i < std::ssize(fobj); i++) {
+        for (j = 0; j < fobj.Height(); j++) {
+            for (i = 0; i < fobj.Width(); i++) {
                 if (fobj[i][j]) {
                     result.entries.clear();
                     if (fobj[i][j]->anm) {
@@ -3981,6 +3997,11 @@ void WORLD::SetSpecialObj()
     }
 }
 
+// Chosen magic portal position, kept to space later portals apart
+struct alignas(16) PortalCandidate {
+    sceVu0FVECTOR pos;
+};
+
 void WORLD::SetMagicCircle()
 {
     int i;
@@ -3993,26 +4014,28 @@ void WORLD::SetMagicCircle()
     int cnt;
     ccEntryParam param;
     int cNum;
-    int circle[16];
     int circleNum;
-    sceVu0FVECTOR pos[16];
     float dist;
+    // One portal candidate per 10x10-chip sector: 16 on a retail-size field
+    constexpr int kSectorChips = 10;
+    const int sectorsPerSide = field->chips / kSectorChips;
+    const int sectors = sectorsPerSide * sectorsPerSide;
+    imoq::Vector<int> circle(sectors, 0);
+    imoq::Vector<PortalCandidate> pos(sectors);
 
     cNum = 0;
-    circleNum = 12;
-    for (i = 0; i < std::ssize(circle); i++) {
-        circle[i] = 0;
-    }
+    circleNum = sectors * 3 / 4;
 
+    // A quarter, half or three quarters of the sectors get a portal
     switch (worldman->wordparam->circleOfs) {
     case 0:
-        circleNum = 4;
+        circleNum = sectors / 4;
         break;
     case 1:
-        circleNum = 8;
+        circleNum = sectors / 2;
         break;
     case 2:
-        circleNum = 12;
+        circleNum = sectors * 3 / 4;
         break;
     case 3:
         return;
@@ -4020,7 +4043,7 @@ void WORLD::SetMagicCircle()
 
     for (i = 0; i < circleNum; i++) {
         do {
-            h = 16;
+            h = sectors;
             w = fieldrand(h);
         } while (circle[w] == 1);
         circle[w] = 1;
@@ -4032,25 +4055,25 @@ void WORLD::SetMagicCircle()
         }
     }
 
-    for (j = 0; j < imoq::kFieldChipGrid; j += 10) {
-        for (i = 0; i < imoq::kFieldChipGrid; i += 10) {
+    for (j = 0; j < sectorsPerSide * kSectorChips; j += kSectorChips) {
+        for (i = 0; i < sectorsPerSide * kSectorChips; i += kSectorChips) {
             do {
                 cnt = 0;
-                k = fieldrand(10);
-                l = fieldrand(10);
+                k = fieldrand(kSectorChips);
+                l = fieldrand(kSectorChips);
                 if (field->check[i + k][j + l] == 0) {
                     ccEntryParamClear(&param);
                     field->CalcWorldMeshPosition(param.pos, i + k, j + l);
                     param.pos[2] = GetHeight(param.pos[0], param.pos[1]);
                     dist = ccGetDist(worldman->fieldStartPos, param.pos);
                     for (m = 0; m < cNum; m++) {
-                        if (ccGetDist(pos[m], param.pos) < 6000.0f) {
+                        if (ccGetDist(pos[m].pos, param.pos) < 6000.0f) {
                             dist = 4000.0f;
                         }
                     }
 
                     if (dist > 3500.0f) {
-                        sceVu0CopyVector(pos[cNum], param.pos);
+                        sceVu0CopyVector(pos[cNum].pos, param.pos);
                         if (worldman->eventAreaNumber != 14) {
                             if (circle[cNum]) {
                                 param.type = 1;
@@ -4058,8 +4081,8 @@ void WORLD::SetMagicCircle()
                                 param.area = 1;
                                 param.entRoot = -1;
                                 param.areaNum = game->field;
-                                param.x = param.pos[0] / 600.0f;
-                                param.y = param.pos[1] / 600.0f;
+                                param.x = param.pos[0] / FIELD::kQuadUnits;
+                                param.y = param.pos[1] / FIELD::kQuadUnits;
                                 g_entCtrl->entryObject(&param);
                             }
                             else {
@@ -4073,7 +4096,7 @@ void WORLD::SetMagicCircle()
                         }
 
                         cNum++;
-                        if (cNum == 16) {
+                        if (cNum == sectors) {
                             return;
                         }
                         break;
@@ -4099,12 +4122,12 @@ void WORLD::SetCover()
     int t;
     float z;
 
-    for (i = 0; i < std::ssize(field->check2); i++) {
-        for (j = 0; j < std::ssize(field->check2[0]); j++) {
+    for (i = 0; i < field->chips; i++) {
+        for (j = 0; j < field->chips; j++) {
             if (field->check2[i][j] != 1 && field->check3[i][j] == 0) {
                 t = fieldrand(4);
-                xpos = 1200.0f * i;
-                ypos = 1200.0f * j;
+                xpos = FIELD::kChipUnits * i;
+                ypos = FIELD::kChipUnits * j;
                 switch (t) {
                 case 0:
                     x = y = 0;
@@ -4152,8 +4175,8 @@ void WORLD::SetDungeonEnter(int index, FOBJECT_TABLE* tbl)
 
     for (i = 0; i < 1; i++) {
         for (;;) {
-            x = fieldrand(40 - tbl->p->w);
-            y = fieldrand(40 - tbl->p->h);
+            x = fieldrand(field->chips - tbl->p->w);
+            y = fieldrand(field->chips - tbl->p->h);
             if (field->CheckMount(x, y, x + tbl->p->w, y + tbl->p->h)) {
                 continue;
             }
@@ -4227,8 +4250,8 @@ void WORLD::SetKeyObject(FOBJECT_TABLE* tbl, int loop)
         idx = fieldrand(tbl->num);
         ptr += idx;
         while (1) {
-            x = fieldrand(40 - ptr->w);
-            y = fieldrand(40 - ptr->h);
+            x = fieldrand(field->chips - ptr->w);
+            y = fieldrand(field->chips - ptr->h);
 
             if ((ptr->flat & 2) || (ptr->flat & 4)) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
@@ -4288,8 +4311,8 @@ void WORLD::SetSubObject(FOBJECT_TABLE* tbl, int loop)
         idx = fieldrand(tbl->num);
         ptr += idx;
         while (1) {
-            x = fieldrand(40 - ptr->w);
-            y = fieldrand(40 - ptr->h);
+            x = fieldrand(field->chips - ptr->w);
+            y = fieldrand(field->chips - ptr->h);
 
             if ((ptr->flat & 2) || (ptr->flat & 4)) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
@@ -4345,8 +4368,8 @@ void WORLD::SetLake(FOBJECT_TABLE* tbl)
     idx = fieldrand(tbl->num);
     ptr += idx;
     do {
-        x = fieldrand(37);
-        y = fieldrand(37);
+        x = fieldrand(field->chips - 3);
+        y = fieldrand(field->chips - 3);
     } while (field->CheckMount(x, y, x + 3, y + 3) || field->CheckArea(x, y, x + 3, y + 3));
 
     field->Hide(x + 1, y + 1, 1, 1);
@@ -4402,8 +4425,8 @@ void WORLD::SetBaseObject(FOBJECT_TABLE* tbl, int loop)
         idx = fieldrand(tbl->num);
         ptr += idx;
         while (1) {
-            x = fieldrand(40 - ptr->w);
-            y = fieldrand(40 - ptr->h);
+            x = fieldrand(field->chips - ptr->w);
+            y = fieldrand(field->chips - ptr->h);
 
             if ((ptr->flat & 2) || (ptr->flat & 4)) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
@@ -4461,8 +4484,8 @@ void WORLD::SetTreeObject(FOBJECT_TABLE* tbl, int loop)
         idx = fieldrand(tbl->num);
         ptr += idx;
         while (1) {
-            x = fieldrand(40 - ptr->w);
-            y = fieldrand(40 - ptr->h);
+            x = fieldrand(field->chips - ptr->w);
+            y = fieldrand(field->chips - ptr->h);
 
             if ((ptr->flat & 2) || (ptr->flat & 4)) {
                 if (!field->CheckMount(x, y, x + ptr->w, y + ptr->h) && !field->CheckArea(x, y, x + ptr->w, y + ptr->h)) {
@@ -4519,8 +4542,8 @@ void WORLD::SetTreeObject_B(FOBJECT_TABLE* tbl, int loop)
     for (i = 0; i < loop; i++) {
         len = fieldrand(3) + 3;
         while (1) {
-            x = fieldrand(40 - len);
-            y = fieldrand(39);
+            x = fieldrand(field->chips - len);
+            y = fieldrand(field->chips - 1);
             if (!field->CheckMount(x, y, x + len, y + 1) && !field->CheckArea(x, y, x + len, y + 1)) {
                 break;
             }
