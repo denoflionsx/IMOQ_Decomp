@@ -88,8 +88,6 @@ struct AIAttackSkillScratch {
 
 } // namespace
 
-// Unused
-float PARTY_RANGE;
 char* naviPointNameTable[8] = {
     0, "DMY_gate", "DMY_merchant1", "DMY_merchant2", "DMY_merchant3", "DMY_merchant4", "DMY_merchant5", "DMY_merchant6",
 };
@@ -133,8 +131,6 @@ char* attributeStrTbl2[8] = {
 };
 
 ccAISystem* ccAISys;
-// Unused
-char aiMessageBuff[60];
 float aiOpenDirc;
 int checkHealSkillOtherSPCFlag;
 int checkSkillOtherSPCFlag;

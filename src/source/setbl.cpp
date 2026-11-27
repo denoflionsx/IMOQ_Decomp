@@ -234,5 +234,3 @@ SE_NT* enemySeTbl[19] = {
 SE_NT inuSeData[6] = {
     { 53, 0, 0, 0 }, { 53, 0, 0, 0 }, { -1, 0, 0, 0 }, { 52, 0, 0, 0 }, { -1, 0, 0, 0 }, { 78, 0, 0, 0 },
 };
-// Unused
-SE_NT streamSeTbl[1];

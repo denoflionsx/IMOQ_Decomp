@@ -22,8 +22,6 @@ void ccAddRequestFileListDemo()
     ccAddFileListOne(DemoFileWINDOWList);
 }
 
-// Unused
-ccMenuWindow* g_Windows;
 
 static void ccThDemoDelete(void* data)
 {

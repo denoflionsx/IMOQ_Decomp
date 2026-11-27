@@ -191,8 +191,6 @@ char* equipChangeStr[5] = {
     "Equipped        Leg Armor:      Available       Leg Armor:      ",
 };
 
-// Unused
-char* equipMenuHelp[5];
 
 char* equipMenuWarn[2] = {
     "Cannot hold more than 40 different\0items.\0Unable to change equipment.\0",
@@ -414,8 +412,6 @@ char* gtTownMenuWarn = "No servers have been registered.\0\0";
 
 char* gtListMenuWarn = "No area codes are registered.\0\0";
 
-// Unused
-char* addAreaCodeStr;
 
 char* deadInfo = "Cannot be used while dead.\0\0";
 
