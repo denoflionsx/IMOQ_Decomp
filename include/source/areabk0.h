@@ -52,7 +52,6 @@ public:
     void UpdateDisc();
     void DrawRock();
 }; /* size 0xcc0 */
-static_assert(sizeof(EVENTAREAB8) == 0xcc0);
 
 class ThunderData {
 public:

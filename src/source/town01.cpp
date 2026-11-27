@@ -117,18 +117,11 @@ ROOTTOWN01::ROOTTOWN01()
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1000.0f, 7500.0f, 0.0f, 85.0f, fogcolor);
 
-    for (i = 0; i < std::ssize(modelArray); i++) {
-        modelArray[i] = 0;
-    }
-    for (i = 0; i < std::ssize(anmArray); i++) {
-        anmArray[i] = 0;
-    }
-
     for (i = 0; i < sizeof(RT_MODELTABLE00) / sizeof(STATIC_MODEL_INFO); i++) {
-        modelArray[i] = new STATICMODEL(ccs, &RT_MODELTABLE00[i]);
+        modelArray.push_back(new STATICMODEL(ccs, &RT_MODELTABLE00[i]));
     }
     for (i = 0; i < sizeof(RT_OBJTABLE00) / sizeof(STATIC_OBJ_INFO); i++) {
-        anmArray[i] = new STATICOBJECT(ccs, &RT_OBJTABLE00[i]);
+        anmArray.push_back(new STATICOBJECT(ccs, &RT_OBJTABLE00[i]));
     }
 
     bg = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1bac1"));
@@ -211,6 +204,8 @@ ROOTTOWN01::ROOTTOWN01()
 
     lightNum = 0;
 
+    lightList.clear();
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
@@ -220,13 +215,13 @@ ROOTTOWN01::ROOTTOWN01()
             dist = (ccDistantLight*)GetSubst(lgtAnm, town00Light[i].lightName);
             cc3d->lightGrp.AddGrp(dist);
             worldman->SetLightDirection(dist);
-            lightList[lightNum] = dist;
+            lightList.push_back(dist);
             lightNum++;
             break;
         case 1:
             omni = (ccOmniLight*)GetSubst(lgtAnm, town00Light[i].lightName);
             cc3d->lightGrp.AddGrp(omni);
-            lightList[lightNum] = omni;
+            lightList.push_back(omni);
             lightNum++;
             break;
         }

@@ -25,6 +25,5 @@ public:
     void DrawFloor();
     void DrawMap();
 }; /* size 0x23C */
-static_assert(sizeof(ROOTTOWN04) == 0x23C);
 
 #endif

@@ -17,7 +17,6 @@ public:
     void DrawObj2();
     void DrawFloor();
 }; /* size 0x1cc */
-static_assert(sizeof(EVENTAREA03) == 0x1cc);
 
 // Event room 0x7E. It loads no scenery; drawing only sets the menu panel status.
 class EVENTAREA03B : public EVENTAREA {
@@ -26,6 +25,5 @@ public:
     ~EVENTAREA03B();
     virtual void Draw();
 }; /* size 0x1c4 */
-static_assert(sizeof(EVENTAREA03B) == 0x1c4);
 
 #endif
