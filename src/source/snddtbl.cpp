@@ -4,6 +4,7 @@ unsigned int commseTbl[] = { 0, 25328, 1255712 };
 
 #include "source/sndSYS.h"
 #include "source/seWavTbl.h"
+#include "source/constants.h"
 
 // The loader skips a sequence bank when its file offset is -1.
 #define NO_SEQUENCE_BANK                                                                                                                                                 \
@@ -146,14 +147,16 @@ char* playTypeTbl[12] = {
     typeGplayType, typeIplayType, typeKplayType, typeMplayType, typeOplayType, piroshiPlayType,
 };
 
-SQ_LOAD sqDataDungeon[11] = {
+SQ_LOAD sqDataDungeon[] = {
     { 0x12fb800, 2704, 8928, 12720, 0, 575520 },   { 0x182e000, 2240, 1712, 1792, 0, 543008 },     { 0x138e800, 2304, 5600, 3264, 0, 449440 },
     { 0x13ff800, 1520, 0, 4896, 448, 472176 },     { 0x168b800, 2880, 7424, 13360, 5936, 566576 }, { 0x18b4800, 2464, 1712, 1792, 5936, 578048 },
     { 0x171d800, 2800, 5936, 3424, 5936, 545104 }, { 0x17a7800, 1856, 0, 4896, 6256, 535280 },     { 0x1475000, 2400, 4544, 4176, 368, 539520 },
     { 0x1475000, 2400, 4544, 4176, 368, 539520 },  { 0x1945000, 1664, 0, 1600, 432, 533040 },
 };
+static_assert(std::size(sqDataDungeon) == imoq::kDungeonTypeCount);
 
-char dungeonPlayType[11] = { 0, 0, 0, 2, 1, 1, 1, 2, 1, 1, 1 };
+char dungeonPlayType[] = { 0, 0, 0, 2, 1, 1, 1, 2, 1, 1, 1 };
+static_assert(std::size(dungeonPlayType) == imoq::kDungeonTypeCount);
 
 SQ_LOAD sqDataTown[12] = {
     { 0x291800, 1440, 20144, 0, 0, 415424 },       { 0x2fc800, 3440, 29360, 2384, 10032, 563328 }, { 0x392000, 2224, 14096, 2384, 0, 420832 },
