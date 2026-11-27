@@ -1,3 +1,4 @@
+#include "imoq/vector.h"
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
@@ -37,12 +38,11 @@ public:
     void fade(int act, int var);
     void main(int sw);
 }; /* size 0x20 */
-static_assert(sizeof(ccSymFire) == 0x20);
 
 class ccGimSymbol : public ccGimmick {
 public:
     /* 0x1E0 */ unsigned char fireFlag : 1;
-    /* 0x1E4 */ ccSymFire symFire[40];
+    imoq::Vector<ccSymFire> symFire; // grows when every fire is burning
     /* 0x6F0 */ sceVu0FVECTOR effPos;
     /* 0x700 */ unsigned char lgtFlag : 1;
     /* 0x704 */ ccOmniLight* lgt;
@@ -57,6 +57,16 @@ public:
     unsigned char main();
     unsigned char symMain();
     unsigned char objMain();
+
+    static constexpr int kInitialFires = 40;
+
+    ccSymFire* AddFire()
+    {
+        ccSymFire& fire = symFire.emplace_back();
+        fire.status = 0;
+        fire.eff = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x008", 0), 0);
+        return &fire;
+    }
 
     void stopFire()
     {
@@ -324,14 +334,11 @@ ccGimSymbol::ccGimSymbol(ccEntry* ent)
 
 void ccGimSymbol::initFire()
 {
-    ccSymFire* fr;
     int i;
 
-    for (i = 0; i < std::ssize(symFire); i++) {
-        fr = &symFire[i];
-        fr->status = 0;
-
-        fr->eff = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x008", 0), 0);
+    symFire.clear();
+    for (i = 0; i < kInitialFires; i++) {
+        AddFire();
     }
 
     fireFlag = 1;
@@ -347,6 +354,7 @@ void ccGimSymbol::deleteFire()
         fr->status = 0;
         delete fr->eff;
     }
+    symFire.clear();
 
     fireFlag = 0;
 }
@@ -358,8 +366,9 @@ void ccGimSymbol::setFire(int ftype, int fnum)
     sceVu0FMATRIX lmat;
     sceVu0FVECTOR lvec, lpos;
     for (j = 0; j < fnum;) {
-        for (i = 0; i < std::ssize(symFire); i++) {
-            fr = &symFire[i];
+        // Light an idle fire, adding one when all are burning
+        for (i = 0; i <= std::ssize(symFire); i++) {
+            fr = i < std::ssize(symFire) ? &symFire[i] : AddFire();
             if (fr->status == 0) {
                 fr->actNum = 0;
                 fr->actCnt = 0;
