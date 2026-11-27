@@ -10,7 +10,7 @@ std::span<ccEquipmentParam> ccGetEquipTable(int category)
         equipmentWeapon1Tbl, equipmentWeapon2Tbl, equipmentWeapon3Tbl, equipmentWeapon4Tbl, equipmentWeapon5Tbl, equipmentWeapon6Tbl,
         equipmentHeadTbl, equipmentBodyTbl, equipmentArmTbl, equipmentLegTbl,
     };
-    if (category < 0 || category >= std::size(tables)) {
+    if (category < 0 || category >= std::ssize(tables)) {
         return {};
     }
     return tables[category];

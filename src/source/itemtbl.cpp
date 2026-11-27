@@ -9,7 +9,7 @@ std::span<ccItemParam> ccGetItemTable(int category)
     static constexpr std::span<ccItemParam> tables[] = {
         itemTblR, itemTblD, itemTblU, itemTblX, itemTblT, itemTblE,
     };
-    if (category < 10 || category - 10 >= std::size(tables)) {
+    if (category < 10 || category - 10 >= std::ssize(tables)) {
         return {};
     }
     return tables[category - 10];

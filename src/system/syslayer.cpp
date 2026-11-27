@@ -7,6 +7,7 @@
 #include "stdlib.h"
 #include "source/menuwin.h"
 #include "source/vector.h"
+#include <iterator>
 
 namespace {
 
@@ -201,7 +202,7 @@ inline void* GetLayerWork(ccLayer* layer, unsigned int size0, unsigned int size1
         tag->grpRootPtr = &grpRoot;
         tag->next = grpRoot;
         grpRoot = tag;
-        if (csize <= sizeof(ccDrawPacketTag) * 2) {
+        if (csize <= static_cast<int>(sizeof(ccDrawPacketTag) * 2)) {
             ccDrawPacket::checkSize = 0;
         }
         else {

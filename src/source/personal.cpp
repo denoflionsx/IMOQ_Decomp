@@ -7111,7 +7111,7 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
 }
 
 // Searches the last t ticks; -1 searches all
-ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
+ccAISysMsg* ccAISystem::SearchHistoryMessage(int n, int t)
 {
     int i;
     int c;
@@ -7149,7 +7149,7 @@ ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
 }
 
 // Also matches p, and ptr if given
-ccAISysMsg* ccAISystem::SearchHistoryMessageP(unsigned int n, int p, int t, void* ptr)
+ccAISysMsg* ccAISystem::SearchHistoryMessageP(int n, int p, int t, void* ptr)
 {
     int i;
     int c;
@@ -7496,7 +7496,7 @@ int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
 
 // Retail does not inline this
 // Sender or receiver 0xFFFF matches any
-int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned short r)
+int ccAISystem::DeleteDelayMessage(int n, unsigned short s, unsigned short r)
 {
     int i;
     int num;

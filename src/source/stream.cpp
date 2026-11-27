@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <iterator>
 #include "source/stream.h"
 #include "cchalt.h"
@@ -209,7 +210,7 @@ void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
                     ccHalt();
                 }
 
-                rsize = rsize < rest ? rsize : rest;
+                rsize = std::min(rsize, static_cast<unsigned int>(rest));
 
                 sect = (rsize + 0x7FF) >> 11;
                 ccCd->ReadSt(sect, radrs);

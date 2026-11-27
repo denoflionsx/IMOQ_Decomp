@@ -662,7 +662,7 @@ ccEffectCtrl::ccEffectCtrl(int sw)
             eff2[i].effPtr = 0;
         }
 
-        for (i = 0; i < std::size(effAttributeGuardEntry); i++) {
+        for (i = 0; i < std::ssize(effAttributeGuardEntry); i++) {
             effAttributeGuardEntry[i] = 0;
         }
 
@@ -862,7 +862,7 @@ void ccEffect::InitEffect(int effectID, int sw)
     linkPtr = 0;
     layer = 0;
 
-    for (i = 0; i < std::size(temp); i++) {
+    for (i = 0; i < std::ssize(temp); i++) {
         temp[i].i = 0;
     }
 
@@ -7895,7 +7895,7 @@ int effCheckAttributeGuardEntry(ccChar* tp)
 {
     int i;
 
-    for (i = 0; i < std::size(effAttributeGuardEntry); i++) {
+    for (i = 0; i < std::ssize(effAttributeGuardEntry); i++) {
         if (effAttributeGuardEntry[i] == tp) {
             return i;
         }
@@ -7908,7 +7908,7 @@ int effAddAttributeGuardEntry(ccChar* tp)
 {
     int i;
 
-    for (i = 0; i < std::size(effAttributeGuardEntry); i++) {
+    for (i = 0; i < std::ssize(effAttributeGuardEntry); i++) {
         if (!effAttributeGuardEntry[i]) {
             effAttributeGuardEntry[i] = tp;
             return i;
@@ -7922,7 +7922,7 @@ int effDelAttributeGuardEntry(ccChar* tp)
 {
     int i;
 
-    for (i = 0; i < std::size(effAttributeGuardEntry); i++) {
+    for (i = 0; i < std::ssize(effAttributeGuardEntry); i++) {
         if (effAttributeGuardEntry[i] == tp) {
             effAttributeGuardEntry[i] = 0;
             return i;

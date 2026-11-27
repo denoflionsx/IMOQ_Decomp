@@ -6114,7 +6114,7 @@ void ccBubbleElement::Draw()
     eff->scaleY = m_scale[1];
     eff->Draw(m_pos, m_pat);
     m_pat++;
-    if (m_pat >= eff->GetPatNum()) {
+    if (m_pat >= static_cast<unsigned int>(eff->GetPatNum())) {
         m_pat = 0;
     }
 

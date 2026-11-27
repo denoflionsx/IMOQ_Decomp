@@ -5,6 +5,7 @@
 #include "system/sysmem.h"
 #include "system/thread.h"
 #include "imoq/text.h"
+#include <iterator>
 
 static upointer iop_buf;
 ccCdvd* ccCd;
@@ -148,7 +149,7 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
     for (;;) {
         ret = sceCdStRead(sectSize, (unsigned int*)buf, STMBLK, &err);
 
-        if (ret == sectSize) {
+        if (ret == static_cast<int>(sectSize)) {
             switch (err) {
             case 0xFFFFFFFFu:
             case SCECdErCUD:

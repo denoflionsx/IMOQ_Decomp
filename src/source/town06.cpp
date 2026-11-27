@@ -46,7 +46,7 @@ ROOTTOWN06::ROOTTOWN06()
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < sizeof(RT_MODELTABLE06) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE06); i++) {
         modelArray.push_back(new STATICMODEL(ccs, &RT_MODELTABLE06[i]));
     }
 
@@ -85,7 +85,7 @@ ROOTTOWN06::ROOTTOWN06()
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
-    for (i = 0; i < sizeof(town06Light) / sizeof(LIGHT_INFO); i++) {
+    for (i = 0; i < std::ssize(town06Light); i++) {
         switch (town06Light[i].type) {
         case 0:
             dist = (ccDistantLight*)GetSubst(lgtAnm, town06Light[i].lightName);
@@ -167,7 +167,7 @@ void ROOTTOWN06::DrawObj()
     int i;
 
     objTexGrp->LockBlt();
-    for (i = 0; i < sizeof(RT_MODELTABLE06) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE06); i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
         }
@@ -181,7 +181,7 @@ void ROOTTOWN06::DrawObj2()
     int i;
 
     objTexGrp2->LockBlt();
-    for (i = 0; i < sizeof(RT_MODELTABLE06) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE06); i++) {
         if (modelArray[i]->type == 3) {
             modelArray[i]->Draw();
         }
@@ -195,7 +195,7 @@ void ROOTTOWN06::DrawFloor()
     int i;
 
     floorTexGrp->LockBlt();
-    for (i = 0; i < sizeof(RT_MODELTABLE06) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE06); i++) {
         if (modelArray[i]->type == 1) {
             modelArray[i]->Draw();
         }
@@ -221,7 +221,7 @@ void ROOTTOWN06::Draw()
 
     DrawMap();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE06) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE06); i++) {
         if (modelArray[i]->type == 0) {
             modelArray[i]->Draw();
         }

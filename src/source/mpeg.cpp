@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "source/ccSaveData.h"
 #include "source/sndlib.h"
 
@@ -22,6 +23,7 @@
 #include "string.h"
 #include "eeregs.h"
 #include "imoq/text.h"
+#include <iterator>
 
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 #define UncAddr(a) ((upointer)(a) | 0x20000000)
@@ -704,13 +706,12 @@ void endDisplay()
     isCountVblank = 0;
 }
 
-#define CB_MIN(a, b) ((a) > (b) ? (b) : (a))
 int videoCallback(sceMpeg* mp, sceMpegCbDataStr* str, void* data)
 {
     ReadBuf* rb = (ReadBuf*)data;
     unsigned char* ps0 = str->data;
     unsigned char* ps1 = rb->data;
-    int s0 = CB_MIN(rb->data + rb->size - str->data, str->len);
+    int s0 = std::min<int>(rb->data + rb->size - str->data, str->len);
     int s1 = str->len - s0;
     unsigned char* pd0;
     unsigned char* pd1;
@@ -756,7 +757,7 @@ int pcmCallback(sceMpeg* mp, sceMpegCbDataStr* str, void* data)
     len = str->len - 4;
     ps1 = rb->data;
 
-    s0 = CB_MIN(rb->data + rb->size - ps0, len);
+    s0 = std::min<int>(rb->data + rb->size - ps0, len);
     s1 = len - s0;
 
     audioDecBeginPut(audioDec, &pd0, &d0, &pd1, &d1);

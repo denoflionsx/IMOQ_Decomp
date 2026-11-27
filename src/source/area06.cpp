@@ -99,7 +99,7 @@ EVENTAREA06::EVENTAREA06()
         anmArray.push_back(new STATICOBJECT(ccs, &EA_OBJTABLE06[i]));
     }
 
-    for (i = 0; i < sizeof(EA_BGNAME06) / sizeof(char*); i++) {
+    for (i = 0; i < static_cast<int>(sizeof(EA_BGNAME06) / sizeof(char*)); i++) {
         bg[i] = new ccClump((ccClumpChunk*)GetChunk(ccs, EA_BGNAME06[i]));
         bg[i]->SetFogSw(0);
     }
@@ -118,7 +118,7 @@ EVENTAREA06::EVENTAREA06()
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
-    for (i = 0; i < sizeof(eventarea06Light) / sizeof(LIGHT_INFO); i++) {
+    for (i = 0; i < std::ssize(eventarea06Light); i++) {
         switch (eventarea06Light[i].type) {
         case 0:
             dist = (ccDistantLight*)GetSubst(lgtAnm, eventarea06Light[i].lightName);
@@ -166,7 +166,7 @@ void EVENTAREA06::DrawBG()
 
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 
-    for (i = 0; i < sizeof(EA_moveTex06) / sizeof(MOVETEX); i++) {
+    for (i = 0; i < std::ssize(EA_moveTex06); i++) {
         MoveTexture(&EA_moveTex06[i], ccs);
     }
 

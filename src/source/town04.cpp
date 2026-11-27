@@ -111,10 +111,10 @@ ROOTTOWN04::ROOTTOWN04()
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 30.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < sizeof(RT_MODELTABLE04) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE04); i++) {
         modelArray.push_back(new STATICMODEL(ccs, &RT_MODELTABLE04[i]));
     }
-    for (i = 0; i < sizeof(RT_OBJTABLE04) / sizeof(STATIC_OBJ_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_OBJTABLE04); i++) {
         anmArray.push_back(new STATICOBJECT(ccs, &RT_OBJTABLE04[i]));
     }
 
@@ -182,7 +182,7 @@ ROOTTOWN04::ROOTTOWN04()
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
-    for (i = 0; i < sizeof(town04Light) / sizeof(LIGHT_INFO); i++) {
+    for (i = 0; i < std::ssize(town04Light); i++) {
         switch (town04Light[i].type) {
         case 0:
             dist = (ccDistantLight*)GetSubst(lgtAnm, town04Light[i].lightName);
@@ -317,12 +317,12 @@ void ROOTTOWN04::DrawObj()
 
     objTexGrp->LockBlt();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE04) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE04); i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
         }
     }
-    for (i = 0; i < sizeof(RT_OBJTABLE04) / sizeof(STATIC_OBJ_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_OBJTABLE04); i++) {
         if (anmArray[i]->type == 2) {
             anmArray[i]->Draw();
         }
@@ -338,13 +338,13 @@ void ROOTTOWN04::DrawObj2()
 
     objTexGrp2->LockBlt();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE04) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE04); i++) {
         if (modelArray[i]->type == 3) {
             modelArray[i]->Draw();
         }
     }
 
-    for (i = 0; i < sizeof(RT_OBJTABLE04) / sizeof(STATIC_OBJ_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_OBJTABLE04); i++) {
         if (anmArray[i]->type == 3) {
             anmArray[i]->Draw();
         }
@@ -359,7 +359,7 @@ void ROOTTOWN04::DrawFloor()
     int i;
 
     floorTexGrp->LockBlt();
-    for (i = 0; i < sizeof(RT_MODELTABLE04) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE04); i++) {
         if (modelArray[i]->type == 1) {
             modelArray[i]->Draw();
         }
@@ -502,7 +502,7 @@ void ROOTTOWN04::DrawMap()
 
     // The race hides the facility icons.
     map[1]->SetCenter(0.0f, 0.0f);
-    for (i = 0; i < sizeof(RT04ICONPOS) / sizeof(ICONPOS); i++) {
+    for (i = 0; i < std::ssize(RT04ICONPOS); i++) {
         if (cy + addy < RT04ICONPOS[i].y) {
             if (ccCheckGusoRace() != 1) {
                 map[1]->SetTexPos(0xA4, 0, 1);

@@ -579,7 +579,7 @@ void ccPrimPart::setAlphaPart(float rate)
     float af;
     int i;
 
-    for (i = 0; i < std::size(vert); i++) {
+    for (i = 0; i < std::ssize(vert); i++) {
         lv = &vert[i];
         if (i & 1) {
             ai = col1 >> 24;
@@ -688,7 +688,7 @@ static inline void ApplyPartColors(ccPrimPart* part)
     ccPrimVert* lv;
     int j;
 
-    for (j = 0; j < std::size(part->vert); j++) {
+    for (j = 0; j < std::ssize(part->vert); j++) {
         lv = &part->vert[j];
         if (j & 1) {
             lv->color = part->col1;
@@ -2164,7 +2164,7 @@ void ccEnemyWeapon::setEdgeRate()
     float wl;
     int i;
     int ax;
-    for (i = 0; i < std::size(edgeRate); i++) {
+    for (i = 0; i < std::ssize(edgeRate); i++) {
         edgeRate[i] = 1.0f;
     }
 

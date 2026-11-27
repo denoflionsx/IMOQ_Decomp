@@ -1,5 +1,6 @@
 #include "system/sysdl.h"
 #include "imoq/vector.h"
+#include <iterator>
 
 ccDrawPacket* ccDrawPacket::root;
 unsigned char* ccDrawPacket::checkAdrs;
@@ -124,7 +125,7 @@ ccDrawPacketTag* ccDrawPacket::GetFreeWork(int size, ccDrawPacketTag*& grpRoot)
     stag = searchTop;
     tag = stag;
     while (tag != workEnd) {
-        if (tag->size > size && tag->grpRootPtr == 0 && tag != ctag) {
+        if (tag->size > static_cast<unsigned int>(size) && tag->grpRootPtr == 0 && tag != ctag) {
             goto found;
         }
 
@@ -133,7 +134,7 @@ ccDrawPacketTag* ccDrawPacket::GetFreeWork(int size, ccDrawPacketTag*& grpRoot)
 
     tag = workTop;
     while (tag != stag) {
-        if (tag->size > size && tag->grpRootPtr == 0 && tag != ctag) {
+        if (tag->size > static_cast<unsigned int>(size) && tag->grpRootPtr == 0 && tag != ctag) {
             goto found;
         }
 
@@ -170,7 +171,7 @@ sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int
             csize2 = tag->size - size;
 
             if (csize2 < csize1) {
-                if (csize2 > sizeof(ccDrawPacketTag) * 2) {
+                if (csize2 > static_cast<int>(sizeof(ccDrawPacketTag) * 2)) {
                     tag->size = size;
 
                     ((ccDrawPacketTag*)cadrs2)->size = csize2;
@@ -231,7 +232,7 @@ inline void* GetWorkSub(int size, ccDrawPacketTag*& grpRoot, int csize)
         tag->grpRootPtr = &grpRoot;
         tag->next = grpRoot;
         grpRoot = tag;
-        if (csize <= sizeof(ccDrawPacketTag) * 2) {
+        if (csize <= static_cast<int>(sizeof(ccDrawPacketTag) * 2)) {
             ccDrawPacket::checkSize = 0;
         }
         else {

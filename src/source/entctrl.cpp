@@ -453,7 +453,7 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
         registerTable++;
     }
 
-    for (i = 0, ret = 0; i < std::size(eneLevel); i++) {
+    for (i = 0, ret = 0; i < std::ssize(eneLevel); i++) {
         if (ret < eneLevel[i]) {
             ret = eneLevel[i];
         }

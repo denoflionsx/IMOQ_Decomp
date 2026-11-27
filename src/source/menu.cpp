@@ -7264,7 +7264,7 @@ void ccMenuCtrl::ImportantItemMenuDisp()
         settingKanji[1]->SetClm(16, 0, 0, 1);
         font->SetType(1);
         str[0] = 0;
-        for (i = 0; i < importantItems.size(); i++) {
+        for (i = 0; i < std::ssize(importantItems); i++) {
             il = &importantItems[i];
             if (il->category >= 0 && ml->dy <= i) {
                 ccKanjiStrcat(str, ccGetItemName(il), 16);

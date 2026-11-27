@@ -5,6 +5,7 @@
 #include "system/libccs2.h"
 #include "system/libhit.h"
 #include "system/system.h"
+#include <iterator>
 
 namespace {
 
@@ -568,7 +569,7 @@ unsigned int checkHitResultAttlibute()
 
     hitNum = hitResultNum;
 
-    for (i = 0; i < hitNum; i++) {
+    for (i = 0; i < static_cast<unsigned int>(hitNum); i++) {
         if ((hitResult[i].face.attlibute & 0x40000) != 0x40000 && (hitResult[i].face.attlibute & 0xF0F0F0) != 0xE000E0 && hitResult[i].dist < dist) {
             col = hitResult[i].face.attlibute;
             dist = hitResult[i].dist;
