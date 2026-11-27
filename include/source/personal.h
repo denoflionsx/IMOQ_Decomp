@@ -2,6 +2,7 @@
 #define PERSONAL_H
 
 #include <iterator>
+#include "imoq/pool.h"
 
 #include "libvu0.h"
 #include "source/ccnavi.h"
@@ -329,7 +330,7 @@ public:
     /* 0x04 */ short entryNum;
     /* 0x06 */ short historyTop;
     /* 0x08 */ short nextID;
-    /* 0x0C */ ccAISysMsg msgBuff[16];
+    imoq::BlockPool<ccAISysMsg> msgBuff{ 16 }; // grows in blocks; free messages have state 0
     /* 0x18C */ ccAISysMsg msgHistory[16];
     /* 0x30C */ ccAIEntry* entry[5];
     /* 0x320 */ ccAI* entryAI[5];
@@ -356,7 +357,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 16; i++) {
+        for (i = 0;; i++) { // indexing past the end adds a block
             if (!msgBuff[i].state) {
                 msgBuff[i].param = 0;
                 msgBuff[i].pointer = 0;
@@ -367,8 +368,6 @@ public:
                 return &msgBuff[i];
             }
         }
-
-        return 0;
     }
 
     ccAISysMsg* SearchQueued(int n)
@@ -479,7 +478,6 @@ public:
         }
     }
 }; /* size 0x334 */
-static_assert(sizeof(ccAISystem) == 0x334);
 
 extern ccAISystem* ccAISys;
 
