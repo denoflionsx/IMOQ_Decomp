@@ -4,7 +4,9 @@
 #include "source/common.h"
 #include "math.h"
 #include "stdlib.h"
+#include <algorithm>
 #include <iterator>
+#include <span>
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/particle.h"
@@ -73,114 +75,7 @@ public:
     /* 0x8 */ int type;
 }; /* size 0xC */
 
-static inline void OverrideEffectLayer(ccEffect* eff, ccLayer* layerPtr)
-{
-    if (layerPtr) {
-        eff->layer = layerPtr;
-    }
-}
-
-class ccEffectCtrl {
-public:
-    /* 0x000 */ ccEffect* eff;
-    /* 0x004 */ ccEffect2* eff2;
-    /* 0x008 */ signed int strFlag;
-    /* 0x00C */ void* adrs[173];
-
-    ccEffectCtrl(int sw);
-    ~ccEffectCtrl();
-    void Main();
-    void MainStr();
-
-    ccEffect* NewEffect(int e, int sw)
-    {
-        int i;
-        ccEffect* ep = 0;
-
-        for (i = 0; i < 500; i++) {
-            if (!eff[i].status) {
-                ep = &eff[i];
-                ep->InitEffect(e, sw);
-                break;
-            }
-        }
-
-        return ep;
-    }
-
-    ccEffect2* NewEffect2(int e)
-    {
-        int i;
-        ccEffect2* ep = 0;
-
-        for (i = 0; i < 100; i++) {
-            if (!eff2[i].status) {
-                ep = &eff2[i];
-                ep->InitEffect(e);
-                break;
-            }
-        }
-
-        return ep;
-    }
-
-    ccEffect* NewEffectStr(int e, ccLayer* layerPtr)
-    {
-        int i;
-        ccEffect* ep = 0;
-
-        for (i = 0; i < 50; i++) {
-            if (!eff[i].status) {
-                ep = &eff[i];
-                ep->InitEffect(e, 1);
-                OverrideEffectLayer(ep, layerPtr);
-                break;
-            }
-        }
-
-        return ep;
-    }
-}; /* size 0x2C0 */
-static_assert(sizeof(ccEffectCtrl) == 0x2C0);
-
-int strEffectStopFlag;
-
-static inline void SetEffClut(void* eff, ccClutChunk* clut)
-{
-    static_cast<ccEff*>(eff)->tex.clutChunk = clut;
-}
-
-static inline ccEff* TexOf(ccEffect* e)
-{
-    return static_cast<ccEff*>(e->effPtr);
-}
-
-static inline void SetOffset(ccEffect* e, float* o)
-{
-    sceVu0CopyVector(e->offset, o);
-}
-
-static inline void SetTarget(ccEffect* e, ccChar* c)
-{
-    e->targetPtr = c;
-    e->targetPtr->GetPos(e->posT);
-}
-
-static sceVu0FVECTOR oneVector = { 1.0f, 1.0f, 1.0f, 0.0f };
-static ccEffectCtrl* effc;
-static ccEffect effWork[500];
-static ccEffect2 effWork2[100];
-static ccClutChunk* WoodClt1;
-static ccClutChunk* WoodClt2;
-static ccAnmChunk* effTCDrillNut;
-static ccAnmChunk* effTCDrillAct;
-static ccStream* effTCDrillCcs;
-static ccEffectCtrl* effcStr;
-static ccEffect effStrWork[50];
-ccLayer* effSBL;
-static unsigned int effectSerialNum;
-
-ccEffectTbl effectTbl[173] = {
+ccEffectTbl effectTbl[] = {
     { "particle", "ANM_x300", 1 },
     { "particle", "CMP_x403", 0 },
     { "particle", "EFF_x035", 2 },
@@ -355,18 +250,129 @@ ccEffectTbl effectTbl[173] = {
     { "particle", "CMP_x037", 0 },
     { "particle", "CMP_x707", 0 },
 };
-ccEffectTbl effectTbl2[4] = {
+// Effects loaded in towns
+ccEffectTbl effectTbl2[] = {
     { 0, 0, 6 },
     { 0, 0, 6 },
     { 0, 0, 6 },
     { "particle", "CMP_x032", 0 },
 };
-ccEffectTbl effectStrTbl[4] = {
+// Effects loaded for streamed cutscenes
+ccEffectTbl effectStrTbl[] = {
     { "particle", "EFF_x007", 3 },
     { "particle", "CMP_x037", 0 },
     { "particle", "CMP_x032", 0 },
     { 0, 0, 6 },
 };
+
+static inline void OverrideEffectLayer(ccEffect* eff, ccLayer* layerPtr)
+{
+    if (layerPtr) {
+        eff->layer = layerPtr;
+    }
+}
+
+class ccEffectCtrl {
+public:
+    std::span<ccEffect> eff;
+    std::span<ccEffect2> eff2;
+    signed int strFlag;
+    // Chunk addresses for whichever effect table is loaded
+    void* adrs[std::max({ std::size(effectTbl), std::size(effectTbl2), std::size(effectStrTbl) })];
+
+    ccEffectCtrl(int sw);
+    ~ccEffectCtrl();
+    void Main();
+    void MainStr();
+
+    ccEffect* NewEffect(int e, int sw)
+    {
+        int i;
+        ccEffect* ep = 0;
+
+        for (i = 0; i < std::ssize(eff); i++) {
+            if (!eff[i].status) {
+                ep = &eff[i];
+                ep->InitEffect(e, sw);
+                break;
+            }
+        }
+
+        return ep;
+    }
+
+    ccEffect2* NewEffect2(int e)
+    {
+        int i;
+        ccEffect2* ep = 0;
+
+        for (i = 0; i < std::ssize(eff2); i++) {
+            if (!eff2[i].status) {
+                ep = &eff2[i];
+                ep->InitEffect(e);
+                break;
+            }
+        }
+
+        return ep;
+    }
+
+    ccEffect* NewEffectStr(int e, ccLayer* layerPtr)
+    {
+        int i;
+        ccEffect* ep = 0;
+
+        for (i = 0; i < std::ssize(eff); i++) {
+            if (!eff[i].status) {
+                ep = &eff[i];
+                ep->InitEffect(e, 1);
+                OverrideEffectLayer(ep, layerPtr);
+                break;
+            }
+        }
+
+        return ep;
+    }
+};
+
+int strEffectStopFlag;
+
+static inline void SetEffClut(void* eff, ccClutChunk* clut)
+{
+    static_cast<ccEff*>(eff)->tex.clutChunk = clut;
+}
+
+static inline ccEff* TexOf(ccEffect* e)
+{
+    return static_cast<ccEff*>(e->effPtr);
+}
+
+static inline void SetOffset(ccEffect* e, float* o)
+{
+    sceVu0CopyVector(e->offset, o);
+}
+
+static inline void SetTarget(ccEffect* e, ccChar* c)
+{
+    e->targetPtr = c;
+    e->targetPtr->GetPos(e->posT);
+}
+
+static sceVu0FVECTOR oneVector = { 1.0f, 1.0f, 1.0f, 0.0f };
+static ccEffectCtrl* effc;
+// Effect pools; a full pool drops new effects.
+static ccEffect effWork[500];
+static ccEffect2 effWork2[100];
+static ccClutChunk* WoodClt1;
+static ccClutChunk* WoodClt2;
+static ccAnmChunk* effTCDrillNut;
+static ccAnmChunk* effTCDrillAct;
+static ccStream* effTCDrillCcs;
+static ccEffectCtrl* effcStr;
+static ccEffect effStrWork[50];
+ccLayer* effSBL;
+static unsigned int effectSerialNum;
+
 // Unused
 ccParticleForceFieldParam ccpffpSmoke1 = { 1, 0, 6, 0, 0.0f, { 0.5f, 20.0f, 900.0f, 1.0f } };
 ccParticleForceFieldParam ccpffpSmoke2 = { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.02f, 1.0f } };
@@ -594,7 +600,7 @@ ccEffectCtrl::ccEffectCtrl(int sw)
     if (strFlag) {
         et = effectStrTbl;
 
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(effectStrTbl); i++) {
             if (et[i].type != 6) {
                 ccs = ccStream::GetCCSAdrs(et[i].ccs);
                 adrs[i] = ccs->GetChunkAdrsF(et[i].anm, 0);
@@ -602,7 +608,7 @@ ccEffectCtrl::ccEffectCtrl(int sw)
         }
 
         eff = effStrWork;
-        for (i = 0; i < 50; i++) {
+        for (i = 0; i < std::ssize(eff); i++) {
             eff[i].status = 0;
             eff[i].effPtr = 0;
             eff[i].layer = 0;
@@ -614,16 +620,16 @@ ccEffectCtrl::ccEffectCtrl(int sw)
         hitRingStrClut1 = (ccClutChunk*)ccs->GetChunkAdrsF("CLT_x037", 0);
         hitRingStrClut2 = (ccClutChunk*)ccs->GetChunkAdrsF("CLT_x037c1", 0);
 
-        eff2 = 0;
+        eff2 = {};
     }
     else {
         if (!game->area) {
             et = effectTbl2;
-            j = 4;
+            j = std::ssize(effectTbl2);
         }
         else {
             et = effectTbl;
-            j = 173;
+            j = std::ssize(effectTbl);
         }
 
         for (i = 0; i < j; i++) {
@@ -645,13 +651,13 @@ ccEffectCtrl::ccEffectCtrl(int sw)
         }
 
         eff = effWork;
-        for (i = 0; i < 500; i++) {
+        for (i = 0; i < std::ssize(eff); i++) {
             eff[i].status = 0;
             eff[i].effPtr = 0;
         }
 
         eff2 = effWork2;
-        for (i = 0; i < 100; i++) {
+        for (i = 0; i < std::ssize(eff2); i++) {
             eff2[i].status = 0;
             eff2[i].effPtr = 0;
         }
@@ -690,19 +696,11 @@ ccEffectCtrl::ccEffectCtrl(int sw)
 ccEffectCtrl::~ccEffectCtrl()
 {
     int i;
-    int j;
     ccEffectTbl* et;
     ccThunderBoltElement* bep;
-    if (strFlag) {
-        j = 50;
-        et = effectStrTbl;
-    }
-    else {
-        j = 500;
-        et = effectTbl;
-    }
+    et = strFlag ? effectStrTbl : effectTbl;
 
-    for (i = 0; i < j; i++) {
+    for (i = 0; i < std::ssize(eff); i++) {
         if (eff[i].effPtr) {
             switch (et[eff[i].id].type) {
             case 2:
@@ -724,7 +722,7 @@ ccEffectCtrl::~ccEffectCtrl()
     }
 
     if (!strFlag) {
-        for (i = 0; i < 100; i++) {
+        for (i = 0; i < std::ssize(eff2); i++) {
             if (eff2[i].effPtr) {
                 switch (eff2[i].id) {
                 case 0:
@@ -771,7 +769,7 @@ void ccEffectCtrl::Main()
 
     worldman->SetActiveLayer(3);
 
-    for (i = 0; i < 500; i++) {
+    for (i = 0; i < std::ssize(eff); i++) {
         if (eff[i].status) {
             if (eff[i].layer) {
                 ccLayer::active = eff[i].layer;
@@ -786,7 +784,7 @@ void ccEffectCtrl::Main()
 
     worldman->SetActiveLayer(3);
 
-    for (i = 0; i < 100; i++) {
+    for (i = 0; i < std::ssize(eff2); i++) {
         if (eff2[i].status) {
             eff2[i].Main();
         }
@@ -800,7 +798,7 @@ void ccEffectCtrl::MainStr()
 
     alp = ccLayer::GetActive();
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(eff); i++) {
         if (eff[i].status) {
             if (eff[i].layer) {
                 ccLayer::active = eff[i].layer;
@@ -7618,7 +7616,7 @@ static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* laye
     int i;
 
     eff = 0;
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(cp->eff); i++) {
         if (!cp->eff[i].status) {
             eff = &cp->eff[i];
             eff->InitEffect(2, 1);
