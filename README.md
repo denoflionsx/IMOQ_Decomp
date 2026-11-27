@@ -1,44 +1,20 @@
 # .hack//Quarantine
 
-Matching decompilation of the USA PlayStation 2 release, **SLUS_205.64**.
+Matching decompilation of the US PlayStation 2 release (SLUS_205.64). The native build reproduces the main program image and all four overlays.
 
 ## Build
 
-- Linux x86-64 (or WSL2 on a Linux filesystem)
-- Python 3.11+ (`python3-venv`)
-- `git`
-- `ninja`
-- `p7zip-full` (`7z`)
-- `libc6-i386`
-
-### Linux Dependencies
+Use x86-64 Linux or a WSL2 Linux filesystem, Python 3.11 or newer, and your US disc. On Ubuntu or Debian, run the following. Replace the ISO path with your own.
 
 ```sh
-sudo apt install python3 python3-venv ninja-build git p7zip-full libc6-i386
-```
-
-### Clone the repository
-
-```sh
+sudo apt install git python3-venv p7zip-full libc6-i386
 git clone -b quarantine https://github.com/denoflionsx/IMOQ_Decomp.git
 cd IMOQ_Decomp
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
-```
-
-### Prepare
-
-Download the pinned toolchain, then extract `SLUS_205.64`, `GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, and `TOPPAGE.PRG` from your USA disc ISO into `iso/`:
-
-```sh
 python tools/setup.py
-7z e '/path/to/Dot Hack Part 4 - Quarantine (USA).iso' -oiso SLUS_205.64 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
-```
-
-### Build
-
-```sh
+7z e '/path/to/Quarantine.iso' -oiso SLUS_205.64 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
 python configure.py
 ninja
 ```

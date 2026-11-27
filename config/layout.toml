@@ -9,17 +9,9 @@ _stack_size = 0x00008000
 _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
-[[vubin]]
-name = "vu/ef12x20"
-symbol = "ef12x20"
-offset = 0xf3100
-size = 0x3480
-
-[[vubin]]
-name = "vu/ef8x16"
-symbol = "ef8x16"
-offset = 0xf6580
-size = 0x1c00
+[fonts]
+ef12x20 = { offset = 0xf3100, size = 0x3480 }
+ef8x16 = { offset = 0xf6580, size = 0x1c00 }
 
 [align.text]
 "sdk/libc/memchr" = 8
