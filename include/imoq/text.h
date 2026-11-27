@@ -1,6 +1,7 @@
 #ifndef IMOQ_TEXT_H
 #define IMOQ_TEXT_H
 
+#include <stdio.h>
 #include <string.h>
 
 namespace imoq {
@@ -11,6 +12,13 @@ inline void CopyText(char (&dst)[N], const char* src)
 {
     strncpy(dst, src, N - 1);
     dst[N - 1] = '\0';
+}
+
+// sprintf into a fixed buffer, truncating output that does not fit.
+template <unsigned int N, class... Args>
+inline int FormatText(char (&dst)[N], const char* fmt, Args... args)
+{
+    return snprintf(dst, N, fmt, args...);
 }
 
 } // namespace imoq

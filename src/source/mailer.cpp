@@ -738,10 +738,10 @@ void MailList_control::WriteTitle(int breakRemit)
     if (NewMailNum > 0) {
         dec2sjis(NewMailNum, NUM, 3, 0);
         if (NewMailNum == 1) {
-            sprintf(STR, "%s%s%s", ccKanjiStrSeparate(STR_MAIL, 0), NUM, ccKanjiStrSeparate(STR_MAIL, 1));
+            imoq::FormatText(STR, "%s%s%s", ccKanjiStrSeparate(STR_MAIL, 0), NUM, ccKanjiStrSeparate(STR_MAIL, 1));
         }
         else {
-            sprintf(STR, "%s%s%s", ccKanjiStrSeparate(STR_MAIL, 0), NUM, ccKanjiStrSeparate(STR_MAIL, 3));
+            imoq::FormatText(STR, "%s%s%s", ccKanjiStrSeparate(STR_MAIL, 0), NUM, ccKanjiStrSeparate(STR_MAIL, 3));
         }
         MailnumKanji->SetPos(20.0f, 3.0f);
         MailnumKanji->Disp(STR);

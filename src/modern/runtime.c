@@ -42,3 +42,32 @@ void __cxa_deleted_virtual(void)
 {
     __builtin_trap();
 }
+
+#include "stdio.h"
+#include "newlib_reent.h"
+#include "ee_stdarg.h"
+
+extern int vfprintf(struct __sFILE* fp, const char* fmt, va_list ap);
+
+// Bounded sprintf on the SDK's string FILE: output past size - 1 bytes is dropped.
+int snprintf(char* buf, unsigned int size, const char* fmt, ...)
+{
+    int ret;
+    va_list ap;
+    struct __sFILE f;
+    char dummy;
+
+    if (size == 0) {
+        buf = &dummy;
+        size = 1;
+    }
+    va_start(ap, fmt);
+    f._flags = __SWR | __SSTR;
+    f._bf._base = f._p = (unsigned char*)buf;
+    f._bf._size = f._w = (int)size - 1;
+    f._data = _impure_ptr;
+    ret = vfprintf(&f, fmt, ap);
+    va_end(ap);
+    *f._p = 0;
+    return ret;
+}

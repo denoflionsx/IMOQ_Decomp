@@ -926,7 +926,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
     switch (bookItemList[saveData->hyItem].category) {
     case 2:
 
-        sprintf(tmp, "%s%.2d", bookWallPaperAdd, bookItemList[saveData->hyItem].item);
+        imoq::FormatText(tmp, "%s%.2d", bookWallPaperAdd, bookItemList[saveData->hyItem].item);
         imoq::CopyText(str, (char*)tmp);
 
         OpenMsg(str, bookItemAddMsg, 0);
@@ -934,7 +934,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
         SetWallFlag(saveData, bookItemList[saveData->hyItem].item - 1);
         break;
     case 1:
-        sprintf(tmp, "%s%.2d", bookBgmAdd, bookItemList[saveData->hyItem].item);
+        imoq::FormatText(tmp, "%s%.2d", bookBgmAdd, bookItemList[saveData->hyItem].item);
         imoq::CopyText(str, (char*)tmp);
 
         OpenMsg(str, bookItemAddMsg, 0);
@@ -942,7 +942,7 @@ int BOOK::BookAddItem(BOOKITEM* item)
         SetBgmFlag(saveData, bookItemList[saveData->hyItem].item - 1);
         break;
     case 4:
-        sprintf(tmp, "%s%.2d", bookMovieAdd, bookItemList[saveData->hyItem].item);
+        imoq::FormatText(tmp, "%s%.2d", bookMovieAdd, bookItemList[saveData->hyItem].item);
         imoq::CopyText(str, (char*)tmp);
 
         OpenMsg(str, bookItemAddMsg, bookMovieNotice);
@@ -1189,7 +1189,7 @@ void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
     memset(tmp, 0, 128);
     if (saveData->hyProccess[type][sel] < num) {
         RewardFlash(this);
-        sprintf(str, bookFmtStrIntStr, BookItemMsg50.str[1], itemtbl->cnt, BookItemMsg50.str[2]);
+        imoq::FormatText(str, bookFmtStrIntStr, BookItemMsg50.str[1], itemtbl->cnt, BookItemMsg50.str[2]);
         ccMsg->OpenInfo(str, "", 0, 0, -1, -1);
         WaitMsg(this);
         OpenMsg(BookItemMsg5.str[1], BookItemMsg5.str[2], 0);
@@ -1564,7 +1564,7 @@ void BOOK::Disp01()
 
     msg[2]->SetDrawPos(x + ccKanjiStrWidth(bookAreaMsg, 0) + 14, y);
 
-    sprintf(s0, bookFmtInt5, num);
+    imoq::FormatText(s0, bookFmtInt5, num);
     imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
@@ -1582,7 +1582,7 @@ void BOOK::Disp01()
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-                sprintf(s0, bookFmtInt, num);
+                imoq::FormatText(s0, bookFmtInt, num);
                 imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 imoq::CopyText(help, bookCnt1);
@@ -2399,7 +2399,7 @@ void BOOK::Disp02()
     else {
         msg[1]->SetColor(7);
     }
-    sprintf(s0, bookFmtInt5, num0);
+    imoq::FormatText(s0, bookFmtInt5, num0);
     imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
@@ -2414,7 +2414,7 @@ void BOOK::Disp02()
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-                sprintf(s0, bookFmtInt, num0);
+                imoq::FormatText(s0, bookFmtInt, num0);
                 imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 imoq::CopyText(help, bookCnt1);
@@ -2450,7 +2450,7 @@ void BOOK::Disp02()
 
     msg[4]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y + 20);
 
-    sprintf(s0, bookFmtInt5, num1);
+    imoq::FormatText(s0, bookFmtInt5, num1);
     imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[4], 1);
@@ -2468,7 +2468,7 @@ void BOOK::Disp02()
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-                sprintf(s0, bookFmtInt, num1);
+                imoq::FormatText(s0, bookFmtInt, num1);
                 imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 imoq::CopyText(help, bookCnt1);
@@ -2504,7 +2504,7 @@ void BOOK::Disp02()
 
     msg[6]->SetDrawPos(x + ccKanjiStrWidth(bookMagicCircleAllOpenMsg2, 0) + 28, y + 40);
 
-    sprintf(s0, bookFmtInt5, num2);
+    imoq::FormatText(s0, bookFmtInt5, num2);
     imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[6], 1);
@@ -2522,7 +2522,7 @@ void BOOK::Disp02()
     if (helpDisp) {
         if (sel == 2) {
             if (!countOver) {
-                sprintf(s0, bookFmtInt, num2);
+                imoq::FormatText(s0, bookFmtInt, num2);
                 imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 imoq::CopyText(help, bookCnt1);
@@ -2619,7 +2619,7 @@ void BOOK::Disp03()
                 curY = y;
             }
 
-            sprintf(s0, "     %s", charData[i + scrollInfo.pageTop].name);
+            imoq::FormatText(s0, "     %s", charData[i + scrollInfo.pageTop].name);
             imoq::CopyText(s1, (char*)s0);
             message->Disp(s1);
 
@@ -2629,7 +2629,7 @@ void BOOK::Disp03()
                 msg[i + scrollInfo.pageIndexNum]->SetColor(16);
             }
 
-            sprintf(s0, "%.2d:                       %2d", i + scrollInfo.pageTop + 1, charData[i + scrollInfo.pageTop].tradeNum);
+            imoq::FormatText(s0, "%.2d:                       %2d", i + scrollInfo.pageTop + 1, charData[i + scrollInfo.pageTop].tradeNum);
             imoq::CopyText(s1, (char*)s0);
             SetKanjiType(msg[i + scrollInfo.pageIndexNum], 1);
             msg[i + scrollInfo.pageIndexNum]->Disp(s1);
@@ -2670,7 +2670,7 @@ void BOOK::Disp03()
         else {
             msg[scrollInfo.pageIndexNum * 2 + 1]->SetColor(7);
         }
-        sprintf(s0, "%d/%d", charNum, bookCharCount);
+        imoq::FormatText(s0, "%d/%d", charNum, bookCharCount);
         SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 1], 1);
 
         imoq::CopyText(s1, (char*)s0);
@@ -2681,7 +2681,7 @@ void BOOK::Disp03()
         if (helpDisp) {
             if (sel == 0) {
                 if (!countOver) {
-                    sprintf(s0, bookFmtStrIntStr, bookCharMsg0, charNum, bookCharMsg1);
+                    imoq::FormatText(s0, bookFmtStrIntStr, bookCharMsg0, charNum, bookCharMsg1);
                     imoq::CopyText(help, (char*)s0);
                     BookHelp30.str[1] = help;
                     BookHelp30.str[2] = 0;
@@ -2736,7 +2736,7 @@ void BOOK::Disp03()
         else {
             msg[scrollInfo.pageIndexNum * 2 + 3]->SetColor(7);
         }
-        sprintf(s0, "%4d", tradeNum);
+        imoq::FormatText(s0, "%4d", tradeNum);
 
         SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 3], 1);
 
@@ -2748,7 +2748,7 @@ void BOOK::Disp03()
         if (helpDisp) {
             if (sel == 1) {
                 if (!countOver) {
-                    sprintf(s0, bookFmtStrIntStr, bookTradeMsg0, tradeNum, bookTradeMsg1);
+                    imoq::FormatText(s0, bookFmtStrIntStr, bookTradeMsg0, tradeNum, bookTradeMsg1);
                     imoq::CopyText(help, (char*)s0);
                     BookHelp30.str[1] = help;
                     BookHelp30.str[2] = 0;
@@ -2894,7 +2894,7 @@ void BOOK::Disp04()
                 curY = y;
             }
 
-            sprintf(s0, "      %s", enemyData[i + scrollInfo.pageTop - 1].name);
+            imoq::FormatText(s0, "      %s", enemyData[i + scrollInfo.pageTop - 1].name);
             message->Disp(s0);
 
             msg[i + scrollInfo.pageIndexNum]->SetDrawPos(x, y);
@@ -2903,7 +2903,7 @@ void BOOK::Disp04()
                 msg[i + scrollInfo.pageIndexNum]->SetColor(16);
             }
 
-            sprintf(s0, "%.3d:                      %2d", i + scrollInfo.pageTop, enemyData[i + scrollInfo.pageTop - 1].killCnt);
+            imoq::FormatText(s0, "%.3d:                      %2d", i + scrollInfo.pageTop, enemyData[i + scrollInfo.pageTop - 1].killCnt);
             imoq::CopyText(s1, (char*)s0);
             SetKanjiType(msg[i + scrollInfo.pageIndexNum], 1);
             msg[i + scrollInfo.pageIndexNum]->Disp(s1);
@@ -2938,7 +2938,7 @@ void BOOK::Disp04()
             msg[0]->SetColor(18);
         }
 
-        sprintf(s0, "%s       %4d/%d", bookEnemyList, enemyNum, int(std::ssize(enemyData)));
+        imoq::FormatText(s0, "%s       %4d/%d", bookEnemyList, enemyNum, int(std::ssize(enemyData)));
         imoq::CopyText(s1, (char*)s0);
         SetKanjiType(msg[0], 1);
         msg[0]->Disp(s1);
@@ -2953,7 +2953,7 @@ void BOOK::Disp04()
             if (sel == 0) {
                 if (!countOver) {
                     BookHelp40.emode = 0x100;
-                    sprintf(s0, bookFmtStrIntStr, bookEnemyListMsg0, enemyNum, bookEnemyListMsg1);
+                    imoq::FormatText(s0, bookFmtStrIntStr, bookEnemyListMsg0, enemyNum, bookEnemyListMsg1);
                     imoq::CopyText(help, (char*)s0);
                     BookHelp40.str[1] = help;
                     BookHelp40.str[2] = bookEnemyListMsg2;
@@ -3219,7 +3219,7 @@ void BOOK::Disp05()
         msg[i + 1]->Disp(charData[i + scrollInfo.pageTop - 1].name);
 
         msg[i + scrollInfo.pageIndexNum + 1]->SetDrawPos(x + 154, y);
-        sprintf(s0, "%7d", charData[i + scrollInfo.pageTop - 1].present);
+        imoq::FormatText(s0, "%7d", charData[i + scrollInfo.pageTop - 1].present);
         imoq::CopyText(s1, (char*)s0);
         strcat(s1, bookGP);
         msg[i + scrollInfo.pageIndexNum + 1]->SetColor(7);
@@ -3258,7 +3258,7 @@ void BOOK::Disp05()
         msg[1]->SetColor(18);
     }
     msg[0]->Disp(bookPresentTotal);
-    sprintf(s0, "%9d%s", money, bookGP);
+    imoq::FormatText(s0, "%9d%s", money, bookGP);
     msg[1]->SetDrawPos(x + 138, y);
     SetKanjiType(msg[1], 1);
     msg[1]->Disp(s0);
@@ -3267,7 +3267,7 @@ void BOOK::Disp05()
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-                sprintf(s0, "%s%d%s%s", bookPresentTotal2, money, bookGP, bookPeriodStr);
+                imoq::FormatText(s0, "%s%d%s%s", bookPresentTotal2, money, bookGP, bookPeriodStr);
                 imoq::CopyText(s1, (char*)s0);
                 BookHelp50.str[1] = s1;
                 BookHelp50.str[2] = 0;
@@ -3304,15 +3304,15 @@ void BOOK::Disp05()
             memset(s3, 0, 128);
             memset(time, 0, 128);
 
-            sprintf(s0, "%s%d%s%s", bookPresent2, charData[now].present, bookGP, bookPeriodStr);
+            imoq::FormatText(s0, "%s%d%s%s", bookPresent2, charData[now].present, bookGP, bookPeriodStr);
 
             imoq::CopyText(s1, (char*)s0);
 
             SetTimeStr(time, hour, min, sec);
-            sprintf(s0, "%s%s%s", bookPlayTime, time, bookTime);
+            imoq::FormatText(s0, "%s%s%s", bookPlayTime, time, bookTime);
             imoq::CopyText(s2, (char*)s0);
 
-            sprintf(s0, bookFmtStrIntStr, bookFriendly, charData[now].friendship, bookFriendly1);
+            imoq::FormatText(s0, bookFmtStrIntStr, bookFriendly, charData[now].friendship, bookFriendly1);
             imoq::CopyText(s3, (char*)s0);
 
             BookHelp50.str[1] = s1;
@@ -3377,7 +3377,7 @@ void BOOK::Disp06()
     else {
         msg[2]->SetColor(7);
     }
-    sprintf(s0, bookFmtInt5, num0);
+    imoq::FormatText(s0, bookFmtInt5, num0);
     imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[2], 1);
@@ -3395,7 +3395,7 @@ void BOOK::Disp06()
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-                sprintf(s0, bookFmtInt, num0);
+                imoq::FormatText(s0, bookFmtInt, num0);
                 imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 imoq::CopyText(help, bookCnt1);
@@ -3429,7 +3429,7 @@ void BOOK::Disp06()
     }
     msg[3]->Disp(bookBreakCnt);
 
-    sprintf(s0, bookFmtInt5, num1);
+    imoq::FormatText(s0, bookFmtInt5, num1);
     imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[4], 1);
@@ -3449,7 +3449,7 @@ void BOOK::Disp06()
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-                sprintf(s0, bookFmtInt, num1);
+                imoq::FormatText(s0, bookFmtInt, num1);
                 imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 imoq::CopyText(help, bookCnt1);
@@ -3483,7 +3483,7 @@ void BOOK::Disp06()
     }
     msg[5]->Disp(bookIdolCnt);
 
-    sprintf(s0, bookFmtInt5, num2);
+    imoq::FormatText(s0, bookFmtInt5, num2);
     imoq::CopyText(s1, (char*)s0);
 
     SetKanjiType(msg[6], 1);
@@ -3502,7 +3502,7 @@ void BOOK::Disp06()
     if (helpDisp) {
         if (sel == 2) {
             if (!countOver) {
-                sprintf(s0, bookFmtInt, num2);
+                imoq::FormatText(s0, bookFmtInt, num2);
                 imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 imoq::CopyText(help, bookCnt1);
@@ -3572,7 +3572,7 @@ void BOOK::Disp07()
     else {
         msg[2]->SetColor(7);
     }
-    sprintf(s0, bookFmtInt5, num);
+    imoq::FormatText(s0, bookFmtInt5, num);
     imoq::CopyText(s1, (char*)s0);
 
     msg[2]->SetDrawPos(x + 182, y + 20);
@@ -3585,7 +3585,7 @@ void BOOK::Disp07()
     if (helpDisp) {
         if (sel == 0) {
             if (!countOver) {
-                sprintf(s0, bookFmtInt, num);
+                imoq::FormatText(s0, bookFmtInt, num);
                 imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 imoq::CopyText(help, bookEncountMsg);
@@ -3621,7 +3621,7 @@ void BOOK::Disp07()
     }
     msg[3]->Disp(bookGranpa);
 
-    sprintf(s0, bookFmtInt5, num);
+    imoq::FormatText(s0, bookFmtInt5, num);
     imoq::CopyText(s1, (char*)s0);
 
     msg[4]->SetDrawPos(x + 182, y + 40);
@@ -3640,7 +3640,7 @@ void BOOK::Disp07()
     if (helpDisp) {
         if (sel == 1) {
             if (!countOver) {
-                sprintf(s0, bookFmtInt, num);
+                imoq::FormatText(s0, bookFmtInt, num);
                 imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 imoq::CopyText(help, bookEncountMsg);
@@ -3677,7 +3677,7 @@ void BOOK::Disp07()
     }
     msg[5]->Disp(bookSymbl);
 
-    sprintf(s0, bookFmtInt5, num);
+    imoq::FormatText(s0, bookFmtInt5, num);
     imoq::CopyText(s1, (char*)s0);
 
     msg[6]->SetDrawPos(x + 182, y + 80);
@@ -3696,7 +3696,7 @@ void BOOK::Disp07()
     if (helpDisp) {
         if (sel == 2) {
             if (!countOver) {
-                sprintf(s0, bookFmtInt, num);
+                imoq::FormatText(s0, bookFmtInt, num);
                 imoq::CopyText(s1, (char*)s0);
                 strcat(s1, bookCnt0);
                 imoq::CopyText(help, bookCnt1);
@@ -3850,7 +3850,7 @@ void BOOK::Disp08()
                 msg[i]->Disp(hiddenName);
             }
 
-            sprintf(s0, bookFmtInt5, num);
+            imoq::FormatText(s0, bookFmtInt5, num);
             imoq::CopyText(s1, (char*)s0);
             msg[i + 10]->SetDrawPos(x + 182, y);
             if (countOver) {
@@ -3917,7 +3917,7 @@ void BOOK::Disp08()
                 msg[i]->Disp(gimmickTbl[i + 22 + scrollInfo.pageTop].param.base.name);
             }
 
-            sprintf(s0, bookFmtInt5, num);
+            imoq::FormatText(s0, bookFmtInt5, num);
             imoq::CopyText(s1, (char*)s0);
             msg[i + scrollInfo.pageIndexNum]->SetColor(7);
             if (!num) {
@@ -3949,7 +3949,7 @@ void BOOK::Disp08()
         }
         msg[33]->Disp(puchiFoodTotal);
 
-        sprintf(s0, "%6d", foodTotal);
+        imoq::FormatText(s0, "%6d", foodTotal);
         imoq::CopyText(s1, (char*)s0);
         msg[34]->SetDrawPos(x + 146, y);
         if (!countOver) {
@@ -3967,7 +3967,7 @@ void BOOK::Disp08()
         if (helpDisp) {
             if (sel == 0) {
                 if (!countOver) {
-                    sprintf(s0, "%d%s%s", foodTotal, bookPuchiNum, bookCnt2);
+                    imoq::FormatText(s0, "%d%s%s", foodTotal, bookPuchiNum, bookCnt2);
                     imoq::CopyText(s1, (char*)s0);
 
                     imoq::CopyText(s0, s1);
@@ -3988,7 +3988,7 @@ void BOOK::Disp08()
                 }
             }
             else {
-                sprintf(s0, "%d%s", saveData->GetPucciFoodCount(now), bookPuchiFoodNum);
+                imoq::FormatText(s0, "%d%s", saveData->GetPucciFoodCount(now), bookPuchiFoodNum);
                 imoq::CopyText(s0, gimmickTbl[now + 22].param.base.name);
                 strcat(s0, bookPuchiFood);
                 BookHelp82.str[1] = s0;

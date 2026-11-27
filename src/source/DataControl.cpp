@@ -609,10 +609,10 @@ void Data_Control::WriteDataList()
             for (n = 0; n < std::ssize(StrDataList); n++) {
                 dec2sjis(n + 1, StrNo, 2, 2);
                 if (n == m_CurNo) {
-                    sprintf(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
+                    imoq::FormatText(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
                 }
                 else {
-                    sprintf(StrDataList[n], "%s%s", STR_DATA, StrNo);
+                    imoq::FormatText(StrDataList[n], "%s%s", STR_DATA, StrNo);
                 }
 
                 m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
@@ -656,7 +656,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
             dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
             dec2sjis(no + 1, NO, 2, 2);
 
-            sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
+            imoq::FormatText(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
 
             for (n = 0; n < 4; n++) {
                 m_KanjiPar[n].SetColor(6);
@@ -664,7 +664,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         }
         else if (infoState->parodyFlag) {
             dec2sjis(no + 1, NO, 2, 2);
-            sprintf(Str_Par, "%s%s\x81\x40\x81\x40%s", STR_DATA, NO, STR_PARODY);
+            imoq::FormatText(Str_Par, "%s%s\x81\x40\x81\x40%s", STR_DATA, NO, STR_PARODY);
 
             for (n = 0; n < 4; n++) {
                 m_KanjiPar[n].SetColor(18);
@@ -673,7 +673,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         else {
             dec2sjis(no + 1, NO, 2, 2);
 
-            sprintf(Str_Par, "%s%s", STR_DATA, NO);
+            imoq::FormatText(Str_Par, "%s%s", STR_DATA, NO);
 
             for (n = 0; n < 4; n++) {
                 m_KanjiPar[n].SetColor(7);
@@ -685,7 +685,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
         dec2sjis(no + 1, NO, 2, 2);
 
-        sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
+        imoq::FormatText(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
 
         for (n = 0; n < 4; n++) {
             m_KanjiPar[n].SetColor(6);
@@ -704,7 +704,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         imoq::CopyText(Str_LV, STR_LV);
         strcat(Str_LV, LV);
 
-        sprintf(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
+        imoq::FormatText(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
 
         m_KanjiPar[3].SetDrawPos(Par_X, Par_Y);
         m_KanjiPar[3].Disp(Str_Par, -1, 1.0f, 1.0f);

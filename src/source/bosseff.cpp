@@ -4663,10 +4663,10 @@ ccBossEffBrightMagicSquare::ccBossEffBrightMagicSquare(float* sp, float* dirc, f
     sceVu0CopyVector(m_cpos, sp);
     m_dirc[3] = 1.0f;
     if (type != 3) {
-        sprintf(cltChar, "CLT_x000c%d", type - 3);
+        imoq::FormatText(cltChar, "CLT_x000c%d", type - 3);
     }
     else {
-        sprintf(cltChar, "CLT_x000");
+        imoq::FormatText(cltChar, "CLT_x000");
     }
 
     ccscPtcl = ccStream::GetCCSAdrs("particle");
@@ -4840,7 +4840,7 @@ ccBossEffRockTower::ccBossEffRockTower(float* pos, int num)
     ccClumpChunk* cmpChunk;
     ccscPtcl = ccStream::GetCCSAdrs("particle");
 
-    sprintf(cmpName, "CMP_x101%c", typeName[1]);
+    imoq::FormatText(cmpName, "CMP_x101%c", typeName[1]);
     cmpChunk = static_cast<ccClumpChunk*>(ccscPtcl->GetChunkAdrsF(cmpName, 0));
 
     tbl = new TOWER_T[num];

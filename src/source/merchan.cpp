@@ -21,6 +21,7 @@
 #include "math.h"
 #include "stdio.h"
 #include <iterator>
+#include "imoq/text.h"
 
 static char* merchan1AnmTbl[3] = { "ANM_ctr1nut0", "ANM_ctr1act0", "ANM_ctr1act2" };
 static char* merchan2AnmTbl[3] = { "ANM_ctr2nut0", "ANM_ctr2act0", "ANM_ctr2act2" };
@@ -146,7 +147,7 @@ static ccEntryObj* setMerchant(int npcId)
     dmy = 0;
     if (npcId >= 0 && npcId < std::ssize(merchantMarker)) {
         char marker[16];
-        sprintf(marker, "DMY_merchant%d", merchantMarker[npcId]);
+        imoq::FormatText(marker, "DMY_merchant%d", merchantMarker[npcId]);
         dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(marker, 0);
     }
     // The event merchants stand at event markers.
