@@ -56,6 +56,7 @@ SAVE_EXT_ERRORS = {
     -9: 'extension event word or status lost',
     -10: 'extension table value lost',
     -11: 'key item count lost',
+    -12: 'trade count lost',
 }
 LOG_ALARMS = ('TLB Miss', 'truncated', 'Unhandled', 'ccHalt')
 

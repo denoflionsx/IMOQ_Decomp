@@ -29,6 +29,7 @@ enum SaveExtCheckError : int {
     kEventRecordLost = -9,
     kTableValueLost = -10,
     kKeyItemLost = -11,
+    kTradeCountLost = -12,
 };
 
 bool OpenCard(int slot)
@@ -71,6 +72,9 @@ int SaveExtCheck(int slot)
     const int keyItem = std::ssize(saveData->KeyItems()) - 1; // the last key item, past the retail table when there are more than 320
     const int keyCount = saveData->GetItemNum(0, 15, keyItem) + 2;
     saveData->AddItem(0, 15, keyItem, 2);
+    saveData->AddTradeCount(4, 25);  // party member past the retail slots
+    saveData->AddTradeCount(4, 25);
+    saveData->SetTradeCount(8, 300, 7); // NPC without a retail slot
 
     if (saveSys->WriteSlot() != 0x101C) {
         return kWriteFailed;
@@ -103,6 +107,9 @@ int SaveExtCheck(int slot)
     }
     if (ccEventWordValue(lateEvent) != ((static_cast<slong>(1) << 5) | imoq::kEventCompleteBit) || ccEventStatus(lateStatus) != 3) {
         return kEventRecordLost;
+    }
+    if (saveData->CheckTradeCount(4, 25) != 1 || saveData->CheckTradeCount(8, 300) != 7) {
+        return kTradeCountLost;
     }
     if (saveData->GetItemNum(0, 15, keyItem) != keyCount) {
         return kKeyItemLost;

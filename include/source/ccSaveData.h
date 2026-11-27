@@ -169,6 +169,8 @@ public:
     int CheckAreaBan(int field, int dungeon, int floor, int block);
     void SetAreaBan(int field, int dungeon, int floor, int block);
     void ClearAreaBan(int field, int dungeon, int floor, int block);
+    static constexpr int kMaxTradeCount = 99;
+    char* TradeCountSlot(int charType, int id);
     int CheckTradeCount(int charType, int id);
     void AddTradeCount(int charType, int id);
     void AddLvErosion(int n, float f);
