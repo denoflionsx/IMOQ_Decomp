@@ -34,7 +34,7 @@ PINE_PORT = 28011
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'command', 'arg', 'result', 'seq')
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
 CMD_SAVE_EXT_CHECK = 3
@@ -43,6 +43,8 @@ CMD_ENTER_WORLD = 5
 CMD_ENTER_DUNGEON = 6
 CMD_GOTO_ROOM = 7
 CMD_CHECK_FLOOR = 8
+CMD_GIVE_ITEM = 9
+CMD_OPEN_MENU = 10
 SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'log in', 6: 'The World'}
 SAVE_EXT_ERRORS = {
     -1: 'no save directory on the memory card',

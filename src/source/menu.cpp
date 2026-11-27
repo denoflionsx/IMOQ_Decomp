@@ -1,3 +1,4 @@
+#include "source/testhook.h"
 #include "source/menu.h"
 extern "C" const unsigned char menuSlashStr[8];
 extern const char anmXdhfram1[];
@@ -4393,6 +4394,11 @@ void ccThMenu(void* data)
     } while (!pl);
     for (;;) {
         tsmMenu->Breath(1);
+        ccTestHook.menuId = ccMenu->menu;
+        if (ccMenu->menu >= 0 && ccMenu->menu < std::ssize(menuList)) {
+            ccTestHook.menuSelect = menuList[ccMenu->menu].select;
+            ccTestHook.menuPage = menuList[ccMenu->menu].page;
+        }
 
         n = ccMenu->openReqNum;
         if (n >= 0) {
