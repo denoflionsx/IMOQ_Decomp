@@ -150,13 +150,6 @@ EVENTAREAB8::EVENTAREAB8()
 
     cc3d->SetFog(6000.0f, 20000.0f, 0.0f, 90.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
-
-    for (i = 0; i < std::ssize(modelArray); i++) {
-        modelArray[i] = 0;
-    }
-    for (i = 0; i < std::ssize(anmArray); i++) {
-        anmArray[i] = 0;
-    }
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
@@ -165,10 +158,10 @@ EVENTAREAB8::EVENTAREAB8()
     anmNum = 1;
 
     for (i = 0; i < modelNum; i++) {
-        modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLEB8[i]);
+        modelArray.push_back(new STATICMODEL(ccs, &EA_MODELTABLEB8[i]));
     }
     for (i = 0; i < anmNum; i++) {
-        anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLEB8[i], 1);
+        anmArray.push_back(new STATICOBJECT(ccs, &EA_OBJTABLEB8[i], 1));
     }
 
     if (game->field != 12) {
@@ -214,6 +207,8 @@ EVENTAREAB8::EVENTAREAB8()
 
     lightNum = 0;
 
+    lightList.clear();
+
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
@@ -223,13 +218,13 @@ EVENTAREAB8::EVENTAREAB8()
             dist = (ccDistantLight*)GetSubst(lgtAnm, eventareaB8Light[i].lightName);
             cc3d->lightGrp.AddGrp((ccLight*)dist);
             worldman->SetLightDirection(dist);
-            lightList[lightNum] = (ccLight*)dist;
+            lightList.push_back((ccLight*)dist);
             lightNum++;
             break;
         case 1:
             omni = (ccOmniLight*)GetSubst(lgtAnm, eventareaB8Light[i].lightName);
             cc3d->lightGrp.AddGrp((ccLight*)omni);
-            lightList[lightNum] = (ccLight*)omni;
+            lightList.push_back((ccLight*)omni);
             lightNum++;
             break;
         }

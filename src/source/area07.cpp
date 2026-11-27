@@ -65,13 +65,6 @@ EVENTAREA07::EVENTAREA07()
     for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = 0;
     }
-
-    for (i = 0; i < std::ssize(modelArray); i++) {
-        modelArray[i] = 0;
-    }
-    for (i = 0; i < std::ssize(anmArray); i++) {
-        anmArray[i] = 0;
-    }
     for (i = 0; i < 5; i++) {
         bg[i] = 0;
     }
@@ -83,6 +76,7 @@ EVENTAREA07::EVENTAREA07()
     pos[2] = 0.0f;
     dirc = 0;
     lightNum = 0;
+    lightList.clear();
     ChangeBlock(0);
 }
 
@@ -108,14 +102,17 @@ void EVENTAREA07::ChangeBlock(int block)
     ccDummyPosRotChunk* dmy;
     blk = block;
 
-    for (i = 0; i < std::ssize(modelArray); i++) {
-        delete modelArray[i];
-        modelArray[i] = 0;
+    for (STATICMODEL* model : modelArray) {
+
+        delete model;
+
     }
-    for (i = 0; i < std::ssize(anmArray); i++) {
-        delete anmArray[i];
-        anmArray[i] = 0;
+
+    modelArray.clear();
+    for (STATICOBJECT* object : anmArray) {
+        delete object;
     }
+    anmArray.clear();
     for (i = 0; i < 5; i++) {
         delete bg[i];
         bg[i] = 0;
@@ -142,13 +139,6 @@ void EVENTAREA07::ChangeBlock(int block)
         unsigned int fogcolor = r | (g << 8) | (b << 16);
         cc3d->SetFog(15000.0f, 35000.0f, 0.0f, 80.0f, fogcolor);
         ccSys->SetClearColor(fogcolor);
-
-        for (i = 0; i < std::ssize(modelArray); i++) {
-            modelArray[i] = 0;
-        }
-        for (i = 0; i < std::ssize(anmArray); i++) {
-            anmArray[i] = 0;
-        }
         for (i = 0; i < 5; i++) {
             bg[i] = 0;
         }
@@ -157,10 +147,10 @@ void EVENTAREA07::ChangeBlock(int block)
         anmNum = 2;
 
         for (i = 0; i < modelNum; i++) {
-            modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE07[i]);
+            modelArray.push_back(new STATICMODEL(ccs, &EA_MODELTABLE07[i]));
         }
         for (i = 0; i < anmNum; i++) {
-            anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE07[i]);
+            anmArray.push_back(new STATICOBJECT(ccs, &EA_OBJTABLE07[i]));
         }
 
         for (i = 0; i < sizeof(EA_BGNAME07) / sizeof(char*); i++) {
@@ -177,6 +167,8 @@ void EVENTAREA07::ChangeBlock(int block)
 
         lightNum = 0;
 
+        lightList.clear();
+
         lgtAnm->GetAmbient(amb);
         cc3d->SetAmbient(amb);
 
@@ -186,13 +178,13 @@ void EVENTAREA07::ChangeBlock(int block)
                 dist = (ccDistantLight*)lgtAnm->GetSubstAdrsF(eventarea07Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(dist);
                 worldman->SetLightDirection(dist);
-                lightList[lightNum] = dist;
+                lightList.push_back(dist);
                 lightNum++;
                 break;
             case 1:
                 omni = (ccOmniLight*)lgtAnm->GetSubstAdrsF(eventarea07Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(omni);
-                lightList[lightNum] = omni;
+                lightList.push_back(omni);
                 lightNum++;
                 break;
             }
@@ -229,13 +221,6 @@ void EVENTAREA07::ChangeBlock(int block)
         unsigned int fogcolor = r | (g << 8) | (b << 16);
 
         cc3d->SetFog(500.0f, 5000.0f, 0.0f, 80.0f, fogcolor);
-
-        for (i = 0; i < std::ssize(modelArray); i++) {
-            modelArray[i] = 0;
-        }
-        for (i = 0; i < std::ssize(anmArray); i++) {
-            anmArray[i] = 0;
-        }
         for (i = 0; i < 5; i++) {
             bg[i] = 0;
         }
@@ -244,7 +229,7 @@ void EVENTAREA07::ChangeBlock(int block)
         anmNum = 0;
 
         for (i = 0; i < modelNum; i++) {
-            modelArray[i] = new STATICMODEL(ccs, &EA_MODELTABLE0702[i]);
+            modelArray.push_back(new STATICMODEL(ccs, &EA_MODELTABLE0702[i]));
         }
 
         lgtAnm = new ccAnm;
@@ -256,6 +241,8 @@ void EVENTAREA07::ChangeBlock(int block)
 
         lightNum = 0;
 
+        lightList.clear();
+
         lgtAnm->GetAmbient(amb);
         cc3d->SetAmbient(amb);
 
@@ -265,13 +252,13 @@ void EVENTAREA07::ChangeBlock(int block)
                 dist = (ccDistantLight*)lgtAnm->GetSubstAdrsF(eventarea0702Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(dist);
                 worldman->SetLightDirection(dist);
-                lightList[lightNum] = dist;
+                lightList.push_back(dist);
                 lightNum++;
                 break;
             case 1:
                 omni = (ccOmniLight*)lgtAnm->GetSubstAdrsF(eventarea0702Light[i].lightName, 0);
                 cc3d->lightGrp.AddGrp(omni);
-                lightList[lightNum] = omni;
+                lightList.push_back(omni);
                 lightNum++;
                 break;
             }

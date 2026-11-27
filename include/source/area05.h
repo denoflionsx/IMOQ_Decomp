@@ -26,6 +26,5 @@ public:
     void DrawObj2();
     void DrawFloor();
 }; /* size 0x260 */
-static_assert(sizeof(EVENTAREA05) == 0x260);
 
 #endif

@@ -24,6 +24,5 @@ public:
     void DrawFloor(float* camPos);
     void DrawMap();
 }; /* size 0x224 */
-static_assert(sizeof(ROOTTOWN01) == 0x224);
 
 #endif

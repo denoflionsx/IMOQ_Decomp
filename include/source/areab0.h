@@ -27,6 +27,5 @@ public:
     void SetFloorSw(int sw);
     void NextStage();
 }; /* size 0x2c0 */
-static_assert(sizeof(EVENTAREAB0) == 0x2c0);
 
 #endif
