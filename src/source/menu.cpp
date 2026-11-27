@@ -20560,7 +20560,7 @@ void ccMenuCtrl::GtRandomMenu()
         [[fallthrough]];
     case 1:
         my = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 0 && worldman->GetWordParamPtr(i)) {
                 my++;
             }
@@ -20568,7 +20568,7 @@ void ccMenuCtrl::GtRandomMenu()
 
         ry = rand() % my;
         my = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 0 && worldman->GetWordParamPtr(i)) {
                 if (my == ry) {
                     temp[0] = i;
@@ -20580,7 +20580,7 @@ void ccMenuCtrl::GtRandomMenu()
         }
 
         my = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 1 && worldman->GetWordParamPtr(i)) {
                 my++;
             }
@@ -20588,7 +20588,7 @@ void ccMenuCtrl::GtRandomMenu()
 
         ry = rand() % my;
         my = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 1 && worldman->GetWordParamPtr(i)) {
                 if (my == ry) {
                     temp[1] = i;
@@ -20600,7 +20600,7 @@ void ccMenuCtrl::GtRandomMenu()
         }
 
         my = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 2 && worldman->GetWordParamPtr(i)) {
                 my++;
             }
@@ -20608,7 +20608,7 @@ void ccMenuCtrl::GtRandomMenu()
 
         ry = rand() % my;
         my = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 2 && worldman->GetWordParamPtr(i)) {
                 if (my == ry) {
                     temp[2] = i;
@@ -20804,7 +20804,7 @@ void ccMenuCtrl::GtNewMenu()
         ml->dy = temp[3];
         ml->my = 0;
         ml->select = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -20828,7 +20828,7 @@ void ccMenuCtrl::GtNewMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             my = 0;
-            for (i = 0; i < 480; i++) {
+            for (i = 0; i < imoq::kKeywordCount; i++) {
                 if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (my == ml->select) {
                         temp[ml->index] = i;
@@ -20862,7 +20862,7 @@ void ccMenuCtrl::GtNewMenu()
         ml->dy = temp[4];
         ml->my = 0;
         ml->select = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -20886,7 +20886,7 @@ void ccMenuCtrl::GtNewMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             my = 0;
-            for (i = 0; i < 480; i++) {
+            for (i = 0; i < imoq::kKeywordCount; i++) {
                 if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (my == ml->select) {
                         temp[ml->index] = i;
@@ -20919,7 +20919,7 @@ void ccMenuCtrl::GtNewMenu()
         ml->dy = temp[5];
         ml->my = 0;
         ml->select = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -20943,7 +20943,7 @@ void ccMenuCtrl::GtNewMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             my = 0;
-            for (i = 0; i < 480; i++) {
+            for (i = 0; i < imoq::kKeywordCount; i++) {
                 if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (my == ml->select) {
                         temp[ml->index] = i;
@@ -21208,7 +21208,7 @@ void ccMenuCtrl::GtNewMenuDisp()
         str[0] = 0;
         my = 0;
         dy = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && (wp = worldman->GetWordParamPtr(i)) != 0) {
                 if (ml->dy <= my) {
                     ccKanjiStrcat(str, wp->word, 16);
@@ -23566,7 +23566,7 @@ void ccMenuCtrl::GtNewMenuT()
         ml->y = 8;
         ml->dy = temp[3];
         ml->my = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i) && worldman->GetWordParamPart(i) == 0 && worldman->GetWordParamPtr(i)) {
                 ml->my++;
             }
@@ -23597,7 +23597,7 @@ void ccMenuCtrl::GtNewMenuT()
         ccMsg->SetDispPos(39.0f, 444.0f);
         ccEvVoiceRequest(2, 40);
         ml->my = 0;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -23620,7 +23620,7 @@ void ccMenuCtrl::GtNewMenuT()
                 ccEvVoiceStop();
                 ccSeOn(18);
                 my = 0;
-                for (i = 0; i < 480; i++) {
+                for (i = 0; i < imoq::kKeywordCount; i++) {
                     if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                         if (my == ml->select) {
                             temp[ml->index] = i;
@@ -23657,7 +23657,7 @@ void ccMenuCtrl::GtNewMenuT()
         ml->my = 0;
         ml->select = 0;
         reverseHead = 0xFE;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -23680,7 +23680,7 @@ void ccMenuCtrl::GtNewMenuT()
                 ccEvVoiceStop();
                 ccSeOn(18);
                 my = 0;
-                for (i = 0; i < 480; i++) {
+                for (i = 0; i < imoq::kKeywordCount; i++) {
                     if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                         if (my == ml->select) {
                             temp[ml->index] = i;
@@ -23717,7 +23717,7 @@ void ccMenuCtrl::GtNewMenuT()
         ml->my = 0;
         ml->select = 0;
         reverseHead = 0xFE;
-        for (i = 0; i < 480; i++) {
+        for (i = 0; i < imoq::kKeywordCount; i++) {
             if (CheckWord(saveData, i)) {
                 if (ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                     if (temp[ml->index] == i) {
@@ -23740,7 +23740,7 @@ void ccMenuCtrl::GtNewMenuT()
                 ccEvVoiceStop();
                 ccSeOn(18);
                 my = 0;
-                for (i = 0; i < 480; i++) {
+                for (i = 0; i < imoq::kKeywordCount; i++) {
                     if (CheckWord(saveData, i) && ml->index == worldman->GetWordParamPart(i) && worldman->GetWordParamPtr(i)) {
                         if (my == ml->select) {
                             temp[ml->index] = i;
