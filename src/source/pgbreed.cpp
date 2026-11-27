@@ -2520,6 +2520,7 @@ void ccPGuso::moveCam()
         ccSetDist(camView, pos[0], 0.1f);
         ccSetDist(&camView[1], pos[1], 0.1f);
         ccSetDist(&camView[2], 50.0f + pos[2], 0.1f);
+        [[fallthrough]];
     case 1:
         ccSetDist(camView, pos[0] - 10.0f, 0.1f);
         ccSetDist(&camView[1], pos[1], 0.1f);

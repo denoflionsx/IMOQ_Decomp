@@ -1565,6 +1565,7 @@ void ccEffect::Main()
     case 100:
     case 101:
         tex->scaleX = tex->scaleY = scale[0];
+        [[fallthrough]];
     case 92:
     case 93:
     case 94:
@@ -3793,10 +3794,12 @@ ccEffect* effHeal(ccChar* target, int level)
     return 0;
 }
 
+// Flare ring CLUTs: the base palette, then one per color 1..6.
+constexpr int flareRingClut = 0xBE;
+
 ccEffect* effFlareRing(float* pos, int col)
 {
     ccEffect* eff;
-    int clt;
 
     eff = effc->NewEffect(7, 0);
     if (eff) {
@@ -3804,28 +3807,7 @@ ccEffect* effFlareRing(float* pos, int col)
         sceVu0CopyVector(eff->pos, pos);
         if (col > 0 && col < 7) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-            switch (col) {
-            case 1:
-                clt = 0xBF;
-                break;
-            case 2:
-                clt = 0xC0;
-                break;
-            case 3:
-                clt = 0xC1;
-                break;
-            case 4:
-                clt = 0xC2;
-                break;
-            case 5:
-                clt = 0xC3;
-                break;
-            case 6:
-                clt = 0xC4;
-                break;
-            }
-
-            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(clt), (ccClutChunk*)ccParticleAdrs(0xBE));
+            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(flareRingClut + col), (ccClutChunk*)ccParticleAdrs(flareRingClut));
         }
     }
 
@@ -3835,7 +3817,6 @@ ccEffect* effFlareRing(float* pos, int col)
 ccEffect* effHugeFlareRing(float* pos, int col)
 {
     ccEffect* eff;
-    int clt;
 
     eff = effc->NewEffect(171, 0);
     if (eff) {
@@ -3843,28 +3824,7 @@ ccEffect* effHugeFlareRing(float* pos, int col)
         sceVu0CopyVector(eff->pos, pos);
         if (col > 0 && col < 7) {
             static_cast<ccClump*>(eff->effPtr)->Duplicate(0x3800);
-            switch (col) {
-            case 1:
-                clt = 0xBF;
-                break;
-            case 2:
-                clt = 0xC0;
-                break;
-            case 3:
-                clt = 0xC1;
-                break;
-            case 4:
-                clt = 0xC2;
-                break;
-            case 5:
-                clt = 0xC3;
-                break;
-            case 6:
-                clt = 0xC4;
-                break;
-            }
-
-            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(clt), (ccClutChunk*)ccParticleAdrs(0xBE));
+            static_cast<ccClump*>(eff->effPtr)->ChangeClut((ccClutChunk*)ccParticleAdrs(flareRingClut + col), (ccClutChunk*)ccParticleAdrs(flareRingClut));
         }
     }
 

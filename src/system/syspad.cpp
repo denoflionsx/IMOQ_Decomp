@@ -134,6 +134,7 @@ void ccPad::Ctrl()
     mode:
 
         connect = 0x10;
+        [[fallthrough]];
     case 0x10:
 
         if (scePadInfoMode(port, slot, 4, -1) == 0) {
@@ -141,6 +142,7 @@ void ccPad::Ctrl()
         }
         connect = 0x11;
         retry = 0;
+        [[fallthrough]];
     case 0x11:
 
         if (scePadSetMainMode(port, slot, 1, 3) == 1) {
@@ -164,6 +166,7 @@ void ccPad::Ctrl()
     pressMode:
 
         connect = 0x20;
+        [[fallthrough]];
     case 0x20:
 
         if (scePadInfoPressMode(port, slot) != 1) {
@@ -171,6 +174,7 @@ void ccPad::Ctrl()
         }
         connect = 0x21;
         retry = 0;
+        [[fallthrough]];
     case 0x21:
 
         press = 1;
@@ -198,6 +202,7 @@ void ccPad::Ctrl()
         actFlag = 0;
         retry = 0;
         connect = 0x30;
+        [[fallthrough]];
     case 0x30:
 
         if (status != 6) {
@@ -231,6 +236,7 @@ void ccPad::Ctrl()
 
         connect = 0x31;
         retry = 0;
+        [[fallthrough]];
     case 0x31:
 
         actData[0] = 0;
@@ -260,6 +266,7 @@ void ccPad::Ctrl()
     ready:
 
         connect = 0x40;
+        [[fallthrough]];
     case 0x40:
 
         switch (actFlag) {

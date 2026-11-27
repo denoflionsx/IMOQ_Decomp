@@ -1962,6 +1962,7 @@ void ccGimBoxRad::ctrl()
         param[0] = 0.0f;
         param[1] = 0.0f;
         param[2] = pos[2];
+        [[fallthrough]];
     case 1:
 
         rot[0] += 0.18f;
@@ -2025,6 +2026,7 @@ void ccEnemyWeaponRad::ctrl()
 
         actCnt = 0;
         actNum++;
+        [[fallthrough]];
     case 1:
 
         rot[0] += 0.24f;

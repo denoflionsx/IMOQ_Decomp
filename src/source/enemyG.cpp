@@ -261,6 +261,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
     case 138:
 
         goldFlag = 1;
+        [[fallthrough]];
     case 130:
 
         eneType = 1;
@@ -271,6 +272,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
     case 143:
 
         goldFlag = 1;
+        [[fallthrough]];
     case 139:
 
         eneType = 2;
@@ -281,6 +283,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
     case 150:
 
         goldFlag = 1;
+        [[fallthrough]];
     case 144:
     case 145:
     case 146:
@@ -293,6 +296,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
     case 157:
 
         goldFlag = 1;
+        [[fallthrough]];
     case 151:
     case 152:
     case 153:

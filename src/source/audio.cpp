@@ -442,6 +442,7 @@ void Audio_control::Strlist()
         if (PreviewCount == -1) {
             ListMove(listNO, MinMax, StrNumber);
         }
+        [[fallthrough]];
 
     case 5:
         SetLength(MinMax, StrNumber);

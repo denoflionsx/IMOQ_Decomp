@@ -3464,6 +3464,7 @@ static void Func_str0710(ccTscb* tscb)
             bs->flag = 0;
             bs->execTime = 0;
             bs->fadeTime = 0;
+            [[fallthrough]];
         case 465:
             sd->flag = 0;
             break;
@@ -4822,6 +4823,7 @@ void Func_str1270(ccTscb* tscb)
                 break;
             case 26:
                 bs->FadeIn(20);
+                [[fallthrough]];
             case 6:
             case 16:
                 bs->flag = 2;
@@ -5237,6 +5239,7 @@ void Func_str1610(ccTscb* tscb)
                 break;
             case 32:
                 ccs->drawEnv->SetFog(0.0f, 0.0f, 0.0f, 0.0f, 0);
+                [[fallthrough]];
             default:
                 Func_str9001sub(eventExNoteParam, ectrl, ccs);
                 break;

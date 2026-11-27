@@ -301,6 +301,7 @@ unsigned char ccGimFood::main()
 
             deg[2] = 0;
             deg[3] = 0;
+            [[fallthrough]];
         default:
 
             rollCnt = 0;

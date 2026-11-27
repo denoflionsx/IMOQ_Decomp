@@ -19,6 +19,8 @@
 
 #include "libvu0.h"
 #include "math.h"
+#include "stdio.h"
+#include <iterator>
 
 static char* merchan1AnmTbl[3] = { "ANM_ctr1nut0", "ANM_ctr1act0", "ANM_ctr1act2" };
 static char* merchan2AnmTbl[3] = { "ANM_ctr2nut0", "ANM_ctr2act0", "ANM_ctr2act2" };
@@ -106,6 +108,11 @@ void ccRegisterMerchant()
     }
 }
 
+// Town marker (DMY_merchantN) for each merchant NPC ID.
+static constexpr signed char merchantMarker[] = {
+    1, 4, 3, 2, 5, 1, 4, 3, 2, 5, 6, 1, 4, 3, 2, 5, 6, 1, 4, 3, 2, 5, 6, 1, 4, 3, 2, 5, 6,
+};
+
 static ccEntryObj* setMerchant(int npcId)
 {
     ccEntryParam ep;
@@ -136,48 +143,11 @@ static ccEntryObj* setMerchant(int npcId)
         ep.pos[i] = 0.0f;
         ep.dirc[i] = 0.0f;
     }
-    switch (npcId) {
-    case 0:
-    case 5:
-    case 11:
-    case 17:
-    case 23:
-        dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant1", 0);
-        break;
-    case 3:
-    case 8:
-    case 14:
-    case 20:
-    case 26:
-        dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant2", 0);
-        break;
-    case 2:
-    case 7:
-    case 13:
-    case 19:
-    case 25:
-        dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant3", 0);
-        break;
-    case 1:
-    case 6:
-    case 12:
-    case 18:
-    case 24:
-        dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant4", 0);
-        break;
-    case 4:
-    case 9:
-    case 15:
-    case 21:
-    case 27:
-        dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant5", 0);
-        break;
-    case 10:
-    case 16:
-    case 22:
-    case 28:
-        dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant6", 0);
-        break;
+    dmy = 0;
+    if (npcId >= 0 && npcId < std::ssize(merchantMarker)) {
+        char marker[16];
+        sprintf(marker, "DMY_merchant%d", merchantMarker[npcId]);
+        dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(marker, 0);
     }
     // The event merchants stand at event markers.
     if (npcId >= 0xAF) {
@@ -199,7 +169,7 @@ static ccEntryObj* setMerchant(int npcId)
             break;
         }
     }
-    if (npcId != 0x1D && npcId != 0x9E) {
+    if (dmy && npcId != 0x1D && npcId != 0x9E) {
         sceVu0CopyVector(ep.pos, dmy->pos);
         sceVu0CopyVector(ep.dirc, dmy->rot);
     }

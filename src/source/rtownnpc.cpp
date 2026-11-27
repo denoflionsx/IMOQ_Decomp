@@ -1709,6 +1709,7 @@ int ccRtownPC::eventMode()
 
                 anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[6], 0), 0);
                 evActProcess++;
+                [[fallthrough]];
             case 2:
 
                 ccSeOn(79);

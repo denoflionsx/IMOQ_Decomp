@@ -1161,6 +1161,7 @@ void ccBoss08_c::OnThinkTeraLaser()
         case 0:
             ccSeOnNote(61, 67);
             ccSeOnNote(246, 50);
+            [[fallthrough]];
         case 27:
         case 42:
         case 58:
@@ -2271,6 +2272,7 @@ void ccBoss08KillerEye::PreDrawAnm()
             anm->AnimateForward();
         }
         anm->SetMatrix_PosRotZYX(pos, dirc);
+        [[fallthrough]];
     default:
         ccBoss::PreDrawAnm();
         break;

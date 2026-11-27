@@ -2390,6 +2390,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
 
         tx1 = 0x11;
         tx2 = 0x90;
+        [[fallthrough]];
     case 0:
 
         gp1 = 0xC5;

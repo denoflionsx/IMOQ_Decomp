@@ -57,6 +57,7 @@ int Web_control::MainWebNews()
 
     case 2:
         HtmlDataSet();
+        [[fallthrough]];
 
     case 3:
         if (Webmode == 3) {
@@ -529,6 +530,7 @@ void Web_control::DrawPage()
     switch (PreMode) {
     case 0:
         SetWeb();
+        [[fallthrough]];
 
     case 1:
         if (ccSys->pad[0].push & saveData->assignPADcancel) {

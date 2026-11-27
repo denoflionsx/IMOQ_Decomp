@@ -496,6 +496,7 @@ void ccBoss02::Action()
             }
 
             ++actProccess;
+            [[fallthrough]];
         case 6:
 
             slv = (ccBoss02Slave*)slaveCtrl[0];
