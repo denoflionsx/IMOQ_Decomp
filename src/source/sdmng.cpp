@@ -827,9 +827,11 @@ int ccSaveSys::ReadSlot(int vol)
     if (fileNum < 0 || fileNum >= imoq::kSaveSlotCount || vol < 1 || vol > imoq::kUnifiedSaveVolume) {
         return 0x2018;
     }
-    // Earlier volumes saved only ccSaveData, and their checksum covers exactly that
+    // Infection saved only ccSaveData and its checksum covers exactly that; Mutation onward also
+    // save the ccSaveDataEx block and checksum both
     const bool unified = vol == imoq::kUnifiedSaveVolume;
-    const int size = unified ? SAVE_SLOT_BYTES : sizeof(ccSaveData);
+    const bool hasEx = vol > 1;
+    const int size = hasEx ? SAVE_SLOT_BYTES : sizeof(ccSaveData);
     ccSaveData* sd = static_cast<ccSaveData*>(ccMalloc(size));
     ccSaveExtension loaded;
     int ret = 0x2018;
@@ -838,13 +840,12 @@ int ccSaveSys::ReadSlot(int vol)
         SlotChecksum(sum0, sd, size);
         ret = 0x203F;
         if ((unified ? GetInfo(fileNum) : GetInfoPrev(fileNum))->sum == sum0) {
-            if (unified) {
-                *saveData = *sd;
-                *saveDataEx = *reinterpret_cast<ccSaveDataEx*>(sd + 1);
+            if (!unified) {
+                saveData->Init(1); // fields earlier volumes did not save
             }
-            else {
-                saveData->Init(1); // members 18-20 and other fields earlier volumes did not save
-                *saveData = *sd;
+            *saveData = *sd;
+            if (hasEx) {
+                *saveDataEx = *reinterpret_cast<ccSaveDataEx*>(sd + 1);
             }
             saveExt = loaded;
             ccSyncExtensionFromSave();
