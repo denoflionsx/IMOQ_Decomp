@@ -5,6 +5,7 @@
 #include "source/eventarea.h"
 #include "source/roottown.h"
 #include "source/world.h"
+#include "source/constants.h"
 
 class WORDPARAM;
 class ccBufferSampling;
@@ -221,7 +222,7 @@ public:
 }; /* size 0x8 */
 static_assert(sizeof(DUNGEON_INFO) == 0x8);
 
-extern DUNGEON_INFO dungeonData[11];
+extern DUNGEON_INFO dungeonData[imoq::kDungeonTypeCount];
 extern unsigned int seed;
 extern int randcnt;
 
