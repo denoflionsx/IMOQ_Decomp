@@ -9,9 +9,9 @@ class ccStream;
 class STATIC_MODEL_INFO {
 public:
     /* 0x00 */ int type;
-    /* 0x04 */ char* modelname;
+    /* 0x04 */ const char* modelname;
     /* 0x08 */ int postype;
-    /* 0x0C */ char* posname;
+    /* 0x0C */ const char* posname;
     /* 0x10 */ float clip;
 }; /* size 0x14 */
 static_assert(sizeof(STATIC_MODEL_INFO) == 0x14);
@@ -19,10 +19,10 @@ static_assert(sizeof(STATIC_MODEL_INFO) == 0x14);
 class STATIC_OBJ_INFO {
 public:
     /* 0x00 */ int type;
-    /* 0x04 */ char* clumpname;
-    /* 0x08 */ char* anmname;
+    /* 0x04 */ const char* clumpname;
+    /* 0x08 */ const char* anmname;
     /* 0x0C */ int postype;
-    /* 0x10 */ char* posname;
+    /* 0x10 */ const char* posname;
     /* 0x14 */ float clip;
 }; /* size 0x18 */
 static_assert(sizeof(STATIC_OBJ_INFO) == 0x18);
@@ -66,7 +66,7 @@ static_assert(sizeof(STATICOBJECT) == 0x40);
 class LIGHT_INFO {
 public:
     /* 0x00 */ int type;
-    /* 0x04 */ char* lightName;
+    /* 0x04 */ const char* lightName;
 }; /* size 0x8 */
 static_assert(sizeof(LIGHT_INFO) == 0x8);
 

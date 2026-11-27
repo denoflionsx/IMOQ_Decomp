@@ -319,7 +319,7 @@ void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump)
     ccStream* ccsc;
     ccMaterialChunk* mater;
     ccClutChunk* clut;
-    char* cp;
+    const char* cp;
 
     ccsc = ent->ccsc;
     cp = ent->clut;

@@ -1010,9 +1010,9 @@ ccBossEffIceMissile::ccBossEffIceMissile(sceVu0FVECTOR* vec, int ModelFlg, ccBos
     Effccsc = ccStream::GetCCSAdrs("particle");
     EffCmp = new ccClump(Effccsc, CMPSTR);
 
-    char* nameTbl[4] = { "OBJ_x048", "OBJ_x049", "OBJ_x050", "OBJ_x051" };
+    const char* nameTbl[4] = { "OBJ_x048", "OBJ_x049", "OBJ_x050", "OBJ_x051" };
 
-    char* cltTbl[4] = { "CLT_x048", "CLT_x049", "CLT_x050", "CLT_x051" };
+    const char* cltTbl[4] = { "CLT_x048", "CLT_x049", "CLT_x050", "CLT_x051" };
     char buff[32];
     ccClutChunk* clut;
     ccObj* obj;
@@ -2576,9 +2576,9 @@ ccBossEffMagicalBall::~ccBossEffMagicalBall()
 
 void ccBossEffMagicalBall::InitData(float ran, float* Setpos, ccBossBlur* pblur, ccBossEffMissileCB func)
 {
-    char* AnmStr = "ANM_ex31exp3";
-    char* PlaStr = "EFF_x007";
-    char* ClutStr = "CLT_x007c1";
+    const char* AnmStr = "ANM_ex31exp3";
+    const char* PlaStr = "EFF_x007";
+    const char* ClutStr = "CLT_x007c1";
     int n;
     EffCmp = 0;
     EffAnm = 0;
@@ -3517,7 +3517,7 @@ ccBossEffCinemaFade::ccBossEffCinemaFade(CinemaDataSet* Data)
 
 void ccBossEffCinemaFade::SetupSkillName(CINEMASKILLNAME_T* c)
 {
-    char* ccsName;
+    const char* ccsName;
     int field;
     if (!c) {
         return;
@@ -4222,7 +4222,7 @@ void ccBossEffMeteo2::Move()
 ccBossEffIceBreak::ccBossEffIceBreak(float* tPos, float scale)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-    char* cmpstr[4] = { "CMP_x201a", "CMP_x201b", "CMP_x201c", "CMP_x201d" };
+    const char* cmpstr[4] = { "CMP_x201a", "CMP_x201b", "CMP_x201c", "CMP_x201d" };
     ccParticleForceFieldParam* ff;
     sceVu0FVECTOR headPos;
     m_scale = scale;
@@ -4345,7 +4345,7 @@ ccBossEffThunder2::ccBossEffThunder2(float* pos, float scale, int type)
 
     co = m_connection;
 
-    char* cltStr[2] = { "CLT_x012", "CLT_x012c1" };
+    const char* cltStr[2] = { "CLT_x012", "CLT_x012c1" };
     ccClutChunk* clt = static_cast<ccClutChunk*>(ccscPtcl->GetChunkAdrsF(cltStr[type], 0));
     int i;
     for (i = 0; i < 10; i++) {
@@ -6070,7 +6070,7 @@ ccBossEffThunder3::ccBossEffThunder3(sceVu0FVECTOR* sp, sceVu0FVECTOR* ep, float
     ccClutChunk* clt;
     ccsc = ccStream::GetCCSAdrs("particle");
 
-    char* cltstr[2] = { "CLT_x012", "CLT_x012c1" };
+    const char* cltstr[2] = { "CLT_x012", "CLT_x012c1" };
 
     if (type < 0) {
         type = 0;
@@ -6240,7 +6240,7 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(sceVu0FVECTOR pos, float* gp, float* vp
     ccStream* ccscPtcl;
     ccEffChunk* eff;
     ccClutChunk* clt = nullptr;
-    char* cltStr;
+    const char* cltStr;
     n = gp[2];
     tbl = new ENERGY_T[n];
     memset(tbl, 0, sizeof(ENERGY_T) * n);
@@ -6276,7 +6276,7 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(sceVu0FVECTOR pos, float* gp, float* vp
     cltStr = 0;
 
     if (type >= 134 && type < 141) {
-        char* c[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
+        const char* c[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
 
         type -= 134;
 

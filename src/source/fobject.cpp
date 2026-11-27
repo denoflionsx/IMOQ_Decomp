@@ -96,7 +96,7 @@ FOBJECT::~FOBJECT()
     }
 }
 
-void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname)
+void FOBJECT::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, const char* name, const char* anmname)
 {
     float xpos, ypos;
 
@@ -177,7 +177,7 @@ FOBJECT2::~FOBJECT2()
     }
 }
 
-void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, char* name, char* anmname)
+void FOBJECT2::SetPosition2(int x, int y, int w, int h, FIELD* f, ccStream* ccs, const char* name, const char* anmname)
 {
     float xpos, ypos;
     int j;

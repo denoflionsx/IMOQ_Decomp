@@ -121,9 +121,9 @@ public:
     /* 0x04 */ int effType;
     /* 0x08 */ ccObj* objp;
     /* 0x0C */ ccStream* ccsc;
-    /* 0x10 */ char* objName;
-    /* 0x14 */ char* effName;
-    /* 0x18 */ char* cltName;
+    /* 0x10 */ const char* objName;
+    /* 0x14 */ const char* effName;
+    /* 0x18 */ const char* cltName;
 }; /* size 0x1c */
 static_assert(sizeof(ccEnemyBrInfo) == 0x1c);
 

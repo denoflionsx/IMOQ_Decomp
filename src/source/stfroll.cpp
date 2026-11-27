@@ -205,7 +205,7 @@ static int SR_BG_FADEOUT_TIME = 25;
 static int SR_ONLYBG_FADEIN_TIME = 60;
 static int SR_ONLYBG_FADEOUT_TIME = 96;
 static int SR_ONLYBG_FIX_TIME = 90;
-static char* SR_CCS_NAME;
+static const char* SR_CCS_NAME;
 
 static ccFileList stfRollFileList[4] = {
     { 3, "stfroll1" },
@@ -276,7 +276,7 @@ void ccThStaffRollDelete(void* data)
 
 void ccThStaffRoll(void* data)
 {
-    char* ccsNameTbl[4] = { "stfroll1", "stfroll2", "stfroll3", "stfroll4" };
+    const char* ccsNameTbl[4] = { "stfroll1", "stfroll2", "stfroll3", "stfroll4" };
     ccThStaffRollCtrl* sr;
     SR_CCS_NAME = ccsNameTbl[volumeNum - 1];
 
@@ -303,7 +303,7 @@ void ccThStaffRoll(void* data)
     }
 }
 
-static inline char* CcsName()
+static inline const char* CcsName()
 {
     return SR_CCS_NAME;
 }
@@ -423,7 +423,7 @@ void ccThStaffRollCtrl::ChangePage(int n)
 {
     int pn;
     ccSRDataGrp* grp;
-    char* bgName;
+    const char* bgName;
     m_scale = 0.0f;
     m_rot = 0.0f;
     m_abgr = 0xC0808080;

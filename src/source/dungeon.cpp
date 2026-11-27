@@ -68,7 +68,7 @@ static inline void SetCoordMatrix(ccCoord* c, float (*m)[4])
     c->matCalcSW = 1;
 }
 
-static inline ccAnmChunk* AnmChunkOf(ccStream* s, char* name)
+static inline ccAnmChunk* AnmChunkOf(ccStream* s, const char* name)
 {
     return (ccAnmChunk*)s->GetChunkAdrsF(name, 0);
 }
@@ -4281,7 +4281,7 @@ void DUNGEON::MakeRoom(int idx, FOOT* foot, ROOM_INFO* info, int num)
     ccSubstSearchResult result2;
     ccSubstSearchResult result3;
     ccSubstSearchResult result4;
-    char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
+    const char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
     char name[128];
 
@@ -4678,7 +4678,7 @@ void DUNGEON::MakeRoom(ROOMDATA* roomdata, ROOM_INFO* info, int num)
     float blocksize = 750.0f;
     ccSubstSearchResult result3;
 
-    char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
+    const char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
 
     if (roomdata->floor != level) {
@@ -5883,7 +5883,7 @@ void DUNGEON::SetClutList(char* add)
 {
     int i;
     int num;
-    char* clutlist;
+    const char* clutlist;
 
     char* clutlist0[52] = {
         "CLT_sd100c00", "CLT_sd100c01", "CLT_sd100c02", "CLT_sd100c03", "CLT_sd100f00", "CLT_sd100f01", "CLT_sd100f02", "CLT_sd100f03", "CLT_sd100f04",
@@ -5985,7 +5985,7 @@ void DUNGEON::SetClutList(char* add)
     }
 }
 
-static inline ccClutChunk* ClutChunkOf(ccStream* s, char* name)
+static inline ccClutChunk* ClutChunkOf(ccStream* s, const char* name)
 {
     return (ccClutChunk*)s->GetChunkAdrsF(name, 0);
 }
@@ -5999,10 +5999,10 @@ void DUNGEON::ChangeClut(ccEff* eff, char* add)
     int num;
     ccClutChunk* clutA;
     ccClutChunk* clutB;
-    char* clutlist;
-    char* clutlist0[1] = { "CLT_sd100o11" };
+    const char* clutlist;
+    const char* clutlist0[1] = { "CLT_sd100o11" };
 
-    char* clutlist1[1] = { "CLT_sd200o19" };
+    const char* clutlist1[1] = { "CLT_sd200o19" };
     char clutname[128];
 
     switch (type) {
@@ -6114,7 +6114,7 @@ void DUNGEON::SetRoom(int lvl, int idx)
     sceVu0FVECTOR p;
     sceVu0FVECTOR rot;
     sceVu0FVECTOR rpos;
-    char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
+    const char* symroom[10] = { "ANM_sd1m0n90", "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd1m0n90",
                           "ANM_sd2m0n90", "ANM_sd3m0n90", "ANM_sd5m0n90", "ANM_sd4m0n80", "ANM_sd4m0n80" };
     float blocksize = 750.0f;
 
@@ -6474,9 +6474,9 @@ void DUNGEON::SetAnmObject(int lvl, int idx)
     ccSubstSearchResult result;
     ccCoord* coord;
 
-    char* serachName[4] = { "OBJ_0pag0_*", "OBJ_0pac0_*", "OBJ_0par0_*", "OBJ_0pab0_*" };
+    const char* serachName[4] = { "OBJ_0pag0_*", "OBJ_0pac0_*", "OBJ_0par0_*", "OBJ_0pab0_*" };
 
-    char* anmName[4] = { "ANM_sd1ag0_a", "ANM_sd2ag0_a", "ANM_sd3ag0_a", "ANM_sd5ag0_a" };
+    const char* anmName[4] = { "ANM_sd1ag0_a", "ANM_sd2ag0_a", "ANM_sd3ag0_a", "ANM_sd5ag0_a" };
 
     if (type >= 4) {
         return;
@@ -6534,10 +6534,10 @@ void DUNGEON::SetWater(int lvl, int idx)
     sceVu0FMATRIX mat;
     ccObj* obj;
 
-    char* waterAnmName[10] = { "ANM_sd1af0_a", "ANM_sd2af0_a", "ANM_sd3af0_a", "ANM_sd5af0_a", "ANM_sd1af0_a",
+    const char* waterAnmName[10] = { "ANM_sd1af0_a", "ANM_sd2af0_a", "ANM_sd3af0_a", "ANM_sd5af0_a", "ANM_sd1af0_a",
                                "ANM_sd2af0_a", "ANM_sd3af0_a", "ANM_sd5af0_a", "ANM_sd4af0_a", "ANM_sd4af0_a" };
 
-    char* waterObjName[10] = { "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_",
+    const char* waterObjName[10] = { "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_",
                                "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_", "OBJ_f_8s40_" };
     sceVu0FVECTOR firePos;
 
@@ -6988,7 +6988,7 @@ void DUNGEON::SetDoor(int lvl, int idx)
     sceVu0FVECTOR rot;
     sceVu0FMATRIX m;
     unsigned char flag;
-    char* doorname[1] = { "OBJ_0pae0_*" };
+    const char* doorname[1] = { "OBJ_0pae0_*" };
     EDITDUNGEON* now;
     sceVu0FVECTOR nxtRoomPos;
     sceVu0FVECTOR doorPos[4];
@@ -7202,7 +7202,7 @@ void DUNGEON::OpenDoor(int lvl, int idx)
     sceVu0FVECTOR p;
     sceVu0FVECTOR rot;
     sceVu0FMATRIX m;
-    char* doorname[1] = { "OBJ_0pae0_*" };
+    const char* doorname[1] = { "OBJ_0pae0_*" };
     EDITDUNGEON* now;
 
     lockNum = 0;
@@ -7315,7 +7315,7 @@ void DUNGEON::CloseDoor(int lvl, int idx)
     sceVu0FVECTOR rot;
     sceVu0FMATRIX m;
 
-    char* doorname[1] = { "OBJ_0pae0_*" };
+    const char* doorname[1] = { "OBJ_0pae0_*" };
 
     lockNum = 0;
     lockOff = 0;

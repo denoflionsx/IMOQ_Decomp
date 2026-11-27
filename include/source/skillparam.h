@@ -6,7 +6,7 @@
 class ccSkillParam {
 public:
     /* 0x00 */ const char* name;
-    /* 0x04 */ char* filename;
+    /* 0x04 */ const char* filename;
     /* 0x08 */ signed short atk;
     /* 0x0A */ signed short hit;
     /* 0x0C */ ccAttribute attribute;

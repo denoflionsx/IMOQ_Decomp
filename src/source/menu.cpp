@@ -682,7 +682,7 @@ static inline int CanCall(ccSaveData* s, int id)
     return s->partyMemberCall & (1 << id);
 }
 
-static inline char* TitleOf(ccMenuList* ml)
+static inline const char* TitleOf(ccMenuList* ml)
 {
     return ml->element->strT;
 }

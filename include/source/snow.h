@@ -52,7 +52,7 @@ public:
 
     LENSFLARE(ccStream* ccs);
     ~LENSFLARE();
-    void Draw(ccStream* flare, char* target, int flag);
+    void Draw(ccStream* flare, const char* target, int flag);
 }; /* size 0x18 */
 static_assert(sizeof(LENSFLARE) == 0x18);
 

@@ -549,9 +549,9 @@ ccMailData* MailList_control::MailList()
 
 void MailList_control::SetMailData(ccMailData* mail)
 {
-    char* token;
+    const char* token;
     int n;
-    sentence = new char*[mail->line];
+    sentence = new const char*[mail->line];
     kMail = new ccKanji[mail->line + 2];
     token = mail->sentence;
 
@@ -578,9 +578,9 @@ void MailList_control::SetMailData(ccMailData* mail)
 
 void MailList_control::SetMailData(ccReMailData* mail)
 {
-    char* token;
+    const char* token;
     int n;
-    ResSentence = new char*[mail->line];
+    ResSentence = new const char*[mail->line];
     ResSen = new ccKanji[mail->line + 2];
     token = mail->sentence;
 
