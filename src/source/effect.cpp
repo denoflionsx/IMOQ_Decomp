@@ -1184,7 +1184,6 @@ void ccEffect::Main()
         int WAIT = 27;
         int fadeInTime = 6;
         int fadeOutTime = 55;
-        float t;
         sceVu0FVECTOR pp;
         sceVu0FMATRIX mm;
         int atr = 0;
@@ -1335,7 +1334,6 @@ void ccEffect::Main()
         int fadeOutTime = 10;
         float sxy_lim;
         float sz_lim;
-        float t;
 
         sxy_lim = SXY_S + (level * (SXY_E - SXY_S)) / 5.0f;
         sz_lim = SZ_S + (level * (SZ_E - SZ_S)) / 5.0f;
@@ -1391,7 +1389,6 @@ void ccEffect::Main()
         float SXY_S[2] = { 1.0f, 1.0f };
         float SXY_E[2] = { 3.0f, 2.0f };
         float SZ_S[2] = { 1.0f, 1.0f };
-        float SZ_M[2] = { 4.5f, 6.8f };
         float SZ_E[2] = { 5.3f, 8.9f };
         int fadeInTime = 5;
         int fadeOutTime = 5;
@@ -1673,7 +1670,6 @@ void ccEffect::Main()
     }
     case 130: {
         float SZ_S = 1.0f;
-        float SZ_E = 10.0f;
         float SZ_M = 2.3f;
         float SXY_S = 0.2f;
         float SXY_M = 1.2f;
@@ -1921,7 +1917,6 @@ void ccEffect::Main()
         int startTime = 15;
         int animTime = startTime + 5;
         // Unused
-        int countTime = animTime + 10;
 
         if (cnt < startTime) {
             tex->scaleX = tex->scaleY = (2.0f * (16.0f * (startTime - cnt))) / startTime;
@@ -3156,7 +3151,6 @@ void ccEffect::Main()
             float dd;
             sceVu0FVECTOR sp;
             int* sw = (int*)temp[0].i;
-            int maxFragmentTbl[4] = { 6, 8, 10, 12 };
 
             if (ccCheckTarget(targetPtr)) {
                 sceVu0SubVector(sp, posT, pos);
@@ -3181,7 +3175,6 @@ void ccEffect::Main()
         int maxTbl[4] = { 8, 16, 24, 32 };
         float rr;
         float c;
-        int td;
         int a;
         int b;
 
@@ -3199,7 +3192,6 @@ void ccEffect::Main()
             b -= a;
             while (b != 0) {
                 rr = 15.0f * cnt;
-                td = 0.033f * rr;
                 rr += 100.0f;
                 if (ccCheckTarget(targetPtr)) {
                     effSkillChargeObj(targetPtr, posT, rr, param, (int*)&temp[0], cnt >> 1);
@@ -3377,8 +3369,6 @@ void ccEffect::Main()
     case -26: {
         ccEffect* ep;
         // Unused
-        int fadeInTime = 8;
-        int fadeOutTime = 10;
         int startTime = 0;
         int animTime = startTime + 20;
         int countTime = animTime + 10;
@@ -7700,9 +7690,6 @@ void ccEffect::MainStr()
     ccClump* clump = 0;
 
     // Unused
-    float NO_DISP_FC = 7000.0f;
-    float RANGE_T = 2000.0f;
-    float DISP_FC = 5000.0f;
 
     if (id >= 0) {
         switch (effectStrTbl[id].type) {

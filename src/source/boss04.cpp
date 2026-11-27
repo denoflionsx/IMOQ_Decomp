@@ -490,7 +490,6 @@ int ccBoss04::ExecPatternIndex(int* patTbl, int index)
     int _index;
     int pattern;
     int af;
-    short an;
     ccChar* target;
     int id;
     _index = index;
@@ -1135,7 +1134,6 @@ void ccBoss04::OnThinkExecPrediction()
 
 int ccBoss04::OnMeteoSworm()
 {
-    float t;
     int effId;
     sceVu0FVECTOR sp;
     sceVu0FVECTOR ep;

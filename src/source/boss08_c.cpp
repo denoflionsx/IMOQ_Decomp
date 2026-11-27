@@ -511,8 +511,6 @@ int ccBoss08_c::ExecPatternIndex(int* _patTbl, int _index)
 {
     int index;
     int pattern;
-    int af;
-    short an;
     int slave;
     ccBoss08KillerEye* eye;
     int i;
@@ -533,7 +531,6 @@ retry:
 
     OffPauseSlave();
     // Otherwise unused
-    af = 1;
     switch (pattern) {
     case 18:
 
@@ -1484,7 +1481,6 @@ void ccBoss08_c::OnThinkLaser()
         }
         break;
     case 4: {
-        ccBossBlur* blur;
         int tpNum;
         ccChar* tpCharTbl[16];
         sceVu0FVECTOR sp;
@@ -1722,7 +1718,6 @@ void ccBoss08_c::SetupSlave()
 void ccBoss08_c::EntryKiller(int n)
 {
     ccBoss08KillerEye* eye;
-    int alivedNum;
     int i;
     eye = m_killerEyeTbl;
 
@@ -2369,11 +2364,8 @@ int ccBoss08KillerEye::ExecPatternIndex(int* _patTbl, int _index)
 {
     int index;
     int pattern;
-    int af;
-    short an;
     index = _index;
     pattern = _patTbl[index++];
-    af = 1;
 
     moveSpd = 0.0f;
     ClearVector(moveVector);

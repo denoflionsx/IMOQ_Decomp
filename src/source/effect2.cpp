@@ -469,7 +469,6 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         break;
     }
     case 8: {
-        float st[4] = { 1.0f, 1.0f, 3.0f, 4.0f };
         for (int i = 0; i < m_elmNum; i++) {
             m_elements[i].elm = new ccIceElement(abs(ccRand() & 3) + 4);
             m_elements[i].elm->SetScale(4.0f);
@@ -540,7 +539,6 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         sceVu0FMATRIX mat;
 
         // Unused
-        float drad = 6.2831855f / m_elmNum;
         float rad = 0.0f;
         float tan;
         float targetDirc;
@@ -637,7 +635,6 @@ void ccFallElement::Main()
     sceVu0FVECTOR speed;
 
     // Unused
-    float velocity = m_velocity;
 
     switch (m_proccess) {
     case 0:
@@ -1205,7 +1202,6 @@ void ccConvergenceElement::Main()
         break;
     }
     case 4: {
-        int allCrash;
         int allClash = 1;
 
         switch (m_proccess) {
@@ -1623,7 +1619,6 @@ void ccSummonsSystemElement::Main()
 {
     ccMagicCircleElement* eff = m_effCircle;
     int fadeEnd;
-    int scaleEnd;
     int st;
     if (eff) {
         fadeEnd = 0;
@@ -1643,7 +1638,6 @@ void ccSummonsSystemElement::Main()
         }
 
         if (eff->m_status[1]) {
-            scaleEnd = 1;
         }
 
         if (fadeEnd) {
@@ -1667,8 +1661,6 @@ void ccSummonsSystemElement::Main()
 // Starts on the floor below the target, if any
 ccDarkUpheavalMngrElement::ccDarkUpheavalMngrElement(ccSkill* skillPtr, int level)
 {
-    int attr;
-    ccEffectElement* elm;
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
     sceVu0FVECTOR ep;
@@ -1747,7 +1739,6 @@ ccEffectElement* ccDarkUpheavalMngrElement::_Entry(int s)
     ccEffectElement* elm;
     float d, r;
     sceVu0FVECTOR pp, rr;
-    int sc;
     short pillarDegTbl[16] = { 0, -0x8000, 0x4000, -0x4000, 0x6000, -0x2000, 0x2000, -0x6000, -0x4000, 0x4000, 0, -0x8000, 0x2000, -0x6000, 0x6000, -0x2000 };
 
     elm = new ccDarkHandElement;
@@ -2234,7 +2225,6 @@ void ccTreeUpheavalMngrElement::Main()
 void ccTreeUpheavalMngrElement::_Level3()
 {
     // Unused
-    int level = m_level;
 
     int count = m_count++;
     int s;
@@ -2295,9 +2285,6 @@ void ccTreeUpheavalMngrElement::_Level4()
     sceVu0FVECTOR dirc;
     float t;
     int cnt; // Unused
-    int LIFTUP = 14;
-    int STOP = 17;
-    int WAIT = 27;
     sceVu0CopyVector(pos, animate->m_pos);
     sceVu0CopyVector(dirc, animate->m_dirc);
     sceVu0CopyVector(scale, animate->m_scale);
@@ -2357,7 +2344,6 @@ void ccTreeUpheavalMngrElement::_Level4()
     }
     case 1: {
         // Unused
-        int level = m_level;
 
         int count = m_count++;
         int s;
@@ -2530,7 +2516,6 @@ void ccSoilUpheavalMngrElement::Main()
 void ccSoilUpheavalMngrElement::_Level3()
 {
     // Unused
-    int level = m_level;
 
     int count = m_count++;
     int s;
@@ -2930,7 +2915,6 @@ void ccWaterSummonsElement::Level4()
 ccThunderSummonsElement::ccThunderSummonsElement(ccSkill* skillPtr, int level)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-    int levelCount[4] = { 1, 2, 8, 16 };
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
     sceVu0FVECTOR sp;
@@ -3039,7 +3023,6 @@ void ccThunderSummonsElement::_Init()
     sceVu0FVECTOR epP;
     sceVu0FMATRIX mat;
     // Unused
-    float rot = 0.0f;
     memset(m_smallThunderTbl, 0, sizeof(m_smallThunderTbl));
 
     thunder = m_thunderTbl;
@@ -3488,7 +3471,6 @@ void ccDarkSummonsElement::Main()
         BALL_T* tbl = m_ballTbl;
         float Btime;
         ccLightBallElement* elm;
-        int deleteNum;
         int count = m_count++;
         sceVu0FVECTOR nposP;
 
@@ -3781,7 +3763,6 @@ void ccSoilSummonsElement::Main()
     sceVu0FVECTOR epP;
     sceVu0FMATRIX mat;
     // fadeEnd and scaleEnd are unused
-    int fadeEnd = 1;
     int scaleEnd;
     int allEnd = scaleEnd = 1;
     int i;
@@ -5065,7 +5046,6 @@ ccThunderElement::ccThunderElement()
     ccStream* ccscPtcl = ccStream::GetCCSAdrs("particle");
 
     // Unused
-    CONNECTION_T* co = m_connection;
 
     m_bow = new ccClump(ccscPtcl, "CMP_x012");
     m_bow->SetFogSw(0);
@@ -5447,7 +5427,6 @@ void ccRingElement::SetModel(int Mode)
 
 ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
 {
-    int ClutFlg;
     ccClutChunk* tempChunk;
     ccClutChunk* old;
     EnyFlg = 0;
@@ -6503,7 +6482,6 @@ void effThunderShock(float* pos, int type)
 {
     sceVu0FVECTOR spd;
     sceVu0FVECTOR dirc;
-    int ringTex;
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
     ccParticleGenerator* gp;

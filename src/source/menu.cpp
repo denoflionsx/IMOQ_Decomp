@@ -6246,9 +6246,7 @@ void ccMenuCtrl::SkillMenuDisp()
         cmnd = plw.pw;
     }
 
-    int n0;
     int n1;
-    int x;
     int df;
     short sl[20];
     int kn;
@@ -6672,9 +6670,7 @@ void ccMenuCtrl::ItemMenuDisp()
         }
     }
 
-    int n0;
     int n1;
-    int x;
     int df;
     int kn;
     int ski;
@@ -7212,9 +7208,7 @@ void ccMenuCtrl::ImportantItemMenu()
 void ccMenuCtrl::ImportantItemMenuDisp()
 {
     ccMenuList* ml;
-    int n0;
     int n1;
-    int x;
     int kn;
     int ski;
     char str[177];
@@ -7593,7 +7587,6 @@ void ccMenuCtrl::TargetMenu()
 {
     ccMenuList* ml;
     ccMenuList* mlPrev;
-    int i;
     int sid;
     ccChar* cmnd;
     int tt;
@@ -7753,7 +7746,6 @@ void ccMenuCtrl::TargetMenu()
             if ((spm && (spm->type & 0x6000)) || sid == 3 || sid == 5) {
                 ccChar* cmndt;
                 sceVu0FVECTOR pos0;
-                int i;
 
                 cmndt = (spm->type & 0x2000) ? plw.pw : cmndTarget;
 
@@ -7768,7 +7760,6 @@ void ccMenuCtrl::TargetMenu()
                     cmnd = cmndObjRoot;
                 }
 
-                i = 0;
                 while (cmnd) {
                     if (cmnd != cmndTarget && cmnd->condition.dead == 0) {
                         if (sid == 3 || sid == 5) {
@@ -7852,8 +7843,6 @@ void ccMenuCtrl::TargetMenu()
 
         switch (ml->prev) {
         case 4: {
-            int i;
-
             if ((sid == 2 || sid == 3 || sid == 4 || sid == 5)) {
                 int sp;
 
@@ -10446,7 +10435,6 @@ static void ccEquipChangeMenuSub(int spcNum, ccCondition* con, ccCharParamElemen
 
     short* sl = saveData->GetSkillList(spcNum);
     short sln[20];
-    int ix;
     int i;
     int sn;
     for (i = 0; i < 20; i++) {
@@ -13381,14 +13369,11 @@ void ccMenuCtrl::BreederMenu()
 void ccMenuCtrl::GetItemMenu()
 {
     ccMenuList* ml;
-    ccMenuList* mlPrev;
-    ccItemList* il;
     char str[2][51];
     char* imp;
     int num;
 
     ml = &menuList[menu]; // Unused
-    mlPrev = &menuList[ml->prev];
 
     switch (proccess) {
     case 0:
@@ -15147,10 +15132,8 @@ void ccMenuCtrl::FountainMenuDisp2()
     char str[177];
     int i;
     ccItemList* il;
-    ccItemList* il0;
     int my;
     int dy;
-    int x;
     int y;
 
     ml = &menuList[menu];
@@ -15568,11 +15551,10 @@ void ccMenuCtrl::InuMenuDisp()
 {
     ccMenuList* ml;
     int i;
-    int x, y;
+    int y;
     GROWTH_PARAM* g;
     // Unused
     ml = &menuList[menu];
-    x = ml->x * 14 + 87;
     y = (ml->select - ml->dy) * 20 + 112;
     menuWindow->SetPos(336.0f, 36.0f);
     menuWindow->DispSquare(9, 6, "STATUS");
@@ -16619,7 +16601,6 @@ void ccMenuCtrl::TradeSubMenu()
     }
     else {
         ccCharBaseParam* base;
-        int id;
 
         base = BaseOf(cmndTargetPrev);
         if (base->type & 4) {
@@ -17283,7 +17264,6 @@ void ccMenuCtrl::TradeSubMenu()
 // Deal rating: 0..4 marks from prices, trade rates and friendship
 void ccMenuCtrl::TradeMenuDisp()
 {
-    ccMenuList* ml;
     ccItemList* il;
     char str[177];
     int i;
@@ -17298,7 +17278,6 @@ void ccMenuCtrl::TradeMenuDisp()
     ccItemList* tsil = nullptr;
 
     // Unused
-    ml = &menuList[menu];
     font->SetType(1);
     font->ctrl |= 0x10;
     font->SetColor(7);
@@ -17321,7 +17300,6 @@ void ccMenuCtrl::TradeMenuDisp()
     if (cmndTargetPrev) {
         {
             ccCharBaseParam* base;
-            int id;
 
             base = cmndTargetPrev->base;
             if (base->type & 4) {
@@ -20276,9 +20254,7 @@ void ccMenuCtrl::ItemDrawMenuDisp()
         }
     }
 
-    int n0;
     int n1;
-    int x;
     int df;
     ccItemList itlist[99];
     int kn;
@@ -22834,7 +22810,6 @@ int ccHackMenu::Select()
     int ret;
     EVENTAREA_INFO* info;
     int num0;
-    int num1;
 
     ret = 0;
     if (!eventMng->CheckOperate(15, 0)) {
@@ -23146,9 +23121,6 @@ static void ccThGtHackMenu(ccTscb* tscb)
 // Button legend only
 void ccMenuCtrl::GtHackMenuDisp()
 {
-    float x;
-    float y;
-
     menuKanji->kt = 0;
     menuKanji->Extract(gtHackStr);
     menuKanji->SetClm(12, 0, 0, 1);
@@ -23983,7 +23955,6 @@ void ccMenuCtrl::TargetMenuT()
 {
     ccChar* cmndList[std::size(ccPartyManager.memberChar)];
     ccMenuList* ml;
-    ccMenuList* mlPrev;
     char str[177];
     ccChar* cmnd;
     ccEvMsgData* em;
@@ -23991,7 +23962,6 @@ void ccMenuCtrl::TargetMenuT()
 
     ml = &menuList[menu];
     // Unused
-    mlPrev = &menuList[ml->prev];
     str[0] = 0;
     if (saveData->parodyFlag) {
         em = evMsgTblM1p[3];
@@ -25499,7 +25469,6 @@ void ccMenuCtrl::RegistMenu()
 void ccMenuCtrl::RegistMenuDisp()
 {
     ccMenuList* ml;
-    int x;
     int n1;
     char str[177];
     int kn;

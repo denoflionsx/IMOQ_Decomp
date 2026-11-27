@@ -348,7 +348,6 @@ int Data_Control::Data_Select()
 
 void Data_Control::LoadData()
 {
-    unsigned char LV[10] = "";
     int pn;
 
     m_Mask |= 0x10;

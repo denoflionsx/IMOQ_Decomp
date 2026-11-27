@@ -329,7 +329,6 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
     ccSkill* sp;
     ccSkill* np;
     int sf;
-    int ii;
     char name[20];
     int atr;
     int adef;
@@ -2710,7 +2709,6 @@ void ccSkill::FallSystem()
     int TC1;
     int LAG;
     int TC2;
-    int TC3;
     sceVu0FVECTOR p;
     int n;
     float f;
@@ -2721,7 +2719,6 @@ void ccSkill::FallSystem()
     TC1 = 20; // Unused
     LAG = 1;
     TC2 = TC1 + LAG;
-    TC3 = TC2 + LAG;
     if (count == 0) {
         if (ccCheckTarget(target)) {
             effMagicAttackSign(target, param->type & 0xFC);
@@ -3038,7 +3035,6 @@ void ccSkill::UpheavalSystem()
     int DAMAGE_DELAY = 14;
     int s = 0;
     int s1 = 0;
-    int sc;
 
     if (count == 0) {
         if (target && ccCheckTarget(target)) {

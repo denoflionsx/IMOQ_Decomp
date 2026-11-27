@@ -647,7 +647,6 @@ void Desktop_control::DrawBack()
     int view2;
     int f;
     int n;
-    ccKanji* temp;
 
     SetView(Back->cam);
     ScrBack->Draw();

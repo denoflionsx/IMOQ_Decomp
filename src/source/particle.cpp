@@ -217,7 +217,6 @@ void ccThParticle(void* data)
 {
     ccTscb* tsm = (ccTscb*)data;
     ccParticleCtrl* pcp;
-    int num;
     int strFlag;
     strFlag = tsm->GetParamValue(0);
 
@@ -1981,9 +1980,6 @@ void ccParticle::MainStr()
     ccEff* tex = 0;
     ccClump* clump = 0;
     ccAnm* anm = 0;
-    float NO_DISP_FC = 7000.0f;
-    float RANGE_T = 2000.0f;
-    float DISP_FC = 5000.0f;
     int i;
 
     if (strEffectStopFlag && strFlag) {
@@ -2368,18 +2364,12 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     int i;
     int tx1;
     int tx2;
-    int tx3;
-    int tx4;
     int gp1;
     int gp2;
     ccParticleGenerator* gp;
     sceVu0FVECTOR pos;
     float head;
     ccParticleEffectParam* ep;
-    ccParticleForceFieldParam* ffp0;
-    ccParticleForceFieldParam* ffp1;
-    ccParticleForceFieldParam* ffp2;
-    ccParticleForceFieldParam* ffp3;
     tx2 = tx1 = -1;
 
     now = num;

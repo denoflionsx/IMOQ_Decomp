@@ -389,8 +389,6 @@ void ccBoss05::TransPosB2W(float* o, float* i)
 
 void ccBoss05::PreDrawAnm()
 {
-    int act;
-
     anmStatus = anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
 }
@@ -399,8 +397,6 @@ int ccBoss05::ExecPatternIndex(int* patTbl, int index)
 {
     int _index;
     int pattern;
-    int af;
-    short an;
     ccChar* target;
     int id;
 
@@ -408,7 +404,6 @@ int ccBoss05::ExecPatternIndex(int* patTbl, int index)
     pattern = patTbl[index++];
 
     // Otherwise unused
-    af = 1;
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
     if (pattern == -1) {
@@ -569,8 +564,6 @@ void ccBoss05::Main()
 {
     ccChar* ch;
     int i;
-    int x;
-    int y;
     if (!exit) {
         CalcRealEx(0);
 
@@ -1156,7 +1149,6 @@ void ccBoss05::OnThinkMagic()
     sceVu0FVECTOR vp;
     sceVu0FVECTOR d;
     sceVu0FVECTOR offset;
-    int id;
     switch (actProccess) {
     case 0:
         targetChar = SelectTarget(0, 999999.0f);
@@ -2644,8 +2636,6 @@ void ccBoss05Brother::Order(int on)
 // Reports hits to the boss, except holds (13) in the epitaph
 void ccBoss05Brother::Affect()
 {
-    ccBoss05* p;
-
     if (affectType == 13) {
         if (!CheckEpitaph()) {
             m_sendMsgFlag[0] = 1;

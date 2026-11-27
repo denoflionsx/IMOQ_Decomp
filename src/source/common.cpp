@@ -153,9 +153,7 @@ int ccChar::Draw()
 {
     int result;
     float rate;
-    short conCol;
     int near;
-    float limit;
     sceVu0FVECTOR amb;
     sceVu0FVECTOR ambs;
 
@@ -354,13 +352,11 @@ void ccChar::CalcReal(int flag)
 {
     if (base->type & 7) {
         ccEquipmentParam* eq;
-        ccCharParamElement* elm;
         ccCharParamElement* real;
         ccCharParamElement* tune;
         ccSpcParam* b;
 
         b = (ccSpcParam*)GetPersonality();
-        elm = &b->elm;
         real = &b->real;
         tune = &b->tune;
         b->real = b->elm;
@@ -2784,7 +2780,6 @@ void ccHitMarkDisp(ccChar* v, ccChar* p)
 int ccCheckConditionSkillSuccess(ccChar* t, int s)
 {
     int ret;
-    ccSkillParam* sk;
     int charType;
     ccTolerance* tot;
     if (ccCheckTarget(t) == 0) {
@@ -2794,7 +2789,6 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     ret = 1;
 
     // Unused
-    sk = &skillTbl[s];
 
     charType = t->GetType();
 

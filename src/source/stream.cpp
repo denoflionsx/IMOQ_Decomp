@@ -158,10 +158,7 @@ static void ccReadThread(ccTscb* tsm)
 
 void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
 {
-    int loopNum;
     int rest;
-    char* readBuff;
-    int filesize;
     unsigned int sect;
     unsigned int lsn;
     ccStreamReader* rp = &reader;
@@ -266,7 +263,6 @@ void ccStreamLoadPlay::DecodeThread(ccTscb* tsm)
 {
     unsigned int i;
     int onmem;
-    ccTscb* t;
     unsigned int sceneFlag;
     char name[32];
     ccStream* ccsadrs;

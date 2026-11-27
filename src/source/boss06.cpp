@@ -285,14 +285,11 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
 {
     int index;
     int pattern;
-    int af;
-    short an;
     int st;
     ccChar* target;
     int id;
     index = _index;
     pattern = _patTbl[index++]; // Otherwise unused
-    af = 1;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -836,8 +833,6 @@ void ccBoss06::OnThinkSkill()
         HideCommandTarget(this);
         LockPlayer(1);
         {
-            int s[3] = { 0x9D, 0x9E, 0xA0 };
-
             m_skillID = 0xA1;
         }
         ccBossCinemaSkill(m_skillID);

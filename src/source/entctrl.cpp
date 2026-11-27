@@ -434,7 +434,6 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
     int* registerTable;
     ccEnemyList* eneList;
     int* eneListP;
-    int eneListEnd;
     int eneLevel[3];
     int ret;
     ccCharBaseParam* bParam;
@@ -1384,11 +1383,9 @@ ccEntryObj* ccEntryCtrl::entryMagicCircle(ccEntryParam* param)
     ccEntryObj* lmcPre;
     ccEntryObj* lmcNow;
     ccEntry* entT;
-    int gimId;
     ccEntryParam* ep;
     sceVu0FVECTOR lpos;
     // Unused
-    gimId = param->id;
     ep = param;
     entT = &gimmickTbl[15].entry;
 

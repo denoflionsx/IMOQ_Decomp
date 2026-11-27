@@ -989,8 +989,6 @@ void ccBoss02::ResetData()
 
 void ccBoss02::ActionDecision()
 {
-    int CharFlg;
-
     ExSpinBackFlg = 0;
 
     if (EPITAPH_FLG == 0) {
@@ -1413,7 +1411,6 @@ void ccBoss02::Pattern02()
     sceVu0FVECTOR tp;
     unsigned char Rand;
     float dd;
-    int SwitchFlg;
     if (PFlg) {
         pDist = targetDist;
 
@@ -1645,7 +1642,6 @@ void ccBoss02::Pattern10()
     int WaitCount;
     float RotPoint;
     float APoint;
-    float Zrot;
 
     ClearVector(Test);
     ClearVector(sub);
@@ -2340,17 +2336,13 @@ int ccBoss02::MagicDamage(float*, int mode)
 
 void ccBoss02::EnemyAttack()
 {
-    unsigned char flg;
     if (bdata->maxPP / 2 <= bparam->PP) {
         if ((float)fabs((double)(ccRand() % 101)) < 30.0f) {
-            flg = 1;
         }
         else {
-            flg = 0;
         }
     }
     else {
-        flg = 0;
     }
 
     if (_g_bossEffManager) {
@@ -2550,7 +2542,7 @@ void ccBoss02::ThunderAttack()
     sceVu0FMATRIX Mat;
     sceVu0FVECTOR Vec[4];
     float Y, Z;
-    float Rot, Rot2;
+    float Rot;
     int n;
     sceVu0UnitMatrix(Mat);
 
@@ -2634,7 +2626,7 @@ void ccBoss02::BlazeAttack()
     sceVu0FMATRIX Mat;
     sceVu0FVECTOR Vec[4];
     float Y, Z;
-    float Rot, Rot2;
+    float Rot;
     int n;
 
     sceVu0UnitMatrix(Mat);
@@ -2861,7 +2853,6 @@ void ccBoss02Slave::SetStartPosition()
     sceVu0FMATRIX Mat;
     sceVu0FVECTOR spd;
     sceVu0FVECTOR CamRot;
-    float ObjRot;
     float Yrot;
 
     cameraGetRot(CamRot, camID);

@@ -759,9 +759,6 @@ int ccNavi::GetDestination(float* p)
 
 void ccNavi::DispNaviRoute(int)
 {
-    int i;
-
-    i = 0;
 }
 
 void ccNavi::SetDungeonMapInfo()

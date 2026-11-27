@@ -726,10 +726,8 @@ ccChar* ccSelectTarget(int f)
     int ci2;
     int tr;
     int cset;
-    int fn;
     ccSpcChar* spc;
     int cia;
-    int cn;
     if (ccCheckTarget(plw.pw)) {
         con = plw.pw->GetCondition();
         if (!con->dead && !con->sleep && !con->confusion && !con->charm && !con->paralysis) {
@@ -895,7 +893,6 @@ static int ccCheckTargetRange(ccChar* cmnd)
             float ds;
             sceVu0FVECTOR dircPl;
             float dirc;
-            float rd;
             ds = 300.0f;
             if (game->inBattle) {
                 if (cmnd->base->type & 0x8000) {

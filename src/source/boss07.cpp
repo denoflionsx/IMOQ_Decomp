@@ -237,14 +237,11 @@ int ccBoss07::ExecPatternIndex(int* _patTbl, int _index)
 {
     int index;
     int pattern;
-    int af;
-    short an;
     int st;
     ccChar* target;
     int id;
     index = _index;
     pattern = _patTbl[index++]; // Otherwise unused
-    af = 1;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
@@ -455,14 +452,12 @@ void ccBoss07::Main()
 void ccBoss07::Affect()
 {
     short p0;
-    short hp;
     short mhp;
     short affectType; // Unused
     ccEffectElement* eff;
     sceVu0FVECTOR v;
     sceVu0FVECTOR o;
     mhp = GetMaxHP();
-    hp = HP;
     if (lockPlayer) {
         return;
     }

@@ -3338,9 +3338,7 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     int j;
     int door = 0;
     int roomsize = 0;
-    int exit;
     float blocksize;
-    int s;
 
     blocksize = 750.0f;
     x = y = 40;
@@ -3350,7 +3348,6 @@ FOOT::FOOT(int level, MAP_INFO (*RealMap)[80][80])
     oldDirec = 0;
 
     // Result unused; keeps the RNG sequence
-    s = fieldrand(1000);
     size = ChooseRoomSize();
     if (volumeNum != 1 && game->server >= 2 && size == 2 && fieldrand(100) > 30) {
         size = 1;
@@ -3418,7 +3415,6 @@ FOOT::FOOT(int level, int n, int xpos, int ypos, int s, unsigned char d, MAP_INF
     int j;
     int door = 0;
     int roomsize = 0;
-    int exit;
     float blocksize;
 
     blocksize = 750.0f;
@@ -6718,11 +6714,9 @@ static void SetupRoomLight(ROOMLIGHT* roomlight, ccStream* stream, unsigned int 
 void DUNGEON::SetLight(int lvl, int idx)
 {
     int i;
-    int j = 0;
     int cnt = 0;
     unsigned int color;
     ccSubstSearchResult result;
-    ccCoord* coord;
 
     for (i = 0; i < 32; i++) {
         if (roomlight[i]) {
@@ -6739,7 +6733,6 @@ void DUNGEON::SetLight(int lvl, int idx)
         if (cnt >= 32) {
             return;
         }
-        coord = (ccCoord*)result.entries[i].adrs;
 
         switch (type) {
         case 0:
@@ -6788,7 +6781,6 @@ void DUNGEON::SetLight(int lvl, int idx)
         if (cnt >= 32) {
             return;
         }
-        coord = (ccCoord*)result.entries[i].adrs;
 
         switch (type) {
         case 0:
@@ -6860,7 +6852,6 @@ void DUNGEON::SetLight(int lvl, int idx)
         if (cnt >= 32) {
             return;
         }
-        coord = (ccCoord*)result.entries[i].adrs;
 
         switch (type) {
         case 2:
@@ -7296,7 +7287,6 @@ void DUNGEON::OpenDoor(int lvl, int idx)
     sceVu0FVECTOR p;
     sceVu0FVECTOR rot;
     sceVu0FMATRIX m;
-    unsigned char flag;
     char* doorname[1] = { "OBJ_0pae0_*" };
     EDITDUNGEON* now;
 
@@ -7656,8 +7646,6 @@ static inline unsigned char MapDir(DUNGEON* d, int y, int x)
 
 int DUNGEON::GotoNextRoom(float* nxt, float* now)
 {
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR dmy;
     ccCoord* coord;
@@ -8380,8 +8368,6 @@ int DUNGEON::MakeMiniMap(int here)
     float length;
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR p2 = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR p3 = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR n = { 0.0f, 0.0f, -1.0f, 1.0f };
 
     if (here >= 15) {
         return 0;
@@ -8469,7 +8455,6 @@ int DUNGEON::MakeMiniMap(int here)
 void DUNGEON::DrawEff()
 {
     int i;
-    int flag;
     for (i = 0; i < 60; i++) {
         if (fire[i]) {
             fire[i]->Move();
@@ -8531,7 +8516,6 @@ void DUNGEON::DrawWater()
 void DUNGEON::DrawBG(int here)
 {
     static float v = 0.0f;
-    static float v2 = 1.0f;
     sceVu0FVECTOR BGPos;
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     static sceVu0FVECTOR rot2 = { 0.0f, 0.0f, 0.0f, 1.0f };
@@ -8638,9 +8622,6 @@ void DUNGEON::Draw()
     int ret;
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR p2 = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR p3 = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR n = { 0.0f, 0.0f, -1.0f, 1.0f };
     sceVu0IVECTOR pos2d;
     sceVu0FVECTOR postmp;
     int here;
@@ -8824,11 +8805,7 @@ int DUNGEON::ShowMap()
     int i;
     int j;
     int k;
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR p = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR p2 = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR p3 = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR n = { 0.0f, 0.0f, -1.0f, 1.0f };
     int here;
     ccTexChunk* tex;
     unsigned char* texp;

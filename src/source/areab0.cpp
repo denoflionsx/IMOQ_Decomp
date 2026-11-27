@@ -42,9 +42,6 @@ EVENTAREAB0::EVENTAREAB0()
     ccDistantLight* dist;
     ccOmniLight* omni;
 
-    sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
-    sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-
     sw[0] = sw[2] = 0;
     sw[1] = 1;
 

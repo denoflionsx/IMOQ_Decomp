@@ -141,12 +141,6 @@ int Audio_control::MainAudio_control()
 
 Audio_control::Audio_control()
 {
-    int checkListNo;
-    int flg;
-    char* Null; // Unused locals
-    Null = "NULL";
-    flg = 0;
-    checkListNo = 0;
     NowNum = saveData->dtBgm;
     Strkanji = 0;
     kanji = 0;
@@ -659,7 +653,7 @@ void Audio_control::SetLength(int MinMax, int Number)
 }
 void Audio_control::WriteStrList(int listNO, int MinMax)
 {
-    int counter, n = 0;
+    int n = 0;
     int BookLockFlg;
 
     char colortitle[34] = "";

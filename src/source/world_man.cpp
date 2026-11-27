@@ -1861,7 +1861,6 @@ void WORLD_MAN::SetDungeonTexClut()
 
 void WORLD_MAN::GO(int f)
 {
-    static int fogflag = 0;
     int i;
     EVENTAREA_INFO* info;
     int dseed;
@@ -3056,7 +3055,6 @@ WORDPARAM* WORLD_MAN::GetWordParamFromEvCode(int evcode, int part)
 
 int WORLD_MAN::GetWordParamPart(int id)
 {
-    WORDPARAM* res; // Unused
     WORDPARAM* top;
     int i;
     int num = 0;
@@ -3065,7 +3063,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_a1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 0;
         }
     }
@@ -3073,7 +3070,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_b1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 1;
         }
     }
@@ -3081,7 +3077,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_c1) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 2;
         }
     }
@@ -3090,7 +3085,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_a2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 0;
         }
     }
@@ -3098,7 +3092,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_b2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 1;
         }
     }
@@ -3106,7 +3099,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_c2) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 2;
         }
     }
@@ -3115,7 +3107,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_a3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 0;
         }
     }
@@ -3123,7 +3114,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_b3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 1;
         }
     }
@@ -3131,7 +3121,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_c3) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 2;
         }
     }
@@ -3140,7 +3129,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_a4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 0;
         }
     }
@@ -3148,7 +3136,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_b4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 1;
         }
     }
@@ -3156,7 +3143,6 @@ int WORLD_MAN::GetWordParamPart(int id)
     num = sizeof(word_c4) / sizeof(WORDPARAM);
     for (i = 0; i < num; i++) {
         if (id == top[i].ID) {
-            res = &top[i];
             return 2;
         }
     }

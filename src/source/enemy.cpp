@@ -1389,7 +1389,6 @@ void ccEnemy::interruptThink()
 void ccEnemy::entryDrainEnemy()
 {
     ccChar* ch;
-    ccEntry* ent;
     ccEntryParam ep;
     int lid;
     ccCondition* lc;
@@ -1397,7 +1396,6 @@ void ccEnemy::entryDrainEnemy()
     lid = ccGetDrainId(eneId);
 
     // Unused
-    ent = &enemyTbl[lid].entry;
     ccEntryParamCopy(&ep, &entParam);
 
     sceVu0CopyVector(ep.pos, pos);
@@ -1862,7 +1860,6 @@ unsigned char ccEnemy::selectAttack()
     float lper;
     float lsp[6];
     float lpt;
-    int lsi;
     if (mycon->paralysis || mycon->sleep) {
         return 0;
     }

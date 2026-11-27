@@ -1567,7 +1567,6 @@ int ccRtownPC::storyMode()
 int ccRtownPC::eventMode()
 {
     // Unused
-    float farDist = 4400.0f;
     float ds;
     float deg;
     unsigned short deg0;
@@ -1819,7 +1818,6 @@ void ccRtownPC::returnRoute()
 {
     sceVu0FVECTOR pos2;
     int step;
-    int markNum;
 
     navi.finishFlag = 1;
 
@@ -1828,7 +1826,6 @@ void ccRtownPC::returnRoute()
     if (step < 2) {
         step = 2;
     }
-    markNum = navi.route[step - 2];
     targetNum = targetNumStart;
     targetNumStart = targetNumOld;
     targetNumOld = targetNum;
@@ -1842,7 +1839,6 @@ void ccRtownPC::returnRoute()
 
 static void rtpcCheckNote(ccAnmNote* note)
 {
-    ccCharBaseParam* bp;
     switch (note->event) {
     case 1:
     case 2:

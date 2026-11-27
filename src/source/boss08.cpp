@@ -718,11 +718,8 @@ int ccBoss08::ExecPatternIndex(int* _patTbl, int _index)
 {
     int index;
     int pattern;
-    int af;
-    short an;
     index = _index;
     pattern = _patTbl[index++]; // Otherwise unused
-    af = 1;
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
