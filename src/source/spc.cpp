@@ -1031,7 +1031,7 @@ void ccSPC::Initialise()
     rp->weapon = 0;
     rp->weaponNew = 0;
 
-    for (i = 1; i < 5; i++) {
+    for (i = 1; i < std::ssize(registry); i++) {
         rp = &registry[i];
         rp->id = -1;
         rp->partyFlag = 0;
@@ -1078,7 +1078,7 @@ int ccSPC::EntrySpc(int spcID)
     int n;
     ccSPCRegistry* rp;
 
-    if (registryNum == 5) {
+    if (registryNum == std::ssize(registry)) {
         return -1;
     }
 
@@ -1386,7 +1386,7 @@ void ccGetStartPositions(int f1, int f2, int f3)
     ZeroVector(sp[0].dirc);
     sp[0].dirc[2] = sp[0].rot_z;
 
-    for (i = 1; i < 5; i++) {
+    for (i = 1; i < std::ssize(ccSpcManager.registry); i++) {
         spcID = ccSpcManager.registry[i].id;
         if (spcID == -1) {
             continue;

@@ -6371,7 +6371,7 @@ ccSpcChar* ccEvent::GetSpc(int code)
     ch = 0;
 
     if (code >= 0) {
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < std::ssize(ccSpcManager.registry); i++) {
             if (code == ccSpcManager.registry[i].id) {
                 ch = ccSpcManager.registry[i].charPtr;
                 break;
@@ -6382,7 +6382,7 @@ ccSpcChar* ccEvent::GetSpc(int code)
         int n;
         code = ccPartyManager.GetMemberID(n = -code);
         if (code >= 0) {
-            for (int i = 0; i < 5; i++) {
+            for (int i = 0; i < std::ssize(ccSpcManager.registry); i++) {
                 if (code == ccSpcManager.registry[i].id) {
                     ch = ccSpcManager.registry[i].charPtr;
                     break;
