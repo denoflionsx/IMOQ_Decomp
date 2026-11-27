@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaCore.cpp"
 
 #include "source/kyviaCore.h"
 #include "source/kyviaGomora.h"
@@ -44,12 +43,6 @@ void ccThkyviaCore(ccTscb* tscb)
         tscb->Breath(1);
         bs->Main();
     } while (!bs->CheckExit());
-}
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
 }
 
 void kyviaCore::InitData()
@@ -210,8 +203,8 @@ void kyviaCore::CoreInit(signed short kLv)
         slv->DammyBossCam = DammyBossCam;
         slv->GomoraInit(kLv);
         slv->SetMaster(this, i);
-        slv->state = 2; // Retail quirk: tests the flag's address, not the flag
-        slv->LifeFlg = &GomoraFlg[i] != 0;
+        slv->state = 2;
+        slv->LifeFlg = 1;
         slv++;
     }
 

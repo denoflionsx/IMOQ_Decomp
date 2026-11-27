@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\camera.h"
 #ifndef CAMERA_H
 #define CAMERA_H
 
@@ -20,7 +19,7 @@ public:
     /* 0x60 */ int resetFlag;
     /* 0x64 */ float resetDirc;
 }; /* size 0x70 */
-typedef char check_size_CAMERA[sizeof(CAMERA) == 0x70 ? 1 : -1];
+static_assert(sizeof(CAMERA) == 0x70);
 
 extern CAMERA* activeCamPtr;
 

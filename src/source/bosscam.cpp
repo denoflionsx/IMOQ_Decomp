@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\bosscam.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\NameCodeTbl.h"
 // Each grid row holds five space-separated characters
 #ifndef NAMECODETBL_H
 #define NAMECODETBL_H

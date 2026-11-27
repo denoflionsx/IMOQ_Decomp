@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\loaddisp.cpp"
 #include "string.h"
 #include "source/loaddisp.h"
 #include "source/mother.h"
@@ -61,7 +60,7 @@ public:
         backAnm->Draw();
     }
 }; /* size 0x1a0 */
-typedef char check_size_ccLoadDisp[sizeof(ccLoadDisp) == 0x1a0 ? 1 : -1];
+static_assert(sizeof(ccLoadDisp) == 0x1a0);
 
 inline void SetKt(ccKanji* k, int kt)
 {

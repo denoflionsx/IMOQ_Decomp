@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs2.h"
 #ifndef LIBCCS2_H
 #define LIBCCS2_H
 
@@ -40,7 +39,7 @@ public:
     ~ccAnmChunk();
     void ConvLCNum2ALCNum(class ccStreamReader* readPtr, unsigned char*& dataPtr, class ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version);
 }; /* size 0x30 */
-typedef char check_size_ccAnmChunk[sizeof(ccAnmChunk) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccAnmChunk) == 0x30);
 
 class ccAnmNote {
 public:
@@ -53,7 +52,7 @@ public:
 
     void DelAll();
 }; /* size 0x18 */
-typedef char check_size_ccAnmNote[sizeof(ccAnmNote) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccAnmNote) == 0x18);
 
 class ccAnm : public ccCoord {
 public:
@@ -122,7 +121,7 @@ public:
         return frameNow;
     }
 }; /* size 0x110 */
-typedef char check_size_ccAnm[sizeof(ccAnm) == 0x110 ? 1 : -1];
+static_assert(sizeof(ccAnm) == 0x110);
 
 class HIT_POLYGON {
 public:
@@ -143,7 +142,7 @@ public:
     /* 0x80 */ sceVu0FVECTOR dv3;
     /* 0x90 */ sceVu0FVECTOR dvs;
 }; /* size 0xa0 */
-typedef char check_size_HIT_POLYGON[sizeof(HIT_POLYGON) == 0xa0 ? 1 : -1];
+static_assert(sizeof(HIT_POLYGON) == 0xa0);
 
 class ccBoneData {
 public:

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\font.cpp"
 #include "string.h"
 #include "source/ccSaveData.h"
 #include "system/fade.h"
@@ -9,6 +8,31 @@
 #include "system/sysmem.h"
 #include "system/system.h"
 #include "system/oakdebug.h"
+
+namespace {
+
+struct KanjiExtractScratch {
+    /* 0x00 */ ulong code;
+    /* 0x08 */ ulong hi;
+    /* 0x10 */ ulong lo;
+    /* 0x18 */ unsigned char* im;
+    /* 0x1C */ unsigned char* tx;
+    /* 0x20 */ int tw;
+    /* 0x24 */ int th;
+    /* 0x28 */ int clm;
+    /* 0x2C */ int c;
+    /* 0x30 */ int line;
+    /* 0x34 */ int l;
+    /* 0x38 */ unsigned char col;
+    /* 0x39 */ unsigned char s0;
+    /* 0x3A */ unsigned char s1;
+    /* 0x3B */ unsigned char s2;
+    /* 0x3C */ int afi;
+    /* 0x40 */ int afo;
+    /* 0x44 */ int aflp;
+};
+
+} // namespace
 
 ccLayer* fontLayer;
 ccFont* font;
@@ -311,34 +335,13 @@ extern char ef8x16[];
 
 void ccKanji::Extract(char* str)
 {
-    class S {
-    public: /* 0x00 */
-        ulong code; /* 0x08 */
-        ulong hi; /* 0x10 */
-        ulong lo; /* 0x18 */
-        unsigned char* im; /* 0x1C */
-        unsigned char* tx; /* 0x20 */
-        int tw; /* 0x24 */
-        int th; /* 0x28 */
-        int clm; /* 0x2C */
-        int c; /* 0x30 */
-        int line; /* 0x34 */
-        int l; /* 0x38 */
-        unsigned char col; /* 0x39 */
-        unsigned char s0; /* 0x3A */
-        unsigned char s1; /* 0x3B */
-        unsigned char s2; /* 0x3C */
-        int afi; /* 0x40 */
-        int afo; /* 0x44 */
-        int aflp;
-    };
-    S* s;
+    KanjiExtractScratch* s;
     unsigned char* img;
     texAdrsIndex++;
     texAdrsIndex &= 1;
     biT->SetDataAdrs(texAdrs[texAdrsIndex]);
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (KanjiExtractScratch*)ccSpadAlloc(sizeof(KanjiExtractScratch));
 
     s->tw = 1 << tex0.TW;
     s->th = 1 << tex0.TH;

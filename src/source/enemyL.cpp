@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyL.cpp"
 #include "source/calc.h"
 #include "source/common.h"
 #include "source/enemy.h"
@@ -16,8 +15,6 @@
 
 #include "math.h"
 #include "string.h"
-
-extern const ulong alphaBlendTbl[];
 
 class ccEnemyL : public ccEnemy {
 public:
@@ -64,9 +61,6 @@ public:
     void exclELG();
     void note(ccAnmNote* note);
 }; /* size 0x3b0 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyL[sizeof(ccEnemyL) == 0x3b0 ? 1 : -1];
-#endif
 
 ccChunkName elx1AnmTbl[11] = {
     "ANM_elx1atc0", "", "", "", "", "", "ANM_elx1nut0", "ANM_elx1mov0", "ANM_elx1dmg0", "ANM_elx1dmg1", "ANM_elx1dwn0",

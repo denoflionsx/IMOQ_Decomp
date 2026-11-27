@@ -1,4 +1,3 @@
-#line 2 "include/source/bosstbl_text.inc"
 // Boss parameters
 
 ccBossParamData bossTbl[] = {

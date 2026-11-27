@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\thread.h"
 #ifndef THREAD_H
 #define THREAD_H
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\rtownnpc.h"
 #ifndef RTOWNNPC_H
 #define RTOWNNPC_H
 

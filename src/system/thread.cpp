@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\thread.cpp"
 #include "eekernel.h"
 #include "string.h"
 #include "system/system.h"
@@ -44,7 +43,7 @@ void ccTscb::GoThread(void (*func)(void*), int pri)
     entry = func;
     priority = pri;
 
-    t->entry = func;
+    t->entry = reinterpret_cast<void*>(func);
     t->initPriority = pri;
     t->stackSize = size;
     t->stack = stack;
@@ -92,7 +91,6 @@ ccTscb* ccStartThread(void (*func)(void*), int pri, int size)
     return tscb;
 }
 
-#pragma optimization_level 1
 void ccDeleteThread(ccTscb* tscb)
 {
     if (!(tscb->mask & 1)) {
@@ -137,7 +135,7 @@ void ccDeleteAllThread()
 void ccSleepThread(ccTscb* tscb)
 {
     if (!(tscb->mask & 2)) {
-        tscb->sleep++;
+        tscb->sleep = tscb->sleep + 1;
     }
     if (tscb->tid == GetThreadId()) {
         if (!(tscb->mask & 2)) {
@@ -159,7 +157,7 @@ void ccSleepAllThread()
             break;
         }
         if (!(tscb->mask & 2)) {
-            tscb->sleep++;
+            tscb->sleep = tscb->sleep + 1;
         }
     }
     tscb = ccCheckThreadMoving(GetThreadId());
@@ -182,7 +180,7 @@ void ccSleepNoSleepThread(int mask, int compel)
         }
         if (!(mask & tscb->mask)) {
             if (!tscb->sleep || compel) {
-                tscb->sleep++;
+                tscb->sleep = tscb->sleep + 1;
             }
         }
     }
@@ -194,11 +192,10 @@ void ccSleepNoSleepThread(int mask, int compel)
     }
 }
 
-#pragma optimization_level reset
 void ccWakeThread(ccTscb* tscb)
 {
     if (tscb->sleep) {
-        tscb->sleep--;
+        tscb->sleep = tscb->sleep - 1;
     }
 }
 
@@ -212,7 +209,7 @@ void ccWakeAllThread()
             break;
         }
         if (tscb->sleep) {
-            tscb->sleep--;
+            tscb->sleep = tscb->sleep - 1;
         }
     }
 }

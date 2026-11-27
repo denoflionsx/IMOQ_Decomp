@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\equiptbl.h"
 // Original header name unknown
 #ifndef EQUIPTBL_H
 #define EQUIPTBL_H

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sobj.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "source/player.h"
@@ -11,6 +10,15 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "source/camera.h"
+
+namespace {
+
+struct StaticModelDrawScratch {
+    sceVu0FMATRIX local_world;
+    ccDrawModelParam param;
+};
+
+} // namespace
 
 STATICOBJECT::STATICOBJECT(ccStream* ccs, STATIC_OBJ_INFO* info)
 {
@@ -217,19 +225,15 @@ static inline void SetStaticDrawParam(ccDrawModelParam* p, float (*lw)[4], int p
 
 void STATICMODEL::Draw()
 {
-    struct S {
-        sceVu0FMATRIX local_world;
-        ccDrawModelParam param;
-    };
     sceVu0FVECTOR lp;
     sceVu0FVECTOR camPos;
     float l;
-    S* s;
+    StaticModelDrawScratch* s;
     cameraGetPos(camPos, camID);
     sceVu0SubVector(lp, camPos, pos);
     l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (StaticModelDrawScratch*)ccSpadAlloc(sizeof(StaticModelDrawScratch));
 
     sceVu0UnitMatrix(s->local_world);
     sceVu0TransMatrix(s->local_world, s->local_world, pos);
@@ -243,19 +247,15 @@ void STATICMODEL::Draw()
 
 void STATICMODEL::DrawWithOutFog()
 {
-    struct S {
-        sceVu0FMATRIX local_world;
-        ccDrawModelParam param;
-    };
     sceVu0FVECTOR lp;
     float l;
-    S* s;
+    StaticModelDrawScratch* s;
     ccTransPosW2P(lp, pos);
 
     l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
 
     if (l < clip || clip == 0.0f) {
-        s = (S*)ccSpadAlloc(sizeof(S));
+        s = (StaticModelDrawScratch*)ccSpadAlloc(sizeof(StaticModelDrawScratch));
 
         sceVu0UnitMatrix(s->local_world);
         sceVu0TransMatrix(s->local_world, s->local_world, pos);

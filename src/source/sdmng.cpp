@@ -1,6 +1,8 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sdmng.cpp"
+#include <iterator>
+#include "source/constants.h"
 #include "source/sdmng.h"
 #include "source/ccSaveData.h"
+#include "source/evmng.h"
 #include "source/gamectrl.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
@@ -167,12 +169,6 @@ static void ccThSaveSys(ccTscb* tscb)
     }
 }
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 ccSaveSys::ccSaveSys()
 {
     InitInfo();
@@ -187,9 +183,7 @@ ccSaveSys::ccSaveSys()
 
 void ccSaveSys::InitInfo()
 {
-    int i;
-
-    for (i = 0; i < 12; i++) {
+    for (int i = 0; i < imoq::kSaveSlotCount; i++) {
         info[i].status = 0;
         info[i].level = 0;
         info[i].clearFlag = 0;
@@ -208,12 +202,9 @@ void ccSaveSys::InitInfo()
 
 int ccSaveSys::CheckRightInfo(ccSaveDataInfo* inf)
 {
-    int ret;
-    int i;
+    int ret = 1;
 
-    ret = 1;
-
-    for (i = 0; i < 12; i++) {
+    for (int i = 0; i < imoq::kSaveSlotCount; i++) {
         switch (inf[i].status) {
         default:
             ret = 0;
@@ -224,8 +215,8 @@ int ccSaveSys::CheckRightInfo(ccSaveDataInfo* inf)
             }
             break;
         case 1:
-            if (inf[i].level < 0 || inf[i].level > 99 || inf[i].clearFlag < 0 || inf[i].clearFlag > 4 || inf[i].parodyFlag < 0 || inf[i].parodyFlag > 1
-                || inf[i].playtime < 0 || inf[i].playtime > 215999940) {
+            if (inf[i].level < 0 || inf[i].level > 99 || inf[i].clearFlag < 0 || inf[i].clearFlag > imoq::kVolumeCount || inf[i].parodyFlag < 0
+                || inf[i].parodyFlag > 1 || inf[i].playtime < 0 || inf[i].playtime > imoq::kMaxPlayTimeFrames) {
                 ret = 0;
             }
             break;
@@ -380,6 +371,8 @@ void ccSaveSys::BootCheckProccess()
     }
 }
 
+static constexpr int kUnifiedSaveVolume = 4;
+
 // Whether a memory card holds clear data of this volume or a later one
 int ccSaveSys::CheckClearData()
 {
@@ -389,7 +382,7 @@ int ccSaveSys::CheckClearData()
 
     for (port = 0; port < 2; port++) {
         if (ccMc->CheckPort(port, 0) < 0) {
-            if (ccMc->ReadSys(port, 0, infoTemp, sizeof(infoTemp), volumeNum) != 5) {
+            if (ccMc->ReadSys(port, 0, infoTemp, sizeof(infoTemp), kUnifiedSaveVolume) != 5) {
                 if (CheckRightInfo(infoTemp)) {
                     for (i = 0; i < 12; i++) {
                         if (infoTemp[i].clearFlag >= volumeNum) {
@@ -568,7 +561,7 @@ void ccSaveSys::MainProccess()
 
         info = infoTemp;
 
-        if ((ret = ccMc->ReadSys(port, 0, info, sizeof(infoTemp), volumeNum)) == 5) {
+        if ((ret = ccMc->ReadSys(port, 0, info, sizeof(infoTemp), kUnifiedSaveVolume)) == 5) {
             if (operate == 1 || operate == 2) {
                 switch (volumeNum) {
                 default:
@@ -695,7 +688,7 @@ void ccSaveSys::MainProccess()
         }
 
         sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
-        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, volumeNum)) == 5) {
+        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, kUnifiedSaveVolume)) == 5) {
             result = 0x2018;
         }
         else {
@@ -765,11 +758,11 @@ void ccSaveSys::MainProccess()
 
         info = saveSys->GetInfo(fileNum);
         if (info->status) {
-            if (info->clearFlag < volumeNum || info->clearFlag == saveData->clearFlag) {
+            if (info->clearFlag <= 0 || info->clearFlag <= saveData->clearFlag) {
                 result = 0x801F;
             }
             else {
-                switch (volumeNum) {
+                switch (info->clearFlag) {
                 case 1:
                     result = 0x102A;
                     break;
@@ -779,7 +772,7 @@ void ccSaveSys::MainProccess()
                 case 3:
                     result = 0x102E;
                     break;
-                case 4:
+                default:
                     result = 0x1030;
                     break;
                 }
@@ -1077,26 +1070,24 @@ void ccSaveData::Init(int flag)
     short* sl;
     GROWTH_PARAM* g;
     plRealName[0] = 0;
-    il = plItemList;
-    for (j = 0; j < 99; j++) {
-        il->id = -1;
-        il->category = -1;
-        il->num = 0;
-        il++;
+    for (auto& item : plItemList) {
+        item.id = -1;
+        item.category = -1;
+        item.num = 0;
     }
-    for (j = 0; j < 320; j++) {
-        impItemList[j] = 0;
+    for (auto& imp : impItemList) {
+        imp = 0;
     }
-    for (i = 0; i < 21; i++) {
+    for (i = 0; i < imoq::kTotalCharacterCount; i++) {
         il = GetItemList(i);
-        for (j = 0; j < 40; j++) {
+        for (j = 0; j < imoq::kSpcInventoryMax; j++) {
             il->id = -1;
             il->category = -1;
             il->num = 0;
             il++;
         }
         sl = GetSkillList(i);
-        for (j = 0; j < 20; j++) {
+        for (j = 0; j < imoq::kSpcSkillMax; j++) {
             *sl = -1;
             sl++;
         }
@@ -1134,72 +1125,70 @@ void ccSaveData::Init(int flag)
     playTime = 0;
     clearFlag = 0;
     parodyFlag = 0;
-    for (i = 0; i < 5; i++) {
-        for (j = 0; j < 5; j++) {
+    for (i = 0; i < static_cast<int>(std::size(gateList)); i++) {
+        for (j = 0; j < static_cast<int>(std::size(gateList[i])); j++) {
             gateList[i][j] = 0;
             gateListMark[i][j] = 0;
         }
     }
-    for (i = 0; i < 5; i++) {
-        for (j = 0; j < 64; j++) {
+    for (i = 0; i < static_cast<int>(std::size(gateOrderList)); i++) {
+        for (j = 0; j < static_cast<int>(std::size(gateOrderList[i])); j++) {
             gateOrderList[i][j] = -1;
         }
     }
-    for (i = 0; i < 5; i++) {
-        for (j = 0; j < 20; j++) {
+    for (i = 0; i < static_cast<int>(std::size(gateRecord)); i++) {
+        for (j = 0; j < static_cast<int>(std::size(gateRecord[i])); j++) {
             gateRecord[i][j] = -1;
         }
     }
-    for (i = 0; i < 15; i++) {
-        wordList[i] = 0;
+    for (int& w : wordList) {
+        w = 0;
     }
-    for (i = 0; i < 512; i++) {
-        eventFlag[i] = 0;
+    for (slong& ef : eventFlag) {
+        ef = 0;
     }
-    for (i = 0; i < 80; i++) {
-        eventStatus[i] = 0;
+    for (char& es : eventStatus) {
+        es = 0;
     }
-    for (i = 0; i < 160; i++) {
-        for (j = 0; j < 6; j++) {
-            eventEntry[i][j] = -1;
+    for (auto& row : eventEntry) {
+        for (int& v : row) {
+            v = -1;
         }
     }
     dtWallpaper = ORIGINAL_WALL_1;
-    for (i = 0; i < 3; i++) {
-        dtWallpaperList[i] = 0;
+    for (int& w : dtWallpaperList) {
+        w = 0;
     }
     dtBgm = MAX_WAVE_NUM;
-    for (i = 0; i < 3; i++) {
-        dtBgmList[i] = 0;
+    for (int& b : dtBgmList) {
+        b = 0;
     }
-    for (i = 0; i < 5; i++) {
-        dtStrList[i] = 0;
+    for (int& s : dtStrList) {
+        s = 0;
     }
-    for (i = 0; i < 512; i++) {
+    for (i = 0; i < static_cast<int>(std::size(mailList)); i++) {
         mailList[i] = 0;
         mailOrderList[i] = -1;
     }
-    for (i = 0; i < 128; i++) {
-        webnewsList[i] = 0;
+    for (char& wn : webnewsList) {
+        wn = 0;
     }
-    for (i = 0; i < 128; i++) {
-        for (j = 0; j < 48; j++) {
-            bbsList[i][j] = 0;
+    for (auto& row : bbsList) {
+        for (char& c : row) {
+            c = 0;
         }
     }
     fountainNum = 0;
-    for (i = 0; i < 100; i++) {
-        fountainRecord[i] = -1;
+    for (int& fr : fountainRecord) {
+        fr = -1;
     }
-    for (i = 0; i < 32; i++) {
-        areaBan[i][0] = -1;
-        areaBan[i][1] = -1;
-        areaBan[i][2] = -1;
-        areaBan[i][3] = -1;
+    for (auto& row : areaBan) {
+        for (char& v : row) {
+            v = -1;
+        }
     }
-    // Retail clears 32 entries; only five declared
-    for (i = 0; i < 32; i++) {
-        protectArea[i] = 0;
+    for (int& pa : protectArea) {
+        pa = 0;
     }
     erosion = 0;
     crisis = 0;
@@ -1254,41 +1243,38 @@ void ccSaveData::Init(int flag)
     SetTradeCount(8, 183, -1);
     SetTradeCount(8, 121, -1);
     SetTradeCount(8, 120, -1);
-    for (i = 0; i < 313; i++) {
+    for (i = 0; i < static_cast<int>(std::size(enemyKillCount)); i++) {
         enemyKillCount[i] = 0;
-        enemyKillArea[i][0] = -1;
-        enemyKillArea[i][1] = -1;
-        enemyKillArea[i][2] = -1;
-        enemyKillArea[i][3] = -1;
+        for (short& area : enemyKillArea[i]) {
+            area = -1;
+        }
     }
-    // Retail starts at 0, clearing the int before partyTime
-    for (i = 0; i < 20; i++) {
+    for (i = 1; i <= imoq::kPartyMemberCount; i++) {
         SetPartyTime(i, 0);
-    }
-    for (i = 0; i < 20; i++) {
         SetSpcPresent(i, 0);
     }
     itemBoxCount = 0;
     itemObjCount = 0;
     symbolCount = 0;
-    for (i = 0; i < 20; i++) {
-        pucciFoodCount[i] = 0;
+    for (short& pf : pucciFoodCount) {
+        pf = 0;
     }
     itemIdolCount = 0;
-    fountainCount[0] = 0;
-    fountainCount[1] = 0;
-    for (i = 0; i < 9; i++) {
-        inuCount[i] = 0;
+    for (short& fc : fountainCount) {
+        fc = 0;
     }
-    mapMode[0] = 0;
-    mapMode[1] = 0;
-    mapMode[2] = 0;
+    for (short& ic : inuCount) {
+        ic = 0;
+    }
+    for (char& mm : mapMode) {
+        mm = 0;
+    }
     if (!flag) {
         strWinMode = 1;
     }
     cameraMode = 3;
-    for (i = 0; i < 4; i++) {
-        for (j = 0; j < 3; j++) {
+    for (i = 0; i < static_cast<int>(std::size(raceRank)); i++) {
+        for (j = 0; j < static_cast<int>(std::size(raceRank[i])); j++) {
             raceRank[i][j].time = 0;
             raceRank[i][j].npcNum = 0;
             raceRankFlag[i][j] = 0;
@@ -1305,8 +1291,9 @@ void ccSaveData::NewGame(int f)
     ccSpcParam* d;
     ccCharBaseParam* base;
     char* nl;
+    ccSpcParamData* volCharTbl = ccGetCharTbl(volumeNum);
     for (i = 0; i < 21; i++) {
-        s = &charTbl[i];
+        s = &volCharTbl[i];
 
         d = GetSpcParam(i);
 
@@ -1377,10 +1364,10 @@ void ccSaveData::NewGame(int f)
 
     InitTradeItem();
 
-    if (!f) {
+    if (!f && volumeNum >= 2) {
         AddItem(0, 15, 5, 1);
     }
-    if (!f) {
+    if (!f && volumeNum >= 3) {
         AddItem(0, 15, 0x46, 1);
         for (i = 0; i <= 5; i++) {
             AddItem(0, 15, i, 2);
@@ -1389,7 +1376,7 @@ void ccSaveData::NewGame(int f)
             AddItem(0, 15, i, 5);
         }
     }
-    if (!f) {
+    if (!f && volumeNum >= 4) {
         AddItem(0, 15, 0x11D, 1);
         webnewsList[19] = 3;
         webnewsList[20] = 3;
@@ -1426,6 +1413,17 @@ void ccSaveData::LoadGame()
     ccSpcParamData* s;
     char* nl;
     int j;
+
+    // Synchronize active volume with loaded save progress; if loading a Vol 1-3
+    // Clear Save whose next volume has not been started yet, auto-convert into it.
+    volumeNum = ccGetVolumeFromClearFlag(clearFlag);
+    if (clearFlag >= 1 && clearFlag < kMaxVolume && !(eventFlag[clearFlag * 100] & 0x4000000000000000L)) {
+        ccStartEventConvert();
+        ConvGame();
+        return;
+    }
+
+    ccSpcParamData* volCharTbl = ccGetCharTbl(volumeNum);
     for (i = 0; i < 21; i++) {
         base = &GetSpcParam(i)->base;
         if (i == 0) {
@@ -1435,7 +1433,7 @@ void ccSaveData::LoadGame()
             base->name = spcNameList[i - 1];
         }
 
-        s = &charTbl[i];
+        s = &volCharTbl[i];
 
         nl = ccsNameList[i];
         if (s->base.ccsname) {
@@ -1472,9 +1470,10 @@ void ccSaveData::ConvGame()
     ccSpcParam* d;
     ccItemList* il;
     short* sl;
+    ccSpcParamData* volCharTbl = ccGetCharTbl(volumeNum);
     for (i = 1; i < 21; i++) {
         if (!(partyMemberFlag & (1 << i))) {
-            s = &charTbl[i];
+            s = &volCharTbl[i];
             d = GetSpcParam(i);
             d->base = s->base;
             d->maxHP = s->maxHP;
@@ -1693,7 +1692,7 @@ void ccSaveData::InitSpcParam()
                 ChangeEquipment(i, 8, -1);
                 ChangeEquipment(i, 9, -1);
 
-                il1 = spcDefaultItemList[i];
+                il1 = ccGetSpcDefaultItemList(volumeNum, i);
                 spc = GetSpcParam(i); // unused
                 for (j = 0; j < 10; j++) {
                     if (il1->category >= 0) {
@@ -1714,7 +1713,7 @@ void ccSaveData::InitSpcParam()
         ChangeEquipment(0, 8, -1);
         ChangeEquipment(0, 9, -1);
 
-        il = playerDefaultItemList;
+        il = ccGetPlayerDefaultItemList(volumeNum);
 
         for (i = 0; i < 24; i++) {
             AddItem(0, il->category, il->id, il->num);
@@ -1790,7 +1789,7 @@ void ccSaveData::SetSpcItemTown()
             int vpn;
             il0 = GetItemList(i);
 
-            il1 = spcDefaultItemList[i];
+            il1 = ccGetSpcDefaultItemList(volumeNum, i);
             spc = GetSpcParam(i);
 
             mn = 0;
@@ -3224,8 +3223,8 @@ void ccSaveData::SetPartyTime(int id, int t)
 inline void ccSaveDataEx::UpdatePartyTime(int n)
 {
     partyTime[n] += ccSys->GetFrameRate();
-    if (partyTime[n] > 215999940) {
-        partyTime[n] = 215999940;
+    if (partyTime[n] > imoq::kMaxPlayTimeFrames) {
+        partyTime[n] = imoq::kMaxPlayTimeFrames;
     }
 }
 

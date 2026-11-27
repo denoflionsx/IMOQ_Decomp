@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fellow13.cpp"
 #include "source/fellow.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sndlib.h"
 #ifndef SNDLIB_H
 #define SNDLIB_H
 
@@ -135,7 +134,7 @@ public:
         return &selWordsBuf[n];
     }
 }; /* size 0x150 */
-typedef char check_size_ccSound[sizeof(ccSound) == 0x150 ? 1 : -1];
+static_assert(sizeof(ccSound) == 0x150);
 
 extern ccSound* ccSnd;
 

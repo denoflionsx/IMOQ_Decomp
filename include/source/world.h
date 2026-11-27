@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\world.h"
 #ifndef WORLD_H
 #define WORLD_H
 
@@ -34,7 +33,7 @@ public:
     /* 0x38 */ int state;
     /* 0x3C */ int flag;
 }; /* size 0x40 */
-typedef char check_size_RAIN[sizeof(RAIN) == 0x40 ? 1 : -1];
+static_assert(sizeof(RAIN) == 0x40);
 
 class THUNDER {
 public:
@@ -42,7 +41,7 @@ public:
     /* 0x10 */ int cnt;
     /* 0x14 */ int type;
 }; /* size 0x18 */
-typedef char check_size_THUNDER[sizeof(THUNDER) == 0x18 ? 1 : -1];
+static_assert(sizeof(THUNDER) == 0x18);
 
 class SMOKE2D {
 public:
@@ -51,7 +50,7 @@ public:
     /* 0x08 */ int speedX;
     /* 0x0C */ int speedY;
 }; /* size 0x10 */
-typedef char check_size_SMOKE2D[sizeof(SMOKE2D) == 0x10 ? 1 : -1];
+static_assert(sizeof(SMOKE2D) == 0x10);
 
 class FOBJECT_INFO_TABLE {
 public:
@@ -63,14 +62,14 @@ public:
     /* 0x14 */ int rotflag;
     /* 0x18 */ int flat;
 }; /* size 0x1C */
-typedef char check_size_FOBJECT_INFO_TABLE[sizeof(FOBJECT_INFO_TABLE) == 0x1C ? 1 : -1];
+static_assert(sizeof(FOBJECT_INFO_TABLE) == 0x1C);
 
 class FOBJECT_TABLE {
 public:
     /* 0x00 */ FOBJECT_INFO_TABLE* p;
     /* 0x04 */ int num;
 }; /* size 0x8 */
-typedef char check_size_FOBJECT_TABLE[sizeof(FOBJECT_TABLE) == 0x8 ? 1 : -1];
+static_assert(sizeof(FOBJECT_TABLE) == 0x8);
 
 // Field: 80x80 height grid drawn as 40x40 mesh chips
 class WORLD {
@@ -180,7 +179,7 @@ public:
     void DrawSteam(int flag);
     void ShowMap();
 }; /* size 0x61E0 */
-typedef char check_size_WORLD[sizeof(WORLD) == 0x61E0 ? 1 : -1];
+static_assert(sizeof(WORLD) == 0x61E0);
 
 void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight* light);
 

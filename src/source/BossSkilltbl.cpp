@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\BossSkilltbl.cpp"
 #include "source/BossSkilltbl.h"
 
 ccSkillParam

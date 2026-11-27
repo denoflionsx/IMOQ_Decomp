@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\snow.h"
 #ifndef SNOW_H
 #define SNOW_H
 
@@ -26,7 +25,7 @@ public:
     void Move();
     void Draw();
 }; /* size 0x50 */
-typedef char check_size_SNOW[sizeof(SNOW) == 0x50 ? 1 : -1];
+static_assert(sizeof(SNOW) == 0x50);
 
 class CLOUD {
 public:
@@ -45,7 +44,7 @@ public:
     void Move();
     void Draw();
 }; /* size 0x40 */
-typedef char check_size_CLOUD[sizeof(CLOUD) == 0x40 ? 1 : -1];
+static_assert(sizeof(CLOUD) == 0x40);
 
 class LENSFLARE {
 public:
@@ -55,7 +54,7 @@ public:
     ~LENSFLARE();
     void Draw(ccStream* flare, char* target, int flag);
 }; /* size 0x18 */
-typedef char check_size_LENSFLARE[sizeof(LENSFLARE) == 0x18 ? 1 : -1];
+static_assert(sizeof(LENSFLARE) == 0x18);
 
 class LEAF {
 public:
@@ -76,6 +75,6 @@ public:
     void Draw();
     void Move();
 }; /* size 0x50 */
-typedef char check_size_LEAF[sizeof(LEAF) == 0x50 ? 1 : -1];
+static_assert(sizeof(LEAF) == 0x50);
 
 #endif

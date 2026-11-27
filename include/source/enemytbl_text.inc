@@ -1,4 +1,3 @@
-#line 2 "include/source/enemytbl_text.inc"
 extern char e1x1AnmTbl[][30];
 extern char e1f1AnmTbl[][30];
 extern char e1faAnmTbl[][30];

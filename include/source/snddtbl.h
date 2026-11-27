@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\snddtbl.h"
 // Original header name unknown
 #ifndef SNDDTBL_H
 #define SNDDTBL_H

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\ringbuff.cpp"
 #include "cchalt.h"
 #include "ccinterrupt.h"
 #include "system/ringbuff.h"

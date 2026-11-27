@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyvia02.cpp"
 #include "source/areabk0.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -119,9 +118,6 @@ public:
     unsigned char ThunderSound();
     int EntrySlave(int sn, int on);
 }; /* size 0x29740 */
-#ifdef __MWERKS__
-typedef char check_size_ccBossKyvia02[sizeof(ccBossKyvia02) == 0x29740 ? 1 : -1];
-#endif
 
 kyviaCore* ccBossKyvia02::CORE_THIS;
 

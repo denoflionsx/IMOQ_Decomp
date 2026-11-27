@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyW.cpp"
 #include "source/enemy_entry.h"
 #include "math.h"
 #include "source/calc.h"
@@ -17,9 +16,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyW[sizeof(ccEnemyW) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName ewx1AnmTbl[11] = {
     "ANM_ewx1atc0", "", "", "", "", "", "ANM_ewx1nut0", "ANM_ewx1nut0", "ANM_ewx1dmg0", "ANM_ewx1dmg0", "ANM_ewx1dwn0",

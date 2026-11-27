@@ -1,9 +1,18 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysview.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "system/libcc3d.h"
 #include "system/sysview.h"
 #include "system/system.h"
+
+namespace {
+
+struct alignas(16) ViewMatrixScratch {
+    sceVu0FMATRIX m0;
+    sceVu0FMATRIX m1;
+    sceVu0FMATRIX m2;
+};
+
+} // namespace
 
 ccView* ccView::root;
 
@@ -30,31 +39,24 @@ void ccView::GetScreenClip(int* pos)
     sceVu0FTOI4Vector(pos, vec);
 }
 
-// ivec = (int)(layer_screen * fvec) with VU0 macro instructions; layer_screen is at this + 0x190.
+// ivec = (int)(layer_screen * fvec) using VU0 macro instructions.
 void ccView::ApplyLayerScreenMatrix(int* ivec, float* fvec)
 {
-#ifdef __MWERKS__
-    asm {
-        addiu v1, this, 0x190
-        lqc2 vf8, 0(fvec)
-        lqc2 vf4, 0x0(v1)
-        lqc2 vf5, 0x10(v1)
-        lqc2 vf6, 0x20(v1)
-        lqc2 vf7, 0x30(v1)
-        vmulax.xyzw ACC, vf4, vf8x
-        vmadday.xyzw ACC, vf5, vf8y
-        vmaddaz.xyzw ACC, vf6, vf8z
-        vmaddw.xyzw vf9, vf7, vf8w
-        vftoi0.xyzw vf9, vf9
-        sqc2 vf9, 0(ivec)
-    }
-#else
-    int i;
-
-    for (i = 0; i < 4; i++) {
-        ivec[i] = (int)(layer_screen[0][i] * fvec[0] + layer_screen[1][i] * fvec[1] + layer_screen[2][i] * fvec[2] + layer_screen[3][i] * fvec[3]);
-    }
-#endif
+    __asm__ volatile(
+        "lqc2 $vf8, 0(%[src])\n"
+        "lqc2 $vf4, 0x0(%[mat])\n"
+        "lqc2 $vf5, 0x10(%[mat])\n"
+        "lqc2 $vf6, 0x20(%[mat])\n"
+        "lqc2 $vf7, 0x30(%[mat])\n"
+        "vmulax.xyzw $ACC, $vf4, $vf8x\n"
+        "vmadday.xyzw $ACC, $vf5, $vf8y\n"
+        "vmaddaz.xyzw $ACC, $vf6, $vf8z\n"
+        "vmaddw.xyzw $vf9, $vf7, $vf8w\n"
+        "vftoi0.xyzw $vf9, $vf9\n"
+        "sqc2 $vf9, 0(%[dst])\n"
+        :
+        : [dst] "r"(ivec), [src] "r"(fvec), [mat] "r"(layer_screen)
+        : "memory");
 }
 
 inline ulong ccScissor(ulong x0, ulong x1, ulong y0, ulong y1)
@@ -129,14 +131,9 @@ void ccView::SetLayerCenter(float _fcx, float _fcy)
 
 void ccView::SetView(const ccCam& cam, sceVu0FMATRIX mat)
 {
-    struct S {
-        sceVu0FMATRIX m0;
-        sceVu0FMATRIX m1;
-        sceVu0FMATRIX m2;
-    };
-    S* s;
+    ViewMatrixScratch* s;
     float proj;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (ViewMatrixScratch*)ccSpadAlloc(sizeof(ViewMatrixScratch));
 
     if (mat) {
         sceVu0MulMatrix(s->m0, mat, (float(*)[4])cam.matrix);

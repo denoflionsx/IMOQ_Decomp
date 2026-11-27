@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\main.cpp"
 #include "system/cdvd.h"
 #include "system/sysmem.h"
 #include "system/syspad.h"

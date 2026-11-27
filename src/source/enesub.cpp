@@ -1,8 +1,8 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enesub.cpp"
 #include "source/enesub.h"
 #include "libdma.h"
 #include "math.h"
 #include "stdlib.h"
+#include <iterator>
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/effect.h"
@@ -19,6 +19,70 @@
 #include "system/system.h"
 #include "source/skill.h"
 #include "source/vector.h"
+
+namespace {
+
+struct PrimPacketScratch {
+    cczQW v1;
+    cczQW v2;
+    cczQW c1;
+    cczQW c2;
+};
+
+struct PrimRadiateCreateScratch {
+    sceVu0FVECTOR rot;
+    sceVu0FVECTOR vec;
+    sceVu0FMATRIX mat0;
+};
+
+struct PrimRadiateDispScratch {
+    cczQW v1;
+    cczQW v2;
+    cczQW v3;
+    cczQW v4;
+    cczQW c1;
+    cczQW c2;
+    cczQW c3;
+    cczQW c4;
+    sceVu0FVECTOR tp;
+};
+
+struct EnemyDustScratch {
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR vec;
+    sceVu0FMATRIX mat;
+};
+
+struct Mat2RotScratch {
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR t;
+    float xd;
+    float yd;
+    float zd;
+};
+
+struct EnemyBreathMoveScratch {
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR t;
+    sceVu0FVECTOR pos;
+};
+
+struct EnemyBreathExplodeScratch {
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR t;
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR spd;
+};
+
+struct EnemyWeaponPacketCellScratch {
+    cczQW v1;
+    cczQW v2;
+    cczQW c1;
+    cczQW c2;
+    sceVu0FVECTOR tp;
+};
+
+} // namespace
 
 class cczEffDlVert {
 public:
@@ -74,12 +138,6 @@ static ulong cczGsPrimLine[2] = { 0x4024C00000008000, 0x5151 };
 static ulong cczEffGSprim[10] = {
     0x1000000000000003, 0xE, 0x73001, 0x47, 0x100000000, 0x4E, 0x44, 0x42, 0, 0,
 };
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 // Packed 8-bit HSV: V low, H high
 unsigned int hsv2rgb(unsigned int col)
@@ -394,18 +452,11 @@ static const int kClipY = (int)((int)(SCREEN_H / 2.0f) + 96.0f);
 
 void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
 {
-    class S {
-    public:
-        cczQW v1;
-        cczQW v2;
-        cczQW c1;
-        cczQW c2;
-    };
-    S* s;
+    PrimPacketScratch* s;
     unsigned int kick;
     cczEffDl* dl;
     cczEffDlVert* dlvt;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (PrimPacketScratch*)ccSpadAlloc(sizeof(PrimPacketScratch));
 
     sceVu0CopyVector(s->v1.fv, v1.fv);
     sceVu0CopyVector(s->v2.fv, v2.fv);
@@ -528,7 +579,7 @@ void ccPrimPart::setAlphaPart(float rate)
     float af;
     int i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::size(vert); i++) {
         lv = &vert[i];
         if (i & 1) {
             ai = col1 >> 24;
@@ -637,7 +688,7 @@ static inline void ApplyPartColors(ccPrimPart* part)
     ccPrimVert* lv;
     int j;
 
-    for (j = 0; j < 4; j++) {
+    for (j = 0; j < std::size(part->vert); j++) {
         lv = &part->vert[j];
         if (j & 1) {
             lv->color = part->col1;
@@ -754,14 +805,8 @@ void ccPrimRadiate::delLight()
 
 void ccPrimRadiate::create()
 {
-    class S {
-    public:
-        sceVu0FVECTOR rot;
-        sceVu0FVECTOR vec;
-        sceVu0FMATRIX mat0;
-    };
-    S* s;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    PrimRadiateCreateScratch* s;
+    s = (PrimRadiateCreateScratch*)ccSpadAlloc(sizeof(PrimRadiateCreateScratch));
 
     sceVu0CopyVector(s->rot, rot);
 
@@ -1045,18 +1090,7 @@ inline u_long128 ccRgbaq(unsigned int col)
 
 void ccPrimRadiate::disp(ccPrimPart* ptop)
 {
-    class S {
-    public:
-        cczQW v1, v2;
-        cczQW v3;
-        cczQW v4;
-        cczQW c1;
-        cczQW c2;
-        cczQW c3;
-        cczQW c4;
-        sceVu0FVECTOR tp;
-    };
-    S* s;
+    PrimRadiateDispScratch* s;
     ccPrimPart* lc;
     ccPrimVert* lv;
     int i;
@@ -1066,7 +1100,7 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
 
     worldman->SetActiveLayer(6);
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (PrimRadiateDispScratch*)ccSpadAlloc(sizeof(PrimRadiateDispScratch));
 
     for (i = 0; i < pnum; i++) {
         lc = &ptop[i];
@@ -1172,16 +1206,10 @@ void ccEnemyEffDust(float* lpos, int num, float scale)
 
 void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
 {
-    class S {
-    public:
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR spd;
-        sceVu0FMATRIX mat;
-    };
-    S* s;
+    EnemyDustScratch* s;
     int i;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EnemyDustScratch*)ccSpadAlloc(sizeof(EnemyDustScratch));
 
     for (i = 0; i < num; i++) {
         sceVu0UnitMatrix(s->mat);
@@ -1198,13 +1226,13 @@ void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
         s->pos[2] += lpos[2];
         s->pos[3] = 1.0f;
 
-        ZERO_VECTOR(s->spd);
-        s->spd[0] = scale / 2.0f;
-        sceVu0ApplyMatrix(s->spd, s->mat, s->spd);
+        ZERO_VECTOR(s->vec);
+        s->vec[0] = scale / 2.0f;
+        sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
 
-        s->spd[2] += scale / 4.0f;
+        s->vec[2] += scale / 4.0f;
 
-        effSmoke(s->pos, s->spd, scale, life, ptcl, 0x200, 0x20);
+        effSmoke(s->pos, s->vec, scale, life, ptcl, 0x200, 0x20);
     }
 
     ccSys->spadAdrs = (upointer)s;
@@ -1212,13 +1240,7 @@ void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
 
 void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int life, int ptcl)
 {
-    class S {
-    public:
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR spd;
-        sceVu0FMATRIX mat;
-    };
-    S* s;
+    EnemyDustScratch* s;
     float lrad;
     int i;
 
@@ -1227,7 +1249,7 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
         return;
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EnemyDustScratch*)ccSpadAlloc(sizeof(EnemyDustScratch));
 
     lrad = ccRandF(3.1415927f);
 
@@ -1243,13 +1265,13 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
         s->pos[2] += lpos[2];
         s->pos[3] = 1.0f;
 
-        ZERO_VECTOR(s->spd);
-        s->spd[0] = scale;
-        sceVu0ApplyMatrix(s->spd, s->mat, s->spd);
+        ZERO_VECTOR(s->vec);
+        s->vec[0] = scale;
+        sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
 
-        s->spd[2] += scale / 4.0f;
+        s->vec[2] += scale / 4.0f;
 
-        effSmoke(s->pos, s->spd, scale, life, ptcl, 0x200, 0x20);
+        effSmoke(s->pos, s->vec, scale, life, ptcl, 0x200, 0x20);
 
         lrad += 6.2831855f / div;
         if (lrad > 3.1415927f) {
@@ -1262,15 +1284,9 @@ void ccEnemyEffDustRing(float* lpos, float scale, float radius, int div, int lif
 
 void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int div, int life, int ptcl)
 {
-    class S {
-    public:
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR vec;
-        sceVu0FMATRIX mat;
-    };
-    S* s;
+    EnemyDustScratch* s;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EnemyDustScratch*)ccSpadAlloc(sizeof(EnemyDustScratch));
 
     sceVu0CopyVector(s->vec, chr->dirc);
     sceVu0UnitMatrix(s->mat);
@@ -1328,19 +1344,13 @@ ccEnemyDustCtrl::~ccEnemyDustCtrl()
 
 void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
 {
-    class S {
-    public:
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR vec;
-        sceVu0FMATRIX mat;
-    };
     ccEnemy* ene;
     ccEnemyDust* ldp;
     ccEnemyDustInfo* info;
     int i;
     short fn;
     short ft;
-    S* s;
+    EnemyDustScratch* s;
     ene = (ccEnemy*)lobj;
 
     if (ene->dispSW) {
@@ -1377,7 +1387,7 @@ void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
                     ldp->frameNum = fn;
                 }
 
-                s = (S*)ccSpadAlloc(sizeof(S));
+                s = (EnemyDustScratch*)ccSpadAlloc(sizeof(EnemyDustScratch));
 
                 sceVu0CopyVector(s->vec, ene->dirc);
                 sceVu0UnitMatrix(s->mat);
@@ -1450,15 +1460,9 @@ void lwmat2lmat(sceVu0FVECTOR* lmat, int type)
 
 void ccSetMat2Rot(sceVu0FVECTOR* mat, float* rot)
 {
-    struct S {
-        sceVu0FMATRIX m;
-        sceVu0FVECTOR t;
-        float xd, yd;
-        float zd;
-    };
-    S* s;
+    Mat2RotScratch* s;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (Mat2RotScratch*)ccSpadAlloc(sizeof(Mat2RotScratch));
 
     sceVu0CopyMatrix(s->m, mat);
 
@@ -1682,18 +1686,12 @@ void ccEnemyBrPart::anim()
 
 void ccEnemyBrPart::move()
 {
-    class S {
-    public:
-        sceVu0FMATRIX m;
-        sceVu0FVECTOR t;
-        sceVu0FVECTOR pos;
-    };
     float hrw, hrf;
-    S* s;
+    EnemyBreathMoveScratch* s;
     float lrad, lrate;
     sceVu0FVECTOR lpp;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EnemyBreathMoveScratch*)ccSpadAlloc(sizeof(EnemyBreathMoveScratch));
 
     switch (actNum) {
     case 1:
@@ -1789,14 +1787,7 @@ void ccEnemyBrPart::move()
 
 void ccEnemyBrPart::explode()
 {
-    class S {
-    public:
-        sceVu0FMATRIX m;
-        sceVu0FVECTOR t;
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR spd;
-    };
-    S* s = (S*)ccSpadAlloc(sizeof(S));
+    EnemyBreathExplodeScratch* s = (EnemyBreathExplodeScratch*)ccSpadAlloc(sizeof(EnemyBreathExplodeScratch));
 
     sceVu0CopyVector(s->pos, eff->pos);
 
@@ -2182,7 +2173,7 @@ void ccEnemyWeapon::setEdgeRate()
     float wl;
     int i;
     int ax;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::size(edgeRate); i++) {
         edgeRate[i] = 1.0f;
     }
 
@@ -2393,19 +2384,11 @@ inline unsigned int ccAlphaUp(unsigned int col)
 
 void ccEnemyWeapon::makePacketCell(ccPrimVert* lv0, int k)
 {
-    class S {
-    public:
-        cczQW v1;
-        cczQW v2;
-        cczQW c1;
-        cczQW c2;
-        sceVu0FVECTOR tp;
-    };
-    S* s;
+    EnemyWeaponPacketCellScratch* s;
     ccPrimVert* lv1;
     ccPrimVert* lv2;
     unsigned int kick;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EnemyWeaponPacketCellScratch*)ccSpadAlloc(sizeof(EnemyWeaponPacketCellScratch));
 
     lv2 = lv0 + 1;
 

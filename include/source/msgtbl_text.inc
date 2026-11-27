@@ -1,4 +1,3 @@
-#line 2 "include/source/msgtbl_text.inc"
 // Field, item and character messages (mode, speaker, three lines)
 
 ccEvMsgData weaponMsg_01[3] = {

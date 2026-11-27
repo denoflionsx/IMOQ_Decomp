@@ -1,4 +1,3 @@
-#line 2 "include/source/npcmsg.h"
 #ifndef NPCMSG_H
 #define NPCMSG_H
 

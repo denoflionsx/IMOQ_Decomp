@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\ccnavi.cpp"
 #include "cchalt.h"
 #include "math.h"
 #include "stdio.h"
@@ -21,7 +20,7 @@ public:
     /* 0x00 */ char num;
     /* 0x04 */ float dist;
 }; /* size 0x8 */
-typedef char check_size_list[sizeof(list) == 0x8 ? 1 : -1];
+static_assert(sizeof(list) == 0x8);
 
 unsigned char buf[65536];
 signed short buf2[65536];
@@ -1258,13 +1257,8 @@ static inline int NaviBit1(unsigned char* t, int x, int y)
         return 0;
     }
 
-    // FAKEMATCH: integer base avoids CSE with t[y + x * 256] while keeping 0x100(t2) offset
-    unsigned char* p = (unsigned char*)((x << 8) + (y + (int)t));
-    if (p[256] != 0 && p[256] != 4) {
-        return 2;
-    }
-
-    return 0;
+    unsigned char v = t[((x + 1) << 8) + y];
+    return (v != 0 && v != 4) ? 2 : 0;
 }
 
 static inline int NaviBit2(unsigned char* t, int x, int y)
@@ -1273,13 +1267,8 @@ static inline int NaviBit2(unsigned char* t, int x, int y)
         return 0;
     }
 
-    // FAKEMATCH: integer base avoids CSE with t[y + x * 256] while keeping 1(t2) offset
-    unsigned char* p = (unsigned char*)((x << 8) + (y + (int)t));
-    if (p[1] != 0 && p[1] != 4) {
-        return 4;
-    }
-
-    return 0;
+    unsigned char v = t[(x << 8) + (y + 1)];
+    return (v != 0 && v != 4) ? 4 : 0;
 }
 
 static inline int NaviBit3(unsigned char* t, int x, int y)
@@ -1288,13 +1277,8 @@ static inline int NaviBit3(unsigned char* t, int x, int y)
         return 0;
     }
 
-    // FAKEMATCH: integer base avoids CSE with t[y + x * 256] while keeping -0x100(t2) offset
-    unsigned char* p = (unsigned char*)((x << 8) + (y + (int)t));
-    if (p[-256] != 0 && p[-256] != 4) {
-        return 8;
-    }
-
-    return 0;
+    unsigned char v = t[((x - 1) << 8) + y];
+    return (v != 0 && v != 4) ? 8 : 0;
 }
 
 static inline int NaviBitSum(int b8, int b4, int b2, int b1)

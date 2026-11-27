@@ -431,7 +431,7 @@ int* scePowerOffHandler(FsPowerCallback handler, void* arg)
     data->func = handler;
     EIntr();
     _sceFsSigSema();
-    return previous;
+    return (int*)previous;
 }
 
 static void _sceFs_Poff_Intr(void* packet, void* arg)
@@ -447,7 +447,7 @@ static void _sceFs_Poff_Intr(void* packet, void* arg)
 
 int sceFsInit(void)
 {
-    static FsReplyPacket* rcv_adr;
+    static FsReplyPacket* rcv_adr __attribute__((aligned(64)));
     FsPowerData* poff = &_sif_FsPoff_Data;
     FsIob* p;
     FsIob* end;
@@ -470,6 +470,7 @@ int sceFsInit(void)
         }
 
         for (i = 0x100000; i != -1; i--) {
+            __asm__ volatile("" : "+r"(i));
         }
     }
 

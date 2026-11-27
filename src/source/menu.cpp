@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\menu.cpp"
 #include "source/menu.h"
 extern "C" const unsigned char menuSlashStr[8];
 extern const char anmXdhfram1[];
@@ -65,6 +64,17 @@ extern const char anmXdhfram1[];
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
 
+namespace {
+
+struct MenuCameraScratch {
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR view;
+    sceVu0FVECTOR dirc;
+    sceVu0FMATRIX m;
+};
+
+} // namespace
+
 class ccStrParty {
 public:
     /* 0x00 */ ccClump* cmp[3];
@@ -121,7 +131,7 @@ public:
     void Draw();
     int Select();
 }; /* size 0xA0 */
-typedef char check_size_ccHackMenu[sizeof(ccHackMenu) == 0xa0 ? 1 : -1];
+static_assert(sizeof(ccHackMenu) == 0xa0);
 
 static void ccThEquipMenu(ccTscb* tscb);
 static void ccThPartyAdd(ccTscb* tsm);
@@ -210,9 +220,9 @@ static inline int Low16(int v)
     return r;
 }
 
-static inline int CharBaseIdNoCSE(ccChar* c) // FAKEMATCH
+static inline int CharBaseIdNoCSE(ccChar* c)
 {
-    return (*(ccCharBaseParam* volatile*)&c->base)->id;
+    return c->base->id;
 }
 
 static inline char* CharBaseName(ccChar* c)
@@ -293,18 +303,17 @@ static inline void ChangeInfo2(char* m0, char* m1)
 }
 
 // Status/buff durations (frames) and condition icon size; face panel row computed at startup.
-// FAKEMATCH: forces 8-byte-spaced read-only objects in MWCC 3.0b38.
-static const short poisonTime[1] __attribute__((aligned(8))) = { 5400 };
-static const short paralysisTime[1] __attribute__((aligned(8))) = { 450 };
-static const short charmTime[1] __attribute__((aligned(8))) = { 300 };
-static const short confusionTime[1] __attribute__((aligned(8))) = { 300 };
-static const short curseTime[1] __attribute__((aligned(8))) = { 5400 };
-static const short sleepTime[1] __attribute__((aligned(8))) = { 450 };
-static const short speedTime[1] __attribute__((aligned(8))) = { 900 };
-static const short buffTime[1] __attribute__((aligned(8))) = { 900 };
-static const int conIconWidth[1] __attribute__((aligned(8))) = { 32 };
-static const int conIconHeight[1] __attribute__((aligned(8))) = { 32 };
-static const int facePanelY __attribute__((aligned(8))) = 352 - conIconHeight[0];
+static constexpr short poisonTime = 5400;
+static constexpr short paralysisTime = 450;
+static constexpr short charmTime = 300;
+static constexpr short confusionTime = 300;
+static constexpr short curseTime = 5400;
+static constexpr short sleepTime = 450;
+static constexpr short speedTime = 900;
+static constexpr short buffTime = 900;
+static constexpr int conIconWidth = 32;
+static constexpr int conIconHeight = 32;
+static constexpr int facePanelY = 352 - conIconHeight;
 
 static short defPersonalTownMenu[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 9, 11 };
 static short defPersonalFieldMenu[11] = { 7, 9, 8, 4, 5, 6, 7, 8, 63, 87, 10 };
@@ -1767,7 +1776,7 @@ void ccMenuCtrl::Disp()
         nameKanji->SetAlpha(targetAlpha);
         SetSpritePosI(nameKanji, 60, 102);
         nameKanji->MakePacket(0, 1);
-        if (CheckMenuType() == -1 && !plAttack && !ccSkillCheck(plw.pw) && (plw.pw->restraintSW == 0 & !dummyTarget)) {
+        if (CheckMenuType() == -1 && !plAttack && !ccSkillCheck(plw.pw) && plw.pw->restraintSW == 0 && !dummyTarget) {
             if (cmndt->base->type & 6) {
                 menuWindow->SetPos(47.0f, 176.0f);
                 SetSpritePosI(nameKanji, 59, 170);
@@ -2763,8 +2772,8 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
     int i;
 
     conIcon->SetTexPos(0, 0, 4);
-    conIcon->SetDrawSize(conIconWidth[0], conIconHeight[0]);
-    conIcon->SetTexelSize(32, 32);
+    conIcon->SetDrawSize(conIconWidth, conIconHeight);
+    conIcon->SetTexelSize(conIconWidth, conIconHeight);
     conIcon->SetColor(7);
     conIcon->SetAlpha(a);
     n1 = 0;
@@ -2792,7 +2801,7 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
     for (i = 0; i < 21; i++) {
         n0 = IconNo(i, con, bta, atr);
         if (n0 != -1) {
-            conIcon->SetPos(x + conIconWidth[0] * (n1 % 5), y + (n1 / 5) * -32);
+            conIcon->SetPos(x + conIconWidth * (n1 % 5), y + (n1 / 5) * -conIconHeight);
             conIcon->MakePacket(n0, 1);
             n1++;
         }
@@ -3840,15 +3849,8 @@ void ccMenuCtrl::SetMenuFace(int code)
 // Breeders use a fixed camera per server
 void ccMenuCtrl::SetMerchantCamera()
 {
-    class S {
-    public:
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR view;
-        sceVu0FVECTOR dirc;
-        sceVu0FMATRIX m;
-    };
-    S* s;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    MenuCameraScratch* s;
+    s = (MenuCameraScratch*)ccSpadAlloc(sizeof(MenuCameraScratch));
 
     changeCamera(3);
     if (cmndTarget->GetType() & 0x08000000) {
@@ -3892,17 +3894,10 @@ void ccMenuCtrl::SetMerchantCamera()
 // 240 behind the player, turned 12 degrees aside
 void ccMenuCtrl::SetFountainCamera()
 {
-    class S {
-    public:
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR view;
-        sceVu0FVECTOR d;
-        sceVu0FMATRIX m;
-    };
-    S* s;
+    MenuCameraScratch* s;
     float dirc;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (MenuCameraScratch*)ccSpadAlloc(sizeof(MenuCameraScratch));
     changeCamera(3);
     sceVu0CopyVector(s->view, cmndTargetPrev->pos);
     s->view[2] += 100.0f;
@@ -3915,8 +3910,8 @@ void ccMenuCtrl::SetFountainCamera()
 
     sceVu0CopyVector(s->pos, plw.pw->pos);
     s->pos[2] += 100.0f;
-    ZERO_VECTOR(s->d);
-    s->d[0] = 240.0f;
+    ZERO_VECTOR(s->dirc);
+    s->dirc[0] = 240.0f;
     dirc = atan2f(s->pos[1] - s->view[1], s->pos[0] - s->view[0]) - 0.20943952f;
     if (dirc < -3.1415927f) {
         dirc += 6.2831855f;
@@ -3924,12 +3919,12 @@ void ccMenuCtrl::SetFountainCamera()
 
     sceVu0UnitMatrix(s->m);
     sceVu0RotMatrixZ(s->m, s->m, dirc);
-    sceVu0ApplyMatrix(s->d, s->m, s->d);
-    sceVu0AddVector(s->pos, s->pos, s->d);
+    sceVu0ApplyMatrix(s->dirc, s->m, s->dirc);
+    sceVu0AddVector(s->pos, s->pos, s->dirc);
     cameraSetView(s->view, camID);
     cameraSetPos(s->pos, camID);
-    cameraGetRot(s->d, camID);
-    cameraSetRot(s->d, camID);
+    cameraGetRot(s->dirc, camID);
+    cameraSetRot(s->dirc, camID);
     ccSys->spadAdrs = (upointer)s;
 }
 
@@ -8445,7 +8440,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 1:
             if (plw.pw->condition.dead == 0) {
                 baTemp->pAtk = -20;
-                baTime->pAtk = buffTime[0];
+                baTime->pAtk = buffTime;
                 plw.pw->conditionNum = 7;
                 effSkillStartEffect(plw.pw, 0, 1);
             }
@@ -8453,7 +8448,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 2:
             if (plw.pw->condition.dead == 0) {
                 baTemp->pDef = -20;
-                baTime->pDef = buffTime[0];
+                baTime->pDef = buffTime;
                 plw.pw->conditionNum = 8;
                 effSkillStartEffect(plw.pw, 0, 1);
             }
@@ -8461,7 +8456,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 3:
             if (plw.pw->condition.dead == 0) {
                 baTemp->pHit = -20;
-                baTime->pHit = buffTime[0];
+                baTime->pHit = buffTime;
                 plw.pw->conditionNum = 9;
                 effSkillStartEffect(plw.pw, 0, 1);
             }
@@ -8469,7 +8464,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 4:
             if (plw.pw->condition.dead == 0) {
                 baTemp->mAtk = -20;
-                baTime->mAtk = buffTime[0];
+                baTime->mAtk = buffTime;
                 plw.pw->conditionNum = 10;
                 effSkillStartEffect(plw.pw, 0, 1);
             }
@@ -8477,7 +8472,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 5:
             if (!plw.pw->condition.dead) {
                 baTemp->mDef = -20;
-                baTime->mDef = buffTime[0];
+                baTime->mDef = buffTime;
                 plw.pw->conditionNum = 11;
                 effSkillStartEffect(plw.pw, 0, 1);
             }
@@ -8485,7 +8480,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 6:
             if (plw.pw->condition.dead == 0) {
                 baTemp->mHit = -20;
-                baTime->mHit = buffTime[0];
+                baTime->mHit = buffTime;
                 plw.pw->conditionNum = 12;
                 effSkillStartEffect(plw.pw, 0, 1);
             }
@@ -8493,7 +8488,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 7:
             if (plw.pw->GetCondition()->dead == 0) {
                 if (rnd >= param->real.tolerance.body) {
-                    plw.pw->GetCondition()->poison = curseTime[0];
+                    plw.pw->GetCondition()->poison = poisonTime;
                     plw.pw->conditionNum = 0;
                 }
                 else {
@@ -8506,7 +8501,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 8:
             if (plw.pw->GetCondition()->dead == 0) {
                 if (rnd >= param->real.tolerance.body) {
-                    plw.pw->GetCondition()->paralysis = sleepTime[0];
+                    plw.pw->GetCondition()->paralysis = paralysisTime;
                     plw.pw->conditionNum = 1;
                 }
                 else {
@@ -8519,7 +8514,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 9:
             if (plw.pw->GetCondition()->dead == 0) {
                 if (rnd >= param->real.tolerance.body) {
-                    plw.pw->GetCondition()->speed = speedTime[0];
+                    plw.pw->GetCondition()->speed = speedTime;
                     plw.pw->GetCondition()->speedValue = 0.5f;
                     plw.pw->conditionNum = 2;
                 }
@@ -8533,7 +8528,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 10:
             if (plw.pw->GetCondition()->dead == 0) {
                 if (rnd >= param->real.tolerance.spirit) {
-                    plw.pw->GetCondition()->charm = confusionTime[0];
+                    plw.pw->GetCondition()->charm = charmTime;
                     plw.pw->conditionNum = 3;
                 }
                 else {
@@ -8546,7 +8541,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 11:
             if (plw.pw->GetCondition()->dead == 0) {
                 if (rnd >= param->real.tolerance.spirit) {
-                    plw.pw->GetCondition()->confusion = charmTime[0];
+                    plw.pw->GetCondition()->confusion = confusionTime;
                     plw.pw->conditionNum = 4;
                 }
                 else {
@@ -8559,7 +8554,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 12:
             if (plw.pw->GetCondition()->dead == 0) {
                 if (rnd >= param->real.tolerance.spirit) {
-                    plw.pw->GetCondition()->sleep = paralysisTime[0];
+                    plw.pw->GetCondition()->sleep = sleepTime;
                     plw.pw->conditionNum = 5;
                 }
                 else {
@@ -8572,7 +8567,7 @@ void ccMenuCtrl::DataDrainMenu()
         case 13:
             if (!plw.pw->GetCondition()->dead) {
                 if (rnd >= param->real.tolerance.spirit) {
-                    plw.pw->GetCondition()->curse = poisonTime[0];
+                    plw.pw->GetCondition()->curse = curseTime;
                     plw.pw->conditionNum = 6;
                 }
                 else {
@@ -8587,7 +8582,7 @@ void ccMenuCtrl::DataDrainMenu()
                 c = ccPartyManager.GetMemberChar(i);
                 if (c && c->condition.dead == 0) {
                     if (rnd >= ((ccSpcParam*)c->personality)->real.tolerance.body) {
-                        c->condition.poison = curseTime[0];
+                        c->condition.poison = poisonTime;
                         c->conditionNum = 0;
                     }
                     else {
@@ -8604,7 +8599,7 @@ void ccMenuCtrl::DataDrainMenu()
                 c = ccPartyManager.GetMemberChar(i);
                 if (c && c->condition.dead == 0) {
                     if (rnd >= ((ccSpcParam*)c->personality)->real.tolerance.body) {
-                        c->condition.paralysis = sleepTime[0];
+                        c->condition.paralysis = paralysisTime;
                         c->conditionNum = 1;
                     }
                     else {
@@ -8621,7 +8616,7 @@ void ccMenuCtrl::DataDrainMenu()
                 c = ccPartyManager.GetMemberChar(i);
                 if (c && c->condition.dead == 0) {
                     if (rnd >= ((ccSpcParam*)c->personality)->real.tolerance.body) {
-                        c->condition.speed = speedTime[0];
+                        c->condition.speed = speedTime;
                         c->condition.speedValue = 0.5f;
                         c->conditionNum = 2;
                     }
@@ -8639,7 +8634,7 @@ void ccMenuCtrl::DataDrainMenu()
                 c = ccPartyManager.GetMemberChar(i);
                 if (c && c->condition.dead == 0) {
                     if (rnd >= ((ccSpcParam*)c->personality)->real.tolerance.spirit) {
-                        c->condition.charm = confusionTime[0];
+                        c->condition.charm = charmTime;
                         c->conditionNum = 3;
                     }
                     else {
@@ -8656,7 +8651,7 @@ void ccMenuCtrl::DataDrainMenu()
                 c = ccPartyManager.GetMemberChar(i);
                 if (c && c->condition.dead == 0) {
                     if (rnd >= ((ccSpcParam*)c->personality)->real.tolerance.spirit) {
-                        c->condition.confusion = charmTime[0];
+                        c->condition.confusion = confusionTime;
                         c->conditionNum = 4;
                     }
                     else {
@@ -8673,7 +8668,7 @@ void ccMenuCtrl::DataDrainMenu()
                 c = ccPartyManager.GetMemberChar(i);
                 if (c && c->condition.dead == 0) {
                     if (rnd >= ((ccSpcParam*)c->personality)->real.tolerance.spirit) {
-                        c->condition.sleep = paralysisTime[0];
+                        c->condition.sleep = sleepTime;
                         c->conditionNum = 5;
                     }
                     else {
@@ -8690,7 +8685,7 @@ void ccMenuCtrl::DataDrainMenu()
                 c = ccPartyManager.GetMemberChar(i);
                 if (c && !c->condition.dead) {
                     if (rnd >= ((ccSpcParam*)c->personality)->real.tolerance.spirit) {
-                        c->condition.curse = poisonTime[0];
+                        c->condition.curse = curseTime;
                         c->conditionNum = 6;
                     }
                     else {
@@ -9002,7 +8997,6 @@ void ccMenuCtrl::DataDrainMenu()
                     Disp();
                     ccBreathThread(1);
                 } while (!ccMsg->Check(0));
-#ifndef __MWERKS__
                 // The fifth page comes from the next row. The last row reaches the following table.
                 if (i < 4) {
                     str = dataDrainEvolutionStr[dn - 1][i];
@@ -9013,9 +9007,6 @@ void ccMenuCtrl::DataDrainMenu()
                 else {
                     str = statusBeffStr[0];
                 }
-#else
-                str = dataDrainEvolutionStr[dn - 1][i];
-#endif
                 ChangeInfo2(ccKanjiStrSeparate(str, 0), ccKanjiStrSeparate(str, 1));
             }
 
@@ -11457,7 +11448,6 @@ void ccMenuCtrl::PartyInMenuDisp()
     LevelDisp(x, y, faceNum, 1);
 }
 
-#pragma opt_propagation off
 static void ccThPartyAdd(ccTscb* tscb)
 {
     int id;
@@ -11474,7 +11464,6 @@ static void ccThPartyAdd(ccTscb* tscb)
         tscb->Breath(1);
     }
 }
-#pragma opt_propagation reset
 
 void ccMenuCtrl::PartyOutMenu()
 {
@@ -14164,7 +14153,7 @@ void ccMenuCtrl::ItemStatusMenuDisp()
 
     cmnd = 0;
     for (fn = 0; fn < 3; fn++) {
-        if (cmnd = ccPartyManager.GetMemberChar(fn)) {
+        if ((cmnd = ccPartyManager.GetMemberChar(fn)) != nullptr) {
             if (y == temp[0]) {
                 break;
             }
@@ -17997,7 +17986,6 @@ void ccMenuCtrl::TradeMenuDisp()
 static int presentFriendThreshold[8] = { -3000, 0, 1000, 3000, 100, 5000, 10000, 20000 };
 
 // The gift's trade value sets the friendship gained and the reply
-#pragma opt_loop_invariants on
 void ccMenuCtrl::PresentMenu()
 {
     ccMenuList* ml;
@@ -18494,7 +18482,6 @@ void ccMenuCtrl::PresentMenu()
         break;
     }
 }
-#pragma opt_loop_invariants reset
 
 // ThrowItemMenuDisp, labelled for giving
 void ccMenuCtrl::PresentMenuDisp()
@@ -19126,7 +19113,6 @@ void ccMenuCtrl::BuyMenu()
     }
 }
 
-#pragma opt_returnloopdepthinstatementvalue on
 void ccMenuCtrl::BuyMenuDisp()
 {
     ccMenuList* ml;
@@ -19337,7 +19323,6 @@ void ccMenuCtrl::BuyMenuDisp()
         font->MakeNum(0, 2, saveData->GetItemNum(0, il[ml->select] >> 16, il[ml->select] & 0xFFFF));
     }
 }
-#pragma opt_returnloopdepthinstatementvalue reset
 
 static inline void ClearEmptyLine(char*& line)
 {
@@ -19689,7 +19674,7 @@ void ccMenuCtrl::RecordMenuDisp()
 
             info = saveSys->GetInfo(i);
 
-            if (info->clearFlag >= volumeNum) {
+            if (info->clearFlag > 0) {
                 menuKanji->SetColor(6);
                 settingKanji[sk]->SetColor(6);
                 font->SetColor(6);

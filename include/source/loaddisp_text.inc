@@ -1,4 +1,3 @@
-#line 2 "include/source/loaddisp_text.inc"
 // Loading screen town titles, names and server letters
 
 // Three names for each town; Mutation adds a sixth entry that repeats Lia Fail

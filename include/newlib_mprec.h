@@ -1,4 +1,3 @@
-#line 2 "include/newlib_mprec.h"
 #ifndef NEWLIB_MPREC_H
 #define NEWLIB_MPREC_H
 

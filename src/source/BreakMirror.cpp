@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\BreakMirror.cpp"
 #include "math.h"
 #include "stdlib.h"
 #include "source/BreakMirror.h"
@@ -13,12 +12,6 @@
 // Unused
 ccParticleGeneratorParam MirrorGenerator;
 ccParticleForceFieldParam MirrorForceField[1];
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 void BreakMirror::MainMirror()
 {

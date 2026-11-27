@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\town05.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "stdio.h"
@@ -37,12 +36,6 @@ LIGHT_INFO town05Light[20] = {
 // Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 // A world coordinate in map steps
 static inline int MapStep(float v, float step)

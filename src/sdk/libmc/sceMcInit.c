@@ -49,8 +49,8 @@ static int* typeAddr;
 static int* freeAddr;
 static int* formAddr;
 static McFileInfoBytes buffFileInfo __attribute__((aligned(64)));
-static McCommand sifParamOrd;
-static McNameReq sifParamFname;
+static McCommand sifParamOrd __attribute__((aligned(64)));
+static McNameReq sifParamFname __attribute__((aligned(64)));
 static McReadReply sifParamNext __attribute__((aligned(64)));
 static char currentDir[4096] __attribute__((aligned(64)));
 static int retval[16] __attribute__((aligned(64)));
@@ -104,6 +104,7 @@ int sceMcInit(void)
         }
 
         for (i = 0x100000; i != 0; i--) {
+            __asm__ volatile("" : "+r"(i));
         }
     }
 

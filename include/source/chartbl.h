@@ -1,10 +1,11 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\chartbl.h"
-// Original header name unknown
 #ifndef CHARTBL_H
 #define CHARTBL_H
 
 class ccSpcParamData;
 
-extern ccSpcParamData charTbl[];
+extern ccSpcParamData charTblVol[4][21];
+
+ccSpcParamData* ccGetCharTbl(int vol);
+ccSpcParamData* ccGetCurrentCharTbl();
 
 #endif

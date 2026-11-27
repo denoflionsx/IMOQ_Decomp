@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\message.h"
 #ifndef MESSAGE_H
 #define MESSAGE_H
 
@@ -15,7 +14,7 @@ public:
     /* 0x04 */ ccMsgData* chain;
     /* 0x08 */ char* str[4];
 }; /* size 0x18 */
-typedef char check_size_ccMsgData[sizeof(ccMsgData) == 0x18 ? 1 : -1];
+static_assert(sizeof(ccMsgData) == 0x18);
 
 class ccMessage {
 public:
@@ -72,7 +71,7 @@ public:
         dy = y;
     }
 }; /* size 0x198 */
-typedef char check_size_ccMessage[sizeof(ccMessage) == 0x198 ? 1 : -1];
+static_assert(sizeof(ccMessage) == 0x198);
 
 class ccEvMsgData {
 public:
@@ -84,7 +83,7 @@ public:
         return name;
     }
 }; /* size 0xc */
-typedef char check_size_ccEvMsgData[sizeof(ccEvMsgData) == 0xc ? 1 : -1];
+static_assert(sizeof(ccEvMsgData) == 0xc);
 
 class ccChar;
 class ccSprite;
@@ -108,7 +107,7 @@ public:
     void CloseChat();
     void DrawWindow(int h, int v, int n, int col, int a);
 }; /* size 0x1a0 */
-typedef char check_size_ccChatMsg[sizeof(ccChatMsg) == 0x1a0 ? 1 : -1];
+static_assert(sizeof(ccChatMsg) == 0x1a0);
 
 extern ccMessage* ccMsg;
 extern ccChatMsg* ccChat;

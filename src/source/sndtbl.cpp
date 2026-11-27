@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\sndtbl.cpp"
 #include "source/sndlib.h"
 
 // Effect programs, sequence ports, volumes, streamed BGM pairs

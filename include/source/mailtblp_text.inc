@@ -1,4 +1,3 @@
-#line 2 "include/source/mailtblp_text.inc"
 // Replies and mail; a body is a line count and its lines
 // A mail offers up to two replies, copied at start-up
 

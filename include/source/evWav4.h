@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\evWav4.h"
 // Original header name unknown
 #ifndef EVWAV4_H
 #define EVWAV4_H

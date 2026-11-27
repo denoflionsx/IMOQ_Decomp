@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\evtbl.h"
 // Original header name unknown
 #ifndef EVTBL_H
 #define EVTBL_H

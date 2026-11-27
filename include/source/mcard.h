@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mcard.h"
 #ifndef MCARD_H
 #define MCARD_H
 
@@ -12,7 +11,7 @@ public:
     /* 0x0C */ int format;
     /* 0x10 */ int result;
 }; /* size 0x14 */
-typedef char check_size_MC_INFO[sizeof(MC_INFO) == 0x14 ? 1 : -1];
+static_assert(sizeof(MC_INFO) == 0x14);
 
 class ccMcard {
 public:
@@ -31,7 +30,7 @@ public:
     int CheckPort(int portNum, int slot);
     void errorCheck(int, int);
 }; /* size 0x42c */
-typedef char check_size_ccMcard[sizeof(ccMcard) == 0x42c ? 1 : -1];
+static_assert(sizeof(ccMcard) == 0x42c);
 
 extern ccMcard* ccMc;
 

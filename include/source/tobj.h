@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\tobj.h"
 #ifndef TOBJ_H
 #define TOBJ_H
 
@@ -30,7 +29,7 @@ public:
     void Draw();
     void Move();
 }; /* size 0x50 */
-typedef char check_size_TOBJ[sizeof(TOBJ) == 0x50 ? 1 : -1];
+static_assert(sizeof(TOBJ) == 0x50);
 
 class BIRD {
 public:
@@ -52,6 +51,6 @@ public:
     void Draw();
     void Move();
 }; /* size 0x50 */
-typedef char check_size_BIRD[sizeof(BIRD) == 0x50 ? 1 : -1];
+static_assert(sizeof(BIRD) == 0x50);
 
 #endif

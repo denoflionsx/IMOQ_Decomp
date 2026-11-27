@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysblt.cpp"
 #include "eekernel.h"
 #include "libgraph.h"
 #include "system/sysblt.h"

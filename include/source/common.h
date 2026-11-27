@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\common.h"
 #ifndef COMMON_H
 #define COMMON_H
 
@@ -27,7 +26,7 @@ public:
     /* 0x1C */ float width;
     /* 0x20 */ void* msg;
 }; /* size 0x24 */
-typedef char check_size_ccCharBaseParam[sizeof(ccCharBaseParam) == 0x24 ? 1 : -1];
+static_assert(sizeof(ccCharBaseParam) == 0x24);
 
 class ccBattleAbility {
 public:
@@ -40,7 +39,7 @@ public:
     /* 0x0C */ signed short mHit;
     /* 0x0E */ signed short mEva;
 }; /* size 0x10 */
-typedef char check_size_ccBattleAbility[sizeof(ccBattleAbility) == 0x10 ? 1 : -1];
+static_assert(sizeof(ccBattleAbility) == 0x10);
 
 class ccAttribute {
 public:
@@ -51,14 +50,14 @@ public:
     /* 0x08 */ signed short thunder;
     /* 0x0A */ signed short dark;
 }; /* size 0xc */
-typedef char check_size_ccAttribute[sizeof(ccAttribute) == 0xc ? 1 : -1];
+static_assert(sizeof(ccAttribute) == 0xc);
 
 class ccTolerance {
 public:
     /* 0x00 */ signed short spirit;
     /* 0x02 */ signed short body;
 }; /* size 0x4 */
-typedef char check_size_ccTolerance[sizeof(ccTolerance) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccTolerance) == 0x4);
 
 class ccCharParamElement {
 public:
@@ -66,7 +65,7 @@ public:
     /* 0x10 */ ccAttribute attribute;
     /* 0x1C */ ccTolerance tolerance;
 }; /* size 0x20 */
-typedef char check_size_ccCharParamElement[sizeof(ccCharParamElement) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccCharParamElement) == 0x20);
 
 class ccBattleEffect {
 public:
@@ -76,7 +75,7 @@ public:
     /* 0x06 */ signed short dying;
     /* 0x08 */ signed short invincible;
 }; /* size 0xa */
-typedef char check_size_ccBattleEffect[sizeof(ccBattleEffect) == 0xa ? 1 : -1];
+static_assert(sizeof(ccBattleEffect) == 0xa);
 
 class ccItemParam {
 public:
@@ -86,7 +85,7 @@ public:
     /* 0x0C */ signed int price;
     /* 0x10 */ char* str;
 }; /* size 0x14 */
-typedef char check_size_ccItemParam[sizeof(ccItemParam) == 0x14 ? 1 : -1];
+static_assert(sizeof(ccItemParam) == 0x14);
 
 // ccsname: its own model file, if any
 class ccEquipmentParam {
@@ -102,7 +101,7 @@ public:
     /* 0x40 */ signed int price;
     /* 0x44 */ char* str;
 }; /* size 0x48 */
-typedef char check_size_ccEquipmentParam[sizeof(ccEquipmentParam) == 0x48 ? 1 : -1];
+static_assert(sizeof(ccEquipmentParam) == 0x48);
 
 class ccEquipment {
 public:
@@ -113,7 +112,7 @@ public:
     /* 0x08 */ signed short weapon;
     /* 0x0A */ signed short shield;
 }; /* size 0xc */
-typedef char check_size_ccEquipment[sizeof(ccEquipment) == 0xc ? 1 : -1];
+static_assert(sizeof(ccEquipment) == 0xc);
 
 // Party character's starting parameters
 class ccSpcParamData {
@@ -127,7 +126,7 @@ public:
     /* 0x58 */ signed short job;
     /* 0x5A */ signed short friendship;
 }; /* size 0x5c */
-typedef char check_size_ccSpcParamData[sizeof(ccSpcParamData) == 0x5c ? 1 : -1];
+static_assert(sizeof(ccSpcParamData) == 0x5c);
 
 class ccSpcParam {
 public:
@@ -144,7 +143,7 @@ public:
     /* 0xD8 */ signed short job;
     /* 0xDA */ signed short friendship;
 }; /* size 0xdc */
-typedef char check_size_ccSpcParam[sizeof(ccSpcParam) == 0xdc ? 1 : -1];
+static_assert(sizeof(ccSpcParam) == 0xdc);
 
 class ccCondition {
 public:
@@ -171,7 +170,7 @@ class ccGimmickParam {
 public:
     /* 0x00 */ ccCharBaseParam base;
 }; /* size 0x24 */
-typedef char check_size_ccGimmickParam[sizeof(ccGimmickParam) == 0x24 ? 1 : -1];
+static_assert(sizeof(ccGimmickParam) == 0x24);
 
 class ccChar {
 public:

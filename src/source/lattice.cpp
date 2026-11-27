@@ -1,5 +1,5 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\lattice.cpp"
 #include "stdlib.h"
+#include <iterator>
 #include "source/lattice.h"
 #include "source/player.h"
 #include "source/world_man.h"
@@ -7,6 +7,18 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
+
+namespace {
+
+struct LatticePacketScratch {
+    ccQW* pack;
+    ccQW v1;
+    ccQW v2;
+    ccQW c;
+    sceVu0FVECTOR tp;
+};
+
+} // namespace
 
 // Unused
 static unsigned long latticeGIFtag1[2];
@@ -85,23 +97,15 @@ void ccLattice::ClearCnt()
     }
 }
 
-// FAKEMATCH: bound assignment
 void ccLattice::MakePacket(int x, int a, int b, int k)
 {
-    struct S {
-        ccQW* pack;
-        ccQW v1;
-        ccQW v2;
-        ccQW c;
-        sceVu0FVECTOR tp;
-    };
-    S* s;
+    LatticePacketScratch* s;
     int ptr;
     int n;
     unsigned int kick;
     kick = 0;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (LatticePacketScratch*)ccSpadAlloc(sizeof(LatticePacketScratch));
 
     if (vertex[x].calcFlag[a]) {
         sceVu0CopyVector(s->v1.fv, (float*)vertex[x].pos2[a]);
@@ -125,7 +129,7 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
         sortZ += vertex[x].pos[b][2];
     }
 
-    if (s->v1.ui32[2] > (unsigned)(ptr = -1) || s->v1.i32[2] < 0 || s->v2.i32[2] < 0) {
+    if (s->v1.i32[2] < 0 || s->v2.i32[2] < 0) {
         kick = 0x8000;
     }
 
@@ -328,7 +332,7 @@ void ccLattice::Disp()
 
     ccLayer::active = alp;
 
-    for (i = 0, j = 0; i < 16; i++) {
+    for (i = 0, j = 0; i < std::size(vertex); i++) {
         if (vertex[i].cnt > 0) {
             if (--vertex[i].cnt <= 0) {
                 vertex[i].cnt = 0;
@@ -343,7 +347,7 @@ void ccLattice::Disp()
         }
     }
 
-    if (j == 16 && head != tail) {
+    if (j == std::size(vertex) && head != tail) {
         tail = head;
     }
 }

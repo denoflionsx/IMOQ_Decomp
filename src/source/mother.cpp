@@ -1,4 +1,5 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mother.cpp"
+#include <iterator>
+#include "source/constants.h"
 #include "source/namemsg.h"
 #include "source/calc.h"
 #include "source/dtmenu.h"
@@ -8,8 +9,8 @@
 
 #include "mwUtils_PS2.h"
 
-// Not gp-relative in retail
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 4;
+// Current active volume (1 = Infection, 2 = Mutation, 3 = Outbreak, 4 = Quarantine)
+int volumeNum = 1;
 
 #include "source/camera.h"
 #include "source/ccSaveData.h"
@@ -127,17 +128,16 @@ inline ccGame::~ccGame()
 
 void ccGame::Init()
 {
-    status = 0;
-    request[0] = 0;
-    request[1] = 0;
-    request[2] = 0;
-    request[3] = 0;
+    status = imoq::kGameStatusBoot;
+    for (int& req : request) {
+        req = 0;
+    }
 
     setupMode = 0;
 
-    gameCnt[0] = 0;
-    gameCnt[1] = 0;
-    gameCnt[2] = 0;
+    for (int& cnt : gameCnt) {
+        cnt = 0;
+    }
     gameCntTotal = 0;
     gameCntStop = 0;
 
@@ -151,10 +151,9 @@ void ccGame::Init()
 
 void ccGame::ChangeRequest(int num, int sf)
 {
-    int i;
-    for (i = 0; i < 4; i++) {
-        if (request[i] == 0) {
-            request[i] = num;
+    for (int& req : request) {
+        if (req == 0) {
+            req = num;
             break;
         }
     }
@@ -337,6 +336,25 @@ void ccGame::SetInBattle(int n)
     }
 }
 
+int ccGetVolumeFromClearFlag(int clearFlag)
+{
+    int vol = clearFlag + 1;
+    if (vol < kMinVolume) {
+        return kMinVolume;
+    }
+    if (vol > kMaxVolume) {
+        return kMaxVolume;
+    }
+    return vol;
+}
+
+void ccSyncVolumeFromSave()
+{
+    if (saveData) {
+        volumeNum = ccGetVolumeFromClearFlag(saveData->clearFlag);
+    }
+}
+
 void ccResetPlayTime()
 {
     if (game) {
@@ -352,30 +370,31 @@ void ccResetPlayTime()
 static inline void AddCnt(int v, ccGame* g, int i)
 {
     g->gameCnt[i] += v;
-    if (g->gameCnt[i] > 215999940) {
-        g->gameCnt[i] = 215999940;
+    if (g->gameCnt[i] > imoq::kMaxPlayTimeFrames) {
+        g->gameCnt[i] = imoq::kMaxPlayTimeFrames;
     }
 }
 
 static inline void AddTotal(int v, ccGame* g)
 {
     g->gameCntTotal += v;
-    if (g->gameCntTotal > 215999940) {
-        g->gameCntTotal = 215999940;
+    if (g->gameCntTotal > imoq::kMaxPlayTimeFrames) {
+        g->gameCntTotal = imoq::kMaxPlayTimeFrames;
     }
 }
 
 void ccAddPlayTime()
 {
     if (game && !game->gameCntStop) {
-        AddCnt(ccSys->GetFrameRate(), game, 0);
-        AddCnt(ccSys->GetFrameRate(), game, 1);
-        AddCnt(ccSys->GetFrameRate(), game, 2);
-        AddTotal(ccSys->GetFrameRate(), game);
+        const int rate = ccSys->GetFrameRate();
+        for (int i = 0; i < static_cast<int>(std::size(game->gameCnt)); i++) {
+            AddCnt(rate, game, i);
+        }
+        AddTotal(rate, game);
 
-        saveData->playTime += ccSys->GetFrameRate();
-        if (saveData->playTime > 215999940) {
-            saveData->playTime = 215999940;
+        saveData->playTime += rate;
+        if (saveData->playTime > imoq::kMaxPlayTimeFrames) {
+            saveData->playTime = imoq::kMaxPlayTimeFrames;
         }
     }
 }
@@ -449,11 +468,12 @@ restart:
     ccSetFileListGcmn();
     ccFileExistCheck(0);
 
+    volumeNum = kMinVolume;
     game->Init();
     saveData->Init(1);
     eventMng->Init();
 
-    ccStartEvent(4, 0);
+    ccStartEvent(volumeNum, 0);
     game->ChangeRequest(2, 7);
     while (1) {
         switch (PopRequest(game)) {

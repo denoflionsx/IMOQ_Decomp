@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sysaxis.cpp"
 #include "system/sysaxis.h"
 #include "libvu0.h"
 #include "math.h"
@@ -11,7 +10,7 @@ int EigenVector(float* t, float* v0, sceVu0FMATRIX m)
     sceVu0FVECTOR nv;
     int i;
     int j;
-    int maxcol;
+    int maxcol = 0;
     float f;
     float maxf;
     sceVu0CopyMatrix(me, m);

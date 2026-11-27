@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\bosscam.h"
 #ifndef BOSSCAM_H
 #define BOSSCAM_H
 
@@ -92,6 +91,6 @@ public:
         MaxRenge = r;
     }
 }; /* size 0x150 */
-typedef char check_size_ccBossCam[sizeof(ccBossCam) == 0x150 ? 1 : -1];
+static_assert(sizeof(ccBossCam) == 0x150);
 
 #endif

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss05.cpp"
 #include "source/areab0.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -95,9 +94,6 @@ public:
     int EntrySlave(int sn, int on);
     void SendMessage(ccBoss05Brother* br, int msg);
 }; /* size 0x29410 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss05[sizeof(ccBoss05) == 0x29410 ? 1 : -1];
-#endif
 
 class ccBoss05Brother : public ccBoss {
 public:
@@ -144,7 +140,7 @@ public:
         return m_sendMsgFlag[m];
     }
 }; /* size 0x294E0 */
-typedef char check_size_ccBoss05Brother[sizeof(ccBoss05Brother) == 0x294E0 ? 1 : -1];
+static_assert(sizeof(ccBoss05Brother) == 0x294E0);
 
 static inline void HideCommandTarget(ccBoss* bs)
 {

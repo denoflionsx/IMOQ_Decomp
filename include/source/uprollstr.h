@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\uprollstr.h"
 #ifndef UPROLLSTR_H
 #define UPROLLSTR_H
 
@@ -17,7 +16,7 @@ public:
     /* 0x24 */ float sx;
     /* 0x28 */ float sy;
 }; /* size 0x2c */
-typedef char check_size_ccUprollStrLine[sizeof(ccUprollStrLine) == 0x2c ? 1 : -1];
+static_assert(sizeof(ccUprollStrLine) == 0x2c);
 
 class ccUprollStr {
 public:
@@ -39,7 +38,7 @@ public:
         this->y = y;
     }
 }; /* size 0x2cc */
-typedef char check_size_ccUprollStr[sizeof(ccUprollStr) == 0x2cc ? 1 : -1];
+static_assert(sizeof(ccUprollStr) == 0x2cc);
 
 // Circular doubly linked list node
 class ccList2 {
@@ -67,7 +66,7 @@ public:
         r->next = this;
     }
 }; /* size 0x8 */
-typedef char check_size_ccList2[sizeof(ccList2) == 0x8 ? 1 : -1];
+static_assert(sizeof(ccList2) == 0x8);
 
 // Rolling strings over one character
 class ccDamUprStr {
@@ -85,7 +84,7 @@ public:
     static void DrawAll();
     static ccDamUprStr* AddStr(const char* str, int col, int ftype, ccChar* ch, float sx, float sy);
 }; /* size 0x2d8 */
-typedef char check_size_ccDamUprStr[sizeof(ccDamUprStr) == 0x2d8 ? 1 : -1];
+static_assert(sizeof(ccDamUprStr) == 0x2d8);
 
 int ccConditionIconNum(ccChar* cmnd);
 

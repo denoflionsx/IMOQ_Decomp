@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\bbsmsg.h"
 #ifndef BBSMSG_H
 #define BBSMSG_H
 
@@ -11,7 +10,7 @@ public:
     /* 0x0C */ int maxLines;
     /* 0x10 */ char* message;
 }; /* size 0x14 */
-typedef char check_size_ccBBSMsgList[sizeof(ccBBSMsgList) == 0x14 ? 1 : -1];
+static_assert(sizeof(ccBBSMsgList) == 0x14);
 
 class ccBBSThreadList {
 public:
@@ -19,7 +18,7 @@ public:
     /* 0x04 */ ccBBSMsgList* msgList;
     /* 0x08 */ int msgNum;
 }; /* size 0xc */
-typedef char check_size_ccBBSThreadList[sizeof(ccBBSThreadList) == 0xC ? 1 : -1];
+static_assert(sizeof(ccBBSThreadList) == 0xC);
 
 extern ccBBSThreadList bbsThreadTbl[];
 extern ccBBSThreadList bbsThreadTblP[];

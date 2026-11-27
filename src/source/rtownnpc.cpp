@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\rtownnpc.cpp"
 #include "source/rtownnpc.h"
 #include "libvu0.h"
 #include "math.h"
@@ -24,9 +23,6 @@
 #include "system/libccs.h"
 #include "system/libccs2.h"
 
-#ifdef __MWERKS__
-typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
-#endif
 
 inline void Chat(char* m, ccChar* c)
 {
@@ -539,7 +535,7 @@ ccChar* ccSetEventRtownPC(int npcId)
         ccNaviGetLandmarkPos(ep.pos, markPos2[0]);
     }
     else {
-        name = tvpcDummyName[markPos2[0]];
+        name = tvpcDummyName[static_cast<unsigned char>(markPos2[0])];
         dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
         sceVu0CopyVector(ep.pos, dmy->pos);
         if (markPos2[0] < 3) {

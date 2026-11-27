@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\evWav4.cpp"
 #include "source/seWavTbl.h"
 #include "source/evWav4.h"
 

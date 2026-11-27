@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmsymbol.cpp"
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
@@ -37,7 +36,7 @@ public:
     void fade(int act, int var);
     void main(int sw);
 }; /* size 0x20 */
-typedef char check_size_ccSymFire[sizeof(ccSymFire) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccSymFire) == 0x20);
 
 class ccGimSymbol : public ccGimmick {
 public:
@@ -109,9 +108,6 @@ public:
         lgtFlag = 1;
     }
 }; /* size 0x710 */
-#ifdef __MWERKS__
-typedef char check_size_ccGimSymbol[sizeof(ccGimSymbol) == 0x710 ? 1 : -1];
-#endif
 
 static const int symbolSkillTbl[16] = {
     0x128, 0x128, 0x129, 0x12A, 0x12B, 0x12C, 0x12D, 0x12E, 0x12F, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF, 0xC0, 0x128,
@@ -471,7 +467,6 @@ unsigned char ccGimSymbol::main()
     return ret;
 }
 
-#pragma opt_propagation off
 unsigned char ccGimSymbol::symMain()
 {
     if (initFlag) {
@@ -550,7 +545,6 @@ unsigned char ccGimSymbol::symMain()
     return 0;
 }
 
-#pragma opt_propagation on
 unsigned char ccGimSymbol::objMain()
 {
     sceVu0FVECTOR expPos;

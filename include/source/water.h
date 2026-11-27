@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\water.h"
 // Original header name unknown
 #ifndef WATER_H
 #define WATER_H

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\pgbreed.h"
 #ifndef PGBREED_H
 #define PGBREED_H
 
@@ -104,7 +103,7 @@ public:
     void moveCam();
     void testDisp();
 }; /* size 0x330 */
-typedef char check_size_ccPGuso[sizeof(ccPGuso) == 0x330 ? 1 : -1];
+static_assert(sizeof(ccPGuso) == 0x330);
 
 extern FOOD_PARAM foodTbl[];
 

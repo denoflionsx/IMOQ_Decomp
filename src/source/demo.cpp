@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\demo.cpp"
 #include "source/namemsg.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"

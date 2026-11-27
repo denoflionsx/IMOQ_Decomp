@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\pgbreed.cpp"
 #include "math.h"
 #include "stdlib.h"
 #include "source/calc.h"
@@ -1686,11 +1685,6 @@ void ccPGuso::evoActAdult()
 
             if (anmNow->frameNow == 50) {
                 effEvolvePG(this);
-            }
-            // FAKEMATCH: prevent MWCC 3.0b38 from jump-threading bne past the case 2 break
-            {
-                int x = evonum ? 1 : 2;
-                (void)x;
             }
         }
         break;

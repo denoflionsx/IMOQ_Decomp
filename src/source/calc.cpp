@@ -1,10 +1,67 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\calc.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
 #include "source/camera.h"
 #include "source/player.h"
 #include "system/system.h"
+
+namespace {
+
+constexpr float kPiF = 3.14159265358979323846f;
+constexpr float kRadToShortScale = 32768.0f / kPiF;
+constexpr float kShortToRadScale = kPiF / 32768.0f;
+
+struct Dirc0Scratch {
+    signed short deg;
+    float xx;
+    float yy;
+    float zz;
+};
+
+struct DircScratch {
+    float xx;
+    float yy;
+    float zz;
+};
+
+struct Dist2DScratch {
+    float xx;
+    float yy;
+    sceVu0FVECTOR fv;
+};
+
+struct Dist3DScratch {
+    float xx;
+    float yy;
+    float zz;
+    sceVu0FVECTOR fv;
+};
+
+struct DircPLScratch {
+    sceVu0FVECTOR fv;
+};
+
+struct CameraDegScratch {
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR camPos;
+    sceVu0FVECTOR viewPos;
+    float deg;
+    float degCam;
+    signed short deg2;
+    signed short degCam2;
+    signed short cdeg;
+};
+
+struct CameraTransparencyScratch {
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR camPos;
+    float dd;
+    float dist;
+    float dist0;
+    float dist1;
+};
+
+} // namespace
 
 #define N 624
 #define M 397
@@ -66,8 +123,7 @@ void ccInitRand()
     int i;
 
     sgenrand(0x1100);
-    // Retail bug: parses as (i < count) & 0x1F
-    for (i = 0; i < ccSys->count & 0x1F; i++) {
+    for (i = 0; i < (ccSys->count & 0x1F); i++) {
         ccRand();
         ccRandS();
     }
@@ -121,15 +177,9 @@ signed short ccRandS()
 
 float ccGetDirc0(float* pos0, float* pos1)
 {
-    struct S {
-        signed short deg;
-        float xx;
-        float yy;
-        float zz;
-    };
     float dirc;
-    S* s;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    Dirc0Scratch* s;
+    s = (Dirc0Scratch*)ccSpadAlloc(sizeof(Dirc0Scratch));
 
     s->xx = pos1[0] - pos0[0];
     s->yy = pos1[1] - pos0[1];
@@ -144,14 +194,9 @@ float ccGetDirc0(float* pos0, float* pos1)
 
 float ccGetDirc(float* pos0, float* pos1)
 {
-    struct S {
-        float xx;
-        float yy;
-        float zz;
-    };
     float dirc;
-    S* s;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    DircScratch* s;
+    s = (DircScratch*)ccSpadAlloc(sizeof(DircScratch));
 
     s->xx = pos1[0] - pos0[0];
     s->yy = pos1[1] - pos0[1];
@@ -171,15 +216,10 @@ float ccGetDirc(float* pos0, float* pos1)
 
 float ccGetDist(float* pos0, float* pos1)
 {
-    struct S {
-        float xx;
-        float yy;
-        sceVu0FVECTOR fv;
-    };
     float dist;
-    S* s;
+    Dist2DScratch* s;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (Dist2DScratch*)ccSpadAlloc(sizeof(Dist2DScratch));
 
     sceVu0SubVector(s->fv, pos1, pos0);
     s->fv[2] = 0.0f;
@@ -192,15 +232,9 @@ float ccGetDist(float* pos0, float* pos1)
 
 float ccGetDist3D(float* pos0, float* pos1)
 {
-    struct S {
-        float xx;
-        float yy;
-        float zz;
-        sceVu0FVECTOR fv;
-    };
     float dist;
-    S* s;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    Dist3DScratch* s;
+    s = (Dist3DScratch*)ccSpadAlloc(sizeof(Dist3DScratch));
 
     sceVu0SubVector(s->fv, pos1, pos0);
     s->fv[3] = 1.0f;
@@ -431,7 +465,7 @@ void ccSetDist(float* ndp, float td, float param)
 
     nd = *ndp;
 
-    if (d = td - *ndp) {
+    if ((d = td - *ndp) != 0.0f) {
         d *= param;
 
         nd += d;
@@ -441,13 +475,10 @@ void ccSetDist(float* ndp, float td, float param)
 
 float ccGetDircPL(float* pos)
 {
-    struct S {
-        sceVu0FVECTOR fv;
-    };
     float dirc;
-    S* s;
+    DircPLScratch* s;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (DircPLScratch*)ccSpadAlloc(sizeof(DircPLScratch));
 
     ccTransPosW2P(s->fv, pos);
 
@@ -470,19 +501,9 @@ float ccGetDircPL(float* pos)
 
 int ccCheckCameraDeg(float* pos, short pdeg)
 {
-    struct S {
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR camPos;
-        sceVu0FVECTOR viewPos;
-        float deg;
-        float degCam;
-        signed short deg2;
-        signed short degCam2;
-        signed short cdeg;
-    };
     int ret;
-    S* s;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    CameraDegScratch* s;
+    s = (CameraDegScratch*)ccSpadAlloc(sizeof(CameraDegScratch));
 
     sceVu0CopyVector(s->pos, pos);
 
@@ -522,17 +543,9 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
 
 float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, float farTrans, int& near)
 {
-    struct S {
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR camPos;
-        float dd;
-        float dist;
-        float dist0;
-        float dist1;
-    };
     float trans;
-    S s0;
-    S* s;
+    CameraTransparencyScratch s0;
+    CameraTransparencyScratch* s;
     signed short d;
     s = &s0;
 
@@ -575,34 +588,12 @@ float ccGetCameraTransparency(float* pos, float lw, float lh, float farDist, flo
     return trans;
 }
 
-// MWCC emits out-of-line copies for the angle conversions used by other files.
-#ifdef __MWERKS__
-inline short RAD2DEG(float r);
-inline float DEG2RAD(short d);
-#endif
-
-// FAKEMATCH
 signed short RAD2DEG(float r)
 {
-    volatile signed short result;
-
-    float t;
-
-    t = 3.1415927f + r;
-    t = 32768.0f * t / 3.1415927f - 32768.0f;
-    result = t;
-
-    return result;
+    return static_cast<signed short>(r * kRadToShortScale);
 }
 
-// FAKEMATCH
 float DEG2RAD(short d)
 {
-    volatile signed short t;
-
-    float result;
-
-    t = d;
-    result = 3.1415927f * t / 32768.0f;
-    return result;
+    return static_cast<float>(d) * kShortToRadScale;
 }

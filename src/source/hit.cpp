@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\hit.cpp"
 #include "source/hit.h"
 
 #include "source/mother.h"
@@ -10,6 +9,23 @@
 #include "system/system.h"
 
 #include "libvu0.h"
+
+namespace {
+
+struct LandHitCheckScratch {
+    sceVu0FVECTOR mesh;
+    sceVu0FVECTOR model;
+    sceVu0FVECTOR s;
+    sceVu0FVECTOR mp;
+};
+
+struct LandHitCheck2Scratch {
+    sceVu0FVECTOR s;
+    sceVu0FVECTOR e;
+    sceVu0FVECTOR mp;
+};
+
+} // namespace
 
 void initHitCheck()
 {
@@ -23,17 +39,11 @@ void initHitCheck()
 
 float ccLandHitCheck(float* pos, unsigned int mask)
 {
-    struct SP {
-        sceVu0FVECTOR mesh;
-        sceVu0FVECTOR model;
-        sceVu0FVECTOR s;
-        sceVu0FVECTOR mp;
-    };
     float d;
     float resultZ;
-    SP* sp;
+    LandHitCheckScratch* sp;
 
-    sp = (SP*)ccSpadAlloc(sizeof(SP));
+    sp = (LandHitCheckScratch*)ccSpadAlloc(sizeof(LandHitCheckScratch));
 
     ccTransPosW2M(sp->mp, pos);
 
@@ -97,19 +107,14 @@ float ccLandHitCheck(float* pos, unsigned int mask)
 
 float ccLandHitCheck2(float* pos, float offsetZ, unsigned int mask)
 {
-    struct SP {
-        sceVu0FVECTOR s;
-        sceVu0FVECTOR e;
-        sceVu0FVECTOR mp;
-    };
     float d;
     float d2;
     float z;
-    SP* sp;
+    LandHitCheck2Scratch* sp;
     float result;
     result = 9900.0f;
 
-    sp = (SP*)ccSpadAlloc(sizeof(SP));
+    sp = (LandHitCheck2Scratch*)ccSpadAlloc(sizeof(LandHitCheck2Scratch));
 
     ccTransPosW2M(sp->mp, pos);
 

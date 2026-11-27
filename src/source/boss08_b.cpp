@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss08_b.cpp"
 #include "source/eventarea.h"
 #include "source/boss.h"
 #include "source/bosscam.h"
@@ -50,7 +49,7 @@ public:
     void Order(int order);
     ~ccBoss08Root();
 }; /* size 0x29360 */
-typedef char check_size_ccBoss08Root[sizeof(ccBoss08Root) == 0x29360 ? 1 : -1];
+static_assert(sizeof(ccBoss08Root) == 0x29360);
 
 class ccBoss08_b : public ccBoss {
 public:
@@ -154,9 +153,6 @@ public:
         ccSeOn3D(99, pos);
     }
 }; /* size 0xFA5E0 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss08_b[sizeof(ccBoss08_b) == 0xFA5E0 ? 1 : -1];
-#endif
 
 static inline void HideCommandTarget(ccBoss* bs)
 {
@@ -207,7 +203,7 @@ static char* boss08RootAnmTblB[19] = {
 static const char* boss08NeutralBarriar;
 static const char* boss08WaveBarriar;
 
-static const char* boss08DmgBarriar = "ANM_ex8bdmg0";
+const char* boss08DmgBarriar = "ANM_ex8bdmg0";
 
 static void ccThBoss08bDelete(void* bs)
 {

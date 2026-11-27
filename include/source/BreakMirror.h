@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\BreakMirror.h"
 #ifndef BREAKMIRROR_H
 #define BREAKMIRROR_H
 

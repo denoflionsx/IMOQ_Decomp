@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\ccnavi.h"
 #ifndef CCNAVI_H
 #define CCNAVI_H
 
@@ -12,7 +11,7 @@ public:
     /* 0x1C */ signed char near[4];
     /* 0x20 */ signed char line[4];
 }; /* size 0x30 */
-typedef char check_size_ccLandmark[sizeof(ccLandmark) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccLandmark) == 0x30);
 
 class ccPathPos {
 public:
@@ -21,7 +20,7 @@ public:
     /* 0x02 */ unsigned char prev;
     /* 0x03 */ unsigned char next;
 }; /* size 0x4 */
-typedef char check_size_ccPathPos[sizeof(ccPathPos) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccPathPos) == 0x4);
 
 class ccPath {
 public:
@@ -29,21 +28,21 @@ public:
     /* 0x04 */ int max;
     /* 0x08 */ ccPathPos* pos;
 }; /* size 0xc */
-typedef char check_size_ccPath[sizeof(ccPath) == 0xc ? 1 : -1];
+static_assert(sizeof(ccPath) == 0xc);
 
 class ccNaviBeaconPos {
 public:
     /* 0x00 */ unsigned char x;
     /* 0x01 */ unsigned char y;
 }; /* size 0x2 */
-typedef char check_size_ccNaviBeaconPos[sizeof(ccNaviBeaconPos) == 0x2 ? 1 : -1];
+static_assert(sizeof(ccNaviBeaconPos) == 0x2);
 
 class ccNaviBeacon {
 public:
     /* 0x00 */ int num;
     /* 0x04 */ ccNaviBeaconPos* pos;
 }; /* size 0x8 */
-typedef char check_size_ccNaviBeacon[sizeof(ccNaviBeacon) == 0x8 ? 1 : -1];
+static_assert(sizeof(ccNaviBeacon) == 0x8);
 
 class ccNavi {
 public:
@@ -98,7 +97,7 @@ public:
         return name;
     }
 }; /* size 0x70 */
-typedef char check_size_ccNavi[sizeof(ccNavi) == 0x70 ? 1 : -1];
+static_assert(sizeof(ccNavi) == 0x70);
 
 void ccSetNaviMap();
 int ccNaviSearchLandmark(int name);

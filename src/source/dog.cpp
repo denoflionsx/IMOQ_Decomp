@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\dog.cpp"
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
@@ -52,7 +51,7 @@ public:
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
 }; /* size 0x240 */
-typedef char check_size_ccDog[sizeof(ccDog) == 0x240 ? 1 : -1];
+static_assert(sizeof(ccDog) == 0x240);
 
 static char* inuAnmTbl[4] = { "ANM_cdg1nut0", "ANM_cdg1nut1", "ANM_cdg1run0", "ANM_cdg1wal0" };
 

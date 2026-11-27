@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\ungzip.h"
 #ifndef UNGZIP_H
 #define UNGZIP_H
 
@@ -49,7 +48,10 @@ public:
     int inflate_dynamic();
     int inflate_block(int* e);
     int inflate();
+    void read_bytes(unsigned char* dst, unsigned int len);
+    unsigned int read_u32_le();
+    unsigned int DecodeLz4Frame();
 }; /* size 0x44 */
-typedef char check_size_ccUngzip[sizeof(ccUngzip) == 0x44 ? 1 : -1];
+static_assert(sizeof(ccUngzip) == 0x44);
 
 #endif

@@ -1,4 +1,4 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\opening.cpp"
+#include "source/constants.h"
 #include "source/DataControl.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
@@ -131,7 +131,14 @@ int ccOpening_Control::Main()
 
 int ccOpening_Control::LogoMain()
 {
-    static const char openingFile[13] = "opening4.pss";
+    static const char* const kOpeningFiles[4] = {
+        "opening.pss",
+        "opening2.pss",
+        "opening3.pss",
+        "opening4.pss",
+    };
+    const int volIdx = (m_NowVol >= 1 && m_NowVol <= 4) ? (m_NowVol - 1) : 0;
+    const char* openingFile = kOpeningFiles[volIdx];
     int br;
     switch (m_LogoAct) {
     case 0:
@@ -371,11 +378,11 @@ void ccOpening_Control::AllAnimate()
 
     m_Rot_ICO[1] -= 0.03f;
 
-    if (m_Rot_ICO[1] > 3.1415927f) {
-        m_Rot_ICO[1] -= 6.2831855f;
+    if (m_Rot_ICO[1] > imoq::kPi) {
+        m_Rot_ICO[1] -= imoq::kTwoPi;
     }
-    if (m_Rot_ICO[1] < -3.1415927f) {
-        m_Rot_ICO[1] += 6.2831855f;
+    if (m_Rot_ICO[1] < -imoq::kPi) {
+        m_Rot_ICO[1] += imoq::kTwoPi;
     }
     for (n = 0; n < Max; n++) {
         m_coord[n]->GetWorldPos(m_ico_Dvec[n]);
@@ -1227,13 +1234,13 @@ void ccOpening_Control::MoveCurNut()
 {
     int SW = 0;
 
-    if (CurRepeat(this, 0x1000)) {
+    if (CurRepeat(this, SCE_PADLup)) {
         m_Nut_CurNo--;
         SW = 1;
         m_DemoCount = 0;
     }
 
-    if (CurRepeat(this, 0x4000)) {
+    if (CurRepeat(this, SCE_PADLdown)) {
         m_Nut_CurNo++;
         SW = 1;
         m_DemoCount = 0;
@@ -1590,7 +1597,7 @@ void ccOpening_Control::SetNeutral()
             break;
         case 3:
         case 4:
-            m_A_APP[4]._AnimateFrame(0x1E00);
+            m_A_APP[3]._AnimateFrame(0x1E00);
             break;
         }
         break;

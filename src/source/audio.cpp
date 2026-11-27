@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\audio.cpp"
 #include "source/namemsg.h"
 #include "msl_vector.h"
 #include "string.h"
@@ -23,12 +22,6 @@
 
 static void BgmRead(void* data);
 static void ccThStrLock(void* data);
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
@@ -136,11 +129,6 @@ int Audio_control::MainAudio_control()
         }
         Wavelist();
     case 3:
-        // FAKEMATCH: prevent MWCC 3.0b38 from jump-threading case 3 past 0x4149b0
-        {
-            int x = Accesmode ? 1 : 2;
-            (void)x;
-        }
         break;
     case 6:
 
@@ -394,10 +382,6 @@ void Audio_control::AddStrList()
     }
 }
 
-static const char* _KeepAudioStrings(int i)
-{
-    return i == 0 ? STR_STR_MODE : (i == 1 ? STR_SND_MODE : "#G");
-}
 static inline signed char ClearFlagOf(ccSaveData* s)
 {
     return s->clearFlag;
@@ -534,12 +518,6 @@ void Audio_control::StartStream()
 {
     if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         if (StrNumList[listNO] <= ClearFlg) {
-            if (!saveData->voice && StrNumList[listNO] < 4) {
-                ccTscb* tsm = ccStartThread(ccThStrLock, 2, 0x800);
-                tsm->mask |= 2;
-                dtMenu->openReqNum = 7;
-                return;
-            }
             PreviewCount = 0;
             scFadeDef->EntryFlash3(30, 1, 1, 0x80000000);
             game->enableReset = 0;
@@ -556,42 +534,6 @@ void Audio_control::StartStream()
     if (PreviewCount == 30) {
         Accesmode = 5;
     }
-}
-
-static void ccThStrLock(void* data)
-{
-    ccTscb* tsm = (ccTscb*)data;
-    ccSeOn(16);
-    {
-        char* s1 = ccKanjiStrSeparate(STR_STR_LOCK, 12);
-        ccMsg->ChangeInfo(ccKanjiStrSeparate(STR_STR_LOCK, 11), s1, 0, 0, -1, -1);
-    }
-    tsm->Breath(5);
-    while (!ccMsg->Check(0)) {
-        tsm->Breath(1);
-    }
-    {
-        char* s2;
-        char* s1;
-        s1 = ccKanjiStrSeparate(STR_STR_LOCK, 15);
-        s2 = ccKanjiStrSeparate(STR_STR_LOCK, 14);
-        ccMsg->ChangeInfo(ccKanjiStrSeparate(STR_STR_LOCK, 13), s2, s1, 0, -1, -1);
-    }
-    tsm->Breath(5);
-    while (!ccMsg->Check(0)) {
-        tsm->Breath(1);
-    }
-    {
-        char* s1 = ccKanjiStrSeparate(STR_STR_LOCK, 17);
-        ccMsg->ChangeInfo(ccKanjiStrSeparate(STR_STR_LOCK, 16), s1, 0, 0, -1, -1);
-    }
-    tsm->Breath(5);
-    while (!ccMsg->Check(0)) {
-        tsm->Breath(1);
-    }
-    ccMsg->Close();
-    dtMenu->externFlag = 1;
-    ccDeleteThread(tsm);
 }
 
 void Audio_control::SimplePlayStream(int num)
@@ -793,9 +735,6 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
             if (listNO == n + MinMax) {
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].SetColor(20);
-                if (!saveData->voice && BookLockFlg < 4) {
-                    Strkanji[n].SetColor(12);
-                }
                 Strkanji[n].Disp(strList->name);
                 Strkanji[n].SetColor(7);
                 csr = n * 17 + 10;
@@ -809,9 +748,6 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
             }
             else {
                 Strkanji[n].SetColor(7);
-                if (!saveData->voice && BookLockFlg < 4) {
-                    Strkanji[n].SetColor(0);
-                }
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(strList->name);
                 Strkanji[n].SetColor(7);

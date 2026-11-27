@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\cdvd.cpp"
 #include "libcdvd.h"
 #include "sifrpc.h"
 #include "string.h"
@@ -41,7 +40,7 @@ void ccCdInit()
     while (!sceCdSearchFile(&ccCd->fpData, "\\DATA\\DATA.BIN;1")) {
     }
 
-    // Only the English streams are searched.
+    // All 6 stream banks are unified dual-audio (JP + EN interleaved, LZ4-HC).
     while (!sceCdSearchFile(&ccCd->fpStreamP[0], "\\STREAM\\STRCMNE.BIN;1")) {
     }
 
@@ -153,7 +152,7 @@ int ccCdStRead(unsigned int sectSize, void* buf, unsigned int breath, unsigned i
 
         if (ret == sectSize) {
             switch (err) {
-            case -1:
+            case 0xFFFFFFFFu:
             case SCECdErCUD:
             case SCECdErNORDY:
             case SCECdErREAD:

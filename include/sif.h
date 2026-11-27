@@ -1,4 +1,3 @@
-#line 2 "include/sif.h"
 /* SCE CONFIDENTIAL
  "PlayStation 2" Programmer Tool Runtime Library Release 2.5
  */

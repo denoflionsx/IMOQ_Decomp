@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\ungzip.cpp"
 // Adapted from gzip 1.2.4; inflate by Mark Adler (public domain).
 
 #include "system/ungzip.h"
@@ -144,6 +143,17 @@ unsigned int ccUngzip::Decode(unsigned int)
     insize = rb->CheckReadBlock((char**)&inbuf);
     inptr = 0;
 
+    // Peek the first two magic bytes to dispatch Standard LZ4 Frame (0x184D2204) vs legacy gzip (0x1F8B).
+    const unsigned char m0 = get_byte();
+    const unsigned char m1 = get_byte();
+    if (m0 == 0x04 && m1 == 0x22) {
+        return DecodeLz4Frame();
+    }
+
+    // Rewind the 2 peeked bytes for legacy gzip GetMethod().
+    // m0/m1 are always at the start of the first 32 KiB block, so inptr >= 2.
+    inptr -= 2;
+
     if (wb->buffType != 2) {
         WSIZE = wb->blockSize;
 
@@ -191,6 +201,193 @@ unsigned int ccUngzip::Decode(unsigned int)
     wb->EndWriteBlock();
     ccFree(window);
     window = 0;
+    return bytes_out;
+}
+
+void ccUngzip::read_bytes(unsigned char* dst, unsigned int len)
+{
+    while (len > 0) {
+        if (inptr >= insize) {
+            rb->SetReadBlock(inptr);
+            insize = rb->CheckReadBlock(reinterpret_cast<char**>(&inbuf));
+            if (insize == 0) {
+                ccHalt();
+            }
+            inptr = 0;
+        }
+        const unsigned int avail = insize - inptr;
+        const unsigned int take = len < avail ? len : avail;
+        memcpy(dst, inbuf + inptr, take);
+        dst += take;
+        inptr += take;
+        len -= take;
+    }
+}
+
+unsigned int ccUngzip::read_u32_le()
+{
+    unsigned char b[4];
+    read_bytes(b, 4);
+    return static_cast<unsigned int>(b[0])
+        | (static_cast<unsigned int>(b[1]) << 8)
+        | (static_cast<unsigned int>(b[2]) << 16)
+        | (static_cast<unsigned int>(b[3]) << 24);
+}
+
+unsigned int ccUngzip::DecodeLz4Frame()
+{
+    // Magic bytes 0x04, 0x22 already consumed; verify remaining 0x4D, 0x18.
+    if (get_byte() != 0x4D || get_byte() != 0x18) {
+        ccHalt();
+    }
+
+    const unsigned char flg = get_byte();
+    (void)get_byte(); // BD (block max size)
+    if (flg & 0x08) {
+        unsigned char skip8[8];
+        read_bytes(skip8, 8);
+    }
+    if (flg & 0x01) {
+        (void)read_u32_le();
+    }
+    (void)get_byte(); // Header checksum
+
+    const bool hasBlockChecksum = (flg & 0x10) != 0;
+    const bool hasContentChecksum = (flg & 0x04) != 0;
+
+    // Acquire the initial output slot before entering the loop so wb->EndWriteBlock()
+    // always observes wbend != 0 even if cancelled before block 0 completes.
+    unsigned char* dst = nullptr;
+    unsigned int dstCap = wb->CheckWriteBlock(reinterpret_cast<char**>(&dst));
+    if (dstCap == 0) {
+        ccHalt();
+    }
+
+    unsigned char* const flatOut = dst;
+    const unsigned int flatCap = dstCap;
+    bool wroteAny = false;
+
+    for (;;) {
+        if (wb->CheckCancelWriteBlock()) {
+            wb->EndWriteBlock();
+            rb->CancelReadBlock();
+            rb->EndReadBlock();
+            ccFree(window);
+            window = nullptr;
+            WSIZE = 0;
+            return bytes_out;
+        }
+
+        const unsigned int bhdr = read_u32_le();
+        if (bhdr == 0) {
+            break; // Standard LZ4 Frame EndMark
+        }
+
+        const bool uncomp = (bhdr & 0x80000000U) != 0;
+        const unsigned int bsz = bhdr & 0x7FFFFFFFU;
+
+        if (wb->buffType != 2) {
+            if (wroteAny) {
+                dstCap = wb->CheckWriteBlock(reinterpret_cast<char**>(&dst));
+                if (dstCap == 0) {
+                    ccHalt();
+                }
+            }
+        }
+        else {
+            dst = flatOut + bytes_out;
+            dstCap = flatCap - bytes_out;
+        }
+
+        unsigned int op = 0;
+        if (uncomp) {
+            if (bsz > dstCap) {
+                ccHalt();
+            }
+            read_bytes(dst, bsz);
+            op = bsz;
+        }
+        else {
+            // Fast path: decode directly out of the current rb ring block when contiguous.
+            const unsigned char* src = nullptr;
+            if (inptr + bsz <= insize) {
+                src = inbuf + inptr;
+                inptr += bsz;
+            }
+            else {
+                if (!window || WSIZE < bsz) {
+                    ccFree(window);
+                    WSIZE = bsz > 0x8000U ? bsz : 0x8000U;
+                    window = static_cast<unsigned char*>(ccMalloc(WSIZE));
+                }
+                read_bytes(window, bsz);
+                src = window;
+            }
+
+            const unsigned char* ip = src;
+            const unsigned char* const iend = src + bsz;
+            while (ip < iend) {
+                const unsigned int tok = *ip++;
+                unsigned int lit = tok >> 4;
+                if (lit == 15U) {
+                    unsigned int s;
+                    do {
+                        s = *ip++;
+                        lit += s;
+                    } while (s == 255U);
+                }
+                if (lit > 0) {
+                    memcpy(dst + op, ip, lit);
+                    ip += lit;
+                    op += lit;
+                }
+                if (ip >= iend) {
+                    break;
+                }
+                const unsigned int off = static_cast<unsigned int>(ip[0]) | (static_cast<unsigned int>(ip[1]) << 8);
+                ip += 2;
+                unsigned int ml = (tok & 0x0FU) + 4U;
+                if ((tok & 0x0FU) == 15U) {
+                    unsigned int s;
+                    do {
+                        s = *ip++;
+                        ml += s;
+                    } while (s == 255U);
+                }
+                unsigned char* outp = dst + op;
+                const unsigned char* match = outp - off;
+                if (off >= ml) {
+                    memcpy(outp, match, ml);
+                }
+                else {
+                    for (unsigned int k = 0; k < ml; k++) {
+                        outp[k] = match[k];
+                    }
+                }
+                op += ml;
+            }
+        }
+
+        if (hasBlockChecksum) {
+            (void)read_u32_le();
+        }
+
+        if (wb->buffType != 2) {
+            wb->SetWriteBlock(op);
+        }
+        bytes_out += op;
+        wroteAny = true;
+    }
+
+    if (hasContentChecksum) {
+        (void)read_u32_le();
+    }
+
+    rb->EndReadBlock();
+    wb->EndWriteBlock();
+    ccFree(window);
+    window = nullptr;
+    WSIZE = 0;
     return bytes_out;
 }
 

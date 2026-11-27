@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\filelib.cpp"
 #include "cchalt.h"
 #include "libcdvd.h"
 #include "sifdev.h"
@@ -23,7 +22,7 @@ public:
     /* 0x24 */ signed short deleteCnt;
     /* 0x26 */ signed short addFlag;
 }; /* size 0x28 */
-typedef char check_size_FILELIST[sizeof(FILELIST) == 0x28 ? 1 : -1];
+static_assert(sizeof(FILELIST) == 0x28);
 
 static int addFileCheck;
 

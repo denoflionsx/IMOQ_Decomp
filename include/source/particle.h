@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\particle.h"
 #ifndef PARTICLE_H
 #define PARTICLE_H
 
@@ -36,7 +35,7 @@ public:
     /* 0x2E */ signed short pFadeOut;
     /* 0x30 */ signed short ffNum[4];
 }; /* size 0x38 */
-typedef char check_size_ccParticleGeneratorParam[sizeof(ccParticleGeneratorParam) == 0x38 ? 1 : -1];
+static_assert(sizeof(ccParticleGeneratorParam) == 0x38);
 
 class ccParticleForceFieldParam {
 public:
@@ -47,7 +46,7 @@ public:
     /* 0x08 */ float radius;
     /* 0x10 */ sceVu0FVECTOR force;
 }; /* size 0x20 */
-typedef char check_size_ccParticleForceFieldParam[sizeof(ccParticleForceFieldParam) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccParticleForceFieldParam) == 0x20);
 
 class ccParticleForceField {
 public:
@@ -62,7 +61,7 @@ public:
 
     int Calc(void* p);
 }; /* size 0x30 */
-typedef char check_size_ccParticleForceField[sizeof(ccParticleForceField) == 0x30 ? 1 : -1];
+static_assert(sizeof(ccParticleForceField) == 0x30);
 
 class ccParticleGenerator {
 public:
@@ -126,7 +125,7 @@ public:
         syncPos = p;
     }
 }; /* size 0x100 */
-typedef char check_size_ccParticleGenerator[sizeof(ccParticleGenerator) == 0x100 ? 1 : -1];
+static_assert(sizeof(ccParticleGenerator) == 0x100);
 
 class ccParticle {
 public:
@@ -169,7 +168,7 @@ public:
     void Main();
     void MainStr();
 }; /* size 0xb0 */
-typedef char check_size_ccParticle[sizeof(ccParticle) == 0xb0 ? 1 : -1];
+static_assert(sizeof(ccParticle) == 0xb0);
 
 void startParticleGenerator(ccParticleGenerator* gp);
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemy3.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "source/enemy.h"
@@ -15,9 +14,6 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-#ifdef __MWERKS__
-typedef char check_size_ccEnemy3[sizeof(ccEnemy3) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName e3x1AnmTbl[11] = {
     "ANM_e3x1atc0", "", "", "", "", "", "ANM_e3x1nut0", "ANM_e3x1mov0", "ANM_e3x1dmg0", "ANM_e3x1dmg0", "ANM_e3x1dwn0",

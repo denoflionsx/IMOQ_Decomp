@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\tobj.cpp"
 #include "source/tobj.h"
 #include "system/libcc3d.h"
 #include "system/libccs.h"
@@ -9,12 +8,6 @@
 #include "source/world_man.h"
 #include "source/vector.h"
 #include "math.h"
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 TOBJ::TOBJ()
 {

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\party.h"
 #ifndef PARTY_H
 #define PARTY_H
 
@@ -32,7 +31,7 @@ public:
     int CheckAnnihilation();
     int GetAliveNum();
 }; /* size 0x1c */
-typedef char check_size_ccParty[sizeof(ccParty) == 0x1c ? 1 : -1];
+static_assert(sizeof(ccParty) == 0x1c);
 
 extern ccParty ccPartyManager;
 

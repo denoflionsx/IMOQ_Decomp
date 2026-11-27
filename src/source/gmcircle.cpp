@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmcircle.cpp"
 #include "source/calc.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
@@ -73,7 +72,7 @@ public:
     void fade();
     void main();
 }; /* size 0x70 */
-typedef char check_size_ccMcPart[sizeof(ccMcPart) == 0x70 ? 1 : -1];
+static_assert(sizeof(ccMcPart) == 0x70);
 
 class ccMagicCircle : public ccGimmick {
 public:
@@ -111,7 +110,7 @@ public:
     void createPart();
     virtual unsigned char main();
 }; /* size 0x39f0 */
-typedef char check_size_ccMagicCircle[sizeof(ccMagicCircle) == 0x39f0 ? 1 : -1];
+static_assert(sizeof(ccMagicCircle) == 0x39f0);
 
 static void ccDestMagicCircle(ccEntryObj* obj);
 

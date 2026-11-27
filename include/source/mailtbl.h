@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mailtbl.h"
 #ifndef MAILTBL_H
 #define MAILTBL_H
 
@@ -11,7 +10,7 @@ public:
     /* 0x0C */ int line;
     /* 0x10 */ char* sentence;
 }; /* size 0x14 */
-typedef char check_size_ccReMailData[sizeof(ccReMailData) == 0x14 ? 1 : -1];
+static_assert(sizeof(ccReMailData) == 0x14);
 
 extern ccReMailData ReMail[];
 
@@ -28,7 +27,7 @@ public:
     /* 0x20 */ ccReMailData oneRes;
     /* 0x34 */ ccReMailData twoRes;
 }; /* size 0x48 */
-typedef char check_size_ccMailData[sizeof(ccMailData) == 0x48 ? 1 : -1];
+static_assert(sizeof(ccMailData) == 0x48);
 
 extern ccMailData MailTbl[];
 

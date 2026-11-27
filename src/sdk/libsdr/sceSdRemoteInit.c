@@ -36,6 +36,7 @@ int sceSdRemoteInit(void)
 
         // Give the IOP time to bind
         for (delay = 10000; delay != -1; delay--) {
+            __asm__ volatile("" : "+r"(delay));
         }
 
         if (sceSd_gCd.serve) {

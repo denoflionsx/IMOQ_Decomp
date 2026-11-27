@@ -1,4 +1,5 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\fade.cpp"
+#include <iterator>
+
 #include "eetypes.h"
 #include "libvu0.h"
 #include "system/fade.h"
@@ -7,6 +8,28 @@
 #include "system/system.h"
 #include "system/font.h"
 #include "system/sysdl.h"
+
+namespace {
+
+struct alignas(16) FadeScratch {
+    ccDma rgba;
+    ccDma v01;
+    ccDma v02;
+    ccDma v03;
+    ccDma v04;
+    sceVu0FVECTOR dv;
+    sceVu0FVECTOR sv;
+    sceVu0IVECTOR dvi;
+    sceVu0IVECTOR svi;
+    slong r;
+    slong g;
+    slong b;
+    slong a;
+    slong t0;
+    slong t1;
+};
+
+} // namespace
 
 static const ulong ccFadeGIFtag[2] = { 0x80A2400000000001, 0x51515151 };
 ccScFade* scFadeSys;
@@ -17,7 +40,7 @@ ccScFade::ccScFade()
     int i;
 
     flipFlag = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::size(elm); i++) {
         elm[i].status = 0;
     }
 
@@ -32,7 +55,7 @@ void ccScFade::Init()
 {
     int i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::size(elm); i++) {
         elm[i].status = 0;
     }
 }
@@ -44,20 +67,14 @@ inline ccDma* zzGetWork(ccDrawPacketCtrl* c, int size)
 
 void ccScFade::SendPacket()
 {
-    struct S {
-        ccDma rgba, v01, v02, v03, v04;
-        sceVu0FVECTOR dv, sv;
-        sceVu0IVECTOR dvi, svi;
-        slong r, g, b, a, t0, t1;
-    };
-    S* s;
+    FadeScratch* s;
     ccLayer* l;
     ccDma* p;
     ccDma* pp;
     int pn;
 
     if (flipFlag == 0) {
-        s = (S*)ccSpadAlloc(sizeof(S));
+        s = (FadeScratch*)ccSpadAlloc(sizeof(FadeScratch));
 
         l = layer;
         if (!l) {
@@ -69,7 +86,7 @@ void ccScFade::SendPacket()
 
         pn = 0;
 
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < std::size(elm); i++) {
             ccScFadeElement* e = &elm[i];
             if (e->status & 1) {
                 pn++;
@@ -82,7 +99,7 @@ void ccScFade::SendPacket()
                 p = pp + 8;
             }
 
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < std::size(elm); i++) {
                 ccScFadeElement* e = &elm[i];
                 if (e->status & 1) {
                     if (p) {
@@ -209,7 +226,7 @@ int ccScFade::EntryFlash(int t, int c0, float dx, float dy, float sx, float sy)
 
     pn = -1;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::size(elm); i++) {
         e = &elm[i];
         if (e->status == 0) {
             e->status = 3;
@@ -236,7 +253,7 @@ int ccScFade::EntryFlash2(int t0, int t1, int c0, float dx, float dy, float sx, 
 
     pn = -1;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::size(elm); i++) {
         e = &elm[i];
         if (e->status == 0) {
             e->status = 5;
@@ -264,7 +281,7 @@ int ccScFade::EntryFlash3(int t0, int t1, int t2, int c0, float dx, float dy, fl
 
     pn = -1;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::size(elm); i++) {
         e = &elm[i];
         if (e->status == 0) {
             e->status = 9;
@@ -293,7 +310,7 @@ int ccScFade::EntryFade(int t, int c0, int c1, float dx, float dy, float sx, flo
 
     pn = -1;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::size(elm); i++) {
         e = &elm[i];
         if (e->status == 0) {
             e->status = 1;

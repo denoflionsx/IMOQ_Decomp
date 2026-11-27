@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\dtmenu.h"
 #ifndef DTMENU_H
 #define DTMENU_H
 
@@ -37,7 +36,7 @@ public:
 
     ccMenuList();
 }; /* size 0x20 */
-typedef char check_size_ccMenuList[sizeof(ccMenuList) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccMenuList) == 0x20);
 
 class ccDtMenu {
 public:
@@ -102,7 +101,7 @@ public:
         return openReqNum;
     }
 }; /* size 0x234 */
-typedef char check_size_ccDtMenu[sizeof(ccDtMenu) == 0x234 ? 1 : -1];
+static_assert(sizeof(ccDtMenu) == 0x234);
 
 extern ccDtMenu* dtMenu;
 

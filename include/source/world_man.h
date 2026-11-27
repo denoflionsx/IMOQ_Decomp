@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\world_man.h"
 #ifndef WORLD_MAN_H
 #define WORLD_MAN_H
 
@@ -18,7 +17,7 @@ public:
     /* 0x00 */ sceVu0FVECTOR pos;
     /* 0x10 */ int block;
 }; /* size 0x20 */
-typedef char check_size_WARP[sizeof(WARP) == 0x20 ? 1 : -1];
+static_assert(sizeof(WARP) == 0x20);
 
 class WORLD_MAN {
 public:
@@ -164,7 +163,7 @@ public:
     void SetCharPosition(float* p0, float* p1, float* p2, float* p3);
     int ShowMap();
 }; /* size 0x4e0 */
-typedef char check_size_WORLD_MAN[sizeof(WORLD_MAN) == 0x4e0 ? 1 : -1];
+static_assert(sizeof(WORLD_MAN) == 0x4e0);
 
 extern WORLD_MAN* worldman;
 
@@ -185,7 +184,7 @@ public:
     /* 0x28 */ int itemOfs;
     /* 0x2C */ int circleOfs;
 }; /* size 0x30 */
-typedef char check_size_WORDPARAM[sizeof(WORDPARAM) == 0x30 ? 1 : -1];
+static_assert(sizeof(WORDPARAM) == 0x30);
 
 class MOVETEX {
 public:
@@ -195,7 +194,7 @@ public:
     /* 0x0C */ float v_step;
     /* 0x10 */ char* matname;
 }; /* size 0x14 */
-typedef char check_size_MOVETEX[sizeof(MOVETEX) == 0x14 ? 1 : -1];
+static_assert(sizeof(MOVETEX) == 0x14);
 
 class EVENTAREA_INFO {
 public:
@@ -214,14 +213,14 @@ public:
     /* 0x30 */ int dungeonNum;
     /* 0x34 */ int protect[8];
 }; /* size 0x54 */
-typedef char check_size_EVENTAREA_INFO[sizeof(EVENTAREA_INFO) == 0x54 ? 1 : -1];
+static_assert(sizeof(EVENTAREA_INFO) == 0x54);
 
 class DUNGEON_INFO {
 public:
     /* 0x00 */ int levelMax;
     /* 0x04 */ int roomMax;
 }; /* size 0x8 */
-typedef char check_size_DUNGEON_INFO[sizeof(DUNGEON_INFO) == 0x8 ? 1 : -1];
+static_assert(sizeof(DUNGEON_INFO) == 0x8);
 
 extern DUNGEON_INFO dungeonData[11];
 extern unsigned int seed;

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\world.cpp"
 #include "source/calc.h"
 #include "source/entctrl.h"
 #include "source/field.h"
@@ -1543,12 +1542,6 @@ char* field_c_etcObj[3] = {
     "CMP_sfc4roc3_00",
 };
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 // Field cell to minimap pixel, across both map halves
 static inline int MiniMapPos(int m, int* pos)
 {
@@ -2892,17 +2885,7 @@ found:
     }
 
     tex = (ccTexChunk*)ccs->GetChunkAdrsF(fieldminimap[fieldType], 0);
-    if (tex->bltData) {
-        texp = (unsigned char*)tex->bltData->dataAdrs;
-    }
-    else {
-        texp = 0;
-        // FAKEMATCH: align the join label before the minimap loop to 8 bytes in MWCC 3.0b38
-        {
-            int x = fieldType ? 1 : 2;
-            (void)x;
-        }
-    }
+    texp = tex->bltData ? (unsigned char*)tex->bltData->dataAdrs : nullptr;
 
     for (j = 0; j < 80; j++) {
         k = 79;

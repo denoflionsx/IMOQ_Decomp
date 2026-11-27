@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss01.cpp"
 #include "cchalt.h"
 #include "libvu0.h"
 #include "stdlib.h"
@@ -46,7 +45,7 @@ public:
     /* 0x2C */ int afterImgCnt;
     /* 0x30 */ float speed;
 }; /* size 0x40 */
-typedef char check_size_RANDDRIVEINFO[sizeof(RANDDRIVEINFO) == 0x40 ? 1 : -1];
+static_assert(sizeof(RANDDRIVEINFO) == 0x40);
 
 class ccBoss01 : public ccBoss {
 public:
@@ -99,9 +98,6 @@ public:
 
     void SetPatMode(int m);
 }; /* size 0x296b0 */
-#ifdef __MWERKS__
-typedef char check_size_ccBoss01[sizeof(ccBoss01) == 0x296b0 ? 1 : -1];
-#endif
 
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {

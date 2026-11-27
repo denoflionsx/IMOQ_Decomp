@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\water.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "system/libcc3d.h"
@@ -6,38 +5,54 @@
 #include "system/sysview.h"
 #include "system/system.h"
 
-#pragma optimization_level 4
+namespace {
+
+struct WaterUVScratch {
+    int i;
+    float u;
+    float v;
+    int vertexNum;
+    ccModel* model;
+    ccMmat* mat;
+    ccModelDmaVertex* vertexData;
+    ccModelDmaST* stData;
+    sceVu0FVECTOR vec;
+    sceVu0FVECTOR wvec;
+    sceVu0IVECTOR svec;
+    sceVu0FVECTOR pos;
+    sceVu0FMATRIX wsMatrix;
+    float scale;
+};
+
+struct WaterUVClipScratch {
+    int i;
+    float u;
+    float v;
+    float l;
+    int vertexNum;
+    ccModel* model;
+    ccMmat* mat;
+    ccModelDmaVertex* vertexData;
+    ccModelDmaST* stData;
+    sceVu0FVECTOR vec;
+    sceVu0FVECTOR wvec;
+    sceVu0IVECTOR svec;
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR wp;
+    sceVu0FMATRIX wsMatrix;
+    float scale;
+};
+
+} // namespace
 
 // The texture window width. Its integer initializer keeps it a loaded object, not a folded literal.
 const float waterWidth = 512;
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 void waterUVModifi(ccObj* obj)
 {
-    struct S {
-        int i;
-        float u;
-        float v;
-        int vertexNum;
-        ccModel* model;
-        ccMmat* mat;
-        ccModelDmaVertex* vertexData;
-        ccModelDmaST* stData;
-        sceVu0FVECTOR vec;
-        sceVu0FVECTOR wvec;
-        sceVu0IVECTOR svec;
-        sceVu0FVECTOR pos;
-        sceVu0FMATRIX wsMatrix;
-        float scale;
-    };
-    S* s;
+    WaterUVScratch* s;
     if (obj->CheckBoundingBox()) {
-        s = (S*)ccSpadAlloc(sizeof(S));
+        s = (WaterUVScratch*)ccSpadAlloc(sizeof(WaterUVScratch));
 
         sceVu0CopyVector(s->pos, obj->matrix[3]);
 
@@ -97,30 +112,12 @@ void waterUVModifi(ccObj* obj)
 
 int waterUVModifi2(ccObj* obj, float* camPos, float clp)
 {
-    struct S {
-        int i;
-        float u;
-        float v;
-        float l;
-        int vertexNum;
-        ccModel* model;
-        ccMmat* mat;
-        ccModelDmaVertex* vertexData;
-        ccModelDmaST* stData;
-        sceVu0FVECTOR vec;
-        sceVu0FVECTOR wvec;
-        sceVu0IVECTOR svec;
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR wp;
-        sceVu0FMATRIX wsMatrix;
-        float scale;
-    };
-    S* s;
+    WaterUVClipScratch* s;
     if (!obj->CheckBoundingBox()) {
         return 0;
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (WaterUVClipScratch*)ccSpadAlloc(sizeof(WaterUVClipScratch));
 
     sceVu0CopyVector(s->pos, obj->matrix[3]);
     sceVu0SubVector(s->wp, camPos, s->pos);

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\pgrace.h"
 #ifndef PGRACE_H
 #define PGRACE_H
 
@@ -22,9 +21,6 @@ public:
     float GetAlpha();
     void effect();
 }; /* size 0x200 */
-#ifdef __MWERKS__
-typedef char check_size_ccRaceFlag[sizeof(ccRaceFlag) == 0x200 ? 1 : -1];
-#endif
 
 // A default ranking line of a race course.
 class ccGusoRaceRecord {
@@ -153,7 +149,7 @@ public:
         stopRate = t->stopRate;
     }
 }; /* size 0xb0 */
-typedef char check_size_ccGusoRace[sizeof(ccGusoRace) == 0xB0 ? 1 : -1];
+static_assert(sizeof(ccGusoRace) == 0xB0);
 
 // The race in progress, 0 when none runs.
 extern ccGusoRace* gusoRace;

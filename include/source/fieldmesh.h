@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fieldmesh.h"
 #ifndef FIELDMESH_H
 #define FIELDMESH_H
 
@@ -32,6 +31,6 @@ public:
     void SetMESH2(int x, int y, int, int);
     void RelocateMesh(int x, int y);
 }; /* size 0x60 */
-typedef char check_size_FIELD_MESH[sizeof(FIELD_MESH) == 0x60 ? 1 : -1];
+static_assert(sizeof(FIELD_MESH) == 0x60);
 
 #endif

@@ -1,4 +1,3 @@
-#line 2 "include/source/itemtbl_text.inc"
 // Items by category. Help text contains three NUL-terminated lines.
 
 ccItemParam itemTblR[] = {

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\eventarea.h"
 #ifndef EVENTAREA_H
 #define EVENTAREA_H
 
@@ -68,6 +67,6 @@ public:
     }
     // 0x1C0 vtable pointer
 }; // size 0x1C4
-typedef char check_size_EVENTAREA[sizeof(EVENTAREA) == 0x1c4 ? 1 : -1];
+static_assert(sizeof(EVENTAREA) == 0x1c4);
 
 #endif

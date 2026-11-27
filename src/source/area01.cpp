@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\area01.cpp"
 #include "eetypes.h"
 #include "source/sobj.h"
 #include "source/world_man.h"

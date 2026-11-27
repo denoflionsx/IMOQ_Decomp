@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\sprite.cpp"
 #include "libvu0.h"
 #include "system/fade.h"
 #include "system/libcc3d.h"
@@ -11,8 +10,6 @@
 #include "system/system.h"
 #include "system/font.h"
 #include "system/sysdl.h"
-
-extern const ulong alphaBlendTbl[];
 
 class ccChunkIndex;
 class ccBltGrpChunk;
@@ -36,7 +33,7 @@ public:
     /* 0x80 */ sceGsAlpha alpha1;
     /* 0x88 */ slong alpha1addr;
 }; /* size 0x90 */
-typedef char check_size_ccSpriteTex[sizeof(ccSpriteTex) == 0x90 ? 1 : -1];
+static_assert(sizeof(ccSpriteTex) == 0x90);
 
 static const ulong ccSpriteGIFtagTF[2] = { 0x60AB400000008000, 0x0000000000535316 };
 static const ulong ccSpriteGIFtagTRF[2] = { 0xA0AA400000000001, 0x0000005353535316 };
@@ -51,12 +48,6 @@ ulong ccSpriteColorTable[24] = {
     0x80484848, 0x80801814, 0x80141880, 0x80800880, 0x80108010, 0x80808000, 0x80008080, 0x80808080, 0x80202020, 0x80600808, 0x80080860, 0x80600060,
     0x80086008, 0x80606000, 0x80006060, 0x80000000, 0x80606060, 0x80805030, 0x80383880, 0x80804080, 0x80488048, 0x80808048, 0x80488080, 0x80105080,
 };
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 ccSprite::ccSprite()
 {
@@ -296,7 +287,7 @@ struct S {
     sceVu0IVECTOR svi;
     sceVu0FMATRIX m;
 };
-typedef char check_size_S[sizeof(S) == 0x230 ? 1 : -1];
+static_assert(sizeof(S) == 0x230);
 
 void ccSprite::MakePacketStr(char* str, int t)
 {

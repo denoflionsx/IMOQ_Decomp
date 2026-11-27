@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\setbl.cpp"
 #include "source/sndlib.h"
 #include "source/setbl.h"
 

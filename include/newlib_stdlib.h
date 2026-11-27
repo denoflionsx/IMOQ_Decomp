@@ -1,4 +1,3 @@
-#line 2 "include/newlib_stdlib.h"
 #ifndef NEWLIB_STDLIB_H
 #define NEWLIB_STDLIB_H
 

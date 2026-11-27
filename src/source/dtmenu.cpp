@@ -1,6 +1,6 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\dtmenu.cpp"
 #include "source/camera.h"
 #include "source/ccSaveData.h"
+#include "source/constants.h"
 #include "source/dtmenu.h"
 #include "source/event.h"
 #include "source/filelib.h"
@@ -2243,7 +2243,7 @@ void ccDtMenu::SaveMenuDisp()
 
             ss = saveSys;
             info = &ss->info[i];
-            if (info->clearFlag >= volumeNum) {
+            if (info->clearFlag > 0) {
                 settingKanji[k]->SetColor(6);
                 font->SetColor(6);
             }
@@ -2277,13 +2277,13 @@ void ccDtMenu::SaveMenuDisp()
                 font->SetPos(x + 238, i * 20 + 96);
 
                 // Play time is in frames (60/s); +100 forces a leading zero
-                if (info->playtime < 999 * 216000 + 59 * 3600 + 59 * 60) {
+                if (info->playtime < imoq::kMaxPlayTimeFrames) {
                     t = info->playtime;
-                    h = t / 216000;
-                    t -= h * 216000;
-                    m = t / 3600;
-                    t -= m * 3600;
-                    sec = t / 60;
+                    h = t / imoq::kFramesPerHour;
+                    t -= h * imoq::kFramesPerHour;
+                    m = t / imoq::kFramesPerMinute;
+                    t -= m * imoq::kFramesPerMinute;
+                    sec = t / imoq::kFramesPerSecond;
                     if (m < 10) {
                         m += 100;
                     }

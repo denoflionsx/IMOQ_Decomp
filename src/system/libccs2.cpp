@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs2.cpp"
 
 #include "cchalt.h"
 #include "math.h"
@@ -15,10 +14,7 @@
 #include "system/sysmem.h"
 #include "system/system.h"
 #include "system/syspcm.h"
-
-extern const ulong alphaBlendTbl[];
-
-#pragma optimization_level 4
+#include "system/vucode.h"
 
 // Unused
 int __monum;
@@ -52,16 +48,158 @@ public:
     short z;
 }; /* size 0x6 */
 
+namespace {
+
+struct alignas(16) MmatBoneDecodeWork {
+    ccBoneData ofs[128];
+    short onumTbl[2048];
+    short vnumTbl[2048];
+    sceVu0FVECTOR v0;
+    sceVu0IVECTOR vi0;
+    unsigned int* data;
+    unsigned int offsetNum;
+    unsigned int transNum;
+    unsigned int tvnum;
+    unsigned int tonum;
+    ccDma gtag;
+    float sc;
+    int calAdrs;
+};
+
+struct alignas(16) MmatRigidDecodeWork {
+    sceVu0FVECTOR v0;
+    sceVu0IVECTOR vi0;
+    ccDma gtag;
+    unsigned int* data;
+    ccsVertex vert;
+    float sc;
+    int vertexNum;
+    int matrixAdrs;
+    int calAdrs;
+};
+
+struct ShadowDecodeWork {
+    CCSTRM_SHADOW shd;
+};
+
+struct StreamLayer {
+    /* 0x00 */ unsigned char layerType;
+    /* 0x04 */ ccChunkIndex* layerIndex;
+}; /* size 0x8 */
+
+struct alignas(16) HitDecodeWork {
+    sceVu0FVECTOR v[3];
+    float xmin;
+    float ymin;
+    float zmin;
+    unsigned int color;
+    float xmax;
+    float ymax;
+    float zmax;
+};
+
+struct ClutDecodeWork {
+    ccBltData* bltData;
+    ccClutChunkDesc desc;
+    unsigned short w;
+    unsigned short h;
+    unsigned int dataSize;
+    unsigned int* dataAdrs;
+};
+
+struct TexDecodeWork {
+    ccTexChunkDesc desc;
+    ccBltData* bltData;
+    u_long128* dataAdrs;
+    unsigned int dataSize;
+    unsigned short w;
+    unsigned short h;
+};
+
+struct PcmDecodeWork {
+    CCSTRM_PCM setPcm;
+};
+
+struct PcmFrameDecodeWork {
+    CCSTRM_FSET_PCM fsetPcm;
+};
+
+struct MorpherFrameWork {
+    CCSTRM_FSET_MORPHER f;
+    CCSTRM_FSET_MORPHER_TBL t;
+};
+
+struct alignas(16) ShadowFrameWork {
+    CCSTRM_FSET_SHADOW f;
+    sceVu0FMATRIX m;
+    sceVu0FVECTOR rot;
+    sceVu0FVECTOR vec;
+    float tp;
+};
+
+struct alignas(16) ObjTransformWork {
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR rot;
+    sceVu0FVECTOR scale;
+};
+
+struct alignas(16) AmbientFrameWork {
+    sceVu0IVECTOR ivec;
+    sceVu0FVECTOR fvec;
+    unsigned int rgb;
+};
+
+struct alignas(16) DistantLightFrameWork {
+    unsigned int myID;
+    unsigned int flag;
+    sceVu0FVECTOR rot;
+    unsigned int color;
+    float intensity;
+};
+
+struct alignas(16) ConeLightFrameWork {
+    unsigned int myID;
+    unsigned int flag;
+    sceVu0FVECTOR trans;
+    sceVu0FVECTOR rot;
+    unsigned int color;
+    float intensity;
+    float farDownStart;
+    float farDownEnd;
+    float hotSpot;
+    float fallOff;
+};
+
+struct alignas(16) OmniLightFrameWork {
+    unsigned int myID;
+    unsigned int flag;
+    sceVu0FVECTOR trans;
+    unsigned int color;
+    float intensity;
+    float farDownStart;
+    float farDownEnd;
+};
+
+struct FrameNote {
+    unsigned int index;
+    unsigned int event;
+    unsigned int param;
+};
+
+struct alignas(16) AnmObjCtrlScratch {
+    sceVu0FVECTOR tr;
+    sceVu0FMATRIX m0;
+    sceVu0FMATRIX m1;
+    sceVu0FMATRIX m2;
+    float tp;
+};
+
+} // namespace
+
 inline ulong FogPrim(ulong prim, ulong sw)
 {
     return (prim & ~0x20ULL) | (sw << 5);
 }
-
-// VU1 skinned-model entry points, from ccInitDL.dsm
-extern unsigned int mc03b_DrawModel0[];
-extern unsigned int mc03b_DrawModel1[];
-extern unsigned int mc03m_DrawModel0[];
-extern unsigned int mc03m_DrawModel1[];
 
 extern void (*funcDefaultNoteProcess)(ccAnmNote*);
 
@@ -501,22 +639,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
     if (mmat->offsetNum) {
         static const int transAdrs[3] = { 0x118, 0x210, 0x308 };
 
-        class S {
-        public:
-            ccBoneData ofs[128];
-            short onumTbl[2048];
-            short vnumTbl[2048];
-            sceVu0FVECTOR v0;
-            sceVu0IVECTOR vi0;
-            unsigned int* data;
-            unsigned int offsetNum;
-            unsigned int transNum;
-            unsigned int tvnum;
-            unsigned int tonum;
-            ccDma gtag;
-            float sc;
-            int calAdrs;
-        }* s = new S;
+        MmatBoneDecodeWork* s = new MmatBoneDecodeWork;
         unsigned int ofsNum;
         unsigned short* d16;
         short ocnt;
@@ -712,18 +835,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
     else {
         static const int transAdrs[3] = { 0x118, 0x210, 0x308 };
 
-        class S {
-        public:
-            sceVu0FVECTOR v0;
-            sceVu0IVECTOR vi0;
-            ccDma gtag;
-            unsigned int* data;
-            ccsVertex vert;
-            float sc;
-            int vertexNum;
-            int matrixAdrs;
-            int calAdrs;
-        } s[1];
+        MmatRigidDecodeWork s[1];
         int i;
         int k;
         int vcnt;
@@ -1190,10 +1302,7 @@ void ccStream::Decode_Particle()
 
 void ccStream::Decode_Shadow()
 {
-    class S {
-    public:
-        CCSTRM_SHADOW shd;
-    } s[1];
+    ShadowDecodeWork s[1];
     ccShadowChunk* chunk;
     ccChunkIndex* index;
 
@@ -1262,12 +1371,7 @@ void ccStream::Decode_Morpher()
 void ccStream::Decode_Layer()
 {
     unsigned short layerNum;
-
-    class StreamLayer {
-    public:
-        /* 0x00 */ unsigned char layerType;
-        /* 0x04 */ ccChunkIndex* layerIndex;
-    }* sltbl; /* size 0x8 */
+    StreamLayer* sltbl;
     unsigned int lnum;
     unsigned int dlnum;
     unsigned int snum;
@@ -1569,17 +1673,7 @@ void ccStream::Decode_Eff()
 void ccStream::Decode_Hit()
 {
     CCSTRM_HIT s[1];
-    class H {
-    public:
-        sceVu0FVECTOR v[3];
-        float xmin;
-        float ymin;
-        float zmin;
-        unsigned int color;
-        float xmax;
-        float ymax;
-        float zmax;
-    } h[1];
+    HitDecodeWork h[1];
     unsigned int vertexNum;
     ccHitChunk* chunk;
     HIT_MODEL* hitModel;
@@ -1835,15 +1929,7 @@ static unsigned char clut256Tbl[256] = {
 
 void ccStream::Decode_Clut()
 {
-    class S {
-    public:
-        ccBltData* bltData;
-        ccClutChunkDesc desc;
-        unsigned short w;
-        unsigned short h;
-        unsigned int dataSize;
-        unsigned int* dataAdrs;
-    } s[1];
+    ClutDecodeWork s[1];
     ccChunkIndex* bltIndex;
     unsigned int i;
     int f;
@@ -1945,15 +2031,7 @@ void ccStream::Decode_Clut()
 
 void ccStream::Decode_Texture()
 {
-    class S {
-    public:
-        ccTexChunkDesc desc;
-        ccBltData* bltData;
-        u_long128* dataAdrs;
-        unsigned int dataSize;
-        unsigned short w;
-        unsigned short h;
-    } s[1];
+    TexDecodeWork s[1];
     ccChunkIndex* bltIndex;
     unsigned int i;
     unsigned short w;
@@ -2065,10 +2143,7 @@ void ccStream::Decode_Texture()
 
 void ccStream::Decode_Pcm()
 {
-    class S {
-    public:
-        CCSTRM_PCM setPcm;
-    } s;
+    PcmDecodeWork s;
     ccPcmSound* pcm;
     int i;
     int j;
@@ -2325,10 +2400,7 @@ unsigned int ccStream::DecodeF_Top()
 
 void ccStream::DecodeF_Pcm()
 {
-    class S {
-    public:
-        CCSTRM_FSET_PCM fsetPcm;
-    } s;
+    PcmFrameDecodeWork s;
     int i;
     int j;
     ccPcmSound* pcm;
@@ -2400,11 +2472,7 @@ void ccStream::DecodeF_Material()
 
 void ccStream::DecodeF_Morpher()
 {
-    class S {
-    public:
-        CCSTRM_FSET_MORPHER f;
-        CCSTRM_FSET_MORPHER_TBL t;
-    } s[1];
+    MorpherFrameWork s[1];
     int i;
     int tnum;
     ccMorpher* morpher;
@@ -2435,14 +2503,7 @@ void ccStream::DecodeF_Morpher()
 
 void ccStream::DecodeF_Shadow()
 {
-    class S {
-    public:
-        CCSTRM_FSET_SHADOW f;
-        sceVu0FMATRIX m;
-        sceVu0FVECTOR rot;
-        sceVu0FVECTOR vec;
-        float tp;
-    } s[1];
+    ShadowFrameWork s[1];
     ccStreamShadow* shadow;
 
     readBuff->ReadStruct(&s->f, sizeof(s->f));
@@ -2469,12 +2530,7 @@ void ccStream::DecodeF_Shadow()
 
 void ccStream::DecodeF_Obj()
 {
-    class S2 {
-    public:
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR rot;
-        sceVu0FVECTOR scale;
-    } s2[1];
+    ObjTransformWork s2[1];
     CCSTRM_FSET_OBJ s[1];
     ccCoord* coord;
     ccObj* obj;
@@ -2603,12 +2659,7 @@ void ccStream::DecodeF_Camera()
 
 void ccStream::DecodeF_Ambient()
 {
-    struct S {
-        sceVu0IVECTOR ivec;
-        sceVu0FVECTOR fvec;
-        unsigned int rgb;
-    };
-    S s[1];
+    AmbientFrameWork s[1];
 
     s->rgb = readBuff->ReadU32();
     s->ivec[0] = s->rgb & 0xFF;
@@ -2621,14 +2672,7 @@ void ccStream::DecodeF_Ambient()
 
 void ccStream::DecodeF_DistantLight()
 {
-    class S {
-    public:
-        unsigned int myID;
-        unsigned int flag;
-        sceVu0FVECTOR rot;
-        unsigned int color;
-        float intensity;
-    } s[1];
+    DistantLightFrameWork s[1];
     ccDistantLight* light;
 
     s->myID = readBuff->ReadU32();
@@ -2660,19 +2704,7 @@ void ccStream::DecodeF_DistantLight()
 
 void ccStream::DecodeF_DirectLight()
 {
-    class S {
-    public:
-        unsigned int myID;
-        unsigned int flag;
-        sceVu0FVECTOR trans;
-        sceVu0FVECTOR rot;
-        unsigned int color;
-        float intensity;
-        float farDownStart;
-        float farDownEnd;
-        float hotSpot;
-        float fallOff;
-    } s[1];
+    ConeLightFrameWork s[1];
     ccDirectLight* light;
 
     s->myID = readBuff->ReadU32();
@@ -2720,19 +2752,7 @@ void ccStream::DecodeF_DirectLight()
 
 void ccStream::DecodeF_SpotLight()
 {
-    class S {
-    public:
-        unsigned int myID;
-        unsigned int flag;
-        sceVu0FVECTOR trans;
-        sceVu0FVECTOR rot;
-        unsigned int color;
-        float intensity;
-        float farDownStart;
-        float farDownEnd;
-        float hotSpot;
-        float fallOff;
-    } s[1];
+    ConeLightFrameWork s[1];
     ccSpotLight* light;
 
     s->myID = readBuff->ReadU32();
@@ -2781,16 +2801,7 @@ void ccStream::DecodeF_SpotLight()
 
 void ccStream::DecodeF_OmniLight()
 {
-    class S {
-    public:
-        unsigned int myID;
-        unsigned int flag;
-        sceVu0FVECTOR trans;
-        unsigned int color;
-        float intensity;
-        float farDownStart;
-        float farDownEnd;
-    } s[1];
+    OmniLightFrameWork s[1];
     ccOmniLight* light;
 
     s->myID = readBuff->ReadU32();
@@ -2827,11 +2838,7 @@ void ccStream::DecodeF_OmniLight()
 void ccStream::DecodeF_Note(unsigned int time)
 {
     ccAnmNote* note;
-    struct FrameNote {
-        unsigned int index;
-        unsigned int event;
-        unsigned int param;
-    } frame;
+    FrameNote frame;
 
     frame.index = readBuff->ReadU32();
     frame.event = readBuff->ReadU32();
@@ -3233,14 +3240,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
     work = (char*)(wp + 1);
     switch (wp->ctrl->ccstag) {
     case 0x102: {
-        class S0 {
-        public:
-            sceVu0FVECTOR tr;
-            sceVu0FMATRIX m0;
-            sceVu0FMATRIX m1;
-            sceVu0FMATRIX m2;
-            float tp;
-        }* s = (S0*)ccSpadAlloc(sizeof(S0));
+        AnmObjCtrlScratch* s = (AnmObjCtrlScratch*)ccSpadAlloc(sizeof(AnmObjCtrlScratch));
         ccAnmObjCtrl* ctrl = (ccAnmObjCtrl*)wp->ctrl;
         ccAnmCtrlFVec3_Set(s->tr, work, time, ctrl->flag.trans);
         ccAnmCtrlRot_Set(s->m2, work, time, ctrl->flag.rot);
@@ -3968,20 +3968,6 @@ inline void ccModel::SetBlendType(int type)
     }
 }
 
-// FAKEMATCH: pass alphaBlendTbl[type] before type so MWCC 3.0b38 assigns $s2 to &alphaBlendTbl[type] and $s1 to type.
-static inline void SetModelBlendType(ccModel* m, ulong alphaVal, int type)
-{
-    *(ulong*)&m->alpha = alphaVal;
-    if (!type) {
-        m->SetRenderState(CCRS_ZWRITEENABLE, 1);
-        m->flag &= ~0x20;
-    }
-    else {
-        m->SetRenderState(CCRS_ZWRITEENABLE, 0);
-        m->flag |= 0x20;
-    }
-}
-
 void ccAnm::SetBlendType(unsigned char type)
 {
     int i;
@@ -3989,7 +3975,7 @@ void ccAnm::SetBlendType(unsigned char type)
         switch (anmIndex[i].ccstag) {
         case 0x100:
             if (((ccObj*)anmIndex[i].subst)->model) {
-                SetModelBlendType(((ccObj*)anmIndex[i].subst)->model, alphaBlendTbl[type], type);
+                ((ccObj*)anmIndex[i].subst)->model->SetBlendType(type);
             }
             break;
         case 0xE00:

@@ -18,5 +18,5 @@ u_long128* sceGifPkTerminate(sceGifPacket* pPacket)
 
     pPacket->pCurrent = pCurrent;
     pPacket->pDmaTag = 0;
-    return pCurrent;
+    return (u_long128*)pCurrent;
 }

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\town02.cpp"
 #include "source/town02.h"
 
 #include "source/camera.h"
@@ -30,12 +29,6 @@
 // Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 // A world coordinate in map steps
 static inline int MapStep(float v, float step)

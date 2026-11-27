@@ -1,4 +1,3 @@
-#line 2 "include/source/enemy_cleanup.h"
 #ifndef ENEMY_CLEANUP_H
 #define ENEMY_CLEANUP_H
 

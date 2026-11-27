@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\ccSaveData.h"
 #ifndef CCSAVEDATA_H
 #define CCSAVEDATA_H
 
@@ -12,14 +11,14 @@ public:
     /* 0x02 */ char category;
     /* 0x03 */ char num;
 }; /* size 0x4 */
-typedef char check_size_ccItemList[sizeof(ccItemList) == 0x4 ? 1 : -1];
+static_assert(sizeof(ccItemList) == 0x4);
 
 class ccTradeList {
 public:
     /* 0x00 */ ccItemList lst;
     /* 0x04 */ int sw;
 }; /* size 0x8 */
-typedef char check_size_ccTradeList[sizeof(ccTradeList) == 0x8 ? 1 : -1];
+static_assert(sizeof(ccTradeList) == 0x8);
 
 class GROWTH_PARAM {
 public:
@@ -33,7 +32,7 @@ public:
     /* 0x0E */ signed short type[3];
     /* 0x14 */ int foodNum;
 }; /* size 0x18 */
-typedef char check_size_GROWTH_PARAM[sizeof(GROWTH_PARAM) == 0x18 ? 1 : -1];
+static_assert(sizeof(GROWTH_PARAM) == 0x18);
 
 // A best time of a Grunty race course
 class ccGusoRaceRank {
@@ -357,7 +356,7 @@ public:
     void SetSpcPresent(int id, int n);
     void AddSpcPresent(int id, int n);
 }; /* size 0x8530 */
-typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
+static_assert(sizeof(ccSaveData) == 0x8530);
 
 inline void SetWordFlag(ccSaveData* data, int id)
 {
@@ -430,7 +429,7 @@ public:
     void SetFlag(int id, int n);
     int CheckFlag(int id, int n);
 }; /* size 0x854 */
-typedef char check_size_ccSaveDataEx[sizeof(ccSaveDataEx) == 0x854 ? 1 : -1];
+static_assert(sizeof(ccSaveDataEx) == 0x854);
 
 // A slot stores both blocks consecutively, with no trailing struct alignment.
 enum { SAVE_SLOT_BYTES = sizeof(ccSaveData) + sizeof(ccSaveDataEx) };

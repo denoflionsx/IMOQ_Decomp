@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\entctrl.h"
 #ifndef ENTCTRL_H
 #define ENTCTRL_H
 
@@ -78,7 +77,7 @@ public:
     /* 0x20 */ ccChunkName clut CHUNKNAME_ALIGN;
     /* 0x40 */ ccFileList fileList;
 }; /* size 0x48 */
-typedef char check_size_ccEntry[sizeof(ccEntry) == 0x48 ? 1 : -1];
+static_assert(sizeof(ccEntry) == 0x48);
 
 class ccEntryCtrl {
 public:
@@ -139,7 +138,7 @@ public:
     void routineNpc();
     void deleteAllNpc();
 }; /* size 0x40 */
-typedef char check_size_ccEntryCtrl[sizeof(ccEntryCtrl) == 0x40 ? 1 : -1];
+static_assert(sizeof(ccEntryCtrl) == 0x40);
 
 extern ccEntryCtrl* g_entCtrl;
 

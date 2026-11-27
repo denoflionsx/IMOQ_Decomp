@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\menuwin.h"
 #ifndef MENUWIN_H
 #define MENUWIN_H
 
@@ -30,7 +29,7 @@ public:
     void SetNoiz(int rn, int bs, int br);
     void Draw();
 }; /* size 0x20 */
-typedef char check_size_ccNoiz[sizeof(ccNoiz) == 0x20 ? 1 : -1];
+static_assert(sizeof(ccNoiz) == 0x20);
 
 class ccMenuWindow : public ccSprite {
 public:
@@ -69,7 +68,7 @@ public:
         sy = h;
     }
 }; /* size 0x1b0 */
-typedef char check_size_ccMenuWindow[sizeof(ccMenuWindow) == 0x1b0 ? 1 : -1];
+static_assert(sizeof(ccMenuWindow) == 0x1b0);
 
 class ccRasterNoize {
 public:

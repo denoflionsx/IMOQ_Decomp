@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\system\\shadow.h"
 #ifndef SHADOW_H
 #define SHADOW_H
 
@@ -36,7 +35,7 @@ public:
     /* 0x08 */ sceDmaTag* tags;
     /* 0x0C */ sceDmaTag* tage;
 }; /* size 0x10 */
-typedef char check_size_ccShadowPacketList[sizeof(ccShadowPacketList) == 0x10 ? 1 : -1];
+static_assert(sizeof(ccShadowPacketList) == 0x10);
 
 class ccShadowPacket {
 public:
@@ -87,7 +86,7 @@ public:
 
     static ccShadowPacket* root;
 }; /* size 0x160 */
-typedef char check_size_ccShadowPacket[sizeof(ccShadowPacket) == 0x160 ? 1 : -1];
+static_assert(sizeof(ccShadowPacket) == 0x160);
 
 int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* readBuff, ccVertexMinMum& vmm);
 

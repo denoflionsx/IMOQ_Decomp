@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\gmetc.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
@@ -75,7 +74,7 @@ public:
         springDec = springCnt / dec;
     }
 }; /* size 0x270 */
-typedef char check_size_ccGimEtc[sizeof(ccGimEtc) == 0x270 ? 1 : -1];
+static_assert(sizeof(ccGimEtc) == 0x270);
 
 static void ccDestGimEtc(ccEntryObj* obj);
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\fieldmesh.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "source/field.h"
@@ -8,12 +7,6 @@
 #include "system/libccs.h"
 #include "system/syslayer.h"
 #include "system/system.h"
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 FIELD_MESH::FIELD_MESH()
 {
@@ -127,18 +120,14 @@ static inline void SetVertexColor(FIELD_MESH* m, ccModelDmaColor* c, int x, int 
     c->b = col[2];
 }
 
-// FAKEMATCH
-#pragma optimization_level 1
 void FIELD_MESH::SetMESH2(int x, int y, int, int)
 {
     ccMmat* mat;
     ccModelDmaVertex* vertexData;
-    ccModelDmaNormal* normalData;
     ccModelDmaColor* colorData;
 
     mat = model->mmat;
     vertexData = mat->vertexData;
-    normalData = mat->normalData;
     colorData = mat->colorData;
 
     minz = 5000.0f;
@@ -206,7 +195,6 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     model->bbox->vertex[1][2] = maxz;
 }
 
-#pragma optimization_level reset
 
 static inline void PlaceMesh(FIELD_MESH* m, int x, int y, float dx, float dy)
 {

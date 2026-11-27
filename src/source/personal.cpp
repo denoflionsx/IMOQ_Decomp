@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\personal.cpp"
 #include "source/personal.h"
 
 #include "source/evmng.h"
@@ -36,6 +35,54 @@
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"
+
+#include <iterator>
+
+namespace {
+
+struct AITargetSearchScratch {
+    float dist;
+    float distm;
+    sceVu0FVECTOR posP0;
+    sceVu0FVECTOR posP1;
+    sceVu0FVECTOR posW0;
+    sceVu0FVECTOR posW1;
+    sceVu0FVECTOR posWS;
+};
+
+struct AITargetCountScratch {
+    float dist;
+    sceVu0FVECTOR posP0;
+    sceVu0FVECTOR posP1;
+    sceVu0FVECTOR posW0;
+    sceVu0FVECTOR posW1;
+    sceVu0FVECTOR posWS;
+};
+
+struct AIAttackSkillScratch {
+    /* 0x00 */ int nDmg;
+    /* 0x04 */ int limSP;
+    /* 0x08 */ int tHP;
+    /* 0x0C */ int mobT;
+    /* 0x10 */ int mobM;
+    /* 0x14 */ int sw;
+    /* 0x18 */ int cDmg;
+    /* 0x1C */ int cSP;
+    /* 0x20 */ int cArea;
+    /* 0x24 */ int mSP;
+    /* 0x28 */ int cItem;
+    /* 0x2C */ int sDmg[4];
+    /* 0x3C */ int sSP[4];
+    /* 0x4C */ int sArea[4];
+    /* 0x5C */ int sSkill[4];
+    /* 0x6C */ int sItem[4];
+    /* 0x7C */ int agDmg;
+    /* 0x80 */ int agSP;
+    /* 0x84 */ int agSkill;
+    /* 0x88 */ int agItem;
+}; /* size 0x8C */
+
+} // namespace
 
 // Unused
 float PARTY_RANGE;
@@ -4701,24 +4748,14 @@ ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
 // Field bosses always count; forceFlag ignores caution range
 ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
 {
-    class S {
-    public:
-        float dist;
-        float distm;
-        sceVu0FVECTOR posP0;
-        sceVu0FVECTOR posP1;
-        sceVu0FVECTOR posW0;
-        sceVu0FVECTOR posW1;
-        sceVu0FVECTOR posWS;
-    };
-    S* s;
+    AITargetSearchScratch* s;
     ccChar* cmnd;
     ccChar* ret;
     ccCondition* cp;
     float zOfst;
     float range;
     int boss;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (AITargetSearchScratch*)ccSpadAlloc(sizeof(AITargetSearchScratch));
 
     ret = 0;
 
@@ -4834,22 +4871,13 @@ ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
 // Charm swaps sides; confusion targets everyone
 int ccAI::CountTargetInArea(int targetType, float range)
 {
-    class S {
-    public:
-        float dist;
-        sceVu0FVECTOR posP0;
-        sceVu0FVECTOR posP1;
-        sceVu0FVECTOR posW0;
-        sceVu0FVECTOR posW1;
-        sceVu0FVECTOR posWS;
-    };
-    S* s;
+    AITargetCountScratch* s;
     ccChar* cmnd;
     ccEntryObj* cmndE;
     ccCondition* cp;
     float zOfst;
     int result;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (AITargetCountScratch*)ccSpadAlloc(sizeof(AITargetCountScratch));
 
     result = 0;
 
@@ -4970,23 +4998,13 @@ int ccAI::levelCheck()
 // Nearest living enemy in caution range without sid
 ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
 {
-    class S {
-    public:
-        float dist;
-        float distm;
-        sceVu0FVECTOR posP0;
-        sceVu0FVECTOR posP1;
-        sceVu0FVECTOR posW0;
-        sceVu0FVECTOR posW1;
-        sceVu0FVECTOR posWS;
-    };
-    S* s;
+    AITargetSearchScratch* s;
     ccChar* cmnd;
     ccChar* ret;
     float zOfst;
     int i;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (AITargetSearchScratch*)ccSpadAlloc(sizeof(AITargetSearchScratch));
     ret = 0;
     unusedTargets[0] = 0;
     unusedTargets[32] = 0;
@@ -5038,23 +5056,13 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
 // Nearest living ally in caution range without sid
 ccChar* ccAI::SearchBuffUnusedFellow(int sid)
 {
-    class S {
-    public:
-        float dist;
-        float distm;
-        sceVu0FVECTOR posP0;
-        sceVu0FVECTOR posP1;
-        sceVu0FVECTOR posW0;
-        sceVu0FVECTOR posW1;
-        sceVu0FVECTOR posWS;
-    };
-    S* s;
+    AITargetSearchScratch* s;
     ccChar* cmnd;
     ccChar* ret;
     float zOfst;
     int i;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (AITargetSearchScratch*)ccSpadAlloc(sizeof(AITargetSearchScratch));
     ret = 0;
     unusedTargets[0] = 0;
     unusedTargets[5] = 0;
@@ -7490,7 +7498,6 @@ int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
 }
 
 // Retail does not inline this
-#pragma dont_inline on
 // Sender or receiver 0xFFFF matches any
 int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned short r)
 {
@@ -7514,7 +7521,6 @@ int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned sh
 
     return num;
 }
-#pragma dont_inline reset
 
 void ccThAISystem(void* data)
 {
@@ -7970,7 +7976,6 @@ void ccAI::ChatMessageAccept()
     }
 }
 
-#pragma auto_inline off
 void ccAI::ChatMessageUseSkillAccept()
 {
     ccSpcChar* bp;
@@ -7994,7 +7999,6 @@ void ccAI::ChatMessageUseSkillAccept()
         }
     }
 }
-#pragma auto_inline reset
 
 void ccAI::ChatMessageNotUseSkillAccept()
 {
@@ -9494,30 +9498,7 @@ static inline int UsableSkillNum(ccAI* ai, int stype)
 // Returns 1 skill, 2 item, -1 none; choice in SelectAttackSkillResult
 int ccAI::SelectAttackSkill(ccChar* tp)
 {
-    class SP {
-    public:
-        /* 0x00 */ int nDmg;
-        /* 0x04 */ int limSP;
-        /* 0x08 */ int tHP;
-        /* 0x0C */ int mobT;
-        /* 0x10 */ int mobM;
-        /* 0x14 */ int sw;
-        /* 0x18 */ int cDmg;
-        /* 0x1C */ int cSP;
-        /* 0x20 */ int cArea;
-        /* 0x24 */ int mSP;
-        /* 0x28 */ int cItem;
-        /* 0x2C */ int sDmg[4];
-        /* 0x3C */ int sSP[4];
-        /* 0x4C */ int sArea[4];
-        /* 0x5C */ int sSkill[4];
-        /* 0x6C */ int sItem[4];
-        /* 0x7C */ int agDmg;
-        /* 0x80 */ int agSP;
-        /* 0x84 */ int agSkill;
-        /* 0x88 */ int agItem;
-    }; /* size 0x8C */
-    SP* sp;
+    AIAttackSkillScratch* sp;
     short* sl;
     ccItemList* il;
     int i;
@@ -9541,8 +9522,8 @@ int ccAI::SelectAttackSkill(ccChar* tp)
         return -1;
     }
 
-    sp = (SP*)ccSpadAlloc(sizeof(SP));
-    max = 4;
+    sp = (AIAttackSkillScratch*)ccSpadAlloc(sizeof(AIAttackSkillScratch));
+    max = std::size(sp->sDmg);
     for (i = 0; i < max; i++) {
         sp->sDmg[i] = 0;
         sp->sSP[i] = 99999;

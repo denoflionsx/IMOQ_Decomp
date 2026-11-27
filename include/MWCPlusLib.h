@@ -1,4 +1,3 @@
-#line 2 "include/MWCPlusLib.h"
 #ifndef MWCPLUSLIB_H
 #define MWCPLUSLIB_H
 

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\strtbl.h"
 #ifndef STRTBL_H
 #define STRTBL_H
 
@@ -11,7 +10,7 @@ public:
     /* 0x0E */ signed short flag;
     /* 0x10 */ unsigned int gzip; // Decompressed size
 }; /* size 0x14 */
-typedef char check_size_STREAMDATA[sizeof(STREAMDATA) == 0x14 ? 1 : -1];
+static_assert(sizeof(STREAMDATA) == 0x14);
 
 class ccGateHackOut {
 public:

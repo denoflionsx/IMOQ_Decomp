@@ -49,7 +49,7 @@ static sceSifClientData cdrdsf;
 static sceSifClientData cdit;
 static sceSifClientData cddr;
 static int _i_mode __attribute__((aligned(64)));
-static int _dr_mode __attribute__((aligned(16)));
+static int _dr_mode __attribute__((aligned(64)));
 
 static char __ps2_libinfo__[16] = "PsIIlibcdvd 2420";
 int SCE_CD_debug __attribute__((section(".data"))) = 0;
@@ -130,7 +130,7 @@ int* sceCdCallback(CdCallback func)
     ret = sceCdCbfunc;
     sceCdCbfunc = func;
     EIntr();
-    return ret;
+    return (int*)ret;
 }
 
 void _sceCd_cd_callback(void* data)
@@ -273,7 +273,7 @@ int* sceCdPOffCallback(CdPowerCallback func, void* arg)
     sceCdPoffCbdata = arg;
     sceCdPoffCbfunc = func;
     EIntr();
-    return ret;
+    return (int*)ret;
 }
 
 static void _sceCd_Poff_Intr(void* packet, void* data)
@@ -323,6 +323,7 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
 
                 w = 0x100000;
                 while (w--) {
+                    __asm__ volatile("" : "+r"(w));
                 }
 
                 continue;
@@ -335,6 +336,7 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
 
             w = 0x100000;
             while (w--) {
+                __asm__ volatile("" : "+r"(w));
             }
         }
     }
@@ -408,6 +410,7 @@ int _sceCd_ncmd_prechk(int cmd)
 
                 w = 0x100000;
                 while (w--) {
+                    __asm__ volatile("" : "+r"(w));
                 }
 
                 continue;
@@ -420,6 +423,7 @@ int _sceCd_ncmd_prechk(int cmd)
 
             w = 0x100000;
             while (w--) {
+                __asm__ volatile("" : "+r"(w));
             }
         }
     }
@@ -515,6 +519,7 @@ int _sceCd_scmd_prechk(int cmd)
 
                 w = 0x100000;
                 while (w--) {
+                    __asm__ volatile("" : "+r"(w));
                 }
 
                 continue;
@@ -527,6 +532,7 @@ int _sceCd_scmd_prechk(int cmd)
 
             w = 0x100000;
             while (w--) {
+                __asm__ volatile("" : "+r"(w));
             }
         }
     }
@@ -572,6 +578,7 @@ int sceCdInit(int mode)
 
             w = 0x100000;
             while (w--) {
+                __asm__ volatile("" : "+r"(w));
             }
 
             continue;
@@ -591,6 +598,7 @@ int sceCdInit(int mode)
 
         w = 0x100000;
         while (w--) {
+            __asm__ volatile("" : "+r"(w));
         }
     }
 
@@ -659,6 +667,7 @@ int sceCdDiskReady(int mode)
 
                 w = 0x100000;
                 while (w--) {
+                    __asm__ volatile("" : "+r"(w));
                 }
 
                 continue;
@@ -671,6 +680,7 @@ int sceCdDiskReady(int mode)
 
             w = 0x100000;
             while (w--) {
+                __asm__ volatile("" : "+r"(w));
             }
         }
     }

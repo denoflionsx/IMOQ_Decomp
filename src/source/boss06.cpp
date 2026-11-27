@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\boss06.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
@@ -84,7 +83,7 @@ public:
     void OnThinkDataDrainAtk();
     void OnThinkMagic();
 }; /* size 0x293d0 */
-typedef char check_size_ccBoss06[sizeof(ccBoss06) == 0x293d0 ? 1 : -1];
+static_assert(sizeof(ccBoss06) == 0x293d0);
 
 static inline void HideCommandTarget(ccBoss* bs)
 {

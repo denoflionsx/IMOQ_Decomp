@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\wavetbl.h"
 #ifndef WAVETBL_H
 #define WAVETBL_H
 

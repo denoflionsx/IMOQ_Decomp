@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\evmng.cpp"
 #include "source/evmng.h"
 #include "cchalt.h"
 #include "source/common.h"
@@ -10,6 +9,7 @@
 #include "source/pgbreed.h"
 #include "source/pgrace.h"
 #include "source/stfroll.h"
+#include "source/mpeg.h"
 #include "source/strdemo.h"
 #include "source/strmsg.h"
 #include <math.h>
@@ -58,9 +58,32 @@
 #include "system/cdvd.h"
 #include "system/sysmem.h"
 
-#ifdef __MWERKS__
-typedef char check_size_ccRtownPC[sizeof(ccRtownPC) == 0x2f0 ? 1 : -1];
-#endif
+namespace {
+
+struct EventCamCtrlScratch {
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR view;
+    sceVu0FVECTOR rot;
+    sceVu0FMATRIX m;
+};
+
+struct EventCamzCtrlScratch {
+    sceVu0FVECTOR pos;
+    sceVu0FVECTOR view;
+};
+
+struct EventCamzMoveScratch {
+    sceVu0FVECTOR pos;
+};
+
+struct EventCamzSplineScratch {
+    sceVu0FVECTOR p0;
+    sceVu0FVECTOR p1;
+    sceVu0FVECTOR p2;
+    sceVu0FVECTOR p3;
+};
+
+} // namespace
 
 class ccEvTown {
 public:
@@ -2081,13 +2104,6 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
     return ret;
 }
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
-#pragma inline_depth(1)
 int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 {
     int i;
@@ -5844,21 +5860,46 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 SetPauseFlag(1, game);
                 SetDtForbid(dtMenu, 1);
                 ccSleepAllThread();
+                if (volumeNum < kMaxVolume) {
+                    ccTscb* tscb = ccStartThread(ccThStaffRoll, 33, 0x800);
+                    tscb->SetParam(0, 0);
+                    while (!tscb->param[0]) {
+                        ccBreathThread(1);
+                    }
+                    ccDeleteThread(tscb);
+                    ccBreathThread(30);
+                }
                 SetPauseFlag(0, game);
                 ccSys->SetFrameRate(2);
                 if (!saveData->parodyFlag) {
-                    for (int i = 77; i <= 86; i++) {
-                        char str0[64];
-                        char str1[8];
-                        ccSeOn(74);
-                        strcpy(str0, bookWallPaperAdd);
-                        dec2sjis(i, str1, 3, 0);
-                        strcat(str0, str1);
-                        strcat(str0, bookItemAddMsg);
-                        DispInfo(str0, 0, 0);
-                        SetWallFlag(saveData, i - 1);
+                    if (volumeNum == 3) {
+                        for (int i = 57; i <= 66; i++) {
+                            char str0[64];
+                            char str1[8];
+                            ccSeOn(74);
+                            strcpy(str0, bookWallPaperAdd);
+                            dec2sjis(i, str1, 3, 0);
+                            strcat(str0, str1);
+                            strcat(str0, bookItemAddMsg);
+                            DispInfo(str0, 0, 0);
+                            SetWallFlag(saveData, i - 1);
+                        }
+                        ccBreathThread(30);
                     }
-                    ccBreathThread(30);
+                    else if (volumeNum == 4) {
+                        for (int i = 77; i <= 86; i++) {
+                            char str0[64];
+                            char str1[8];
+                            ccSeOn(74);
+                            strcpy(str0, bookWallPaperAdd);
+                            dec2sjis(i, str1, 3, 0);
+                            strcat(str0, str1);
+                            strcat(str0, bookItemAddMsg);
+                            DispInfo(str0, 0, 0);
+                            SetWallFlag(saveData, i - 1);
+                        }
+                        ccBreathThread(30);
+                    }
                     RequestDtMenu(dtMenu, 8);
                     ccBreathThread(1);
                     while (dtMenu->CheckMenuType() != -1) {
@@ -5866,9 +5907,31 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
 
-                ccBreathThread(1);
-                ccWakeAllThread();
-                SetDtForbid(dtMenu, 0);
+                if (!saveData->parodyFlag && volumeNum < kMaxVolume) {
+                    static const char* const kVolOpeningMpeg[4] = {
+                        "opening.pss",
+                        "opening2.pss",
+                        "opening3.pss",
+                        "opening4.pss",
+                    };
+                    volumeNum++;
+                    ccStartEventConvert();
+                    saveData->ConvGame();
+                    ccAllSoundOff();
+                    ccDecodeMpeg(const_cast<char*>(kVolOpeningMpeg[volumeNum - 1]), 1);
+                    ccBreathThread(1);
+                    ccWakeAllThread();
+                    SetDtForbid(dtMenu, 0);
+                    game->ChangeRequest(3, 7);
+                }
+                else {
+                    if (volumeNum < kMaxVolume) {
+                        ccSndBgmCtrl();
+                    }
+                    ccBreathThread(1);
+                    ccWakeAllThread();
+                    SetDtForbid(dtMenu, 0);
+                }
             }
             break;
         }
@@ -6120,9 +6183,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
     status = 0;
     return ret;
 }
-#pragma inline_depth(8)
 
-#pragma opt_propagation off
 void ccEvent::MenuBan()
 {
     int i;
@@ -6165,7 +6226,6 @@ void ccEvent::MenuBan()
         }
     }
 }
-#pragma opt_propagation reset
 
 void ccEvent::MenuClr()
 {
@@ -6649,36 +6709,9 @@ void ccEvent::SetEventPoint(int floor, int block, int evnum)
     }
 }
 
-// FAKEMATCH: GetEnemy copy
-static inline ccEntryObj* CamGetEnemy(int code)
-{
-    ccEntryObj* ch;
-    ccEntryObj* ret;
-    int i;
-
-    ch = g_entCtrl->enHead;
-    ret = 0;
-    for (i = 0; i < g_entCtrl->enNum; i++) {
-        if ((ch->GetBaseParam()->type & 0x60) && code == (*(ccCharBaseParam* volatile*)&ch->base)->id) {
-            ret = ch;
-            break;
-        }
-
-        ch = ch->next;
-    }
-
-    return ret;
-}
-
 void ccEvent::CamCtrl()
 {
-    struct S {
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR view;
-        sceVu0FVECTOR rot;
-        sceVu0FMATRIX m;
-    };
-    S* s;
+    EventCamCtrlScratch* s;
     if (cam.vpCtrl == 8) {
         CamzCtrl();
         return;
@@ -6688,7 +6721,7 @@ void ccEvent::CamCtrl()
         return;
     }
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EventCamCtrlScratch*)ccSpadAlloc(sizeof(EventCamCtrlScratch));
 
     if (cam.vpCtrl == 1) {
         ccChar* ch = 0;
@@ -6700,7 +6733,7 @@ void ccEvent::CamCtrl()
             ch = GetNpc(cam.charID);
         }
         else if (t & 0x60) {
-            ch = CamGetEnemy(cam.charID);
+            ch = GetEnemy(cam.charID);
         }
         else {
             ch = ccCheckTargetTypeId(t, cam.charID);
@@ -7008,12 +7041,8 @@ void ccEvent::CamCtrl()
 
 void ccEvent::CamzCtrl()
 {
-    struct S {
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR view;
-    };
     ccEvCamz* lzp;
-    S* s;
+    EventCamzCtrlScratch* s;
     sceVu0FVECTOR cp;
     sceVu0FVECTOR vp;
     sceVu0FVECTOR vo;
@@ -7021,7 +7050,7 @@ void ccEvent::CamzCtrl()
     sceVu0FMATRIX mm;
     float dz;
     float dd;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EventCamzCtrlScratch*)ccSpadAlloc(sizeof(EventCamzCtrlScratch));
 
     lzp = &cam.zcam[0];
     if (cam.zcam[0].rate) {
@@ -7080,13 +7109,10 @@ void ccEvent::CamzCtrl()
 
 void ccEvent::CamzMovMain(ccEvCamz* lzp)
 {
-    struct S {
-        sceVu0FVECTOR pos;
-    };
     float lper;
-    S* s;
+    EventCamzMoveScratch* s;
     float rate;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EventCamzMoveScratch*)ccSpadAlloc(sizeof(EventCamzMoveScratch));
 
     if (lzp->cnt < lzp->rate) {
         lzp->cnt += 1.0f;
@@ -7141,14 +7167,10 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
 
 void ccEvent::CamzInpCtrl()
 {
-    struct S {
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR view;
-    };
     ccEvCamz* lzp;
-    S* s;
+    EventCamzCtrlScratch* s;
 
-    s = (S*)ccSpadAlloc(sizeof(S));
+    s = (EventCamzCtrlScratch*)ccSpadAlloc(sizeof(EventCamzCtrlScratch));
 
     lzp = &cam.zcam[0];
     if (cam.zcam[0].rate) {
@@ -7188,14 +7210,8 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     int lnum;
     float f;
     float i;
-    struct S {
-        sceVu0FVECTOR p0;
-        sceVu0FVECTOR p1;
-        sceVu0FVECTOR p2;
-        sceVu0FVECTOR p3;
-    };
-    S* s;
-    s = (S*)ccSpadAlloc(sizeof(S));
+    EventCamzSplineScratch* s;
+    s = (EventCamzSplineScratch*)ccSpadAlloc(sizeof(EventCamzSplineScratch));
 
     if (lzp->cnt < lzp->rate) {
         lzp->cnt += 1.0f;
@@ -7597,13 +7613,13 @@ void ccThEvent(ccTscb* tscb)
             }
             eventSub(grp);
         }
-        if (volumeNum == 4) {
-            for (grp = 300; grp < 350; grp++) {
-                if (eventMng->enablePhase < 0) {
-                    break;
-                }
-                eventSub(grp);
+        // Active volume's main story bank (Vol 1: 0..49, Vol 2: 100..149, Vol 3: 200..249, Vol 4: 300..349)
+        const int mainBankStart = (volumeNum - 1) * 100;
+        for (grp = mainBankStart; grp < mainBankStart + 50; grp++) {
+            if (eventMng->enablePhase < 0) {
+                break;
             }
+            eventSub(grp);
         }
         for (grp = 350; grp < 400; grp++) {
             if (eventMng->enablePhase < 0) {

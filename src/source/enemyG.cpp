@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enemyG.cpp"
 #include "source/enemy_entry.h"
 #include "source/calc.h"
 #include "source/event.h"
@@ -48,11 +47,10 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x380 */
-typedef char check_size_ccEnemyG[sizeof(ccEnemyG) == 0x380 ? 1 : -1];
+static_assert(sizeof(ccEnemyG) == 0x380);
 
 static const float sPi = 3.1415927f;
 
-#pragma align(8)
 ccChunkName egx1AnmTbl[12] = {
     "ANM_egx1atc0", "ANM_egx1atc1", "", "", "", "", "ANM_egx1nut0", "ANM_egx1mov0", "ANM_egx1dmg0", "ANM_egx1dmg1", "ANM_egx1dwn0", "ANM_egx1nut1",
 };
@@ -84,7 +82,6 @@ ccChunkName ego1AnmTbl[12] = {
 ccChunkName egg1AnmTbl[12] = {
     "ANM_egg1atc0", "ANM_egg1atc1", "", "", "ANM_egg1ski0", "", "ANM_egg1nut0", "ANM_egg1mov0", "ANM_egg1dmg0", "ANM_egg1dmg1", "ANM_egg1dwn0", "",
 };
-#pragma align
 
 static ccEnemyWpInfo egx1WpInfo[2] = {
     { "", "OBJ_dummy06", 0x92, 1.0f, 0.0f, 0, 1, 1, { { 100.0f, -50.0f, -60.0f, 1.0f } } },

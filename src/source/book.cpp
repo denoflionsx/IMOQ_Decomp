@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\book.cpp"
 #include "source/book.h"
 #include "source/desktop_flags.h"
 #include "source/enetable.h"
@@ -1379,7 +1378,6 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 }
 
 // Awards every reward step value has reached
-#pragma inline_bottom_up on
 void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
 {
     int n = 1;
@@ -1429,7 +1427,6 @@ void BOOK::GetBookItem(BOOKITEM* itemtbl, int value, int type, int sel)
         itemtbl++;
     }
 }
-#pragma inline_bottom_up off
 
 BOOKITEM Book10Item[22] = {
     { 10, 1, 0 },  { 20, 1, 1 },  { 30, 1, 2 },  { 40, 1, 3 },  { 50, 1, 4 },  { 60, 1, 5 },  { 70, 1, 6 },  { 80, 1, 7 },  { 90, 1, 8 },  { 100, 1, 8 }, { 110, 1, 8 },

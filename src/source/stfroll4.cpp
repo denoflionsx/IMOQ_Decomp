@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\stfroll4.cpp"
 #include "libvu0.h"
 #include "math.h"
 #include "msl_vector.h"
@@ -68,7 +67,7 @@ public:
     void Update();
     void CalcCatmullRom(float* p0, float* p1, float* p2, float* p3);
 }; /* size 0x80 */
-typedef char check_size_StfRoll4Spline[sizeof(StfRoll4Spline) == 0x80 ? 1 : -1];
+static_assert(sizeof(StfRoll4Spline) == 0x80);
 
 class StfRoll4Ctrl {
 public:
@@ -139,7 +138,7 @@ public:
     void PopCredit();
     void PushCredit(StfRoll4Text* line);
 }; /* size 0x150 */
-typedef char check_size_StfRoll4Ctrl[sizeof(StfRoll4Ctrl) == 0x150 ? 1 : -1];
+static_assert(sizeof(StfRoll4Ctrl) == 0x150);
 
 ccParticleGeneratorParam stfRoll4GenParam[11] = {
     { 0, 0, 5, 1, 1, 1, 0, 150, 1.0f, 90, 190, 0, 16384, 0.0f, 5.0f, 0.1f, 0.1f, 0.0f, -32768, 0, 256, 256, { -1, -1, -1, -1 } },
@@ -162,13 +161,10 @@ ccParticleForceFieldParam stfRoll4FfParam[11] = {
     { 0, 0, 6, 0, 0.0f, { 0.5f, 0.1f, 120.0f, 1.0f } }, { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.01f, 1.0f } },
 };
 
-// FAKEMATCH
-#pragma inline_depth(1)
 void ccThStaffRoll4Delete(void* data)
 {
     delete (StfRoll4Ctrl*)data;
 }
-#pragma inline_depth(8)
 
 void ccThStaffRoll4(void* data)
 {
@@ -478,12 +474,6 @@ void StfRoll4Ctrl::ParticleAdd()
     }
 }
 
-// FAKEMATCH
-static inline bool NotEnd(StfRoll4Spline** it, std::vector<StfRoll4Spline*>& list)
-{
-    return std::vector<StfRoll4Spline*>::iterator(it) != list.end();
-}
-
 void StfRoll4Ctrl::ParticleUpdate()
 {
     std::vector<StfRoll4Spline*>::iterator it;
@@ -491,7 +481,7 @@ void StfRoll4Ctrl::ParticleUpdate()
     int delNum = 0;
 
     if (splineList.size() != 0) {
-        for (it = splineList.begin(); NotEnd(it.base(), splineList); ++it) {
+        for (it = splineList.begin(); it != splineList.end(); ++it) {
             sp = *it;
             sp->Update();
             if (sp->done == 1) {
@@ -664,12 +654,6 @@ void StfRoll4Ctrl::EffectUpdate()
         }
         break;
     }
-}
-
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
 }
 
 void StfRoll4Ctrl::AnmUpdate()

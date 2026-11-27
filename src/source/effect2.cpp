@@ -1,5 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
-#pragma inline_bottom_up on
 #include "source/effect2.h"
 
 #include "source/particle.h"
@@ -957,7 +955,7 @@ void ccThunderFallElement::Main()
         gen = &effElementGeneratorTbl[2];
         ff = &effElementFFTbl[8];
 
-        gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+        gp = new ccParticleGenerator(gen, &ff[1], &ff[0], 0, 0);
         if (gp) {
             sceVu0CopyVector(gp->pos, m_tPos);
             gp->pTexMod = 0x9C;
@@ -1220,8 +1218,7 @@ void ccConvergenceElement::Main()
                             gen = &effElementGeneratorTbl[2];
                             ff = &effElementFFTbl[8];
 
-                            // Relies on MWCC argument order: force fields 9, then 8
-                            gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+                            gp = new ccParticleGenerator(gen, &ff[1], &ff[0], 0, 0);
                             if (gp) {
                                 sceVu0CopyVector(gp->pos, m_tPos);
                                 gp->pTexMod = 0x9C;
@@ -1534,7 +1531,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         gen = &effElementGeneratorTbl[2];
         ff = &effElementFFTbl[8];
 
-        gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+        gp = new ccParticleGenerator(gen, &ff[1], &ff[0], 0, 0);
         if (gp) {
             sceVu0CopyVector(gp->pos, m_tPos);
             gp->pTexMod = 0x9C;
@@ -4874,7 +4871,7 @@ ccDarkBallElement::ccDarkBallElement()
 
     gen = &effElementGeneratorTbl[4];
     ff = &effElementFFTbl[11];
-    m_gpConv = new ccParticleGenerator(gen, ff, ++ff, 0, 0);
+    m_gpConv = new ccParticleGenerator(gen, &ff[0], &ff[1], 0, 0);
     SetGeneratorPos(m_gpConv, m_pos);
     m_gpConv->distSW = 0;
     EnableGeneratorSync(m_gpConv);
@@ -6565,7 +6562,7 @@ void effThunderShock(float* pos, int type)
     gen = &effElementGeneratorTbl[2];
     ff = &effElementFFTbl[8];
 
-    gp = new ccParticleGenerator(gen, ff, ff++, 0, 0);
+    gp = new ccParticleGenerator(gen, &ff[1], &ff[0], 0, 0);
     sceVu0CopyVector(gp->pos, pos);
     gp->pTexMod = 0xB;
     startParticleGenerator(gp);

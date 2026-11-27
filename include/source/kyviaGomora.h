@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaGomora.h"
 #ifndef KYVIAGOMORA_H
 #define KYVIAGOMORA_H
 
@@ -123,7 +122,7 @@ public:
     void SetDiscPos(float* POS);
     void SetMasterPos(float (*POS)[4]);
 }; /* size 0x295F0 */
-typedef char check_size_kyviaGomora[sizeof(kyviaGomora) == 0x295F0 ? 1 : -1];
+static_assert(sizeof(kyviaGomora) == 0x295F0);
 
 static signed short GomoList1_1[5] = { 3, 3, 3, 2, 0 };
 static signed short GomoList1_2[5] = { 0, 1, 1, 1, 2 };

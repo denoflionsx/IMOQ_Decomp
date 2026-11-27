@@ -1,4 +1,3 @@
-#line 2 "include/system/thread_cleanup.h"
 #ifndef THREAD_CLEANUP_H
 #define THREAD_CLEANUP_H
 

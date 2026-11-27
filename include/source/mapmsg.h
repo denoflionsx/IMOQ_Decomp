@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\mapmsg.h"
 // Original header name unknown
 #ifndef MAPMSG_H
 #define MAPMSG_H

@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\savedata.h"
 #ifndef SAVEDATA_H
 #define SAVEDATA_H
 
@@ -109,6 +108,6 @@ public:
         return 0;
     }
 }; /* size 0x108 */
-typedef char check_size_SaveData_control[sizeof(SaveData_control) == 0x108 ? 1 : -1];
+static_assert(sizeof(SaveData_control) == 0x108);
 
 #endif

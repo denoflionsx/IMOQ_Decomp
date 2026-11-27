@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\msgtbl.h"
 // Original header name unknown
 #ifndef MSGTBL_H
 #define MSGTBL_H

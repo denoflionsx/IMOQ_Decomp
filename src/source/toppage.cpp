@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\toppage.cpp"
 #include "source/toppage.h"
 
 #include "source/bbs.h"

@@ -1,4 +1,3 @@
-#line 2 "include/source/menumsg_text.inc"
 // Menu labels, help and warnings; an embedded \0 splits lines
 
 char* personalMenuHelp[10] = {

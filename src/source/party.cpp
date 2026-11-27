@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\party.cpp"
 #include "source/party.h"
 #include "source/player.h"
 #include "source/spc.h"

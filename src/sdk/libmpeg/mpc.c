@@ -1544,14 +1544,20 @@ void _ri0_111(MCRefDesc* desc)
     );
 }
 
+static const unsigned short s_refImageMaxVal[8] __attribute__((aligned(16))) = {
+    255, 255, 255, 255, 255, 255, 255, 255,
+};
+
 // Adds residual, clamps to 0..255, packs to bytes
 void _copyAddRefImage(void* dst, void* ref, void* diff)
 {
+    void* d = dst;
+    void* r = ref;
+    void* df = diff;
     __asm__ volatile(
         ".set noreorder\n\t"
         "li $12,24\n\t"
-        "la $10,_maxval\n\t"
-        "lq $11,0($10)\n"
+        "lq $11,0(%3)\n"
         "0:\n"
         "lq $8,0(%1)\n\t"
         "addi $12,$12,-1\n\t"
@@ -1571,18 +1577,21 @@ void _copyAddRefImage(void* dst, void* ref, void* diff)
         "bnez $12,0b\n\t"
         "sq $10,-16(%0)\n\t"
         ".set reorder"
-        : : "r"(dst), "r"(ref), "r"(diff) : "$2", "$8", "$9", "$10", "$11", "$12", "$13", "memory"
+        : "+r"(d), "+r"(r), "+r"(df)
+        : "r"(s_refImageMaxVal)
+        : "$2", "$8", "$9", "$10", "$11", "$12", "$13", "memory"
     );
 }
 
-// Clamps to 0..255, packs to bytes; _maxval sits in its text
+// Clamps to 0..255, packs to bytes
 void _copyRefImage(void* dst, void* src)
 {
+    void* d = dst;
+    void* s = src;
     __asm__ volatile(
         ".set noreorder\n\t"
         "li $12,24\n\t"
-        "la $10,_maxval\n\t"
-        "lq $11,0($10)\n"
+        "lq $11,0(%2)\n"
         "0:\n"
         "lq $8,0(%1)\n\t"
         "addi $12,$12,-1\n\t"
@@ -1596,11 +1605,10 @@ void _copyRefImage(void* dst, void* src)
         "ppacb $10,$9,$8\n\t"
         "bnez $12,0b\n\t"
         "sq $10,-16(%0)\n\t"
-        ".align 4\n"
-        "_maxval:\n"
-        ".short 255,255,255,255,255,255,255,255\n\t"
         ".set reorder"
-        : : "r"(dst), "r"(src) : "$8", "$9", "$10", "$11", "$12", "memory"
+        : "+r"(d), "+r"(s)
+        : "r"(s_refImageMaxVal)
+        : "$8", "$9", "$10", "$11", "$12", "memory"
     );
 }
 

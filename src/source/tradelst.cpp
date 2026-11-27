@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\tradelst.cpp"
 #include "source/ccSaveData.h"
 
 // Items characters offer and accept in trades

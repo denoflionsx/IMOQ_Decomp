@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\datatbl.h"
 // Original header name unknown
 #ifndef DATATBL_H
 #define DATATBL_H

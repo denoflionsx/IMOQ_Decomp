@@ -133,6 +133,7 @@ int scePadInit(int mode)
         }
 
         for (i = 0x10000; i != -1; i--) {
+            __asm__ volatile("" : "+r"(i));
         }
     }
 
@@ -143,6 +144,7 @@ int scePadInit(int mode)
         }
 
         for (i = 0x10000; i != -1; i--) {
+            __asm__ volatile("" : "+r"(i));
         }
     }
 
