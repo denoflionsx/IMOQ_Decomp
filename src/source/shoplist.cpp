@@ -28,7 +28,7 @@ static int itemShopItemList_05[ShopStockSlots] = {
     0x000A0002, 0x000A0012, 0x000A0013, 0x000A0014, COMMON_ITEM_SHOP_STOCK, -1, -1, -1, -1, -1, -1, -1, -1,
 };
 
-int* itemShopItemList[sMerchantServerCount] = {
+int* itemShopItemList[imoq::kServerCount] = {
     itemShopItemList_01, itemShopItemList_02, itemShopItemList_03, itemShopItemList_04, itemShopItemList_05,
 };
 
@@ -57,7 +57,7 @@ static int equipShopItemList_05[ShopStockSlots] = {
     0x00060036, 0x0007000E, 0x00070022, 0x00070036, 0x0008000E, 0x00080022, 0x00080036, 0x0009000E, 0x00090022, 0x00090036, -1,         -1,
 };
 
-int* equipShopItemList[sMerchantServerCount] = {
+int* equipShopItemList[imoq::kServerCount] = {
     equipShopItemList_01, equipShopItemList_02, equipShopItemList_03, equipShopItemList_04, equipShopItemList_05,
 };
 
@@ -84,6 +84,6 @@ static int magicShopItemList_05[ShopStockSlots] = {
     0x000B0043, 0x000B0044, 0x000B0045,        0x000B0046, 0x000B0047, -1,         -1,         -1,         -1,
 };
 
-int* magicShopItemList[sMerchantServerCount] = {
+int* magicShopItemList[imoq::kServerCount] = {
     magicShopItemList_01, magicShopItemList_02, magicShopItemList_03, magicShopItemList_04, magicShopItemList_05,
 };
