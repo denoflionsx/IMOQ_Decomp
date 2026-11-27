@@ -1,4 +1,3 @@
-// Original header name unknown
 #ifndef MSGTBL_H
 #define MSGTBL_H
 

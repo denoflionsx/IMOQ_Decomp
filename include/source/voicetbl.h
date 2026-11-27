@@ -1,4 +1,3 @@
-// Original header name unknown
 #ifndef VOICETBL_H
 #define VOICETBL_H
 
