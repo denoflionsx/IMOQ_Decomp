@@ -36,7 +36,7 @@ PINE_PORT = 28011
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'checkStep', 'checkDetail', 'trackAllocs', 'allocCycle', 'allocOverflow',
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'trackAllocs', 'allocCycle', 'allocOverflow',
                *[f'censusCaller{i}' for i in range(8)], *[f'censusCount{i}' for i in range(8)], *[f'censusBytes{i}' for i in range(8)], 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
@@ -50,7 +50,6 @@ CMD_GIVE_ITEM = 9
 CMD_OPEN_MENU = 10
 CMD_LOG_OUT = 11
 CMD_SAVE_FORMAT_CHECK = 12
-CMD_SAVE_RECOVERY_CHECK = 13
 CMD_ALLOC_CENSUS = 14
 SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'log in', 6: 'The World'}
 SAVE_EXT_ERRORS = {
@@ -66,15 +65,12 @@ SAVE_EXT_ERRORS = {
     -10: 'extension table value lost',
     -11: 'key item count lost',
     -12: 'trade count lost',
-    -13: 'no free slot for the test save (every slot holds a player save)',
+    -13: 'test save directory unavailable (saving checks need --test saveext)',
     -14: 'event step past 126 lost',
     -15: 'BBS read states of long threads collide',
     -16: 'extension round trip failed',
-    -17: 'format 5 extension misread',
-    -18: 'extension from a newer build accepted',
+    -18: 'extension in another format version accepted',
     -19: 'oversized extension accepted',
-    -20: 'failed save reported as success',
-    -21: 'previous save not recoverable after a failed save',
     -22: 'unreadable extension loaded',
     -23: 'failed load changed the game',
 }
@@ -153,18 +149,27 @@ def memcard_dir():
 
 
 def wait_for_card_flush(folder, quiet=5, limit=90):
-    """PCSX2 writes memory card files to disk some seconds after the game saves; wait until none has
-    changed for `quiet` seconds, so closing the emulator cannot interrupt a write."""
+    """PCSX2 writes memory card files to disk some seconds after the game saves. Wait until no card
+    file has changed for `quiet` seconds, counting only from when this wait started, so a write that
+    has not begun yet is still waited for."""
     if not folder or not folder.is_dir():
         print('  memory card folder not found; not waiting for card writes')
-        return
+        return False
     start = time.time()
+    last_change = start
+    seen = {}
     while time.time() - start < limit:
-        newest = max((f.stat().st_mtime for f in folder.iterdir() if f.is_file()), default=0)
-        if time.time() - newest >= quiet:
-            return
-        time.sleep(1)
+        for f in folder.iterdir():
+            if f.is_file():
+                stamp = (f.stat().st_mtime, f.stat().st_size)
+                if seen.get(f.name, stamp) != stamp:
+                    last_change = time.time()
+                seen[f.name] = stamp
+        if time.time() - last_change >= quiet:
+            return True
+        time.sleep(0.25)
     print(f'  memory card files still changing after {limit}s')
+    return False
 
 
 def close(pid, grace=30):
@@ -323,8 +328,6 @@ def pine_main(args):
     # crt0 clears .bss after the load, so keep arming until the scene loop has reported a scene
     def arm():
         hook['magic'] = MAGIC
-        if args.test == 'saveext':
-            hook['testSaveDir'] = 1  # card saves go to the test-only directory
         if args.load:
             vol, slot = load_target(args.load)
             hook['bootVolume'] = vol
@@ -373,6 +376,9 @@ def pine_main(args):
         return 0
 
     if args.test == 'saveext':
+        # Saves go to the test-only directory from here on; the boot (and any --load) used the
+        # player's directory
+        hook['testSaveDir'] = 1
         seq = hook['seq']
         hook['command'] = CMD_SAVE_EXT_CHECK
         if not wait('save extension round trip', lambda: hook['seq'] != seq, 120):
@@ -382,16 +388,14 @@ def pine_main(args):
             print(f'  save extension check failed: {SAVE_EXT_ERRORS.get(result, result)}')
             return 1
         print('  save extension check passed')
-        for name, command in (('save format', CMD_SAVE_FORMAT_CHECK), ('save recovery', CMD_SAVE_RECOVERY_CHECK)):
+        for name, command in (('save format', CMD_SAVE_FORMAT_CHECK),):
             seq = hook['seq']
             hook['command'] = command
             if not wait(f'{name} check', lambda: hook['seq'] != seq, 120):
                 return 1
             result = hook['result']
             if result != 1:
-                detail = hook['checkDetail'] & 0xFFFFFFFF
-                print(f'  {name} check failed: {SAVE_EXT_ERRORS.get(result, result)} '
-                      f'(step {hook["checkStep"]}, result {detail >> 16:#x}, status {detail & 0xFFFF})')
+                print(f'  {name} check failed: {SAVE_EXT_ERRORS.get(result, result)}')
                 return 1
             print(f'  {name} check passed')
     elif args.test in ('town', 'field', 'dungeon', 'relogin'):
