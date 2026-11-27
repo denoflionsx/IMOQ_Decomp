@@ -47,12 +47,9 @@ inline constexpr int kGruntyGrowthSlots = 5;
 // Chaos Gate keyword IDs: one bit each in ccSaveData::wordList
 inline constexpr int kKeywordCount = 480;
 
-// Map grids: field chips, the quad grid shared by fields and dungeons (two per chip),
-// and the dungeon minimap texture with the area it draws.
-inline constexpr int kFieldChipGrid = 40;
-inline constexpr int kMapQuadGrid = kFieldChipGrid * 2;
-inline constexpr int kMiniMapSize = 256;
-inline constexpr int kMiniMapUsed = 200;
+// Default map grid sizes; FIELD and DUNGEON size their grids from these at runtime.
+inline constexpr int kFieldChipGrid = 40;      // chips per side of a generated field (FIELD)
+inline constexpr int kDungeonLayoutCells = 80; // layout cells per side of a dungeon floor (DUNGEON)
 
 // Event script bank layout
 inline constexpr int kEventFlagCount = 512;

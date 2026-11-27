@@ -431,9 +431,7 @@ void ccSaveSys::MainProccess()
     int ret;
     ccSaveDataInfo infoTemp[12];
     ccSaveDataInfo* info;
-    ccSaveData* sd;
     int vol;
-    unsigned short sum0;
     if (proccess == 0) {
         return;
     }

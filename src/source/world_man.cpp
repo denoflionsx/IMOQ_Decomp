@@ -2122,8 +2122,8 @@ void WORLD_MAN::GO(int f)
     else {
         minx = 0.0f;
         miny = 0.0f;
-        maxx = 60000.0f;
-        maxy = 60000.0f;
+        maxx = imoq::kDungeonLayoutCells * DUNGEON::kCellUnits;
+        maxy = imoq::kDungeonLayoutCells * DUNGEON::kCellUnits;
         dungeonback = 0;
         info = FindEventAreaInfo(eventAreaNumber);
         if ((eventAreaNumber != 0) && (info != 0)) {

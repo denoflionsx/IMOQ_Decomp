@@ -1,6 +1,7 @@
 #ifndef DUNGEON_H
 #define DUNGEON_H
 
+#include "imoq/grid.h"
 #include "imoq/vector.h"
 
 #include "libvu0.h"
@@ -159,14 +160,26 @@ public:
     /* 0x424 */ GIMPOS* gimPos;
     /* 0x428 */ int directNum;
     /* 0x42C */ int mapHideFlag;
+    static constexpr float kCellUnits = 750.0f;     // world units per layout cell
+    static constexpr int kMapPixelUnits = 300;       // world units per minimap pixel
+    static constexpr int kMapMargin = 12;            // minimap texture border, in texels
+    int layoutCells;                                 // layout cells per side
+    int mapPixels;                                   // minimap pixels per side
+    float Extent() const
+    {
+        return layoutCells * kCellUnits;
+    }
+    void BlitMiniMap(bool fillEmpty);
     // Up to 15 floors; the per-floor tables are allocated for maxFloor floors
     /* 0x430 */ int maxFloor;
-    /* 0x434 */ MAP_INFO (*realmap)[imoq::kMapQuadGrid][imoq::kMapQuadGrid];
+    // Per floor: room layout cells, kCellUnits across, layoutCells per side
+    imoq::Vector<imoq::Grid<MAP_INFO>> realmap;
     /* 0x438 */ ccAnm* room[15][15];
     /* 0x7BC */ ANIM_INFO (*animIdx)[15];
     /* 0x7C0 */ MINIMAP_INFO (*minimap)[15];
     /* 0x7C4 */ ROOMDATA* roomdata;
-    /* 0x7C8 */ unsigned char (*smallmap)[imoq::kMiniMapSize][imoq::kMiniMapSize];
+    // Per floor: minimap pixels, kMapPixelUnits across, mapPixels per side
+    imoq::Vector<imoq::Grid<unsigned char>> smallmap;
     /* 0x7CC */ float (*rotate)[15];
     /* 0x7D0 */ sceVu0FVECTOR (*pos)[15];
     /* 0x7D4 */ char flag[15][15];
