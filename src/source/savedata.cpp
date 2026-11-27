@@ -13,6 +13,7 @@
 #include "system/sysview.h"
 
 #include "source/namemsg.h"
+#include "imoq/text.h"
 
 int SaveData_control::MainSaveData_control()
 {
@@ -337,7 +338,7 @@ void SaveData_control::DrawBack()
 void SaveData_control::DiaWindow()
 {
     char ColStr[10] = "";
-    strcpy(ColStr, "#G");
+    imoq::CopyText(ColStr, "#G");
 
     diakanji[0].SetAlpha(alpha);
     diakanji[1].SetAlpha(alpha);
@@ -765,7 +766,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         dec2sjis(minute, M, 2, 2);
         dec2sjis(second, S, 2, 2);
 
-        strcpy(Str_LV, STR_LV);
+        imoq::CopyText(Str_LV, STR_LV);
         strcat(Str_LV, LV);
 
         sprintf(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);

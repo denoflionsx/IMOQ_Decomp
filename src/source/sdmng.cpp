@@ -27,6 +27,7 @@
 #include "source/equiptbl.h"
 #include "source/itemtbl.h"
 #include "source/pgrace.h"
+#include "imoq/text.h"
 
 short f_limitTbl[20] = {
     5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,
@@ -807,7 +808,7 @@ void ccSaveSys::MainProccess()
         info = saveSys->GetInfo(fileNum);
         info->status = 1;
         info->level = saveData->GetSpcParam(0)->base.level;
-        strcpy(info->name, saveData->GetSpcParam(0)->base.name);
+        imoq::CopyText(info->name, saveData->GetSpcParam(0)->base.name);
         info->playtime = saveData->playTime;
         info->clearFlag = saveData->clearFlag;
         info->parodyFlag = saveData->parodyFlag;
@@ -1213,7 +1214,7 @@ void ccSaveData::Init(int flag)
     timeIdolRank = -1;
     for (i = 0; i < std::ssize(timeIdolRankStr); i++) {
         for (j = 0; j < 2; j++) {
-            strcpy(timeIdolRankStr[i][j], timeIdolRankDefStr[i * 2 + j]);
+            imoq::CopyText(timeIdolRankStr[i][j], timeIdolRankDefStr[i * 2 + j]);
         }
     }
     for (i = 0; i < std::ssize(hyProccess); i++) {
@@ -2838,12 +2839,12 @@ void ccSaveData::SetTimeIdolRank(int r, char* n, char* t)
         timeIdolRank = r;
 
         for (i = ro; i > r; i--) {
-            strcpy(timeIdolRankStr[i][0], timeIdolRankStr[i - 1][0]);
-            strcpy(timeIdolRankStr[i][1], timeIdolRankStr[i - 1][1]);
+            imoq::CopyText(timeIdolRankStr[i][0], timeIdolRankStr[i - 1][0]);
+            imoq::CopyText(timeIdolRankStr[i][1], timeIdolRankStr[i - 1][1]);
         }
     }
-    strcpy(timeIdolRankStr[r][0], n);
-    strcpy(timeIdolRankStr[r][1], t);
+    imoq::CopyText(timeIdolRankStr[r][0], n);
+    imoq::CopyText(timeIdolRankStr[r][1], t);
 }
 
 int ccSaveData::CheckTimeIdolRankIn(int t)

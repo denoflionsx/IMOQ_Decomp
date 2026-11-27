@@ -31,6 +31,7 @@
 #include "cslmidi.h"
 #include <iterator>
 #include "source/skilltbl.h"
+#include "imoq/text.h"
 
 static int looptest;
 // Unused
@@ -1534,7 +1535,7 @@ void skillVoicePlay()
                 openfile = spcVoiceDataE[choice.charType];
             }
             if (openfile) {
-                strcpy(vBank.fName, openfile);
+                imoq::CopyText(vBank.fName, openfile);
 
                 if (saveData->voice == 0) {
                     vdata = voiceData[choice.charType];
@@ -1741,7 +1742,7 @@ void wavPlay()
         volR = (volR * ccSnd->bgmVol) >> 8;
         vBank.vol = (volL << 16) + volR;
 
-        strcpy(vBank.fName, "cdrom0:\\VOICE\\");
+        imoq::CopyText(vBank.fName, "cdrom0:\\VOICE\\");
 
         strcat(vBank.fName, "BGM.BIN");
 
@@ -1941,10 +1942,10 @@ void evVoicePlay()
             vBank.vol = 0x6FFF6FFF;
 
             if (saveData->voice == 0) {
-                strcpy(vBank.fName, evVoiceFile[voiceFile]);
+                imoq::CopyText(vBank.fName, evVoiceFile[voiceFile]);
             }
             else {
-                strcpy(vBank.fName, evVoiceFileE[voiceFile]);
+                imoq::CopyText(vBank.fName, evVoiceFileE[voiceFile]);
             }
 
             sewordCmd(0x80E0, (spointer)&vBank);

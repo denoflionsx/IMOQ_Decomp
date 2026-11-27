@@ -21,6 +21,7 @@
 #include "sifrpc.h"
 #include "string.h"
 #include "eeregs.h"
+#include "imoq/text.h"
 
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 #define UncAddr(a) ((upointer)(a) | 0x20000000)
@@ -850,9 +851,9 @@ int strFileOpen(StrFile* file, char* filename)
     sceCdRMode mode;
 
     file->isOnCD = 1;
-    strcpy(fn2, filename);
+    imoq::CopyText(fn2, filename);
     strupr(fn2);
-    strcpy(fn, "\\PSS\\");
+    imoq::CopyText(fn, "\\PSS\\");
     strcat(fn, fn2);
     strcat(fn, ";1");
 

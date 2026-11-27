@@ -31,6 +31,7 @@
 #include "math.h"
 #include "stdlib.h"
 #include "string.h"
+#include "imoq/text.h"
 
 static const short curseTime = 90.0f * 60;
 static const short sleepTime = 7.5f * 60;
@@ -1690,11 +1691,11 @@ void ccPlayer::GateHackingOut()
 
         ghoCam = new ccAnm;
 
-        strcpy(tempName, "x");
+        imoq::CopyText(tempName, "x");
         strcat(tempName, ccGateHackOutCcsName());
         ccsp = ccStream::GetCCSAdrs(tempName);
 
-        strcpy(tempName, "ANM_str");
+        imoq::CopyText(tempName, "ANM_str");
         strcat(tempName, ccGateHackOutCcsName());
         strcat(tempName, "0");
         ghoCam->SetAnm((ccAnmChunk*)ccsp->GetChunkAdrsF(tempName, 0), 0);

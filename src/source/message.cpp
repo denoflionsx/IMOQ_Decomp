@@ -10,13 +10,14 @@
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/system.h"
+#include "imoq/text.h"
 #include <iterator>
 
 ccMessage* ccMsg;
 
 static inline void CopyMessageString(ccMessage* message, int line, const char* source)
 {
-    strcpy(message->msgStr[line], source);
+    imoq::CopyText(message->msgStr[line], source);
     message->msg.str[line] = message->msgStr[line];
 }
 
@@ -939,7 +940,7 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
         int i;
         for (i = 0; i < std::ssize(cf); i++) {
             if (cf[i] == 0) {
-                strcpy(data[i], m);
+                imoq::CopyText(data[i], m);
                 cf[i] = 120;
 
                 cn[i] = ccKanjiStrWidth(m, 0);

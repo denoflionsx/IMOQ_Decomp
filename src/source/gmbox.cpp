@@ -14,6 +14,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
+#include "imoq/text.h"
 
 class ccGimBox : public ccGimmick {
 public:
@@ -87,58 +88,58 @@ ccGimBox::ccGimBox(ccEntry* ent)
     case 0:
     case 1:
 
-        strcpy(cmpName, "CMP_xgbbox00");
-        strcpy(anmName, "ANM_xgbbox00");
+        imoq::CopyText(cmpName, "CMP_xgbbox00");
+        imoq::CopyText(anmName, "ANM_xgbbox00");
         break;
     case 2:
     case 3:
 
-        strcpy(cmpName, "CMP_xgbcont0");
-        strcpy(anmName, "ANM_xgbcont0");
+        imoq::CopyText(cmpName, "CMP_xgbcont0");
+        imoq::CopyText(anmName, "ANM_xgbcont0");
         break;
     case 4:
     case 5:
 
-        strcpy(cmpName, "CMP_xgbbutt0");
-        strcpy(anmName, "ANM_xgbbutt0");
+        imoq::CopyText(cmpName, "CMP_xgbbutt0");
+        imoq::CopyText(anmName, "ANM_xgbbutt0");
         break;
     case 6:
 
-        strcpy(cmpName, "CMP_xgvirus0");
-        strcpy(anmName, "ANM_xgvirus0");
+        imoq::CopyText(cmpName, "CMP_xgvirus0");
+        imoq::CopyText(anmName, "ANM_xgvirus0");
         break;
     case 7:
 
-        strcpy(cmpName, "CMP_xgbcont0");
-        strcpy(anmName, "ANM_xgbcont0");
+        imoq::CopyText(cmpName, "CMP_xgbcont0");
+        imoq::CopyText(anmName, "ANM_xgbcont0");
         break;
     case 8:
-        strcpy(cmpName, "CMP_xgbbutt0");
-        strcpy(anmName, "ANM_xgbbutt0");
+        imoq::CopyText(cmpName, "CMP_xgbbutt0");
+        imoq::CopyText(anmName, "ANM_xgbbutt0");
         break;
     case 9:
-        strcpy(cmpName, "CMP_xgbpot1");
-        strcpy(anmName, "ANM_xgbpot1");
+        imoq::CopyText(cmpName, "CMP_xgbpot1");
+        imoq::CopyText(anmName, "ANM_xgbpot1");
         break;
     case 10:
-        strcpy(cmpName, "CMP_xgbpot0");
-        strcpy(anmName, "ANM_xgbpot0");
+        imoq::CopyText(cmpName, "CMP_xgbpot0");
+        imoq::CopyText(anmName, "ANM_xgbpot0");
         break;
     case 11:
-        strcpy(cmpName, "CMP_xgbske1");
-        strcpy(anmName, "ANM_xgbske1");
+        imoq::CopyText(cmpName, "CMP_xgbske1");
+        imoq::CopyText(anmName, "ANM_xgbske1");
         break;
     case 12:
-        strcpy(cmpName, "CMP_xgbske0");
-        strcpy(anmName, "ANM_xgbske0");
+        imoq::CopyText(cmpName, "CMP_xgbske0");
+        imoq::CopyText(anmName, "ANM_xgbske0");
         break;
     case 13:
-        strcpy(cmpName, "CMP_xgbegg0");
-        strcpy(anmName, "ANM_xgbegg0");
+        imoq::CopyText(cmpName, "CMP_xgbegg0");
+        imoq::CopyText(anmName, "ANM_xgbegg0");
         break;
     case 14:
-        strcpy(cmpName, "CMP_xgbegg1");
-        strcpy(anmName, "ANM_xgbegg1");
+        imoq::CopyText(cmpName, "CMP_xgbegg1");
+        imoq::CopyText(anmName, "ANM_xgbegg1");
         break;
     }
 

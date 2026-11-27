@@ -13,6 +13,7 @@
 #include "system/syshelper.h"
 #include "system/sysmem.h"
 #include <iterator>
+#include "imoq/text.h"
 
 typedef u128 u_long128;
 
@@ -56,7 +57,7 @@ void ccSetNaviMap()
     }
 
     for (i = 1; i < landMarkNum; i++) {
-        strcpy(markerName, markerTAB);
+        imoq::CopyText(markerName, markerTAB);
         sprintf(num, "%02d", i);
         strcat(markerName, num);
         dp = (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(markerName, 0);

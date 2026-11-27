@@ -12,6 +12,7 @@
 #include "system/syslayer.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
+#include "imoq/text.h"
 
 class ccLoadDisp {
 public:
@@ -200,8 +201,8 @@ void ccLoadDisp::townSetup()
         SetKt(kanji[i], 2);
     }
     towntype = worldman->GetTownType() * 3;
-    strcpy(dest1, townNameTbl[towntype]);
-    strcpy(dest2, townNameTbl[towntype + 1]);
+    imoq::CopyText(dest1, townNameTbl[towntype]);
+    imoq::CopyText(dest2, townNameTbl[towntype + 1]);
 
     x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
     y1 = SCREEN_H / 2.0f - 24.0f;
@@ -220,9 +221,9 @@ void ccLoadDisp::serverSetup()
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
     }
-    strcpy(svname1, serverNameTbl[game->server]);
+    imoq::CopyText(svname1, serverNameTbl[game->server]);
 
-    strcpy(svname2, "Server");
+    imoq::CopyText(svname2, "Server");
     sx = 364.0f;
     sy = 40.0f;
 }
@@ -248,7 +249,7 @@ void ccLoadDisp::fieldSetup()
     paramC = worldman->GetWordParamPtr(worldman->C);
     strC = paramC->word;
 
-    strcpy(dest1, strA);
+    imoq::CopyText(dest1, strA);
     strcat(dest1, " ");
     strcat(dest1, strB);
     strcat(dest1, " ");

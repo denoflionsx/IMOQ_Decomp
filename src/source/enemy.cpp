@@ -25,6 +25,7 @@
 #include "source/effect2.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
+#include "imoq/text.h"
 
 namespace {
 
