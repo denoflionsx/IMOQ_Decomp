@@ -409,7 +409,7 @@ ROOTTOWN03::ROOTTOWN03()
     cc3d->SetFog(3000.0f, 15000.0f, 0.0f, 85.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < sizeof(RT_MODELTABLE03) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE03); i++) {
         modelArray.push_back(new STATICMODEL(ccs, &RT_MODELTABLE03[i]));
     }
 
@@ -471,7 +471,7 @@ ROOTTOWN03::ROOTTOWN03()
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
-    for (i = 0; i < sizeof(town03Light) / sizeof(LIGHT_INFO); i++) {
+    for (i = 0; i < std::ssize(town03Light); i++) {
         switch (town03Light[i].type) {
         case 0:
             dist = (ccDistantLight*)GetSubst(lgtAnm, town03Light[i].lightName);
@@ -609,7 +609,7 @@ void ROOTTOWN03::DrawObj()
 
     objTexGrp->LockBlt();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE03) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE03); i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
         }
@@ -625,7 +625,7 @@ void ROOTTOWN03::DrawObj2()
 
     objTexGrp2->LockBlt();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE03) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE03); i++) {
         if (modelArray[i]->type == 3) {
             modelArray[i]->Draw();
         }
@@ -780,7 +780,7 @@ void ROOTTOWN03::DrawMap()
 
     // The race hides the facility icons, keeping only their fades.
     map[1]->SetCenter(0.0f, 0.0f);
-    for (i = 0; i < sizeof(RT03ICONPOS) / sizeof(ICONPOS); i++) {
+    for (i = 0; i < std::ssize(RT03ICONPOS); i++) {
         if (cy + addy < RT03ICONPOS[i].y) {
             map[1]->SetTexPos(0xA4, 0, 1);
             map[1]->SetTexelSize(54, 59);
@@ -959,7 +959,7 @@ void ROOTTOWN03::Draw()
     modelArray[32]->DrawWithOutFog();
     modelArray[33]->DrawWithOutFog();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE03) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE03); i++) {
         if (modelArray[i]->type == 0) {
             if (i < 29) {
                 modelArray[i]->DrawWithOutFog();

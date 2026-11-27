@@ -1572,7 +1572,7 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
     strlwr(J_buf);
     name[0] = 0;
 
-    for (n = i = 0; n < sizeof(name) - 1; n++) {
+    for (n = i = 0; n < static_cast<int>(sizeof(name) - 1); n++) {
         if (J_buf[n] == 0) {
             break;
         }

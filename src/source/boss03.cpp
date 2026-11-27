@@ -725,7 +725,7 @@ void ccBoss03::SetupLaserShock()
 
     anm->GetSubstAdrs("OBJ_ex31les*", &res);
 
-    for (i = 0; i < res.entries.size(); i++) {
+    for (i = 0; i < std::ssize(res.entries); i++) {
         obj = (ccObj*)res.entries[i].adrs;
         idx = obj->index;
 

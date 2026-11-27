@@ -331,7 +331,7 @@ void ccTexChunk::SetBuffAdrs(ccBuffPos* buffPos)
 ccAnmChunk::~ccAnmChunk()
 {
     int i;
-    for (i = 0; i < indexNum; i++) {
+    for (i = 0; i < static_cast<int>(indexNum); i++) {
         if (indexTbl[i].ctrl) {
             // Fixed channels point into the frame data.
             // Keyed channels own their interpolation tables.
@@ -1463,7 +1463,7 @@ inline ccModelDmaVertex* ccModelDmaVertex_Duplicate(ccModelDmaVertex* src, unsig
     int n;
 
     ((u_long128*)dst)[(size >> 4) - 1] = 0;
-    for (n = 0; n < num; n++) {
+    for (n = 0; n < static_cast<int>(num); n++) {
         dst[n] = src[n];
     }
 
@@ -1477,7 +1477,7 @@ inline ccModelDmaNormal* ccModelDmaNormal_Duplicate(ccModelDmaNormal* src, unsig
     int n;
 
     ((u_long128*)dst)[(size >> 4) - 1] = 0;
-    for (n = 0; n < num; n++) {
+    for (n = 0; n < static_cast<int>(num); n++) {
         dst[n] = src[n];
     }
 
@@ -1491,7 +1491,7 @@ inline ccModelDmaColor* ccModelDmaColor_Duplicate(ccModelDmaColor* src, unsigned
     int n;
 
     ((u_long128*)dst)[(size >> 4) - 1] = 0;
-    for (n = 0; n < num; n++) {
+    for (n = 0; n < static_cast<int>(num); n++) {
         dst[n] = src[n];
     }
 
@@ -1505,7 +1505,7 @@ inline ccModelDmaST* ccModelDmaST_Duplicate(ccModelDmaST* src, unsigned int num)
     int n;
 
     ((u_long128*)dst)[(size >> 4) - 1] = 0;
-    for (n = 0; n < num; n++) {
+    for (n = 0; n < static_cast<int>(num); n++) {
         dst[n] = src[n];
     }
 
@@ -1545,7 +1545,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
                 dp0 = (__int128*)bone;
 
                 // Retail bug: copies the new, uninitialized buffer over the old
-                for (i = 0; i < csBoneSize; i++) {
+                for (i = 0; i < static_cast<int>(csBoneSize); i++) {
                     dp0[i] = dp1[i];
                 }
 
@@ -3874,7 +3874,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
     sceVu0CopyMatrix(m1, m2);
     sceVu0UnitMatrix(m0);
 
-    for (c = 0; c < std::ssize(m1); c++) {
+    for (c = 0; c < std::size(m1); c++) {
         rowMax = c;
 
         for (r = c + 1; r < 4; r++) {
@@ -3887,7 +3887,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
             sceVu0UnitMatrix(m0);
         }
 
-        for (cc = 0; cc < std::ssize(m1); cc++) {
+        for (cc = 0; cc < std::size(m1); cc++) {
             tmp = m1[cc][c];
             m1[cc][c] = m1[cc][rowMax];
             m1[cc][rowMax] = tmp;
@@ -3897,7 +3897,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
         }
 
         tmp = 1.0f / m1[c][c];
-        for (cc = 0; cc < std::ssize(m1); cc++) {
+        for (cc = 0; cc < std::size(m1); cc++) {
             m1[cc][c] *= tmp;
             m0[cc][c] *= tmp;
         }
@@ -3905,7 +3905,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
         for (row = 0; row < 4; row++) {
             if (row != c) {
                 tmp = m1[c][row];
-                for (cc = 0; cc < std::ssize(m1); cc++) {
+                for (cc = 0; cc < std::size(m1); cc++) {
                     m1[cc][row] -= tmp * m1[cc][c];
                     m0[cc][row] -= tmp * m0[cc][c];
                 }
@@ -3971,7 +3971,7 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
     dp[22].ul32[3] = ((objNum * 4) & 0xFF) << 16 | 0x6C000014;
     dp += 23;
     sceVu0InversMatrix2(s->m0, *param->local_world);
-    for (i = 0; i < objNum; i++) {
+    for (i = 0; i < static_cast<int>(objNum); i++) {
         objTbl[i]->UpdateLWMatrix();
         sceVu0MulMatrix((sceVu0FVECTOR*)dp, s->m0, objTbl[i]->lwMatrix);
         dp += 4;

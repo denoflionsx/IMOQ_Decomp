@@ -29,6 +29,7 @@
 #include "source/entctrl.h"
 #include "source/particle.h"
 #include "source/personal.h"
+#include <iterator>
 
 class ccStoreCondition {
 public:
@@ -2601,7 +2602,7 @@ ccItemParam* ccGetItemParam(int i)
     const int category = i >> 16;
     const int index = i & 0xFFFF;
     auto table = ccGetItemTable(category);
-    return index < table.size() ? &table[index] : nullptr;
+    return index < std::ssize(table) ? &table[index] : nullptr;
 }
 
 ccEquipmentParam* ccGetEquipHeadParam(int i)

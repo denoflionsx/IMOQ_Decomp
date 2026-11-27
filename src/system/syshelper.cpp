@@ -1,5 +1,6 @@
 #include "system/syshelper.h"
 #include "libvu0.h"
+#include <iterator>
 
 float clipx = 320.0f;
 float clipy = 240.0f;
@@ -63,7 +64,7 @@ void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
     int f;
 
     f = 0;
-    for (i = 0; i < sizeof(tmp.name); i++) {
+    for (i = 0; i < static_cast<int>(sizeof(tmp.name)); i++) {
         if (name[i] == '?' || name[i] == '*') {
             f = 1;
         }
@@ -72,7 +73,7 @@ void ccSetSearchChunkName(ccSearchChunkName& tmp, const char* name)
         }
         tmp.name[i] = name[i];
     }
-    for (; i < sizeof(tmp.name); i++) {
+    for (; i < std::ssize(tmp.name); i++) {
         tmp.name[i] = 0;
     }
     tmp.flag = f != 0;

@@ -2209,7 +2209,7 @@ void CalcObjectVertexColor(float* amb, ccStream* ccs, ccObj* obj, ccDistantLight
         if (model->type & 6) {
             continue;
         }
-        for (i = 0; i < mmat->vertexNum; i++) {
+        for (i = 0; i < static_cast<int>(mmat->vertexNum); i++) {
             n[0] = normalData->x / 64.0f;
             n[1] = normalData->y / 64.0f;
             n[2] = normalData->z / 64.0f;
@@ -2505,12 +2505,12 @@ void WORLD::Init()
 
     switch (fieldType) {
     case 2:
-        for (i = 0; i < sizeof(field_c_etcObj) / sizeof(char*); i++) {
+        for (i = 0; i < static_cast<int>(sizeof(field_c_etcObj) / sizeof(char*)); i++) {
             CalcClumpVertexColor(ambient, ccs, field_c_etcObj[i], light);
         }
         break;
     case 7:
-        for (i = 0; i < sizeof(field_i_etcObj) / sizeof(char*); i++) {
+        for (i = 0; i < static_cast<int>(sizeof(field_i_etcObj) / sizeof(char*)); i++) {
             CalcClumpVertexColor(ambient, ccs, field_i_etcObj[i], light);
         }
         break;

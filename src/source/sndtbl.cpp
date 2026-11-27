@@ -255,11 +255,11 @@ static ccSndStrTbl strSndTbl[] = {
 
 ccSndStrTbl ccGetStreamSound(int code)
 {
-    return code >= 0 && code < std::size(strSndTbl) ? strSndTbl[code] : ccSndStrTbl {};
+    return code >= 0 && code < std::ssize(strSndTbl) ? strSndTbl[code] : ccSndStrTbl {};
 }
 
 SQTBL* ccGetStreamVolumes(int code)
 {
     static SQTBL silent[SequencePortCount] = { { 0, 1, 0 }, { 1, 2, 0 }, { 2, 3, 0 } };
-    return code >= 0 && code < std::size(sqVolTblStream) ? sqVolTblStream[code] : silent;
+    return code >= 0 && code < std::ssize(sqVolTblStream) ? sqVolTblStream[code] : silent;
 }

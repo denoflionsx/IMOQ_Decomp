@@ -114,7 +114,7 @@ ROOTTOWN05::ROOTTOWN05()
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE05); i++) {
         modelArray.push_back(new STATICMODEL(ccs, &RT_MODELTABLE05[i]));
     }
 
@@ -161,7 +161,7 @@ ROOTTOWN05::ROOTTOWN05()
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
-    for (i = 0; i < sizeof(town05Light) / sizeof(LIGHT_INFO); i++) {
+    for (i = 0; i < std::ssize(town05Light); i++) {
         switch (town05Light[i].type) {
         case 0:
             dist = (ccDistantLight*)GetSubst(lgtAnm, town05Light[i].lightName);
@@ -276,7 +276,7 @@ void ROOTTOWN05::DrawObj()
 
     objTexGrp->LockBlt();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE05); i++) {
         if (modelArray[i]->type == 2) {
             modelArray[i]->Draw();
         }
@@ -292,7 +292,7 @@ void ROOTTOWN05::DrawObj2()
 
     objTexGrp2->LockBlt();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE05); i++) {
         if (modelArray[i]->type == 3) {
             modelArray[i]->Draw();
         }
@@ -307,7 +307,7 @@ void ROOTTOWN05::DrawFloor()
     int i;
 
     floorTexGrp->LockBlt();
-    for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE05); i++) {
         if (modelArray[i]->type == 1) {
             modelArray[i]->Draw();
         }
@@ -448,7 +448,7 @@ void ROOTTOWN05::DrawMap()
 
     // The race hides the facility icons, keeping only their fades.
     map[1]->SetCenter(0.0f, 0.0f);
-    for (i = 0; i < sizeof(RT05ICONPOS) / sizeof(ICONPOS); i++) {
+    for (i = 0; i < std::ssize(RT05ICONPOS); i++) {
         if (cy + addy < RT05ICONPOS[i].y && RT05ICONPOS[i].y < cy + addy + 160) {
             if (!ccCheckGusoRace()) {
                 map[1]->SetTexPos(0xA4, 0, 1);
@@ -613,7 +613,7 @@ void ROOTTOWN05::Draw()
 
     DrawMap();
 
-    for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
+    for (i = 0; i < std::ssize(RT_MODELTABLE05); i++) {
         if (modelArray[i]->type == 0) {
             modelArray[i]->Draw();
         }

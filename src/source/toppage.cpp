@@ -16,6 +16,7 @@
 #include "system/sysview.h"
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
+#include <iterator>
 
 static ccFileList toppageFileList[2] = {
     { 4, "XDTTOPEN0.CCS" },
@@ -330,7 +331,7 @@ unsigned char ccIsKeyRepeat(unsigned int key, unsigned int interval)
     }
     else if (ccSys->pad[0].repeat & key) {
         g_TP_pushCntr++;
-        if (g_TP_pushCntr == interval) {
+        if (g_TP_pushCntr == static_cast<int>(interval)) {
             g_TP_pushCntr = 0;
             return 1;
         }

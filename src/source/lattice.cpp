@@ -330,7 +330,7 @@ void ccLattice::Disp()
 
     ccLayer::active = alp;
 
-    for (i = 0, j = 0; i < std::size(vertex); i++) {
+    for (i = 0, j = 0; i < std::ssize(vertex); i++) {
         if (vertex[i].cnt > 0) {
             if (--vertex[i].cnt <= 0) {
                 vertex[i].cnt = 0;
@@ -345,7 +345,7 @@ void ccLattice::Disp()
         }
     }
 
-    if (j == std::size(vertex) && head != tail) {
+    if (j == std::ssize(vertex) && head != tail) {
         tail = head;
     }
 }

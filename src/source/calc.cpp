@@ -4,6 +4,7 @@
 #include "source/camera.h"
 #include "source/player.h"
 #include "system/system.h"
+#include <iterator>
 
 namespace {
 
@@ -123,7 +124,7 @@ void ccInitRand()
     int i;
 
     sgenrand(0x1100);
-    for (i = 0; i < (ccSys->count & 0x1F); i++) {
+    for (i = 0; i < static_cast<int>((ccSys->count & 0x1F)); i++) {
         ccRand();
         ccRandS();
     }

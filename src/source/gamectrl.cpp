@@ -1556,7 +1556,7 @@ void ccCtrlFlyFont(int t)
     int sn;
     s = (FlyFontScratch*)ccSpadAlloc(sizeof(FlyFontScratch));
     ff = flyFontCtrl;
-    for (i = 0; i < std::size(flyFontCtrl); i++, ff++) {
+    for (i = 0; i < std::ssize(flyFontCtrl); i++, ff++) {
         if (!ff->cnt) {
             continue;
         }

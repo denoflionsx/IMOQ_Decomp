@@ -212,7 +212,7 @@ EVENTAREAB8::EVENTAREAB8()
     lgtAnm->GetAmbient(amb);
     cc3d->SetAmbient(amb);
 
-    for (i = 0; i < sizeof(eventareaB8Light) / sizeof(LIGHT_INFO); i++) {
+    for (i = 0; i < std::ssize(eventareaB8Light); i++) {
         switch (eventareaB8Light[i].type) {
         case 0:
             dist = (ccDistantLight*)GetSubst(lgtAnm, eventareaB8Light[i].lightName);

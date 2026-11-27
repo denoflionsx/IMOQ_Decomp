@@ -1,5 +1,6 @@
 #include <span>
 #include "source/message.h"
+#include <iterator>
 
 #include "source/strmsg_text.inc"
 
@@ -48,5 +49,5 @@ ccEvMsgData* evStrMsgTblp[] = {
 ccEvMsgData* ccGetStreamMessages(int code, bool parody)
 {
     const std::span<ccEvMsgData*> tracks = parody ? std::span<ccEvMsgData*>(evStrMsgTblp) : std::span<ccEvMsgData*>(evStrMsgTbl);
-    return code >= 0 && code < tracks.size() ? tracks[code] : nullptr;
+    return code >= 0 && code < std::ssize(tracks) ? tracks[code] : nullptr;
 }
