@@ -17,6 +17,7 @@
 #include "source/vector.h"
 #include "system/sysdl.h"
 #include "system/vucode.h"
+#include <iterator>
 
 namespace {
 
@@ -3870,7 +3871,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
     sceVu0CopyMatrix(m1, m2);
     sceVu0UnitMatrix(m0);
 
-    for (c = 0; c < 4; c++) {
+    for (c = 0; c < std::ssize(m1); c++) {
         rowMax = c;
 
         for (r = c + 1; r < 4; r++) {
@@ -3883,7 +3884,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
             sceVu0UnitMatrix(m0);
         }
 
-        for (cc = 0; cc < 4; cc++) {
+        for (cc = 0; cc < std::ssize(m1); cc++) {
             tmp = m1[cc][c];
             m1[cc][c] = m1[cc][rowMax];
             m1[cc][rowMax] = tmp;
@@ -3893,7 +3894,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
         }
 
         tmp = 1.0f / m1[c][c];
-        for (cc = 0; cc < 4; cc++) {
+        for (cc = 0; cc < std::ssize(m1); cc++) {
             m1[cc][c] *= tmp;
             m0[cc][c] *= tmp;
         }
@@ -3901,7 +3902,7 @@ void sceVu0InversMatrix2(sceVu0FMATRIX m0, sceVu0FMATRIX m2)
         for (row = 0; row < 4; row++) {
             if (row != c) {
                 tmp = m1[c][row];
-                for (cc = 0; cc < 4; cc++) {
+                for (cc = 0; cc < std::ssize(m1); cc++) {
                     m1[cc][row] -= tmp * m1[cc][c];
                     m0[cc][row] -= tmp * m0[cc][c];
                 }

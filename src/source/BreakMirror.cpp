@@ -8,6 +8,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs.h"
 #include "source/vector.h"
+#include <iterator>
 
 // Unused
 ccParticleGeneratorParam MirrorGenerator;
@@ -62,7 +63,7 @@ void BreakMirror::SetStream(ccStream* Setccs, int ID)
         break;
     }
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(Mirclump); i++) {
         if (n > 4) {
             n = 0;
         }
@@ -76,7 +77,7 @@ BreakMirror::BreakMirror()
 {
     int i;
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(Mirclump); i++) {
         Mirclump[i] = 0;
     }
 
@@ -95,7 +96,7 @@ BreakMirror::BreakMirror()
 BreakMirror::~BreakMirror()
 {
     int i;
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(Mirclump); i++) {
         if (Mirclump[i]) {
             delete Mirclump[i];
         }
@@ -108,40 +109,40 @@ void BreakMirror::SetData()
     SetPointFlg = 1;
     int i;
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(m_pos); i++) {
         ZERO_VECTOR(m_pos[i]);
         ZERO_VECTOR(m_rot[i]);
     }
 
     float SubV0;
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(V0); i++) {
         SubV0 = ccRand() % 6 * 10;
         SubV0 = abs((int)SubV0);
         V0[i] = 80.0f + SubV0;
     }
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(spin); i++) {
         spin[i][0] = ccRandF(0.4f);
         spin[i][1] = ccRandF(0.6f);
         spin[i][2] = ccRandF(0.5f);
     }
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(theta); i++) {
         subT = rand() % 1 * 10;
         subT += 55.0f;
         theta[i] = 3.1415927f * subT / 180.0f;
     }
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(Zrot); i++) {
         Zrot[i] = ccRandF(3.14f);
     }
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(VX); i++) {
         VX[i] = V0[i] * cos(theta[i]);
         VZ[i] = V0[i] * sin(theta[i]);
     }
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(Z); i++) {
         Z[i] = X[i] = 0.0f;
     }
 
@@ -168,7 +169,7 @@ void BreakMirror::Mbreak()
         SetPointFlg = 0;
     }
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(m_pos); i++) {
         ZERO_VECTOR(m_pos[i]);
 
         VX[i] = VX[i] + AX * dt;
@@ -237,7 +238,7 @@ void BreakMirror::Mbreak()
         }
     }
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(Flg); i++) {
         check = Flg[i];
         if (check) {
             check = 0;
@@ -256,7 +257,7 @@ void BreakMirror::EndData()
     SetData();
     f = 2;
 
-    for (i = 0; i < 60; i++) {
+    for (i = 0; i < std::ssize(Mirclump); i++) {
         delete Mirclump[i];
         Mirclump[i] = 0;
     }

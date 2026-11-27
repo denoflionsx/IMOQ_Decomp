@@ -15,6 +15,7 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "source/town06.h"
+#include <iterator>
 
 STATIC_MODEL_INFO RT_MODELTABLE06[3] = {
     { 1, "MDL_sr6flo1", 0, 0, 100000.0f },
@@ -45,10 +46,10 @@ ROOTTOWN06::ROOTTOWN06()
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
 

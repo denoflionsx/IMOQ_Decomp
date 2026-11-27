@@ -807,7 +807,7 @@ ccParticleGenerator::ccParticleGenerator(
     next = 0;
 
     if (param) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(param->ffNum); i++) {
             f = 0;
             switch (i) {
             case 0:
@@ -844,7 +844,7 @@ ccParticleGenerator::ccParticleGenerator(
         pLife = param->pLife;
     }
     else {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(ff); i++) {
             ff[i] = 0;
         }
         gSyncFlag = 0;
@@ -871,7 +871,7 @@ ccParticleGenerator::~ccParticleGenerator()
 {
     int i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(ff); i++) {
         if (ff[i]) {
             delete ff[i];
         }
@@ -2169,7 +2169,7 @@ void ccParticleCtrl::InitParticleCtrl(int sw)
     ccStream* ccs;
     ccParticle* p2;
 
-    for (i = 0; i < 245; i++) {
+    for (i = 0; i < std::ssize(particleCcsAnmTbl); i++) {
         ccs = ccStream::GetCCSAdrs(particleCcsAnmTbl[i].ccs);
 
         particleCcsAdrs[i] = ccs->GetChunkAdrsF(particleCcsAnmTbl[i].anm, 0);
@@ -2370,7 +2370,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
 
     now = num;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(gene); i++) {
         gene[i] = 0;
     }
     eff = 0;
@@ -2728,7 +2728,7 @@ ccConditionEffect::ccConditionEffect(ccChar* cp, int num)
     default:
     def:
 
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(ep->geneNum); i++) {
             if (ep->geneNum[i] != -1) {
                 gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
                 if (gp->gSyncFlag) {
@@ -2816,7 +2816,7 @@ ccConditionEffect::~ccConditionEffect()
     int i;
     ccEffect* ep;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(gene); i++) {
         if (gene[i]) {
             if (now == 0) {
                 gene[i]->ParticleKill();
@@ -2875,7 +2875,7 @@ void startParticleEffect(ccChar* cp, int num)
 
     ep = &particleEffectTbl[num];
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(ep->geneNum); i++) {
         if (ep->geneNum[i] != -1) {
             gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
 
@@ -2916,7 +2916,7 @@ void startParticleEffect2(sceVu0FVECTOR* s, sceVu0FVECTOR* e, int num, int* sw)
 
     ep = &particleEffectTbl[num];
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(ep->geneNum); i++) {
         if (ep->geneNum[i] != -1) {
             gp = new ccParticleGenerator(&particleGeneratorTbl[ep->geneNum[i]], 0, 0, 0, 0);
 

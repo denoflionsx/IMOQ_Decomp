@@ -10,6 +10,7 @@
 #include "system/font.h"
 #include "system/sprite.h"
 #include "system/system.h"
+#include <iterator>
 
 ccMessage* ccMsg;
 
@@ -25,7 +26,7 @@ ccMessage::ccMessage()
     window = new ccMenuWindow;
     window->SetPrim(0x40, 0);
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(kanji); i++) {
         kanji[i] = ccInitKanji(16, 2);
         sf[i] = 0;
     }
@@ -48,7 +49,7 @@ ccMessage::ccMessage()
 ccMessage::~ccMessage()
 {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(kanji); i++) {
         delete kanji[i];
     }
     delete window;
@@ -319,7 +320,7 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     msg.chain = m->chain;
     sp = &name;
     *sp = n;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(m->str); i++) {
         if (m->str[i]) {
             sp = &m->str[i];
             sf[i] = ccKanjiStrlen(m->str[i]);
@@ -790,7 +791,7 @@ ccChatMsg::ccChatMsg()
     window->SetTexPos(0, 0x150, 4);
     window->SetAlpha(0x60);
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(chat); i++) {
         chat[i] = ccInitKanji(16, 0);
         cf[i] = 0;
         chatChar[i] = 0;
@@ -803,7 +804,7 @@ ccChatMsg::ccChatMsg()
 ccChatMsg::~ccChatMsg()
 {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(chat); i++) {
         delete chat[i];
     }
     delete window;
@@ -889,7 +890,7 @@ void ccChatMsg::CheckScope()
     ymin = 9999;
     ymax = -9999;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(cf); i++) {
         if (cf[i] > 0) {
             y0 = scope[i][1];
             y2 = scope[i][3];
@@ -927,7 +928,7 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
     ret = -1;
     {
         int i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(chatChar); i++) {
             if (c == chatChar[i]) {
                 cf[i] = 0;
                 break;
@@ -936,7 +937,7 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
     }
     {
         int i;
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < std::ssize(cf); i++) {
             if (cf[i] == 0) {
                 strcpy(data[i], m);
                 cf[i] = 120;
@@ -955,7 +956,7 @@ void ccChatMsg::CloseChat()
 {
     int i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(cf); i++) {
         cf[i] = 0;
     }
 }

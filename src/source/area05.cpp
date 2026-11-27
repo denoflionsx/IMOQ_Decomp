@@ -11,6 +11,7 @@
 #include "system/system.h"
 
 #include "source/area05.h"
+#include <iterator>
 
 static STATIC_MODEL_INFO EA_MODELTABLE05[9] = {
     { 0, "MDL_se2_6_2f01", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f02", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f03", 0, 0, 100000.0f },
@@ -53,14 +54,14 @@ EVENTAREA05::EVENTAREA05()
 
     lensflare = new LENSFLARE(effccs);
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = 0;
     }
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -82,10 +83,10 @@ EVENTAREA05::EVENTAREA05()
     cc3d->SetFog(9000.0f, 14000.0f, 0.0f, 70.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -144,7 +145,7 @@ EVENTAREA05::EVENTAREA05()
     dmy->pos[3] = dmy->rot[2];
     worldman->SetStartPos(dmy->pos);
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = new CLOUD;
     }
 }
@@ -153,7 +154,7 @@ EVENTAREA05::~EVENTAREA05()
 {
     int i;
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         delete cloud[i];
     }
 
@@ -249,7 +250,7 @@ void EVENTAREA05::Draw()
 
     if (!cloudFlag) {
         cloudFlag = 1;
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(cloud); i++) {
             cloud[i]->Init(effccs, 0);
         }
     }
@@ -273,7 +274,7 @@ void EVENTAREA05::Draw()
     worldman->SetActiveLayer(3);
     lensflare->Draw(ccs, "DMY_dummy5", 0);
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i]->Move();
         cloud[i]->Draw();
     }

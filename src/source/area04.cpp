@@ -11,6 +11,7 @@
 #include "system/system.h"
 
 #include "source/area04.h"
+#include <iterator>
 
 static STATIC_MODEL_INFO EA_MODELTABLE04[11] = {
     { 0, "MDL_se2_6f01", 0, 0, 100000.0f }, { 0, "MDL_se2_6f01b", 0, 0, 100000.0f }, { 0, "MDL_se2_6f04", 0, 0, 100000.0f }, { 0, "MDL_se2_6f05", 0, 0, 100000.0f },
@@ -51,14 +52,14 @@ EVENTAREA04::EVENTAREA04()
     ccs = ccStream::GetCCSAdrs("se2_6");
     effccs = ccStream::GetCCSAdrs("town_z");
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = 0;
     }
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -80,10 +81,10 @@ EVENTAREA04::EVENTAREA04()
     cc3d->SetFog(9000.0f, 14000.0f, 0.0f, 70.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
     for (i = 0; i < 5; i++) {
@@ -154,7 +155,7 @@ EVENTAREA04::EVENTAREA04()
     }
 
     worldman->SetStartPos(dmy->pos);
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = new CLOUD;
     }
 
@@ -166,7 +167,7 @@ EVENTAREA04::~EVENTAREA04()
     int i;
 
     delete lensflare;
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         delete cloud[i];
     }
 }
@@ -260,7 +261,7 @@ void EVENTAREA04::Draw()
 
     if (!cloudFlag) {
         cloudFlag = 1;
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(cloud); i++) {
             cloud[i]->Init(effccs, 0);
         }
     }
@@ -281,7 +282,7 @@ void EVENTAREA04::Draw()
 
     worldman->SetActiveLayer(3);
     lensflare->Draw(ccs, "DMY_dummy5", 0);
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i]->Move();
         cloud[i]->Draw();
     }

@@ -2,6 +2,7 @@
 #include "math.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include <iterator>
 
 unsigned char ccPad::actuaterSw = 1;
 static u_long128 dmaBuff0[16] __attribute__((aligned(64)));
@@ -97,11 +98,11 @@ void ccPad::Init(unsigned char _port, unsigned char _slot)
     actFlag = 0;
     actErr = 0;
     actCtrlNum = 0;
-    for (i = 0; i < 6; i++) {
+    for (i = 0; i < std::ssize(actData); i++) {
         actData[i] = 0xFF;
     }
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(actCtrl); i++) {
         actCtrl[i].time = 0;
         actCtrl[i].act0 = 0;
         actCtrl[i].act1 = 0;
@@ -400,7 +401,7 @@ void ccPad::Read()
                 if (data[1] == 0x79) {
                     int i;
                     pf = 1;
-                    for (i = 0; i < 12; i++) {
+                    for (i = 0; i < std::ssize(pow); i++) {
                         pow[i] = data[8 + i];
                     }
                 }
@@ -467,7 +468,7 @@ void ccPad::Read()
 
             if (pf == 0) {
                 int i;
-                for (i = 0; i < 12; i++) {
+                for (i = 0; i < std::ssize(pow); i++) {
                     pow[i] = 0;
                 }
             }

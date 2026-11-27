@@ -13,6 +13,7 @@
 #include "system/system.h"
 
 #include "source/namemsg.h"
+#include <iterator>
 
 static inline void SetPosII(ccSprite* s, int x, int y)
 {
@@ -604,7 +605,7 @@ void Data_Control::WriteDataList()
         if ((pn & 0xFFF) != 6) {
             char StrNo[10] = "", StrDataList[12][20] = { "" };
 
-            for (n = 0; n < 12; n++) {
+            for (n = 0; n < std::ssize(StrDataList); n++) {
                 dec2sjis(n + 1, StrNo, 2, 2);
                 if (n == m_CurNo) {
                     sprintf(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);

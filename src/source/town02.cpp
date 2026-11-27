@@ -25,6 +25,7 @@
 
 #include "libvu0.h"
 #include "math.h"
+#include <iterator>
 
 // Town map window origin on screen
 static const float mapX = 340.0f;
@@ -134,10 +135,10 @@ ROOTTOWN02::ROOTTOWN02()
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < std::ssize(modelArray); i++) {
         modelArray[i] = 0;
     }
-    for (i = 0; i < 15; i++) {
+    for (i = 0; i < std::ssize(anmArray); i++) {
         anmArray[i] = 0;
     }
 
@@ -239,7 +240,7 @@ ROOTTOWN02::ROOTTOWN02()
 
     lensflare = new LENSFLARE(effccs);
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         cloud[i] = new CLOUD;
     }
 
@@ -294,11 +295,11 @@ ROOTTOWN02::~ROOTTOWN02()
     delete mapBaseLayer;
     delete fullMapLayer;
 
-    for (i = 0; i < 25; i++) {
+    for (i = 0; i < std::ssize(cloud); i++) {
         delete cloud[i];
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(waterAnm); i++) {
         delete waterAnm[i];
     }
     delete texChunk;
@@ -547,7 +548,7 @@ void ROOTTOWN02::DrawMap()
     // them out at the top and bottom edges of the map window.
     map[3]->SetCenter(0.0f, 0.0f);
     if (ccCheckGusoRace()) {
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < std::ssize(raceFlag); i++) {
             if (raceFlag[i]) {
                 sceVu0CopyVector(fpos, raceFlag[i]->pos);
                 fx = (int)((int)(fpos[0] / 100.0f) * stepw);
@@ -756,7 +757,7 @@ void ROOTTOWN02::Draw()
 
     if (!cloudFlag) {
         cloudFlag = 1;
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(cloud); i++) {
             cloud[i]->Init(effccs, 0);
         }
     }
@@ -801,7 +802,7 @@ void ROOTTOWN02::Draw()
     lensflare->Draw(ccs, "DMY_sr2lig_1point", 0);
 
     if (cloudFlag) {
-        for (i = 0; i < 25; i++) {
+        for (i = 0; i < std::ssize(cloud); i++) {
             cloud[i]->Move();
             cloud[i]->Draw();
         }

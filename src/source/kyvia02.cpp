@@ -24,6 +24,7 @@
 
 #include "libvu0.h"
 #include "math.h"
+#include <iterator>
 
 class ccBossKyvia02 : public ccBoss {
 public:
@@ -267,7 +268,7 @@ ccBossKyvia02::ccBossKyvia02(int kLv)
     QuakeVector[1] = 10.0f;
     QuakeVector[2] = 10.0f;
 
-    for (n = 0; n < 4; n++) {
+    for (n = 0; n < std::ssize(DmgGp); n++) {
         DmgGp[n] = 0;
     }
 }
@@ -1372,7 +1373,7 @@ void ccBossKyvia02::LightAtk()
             startParticleGenerator(gp);
             ccSeOn3DNote(0xC0, pos, 0x3C);
             ccSeOn3DNote(0x3D, pos, 0x30);
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < std::ssize(Bgp); i++) {
                 Bgp[i] = 0;
                 Bgp2[i] = 0;
                 sceVu0CopyVector(LBpos[i], LOffset);
@@ -1438,7 +1439,7 @@ void ccBossKyvia02::LightAtk()
             QuakeVector[0] = 50.0f;
             QuakeVector[1] = 50.0f;
             QuakeVector[2] = 100.0f;
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < std::ssize(Bgp); i++) {
                 if (Bgp[i]) {
                     Bgp[i]->ParticleKill();
                 }

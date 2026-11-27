@@ -4,6 +4,7 @@
 #include "libvu0.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
+#include <iterator>
 
 FIELD::FIELD()
 {
@@ -18,14 +19,14 @@ FIELD::FIELD()
 
     my = mx = 0;
 
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(check); i++) {
         for (j = 0; j < 40; j++) {
             check[i][j] = 0;
             mnt[i][j] = 0;
         }
     }
 
-    for (i = 0; i < 80; i++) {
+    for (i = 0; i < std::ssize(color); i++) {
         for (j = 0; j < 80; j++) {
             color[i][j][0] = color[i][j][1] = color[i][j][2] = 128.0f;
         }
@@ -77,7 +78,7 @@ void FIELD::MakeField(int type)
 {
     int i;
     int j;
-    for (i = 0; i < 40; i++) {
+    for (i = 0; i < std::ssize(check); i++) {
         for (j = 0; j < 40; j++) {
             check[i][j] = 0;
             check[i][j] = 0;
@@ -95,7 +96,7 @@ void FIELD::MakeField(int type)
 
     switch (type) {
     case 0:
-        for (i = 0; i < 80; i++) {
+        for (i = 0; i < std::ssize(map); i++) {
             for (j = 0; j < 80; j++) {
                 map[i][j] = fieldrand(64) & 0xFF;
             }
@@ -329,7 +330,7 @@ void FIELD::CalcQuadVertexNormal()
     sceVu0FVECTOR n, tmp;
 
     for (j = 0; j < 80; j++) {
-        for (i = 0; i < 80; i++) {
+        for (i = 0; i < std::ssize(quad); i++) {
             sceVu0AddVector(n, quad[i][j].face[0], quad[i][j].face[1]);
             sceVu0CopyVector(tmp, GetQuad(this, i - 1, j - 1)->face[0]);
             sceVu0AddVector(n, n, tmp);
@@ -356,7 +357,7 @@ void FIELD::CalcVertexColor(float* ambient, ccDistantLight* light)
 
     light->GetDirc(direc);
 
-    for (i = 0; i < 80; i++) {
+    for (i = 0; i < std::ssize(vn); i++) {
         for (j = 0; j < 80; j++) {
             Lambert(direc, vn[i][j], color[i][j], ambient, light->GetColor());
         }
@@ -378,7 +379,7 @@ void FIELD::InitQuad()
     float y3;
     float z3;
     for (j = 0; j < 80; j++) {
-        for (i = 0; i < 80; i++) {
+        for (i = 0; i < std::ssize(quad); i++) {
             quad[i][j].pos[0][0] = 600.0f * i;
             quad[i][j].pos[0][1] = 600.0f * j;
             quad[i][j].pos[0][2] = GetHeight(i, j);

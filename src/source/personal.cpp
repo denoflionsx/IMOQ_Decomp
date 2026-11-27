@@ -4232,7 +4232,7 @@ int ccAI::ChatCommandDeBuffPlz()
 
         if (sid < 0) {
             if (sid == -1) {
-                for (j = 0; j < 6; j++) {
+                for (j = 0; j < std::ssize(debuffSkillAbilityTable); j++) {
                     if (DebuffForUnusedEnemy(debuffSkillAbilityTable[j], 0)) {
                         if (firstTime) {
                             firstTime = 0;
@@ -4250,7 +4250,7 @@ int ccAI::ChatCommandDeBuffPlz()
                     return 1;
                 }
 
-                for (j = 0; j < 6; j++) {
+                for (j = 0; j < std::ssize(debuffSkillAttributeTable); j++) {
                     if (j != worldman->GetFieldAttrb()) {
                         if (DebuffForUnusedEnemy(debuffSkillAttributeTable[j], 0)) {
                             if (firstTime) {
@@ -4352,7 +4352,7 @@ int ccAI::ChatCommandBuffPlz()
 
         if (sid < 0) {
             if (sid == -1) {
-                for (j = 0; j < 6; j++) {
+                for (j = 0; j < std::ssize(buffSkillAbilityTable); j++) {
                     if (BuffForUnusedFellow(buffSkillAbilityTable[j], 0)) {
                         if (firstTime) {
                             firstTime = 0;
@@ -4373,7 +4373,7 @@ int ccAI::ChatCommandBuffPlz()
                     goto done;
                 }
 
-                for (j = 0; j < 6; j++) {
+                for (j = 0; j < std::ssize(buffSkillAttributeTable); j++) {
                     if (j != worldman->GetFieldAttrb()) {
                         if (BuffForUnusedFellow(buffSkillAttributeTable[j], 0)) {
                             if (firstTime) {
@@ -6965,16 +6965,16 @@ ccAISystem::ccAISystem()
     historyTop = 0;
     ocarinaUseFlag = 0;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(msgBuff); i++) {
         msgBuff[i].state = 0;
         msgBuff[i].name = -1;
     }
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(msgHistory); i++) {
         msgHistory[i].name = -1;
     }
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(entry); i++) {
         entry[i] = 0;
     }
 }
@@ -6989,7 +6989,7 @@ int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
         return -1;
     }
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(entry); i++) {
         if (!entry[i]) {
             break;
         }
@@ -6997,7 +6997,7 @@ int ccAISystem::AddEntry(ccAI* a, ccAIEntry* p)
 
 retry:
 
-    for (j = 0; j < 5; j++) {
+    for (j = 0; j < std::ssize(entry); j++) {
         if (entry[j]) {
             if (entry[j]->id == nextID) {
                 nextID++;
@@ -7056,7 +7056,7 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
 
     if (m->priority) {
         if (m->receiver == 0xFFFF) {
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < std::ssize(entry); i++) {
                 if (entry[i]) {
                     if (ccAISysMsgReceiveTop(entry[i], m)) {
                         result = 1;
@@ -7073,7 +7073,7 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
     }
     else {
         if (m->receiver == 0xFFFF) {
-            for (i = 0; i < 5; i++) {
+            for (i = 0; i < std::ssize(entry); i++) {
                 if (entry[i]) {
                     if (ccAISysMsgReceiveTail(entry[i], m)) {
                         result = 1;
@@ -7110,7 +7110,7 @@ ccAISysMsg* ccAISystem::SearchHistoryMessage(unsigned int n, int t)
     unsigned int e;
 
     if (t == -1) {
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < std::ssize(msgHistory); i++) {
             if (msgHistory[i].name == n) {
                 return &msgHistory[i];
             }
@@ -7148,7 +7148,7 @@ ccAISysMsg* ccAISystem::SearchHistoryMessageP(unsigned int n, int p, int t, void
     unsigned int e;
 
     if (t == -1) {
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < std::ssize(msgHistory); i++) {
             if (msgHistory[i].name == n && msgHistory[i].param == p) {
                 if (!ptr || msgHistory[i].pointer == ptr) {
                     return &msgHistory[i];
@@ -7188,7 +7188,7 @@ ccAISysMsg* ccAISystem::SearchQueuedBuff(unsigned short r)
     int i;
     int s;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(msgBuff); i++) {
         if (msgBuff[i].state) {
             if ((msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].receiver == r && ccSkillCheckType(msgBuff[i].param) == 2) {
                 return &msgBuff[i];
@@ -7215,7 +7215,7 @@ ccAISysMsg* ccAISystem::SearchQueuedDebuff(unsigned short r)
     int i;
     int s;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(msgBuff); i++) {
         if (msgBuff[i].state) {
             if ((msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].receiver == r && ccSkillCheckType(msgBuff[i].param) == -2) {
                 return &msgBuff[i];
@@ -7456,7 +7456,7 @@ int ccAISystem::CalcEstimateDamage(ccChar* p, int t)
     result = 0;
 
     if (t == -1) {
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < std::ssize(msgHistory); i++) {
             if (msgHistory[i].name == 0x10008 && msgHistory[i].pointer == p) {
                 result += msgHistory[i].param;
             }
@@ -7495,7 +7495,7 @@ int ccAISystem::DeleteDelayMessage(unsigned int n, unsigned short s, unsigned sh
 
     num = 0;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(msgBuff); i++) {
         if (msgBuff[i].state) {
             if (msgBuff[i].name == n) {
                 if (s == 0xFFFF || msgBuff[i].sender == s) {
@@ -10840,7 +10840,7 @@ int ccAI::DebuffByPriority()
 
         if (sid < 0) {
             if (sid == -1) {
-                for (j = 0; j < 6; j++) {
+                for (j = 0; j < std::ssize(debuffSkillAbilityTable); j++) {
                     if (DebuffForUnusedEnemy(debuffSkillAbilityTable[j], 2)) {
                         return 1;
                     }
@@ -10851,7 +10851,7 @@ int ccAI::DebuffByPriority()
                     return 1;
                 }
 
-                for (j = 0; j < 6; j++) {
+                for (j = 0; j < std::ssize(debuffSkillAttributeTable); j++) {
                     if (j != worldman->GetFieldAttrb()) {
                         if (DebuffForUnusedEnemy(debuffSkillAttributeTable[j], 2)) {
                             return 1;
@@ -10889,7 +10889,7 @@ int ccAI::BuffByPriority()
 
         if (sid < 0) {
             if (sid == -1) {
-                for (j = 0; j < 6; j++) {
+                for (j = 0; j < std::ssize(buffSkillAbilityTable); j++) {
                     if (BuffForUnusedFellow(buffSkillAbilityTable[j], 2)) {
                         return 1;
                     }
@@ -10900,7 +10900,7 @@ int ccAI::BuffByPriority()
                     return 1;
                 }
 
-                for (j = 0; j < 6; j++) {
+                for (j = 0; j < std::ssize(buffSkillAttributeTable); j++) {
                     if (j != worldman->GetFieldAttrb()) {
                         if (BuffForUnusedFellow(buffSkillAttributeTable[j], 2)) {
                             return 1;

@@ -17,6 +17,7 @@
 #include "system/libccs2.h"
 #include "system/system.h"
 #include "source/vector.h"
+#include <iterator>
 
 class ccGimRadiator : public ccPrimRadiate {
 public:
@@ -158,7 +159,7 @@ static void ccDestGimEtc(ccEntryObj* obj)
 
     gw->delLight();
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(gw->lgt); i++) {
         if (gw->lgt[i]) {
             delete gw->lgt[i];
         }
@@ -193,7 +194,7 @@ ccGimEtc::ccGimEtc(ccEntry* ent)
 
     effsw = 1;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(lgt); i++) {
         lgt[i] = 0;
     }
 
@@ -398,7 +399,7 @@ void ccGimEtc::initFountain(ccEntry* ent)
     }
 
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < std::ssize(lgt); i++) {
         lgt[i] = new ccOmniLight;
     }
 
@@ -410,7 +411,7 @@ void ccGimEtc::delLight()
     int i;
 
     if (lgtFlag) {
-        for (i = 0; i < 2; i++) {
+        for (i = 0; i < std::ssize(lgt); i++) {
             if (lgt[i]) {
                 cc3d->lightGrp.DelGrp(lgt[i]);
             }
@@ -768,7 +769,7 @@ unsigned char ccGimEtc::ctrlFountain()
             anm->Draw();
             worldman->SetActiveLayer(0);
 
-            for (i = 0; i < 2; i++) {
+            for (i = 0; i < std::ssize(lgt); i++) {
                 sceVu0CopyVector(lpos, vpos);
                 switch (i) {
                 case 0:

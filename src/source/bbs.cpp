@@ -9,6 +9,7 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
+#include <iterator>
 
 static inline void SetScaleI(ccSprite* s, float w, int h)
 {
@@ -133,17 +134,17 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     m_maskBbs->SetDrawLayer(m_lpLayer);
     m_maskBbs->SetTex("xdttopen0", "TEX_xdtbbsp1", 1);
 
-    for (i = 0; i < 18; i++) {
+    for (i = 0; i < std::ssize(m_ThreadPage.m_kanjiTbl); i++) {
         m_ThreadPage.m_kanjiTbl[i] = new ccKanji;
         m_ThreadPage.m_kanjiTbl[i]->SetDrawLayer(m_lpLayer);
     }
 
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < std::ssize(m_MsgPage.m_kTitleTbl); i++) {
         m_MsgPage.m_kTitleTbl[i] = new ccKanji;
         m_MsgPage.m_kTitleTbl[i]->SetDrawLayer(m_lpLayer);
     }
 
-    for (i = 0; i < 10; i++) {
+    for (i = 0; i < std::ssize(m_MsgPage.m_kMsgTbl); i++) {
         m_MsgPage.m_kMsgTbl[i] = new ccKanji;
         m_MsgPage.m_kMsgTbl[i]->SetDrawLayer(m_lpLayer);
         m_MsgPage.m_kMsgTbl[i]->SetPrim(0x20, 0);
@@ -190,17 +191,17 @@ void ccThBBSCtrl::Release()
         m_ThreadTbl.clear();
         m_thNum = 0;
 
-        for (i = 0; i < 18; i++) {
+        for (i = 0; i < std::ssize(m_ThreadPage.m_kanjiTbl); i++) {
             delete m_ThreadPage.m_kanjiTbl[i];
             m_ThreadPage.m_kanjiTbl[i] = 0;
         }
 
-        for (i = 0; i < 7; i++) {
+        for (i = 0; i < std::ssize(m_MsgPage.m_kTitleTbl); i++) {
             delete m_MsgPage.m_kTitleTbl[i];
             m_MsgPage.m_kTitleTbl[i] = 0;
         }
 
-        for (i = 0; i < 10; i++) {
+        for (i = 0; i < std::ssize(m_MsgPage.m_kMsgTbl); i++) {
             delete m_MsgPage.m_kMsgTbl[i];
             m_MsgPage.m_kMsgTbl[i] = 0;
         }
@@ -924,7 +925,7 @@ ccBBSThreadObj::ccBBSThreadObj()
 {
     int i;
 
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < std::ssize(m_msgTbl); i++) {
         m_msgTbl[i] = 0;
     }
 }
@@ -963,7 +964,7 @@ void ccBBSThreadObj::CreateViewTbl()
     ccBBSMsgObj* p;
 
     m_maxVisibles = 0;
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < std::ssize(m_msgTbl); i++) {
         m_msgTbl[i] = 0;
     }
 
@@ -1031,7 +1032,7 @@ void ccBBSMsgObj::Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, in
     strcpy(m_lpTransName, "Author: ");
     strcat(m_lpTransName, m_msgList->transname);
 
-    for (i = 0; i < 128; i++) {
+    for (i = 0; i < std::ssize(m_sentenceTbl); i++) {
         m_sentenceTbl[i] = 0;
     }
     m_sentenceTbl[0] = m_msgList->title;
@@ -1058,7 +1059,7 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
     }
 
     i = 7;
-    for (rank = 0; rank < 5; rank++) {
+    for (rank = 0; rank < std::ssize(m_timeRankTime); rank++) {
         memset(m_timeRankTime[rank], 0, 61);
         memset(m_timeRankName[rank], 0, 61);
 

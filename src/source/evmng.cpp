@@ -57,6 +57,7 @@
 #include "source/filelib.h"
 #include "system/cdvd.h"
 #include "system/sysmem.h"
+#include <iterator>
 
 namespace {
 
@@ -915,36 +916,36 @@ void ccEvent::Init()
 
     enablePhase = -1;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(entry); i++) {
         ccEvEntry* ent = &entry[i];
         ent->type = -1;
         ent->code = -1;
         ent->marker = -1;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(entryMc); i++) {
         ccEvEntryMc* ent = &entryMc[i];
         ent->type = -1;
         ent->code = -1;
         ent->marker = -1;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(target); i++) {
         ccEvTarget* t = &target[i];
         t->type = -1;
         t->code = -1;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(evPos); i++) {
         ccEvPos* ep = &evPos[i];
         ep->floor = -1;
         ep->block = -1;
         ep->posnum = -1;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(evPoint); i++) {
         ccEvPoint* ep = &evPoint[i];
         ep->floor = -1;
         ep->block = -1;
         ep->evnum = -1;
     }
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(areaCode); i++) {
         ccEvAreaCode* ea = &areaCode[i];
         ea->code = -1;
         ea->except = -1;
@@ -3965,7 +3966,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         int code = ccPartyManager.GetMemberID(j);
 
                         if (code >= 0) {
-                            for (i = 0; i < 5; i++) {
+                            for (i = 0; i < std::ssize(ccSpcManager.registry); i++) {
                                 if (code == ccSpcManager.registry[i].id) {
                                     ch = ccSpcManager.registry[i].charPtr;
                                     if (ch) {
@@ -4025,7 +4026,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     int code = ccPartyManager.GetMemberID(-eos->code);
 
                     if (code >= 0) {
-                        for (i = 0; i < 5; i++) {
+                        for (i = 0; i < std::ssize(ccSpcManager.registry); i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
                                 ch = ccSpcManager.registry[i].charPtr;
                                 if (ch) {
@@ -4262,7 +4263,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->code >= 0) {
-                    for (i = 0; i < 5; i++) {
+                    for (i = 0; i < std::ssize(ccSpcManager.registry); i++) {
                         if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                             ccSpcManager.registry[i].bootParam = eos->param;
                             break;
@@ -4274,7 +4275,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         int code = ccPartyManager.GetMemberID(j);
 
                         if (code >= 0) {
-                            for (i = 0; i < 5; i++) {
+                            for (i = 0; i < std::ssize(ccSpcManager.registry); i++) {
                                 if (code == RegistryIDOf(&ccSpcManager, i)) {
                                     ccSpcManager.registry[i].bootParam = eos->param;
                                     break;
@@ -4287,7 +4288,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     int code = ccPartyManager.GetMemberID(-eos->code);
 
                     if (code >= 0) {
-                        for (i = 0; i < 5; i++) {
+                        for (i = 0; i < std::ssize(ccSpcManager.registry); i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
                                 ccSpcManager.registry[i].bootParam = eos->param;
                                 break;
@@ -4304,7 +4305,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 if (eos->code >= 0) {
-                    for (i = 0; i < 5; i++) {
+                    for (i = 0; i < std::ssize(ccSpcManager.registry); i++) {
                         if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                             ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
 
@@ -4325,7 +4326,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         int code = ccPartyManager.GetMemberID(j);
 
                         if (code >= 0) {
-                            for (i = 0; i < 5; i++) {
+                            for (i = 0; i < std::ssize(ccSpcManager.registry); i++) {
                                 if (code == RegistryIDOf(&ccSpcManager, i)) {
                                     ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
 
@@ -4347,7 +4348,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     int code = ccPartyManager.GetMemberID(-eos->code);
 
                     if (code >= 0) {
-                        for (i = 0; i < 5; i++) {
+                        for (i = 0; i < std::ssize(ccSpcManager.registry); i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
                                 ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
 
@@ -5515,7 +5516,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                for (i = 0; i < 5; i++) {
+                for (i = 0; i < std::ssize(ccSpcManager.registry); i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
                         ccChar* ch = ccSpcManager.registry[i].charPtr;
 
@@ -6528,7 +6529,7 @@ void ccEvent::DelAreaCode(ccEvAreaCode* e)
     int i;
     ccEvAreaCode* ent;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(areaCode); i++) {
         if (areaCode[i].code == e->code && areaCode[i].except == e->except) {
             ent = &areaCode[i];
 
@@ -6697,7 +6698,7 @@ void ccEvent::SetEventPoint(int floor, int block, int evnum)
     int i;
     ccEvPoint* ep;
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < std::ssize(evPoint); i++) {
         ep = this->GetEvPoint(i);
         if (evPoint[i].evnum < 0) {
             ep->floor = floor;

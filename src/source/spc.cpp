@@ -35,6 +35,7 @@
 #include "source/vector.h"
 #include "source/personal.h"
 #include "source/menumsg.h"
+#include <iterator>
 
 inline void StopLattice(ccLattice* l)
 {
@@ -129,7 +130,7 @@ ccSpcChar::ccSpcChar()
     weaponEffL = 0;
     weaponEffR = 0;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < std::ssize(weaponPos); i++) {
         weaponPos[i] = 0;
     }
 }
@@ -1003,7 +1004,7 @@ ccSPC::~ccSPC()
 {
     int i;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(ccPartyManager.memberChar); i++) {
         ccPartyManager.memberChar[i] = 0;
     }
 }
@@ -1050,7 +1051,7 @@ int ccSPC::CheckSpc(int spcID)
 {
     int i;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(registry); i++) {
         if ((unsigned short)spcID == registry[i].id) {
             return i;
         }
@@ -1063,7 +1064,7 @@ inline int FreeSlot(ccSPC* spc)
 {
     int i;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(spc->registry); i++) {
         if (spc->registry[i].id == -1) {
             return i;
         }
@@ -1347,13 +1348,13 @@ void ccSPC::SetParty()
     int j;
     int n;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < std::ssize(ccPartyManager.memberID); i++) {
         n = ccPartyManager.memberID[i];
         if (n == -1) {
             continue;
         }
 
-        for (j = 0; j < 5; j++) {
+        for (j = 0; j < std::ssize(registry); j++) {
             if (ccPartyManager.memberID[i] == registry[j].id) {
                 goto found;
             }
@@ -1438,7 +1439,7 @@ void ccSPC::Reboot()
     ccSpcChar* sp;
     ccAI* ap;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(registry); i++) {
         spcID = RegistryIDOf(this, i);
         if (spcID != -1) {
             registry[i].charPtr = 0;
@@ -1665,7 +1666,7 @@ void ccThSpcDelete(void* data)
 {
     int i;
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < std::ssize(ccSpcManager.registry); i++) {
         ccSpcManager.registry[i].bootParam = 0;
     }
 }

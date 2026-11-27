@@ -90,7 +90,7 @@ Acces_control::Acces_control()
 
     PhantomAnm = 0;
     int i;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < std::ssize(PhantomCharFlg); i++) {
         PhantomCharFlg[i] = 0;
     }
 
