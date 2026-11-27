@@ -2,6 +2,7 @@
 #define FIELD_H
 
 #include "libvu0.h"
+#include "imoq/grid.h"
 #include "source/constants.h"
 
 class ccClump;
@@ -16,31 +17,47 @@ public:
 }; /* size 0x60 */
 static_assert(sizeof(tagQUAD) == 0x60);
 
+// Wrapping terrain for generated fields: a square of `chips` placement cells, each split into
+// 2x2 height quads. Sizes are per instance (FIELD(chips)); coordinates wrap at the edges.
 class FIELD {
 public:
-    /* 0x00 */ tagQUAD quad[imoq::kMapQuadGrid][imoq::kMapQuadGrid];
-    /* 0x96000 */ sceVu0FVECTOR vn[imoq::kMapQuadGrid][imoq::kMapQuadGrid];
-    /* 0xAF000 */ int flagx;
-    /* 0xAF004 */ int flagy;
-    /* 0xAF008 */ int chg;
-    /* 0xAF00C */ int mx;
-    /* 0xAF010 */ int my;
-    /* 0xAF014 */ int cx;
-    /* 0xAF018 */ int cy;
-    /* 0xAF01C */ float minx;
-    /* 0xAF020 */ float miny;
-    /* 0xAF024 */ float maxx;
-    /* 0xAF028 */ float maxy;
-    /* 0xAF02C */ float map[imoq::kMapQuadGrid][imoq::kMapQuadGrid];
-    /* 0xB5430 */ sceVu0FVECTOR color[imoq::kMapQuadGrid][imoq::kMapQuadGrid];
-    /* 0xCE430 */ char check[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
-    /* 0xCEA70 */ char check2[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
-    /* 0xCF0B0 */ char check3[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
-    /* 0xCF6F0 */ char mnt[imoq::kFieldChipGrid][imoq::kFieldChipGrid];
-    /* 0xCFD30 */ ccStream* ccsc;
+    static constexpr float kChipUnits = 1200.0f; // world units per chip
+    static constexpr float kQuadUnits = kChipUnits / 2;
 
-    FIELD();
+    int chips; // chips per side
+    int quads; // height quads per side (2 per chip)
+    imoq::Grid<tagQUAD> quad;
+    imoq::Grid<float[4], 16> vn;
+    int flagx;
+    int flagy;
+    int chg;
+    int mx;
+    int my;
+    int cx;
+    int cy;
+    float minx;
+    float miny;
+    float maxx;
+    float maxy;
+    imoq::Grid<float> map;
+    imoq::Grid<float[4], 16> color;
+    imoq::Grid<char> check;
+    imoq::Grid<char> check2;
+    imoq::Grid<char> check3;
+    imoq::Grid<char> mnt;
+    ccStream* ccsc;
+
+    explicit FIELD(int chips = imoq::kFieldChipGrid);
     ~FIELD();
+    // Quad or chip coordinate wrapped onto the grid (up to one grid past either edge)
+    int WrapQuad(int v) const
+    {
+        return v >= quads ? v - quads : v < 0 ? v + quads : v;
+    }
+    int WrapChip(int v) const
+    {
+        return v >= chips ? v - chips : v < 0 ? v + chips : v;
+    }
     void SetCCS(ccStream* p);
     float GetHeight(int x, int y);
     void SetHeight(int x, int y, float z);
@@ -57,8 +74,7 @@ public:
     void CalcQuadVertexNormal();
     void CalcVertexColor(float* ambient, ccDistantLight* light);
     void InitQuad();
-}; /* size 0xcfd40 */
-static_assert(sizeof(FIELD) == 0xcfd40);
+};
 
 void Lambert(float* light, float* n, float* color, float* ambient, float* lightcolor);
 
