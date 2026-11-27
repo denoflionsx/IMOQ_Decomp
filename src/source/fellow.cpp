@@ -23,17 +23,22 @@
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
-// Outbreak loads status durations from 8-byte-aligned read-only objects.
-static const short curseTime[1] __attribute__((aligned(8))) = { 5400 };
-static const short sleepTime[1] __attribute__((aligned(8))) = { 450 };
-static const short confusionTime[1] __attribute__((aligned(8))) = { 300 };
-static const short charmTime[1] __attribute__((aligned(8))) = { 300 };
-static const short poisonTime[1] __attribute__((aligned(8))) = { 5400 };
-static const short paralysisTime[1] __attribute__((aligned(8))) = { 450 };
-static const short speedTime[1] __attribute__((aligned(8))) = { 900 };
+#include "system/thread.h"
+#include "system/thread_cleanup.h"
 
+#include <iterator>
 #include "math.h"
+#include "stdio.h"
 #include "stdlib.h"
+
+// Status durations in frames for fellows restored with a condition.
+constexpr short curseTime = 5400;
+constexpr short sleepTime = 450;
+constexpr short confusionTime = 300;
+constexpr short charmTime = 300;
+constexpr short poisonTime = 5400;
+constexpr short paralysisTime = 450;
+constexpr short speedTime = 900;
 
 ccFellow* nowFellowPtr;
 
@@ -585,15 +590,15 @@ void ccFellow::Influence()
         effAfterDrain(this, 0);
         effDrainCtrl(affectPerson, this, 0, 5, 3);
         effDrainCtrl(affectPerson, this, 1, 5, 3);
-        cd->poison = poisonTime[0];
-        cd->paralysis = paralysisTime[0];
+        cd->poison = poisonTime;
+        cd->paralysis = paralysisTime;
         conditionNum = 1;
-        cd->sleep = sleepTime[0];
-        cd->confusion = confusionTime[0];
-        cd->charm = charmTime[0];
-        cd->speed = speedTime[0];
+        cd->sleep = sleepTime;
+        cd->confusion = confusionTime;
+        cd->charm = charmTime;
+        cd->speed = speedTime;
         cd->speedValue = 0.5f;
-        cd->curse = curseTime[0];
+        cd->curse = curseTime;
         if (hp > GetMaxHP() / 2) {
             hp = GetMaxHP() / 2;
         }
@@ -1396,4 +1401,124 @@ counted:
     }
 
     return 1;
+}
+
+// Party members other than the player share ccFellow's behavior and differ only by data.
+// ccFellowStart(id) spawns fellowDefs[id - 1]; character ID 0 is the player.
+namespace {
+
+constexpr const char* meleeMotions[] = {
+    "nut0", "nut1", "nut2", "nut3", "nut4", "run0", "wal0", "dmg0", "dmg1", "dwn0", "dwn0",
+    "nut2", "nut2", "nut2", "nut2", "atc0", "atc1", "mag0", "mag1", "ski2", "ski3", "ski4",
+};
+
+constexpr const char* casterMotions[] = {
+    "nut0", "nut1", "nut2", "nut3", "nut4", "run0", "wal0", "dmg0", "dmg1", "dwn0", "dwn0",
+    "nut2", "nut2", "nut2", "nut2", "atc0", "atc1", "mag0", "mag1", "mag2", "mag3", "mag3",
+};
+
+// Motion slots indexed by ccFellow's action number.
+constexpr int motionCount = std::size(meleeMotions);
+static_assert(std::size(casterMotions) == motionCount);
+
+struct FellowDef {
+    const char* model; // ANM_<model><motion> chunk prefix
+    const char* const* motions;
+    int consecutiveCnt; // 0 keeps the ccSpcChar default
+};
+
+constexpr FellowDef fellowDefs[] = {
+    { "cbu3", meleeMotions },  { "cbu4", meleeMotions },  { "cbu2", meleeMotions },       { "chb2", meleeMotions },
+    { "cla1", meleeMotions },  { "cbu1", meleeMotions },  { "ctu3", meleeMotions },       { "cha1", meleeMotions },
+    { "cwm3", casterMotions }, { "cwm1", meleeMotions },  { "ctu2", meleeMotions },       { "cbu5", meleeMotions },
+    { "cla2", meleeMotions },  { "cha2", meleeMotions },  { "chb1", meleeMotions, 100 }, { "cwm4", casterMotions },
+    { "cwm2", casterMotions }, { "cwm5", meleeMotions },  { "cha3", meleeMotions },       { "ctu4", meleeMotions },
+};
+
+// Thread and chunk names are built once per fellow; the engine keeps the pointers.
+struct FellowNames {
+    char thread[12];
+    char motion[motionCount][16];
+    char* motionTbl[motionCount];
+};
+
+FellowNames fellowNames[std::size(fellowDefs)];
+
+FellowNames& GetFellowNames(int index)
+{
+    FellowNames& names = fellowNames[index];
+    if (!names.thread[0]) {
+        const FellowDef& def = fellowDefs[index];
+        sprintf(names.thread, "SPC_%02d", index + 1);
+        for (int i = 0; i < motionCount; i++) {
+            sprintf(names.motion[i], "ANM_%s%s", def.model, def.motions[i]);
+            names.motionTbl[i] = names.motion[i];
+        }
+    }
+    return names;
+}
+
+void FellowThreadDelete(void* data)
+{
+    ccFellow* fellow = static_cast<ccFellow*>(data);
+    int num = fellow->SpcListNum;
+    int pf = fellow->partyFlag;
+    bool recall = fellow->recallFlag;
+
+    delete fellow;
+
+    if (pf != 1 && !recall) {
+        ccSpcManager.DelSpc(num);
+    }
+}
+
+void FellowThread(void* data)
+{
+    ccTscb* tsm = static_cast<ccTscb*>(data);
+    ccFellow* fellow = static_cast<ccFellow*>(tsm->tmng);
+
+    for (;;) {
+        tsm->Breath(1);
+
+        if (fellow->exitFlag) {
+            break;
+        }
+        fellow->Main();
+    }
+
+    expulsionSpc(fellow->SpcListNum);
+
+    ccDeleteThread(tsm);
+}
+
+} // namespace
+
+int ccFellowCount()
+{
+    return std::size(fellowDefs);
+}
+
+ccSpcChar* ccFellowStart(int id, int listNum, int cmd)
+{
+    int index = id - 1;
+    if (index < 0 || index >= ccFellowCount()) {
+        return 0;
+    }
+
+    FellowNames& names = GetFellowNames(index);
+    ccFellow* fellow = new ccFellow;
+    fellow->SetBaseParam(ccGetCharParam(id));
+    fellow->SpcListNum = listNum;
+    fellow->Initialize(names.motionTbl);
+    if (fellowDefs[index].consecutiveCnt) {
+        fellow->consecutiveCnt = fellowDefs[index].consecutiveCnt;
+    }
+
+    ccTscb* tsm = ccStartThread(FellowThread, 50, 0x1000);
+    tsm->param[0] = cmd;
+    tsm->name = names.thread;
+    fellow->tptr = tsm;
+    SetDeleteFunc(tsm, FellowThreadDelete, fellow);
+
+    return fellow;
 }
