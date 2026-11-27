@@ -30,6 +30,7 @@
 #include "math.h"
 #include "stdio.h"
 #include "stdlib.h"
+#include "imoq/text.h"
 
 // Status durations in frames for fellows restored with a condition.
 constexpr short curseTime = 5400;
@@ -1446,9 +1447,9 @@ FellowNames& GetFellowNames(int index)
     FellowNames& names = fellowNames[index];
     if (!names.thread[0]) {
         const FellowDef& def = fellowDefs[index];
-        sprintf(names.thread, "SPC_%02d", index + 1);
+        imoq::FormatText(names.thread, "SPC_%02d", index + 1);
         for (int i = 0; i < motionCount; i++) {
-            sprintf(names.motion[i], "ANM_%s%s", def.model, def.motions[i]);
+            imoq::FormatText(names.motion[i], "ANM_%s%s", def.model, def.motions[i]);
             names.motionTbl[i] = names.motion[i];
         }
     }

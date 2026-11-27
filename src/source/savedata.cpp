@@ -735,8 +735,8 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
     if (infoState->clearFlag > 0) {
         dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
         dec2sjis(no + 1, NO, 2, 2);
-        sprintf(Str_Par, "%s%s", STR_DATA, NO);
-        sprintf(Str_Info, "%s%s%s", "Vol.", VOLNUM, STR_CLEAR);
+        imoq::FormatText(Str_Par, "%s%s", STR_DATA, NO);
+        imoq::FormatText(Str_Info, "%s%s%s", "Vol.", VOLNUM, STR_CLEAR);
 
         for (n = 0; n < 5; n++) {
             kanji[n].SetColor(6);
@@ -744,8 +744,8 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
     }
     else if (infoState->parodyFlag) {
         dec2sjis(no + 1, NO, 2, 2);
-        sprintf(Str_Par, "%s%s", STR_DATA, NO);
-        sprintf(Str_Info, "%s", STR_PARODY);
+        imoq::FormatText(Str_Par, "%s%s", STR_DATA, NO);
+        imoq::FormatText(Str_Info, "%s", STR_PARODY);
 
         for (n = 0; n < 5; n++) {
             kanji[n].SetColor(18);
@@ -753,7 +753,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
     }
     else {
         dec2sjis(no + 1, NO, 2, 2);
-        sprintf(Str_Par, "%s%s", STR_DATA, NO);
+        imoq::FormatText(Str_Par, "%s%s", STR_DATA, NO);
 
         for (n = 0; n < 5; n++) {
             kanji[n].SetColor(7);
@@ -769,7 +769,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         imoq::CopyText(Str_LV, STR_LV);
         strcat(Str_LV, LV);
 
-        sprintf(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
+        imoq::FormatText(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
 
         kanji[3].SetPos(Mojipos.x, Mojipos.y);
         kanji[3].Disp(Str_Par, -1, 1.0f, 1.0f);
