@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <iterator>
+#include <span>
 #include "source/book.h"
 #include "source/constants.h"
 #include "source/desktop_flags.h"
@@ -23,6 +24,9 @@
 #include "system/thread_cleanup.h"
 #include "stdio.h"
 #include "string.h"
+
+// The book lists the first 76 characters of charData.
+constexpr int bookCharCount = 76;
 
 // Window width and left edge, in pixels
 #define BOOK_WIN_W(type) ((BookOfs[(type) * 3 + 1] + 2) * 14)
@@ -696,11 +700,11 @@ BOOK::BOOK(int t)
     switch (type) {
     case 2:
         selMax = 2;
-        InitScroll(&scrollInfo, 7, 76);
+        InitScroll(&scrollInfo, 7, bookCharCount);
         break;
     case 3:
         selMax = 1;
-        InitScroll(&scrollInfo, 9, 303);
+        InitScroll(&scrollInfo, 9, std::ssize(enemyData));
         break;
     case 4:
         selMax = 1;
@@ -1784,37 +1788,23 @@ static inline void ScrollTo(SCROLL_INFO* s, int target)
     }
 }
 
-static inline int NextChar(CHARINFO* data, int n)
+static inline int NextChar(std::span<CHARINFO> data, int n)
 {
-    int i;
-
-    if (n >= 76) {
-        return -1;
-    }
-
-    for (i = n; i < 76; i++) {
+    for (int i = std::max(n, 0); i < std::ssize(data); i++) {
         if (data[i].isFriend > 0) {
             return i;
         }
     }
-
     return -1;
 }
 
-static inline int PrevChar(CHARINFO* data, int n)
+static inline int PrevChar(std::span<CHARINFO> data, int n)
 {
-    int i;
-
-    if (n < 0) {
-        return -1;
-    }
-
-    for (i = n; i >= 0; i--) {
+    for (int i = std::min(n, int(std::ssize(data)) - 1); i >= 0; i--) {
         if (data[i].isFriend > 0) {
             return i;
         }
     }
-
     return -1;
 }
 
@@ -1832,7 +1822,7 @@ void BOOK::PadControl03()
                             ccSeOn(0x11);
                             sel++;
                             if (sel == 2) {
-                                i = NextChar(charData, scrollInfo.allIndex);
+                                i = NextChar({ charData, bookCharCount }, scrollInfo.allIndex);
                                 ScrollTo(&scrollInfo, i);
                             }
                         }
@@ -1855,7 +1845,7 @@ void BOOK::PadControl03()
                     }
 
                     if (ccSys->pad[0].repeat & 0x4000) {
-                        i = NextChar(charData, scrollInfo.allIndex + 1);
+                        i = NextChar({ charData, bookCharCount }, scrollInfo.allIndex + 1);
                         keyWait = 2;
                         ccSeOn(0x11);
                         if (i != -1) {
@@ -1863,7 +1853,7 @@ void BOOK::PadControl03()
                         }
                     }
                     else if (ccSys->pad[0].repeat & 0x1000) {
-                        i = PrevChar(charData, scrollInfo.allIndex - 1);
+                        i = PrevChar({ charData, bookCharCount }, scrollInfo.allIndex - 1);
                         ccSeOn(0x11);
                         if (i != -1) {
                             ScrollTo(&scrollInfo, i);
@@ -1902,37 +1892,23 @@ void BOOK::CheckItemGet04()
     }
 }
 
-static inline int NextEnemy(ENEMYINFO* data, int n)
+static inline int NextEnemy(std::span<ENEMYINFO> data, int n)
 {
-    int i;
-
-    if (n >= 304) {
-        return -1;
-    }
-
-    for (i = n; i < 304; i++) {
+    for (int i = std::max(n, 0); i < std::ssize(data); i++) {
         if (data[i].killCnt > 0) {
             return i;
         }
     }
-
     return -1;
 }
 
-static inline int PrevEnemy(ENEMYINFO* data, int n)
+static inline int PrevEnemy(std::span<ENEMYINFO> data, int n)
 {
-    int i;
-
-    if (n < 0) {
-        return -1;
-    }
-
-    for (i = n; i >= 0; i--) {
+    for (int i = std::min(n, int(std::ssize(data)) - 1); i >= 0; i--) {
         if (data[i].killCnt > 0) {
             return i;
         }
     }
-
     return -1;
 }
 
@@ -2078,7 +2054,7 @@ void BOOK::PadControl05()
                 }
             }
             else if (ccSys->pad[0].repeat & 0x1000) {
-                i = PrevChar(charData, scrollInfo.allIndex - 1);
+                i = PrevChar({ charData, bookCharCount }, scrollInfo.allIndex - 1);
                 ccSeOn(0x11);
                 if (i != -1) {
                     ScrollTo(&scrollInfo, i);
@@ -2563,56 +2539,23 @@ void BOOK::Disp02()
     }
 }
 
-static inline int CountChar(CHARINFO* data)
+static inline int CountChar(std::span<CHARINFO> data)
 {
-    int i;
-    int n;
-
-    n = 0;
-    for (i = 0; i < 76; i++) {
-        if (data->isFriend != -1) {
-            n++;
-        }
-
-        data++;
-    }
-
-    return n;
+    return std::count_if(data.begin(), data.end(), [](const CHARINFO& c) { return c.isFriend != -1; });
 }
 
 // 999999999 marks a complete list
-static inline int CharComplete(CHARINFO* data)
+static inline int CharComplete(std::span<CHARINFO> data)
 {
-    int i;
-
-    for (i = 0; i < 76; i++) {
-        if (data->isFriend == -1) {
-            return 0;
-        }
-
-        data++;
-    }
-
-    return 999999999;
+    return std::all_of(data.begin(), data.end(), [](const CHARINFO& c) { return c.isFriend != -1; }) ? 999999999 : 0;
 }
 
-static inline int TradeComplete(CHARINFO* data)
+static inline int TradeComplete(std::span<CHARINFO> data)
 {
-    int i;
-
     if (CharComplete(data) != 999999999) {
         return 0;
     }
-
-    for (i = 0; i < 76; i++) {
-        if (data->tradeNum <= 0) {
-            return 0;
-        }
-
-        data++;
-    }
-
-    return 999999999;
+    return std::all_of(data.begin(), data.end(), [](const CHARINFO& c) { return c.tradeNum > 0; }) ? 999999999 : 0;
 }
 
 static inline int ListX(int type)
@@ -2658,7 +2601,7 @@ void BOOK::Disp03()
         y += 60;
 
         tradeNum = 0;
-        for (i = 0; i < 76; i++) {
+        for (i = 0; i < bookCharCount; i++) {
             tradeNum += charData[i].tradeNum;
         }
 
@@ -2696,10 +2639,10 @@ void BOOK::Disp03()
 
         now = scrollInfo.allIndex;
 
-        charNum = CountChar(charData);
+        charNum = CountChar({ charData, bookCharCount });
 
         checkValue[0] = CheckBookLimit(0, charNum);
-        if (volumeNum == 4 && charNum == 76) {
+        if (volumeNum == 4 && charNum == bookCharCount) {
             countOver = 1;
         }
 
@@ -2726,9 +2669,7 @@ void BOOK::Disp03()
         else {
             msg[scrollInfo.pageIndexNum * 2 + 1]->SetColor(7);
         }
-        itoa(s0, charNum);
-
-        strcat(s0, "/76");
+        sprintf(s0, "%d/%d", charNum, bookCharCount);
         SetKanjiType(msg[scrollInfo.pageIndexNum * 2 + 1], 1);
 
         strcpy(s1, (char*)s0);
@@ -2756,7 +2697,7 @@ void BOOK::Disp03()
 
         if (countOver) {
             if (volumeNum == 4) {
-                if (CharComplete(charData) == 999999999) {
+                if (CharComplete({ charData, bookCharCount }) == 999999999) {
                     checkValue[2] = 999999999;
                 }
             }
@@ -2770,7 +2711,7 @@ void BOOK::Disp03()
         checkValue[1] = CheckBookLimit(1, tradeNum);
         if (!countOver) {
             if (volumeNum == 4) {
-                if (TradeComplete(charData) == 999999999) {
+                if (TradeComplete({ charData, bookCharCount }) == 999999999) {
                     checkValue[3] = 999999999;
                     countOver = 1;
                 }
@@ -2894,36 +2835,14 @@ void BOOK::Disp03()
     }
 }
 
-static inline int CountEnemy(ENEMYINFO* data)
+static inline int CountEnemy(std::span<ENEMYINFO> data)
 {
-    int i;
-    int n;
-
-    n = 0;
-    for (i = 0; i < 303; i++) {
-        if (data->killCnt) {
-            n++;
-        }
-
-        data++;
-    }
-
-    return n;
+    return std::count_if(data.begin(), data.end(), [](const ENEMYINFO& e) { return e.killCnt != 0; });
 }
 
-static inline int EnemyComplete(ENEMYINFO* data)
+static inline int EnemyComplete(std::span<ENEMYINFO> data)
 {
-    int i;
-
-    for (i = 0; i < 303; i++) {
-        if (!data->killCnt) {
-            return 0;
-        }
-
-        data++;
-    }
-
-    return 999999999;
+    return std::all_of(data.begin(), data.end(), [](const ENEMYINFO& e) { return e.killCnt != 0; }) ? 999999999 : 0;
 }
 
 ccMsgData BookHelp40 = { 0x100, 0 };
@@ -3018,7 +2937,7 @@ void BOOK::Disp04()
             msg[0]->SetColor(18);
         }
 
-        sprintf(s0, "%s       %4d/%d", bookEnemyList, enemyNum, 303);
+        sprintf(s0, "%s       %4d/%d", bookEnemyList, enemyNum, int(std::ssize(enemyData)));
         strcpy(s1, (char*)s0);
         SetKanjiType(msg[0], 1);
         msg[0]->Disp(s1);

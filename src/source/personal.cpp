@@ -38,6 +38,7 @@
 
 #include <algorithm>
 #include <iterator>
+#include "source/skilltbl.h"
 
 namespace {
 
@@ -5784,7 +5785,7 @@ int ccAI::UseSkill(int sid, ccChar* target)
         return -1;
     }
 
-    if (sid < 0 || sid >= 304) {
+    if (sid < 0 || sid >= ccGetSkillCount()) {
         return 0;
     }
 
