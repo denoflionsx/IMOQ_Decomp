@@ -9,7 +9,9 @@ usage:
   tools/pcsx2_test.py [--pcsx2 PATH] [--test desktop|saveext] [--keep]
 
 PCSX2 must have PINE enabled (Settings > Advanced > PINE, slot 28011) and a formatted memory card in
-port 1 for the saveext test. --pcsx2 defaults to $PCSX2_EXE.
+port 1 for the saveext test. --pcsx2 defaults to $PCSX2_EXE. The runner refuses to start while another
+emulator serves PINE on that port, and closes only the PCSX2 process it started. Tests that save
+write only a slot holding an earlier test save (player name "IMOQ TEST") or an empty slot.
 
 Under WSL the PINE socket on Windows' 127.0.0.1 is not reachable from Linux, so the Linux side
 resolves symbols and launches the emulator, then re-runs this file with Windows python.exe for the
@@ -34,7 +36,7 @@ PINE_PORT = 28011
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'command', 'arg', 'result', 'seq')
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
 CMD_SAVE_EXT_CHECK = 3
@@ -45,6 +47,9 @@ CMD_GOTO_ROOM = 7
 CMD_CHECK_FLOOR = 8
 CMD_GIVE_ITEM = 9
 CMD_OPEN_MENU = 10
+CMD_LOG_OUT = 11
+CMD_SAVE_FORMAT_CHECK = 12
+CMD_SAVE_RECOVERY_CHECK = 13
 SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'log in', 6: 'The World'}
 SAVE_EXT_ERRORS = {
     -1: 'no save directory on the memory card',
@@ -59,6 +64,17 @@ SAVE_EXT_ERRORS = {
     -10: 'extension table value lost',
     -11: 'key item count lost',
     -12: 'trade count lost',
+    -13: 'no free slot for the test save (every slot holds a player save)',
+    -14: 'event step past 126 lost',
+    -15: 'BBS read states of long threads collide',
+    -16: 'extension round trip failed',
+    -17: 'format 5 extension misread',
+    -18: 'extension from a newer build accepted',
+    -19: 'oversized extension accepted',
+    -20: 'failed save reported as success',
+    -21: 'previous save not recoverable after a failed save',
+    -22: 'unreadable extension loaded',
+    -23: 'failed load changed the game',
 }
 LOG_ALARMS = ('TLB Miss', 'truncated', 'Unhandled', 'ccHalt')
 
@@ -103,11 +119,38 @@ def screenshot(out):
     subprocess.run(['powershell.exe', '-NoProfile', '-Command', script], check=False)
 
 
+def powershell(script):
+    return subprocess.run(['powershell.exe', '-NoProfile', '-Command', script], capture_output=True, text=True)
+
+
+def ps_quote(text):
+    return "'" + text.replace("'", "''") + "'"
+
+
+def launch(exe, arguments):
+    """Start the emulator and return its Windows process ID, so only that process is closed later."""
+    arg_list = ','.join(ps_quote(a) for a in arguments)
+    result = powershell(f'(Start-Process -FilePath {ps_quote(winpath(exe))} -WorkingDirectory {ps_quote(winpath(exe.parent))} '
+                        f'-ArgumentList @({arg_list}) -PassThru).Id')
+    try:
+        return int(result.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        raise SystemExit(f'could not start {exe}: {result.stderr.strip()}')
+
+
+def close(pid, grace=10):
+    """Ask the emulator started by this run to close; force-stop only that process if it does not."""
+    powershell(f'$p = Get-Process -Id {pid} -ErrorAction SilentlyContinue; if ($p) {{ [void]$p.CloseMainWindow(); '
+               f'if (-not $p.WaitForExit({grace * 1000})) {{ Stop-Process -Id {pid} -Force }} }}')
+
+
 def linux_main(args):
     exe = args.pcsx2 or os.environ.get('PCSX2_EXE')
     if not exe:
         raise SystemExit('set --pcsx2 or PCSX2_EXE to pcsx2-qt.exe')
     exe = Path(exe)
+    if args.load:
+        load_target(args.load)
     syms = elf_symbols()
     hook = syms.get('ccTestHook')
     pad = syms.get('ccPadInject')
@@ -115,16 +158,17 @@ def linux_main(args):
         raise SystemExit('ccTestHook not in the ELF; rebuild')
     entry, word = elf_entry_word()
 
-    subprocess.run(['taskkill.exe', '/IM', exe.name, '/F'], capture_output=True)
-    time.sleep(1)
-    LOG.unlink(missing_ok=True)
-    subprocess.Popen([str(exe), '-batch', '-fastboot', '-nofullscreen', '-logfile', winpath(LOG), '--', winpath(ISO)],
-                     cwd=exe.parent, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                     start_new_session=True)
-
     py = shutil.which('python.exe')
     if not py:
         raise SystemExit('python.exe (Windows Python) not found on PATH')
+    # The driver talks to whichever emulator holds the PINE port; never borrow someone else's session
+    probe = subprocess.run([py, winpath(Path(__file__).resolve()), '--pine-probe'], capture_output=True, text=True)
+    if probe.returncode == 0:
+        raise SystemExit(f'Another emulator is already serving PINE on port {PINE_PORT}; close it before running tests')
+    LOG.unlink(missing_ok=True)
+    pid = launch(exe, ['-batch', '-fastboot', '-nofullscreen', '-logfile', winpath(LOG), '--', winpath(ISO)])
+    print(f'  PCSX2 started (pid {pid})', flush=True)
+
     cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--pad', hex(pad), '--entry', hex(entry), '--entry-word', hex(word),
            '--test', args.test, '--timeout', str(args.timeout), '--words', args.words] + (['--load', args.load] if args.load else [])
     rc = subprocess.run(cmd).returncode
@@ -137,23 +181,32 @@ def linux_main(args):
     if alarms:
         rc = rc or 1
     if not args.keep:
-        subprocess.run(['taskkill.exe', '/IM', exe.name, '/F'], capture_output=True)
+        close(pid)
     print('PASS' if rc == 0 else 'FAIL')
     return rc
 
 
 # ---------------------------------------------------------------- PINE side (Windows python)
 
+def recv_exact(sock, n):
+    """Read exactly n bytes; a closed connection raises so callers' timeouts apply."""
+    data = b''
+    while len(data) < n:
+        chunk = sock.recv(n - len(data))
+        if not chunk:
+            raise ConnectionError('PINE connection closed mid-response')
+        data += chunk
+    return data
+
+
 def pine(op, payload=b''):
     with socket.create_connection(('127.0.0.1', PINE_PORT), timeout=5) as s:
         msg = struct.pack('<B', op) + payload
         s.sendall(struct.pack('<I', len(msg) + 4) + msg)
-        hdr = b''
-        while len(hdr) < 4:
-            hdr += s.recv(4 - len(hdr))
-        body = b''
-        while len(body) < struct.unpack('<I', hdr)[0] - 4:
-            body += s.recv(4096)
+        size = struct.unpack('<I', recv_exact(s, 4))[0]
+        if size < 5:
+            raise ConnectionError(f'PINE reply too short ({size} bytes)')
+        body = recv_exact(s, size - 4)
     if body[0] != 0:
         raise OSError(f'PINE error {body[0]}')
     return body[1:]
@@ -207,6 +260,17 @@ def wait(desc, cond, timeout, hook=None):
     return False
 
 
+def load_target(spec):
+    """Parse --load VOL:SLOT (volume 1-4, slot 1-12) into (volume, slot)."""
+    try:
+        vol, slot = (int(x) for x in spec.split(':'))
+    except ValueError:
+        raise SystemExit(f'--load {spec}: expected VOL:SLOT')
+    if not 1 <= vol <= 4 or not 1 <= slot <= 12:
+        raise SystemExit(f'--load {spec}: volume must be 1-4 and slot 1-12')
+    return vol, slot
+
+
 def pine_main(args):
     hook = Hook(int(args.hook, 16))
     entry, word = int(args.entry, 16), int(args.entry_word, 16)
@@ -220,7 +284,7 @@ def pine_main(args):
     def arm():
         hook['magic'] = MAGIC
         if args.load:
-            vol, slot = (int(x) for x in args.load.split(':'))
+            vol, slot = load_target(args.load)
             hook['bootVolume'] = vol
             hook['bootSlot'] = slot - 1
             hook['boot'] = BOOT_LOAD_SLOT
@@ -268,7 +332,6 @@ def pine_main(args):
 
     if args.test == 'saveext':
         seq = hook['seq']
-        hook['arg'] = 11
         hook['command'] = CMD_SAVE_EXT_CHECK
         if not wait('save extension round trip', lambda: hook['seq'] != seq, 120):
             return 1
@@ -277,7 +340,17 @@ def pine_main(args):
             print(f'  save extension check failed: {SAVE_EXT_ERRORS.get(result, result)}')
             return 1
         print('  save extension check passed')
-    elif args.test in ('town', 'field', 'dungeon'):
+        for name, command in (('save format', CMD_SAVE_FORMAT_CHECK), ('save recovery', CMD_SAVE_RECOVERY_CHECK)):
+            seq = hook['seq']
+            hook['command'] = command
+            if not wait(f'{name} check', lambda: hook['seq'] != seq, 120):
+                return 1
+            result = hook['result']
+            if result != 1:
+                print(f'  {name} check failed: {SAVE_EXT_ERRORS.get(result, result)}')
+                return 1
+            print(f'  {name} check passed')
+    elif args.test in ('town', 'field', 'dungeon', 'relogin'):
         def run(command, arg=0):
             """Run a command that does not change the scene and return its result."""
             seq = hook['seq']
@@ -299,6 +372,25 @@ def pine_main(args):
         if in_world and not wait('town ready', lambda: hook['playerReady'] == 1, args.timeout, hook):
             return 1
         if args.test == 'town':
+            return 0
+        if args.test == 'relogin':
+            # Log out and back in several times; memory in use at the settled desktop must not grow
+            used = []
+            for login in range(4):
+                serial = hook['sceneSerial']
+                hook['command'] = CMD_LOG_OUT
+                if not wait('desktop', lambda: hook['sceneSerial'] != serial and hook['desktopIdle'] == 1, args.timeout, hook):
+                    return 1
+                frames = hook['frames']
+                wait('', lambda: hook['frames'] > frames + 120, 30, hook)
+                used.append(hook['heapUsed'])
+                print(f"  logout {login + 1}: GCMN release ran {hook['overlayReleases']} times, last freed {hook['overlayFreed']} bytes")
+                if login < 3 and not enter('town ready', CMD_ENTER_WORLD):
+                    return 1
+            print('  heap in use at the desktop after each logout:', ', '.join(str(u) for u in used))
+            if hook['overlayReleases'] < 4 or hook['overlayFreed'] <= 0:
+                print('  GCMN did not release its memory before being replaced')
+                return 1
             return 0
         w = [int(x) for x in args.words.split(',')]
         if not enter('field ready', CMD_WARP, w[0] | w[1] << 10 | w[2] << 20):
@@ -323,18 +415,26 @@ def pine_main(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pcsx2')
-    ap.add_argument('--test', choices=('desktop', 'saveext', 'town', 'field', 'dungeon', 'bbs'), default='desktop')
+    ap.add_argument('--test', choices=('desktop', 'saveext', 'town', 'field', 'dungeon', 'bbs', 'relogin'), default='desktop')
     ap.add_argument('--timeout', type=int, default=180)
     ap.add_argument('--load', metavar='VOL:SLOT', help='boot from a save instead of a new game; VOL 1-3 retail directories, 4 IMOQ; SLOT 1-12')
     ap.add_argument('--words', default='0,13,26', help='Chaos Gate word IDs for --test field')
     ap.add_argument('--keep', action='store_true', help='leave the emulator running')
     ap.add_argument('--shot', metavar='PNG', help='save a screenshot of the screen when the test ends')
     ap.add_argument('--pine', action='store_true', help=argparse.SUPPRESS)
+    ap.add_argument('--pine-probe', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--hook', help=argparse.SUPPRESS)
     ap.add_argument('--pad', help=argparse.SUPPRESS)
     ap.add_argument('--entry', help=argparse.SUPPRESS)
     ap.add_argument('--entry-word', help=argparse.SUPPRESS)
     args = ap.parse_args()
+    if args.pine_probe:
+        # Exit 0 when something answers PINE on this port
+        try:
+            pine(15)
+            sys.exit(0)
+        except OSError:
+            sys.exit(1)
     sys.exit(pine_main(args) if args.pine else linux_main(args))
 
 

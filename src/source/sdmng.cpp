@@ -34,13 +34,13 @@ short f_limitTbl[20] = {
 };
 
 // NUL-separated lines
-static_assert(imoq::kSaveRequiredKb == 701, "update the KB figure in the memory card messages");
+static_assert(imoq::kSaveRequiredKb == 719, "update the KB figure in the memory card messages");
 static const char* saveSysMsgNOCARD1 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
 static const char* saveSysMsgNOCARD2 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
 static const char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
 static const char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
 static const char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
-                                  "701KB is needed.\0\0\0";
+                                  "719KB is needed.\0\0\0";
 static const char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
 static const char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
 static const char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
@@ -88,9 +88,9 @@ static const char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved d
 static const char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
 static const char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
 static const char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
-static const char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 701KB is needed to\0save this game.\0Start the game anyway?\0";
+static const char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 719KB is needed to\0save this game.\0Start the game anyway?\0";
 static const char* saveSysMsgMEMFULL_Boot =
-    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 701KB\0is needed to save this game.\0Start the game anyway?\0";
+    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 719KB\0is needed to save this game.\0Start the game anyway?\0";
 
 // Indexed by message number
 static const char* saveSysMsg[64] = {
@@ -185,22 +185,78 @@ ccSaveSys::ccSaveSys()
     tscb = 0;
 }
 
-// The extension file is optional: a missing or malformed one loads as empty.
-static void LoadSaveExtension(int port, int fileNum)
+// One of a slot's two extension files, as read from the card
+struct SaveExtensionCopy {
+    int status = ccMcard::kExtMissing; // byte count, kExtMissing or kExtError
+    ccSaveExtension::ReadResult result = ccSaveExtension::ReadResult::Malformed;
+    ccSaveExtension ext;
+
+    bool Usable() const
+    {
+        return status >= 0 && result == ccSaveExtension::ReadResult::Ok;
+    }
+
+    bool BelongsTo(unsigned int base) const
+    {
+        return Usable() && ext.hasBaseSum && ext.baseSum == base;
+    }
+};
+
+static void ReadSaveExtensionCopies(int port, int fileNum, SaveExtensionCopy (&copies)[2])
 {
     imoq::Vector<unsigned char> buf(kSaveExtensionMaxBytes);
-    const int size = ccMc->ExtRead(port, fileNum, buf.data(), std::ssize(buf));
-    if (size <= 0 || !saveExt.Read(buf.data(), size)) {
-        saveExt.Clear();
+    for (int copy = 0; copy < std::ssize(copies); copy++) {
+        SaveExtensionCopy& c = copies[copy];
+        c.status = ccMc->ExtRead(port, fileNum, copy, buf.data(), std::ssize(buf));
+        if (c.status >= 0) {
+            c.result = c.ext.Read(buf.data(), c.status);
+        }
     }
-    ccSyncExtensionFromSave();
 }
 
-static bool WriteSaveExtension(int port, int fileNum)
+// Picks the extension for a base save with checksum `base`: the copy recorded for it, else a copy
+// from before format 6 (which did not record one). With no such copy, missing or stale files mean
+// the slot has no extension, but a file that exists and cannot be read fails the load so the
+// next save cannot overwrite it.
+static bool LoadSaveExtension(int port, int fileNum, unsigned int base, ccSaveExtension& out)
 {
-    imoq::Vector<unsigned char> buf(kSaveExtensionMaxBytes);
-    const int size = saveExt.Write(buf.data(), std::ssize(buf));
-    return size > 0 && ccMc->ExtWrite(port, fileNum, buf.data(), size) == 0;
+    SaveExtensionCopy copies[2];
+    ReadSaveExtensionCopies(port, fileNum, copies);
+    for (const SaveExtensionCopy& c : copies) {
+        if (c.BelongsTo(base)) {
+            out = c.ext;
+            return true;
+        }
+    }
+    for (const SaveExtensionCopy& c : copies) {
+        if (c.Usable() && !c.ext.hasBaseSum) {
+            out = c.ext;
+            return true;
+        }
+    }
+    for (const SaveExtensionCopy& c : copies) {
+        if (c.status == ccMcard::kExtError || (c.status >= 0 && !c.Usable())) {
+            return false;
+        }
+    }
+    out.Clear();
+    return true;
+}
+
+// The extension copy to overwrite: the one not holding the slot's current base save, keeping
+// any other existing file (an older or unreadable one) until the new save is complete.
+static int SaveExtensionTarget(int port, int fileNum, const ccSaveDataInfo& current)
+{
+    SaveExtensionCopy copies[2];
+    ReadSaveExtensionCopies(port, fileNum, copies);
+    const bool occupied = current.status == 1;
+    if (occupied && copies[1].BelongsTo(current.sum)) {
+        return 0;
+    }
+    if (occupied && copies[0].BelongsTo(current.sum)) {
+        return 1;
+    }
+    return copies[0].status == ccMcard::kExtMissing ? 0 : 1;
 }
 
 void ccSaveSys::InitInfo()
@@ -819,24 +875,28 @@ int ccSaveSys::ReadSlot(int vol)
     int ret = 0x203F;
     unsigned short sum0;
     const bool unified = vol == imoq::kUnifiedSaveVolume;
+    if (fileNum < 0 || fileNum >= imoq::kSaveSlotCount || vol < 1 || vol > imoq::kUnifiedSaveVolume) {
+        return 0x2018;
+    }
     ccSaveData* sd = static_cast<ccSaveData*>(ccMalloc(SAVE_SLOT_BYTES));
-    if (ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, vol) == 5) {
+    if (ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, vol) != ccMcard::kDataReadOk) {
         ret = 0x2018;
     }
     else {
         SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
         if ((unified ? GetInfo(fileNum) : GetInfoPrev(fileNum))->sum == sum0) {
-            *saveData = *sd;
-            *saveDataEx = *reinterpret_cast<ccSaveDataEx*>(sd + 1);
-            if (unified) {
-                LoadSaveExtension(port, fileNum);
+            // Previous-volume saves have no extension; nothing is committed unless both parts load
+            ccSaveExtension loaded;
+            if (unified && !LoadSaveExtension(port, fileNum, sum0, loaded)) {
+                ret = 0x2018;
             }
             else {
-                // Previous-volume saves have no extension file
-                saveExt.Clear();
+                *saveData = *sd;
+                *saveDataEx = *reinterpret_cast<ccSaveDataEx*>(sd + 1);
+                saveExt = loaded;
                 ccSyncExtensionFromSave();
+                ret = 0x1017;
             }
-            ret = 0x1017;
         }
     }
     ccFree(sd);
@@ -844,7 +904,9 @@ int ccSaveSys::ReadSlot(int vol)
 }
 
 // Writes saveData, saveDataEx and the save extension to slot fileNum on port, updating the slot
-// info file. Returns the result code (0x101C on success, 0x201D write error).
+// info file. Returns the result code (0x101C on success, 0x201D write error). The extension is
+// serialized and written first, to the copy not used by the slot's current save, so a failure at
+// any step leaves the previous base save and its extension in place.
 int ccSaveSys::WriteSlot()
 {
     unsigned short sum0;
@@ -855,7 +917,15 @@ int ccSaveSys::WriteSlot()
 
     SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
 
+    imoq::Vector<unsigned char> ext(kSaveExtensionMaxBytes);
+    const int extSize = saveExt.Write(ext.data(), std::ssize(ext), sum0);
+    if (extSize < 0 || ccMc->ExtWrite(port, fileNum, SaveExtensionTarget(port, fileNum, *GetInfo(fileNum)), ext.data(), extSize) != 0) {
+        ccFree(sd);
+        return 0x201D;
+    }
+
     ccSaveDataInfo* slot = GetInfo(fileNum);
+    const ccSaveDataInfo previous = *slot;
     slot->status = 1;
     slot->level = saveData->GetSpcParam(0)->base.level;
     imoq::CopyText(slot->name, saveData->GetSpcParam(0)->base.name);
@@ -864,10 +934,14 @@ int ccSaveSys::WriteSlot()
     slot->parodyFlag = saveData->parodyFlag;
     slot->sum = sum0;
 
+    // Base data before the slot table: if the data write fails the table still describes the
+    // previous save (unlike the retail order, which wrote the table first)
     int ret = 0x201D;
-    if (ccMc->SaveSys(port, 0, info, sizeof(info)) != 6 && ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) != 6
-        && WriteSaveExtension(port, fileNum)) {
+    if (ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) != 6 && ccMc->SaveSys(port, 0, info, sizeof(info)) != 6) {
         ret = 0x101C;
+    }
+    else {
+        *slot = previous; // the slot keeps its earlier save, which its extension copy still matches
     }
     ccFree(sd);
     return ret;
@@ -2561,8 +2635,8 @@ void ccSaveData::CheckWriteBbs(int& t, int& m)
     if (this == saveData) {
         for (const ccSaveExtension::TableValue& v : saveExt.tableValues) {
             if (v.table == static_cast<int>(SaveTable::Bbs) && v.value == 7) {
-                t = v.id >> 12;
-                m = v.id & 0xFFF;
+                t = v.id;
+                m = v.sub;
                 return;
             }
         }

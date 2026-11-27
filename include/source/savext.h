@@ -10,9 +10,11 @@
 
 class ccSaveData;
 
-// Save data that does not fit the retail ccSaveData layout. It lives in a separate memory card
-// file per slot (dhextNN), so retail-layout saves load with an empty extension and older builds
-// simply ignore the file.
+// Save data that does not fit the retail ccSaveData layout. It lives in separate memory card files
+// next to each slot (dhextNN and dhextNNb, written alternately), so retail-layout saves load with
+// an empty extension and older builds simply ignore the files. Each file records the checksum of
+// the base save it belongs to; loading picks the copy matching the slot, so a save that fails part
+// way leaves the previous base save and extension together.
 class ccSaveExtension {
 public:
     // Bit n is keyword ID imoq::kKeywordCount + n.
@@ -21,7 +23,7 @@ public:
     // Event flag bits past the retail 64-bit word, per event: bit n of `bits` is flag 64 + n.
     struct EventSteps {
         int grp;
-        unsigned int bits[2];
+        imoq::Vector<unsigned int> bits;
     };
     imoq::Vector<EventSteps> eventSteps;
 
@@ -49,7 +51,8 @@ public:
     // Values for IDs past the other fixed retail tables (see SaveTable), sparse
     struct TableValue {
         int table;
-        int id; // index past the retail table (BBS: thread << 12 | post)
+        int id;  // index past the retail table (BBS: thread)
+        int sub; // second coordinate (BBS: post), otherwise 0
         int value;
     };
     imoq::Vector<TableValue> tableValues;
@@ -58,12 +61,23 @@ public:
     // kRetailEventStatus + n.
     imoq::Vector<signed char> eventStatus;
 
+    // Checksum of the base save this extension belongs to (hasBaseSum is false for files written
+    // before format 6, which did not record it).
+    unsigned int baseSum = 0;
+    bool hasBaseSum = false;
+
+    enum class ReadResult {
+        Ok,
+        Malformed,   // truncated, bad magic or bad section counts
+        Unsupported, // written by a newer build
+    };
+
     void Clear();
-    // Serialized form, appended to the save as a separate file. Returns the byte count written,
-    // or -1 when `capacity` is too small.
-    int Write(unsigned char* out, int capacity) const;
-    // Returns false (and clears) when the data is missing or malformed.
-    bool Read(const unsigned char* in, int size);
+    // Serialized form for one extension file, tied to the base save with checksum `base`. Returns
+    // the byte count written, or -1 when `capacity` is too small.
+    int Write(unsigned char* out, int capacity, unsigned int base) const;
+    // Clears the extension unless the result is Ok.
+    ReadResult Read(const unsigned char* in, int size);
 };
 
 // Largest serialized extension the memory card code reads back.
@@ -76,7 +90,7 @@ bool ccKeywordKnown(int id);
 void ccLearnKeyword(int id);
 
 // Event flags by bit index. Bits 0-63 are the retail flag word (62 and 63 are the
-// complete/locked status bits); bits from 64 up are stored in the extension.
+// complete/locked status bits); bits from 64 up, any number of them, are stored in the extension.
 bool ccCheckEventBit(int grp, int bit);
 void ccSetEventBit(int grp, int bit, bool on);
 
@@ -97,8 +111,8 @@ enum class SaveTable : int {
 };
 
 // Value of an overflow ID (0 when never set). Callers handle the retail range themselves.
-int ccSaveTableValue(SaveTable table, int id);
-void ccSetSaveTableValue(SaveTable table, int id, int value);
+int ccSaveTableValue(SaveTable table, int id, int sub = 0);
+void ccSetSaveTableValue(SaveTable table, int id, int value, int sub = 0);
 
 // Event status counters for any ID.
 int ccEventStatus(int id);

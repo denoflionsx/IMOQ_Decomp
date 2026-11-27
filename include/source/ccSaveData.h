@@ -562,7 +562,7 @@ inline int ccBbsState(ccSaveData* sd, int th, int msg)
     if (RetailBbsPost(th, msg)) {
         return sd->bbsList[th][msg];
     }
-    return sd == saveData && th >= 0 && msg >= 0 ? ccSaveTableValue(SaveTable::Bbs, th << 12 | msg) : 0;
+    return sd == saveData && th >= 0 && msg >= 0 ? ccSaveTableValue(SaveTable::Bbs, th, msg) : 0;
 }
 
 inline void ccSetBbsState(ccSaveData* sd, int th, int msg, int value)
@@ -571,7 +571,7 @@ inline void ccSetBbsState(ccSaveData* sd, int th, int msg, int value)
         sd->bbsList[th][msg] = value;
     }
     else if (sd == saveData && th >= 0 && msg >= 0) {
-        ccSetSaveTableValue(SaveTable::Bbs, th << 12 | msg, value);
+        ccSetSaveTableValue(SaveTable::Bbs, th, value, msg);
     }
 }
 
