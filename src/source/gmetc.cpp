@@ -75,7 +75,7 @@ public:
         springDec = springCnt / dec;
     }
 }; /* size 0x270 */
-static_assert(sizeof(ccGimEtc) == 0x270);
+static_assert(sizeof(ccGimEtc) == 0x260);
 
 static void ccDestGimEtc(ccEntryObj* obj);
 

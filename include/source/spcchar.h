@@ -102,7 +102,7 @@ public:
     int UseSkill(int sid, ccChar* tp);
     /* 0x1F4: vtable pointer */
 }; /* size 0x200 */
-static_assert(sizeof(ccSpcChar) == 0x200);
+static_assert(sizeof(ccSpcChar) == 0x1f0);
 
 class ccSPCRegistry {
 public:

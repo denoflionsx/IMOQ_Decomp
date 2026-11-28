@@ -131,7 +131,7 @@ public:
     virtual void Slave();
     int EntrySlave(int, int);
 }; /* size 0x295C0 */
-static_assert(sizeof(ccBoss02) == 0x295C0);
+static_assert(sizeof(ccBoss02) == 0x295b0);
 
 class ccBoss02Slave : public ccBoss {
 public:

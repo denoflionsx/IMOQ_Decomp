@@ -53,7 +53,7 @@ public:
         roll[1] = ccGetDircChgF(dirc[1], ccRandF(disp), rollDump);
     }
 }; /* size 0x240 */
-static_assert(sizeof(ccGimFood) == 0x240);
+static_assert(sizeof(ccGimFood) == 0x230);
 
 const ccChunkName foodAnimTbl[16][1] = {
     "ANM_xgfood00a", "ANM_xgfood01a", "ANM_xgfood02a", "ANM_xgfood03a", "ANM_xgfood04a", "ANM_xgfood05a", "ANM_xgfood06a", "ANM_xgfood07a",

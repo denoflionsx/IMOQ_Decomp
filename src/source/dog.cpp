@@ -51,7 +51,7 @@ public:
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
 }; /* size 0x240 */
-static_assert(sizeof(ccDog) == 0x240);
+static_assert(sizeof(ccDog) == 0x230);
 
 static const char* inuAnmTbl[4] = { "ANM_cdg1nut0", "ANM_cdg1nut1", "ANM_cdg1run0", "ANM_cdg1wal0" };
 

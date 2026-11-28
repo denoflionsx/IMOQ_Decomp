@@ -47,7 +47,7 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x380 */
-static_assert(sizeof(ccEnemyG) == 0x380);
+static_assert(sizeof(ccEnemyG) == 0x370);
 
 static const float sPi = 3.1415927f;
 

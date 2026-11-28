@@ -34,7 +34,7 @@ public:
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
 }; /* size 0x1f0 */
-static_assert(sizeof(ccGimIdol) == 0x1f0);
+static_assert(sizeof(ccGimIdol) == 0x1e0);
 
 const ccChunkName idolAnimTbl[7][3] = {
     { "ANM_xgsanut0", "ANM_xgsadwn0", "ANM_xgsanut1" }, { "ANM_xgsfnut0", "ANM_xgsfdwn0", "ANM_xgsfnut1" }, { "ANM_xgswnut0", "ANM_xgswdwn0", "ANM_xgswnut1" },

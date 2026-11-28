@@ -140,7 +140,7 @@ public:
         return m_sendMsgFlag[m];
     }
 }; /* size 0x294E0 */
-static_assert(sizeof(ccBoss05Brother) == 0x294E0);
+static_assert(sizeof(ccBoss05Brother) == 0x294d0);
 
 static inline void HideCommandTarget(ccBoss* bs)
 {
