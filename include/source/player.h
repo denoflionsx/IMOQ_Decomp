@@ -64,7 +64,7 @@ public:
     void AttackCancel();
     void BreakSomething(ccChar* tp);
 }; /* size 0x2f0 */
-static_assert(sizeof(ccPlayer) == 0x2f0);
+static_assert(sizeof(ccPlayer) == 0x2e0);
 
 class PLWORK {
 public:

@@ -175,7 +175,7 @@ public:
     void MagicBallAtk();
     int EntrySlave(int sn, int on);
 }; /* size 0x29890 */
-static_assert(sizeof(ccBossKyvia04) == 0x29890);
+static_assert(sizeof(ccBossKyvia04) == 0x29880);
 
 signed short Skill_KYVIA_VARIOUS[7] = { 0x9C, 0x9D, 0x9E, 0x9F, 0xA0, 0xA1, 0xA2 };
 

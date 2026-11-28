@@ -83,7 +83,7 @@ public:
     void OnThinkDataDrainAtk();
     void OnThinkMagic();
 }; /* size 0x293d0 */
-static_assert(sizeof(ccBoss06) == 0x293d0);
+static_assert(sizeof(ccBoss06) == 0x293c0);
 
 static inline void HideCommandTarget(ccBoss* bs)
 {

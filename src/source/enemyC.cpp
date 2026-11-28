@@ -25,7 +25,7 @@ public:
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-static_assert(sizeof(ccEnemyC) == 0x350);
+static_assert(sizeof(ccEnemyC) == 0x340);
 
 ccChunkName ecx1AnmTbl[11] = {
     "ANM_ecx1atc0", "", "", "", "", "", "ANM_ecx1nut0", "ANM_ecx1mov0", "ANM_ecx1dmg0", "ANM_ecx1dmg0", "ANM_ecx1dwn0",

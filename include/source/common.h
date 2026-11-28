@@ -216,7 +216,12 @@ public:
     /* 0xD4 */ ccAnm* anm;
 
     ccChar();
-    ~ccChar();
+    // Virtual so every character class keeps its ccChar part at offset 0, as the retail compiler
+    // laid them out: characters travel through void* and spointer (AI messages, thread and entry
+    // params) and are cast back to ccChar or a derived class with no pointer adjustment. With a
+    // non-polymorphic base, GCC put the derived classes' vtable pointer first and the ccChar part
+    // 16 bytes in, so those round trips read the wrong fields.
+    virtual ~ccChar();
     ccCharBaseParam* GetBaseParam()
     {
         return base;

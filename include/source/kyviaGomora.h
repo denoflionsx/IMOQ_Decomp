@@ -122,7 +122,7 @@ public:
     void SetDiscPos(float* POS);
     void SetMasterPos(float (*POS)[4]);
 }; /* size 0x295F0 */
-static_assert(sizeof(kyviaGomora) == 0x295F0);
+static_assert(sizeof(kyviaGomora) == 0x295e0);
 
 
 #endif

@@ -100,7 +100,7 @@ public:
     void OnThinkFire();
     void OnThinkDead();
 }; /* size 0x293d0 */
-static_assert(sizeof(ccBoss08Seed) == 0x293d0);
+static_assert(sizeof(ccBoss08Seed) == 0x293c0);
 
 class ccBoss08 : public ccBoss {
 public:

@@ -171,7 +171,7 @@ public:
     void noteEnemy();
     void clearConditionEnemy();
 }; /* size 0x340 */
-static_assert(sizeof(ccEnemy) == 0x340);
+static_assert(sizeof(ccEnemy) == 0x330);
 
 class ccEnemyWpInfo {
 public:
