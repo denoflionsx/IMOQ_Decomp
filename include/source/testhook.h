@@ -41,7 +41,7 @@ enum class TestCommand : int {
     ChaosGate = 22, // in a town: enter words w0 | w1 << 10 | w2 << 20; 1 transferring, 0 refused (by an event or a protect)
     EventPoint = 23, // in an event dungeon: result floor << 16 | room of event point arg, or -1
     Descend = 24, // in a dungeon: take the stairs from this floor's down-stair room to the next floor
-    Attack = 25, // normal attack on the nearest living enemy (the debug build reaches it from anywhere)
+    Attack = 25, // normal attack on the nearest living enemy (the debug build reaches it from anywhere); 2 still attacking, 0 none
     ChangeServer = 26, // Chaos Gate "Other Servers": go to town arg's server; result 0 if not unlocked
     // Story scenes open tutorial menus (party, Chaos Gate, skill, target, chat, item box) that take free cursor
     // input; this finishes the open one as the player would: Orca joins (party tutorial) and the
