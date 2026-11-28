@@ -402,6 +402,30 @@ void RoomArrival(DUNGEON* dungeon, int floor, int room, float* out)
     out[2] = centre[2];
 }
 
+// Moves the player to target within the loaded area as walking does (ccPlayer::MapLoopAdjustPos):
+// the world centre moves with the player, since terrain streaming and the freezing of distant
+// objects follow it. The offset is taken in player space, so a wrapping field takes the short way.
+void MovePlayer(float* target)
+{
+    sceVu0FVECTOR offset;
+    ccTransPosW2P(offset, target);
+    worldman->AddCenter(offset[0], offset[1]);
+    plw.pw->pos[0] += offset[0];
+    plw.pw->pos[1] += offset[1];
+    plw.pw->W2MPos(plw.pw->pos, plw.pw->pos);
+    // posP is the player's position in player space, which is centred on the player: always zero
+    // for the player itself (the player's update moves pos by it each frame)
+    ZERO_VECTOR(plw.pw->posP);
+}
+
+// Squared distance from the player in player space (the short way round a wrapping field)
+float DistanceSq(float* pos)
+{
+    sceVu0FVECTOR offset;
+    ccTransPosW2P(offset, pos);
+    return offset[0] * offset[0] + offset[1] * offset[1];
+}
+
 // A magic portal not yet opened: the enemy kind (type 0) or the item kind (gimmick 15)
 bool IsClosedPortal(const ccEntryObj* obj, bool gimmick)
 {
@@ -435,9 +459,7 @@ int GotoPortal()
             if (!IsClosedPortal(obj, gimmick) || (dungeon && obj->entParam.floor != dungeon->level)) {
                 continue;
             }
-            const float dx = obj->pos[0] - plw.pw->pos[0];
-            const float dy = obj->pos[1] - plw.pw->pos[1];
-            const float dist = dx * dx + dy * dy;
+            const float dist = DistanceSq(obj->pos);
             if (!best || dist < bestDist) {
                 best = obj;
                 bestDist = dist;
@@ -459,11 +481,10 @@ int GotoPortal()
         game->ChangeScene(-2, -2, -2, -2, -2, best->entParam.block);
         return 2;
     }
-    sceVu0CopyVector(plw.pw->pos, best->pos);
-    plw.pw->pos[0] += kBeside;
-    // posP is the player's position in player space, which is centred on the player: always zero
-    // for the player itself (the player's update moves pos by it each frame)
-    ZERO_VECTOR(plw.pw->posP);
+    sceVu0FVECTOR beside;
+    sceVu0CopyVector(beside, best->pos);
+    beside[0] += kBeside;
+    MovePlayer(beside);
     return kResultOk;
 }
 
@@ -590,9 +611,7 @@ int GotoMarker(int num)
     if (game->GetStatus() != 5 || !plw.pw || !ccEventMarkerPos(num, pos)) {
         return 0;
     }
-    plw.pw->pos[0] = pos[0];
-    plw.pw->pos[1] = pos[1];
-    ZERO_VECTOR(plw.pw->posP);
+    MovePlayer(pos);
     return kResultOk;
 }
 
