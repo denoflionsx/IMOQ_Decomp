@@ -40,7 +40,7 @@ PINE_PORT = 28011
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'playStreams', 'bootVoice', 'trackAllocs', 'allocCycle', 'allocOverflow',
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'playStreams', 'bootVoice', 'cardPort', 'trackAllocs', 'allocCycle', 'allocOverflow',
                *[f'censusCaller{i}' for i in range(8)], *[f'censusCount{i}' for i in range(8)], *[f'censusBytes{i}' for i in range(8)], 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
@@ -55,6 +55,10 @@ CMD_OPEN_MENU = 10
 CMD_LOG_OUT = 11
 CMD_SAVE_FORMAT_CHECK = 12
 CMD_ALLOC_CENSUS = 14
+CMD_DATA_DRAIN = 15
+CMD_GOTO_PORTAL = 16
+MENU_IDLE = (0xFFFFFFFF, 92)  # no menu (-1, read unsigned), or kMenuIdle
+MENU_DATA_DRAIN = 66
 SCENES = {2: 'demo', 3: 'desktop', 4: 'top page', 5: 'log in', 6: 'The World'}
 SAVE_EXT_ERRORS = {
     -1: 'no save directory on the memory card',
@@ -235,7 +239,7 @@ def linux_main(args):
 
     cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--pad', hex(pad), '--entry', hex(entry), '--entry-word', hex(word),
            '--test', args.test, '--timeout', str(args.timeout), '--words', args.words, '--cycles', str(args.cycles)] + (['--load', args.load] if args.load else [])
-    cmd += (['--play-streams'] if args.play_streams else []) + (['--voice', args.voice] if args.voice else [])
+    cmd += (['--play-streams'] if args.play_streams else []) + (['--voice', args.voice] if args.voice else []) + ['--port', str(args.port)]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
     for line in proc.stdout:
         if line.startswith('ALLOC '):
@@ -359,6 +363,7 @@ def pine_main(args):
         hook['magic'] = MAGIC
         hook['playStreams'] = int(args.play_streams)
         hook['bootVoice'] = {'ja': 1, 'en': 2}.get(args.voice, 0)
+        hook['cardPort'] = args.port - 1
         if args.load:
             vol, slot = load_target(args.load)
             hook['bootVolume'] = vol
@@ -429,7 +434,7 @@ def pine_main(args):
                 print(f'  {name} check failed: {SAVE_EXT_ERRORS.get(result, result)}')
                 return 1
             print(f'  {name} check passed')
-    elif args.test in ('town', 'field', 'dungeon', 'relogin'):
+    elif args.test in ('town', 'field', 'dungeon', 'portal', 'drain', 'relogin'):
         def run(command, arg=0):
             """Run a command that does not change the scene and return its result."""
             seq = hook['seq']
@@ -496,6 +501,39 @@ def pine_main(args):
         w = [int(x) for x in args.words.split(',')]
         if not enter('field ready', CMD_WARP, w[0] | w[1] << 10 | w[2] << 20):
             return 1
+        if args.test == 'portal':
+            # Stand beside the nearest magic portal so it opens (enemies or an item)
+            if run(CMD_GOTO_PORTAL) != 1:
+                print('  no magic portal in this area')
+                return 1
+        if args.test == 'drain':
+            # Visit the field's magic portals until an enemy with its protect broken (the debug
+            # build breaks them) is in reach, then Data Drain it and check the game comes back
+            started = False
+            for portal in range(8):
+                if run(CMD_GOTO_PORTAL) != 1:
+                    break
+                deadline = time.time() + 6
+                while time.time() < deadline and not started:
+                    started = hook['playerReady'] == 1 and run(CMD_DATA_DRAIN) == 1
+                    time.sleep(0.25)
+                if started:
+                    print(f'  Data Drain started at portal {portal + 1}')
+                    break
+            if not started:
+                print('  no enemy with a broken protect found')
+                return 1
+            if not wait('drain menu open', lambda: hook['menuId'] == MENU_DATA_DRAIN, 10, hook):
+                return 1
+            last = [hook['frames'], time.time()]
+
+            def back_or_stalled():
+                if hook['frames'] != last[0]:
+                    last[:] = [hook['frames'], time.time()]
+                return hook['playerReady'] == 1 and hook['menuId'] in MENU_IDLE or time.time() - last[1] > 5
+            if not wait('drain finished', back_or_stalled, 120, hook) or hook['playerReady'] != 1:
+                print(f"  stuck: frames {hook['frames']}{' (stopped)' if time.time() - last[1] > 5 else ''}, menu {hook['menuId']} select {hook['menuSelect']}, scene {SCENES.get(hook['scene'], hook['scene'])}")
+                return 1
         if args.test == 'dungeon':
             if not enter('dungeon ready', CMD_ENTER_DUNGEON):
                 return 1
@@ -516,7 +554,7 @@ def pine_main(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pcsx2')
-    ap.add_argument('--test', choices=('desktop', 'saveext', 'town', 'field', 'dungeon', 'bbs', 'relogin'), default='desktop')
+    ap.add_argument('--test', choices=('desktop', 'saveext', 'town', 'field', 'dungeon', 'portal', 'drain', 'bbs', 'relogin'), default='desktop')
     ap.add_argument('--timeout', type=int, default=180)
     ap.add_argument('--load', metavar='VOL:SLOT', help='boot from a save instead of a new game; VOL 1-3 retail directories, 4 IMOQ; SLOT 1-12')
     ap.add_argument('--cycles', type=int, default=6, help='logouts for --test relogin')
@@ -524,6 +562,7 @@ def main():
     ap.add_argument('--keep', action='store_true', help='leave the emulator running')
     ap.add_argument('--play-streams', action='store_true', help='let cutscene streams play instead of skipping them')
     ap.add_argument('--voice', choices=('en', 'ja'), help='voice language for the boot (default: the save\'s)')
+    ap.add_argument('--port', type=int, choices=(1, 2), default=1, help='memory card slot for --load and test saves')
     ap.add_argument('--shot', metavar='PNG', help='save a screenshot of the screen when the test ends')
     ap.add_argument('--pine', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--pine-probe', action='store_true', help=argparse.SUPPRESS)
