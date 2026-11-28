@@ -826,12 +826,13 @@ namespace {
 constexpr int kVirusCoreCount = 26;
 constexpr int kMaxKeyItemQuantity = 99;
 
-// Debug mode: Kite carries as many of every Virus Core as the inventory holds
-void DebugFillVirusCores(ccSaveData* s)
+// Debug mode: Kite carries as many of every Virus Core as the inventory holds, and the most gold
+void DebugRefill(ccSaveData* s)
 {
     for (int id = 0; id < kVirusCoreCount; id++) {
         s->AddItem(0, 15, id, kMaxKeyItemQuantity);
     }
+    s->GetSpcParam(0)->base.gold = imoq::kMaxGold;
 }
 
 } // namespace
@@ -868,7 +869,7 @@ int ccSaveSys::ReadSlot(int vol)
             saveExt = loaded;
             ccSyncExtensionFromSave();
 #ifdef IMOQ_DEBUG_MODE
-            DebugFillVirusCores(saveData);
+            DebugRefill(saveData);
 #endif
             ret = 0x1017;
         }
@@ -1477,7 +1478,7 @@ void ccSaveData::NewGame(int f)
 
     SetSoundEnv();
 #ifdef IMOQ_DEBUG_MODE
-    DebugFillVirusCores(this);
+    DebugRefill(this);
 #endif
 }
 
@@ -1915,8 +1916,8 @@ void ccSaveData::SetSpcItemTown()
                         il = saveData->GetItemList(i) + vpn;
                         int pr;
                         pr = spc->base.gold + il->num * vp / 2;
-                        if (pr > 9999999) {
-                            pr = 9999999;
+                        if (pr > imoq::kMaxGold) {
+                            pr = imoq::kMaxGold;
                         }
                         spc->base.gold = pr;
                         saveData->DelItem(i, il->category, il->id, il->num);
