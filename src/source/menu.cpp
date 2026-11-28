@@ -22801,6 +22801,21 @@ void ccHackMenu::Draw()
 }
 
 // Returns the pressed button; confirm needs every count to match
+// Test hook (TestCommand::FillGateHack): fill each core slot to what the area needs, as the player
+// does with the D-pad, when the player holds enough of every core
+static void FillGateHack(ccHackMenu* hm)
+{
+    const EVENTAREA_INFO* info = worldman->GetEventAreaInfo();
+    for (int i = 0; i < std::ssize(hm->setNum); i++) {
+        if (saveData->GetItemNum(0, 15, info->protect[i * 2]) < info->protect[i * 2 + 1]) {
+            return;
+        }
+    }
+    for (int i = 0; i < std::ssize(hm->setNum); i++) {
+        hm->setNum[i] = info->protect[i * 2 + 1];
+    }
+}
+
 int ccHackMenu::Select()
 {
     int ret;
@@ -22991,6 +23006,9 @@ void ccMenuCtrl::GtHackMenu()
         menuStatus = 1;
         exceptionDisp = 1;
         for (;;) {
+            if (ccTestTakeGateHackFill()) {
+                FillGateHack(hm);
+            }
             d = hm->Select();
             if (d) {
                 break;

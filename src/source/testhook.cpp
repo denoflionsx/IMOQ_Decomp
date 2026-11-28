@@ -333,13 +333,37 @@ ccChar* pendingDrainTarget = 0;
 // kMenuDataDrain with the basic drain skill and the target holds still (affect 13). The skill menu
 // has the world asleep when it does this, so the affect waits until the drain menu has frozen it
 // (ApplyPendingDrain); applied earlier, the enemy would drain itself before the menu runs.
+// The player could act through the menus: no menu open or requested (a Data Drain included), none
+// banned. Moves and attacks wait for this, so they never cut into a drain or a scene.
+bool PlayerFree()
+{
+    return plw.pw && ccMenu && !ccMenu->forbid && ccMenu->openReqNum < 0 && (ccMenu->menu < 0 || ccMenu->menu == kMenuIdle);
+}
+
+// An entry (enemy or portal) whose room is not the current one: inactive, not to be targeted
+bool InactiveEntry(const ccChar* c)
+{
+    const auto inactiveIn = [c](ccEntryObj* obj, int num) {
+        for (int i = 0; i < num && obj; i++, obj = obj->next) {
+            if (static_cast<const ccChar*>(obj) == c) {
+                return !obj->objFlag;
+            }
+        }
+        return false;
+    };
+    return inactiveIn(g_entCtrl->enHead, g_entCtrl->enNum) || inactiveIn(g_entCtrl->mcHead, g_entCtrl->mcNum);
+}
+
 int StartDataDrain()
 {
     constexpr int kBasicDrainSkill = 2;
+    if (!PlayerFree()) {
+        return 0;
+    }
     ccChar* best = 0;
     float bestDist = 0.0f;
     for (ccChar* c = cmndEneRoot; c; c = c->cmndLink) {
-        if (c->condition.dead || !ProtectBroken(c)) {
+        if (c->condition.dead || !ProtectBroken(c) || InactiveEntry(c)) {
             continue;
         }
         const float dx = c->pos[0] - plw.pw->pos[0];
@@ -362,6 +386,19 @@ int StartDataDrain()
     ccMenu->mode = 0;
     ccMenu->firstTime = 1;
     return kResultOk;
+}
+
+// The room the player stands in, from the floor's layout cells as DUNGEON::GotoNextRoom reads them;
+// -1 off the layout
+int RoomUnderPlayer(DUNGEON* dungeon)
+{
+    const auto& map = dungeon->realmap[dungeon->level];
+    const int x = static_cast<int>(plw.pw->pos[0] / DUNGEON::kCellUnits);
+    const int y = static_cast<int>(plw.pw->pos[1] / DUNGEON::kCellUnits);
+    if (!map.Contains(x, y) || map[x][y].here >= dungeon->NoRoom()) {
+        return -1;
+    }
+    return map[x][y].here;
 }
 
 // The room loaded on the current floor. game->block does not always name it: the stairs leave it 0
@@ -452,54 +489,176 @@ bool IsClosedPortal(const ccEntryObj* obj)
     return obj->entParam.type == 0 && obj->objFlag && !obj->condition.dead;
 }
 
-// Swaps the loaded dungeon room for another on this floor, as GotoNextRoom does
+// Swaps the loaded dungeon room for another on this floor, as GotoNextRoom does (every room loaded
+// on the floor is unloaded first)
 void SwapRoom(DUNGEON* dungeon, int room)
 {
-    const int here = LoadedRoom(dungeon);
-    dungeon->room[dungeon->level][here]->HitDisable();
-    dungeon->DeleteRoom(dungeon->level, here);
+    for (int i = 0; i < dungeon->room.Height(); i++) {
+        if (dungeon->room[dungeon->level][i]) {
+            dungeon->room[dungeon->level][i]->HitDisable();
+            dungeon->DeleteRoom(dungeon->level, i);
+        }
+    }
     dungeon->SetRoom(dungeon->level, room);
 }
 
 // Moves the player beside the nearest magic portal not yet opened, close enough for it to open.
 // In a dungeon only this floor's portals count, and one in another room is reached by walking into
 // that room (a scene change: result 2). Result 0 when none is left.
-int GotoPortal()
+// GotoPortal's arg: which portals count
+constexpr int kFieldPortals = 0; // the field's or dungeon floor's own
+constexpr int kScenePortals = 2; // only those a scene brought
+constexpr int kPortalBusy = 3; // result while the player cannot act
+
+// Whether a portal counts for GotoPortal's arg; a scene's portal (entRoot 0) opens when the story
+// calls for it, so only on request
+bool PortalWanted(const ccEntryObj* obj, int which)
 {
-    constexpr float kBeside = 150.0f;
-    if (!g_entCtrl || !plw.pw) {
-        return 0;
-    }
-    DUNGEON* dungeon = game->GetArea() == 2 ? worldman->dungeon[game->GetDungeon()] : nullptr;
-    ccEntryObj* best = 0;
-    float bestDist = 0.0f;
-    const auto consider = [&](ccEntryObj* head, int num) {
-        ccEntryObj* obj = head;
+    const bool scene = obj->entParam.entRoot == 0;
+    return IsClosedPortal(obj) && (scene ? which != kFieldPortals : which != kScenePortals);
+}
+
+// Calls f(obj) for every portal entry on both lists
+template <typename F> void ForEachPortalEntry(F f)
+{
+    for (auto [obj, num] : { std::pair { g_entCtrl->mcHead, g_entCtrl->mcNum }, std::pair { g_entCtrl->gimHead, g_entCtrl->gimNum } }) {
         for (int i = 0; i < num && obj; i++, obj = obj->next) {
-            if (!IsClosedPortal(obj) || (dungeon && obj->entParam.floor != dungeon->level)) {
-                continue;
-            }
-            const float dist = DistanceSq(obj->pos);
-            if (!best || dist < bestDist) {
-                best = obj;
-                bestDist = dist;
-            }
+            f(obj);
+        }
+    }
+}
+
+// Rooms on the current floor joined by a door: the map's door cells, and each room's exits in the
+// floor's room data (a story dungeon's doors may warp to a room elsewhere on the floor)
+imoq::Vector<imoq::Vector<int> > FloorDoors(DUNGEON* dungeon)
+{
+    const int rooms = dungeon->NoRoom();
+    imoq::Vector<imoq::Vector<int> > doors(rooms);
+    const auto join = [&](int a, int b) {
+        if (a >= 0 && b >= 0 && a < rooms && b < rooms && a != b && std::find(doors[a].begin(), doors[a].end(), b) == doors[a].end()) {
+            doors[a].push_back(b);
+            doors[b].push_back(a);
         }
     };
-    consider(g_entCtrl->mcHead, g_entCtrl->mcNum);
-    consider(g_entCtrl->gimHead, g_entCtrl->gimNum);
-    if (!best) {
+    const auto& map = dungeon->realmap[dungeon->level];
+    for (int x = 0; x < map.Width(); x++) {
+        for (int y = 0; y < map.Height(); y++) {
+            join(map[x][y].here, map[x][y].next);
+        }
+    }
+    for (const ROOMDATA& room : dungeon->roomdata) {
+        if (room.floor != dungeon->level) {
+            continue;
+        }
+        const int exits[] = { room.next0, room.next1, room.next2, room.next3 };
+        for (int d = 0; d < std::ssize(exits); d++) {
+            if (room.dirc & (1 << d)) {
+                join(room.index, exits[d]);
+            }
+        }
+    }
+    return doors;
+}
+
+// Rooms on the current floor holding an event point: entering one starts its scene
+imoq::Vector<bool> EventRooms(DUNGEON* dungeon)
+{
+    imoq::Vector<bool> event(dungeon->NoRoom(), false);
+    for (int i = 0; i < std::ssize(eventMng->evPoint); i++) {
+        const ccEvPoint* p = eventMng->GetEvPoint(i);
+        if (p->evnum > 0 && p->floor == dungeon->level && p->block >= 0 && p->block < std::ssize(event)) {
+            event[p->block] = true;
+        }
+    }
+    return event;
+}
+
+// Dungeon portals in the order the rooms connect: a breadth-first walk from the loaded room through
+// doors, first without entering a room that starts an event (those come last). Walks one room
+// toward the nearest room with a wanted portal (result 2), or stands beside the portal when it is in
+// this room (1). 0 when none is left on the floor.
+int GotoDungeonPortal(DUNGEON* dungeon, int which)
+{
+    constexpr float kBeside = 150.0f;
+    const int here = RoomUnderPlayer(dungeon) >= 0 ? RoomUnderPlayer(dungeon) : LoadedRoom(dungeon);
+    if (here < 0) {
         return 0;
     }
-    if (dungeon && best->entParam.block != LoadedRoom(dungeon)) {
-        if (LoadedRoom(dungeon) < 0 || !RoomExists(dungeon, dungeon->level, best->entParam.block)) {
-            return 0;
+    const int rooms = dungeon->NoRoom();
+    imoq::Vector<bool> portalIn(rooms, false);
+    ForEachPortalEntry([&](ccEntryObj* obj) {
+        if (PortalWanted(obj, which) && obj->entParam.floor == dungeon->level && obj->entParam.block >= 0 && obj->entParam.block < rooms) {
+            portalIn[obj->entParam.block] = true;
         }
-        SwapRoom(dungeon, best->entParam.block);
-        sceVu0CopyVector(worldman->position, best->entParam.pos);
-        worldman->position[0] += kBeside;
-        game->ChangeScene(-2, -2, -2, -2, -2, best->entParam.block);
-        return 2;
+    });
+    const auto doors = FloorDoors(dungeon);
+    const auto event = EventRooms(dungeon);
+    for (const bool throughEvents : { false, true }) {
+        imoq::Vector<int> from(rooms, -1);
+        imoq::Vector<int> queue;
+        queue.push_back(here);
+        from[here] = here;
+        for (int q = 0; q < std::ssize(queue); q++) {
+            const int room = queue[q];
+            if (portalIn[room]) {
+                if (room == here) {
+                    ccEntryObj* best = 0;
+                    ForEachPortalEntry([&](ccEntryObj* obj) {
+                        if (!best && PortalWanted(obj, which) && obj->entParam.floor == dungeon->level && obj->entParam.block == here) {
+                            best = obj;
+                        }
+                    });
+                    sceVu0FVECTOR beside;
+                    sceVu0CopyVector(beside, best->pos);
+                    beside[0] += kBeside;
+                    MovePlayer(beside);
+                    return kResultOk;
+                }
+                int step = room;
+                while (from[step] != here) {
+                    step = from[step];
+                }
+                SwapRoom(dungeon, step);
+                sceVu0FVECTOR arrive;
+                RoomArrival(dungeon, dungeon->level, step, arrive);
+                sceVu0CopyVector(worldman->position, arrive);
+                game->ChangeScene(-2, -2, -2, -2, -2, step);
+                return 2;
+            }
+            for (const int next : doors[room]) {
+                if (from[next] < 0 && (throughEvents || !event[next])) {
+                    from[next] = room;
+                    queue.push_back(next);
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+int GotoPortal(int which)
+{
+    constexpr float kBeside = 150.0f;
+    if (!g_entCtrl) {
+        return 0;
+    }
+    if (!PlayerFree()) {
+        return kPortalBusy; // a message or menu is up: try again
+    }
+    if (game->GetArea() == 2) {
+        return GotoDungeonPortal(worldman->dungeon[game->GetDungeon()], which);
+    }
+    ccEntryObj* best = 0;
+    float bestDist = 0.0f;
+    ForEachPortalEntry([&](ccEntryObj* obj) {
+        const float dist = DistanceSq(obj->pos);
+        if (PortalWanted(obj, which) && (!best || dist < bestDist)) {
+            best = obj;
+            bestDist = dist;
+        }
+    });
+    if (!best) {
+        return 0;
     }
     sceVu0FVECTOR beside;
     sceVu0CopyVector(beside, best->pos);
@@ -569,10 +728,14 @@ int AddMember(int id)
     return kResultOk;
 }
 
+constexpr int kGateHackMenu = 2;
+bool gateHackFill = false; // TestCommand::FillGateHack, for the gate hack menu's loop
+
 int ChaosGate(int w0, int w1, int w2)
 {
     // The Chaos Gate menu's word entry: events see the words and may refuse; an unhacked protected
-    // area needs Gate Hacking; otherwise the party transfers
+    // area opens the gate hack menu (result 2: the player confirms it there); otherwise the party
+    // transfers
     if (game->GetArea() != 0) {
         return 0;
     }
@@ -584,7 +747,14 @@ int ChaosGate(int w0, int w1, int w2)
         EVENTAREA_INFO* info = worldman->GetEventAreaInfo();
         const bool broken = saveData->protectArea[info->code / 32] & (1 << (info->code % 32));
         if (!broken && info->server == game->GetServer() && (info->protect[1] || info->protect[3] || info->protect[5] || info->protect[7])) {
-            return 0;
+            // As the gate menu's ChangeMenu(kMenuGtHack): the hack menu transfers with temp's words
+            ccMenu->temp[0] = w0;
+            ccMenu->temp[1] = w1;
+            ccMenu->temp[2] = w2;
+            ccMenu->openReqNum = kMenuGtHack;
+            ccMenu->mode = 0;
+            ccMenu->firstTime = 1;
+            return kGateHackMenu;
         }
     }
     ccSpcManager.DeleteNoPartyMember();
@@ -598,7 +768,7 @@ int ChaosGate(int w0, int w1, int w2)
 
 int EventPoint(int num)
 {
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(eventMng->evPoint); i++) {
         ccEvPoint* p = eventMng->GetEvPoint(i);
         if (p->evnum == num) {
             return p->floor << 16 | p->block;
@@ -609,6 +779,9 @@ int EventPoint(int num)
 
 int Descend()
 {
+    if (!PlayerFree()) {
+        return 0;
+    }
     // As DUNGEON::GotoNextRoom from the down-stair room, then the world manager's floor change
     DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
     if (!dungeon || game->GetArea() != 2 || dungeon->level + 1 >= dungeon->maxFloor || LoadedRoom(dungeon) < 0) {
@@ -628,6 +801,9 @@ int Descend()
 // Stands the player on event marker num, where the "near marker" condition looks
 int GotoMarker(int num)
 {
+    if (!PlayerFree()) {
+        return 0;
+    }
     sceVu0FVECTOR pos;
     if (game->GetStatus() != 5 || !plw.pw || !ccEventMarkerPos(num, pos)) {
         return 0;
@@ -638,6 +814,9 @@ int GotoMarker(int num)
 
 int Ascend()
 {
+    if (!PlayerFree()) {
+        return 0;
+    }
     // As DUNGEON::GotoNextRoom from the up-stair room, then the world manager's floor change
     DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
     if (!dungeon || game->GetArea() != 2 || dungeon->level == 0 || LoadedRoom(dungeon) < 0) {
@@ -658,11 +837,14 @@ constexpr int kAttackBusy = 2;
 
 int Attack()
 {
+    if (!PlayerFree()) {
+        return kAttackBusy; // a message or menu is up: try again
+    }
     // The action button on an enemy: a normal attack (skill 1) held on that target
     ccChar* best = 0;
     float bestDist = 0.0f;
     for (ccChar* c = cmndEneRoot; c; c = c->cmndLink) {
-        if (c->condition.dead || !(c->base->type & 0xE0)) {
+        if (c->condition.dead || !(c->base->type & 0xE0) || InactiveEntry(c)) {
             continue;
         }
         const float dx = c->pos[0] - plw.pw->pos[0];
@@ -766,9 +948,13 @@ int RunCommand(imoq::TestCommand command, int arg)
         worldman->Enter(plw.pw->pos);
         return kResultOk;
     case imoq::TestCommand::GotoRoom: {
+        if (!PlayerFree()) {
+            return 0;
+        }
         // Swap the loaded room as GotoNextRoom does, then arrive inside the new room
         DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
-        if (!dungeon || !RoomExists(dungeon, dungeon->level, arg) || arg == LoadedRoom(dungeon) || LoadedRoom(dungeon) < 0) {
+        // Refused when already there (both the loaded room and the scene's block)
+        if (!dungeon || !RoomExists(dungeon, dungeon->level, arg) || (arg == LoadedRoom(dungeon) && arg == game->block) || LoadedRoom(dungeon) < 0) {
             return 0;
         }
         SwapRoom(dungeon, arg);
@@ -818,12 +1004,19 @@ int RunCommand(imoq::TestCommand command, int arg)
         return ChangeServer(arg);
     case imoq::TestCommand::FinishTutorialMenu:
         return FinishTutorialMenu();
+    case imoq::TestCommand::FillGateHack:
+        // Carried out by the gate hack menu's own loop (GCMN code), which takes the request
+        if (ccMenu->menu != kMenuGtHack) {
+            return 0;
+        }
+        gateHackFill = true;
+        return kResultOk;
     case imoq::TestCommand::GotoMarker:
         return GotoMarker(arg);
     case imoq::TestCommand::Ascend:
         return Ascend();
     case imoq::TestCommand::GotoPortal:
-        return GotoPortal();
+        return GotoPortal(arg);
     case imoq::TestCommand::DataDrain:
         return StartDataDrain();
     case imoq::TestCommand::AllocCensus:
@@ -963,6 +1156,13 @@ bool ccTestRunBootLoad()
     ccTestHook.result = bootLoadOk ? kResultOk : kReadFailed;
     bootLoad = BootLoad::Done;
     return true;
+}
+
+bool ccTestTakeGateHackFill()
+{
+    const bool requested = gateHackFill;
+    gateHackFill = false;
+    return requested;
 }
 
 void ccTestTick()
