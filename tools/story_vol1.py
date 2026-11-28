@@ -180,6 +180,14 @@ class Story:
         self.cmd('log_out', need=1)
         self.until('desktop', lambda: self.hook['sceneSerial'] != serial and self.hook['scene'] == SCENE_DESKTOP)
 
+    def to_desktop(self):
+        """From The World or the top page, log out to the desktop (a no-op there already)."""
+        if self.hook['scene'] != SCENE_DESKTOP:
+            if self.hook['scene'] == SCENE_WORLD:
+                self.player_ready()
+            self.log_out()
+        self.desktop_idle()
+
     def talk(self, code, type_=TARGET_PC):
         self.player_ready()
         self.until(f'talk to {code}', lambda: self.cmd('talk_to', type_ << 16 | code) == 1, 30)
@@ -331,6 +339,14 @@ def g11(s):
     s.tutorial_menus(lambda: s.done(11), 'the book and the bracelet', timeout=600, confirm_when_locked=True)
 
 
+def g12(s):
+    """Back home (desktop): read mails 8 and 9, then BBS thread 2 post 1 on the top page."""
+    s.to_desktop()
+    s.read_mail(8, 9)
+    s.top_page()
+    s.read_bbs((2, 1))
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -343,7 +359,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
