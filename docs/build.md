@@ -31,7 +31,7 @@ The `IMOQ` branch drops Metrowerks CodeWarrior matching in favor of the modern `
 
 - Kite and the party deal 9999 damage with every hit on an enemy or boss, and take no HP or SP damage (`ccChar::EntryAffect` in [common.cpp](../src/source/common.cpp)).
 - Enemies that can be protect broken break as soon as Kite has the bracelet and stay broken, so Data Drain is always available on them. This covers drainable field enemies and bosses whose protect is up ([common.cpp](../src/source/common.cpp), `ccChar::CalcReal`).
-- Kite carries 99 of every Virus Core (A–Z), refilled on a new game and on every load ([sdmng.cpp](../src/source/sdmng.cpp)).
+- Kite carries 99 of every Virus Core (A–Z) and the maximum 9,999,999 GP, refilled on a new game and on every load ([sdmng.cpp](../src/source/sdmng.cpp)).
 
 ## Overlay & Memory Layout
 
