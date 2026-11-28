@@ -2,6 +2,7 @@
 #include <algorithm>
 #include "imoq/text.h"
 
+#include "math.h"
 #include "string.h"
 #include "source/ccSaveData.h"
 #include "source/boss.h"
@@ -391,6 +392,45 @@ int GotoPortal()
     return kResultOk;
 }
 
+// A room exists when some cell of the floor's layout belongs to it (the map the game uses to tell
+// which room the player is in); generated and event dungeons alike, and indices can have gaps
+bool RoomExists(DUNGEON* dungeon, int floor, int room)
+{
+    if (floor < 0 || floor >= std::ssize(dungeon->realmap) || room < 0 || room >= dungeon->NoRoom()) {
+        return false;
+    }
+    const auto& map = dungeon->realmap[floor];
+    for (int x = 0; x < map.Width(); x++) {
+        for (int y = 0; y < map.Height(); y++) {
+            if (map[x][y].here == room) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+// Where to put the player in a room just loaded with SetRoom: just inside its nearest door. A
+// room's position is the centre of its bounding square, which a corridor-shaped room may not cover.
+void RoomArrival(DUNGEON* dungeon, int floor, int room, float* out)
+{
+    constexpr float kInsideDoor = 300.0f;
+    sceVu0CopyVector(out, dungeon->pos[floor][room]);
+    sceVu0FVECTOR centre;
+    sceVu0FVECTOR door;
+    sceVu0CopyVector(centre, out);
+    if (!dungeon->GetNearDoorPosition(door, centre, floor, room)) {
+        return;
+    }
+    const float dx = centre[0] - door[0];
+    const float dy = centre[1] - door[1];
+    const float dist = sqrtf(dx * dx + dy * dy);
+    const float step = dist > kInsideDoor ? kInsideDoor / dist : 1.0f;
+    out[0] = door[0] + dx * step;
+    out[1] = door[1] + dy * step;
+    out[2] = centre[2];
+}
+
 int RunCommand(imoq::TestCommand command, int arg)
 {
     switch (command) {
@@ -408,17 +448,17 @@ int RunCommand(imoq::TestCommand command, int arg)
         game->ChangeArea(2, 0);
         return kResultOk;
     case imoq::TestCommand::GotoRoom: {
-        // Swap the loaded room as GotoNextRoom does, then arrive at the new room's centre
+        // Swap the loaded room as GotoNextRoom does, then arrive inside the new room
         DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
-        // Generated floors use their first floorRoomNum room slots; the rest hold no room
-        const int rooms = dungeon && dungeon->floorRoomNum > 0 ? std::min(dungeon->floorRoomNum, dungeon->roomsPerFloor) : 0;
-        if (!dungeon || arg < 0 || arg >= rooms || !dungeon->room[dungeon->level][game->block]) {
+        if (!dungeon || !RoomExists(dungeon, dungeon->level, arg) || arg == game->block || !dungeon->room[dungeon->level][game->block]) {
             return 0;
         }
         dungeon->room[dungeon->level][game->block]->HitDisable();
         dungeon->DeleteRoom(dungeon->level, game->block);
         dungeon->SetRoom(dungeon->level, arg);
-        sceVu0CopyVector(worldman->position, dungeon->pos[dungeon->level][arg]);
+        sceVu0FVECTOR arrive;
+        RoomArrival(dungeon, dungeon->level, arg, arrive);
+        sceVu0CopyVector(worldman->position, arrive);
         game->ChangeScene(-2, -2, -2, -2, -2, arg);
         return kResultOk;
     }
