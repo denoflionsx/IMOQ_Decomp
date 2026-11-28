@@ -899,6 +899,29 @@ static const char* markerEvTbl[33] = {
     "DMY_marker_ev28", "DMY_marker_ev29", "DMY_marker_ev30", "DMY_marker71",    "DMY_marker30",
 };
 
+bool ccEventMarkerPos(int num, float* out)
+{
+    if (game->GetArea() == 0) {
+        if (num < 0 || num >= std::ssize(markerEvTbl) || !worldman->roottown) {
+            return false;
+        }
+        ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[num]);
+        if (!dmy) {
+            return false;
+        }
+        sceVu0CopyVector(out, dmy->pos);
+        return true;
+    }
+    for (int i = 0; i < std::ssize(eventMng->evPos); i++) {
+        ccEvPos* ep = eventMng->GetEvPos(i);
+        if (ep->posnum == num) {
+            sceVu0CopyVector(out, ep->pos);
+            return true;
+        }
+    }
+    return false;
+}
+
 ccEvTbl* eventTbl[10] = {
     eventTblM1, eventTblS1, eventTblM2, eventTblS2, eventTblM3, eventTblS3, eventTblM4, eventTblS4, eventTblM, eventTblM + 50,
 };
@@ -910,7 +933,6 @@ ccEvMsgData** evMsgTbl[10] = {
 ccEvMsgData** evMsgTblp[10] = {
     evMsgTblM1p, evMsgTblS1, evMsgTblM2p, evMsgTblS2, evMsgTblM3p, evMsgTblS3, evMsgTblM4p, evMsgTblS4, 0, 0,
 };
-
 
 // Event numbers are bank * kEventBankSize + index; the save keeps one flag word per event.
 static ccEvTbl* FindEvent(int grp)

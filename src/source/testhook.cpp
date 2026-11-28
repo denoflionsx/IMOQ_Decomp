@@ -583,6 +583,19 @@ int Descend()
     return kResultOk;
 }
 
+// Stands the player on event marker num, where the "near marker" condition looks
+int GotoMarker(int num)
+{
+    sceVu0FVECTOR pos;
+    if (game->GetStatus() != 5 || !plw.pw || !ccEventMarkerPos(num, pos)) {
+        return 0;
+    }
+    plw.pw->pos[0] = pos[0];
+    plw.pw->pos[1] = pos[1];
+    ZERO_VECTOR(plw.pw->posP);
+    return kResultOk;
+}
+
 int Ascend()
 {
     // As DUNGEON::GotoNextRoom from the up-stair room, then the world manager's floor change
@@ -759,6 +772,8 @@ int RunCommand(imoq::TestCommand command, int arg)
         return ChangeServer(arg);
     case imoq::TestCommand::FinishTutorialMenu:
         return FinishTutorialMenu();
+    case imoq::TestCommand::GotoMarker:
+        return GotoMarker(arg);
     case imoq::TestCommand::Ascend:
         return Ascend();
     case imoq::TestCommand::GotoPortal:
