@@ -270,4 +270,8 @@ static_assert(sizeof(ccEvent) == 0x7e0);
 
 extern ccEvent* eventMng;
 
+// World position of event marker num as the "near marker" condition finds it: the town model's
+// marker in a town, the event position with that number in a field or dungeon. False if none.
+bool ccEventMarkerPos(int num, float* out);
+
 #endif

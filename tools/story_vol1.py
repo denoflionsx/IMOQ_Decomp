@@ -13,7 +13,7 @@ CMD = {
     'warp': 4, 'enter_world': 5, 'enter_dungeon': 6, 'goto_room': 7, 'check_floor': 8, 'log_out': 11,
     'data_drain': 15, 'goto_portal': 16, 'read_mail': 17, 'read_bbs': 18, 'operate': 19, 'talk_to': 20,
     'add_member': 21, 'chaos_gate': 22, 'event_point': 23, 'descend': 24, 'attack': 25, 'change_server': 26,
-    'finish_tutorial_menu': 27, 'ascend': 28, 'save': 1,
+    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'save': 1,
 }
 NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
 COMPLETE = 1 << 62
@@ -188,6 +188,11 @@ class Story:
             self.log_out()
         self.desktop_idle()
 
+    def goto_marker(self, num):
+        """Walk onto event marker num (scenes that start when Kite comes near a spot)."""
+        self.player_ready()
+        self.cmd('goto_marker', num, need=1)
+
     def talk(self, code, type_=TARGET_PC):
         self.player_ready()
         self.until(f'talk to {code}', lambda: self.cmd('talk_to', type_ << 16 | code) == 1, 30)
@@ -347,6 +352,13 @@ def g12(s):
     s.read_bbs((2, 1))
 
 
+def g13(s):
+    """Mac Anu: walking into the alley (marker 31) starts the scene with Mia and Elk (cutscene 13)."""
+    s.log_in()
+    s.goto_marker(31)
+    s.tutorial_menus(lambda: s.done(13), 'the alley scene', timeout=300, confirm_when_locked=True)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -359,7 +371,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
