@@ -31,7 +31,7 @@ The `IMOQ` branch drops Metrowerks CodeWarrior matching in favor of the modern `
 
 - Kite and the party deal 9999 damage with every hit on an enemy or boss, and take no HP or SP damage (`ccChar::EntryAffect` in [common.cpp](../src/source/common.cpp)).
 - Enemies that can be protect broken break once Kite has the bracelet and the player is in control (not during events, text boxes or menus), and stay broken, so Data Drain is always available on them. This covers drainable field enemies and bosses whose protect is up ([common.cpp](../src/source/common.cpp), `ccChar::CalcReal`).
-- Kite has the maximum 9,999,999 GP, and 99 of every Virus Core (A–Z) once the story has taught gate hacking (Vol. 1 event M118, Mia at Closed Oblivious Twin Hills, or a game started in a later volume); hacking a gate before then softlocks that tutorial. Both refill on a new game, on every load and when the gate hacking menu opens (`ccDebugRefill` in [sdmng.cpp](../src/source/sdmng.cpp)).
+- Kite has the maximum 9,999,999 GP, and 99 of every Virus Core (A–Z) once Mia's gate hacking tutorial has started (Vol. 1 main event 18, messages `evMsgM118`, at Closed Oblivious Twin Hills; or a game started in a later volume); hacking a gate before then softlocks the tutorial. Both refill on a new game, on every load and when the gate hacking menu opens (`ccDebugRefill` in [sdmng.cpp](../src/source/sdmng.cpp)).
 
 ## Overlay & Memory Layout
 

@@ -826,13 +826,14 @@ namespace {
 // Virus Core A-Z are key items 0-25 (itemTblE)
 constexpr int kVirusCoreCount = 26;
 constexpr int kMaxKeyItemQuantity = 99;
-// Vol. 1 event M118: Mia's gate hacking tutorial at Closed Oblivious Twin Hills
-constexpr int kGateHackTutorialEvent = 118;
+// Vol. 1 main event 18 (messages evMsgM118): Mia's gate hacking tutorial at Closed Oblivious Twin
+// Hills. Hacking a gate before it starts softlocks it; hacking Twin Hills is one of its steps.
+constexpr int kGateHackTutorialEvent = 18;
 
-// Games started in a later volume are past the tutorial
+// The tutorial has started (any step) or finished; games started in a later volume are past it
 bool GateHackingTaught()
 {
-    return volumeNum >= 2 || (ccEventWordValue(kGateHackTutorialEvent) & imoq::kEventCompleteBit);
+    return volumeNum >= 2 || ccEventWordValue(kGateHackTutorialEvent) != 0;
 }
 
 } // namespace
