@@ -164,6 +164,31 @@ def memcard_dir(log=LOG):
     return None
 
 
+def memcard_dir_from_settings(exe):
+    """The memory card folder from the emulator's settings: [Folders] MemoryCards in inis/PCSX2.ini
+    under its data folder (beside the exe for a portable install, else Documents/PCSX2)."""
+    if any((exe.parent / name).exists() for name in ('portable.ini', 'portable.txt')):
+        base = exe.parent
+    else:
+        docs = powershell("[Environment]::GetFolderPath('MyDocuments')").stdout.strip()
+        if not docs:
+            return None
+        base = Path(subprocess.run(['wslpath', '-u', docs], capture_output=True, text=True).stdout.strip()) / 'PCSX2'
+    ini = base / 'inis' / 'PCSX2.ini'
+    folder = 'memcards'
+    if ini.exists():
+        section = None
+        for line in ini.read_text(errors='replace').splitlines():
+            line = line.strip()
+            if line.startswith('['):
+                section = line
+            elif section == '[Folders]' and line.partition('=')[0].strip() == 'MemoryCards':
+                folder = line.partition('=')[2].strip()
+    if ':' in folder:  # an absolute Windows path
+        return Path(subprocess.run(['wslpath', '-u', folder], capture_output=True, text=True).stdout.strip())
+    return base / folder
+
+
 def wait_for_card_flush(folder, quiet=5, limit=90):
     """PCSX2 writes memory card files to disk some seconds after the game saves. Wait until no card
     file has changed or appeared for `quiet` seconds, counting only from when this wait started, so
@@ -252,6 +277,11 @@ def linux_main(args):
     if not exe:
         raise SystemExit('set --pcsx2 or PCSX2_EXE to pcsx2-qt.exe')
     exe = Path(exe)
+    if not os.environ.get('PCSX2_MEMCARDS') and not args.log:
+        # Without a log, the card folder comes from the emulator's settings
+        folder = memcard_dir_from_settings(exe)
+        if folder:
+            os.environ['PCSX2_MEMCARDS'] = str(folder)
     if args.load:
         load_target(args.load)
     syms = elf_symbols()
@@ -270,7 +300,7 @@ def linux_main(args):
         raise SystemExit(f'Another emulator is already serving PINE on port {PINE_PORT}; close it before running tests')
     card = None
     if args.test == 'story':
-        folder = memcard_dir()  # from the last run's log unless PCSX2_MEMCARDS is set
+        folder = memcard_dir()
         if not folder:
             raise SystemExit('memory card folder unknown; set PCSX2_MEMCARDS')
         card = folder / f'Mcd00{args.port}.ps2'
@@ -281,7 +311,8 @@ def linux_main(args):
             print(f'  resuming from the G{group} save')
             args.first, args.load = group + 1, f'4:1'
     LOG.unlink(missing_ok=True)
-    pid = launch(exe, ['-batch', '-fastboot', '-nofullscreen', '-logfile', winpath(LOG), '--', winpath(ISO)])
+    log_args = ['-logfile', winpath(LOG)] if args.log else []
+    pid = launch(exe, ['-batch', '-fastboot', '-nofullscreen'] + log_args + ['--', winpath(ISO)])
     print(f'  PCSX2 started (pid {pid})', flush=True)
 
     cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--pad', hex(pad), '--entry', hex(entry), '--entry-word', hex(word),
@@ -331,14 +362,27 @@ def recv_exact(sock, n):
     return data
 
 
+# One connection for the whole run: PCSX2 serves PINE requests between frames, and a new connection
+# per read (thousands a minute while a runner polls) slows the emulator down
+_pine_sock = None
+
+
 def pine(op, payload=b''):
-    with socket.create_connection(('127.0.0.1', PINE_PORT), timeout=5) as s:
-        msg = struct.pack('<B', op) + payload
-        s.sendall(struct.pack('<I', len(msg) + 4) + msg)
-        size = struct.unpack('<I', recv_exact(s, 4))[0]
+    global _pine_sock
+    msg = struct.pack('<B', op) + payload
+    try:
+        if _pine_sock is None:
+            _pine_sock = socket.create_connection(('127.0.0.1', PINE_PORT), timeout=5)
+        _pine_sock.sendall(struct.pack('<I', len(msg) + 4) + msg)
+        size = struct.unpack('<I', recv_exact(_pine_sock, 4))[0]
         if size < 5:
             raise ConnectionError(f'PINE reply too short ({size} bytes)')
-        body = recv_exact(s, size - 4)
+        body = recv_exact(_pine_sock, size - 4)
+    except OSError:
+        if _pine_sock is not None:
+            _pine_sock.close()
+            _pine_sock = None
+        raise
     if body[0] != 0:
         raise OSError(f'PINE error {body[0]}')
     return body[1:]
@@ -632,6 +676,10 @@ def main():
     ap.add_argument('--from', dest='first', type=int, default=1, help='--test story: first Vol. 1 main event group')
     ap.add_argument('--to', dest='last', type=int, default=31, help='--test story: last Vol. 1 main event group')
     ap.add_argument('--resume', action='store_true', help='--test story: load the latest kept save from before --from (see IMOQ_STORY_SAVES) and run on from it')
+    ap.add_argument('--log', action='store_true',
+                    help='have PCSX2 write build/pcsx2_test.log and check it for alarms. Off by default: with story '
+                         'characters on screen the game writes GS register 0x6E (as retail does; the GS ignores it) and '
+                         'PCSX2 logs every write, which slows emulation to a third of full speed')
     ap.add_argument('--jump', action='store_true', help='--test story: mark the groups before --from complete first (a new game, no save needed)')
     ap.add_argument('--save-data', help=argparse.SUPPRESS)
     ap.add_argument('--shot', metavar='PNG', help='save a screenshot of the screen when the test ends')

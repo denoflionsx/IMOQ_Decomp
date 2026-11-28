@@ -95,6 +95,16 @@ class CloseResult(unittest.TestCase):
 
 
 class CardFolder(unittest.TestCase):
+    def test_folder_from_portable_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            (base / 'portable.ini').write_text('')
+            (base / 'inis').mkdir()
+            (base / 'inis' / 'PCSX2.ini').write_text('[Folders]\nBios = bios\nMemoryCards = cards\n[MemoryCards]\nSlot1_Filename = Mcd001.ps2\n')
+            self.assertEqual(runner.memcard_dir_from_settings(base / 'pcsx2-qt.exe'), base / 'cards')
+            (base / 'inis' / 'PCSX2.ini').write_text('[EmuCore]\nMemoryCards = elsewhere\n')
+            self.assertEqual(runner.memcard_dir_from_settings(base / 'pcsx2-qt.exe'), base / 'memcards')
+
     def test_folder_from_the_emulator_log(self):
         saved = os.environ.pop('PCSX2_MEMCARDS', None)
         try:
