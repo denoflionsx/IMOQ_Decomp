@@ -7,6 +7,7 @@ set; the runner checks that flag, so scenarios chain: --from 1 --to 31 plays the
 Scenarios run on the PINE side (Windows python) through the Story object the runner builds.
 """
 import time
+from pathlib import Path
 
 # Must match include/source/testhook.h
 CMD = {
@@ -16,6 +17,8 @@ CMD = {
     'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'save': 1,
 }
 NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
+ATTACK_BUSY = 2  # attack's result while an enemy is there but Kite is still in his last attack
+PORTAL_SPAWN_FRAMES = 150  # longest a portal takes from the player's arrival to its enemies appearing
 COMPLETE = 1 << 62
 # Bit 63: finished, pending. Scripts end with "set event flag -1"; the event manager turns every
 # pending group complete (bit 62) at its next refresh (a scene change), which opens the next group.
@@ -256,7 +259,7 @@ class Story:
                 drains += 1
                 self.settle(60)
                 self.until('', lambda: self.hook['playerReady'] == 1 or until(), 120)
-            elif self.cmd('attack') == 1:
+            elif self.cmd('attack') in (1, ATTACK_BUSY):
                 attacks += 1
                 time.sleep(0.25)
             else:
@@ -267,6 +270,8 @@ class Story:
         """Before leaving a dungeon floor (stairs, or a scene that ends the dungeon): open every magic
         portal on it and defeat what comes out."""
         self.player_ready()
+        if Path(__file__).with_name('.stop_at_floor').exists():
+            raise StoryError('stopped for a portal dump')
         self.clear_enemies(desc=f'B{self.floor + 1} portals')
 
     def clear_enemies(self, ready=lambda: True, desc='enemies cleared', timeout=180):
@@ -280,7 +285,7 @@ class Story:
             if self.finish_tutorial_menu() or self.hook['playerReady'] != 1:
                 time.sleep(0.1)
                 continue
-            if self.cmd('attack') == 1:
+            if self.cmd('attack') in (1, ATTACK_BUSY):
                 attacks += 1
                 time.sleep(0.25)
                 continue
@@ -288,10 +293,16 @@ class Story:
             portal = self.cmd('goto_portal')
             if portal:
                 portals += 1
-            if portal == 1:
-                self.settle(30)
-            elif portal == 2:  # the portal is in another room of this floor
-                self.until('', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+                if portal == 2:  # the portal is in another room of this floor
+                    self.until('', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+                # A portal opens about 50 frames after the player arrives, then its enemies appear: wait
+                # for one to attack before moving on (an item portal brings none)
+                start = self.hook['frames']
+                while self.hook['frames'] < start + PORTAL_SPAWN_FRAMES:
+                    if self.hook['playerReady'] == 1 and self.cmd('attack') in (1, ATTACK_BUSY):
+                        attacks += 1
+                        break
+                    time.sleep(0.1)
             elif ready():
                 print(f'  {desc}: {portals} portal visits, {attacks} attacks')
                 return
