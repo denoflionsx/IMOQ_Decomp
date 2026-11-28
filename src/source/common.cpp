@@ -14,6 +14,7 @@
 #include "source/gamectrl.h"
 #include "source/mother.h"
 #include "source/party.h"
+#include "source/player.h"
 #include "source/world_man.h"
 #include "source/camera.h"
 #include "source/menu.h"
@@ -127,11 +128,22 @@ short DebugAffectAmount(ccChar* target, ccChar* source, short type, short amount
     return amount;
 }
 
+// The player can act: no event, text box or menu (Data Drain included) owns the scene. Bosses
+// reset their protect while their scripts run, so the debug break must leave them alone then.
+bool PlayerInControl()
+{
+    if (!plw.pw || !ccMenu || ccMenu->forbid || static_cast<ccSpcChar*>(plw.pw)->CheckControlMode()) {
+        return false;
+    }
+    const int menu = ccMenu->CheckMenuType();
+    return menu == -1 || menu == kMenuIdle;
+}
+
 // Debug mode: an enemy that can be protect broken (a drainable enemy, or a boss, with its protect
-// up and Kite holding the bracelet) breaks at once and stays broken.
+// up and Kite holding the bracelet) breaks once the player is in control and stays broken.
 void DebugHoldProtectBreak(ccChar* c, short& count, short& pp, int maxPP, int effectSize)
 {
-    if (!saveData->plcol || maxPP < 0 || pp < 0 || c->condition.dead) {
+    if (!saveData->plcol || maxPP < 0 || pp < 0 || c->condition.dead || !PlayerInControl()) {
         return;
     }
     if (!count) {
