@@ -7016,7 +7016,9 @@ retry:
 
     entry[i] = p;
     p->id = nextID;
-    p->msgMax = 10;
+    // The ring lives in a freshly allocated ccAI, so clear what an earlier AI left in that memory
+    std::fill(std::begin(p->msgBuff), std::end(p->msgBuff), ccAISysMsg{});
+    p->msgMax = std::ssize(p->msgBuff);
     p->msgNum = 0;
     p->msgTop = 0;
     p->msgTail = 0;
@@ -7248,7 +7250,7 @@ ccAISysMsg* ccAISystem::SearchBuffMessage(unsigned short r, int t)
 {
     int s;
 
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(msgBuff); i++) {
         if (msgBuff[i].state) {
             if ((msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].receiver == r && ccSkillCheckType(msgBuff[i].param) == 2) {
                 return &msgBuff[i];
@@ -7267,7 +7269,7 @@ ccAISysMsg* ccAISystem::SearchBuffMessage(unsigned short r, int t)
     }
 
     if (t == -1) {
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < std::ssize(msgHistory); i++) {
             if ((msgHistory[i].name & 0xFFFF0000) == 0x60000 && msgHistory[i].receiver == r && ccSkillCheckType(msgHistory[i].param) == 2) {
                 return &msgHistory[i];
             }
@@ -7323,7 +7325,7 @@ ccAISysMsg* ccAISystem::SearchBuffMessage(unsigned short r, int t)
 
 ccAISysMsg* ccAISystem::SearchResurrectMessage(unsigned short s, unsigned short r, int t)
 {
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(msgBuff); i++) {
         if (msgBuff[i].state) {
             if ((msgBuff[i].name & 0xFFFF0000) == 0x50000 && (s == 0xFFFF || (msgBuff[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgBuff[i].receiver == r)) {
                 return &msgBuff[i];
@@ -7346,7 +7348,7 @@ ccAISysMsg* ccAISystem::SearchResurrectMessage(unsigned short s, unsigned short 
     }
 
     if (t == -1) {
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < std::ssize(msgHistory); i++) {
             if ((msgHistory[i].name & 0xFFFF0000) == 0x50000 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgHistory[i].receiver == r)) {
                 return &msgHistory[i];
             }
@@ -7411,14 +7413,14 @@ ccAISysMsg* ccAISystem::SearchResurrectMessage(unsigned short s, unsigned short 
 // A queued or delivered message of class n (name's high 16 bits) with parameter p
 ccAISysMsg* ccAISystem::SearchClassMessageP(unsigned int n, int p, int t)
 {
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < std::ssize(msgBuff); i++) {
         if (msgBuff[i].state && (msgBuff[i].name & 0xFFFF0000) == n && msgBuff[i].param == p) {
             return &msgBuff[i];
         }
     }
 
     if (t == -1) {
-        for (int i = 0; i < 16; i++) {
+        for (int i = 0; i < std::ssize(msgHistory); i++) {
             if ((msgHistory[i].name & 0xFFFF0000) == n && msgHistory[i].param == p) {
                 return &msgHistory[i];
             }
@@ -7539,29 +7541,29 @@ void ccThAISystemDelete(void*)
     delete ccAISys;
 }
 
-// Pushes to the front; drops the oldest when full
+// Pushes to the front; when full, drops the message at the back of the ring
 int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message)
 {
-    int result;
-    ccAISysMsg* mp;
-
-    result = 0;
+    int result = 0;
+    const bool empty = receiver->msgNum == 0;
 
     if (receiver->msgNum < receiver->msgMax) {
         receiver->msgNum++;
         result = 1;
     }
-    else {
-        if (--receiver->msgTail < 0) {
-            receiver->msgTail = 9;
-        }
+    else if (--receiver->msgTail < 0) {
+        receiver->msgTail = receiver->msgMax - 1;
     }
 
     if (--receiver->msgTop < 0) {
-        receiver->msgTop = 9;
+        receiver->msgTop = receiver->msgMax - 1;
     }
-    mp = &receiver->msgBuff[receiver->msgTop];
-    *mp = *message;
+    // Retail left the tail behind when pushing into an empty ring, so the next tail push skipped a
+    // slot and the reader picked up a stale message from it
+    if (empty) {
+        receiver->msgTail = receiver->msgTop;
+    }
+    receiver->msgBuff[receiver->msgTop] = *message;
     return result;
 }
 
@@ -7575,7 +7577,7 @@ int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message)
     if (receiver->msgNum < receiver->msgMax) {
         receiver->msgNum++;
         if (receiver->msgNum > 1) {
-            if (++receiver->msgTail >= 10) {
+            if (++receiver->msgTail >= receiver->msgMax) {
                 receiver->msgTail = 0;
             }
         }
