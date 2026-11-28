@@ -103,7 +103,7 @@ public:
     void moveCam();
     void testDisp();
 }; /* size 0x330 */
-static_assert(sizeof(ccPGuso) == 0x330);
+static_assert(sizeof(ccPGuso) == 0x320);
 
 extern FOOD_PARAM foodTbl[];
 

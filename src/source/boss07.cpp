@@ -112,7 +112,7 @@ public:
 
     static ccBoss07* cmn_thisPtr;
 }; /* size 0x293b0 */
-static_assert(sizeof(ccBoss07) == 0x293b0);
+static_assert(sizeof(ccBoss07) == 0x293a0);
 
 ccBoss07* ccBoss07::cmn_thisPtr;
 

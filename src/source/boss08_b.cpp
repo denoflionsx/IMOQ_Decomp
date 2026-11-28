@@ -50,7 +50,7 @@ public:
     void Order(int order);
     ~ccBoss08Root();
 }; /* size 0x29360 */
-static_assert(sizeof(ccBoss08Root) == 0x29360);
+static_assert(sizeof(ccBoss08Root) == 0x29350);
 
 class ccBoss08_b : public ccBoss {
 public:

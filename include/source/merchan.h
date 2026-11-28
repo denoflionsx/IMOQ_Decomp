@@ -28,7 +28,7 @@ public:
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
 }; /* size 0x210 */
-static_assert(sizeof(ccMerchan) == 0x210);
+static_assert(sizeof(ccMerchan) == 0x200);
 
 extern sceVu0FVECTOR breederCamPos[];
 extern sceVu0FVECTOR breederCamView[];

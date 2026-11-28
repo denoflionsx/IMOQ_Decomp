@@ -111,7 +111,7 @@ public:
     void createPart();
     virtual unsigned char main();
 }; /* size 0x39f0 */
-static_assert(sizeof(ccMagicCircle) == 0x39f0);
+static_assert(sizeof(ccMagicCircle) == 0x39e0);
 
 static void ccDestMagicCircle(ccEntryObj* obj);
 

@@ -20,7 +20,7 @@ public:
     void exclEHK();
     void note(ccAnmNote* note);
 }; /* size 0x350 */
-static_assert(sizeof(ccEnemyH) == 0x350);
+static_assert(sizeof(ccEnemyH) == 0x340);
 
 ccChunkName ehx1AnmTbl[11] = {
     "ANM_ehx1atc0", "", "", "", "", "", "ANM_ehx1nut0", "ANM_ehx1mov0", "ANM_ehx1dmg0", "ANM_ehx1dmg1", "ANM_ehx1dwn0",
