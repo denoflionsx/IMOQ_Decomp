@@ -9,6 +9,7 @@
 #include "source/dungeon.h"
 #include "source/enemy.h"
 #include "source/entctrl.h"
+#include "source/gimmick.h"
 #include "source/event.h"
 #include "source/party.h"
 #include "source/skill.h"
@@ -363,6 +364,18 @@ int StartDataDrain()
     return kResultOk;
 }
 
+// The room loaded on the current floor. game->block does not always name it: the stairs leave it 0
+// although the floor's up-stair room is what loads. -1 when none is loaded.
+int LoadedRoom(DUNGEON* dungeon)
+{
+    for (int i = 0; i < dungeon->room.Height(); i++) {
+        if (dungeon->room[dungeon->level][i]) {
+            return i;
+        }
+    }
+    return -1;
+}
+
 // A room exists when some cell of the floor's layout belongs to it (the map the game uses to tell
 // which room the player is in); generated and event dungeons alike, and indices can have gaps
 bool RoomExists(DUNGEON* dungeon, int floor, int room)
@@ -426,18 +439,25 @@ float DistanceSq(float* pos)
     return offset[0] * offset[0] + offset[1] * offset[1];
 }
 
-// A magic portal not yet opened: the enemy kind (type 0) or the item kind (gimmick 15)
-bool IsClosedPortal(const ccEntryObj* obj, bool gimmick)
+// A magic portal not yet opened. The portal gimmick (ccMagicCircle, type 1 id 15) opens when the player
+// comes near (actNum leaves 0) and removes itself once open; one in a dungeon room that is not
+// loaded keeps objFlag clear, so only its own state counts. Other entries on the portal list count
+// while active.
+bool IsClosedPortal(const ccEntryObj* obj)
 {
     constexpr int kPortalGimmick = 15;
-    return obj->objFlag && !obj->condition.dead && (!gimmick || obj->entParam.id == kPortalGimmick);
+    if (obj->entParam.type == 1 && obj->entParam.id == kPortalGimmick) {
+        return static_cast<const ccGimmick*>(obj)->actNum == 0;
+    }
+    return obj->entParam.type == 0 && obj->objFlag && !obj->condition.dead;
 }
 
 // Swaps the loaded dungeon room for another on this floor, as GotoNextRoom does
 void SwapRoom(DUNGEON* dungeon, int room)
 {
-    dungeon->room[dungeon->level][game->block]->HitDisable();
-    dungeon->DeleteRoom(dungeon->level, game->block);
+    const int here = LoadedRoom(dungeon);
+    dungeon->room[dungeon->level][here]->HitDisable();
+    dungeon->DeleteRoom(dungeon->level, here);
     dungeon->SetRoom(dungeon->level, room);
 }
 
@@ -453,10 +473,10 @@ int GotoPortal()
     DUNGEON* dungeon = game->GetArea() == 2 ? worldman->dungeon[game->GetDungeon()] : nullptr;
     ccEntryObj* best = 0;
     float bestDist = 0.0f;
-    const auto consider = [&](ccEntryObj* head, int num, bool gimmick) {
+    const auto consider = [&](ccEntryObj* head, int num) {
         ccEntryObj* obj = head;
         for (int i = 0; i < num && obj; i++, obj = obj->next) {
-            if (!IsClosedPortal(obj, gimmick) || (dungeon && obj->entParam.floor != dungeon->level)) {
+            if (!IsClosedPortal(obj) || (dungeon && obj->entParam.floor != dungeon->level)) {
                 continue;
             }
             const float dist = DistanceSq(obj->pos);
@@ -466,13 +486,13 @@ int GotoPortal()
             }
         }
     };
-    consider(g_entCtrl->mcHead, g_entCtrl->mcNum, false);
-    consider(g_entCtrl->gimHead, g_entCtrl->gimNum, true);
+    consider(g_entCtrl->mcHead, g_entCtrl->mcNum);
+    consider(g_entCtrl->gimHead, g_entCtrl->gimNum);
     if (!best) {
         return 0;
     }
-    if (dungeon && best->entParam.block != game->block) {
-        if (!dungeon->room[dungeon->level][game->block] || !RoomExists(dungeon, dungeon->level, best->entParam.block)) {
+    if (dungeon && best->entParam.block != LoadedRoom(dungeon)) {
+        if (LoadedRoom(dungeon) < 0 || !RoomExists(dungeon, dungeon->level, best->entParam.block)) {
             return 0;
         }
         SwapRoom(dungeon, best->entParam.block);
@@ -591,12 +611,13 @@ int Descend()
 {
     // As DUNGEON::GotoNextRoom from the down-stair room, then the world manager's floor change
     DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
-    if (!dungeon || game->GetArea() != 2 || dungeon->level + 1 >= dungeon->maxFloor || !dungeon->room[dungeon->level][game->block]) {
+    if (!dungeon || game->GetArea() != 2 || dungeon->level + 1 >= dungeon->maxFloor || LoadedRoom(dungeon) < 0) {
         return 0;
     }
     const int level = dungeon->level;
-    dungeon->room[level][game->block]->HitDisable();
-    dungeon->DeleteRoom(level, game->block);
+    const int here = LoadedRoom(dungeon);
+    dungeon->room[level][here]->HitDisable();
+    dungeon->DeleteRoom(level, here);
     sceVu0CopyVector(worldman->position, dungeon->startpos[level + 1][0]);
     dungeon->SetRoom(level + 1, dungeon->UpRoom[level + 1]);
     dungeon->level++;
@@ -619,18 +640,21 @@ int Ascend()
 {
     // As DUNGEON::GotoNextRoom from the up-stair room, then the world manager's floor change
     DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
-    if (!dungeon || game->GetArea() != 2 || dungeon->level == 0 || !dungeon->room[dungeon->level][game->block]) {
+    if (!dungeon || game->GetArea() != 2 || dungeon->level == 0 || LoadedRoom(dungeon) < 0) {
         return 0;
     }
     const int level = dungeon->level;
-    dungeon->room[level][game->block]->HitDisable();
-    dungeon->DeleteRoom(level, game->block);
+    const int here = LoadedRoom(dungeon);
+    dungeon->room[level][here]->HitDisable();
+    dungeon->DeleteRoom(level, here);
     sceVu0CopyVector(worldman->position, dungeon->startpos[level - 1][1]);
     dungeon->SetRoom(level - 1, dungeon->DownRoom[level - 1]);
     dungeon->level--;
     game->ChangeScene(2, -2, -2, -2, dungeon->level, dungeon->GetDownRoom());
     return kResultOk;
 }
+
+constexpr int kAttackBusy = 2;
 
 int Attack()
 {
@@ -648,8 +672,11 @@ int Attack()
             bestDist = dx * dx + dy * dy;
         }
     }
-    if (!best || ccSkillCheck(plw.pw)) {
+    if (!best) {
         return 0;
+    }
+    if (ccSkillCheck(plw.pw)) {
+        return kAttackBusy; // an enemy is there, but the player is still in the last attack
     }
     cmndTarget = best;
     cmndTargetFix = 1;
@@ -741,7 +768,7 @@ int RunCommand(imoq::TestCommand command, int arg)
     case imoq::TestCommand::GotoRoom: {
         // Swap the loaded room as GotoNextRoom does, then arrive inside the new room
         DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
-        if (!dungeon || !RoomExists(dungeon, dungeon->level, arg) || arg == game->block || !dungeon->room[dungeon->level][game->block]) {
+        if (!dungeon || !RoomExists(dungeon, dungeon->level, arg) || arg == LoadedRoom(dungeon) || LoadedRoom(dungeon) < 0) {
             return 0;
         }
         SwapRoom(dungeon, arg);
