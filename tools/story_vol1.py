@@ -398,6 +398,20 @@ def g14(s):
     s.until('back in Mac Anu', lambda: s.done(14), 300)
 
 
+def g15(s):
+    """Mac Anu: Piros asks for help and gives Indiscreet Gluttonous Pilgrimage. In its dungeon, point 2,
+    then point 1: a Data Bug, drained with Piros; the game returns to Mac Anu."""
+    s.log_in()
+    s.tutorial_menus(lambda: s.step_done(15, 2), 'Piros\'s request', confirm_when_locked=True)
+    s.gate((117, 133, 156))
+    s.enter_dungeon()
+    s.goto_point(2)
+    s.settle()
+    s.goto_point(1)
+    s.defeat(lambda: s.step_done(15, 8), 'the Data Bug')
+    s.until('back in Mac Anu', lambda: s.done(15), 300)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -410,7 +424,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
