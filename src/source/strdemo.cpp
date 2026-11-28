@@ -712,9 +712,10 @@ public:
 }; /* size 0xC */
 static_assert(sizeof(ccStrPart) == 0xC);
 
-class ccPartCreate {
+// Derives from ccPartList (as ccStrPart does) so ccStrPartGrp's casts from its list links adjust for
+// the vptr GCC places at offset 0; a list member here would be read as the object.
+class ccPartCreate : public ccPartList {
 public:
-    /* 0x00 */ ccPartList list;
     /* 0x08 */ int time;
     /* 0x0C */ int timeEnd;
     /* 0x10 */ int birthNum1;
@@ -924,10 +925,7 @@ public:
         pt->chunk = chunk;
         pt->coord = coord;
         pt->param = param;
-        pt->list.next = grp->createrRoot.next;
-        pt->list.back = &grp->createrRoot;
-        grp->createrRoot.next->back = &pt->list;
-        grp->createrRoot.next = &pt->list;
+        pt->Link(&grp->createrRoot);
         pt->time = 0;
         pt->birthCnt1 = 0;
         pt->birthCnt2 = 0;
@@ -4201,10 +4199,7 @@ public:
         pt->chunk = chunk;
         pt->coord = coord;
         pt->param = param;
-        pt->list.next = grp->createrRoot.next;
-        pt->list.back = &grp->createrRoot;
-        grp->createrRoot.next->back = &pt->list;
-        grp->createrRoot.next = &pt->list;
+        pt->Link(&grp->createrRoot);
         pt->time = 0;
         pt->birthCnt1 = 0;
         pt->birthCnt2 = 0;
