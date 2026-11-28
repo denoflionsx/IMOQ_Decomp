@@ -14046,7 +14046,9 @@ void ccMenuCtrl::ItemBoxMenu()
         }
         break;
     case 2:
-        if (game->field == 31) {
+        // Quarantine gives Putrid Hot-blooded Scaffold's chests random items: its preset items are the
+        // remedies for Infection's Piros quest (Vol. 1 main event 22), which they must still hold there
+        if (game->field == 31 && volumeNum >= 2) {
             itemNum = -1;
         }
 
