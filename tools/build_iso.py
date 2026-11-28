@@ -4,7 +4,7 @@ Build the unified 4-in-1 .hack//IMOQ Super-ROM PlayStation 2 DVD-9 ISO image.
 
 Combines:
   - Newly compiled boot ELF (build/SLUS_205.64) and MWo3 overlays (build/DATA/*.PRG)
-  - Repacked LZ4-HC DATA/DATA.BIN and all 6 unified dual-audio STREAM/*.BIN banks from tools/repack_assets.py
+  - Repacked LZ4-HC DATA/DATA.BIN and the Japanese Vol 1/2 cutscene banks from tools/repack_assets.py
   - quarantine.iso as the base disc (SNDDATA.BIN, ICON.BIN, BGM.BIN, MODULES/*.IRX,
     IOPRP243.IMG, VOICE2/VOICE2_E all 21 PCs, Vol 4 assets, etc.)
   - infection.iso: PSS/OPENING.PSS, VOICE/EVVOL1.BIN, VOICE_E/EVVOL1_E.BIN
@@ -42,8 +42,8 @@ DEFAULT_ISOS = {
 }
 
 # Files pulled from Infection, Mutation, and Outbreak ISOs (overriding or supplementing Quarantine)
-# Note: STR1/STR1E and STR2/STR2E are merged into single dual-audio LZ4-HC banks by tools/repack_assets.py
-# (along with DATA.BIN and STR{CMNE,3E,4E,SUBE}.BIN), eliminating all duplicated cutscene geometry on disc.
+# Cutscene banks are the retail files (Quarantine's, plus Outbreak's dual-audio STR3E.BIN) so every
+# stream keeps its retail data rate; tools/repack_assets.py builds the Japanese Vol 1/2 banks.
 INFECTION_OVERRIDES = [
     "PSS/OPENING.PSS",
     "VOICE/EVVOL1.BIN",
@@ -63,6 +63,7 @@ OUTBREAK_OVERRIDES = [
     "VOICE/BOSSTALK.BIN",
     "VOICE_E/BSTALK_E.BIN",
     "VOICE_E/MIAE.BIN",
+    "STREAM/STR3E.BIN",
 ]
 
 BUILT_FILES = {
@@ -72,12 +73,8 @@ BUILT_FILES = {
     "DATA/DESKTOP.PRG": "DATA/DESKTOP.PRG",
     "DATA/TOPPAGE.PRG": "DATA/TOPPAGE.PRG",
     "DATA/DATA.BIN": "DATA/DATA.BIN",
-    "STREAM/STRCMNE.BIN": "STREAM/STRCMNE.BIN",
-    "STREAM/STR1E.BIN": "STREAM/STR1E.BIN",
-    "STREAM/STR2E.BIN": "STREAM/STR2E.BIN",
-    "STREAM/STR3E.BIN": "STREAM/STR3E.BIN",
-    "STREAM/STR4E.BIN": "STREAM/STR4E.BIN",
-    "STREAM/STRSUBE.BIN": "STREAM/STRSUBE.BIN",
+    "STREAM/STR1.BIN": "STREAM/STR1.BIN",
+    "STREAM/STR2.BIN": "STREAM/STR2.BIN",
 }
 
 

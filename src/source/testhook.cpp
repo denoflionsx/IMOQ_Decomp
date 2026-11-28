@@ -380,6 +380,18 @@ bool ccTestBootActive()
     return ccTestArmed() && ccTestHook.boot != imoq::TestBoot::Normal;
 }
 
+bool ccTestSkipStreams()
+{
+    return ccTestBootActive() && !ccTestHook.playStreams;
+}
+
+void ccTestApplyBootOptions()
+{
+    if (ccTestArmed() && ccTestHook.bootVoice) {
+        saveData->voice = ccTestHook.bootVoice - 1;
+    }
+}
+
 bool ccTestBootNewGame()
 {
     return ccTestArmed() && ccTestHook.boot == imoq::TestBoot::NewGame;

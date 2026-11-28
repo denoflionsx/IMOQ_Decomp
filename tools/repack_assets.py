@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Repack DATA.BIN and all 6 STREAM/*.BIN banks for the .hack//IMOQ 4-in-1 Super-ROM:
-  1. Mux Vol. 1 (STR1.BIN + STR1E.BIN -> build/STREAM/STR1E.BIN) and
-     Vol. 2 (STR2.BIN + STR2E.BIN -> build/STREAM/STR2E.BIN) into single native
-     dual-audio Quarantine CCS containers (upgrading legacy 12-byte 0x2201 PCM
-     headers from Infection/Mutation to Quarantine's 16-byte voice-tagged format),
-     eliminating ~745 MiB of duplicated STR1.BIN/STR2.BIN files from the disc.
-  2. Recompress all 1,072 DATA.BIN entries and all 6 STREAM/*.BIN banks from
-     retail gzip into Standard LZ4 Frame (32 KiB independent LZ4-HC blocks,
-     magic 0x184D2204) for ~25x-40x faster zero-copy decompression on PS2 R5900.
+Repack DATA.BIN and build the Japanese cutscene banks for the .hack//IMOQ 4-in-1 Super-ROM:
+  1. Recompress all 1,072 DATA.BIN entries from retail gzip into Standard LZ4 Frame
+     (32 KiB independent LZ4-HC blocks, magic 0x184D2204).
+  2. Build the Japanese Vol. 1 and Vol. 2 cutscene banks (build/STREAM/STR1.BIN and
+     STR2.BIN): each stream is the English stream from Quarantine with its voice chunks
+     replaced by Infection's/Mutation's Japanese ones (legacy 12-byte 0x2201 PCM headers
+     upgraded to the 16-byte voice=0 format), gzipped like retail. The English and native
+     dual-audio banks ship as the retail files, so every cutscene streams at its retail
+     data rate (real hardware reading over USB cannot sustain more).
   3. Regenerate include/source/{datatbl_offsets,datatbl_files,strtbl_files}.inc
      deterministically from config/retail_tables.json.
 """
@@ -217,61 +217,45 @@ def upgrade_legacy_pcm_frame(chunk: bytes) -> bytes:
     return new_hdr + pcm_payload
 
 
-def mux_dual_audio_ccs(en_dec: bytes, jp_dec: bytes) -> bytes:
+def japanese_voice_ccs(en_dec: bytes, jp_dec: bytes) -> bytes:
     """
-    Merge Quarantine EN CCS (voice=1) + Infection/Mutation JP CCS (legacy PCM -> voice=0)
-    into a single native Quarantine dual-audio CCS matching STR3E.BIN / STR4E.BIN layout.
+    The English (Quarantine, voice=1) stream with its voice replaced by the Japanese
+    (Infection/Mutation) one: setup and per-frame PCM chunks come from the Japanese stream,
+    upgraded to the 16-byte voice=0 format; everything else is the English stream's.
+    Only one language's audio is in the result, keeping the retail data rate.
     """
     ep = parse_stream_ccs(en_dec, legacy_pcm=False)
     jp = parse_stream_ccs(jp_dec, legacy_pcm=True)
 
-    # Map JP 0x2201 frame PCM chunks by frame number
     jp_frame_pcms: Dict[int, List[bytes]] = {}
     for fnum, _fhdr, clist in jp["frames"]:
         pcms = [upgrade_legacy_pcm_frame(ch) for t, ch in clist if t == 0x2201]
         if pcms:
             jp_frame_pcms[fnum] = pcms
 
-    # If JP has no PCM at all, EN needs no muxing
-    if not jp["setup_pcms"] and not jp_frame_pcms:
-        return en_dec
-
     parts: List[bytes] = [ep["hdr"], ep["idx"], ep["setup_mk"]]
-    # Setup PCM: EN (voice=1) followed by JP (voice=0), matching native STR3E/STR4E
-    for _v, ch in ep["setup_pcms"]:
-        parts.append(ch)
-    for _v, ch in jp["setup_pcms"]:
-        parts.append(upgrade_legacy_pcm_setup(ch))
+    parts += [upgrade_legacy_pcm_setup(ch) for _v, ch in jp["setup_pcms"]]
     parts.append(ep["setup_rest"])
     parts.append(ep["frame_mk"])
 
-    # Frame section: emit each EN frame's 0x2201(voice=1), then JP's 0x2201(voice=0), then non-PCM chunks
     used_jp_frames = set()
     for fnum, fhdr, clist in ep["frames"]:
         parts.append(fhdr)
-        en_pcms = [ch for t, ch in clist if t == 0x2201]
-        non_pcms = [ch for t, ch in clist if t != 0x2201]
-        for ch in en_pcms:
-            parts.append(ch)
         if fnum in jp_frame_pcms:
-            for ch in jp_frame_pcms[fnum]:
-                parts.append(ch)
+            parts += jp_frame_pcms[fnum]
             used_jp_frames.add(fnum)
-        for ch in non_pcms:
-            parts.append(ch)
+        parts += [ch for t, ch in clist if t != 0x2201]
 
-    assert len(used_jp_frames) == len(jp_frame_pcms), (
-        f"Dropped JP PCM frames: {set(jp_frame_pcms) - used_jp_frames}"
-    )
+    assert used_jp_frames == set(jp_frame_pcms), f"Dropped JP PCM frames: {set(jp_frame_pcms) - used_jp_frames}"
 
-    muxed = b"".join(parts)
-
-    # Sanity-verify the muxed CCS re-parses cleanly with BOTH voice=1 and voice=0
-    vp = parse_stream_ccs(muxed, legacy_pcm=False)
-    v_setup = [v for v, _ in vp["setup_pcms"]]
-    if ep["setup_pcms"] and jp["setup_pcms"]:
-        assert 1 in v_setup and 0 in v_setup, f"Expected voices 1 & 0 in setup, got {v_setup}"
-    return muxed
+    out = b"".join(parts)
+    vp = parse_stream_ccs(out, legacy_pcm=False)
+    assert all(v == 0 for v, _ in vp["setup_pcms"]), "English setup PCM left in a Japanese stream"
+    for _f, _h, clist in vp["frames"]:
+        for t, ch in clist:
+            if t == 0x2201:
+                assert ch[12] == 0, "English frame PCM left in a Japanese stream"
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -379,19 +363,68 @@ def repack_data_bin(
 
 
 # ---------------------------------------------------------------------------
-# Repack all 6 STREAM/*.BIN banks (mux Vol 1/2 dual-audio + LZ4-HC all 6)
+# Cutscene banks: retail English/dual-audio banks + built Japanese Vol 1/2 banks
 # ---------------------------------------------------------------------------
 
-BANK_INFO = {
-    0: ("STRCMNE.BIN", "quarantine", "STREAM/STRCMNE.BIN"),
-    1: ("STR1E.BIN", "quarantine", "STREAM/STR1E.BIN"),
-    2: ("STR2E.BIN", "quarantine", "STREAM/STR2E.BIN"),
-    3: ("STR3E.BIN", "outbreak", "STREAM/STR3E.BIN"),
-    4: ("STR4E.BIN", "quarantine", "STREAM/STR4E.BIN"),
-    5: ("STRSUBE.BIN", "quarantine", "STREAM/STRSUBE.BIN"),
+# Bank number (STREAMDATA header type, ccCd->fpStreamP index) -> retail source of that bank.
+# Banks 0-5 ship as the retail files (tools/build_iso.py); the catalog keeps their retail offsets.
+RETAIL_BANKS = {
+    0: ("quarantine", "STREAM/STRCMNE.BIN"),
+    1: ("quarantine", "STREAM/STR1E.BIN"),
+    2: ("quarantine", "STREAM/STR2E.BIN"),
+    3: ("outbreak", "STREAM/STR3E.BIN"),
+    4: ("quarantine", "STREAM/STR4E.BIN"),
+    5: ("quarantine", "STREAM/STRSUBE.BIN"),
+}
+
+# Japanese Vol 1/2 banks built here: bank -> (English bank, stream IDs, Japanese source, output)
+JAPANESE_BANKS = {
+    6: (1, range(0, 21), "infection", "STREAM/STR1.BIN", "STR1.BIN"),
+    7: (2, range(21, 50), "mutation", "STREAM/STR2.BIN", "STR2.BIN"),
 }
 
 STR7000_CHILDREN = {"str7000TblPre", "str7000TblTown", "str7000TblTownC", "str7000TblAfter"}
+
+
+def stream_rows(arr: dict) -> List[Tuple[int, list]]:
+    """(row index, row) for the sub-stream rows of a table that hold data."""
+    return [(ri, r) for ri, r in enumerate(arr["rows"]) if ri > 0 and r[0] and r[2] > 0]
+
+
+def table_base(arr: dict) -> int:
+    return (arr["rows"][0][1] + 0x7FF) // 0x800 * SECTOR
+
+
+def sub_offset(arr: dict, row: list) -> int:
+    return table_base(arr) + (row[1] + 0x7FF) // 0x800 * SECTOR
+
+
+def check_retail_banks(arrs: Dict[str, dict], iso_paths, iso_maps) -> int:
+    """Every compressed sub-stream row of a retail-bank table must start a gzip member."""
+    checked = 0
+    handles = {}
+    try:
+        for arr in arrs.values():
+            if arr["name"].startswith(("jpV1_", "jpV2_")) or arr["name"] in STR7000_CHILDREN:
+                continue
+            bank = arr["rows"][0][3]
+            if bank not in RETAIL_BANKS:
+                continue
+            iso_k, rel = RETAIL_BANKS[bank]
+            ext = iso_maps[iso_k][rel]
+            f = handles.setdefault(iso_k, iso_paths[iso_k].open("rb"))
+            for _ri, r in stream_rows(arr):
+                if r[5] <= 0:
+                    continue
+                ofs = sub_offset(arr, r)
+                assert ofs + r[2] <= ext.size, f"{arr['name']} row {r[0]} past the end of {rel}"
+                f.seek(ext.lba * SECTOR + ofs)
+                assert f.read(2) == b"\x1f\x8b", f"{arr['name']} row {r[0]} is not a gzip member in {rel}"
+                checked += 1
+    finally:
+        for f in handles.values():
+            f.close()
+    return checked
 
 
 def repack_stream_bins(
@@ -399,7 +432,6 @@ def repack_stream_bins(
     iso_paths: Dict[str, Path],
     iso_maps: Dict[str, Dict[str, IsoExtent]],
     build_dir: Path,
-    lib: ctypes.CDLL,
     workers: int,
     table_dir: Path,
 ) -> None:
@@ -407,220 +439,100 @@ def repack_stream_bins(
     sb = manifest["stream_bins"]
     en_tbl: List[str] = sb["streamTbl"]
     jp_tbl: List[str] = sb["streamTblJp"]
-    all_arrays: List[dict] = sb["arrays"]
-    arr_by_name: Dict[str, dict] = {a["name"]: a for a in all_arrays}
+    arrs: Dict[str, dict] = {a["name"]: a for a in sb["arrays"]}
 
-    # Build map of Vol 1 (bank 1) and Vol 2 (bank 2) EN unique substreams -> matching JP substreams
-    # Key: (bank, en_abs_ofs, en_size) -> (jp_iso_key, jp_bin_path, jp_abs_ofs, jp_size, jp_gz)
-    jp_match: Dict[Tuple[int, int, int], Tuple[str, str, int, int, int]] = {}
-    for vol, lo, hi, jp_iso, jp_bin in [
-        (1, 0, 21, "infection", "STREAM/STR1.BIN"),
-        (2, 21, 50, "mutation", "STREAM/STR2.BIN"),
-    ]:
-        for idx in range(lo, hi):
-            en_name = en_tbl[idx]
-            jp_name = jp_tbl[idx]
-            if en_name == jp_name:
-                continue
-            en_rows = arr_by_name[en_name]["rows"]
-            jp_rows = arr_by_name[jp_name]["rows"]
-            en_base_sec = (en_rows[0][1] + 0x7FF) // 0x800
-            jp_base_sec = (jp_rows[0][1] + 0x7FF) // 0x800
-            en_subs = [r for r in en_rows[1:] if r[0] and r[2] > 0]
-            jp_subs = [r for r in jp_rows[1:] if r[0] and r[2] > 0]
-            assert len(en_subs) == len(jp_subs), f"Sub count mismatch at {en_name} vs {jp_name}"
-            for er, jr in zip(en_subs, jp_subs):
-                if (er[4] & 64) == 0:
-                    continue  # Static environment/model CCS — no PCM audio
-                en_abs = (en_base_sec + (er[1] + 0x7FF) // 0x800) * SECTOR
-                jp_abs = (jp_base_sec + (jr[1] + 0x7FF) // 0x800) * SECTOR
-                jp_match[(vol, en_abs, er[2])] = (jp_iso, jp_bin, jp_abs, jr[2], jr[5])
+    checked = check_retail_banks(arrs, iso_paths, iso_maps)
+    print(f"[2/2] Retail cutscene banks: {checked} sub-streams start gzip members at their catalog offsets")
 
-    # Collect all non-jpV1/jpV2 arrays in their original declaration order
-    kept_arrays = [a for a in all_arrays if not a["name"].startswith(("jpV1_", "jpV2_"))]
+    out_dir = build_dir / "STREAM"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    jp_arrays: Dict[str, List[tuple]] = {}  # Japanese table name -> rebuilt rows
 
-    # Determine the bank_type and base_ofs for every kept array
-    str7000_base_sec = (arr_by_name["str_str7000E_319C40"]["rows"][0][1] + 0x7FF) // 0x800
-
-    # Gather unique substreams per bank in deterministic order of original absolute offset
-    # Key: (bank, orig_abs_ofs, orig_size) -> (orig_gz, is_mux_target)
-    bank_unique: Dict[int, Dict[Tuple[int, int], Tuple[int, bool]]] = {b: {} for b in BANK_INFO}
-    row_ref: Dict[Tuple[str, int], Tuple[int, int, int]] = {}  # (arr_name, row_idx) -> (bank, orig_abs, orig_sz)
-
-    for arr in kept_arrays:
-        aname = arr["name"]
-        rows = arr["rows"]
-        if aname in STR7000_CHILDREN:
-            bank = 0
-            base_sec = str7000_base_sec
-            start_i = 0
-        else:
-            bank = rows[0][3]
-            if bank not in BANK_INFO:
-                continue  # dummy (-1)
-            base_sec = (rows[0][1] + 0x7FF) // 0x800
-            start_i = 1
-
-        for ri in range(start_i, len(rows)):
-            r = rows[ri]
-            if not r[0] or r[2] <= 0:
-                continue
-            abs_ofs = (base_sec + (r[1] + 0x7FF) // 0x800) * SECTOR
-            key2 = (abs_ofs, r[2])
-            row_ref[(aname, ri)] = (bank, abs_ofs, r[2])
-            if key2 not in bank_unique[bank]:
-                bank_unique[bank][key2] = (r[5], (bank, abs_ofs, r[2]) in jp_match)
-
-    print(f"[2/2] Repacking all 6 STREAM/*.BIN banks (dual-audio mux Vol 1/2 + LZ4-HC 32 KiB)...")
-    out_stream_dir = build_dir / "STREAM"
-    out_stream_dir.mkdir(parents=True, exist_ok=True)
-
-    # Map (bank, orig_abs_ofs, orig_size) -> (new_abs_ofs, new_comp_size, new_uncomp_size)
-    new_loc: Dict[Tuple[int, int, int], Tuple[int, int, int]] = {}
-    total_old_bytes = (
-        iso_maps["infection"]["STREAM/STR1.BIN"].size
-        + iso_maps["mutation"]["STREAM/STR2.BIN"].size
-    )
-    total_new_bytes = 0
-
-    for bank in (0, 1, 2, 3, 4, 5):
+    for bank, (en_bank, ids, jp_iso_k, jp_rel, out_name) in JAPANESE_BANKS.items():
         bt0 = time.monotonic()
-        out_name, src_iso_k, src_bin_p = BANK_INFO[bank]
-        src_iso = iso_paths[src_iso_k]
-        src_ext = iso_maps[src_iso_k][src_bin_p]
-        total_old_bytes += src_ext.size
+        en_iso_k, en_rel = RETAIL_BANKS[en_bank]
+        en_ext = iso_maps[en_iso_k][en_rel]
+        jp_ext = iso_maps[jp_iso_k][jp_rel]
 
-        items = sorted(bank_unique[bank].items(), key=lambda kv: kv[0][0])
-        out_path = out_stream_dir / out_name
-        cur_ofs = 0
-        mux_cnt = 0
+        # Sub-streams to write, deduplicated by their English source (tables share title parts)
+        jobs: Dict[Tuple[int, int], Optional[Tuple[int, int, int]]] = {}  # (en_ofs, en_size) -> JP (ofs, size, gz) or None
+        tables = []
+        for idx in ids:
+            en_arr, jp_name = arrs[en_tbl[idx]], jp_tbl[idx]
+            if en_tbl[idx] == jp_name:
+                continue
+            jp_arr = arrs[jp_name]
+            en_subs, jp_subs = stream_rows(en_arr), stream_rows(jp_arr)
+            assert len(en_subs) == len(jp_subs), f"Sub count mismatch at {en_arr['name']} vs {jp_name}"
+            for (_ei, er), (_ji, jr) in zip(en_subs, jp_subs):
+                key = (sub_offset(en_arr, er), er[2])
+                voiced = (er[4] & 64) != 0 and er[5] > 0
+                jobs.setdefault(key, (sub_offset(jp_arr, jr), jr[2], jr[5]) if voiced else None)
+            tables.append((jp_name, en_arr))
 
-        # Process in bounded batches so RAM stays modest (each streaming CCS can be ~50-80 MiB uncompressed)
-        batch_size = max(2, min(workers, 6))
-        with out_path.open("wb") as out_f, src_iso.open("rb") as en_f:
-            jp_f_cache: Dict[str, object] = {}
-            try:
-                def handle_sub(job):
-                    abs_ofs, orig_sz, orig_gz, en_raw, jp_raw, jp_gz = job
-                    if orig_gz > 0 and en_raw[:2] == b"\x1f\x8b":
-                        en_dec = gzip.decompress(en_raw)
-                        if jp_raw is not None:
-                            jp_dec = gzip.decompress(jp_raw) if (jp_gz > 0 and jp_raw[:2] == b"\x1f\x8b") else jp_raw
-                            final_dec = mux_dual_audio_ccs(en_dec, jp_dec)
-                        else:
-                            final_dec = en_dec
-                        comp = lz4_compress_and_verify(lib, final_dec, max_chain=64)
-                        return abs_ofs, orig_sz, comp, len(final_dec)
-                    return abs_ofs, orig_sz, en_raw, orig_gz
+        def build(item):
+            (en_ofs, en_size), jp = item
+            with iso_paths[en_iso_k].open("rb") as f:
+                f.seek(en_ext.lba * SECTOR + en_ofs)
+                en_raw = f.read(en_size)
+            if jp is None:
+                return en_raw, None  # no voice: the English sub-stream as is
+            with iso_paths[jp_iso_k].open("rb") as f:
+                f.seek(jp_ext.lba * SECTOR + jp[0])
+                jp_raw = f.read(jp[1])
+            dec = japanese_voice_ccs(gzip.decompress(en_raw), gzip.decompress(jp_raw))
+            return gzip.compress(dec, compresslevel=9, mtime=0), len(dec)
 
-                for bi in range(0, len(items), batch_size):
-                    batch = items[bi : bi + batch_size]
-                    jobs = []
-                    for (abs_ofs, orig_sz), (orig_gz, is_mux) in batch:
-                        en_f.seek(src_ext.lba * SECTOR + abs_ofs)
-                        en_raw = en_f.read(orig_sz)
-                        jp_raw = None
-                        jp_gz = 0
-                        if is_mux:
-                            mux_cnt += 1
-                            jp_iso_k, jp_bin_p, jp_abs, jp_sz, jp_gz = jp_match[(bank, abs_ofs, orig_sz)]
-                            if jp_iso_k not in jp_f_cache:
-                                jp_f_cache[jp_iso_k] = iso_paths[jp_iso_k].open("rb")
-                            jf = jp_f_cache[jp_iso_k]
-                            jext = iso_maps[jp_iso_k][jp_bin_p]
-                            jf.seek(jext.lba * SECTOR + jp_abs)
-                            jp_raw = jf.read(jp_sz)
-                        jobs.append((abs_ofs, orig_sz, orig_gz, en_raw, jp_raw, jp_gz))
+        new_loc: Dict[Tuple[int, int], Tuple[int, int, Optional[int]]] = {}
+        items = sorted(jobs.items())
+        with (out_dir / out_name).open("wb") as out, ThreadPoolExecutor(max_workers=workers) as ex:
+            for (key, _jp), (blob, dec_len) in zip(items, ex.map(build, items)):
+                ofs = out.tell()
+                out.write(blob)
+                out.write(b"\0" * (align_sector(len(blob)) - len(blob)))
+                new_loc[key] = (ofs, len(blob), dec_len)
 
-                    with ThreadPoolExecutor(max_workers=len(jobs)) as ex:
-                        for abs_ofs, orig_sz, comp, dec_len in ex.map(handle_sub, jobs):
-                            cur_ofs = align_sector(cur_ofs)
-                            if out_f.tell() < cur_ofs:
-                                out_f.write(b"\x00" * (cur_ofs - out_f.tell()))
-                            new_loc[(bank, abs_ofs, orig_sz)] = (cur_ofs, len(comp), dec_len)
-                            out_f.write(comp)
-                            cur_ofs += len(comp)
-                            padded = align_sector(cur_ofs)
-                            if padded > cur_ofs:
-                                out_f.write(b"\x00" * (padded - cur_ofs))
-                                cur_ofs = padded
-            finally:
-                for fh in jp_f_cache.values():
-                    fh.close()
+        for jp_name, en_arr in tables:
+            rows = en_arr["rows"]
+            offsets = [new_loc[(sub_offset(en_arr, r), r[2])][0] for _ri, r in stream_rows(en_arr)]
+            base = min(offsets)
+            hdr = rows[0]
+            new_rows = [(hdr[0], base, hdr[2], bank, hdr[4], hdr[5])]
+            for ri in range(1, len(rows)):
+                r = rows[ri]
+                if r[0] and r[2] > 0:
+                    ofs, size, dec_len = new_loc[(sub_offset(en_arr, r), r[2])]
+                    new_rows.append((r[0], ofs - base, size, r[3], r[4], r[5] if dec_len is None else dec_len))
+                else:
+                    new_rows.append(tuple(r))
+            jp_arrays[jp_name] = new_rows
 
-        new_sz = out_path.stat().st_size
-        total_new_bytes += new_sz
-        extra_note = ""
-        if bank == 1:
-            old_pair = src_ext.size + iso_maps["infection"]["STREAM/STR1.BIN"].size
-            extra_note = f" (merged STR1+STR1E was {old_pair/1048576:.1f} MiB, saved {(old_pair-new_sz)/1048576:+.1f} MiB, muxed {mux_cnt} dual-audio streams)"
-        elif bank == 2:
-            old_pair = src_ext.size + iso_maps["mutation"]["STREAM/STR2.BIN"].size
-            extra_note = f" (merged STR2+STR2E was {old_pair/1048576:.1f} MiB, saved {(old_pair-new_sz)/1048576:+.1f} MiB, muxed {mux_cnt} dual-audio streams)"
-        else:
-            extra_note = f" (was {src_ext.size/1048576:.1f} MiB gzip, delta {(new_sz-src_ext.size)/1048576:+.1f} MiB)"
-        print(f"  STREAM/{out_name:11s}: {len(items):3d} subs -> {new_sz/1048576:6.1f} MiB{extra_note} [{time.monotonic()-bt0:.1f}s]")
-
-    # Recompute exact header bin_ofs & relative sub_ofs for every kept array
-    # Group str_str7000E_319C40 with its 4 STR7000_CHILDREN tables
-    str7000_min_ofs = min(
-        new_loc[row_ref[(an, ri)]][0]
-        for an in ({"str_str7000E_319C40"} | STR7000_CHILDREN)
-        for ri in range(len(arr_by_name[an]["rows"]))
-        if (an, ri) in row_ref
-    )
+        size = (out_dir / out_name).stat().st_size
+        print(f"  STREAM/{out_name:9s}: {len(items):3d} subs -> {size / 1048576:6.1f} MiB (retail {jp_rel} {jp_ext.size / 1048576:.1f} MiB) [{time.monotonic() - bt0:.1f}s]")
 
     out_lines: List[str] = [
-        "// Unified 4-volume STREAM/*.BIN offset tables (dual-audio Vol 1-4, LZ4-HC 32 KiB)\n",
+        "// Cutscene stream tables: banks 0-5 are the retail files (retail offsets), banks 6-7 the\n",
+        "// Japanese Vol 1/2 banks built by tools/repack_assets.py\n",
         sb["str7000Out_src"],
         "\n\n",
     ]
-
-    for arr in kept_arrays:
+    for arr in sb["arrays"]:
         aname = arr["name"]
-        rows = arr["rows"]
-        qual = "static " if arr["static"] else ""
-        new_rows: List[Tuple[Optional[str], int, int, int, int, int]] = []
-
-        if aname in STR7000_CHILDREN:
-            bin_base = str7000_min_ofs
-            for ri, r in enumerate(rows):
-                if (aname, ri) in row_ref:
-                    n_abs, n_sz, n_gz = new_loc[row_ref[(aname, ri)]]
-                    new_rows.append((r[0], n_abs - bin_base, n_sz, r[3], r[4], n_gz))
-                else:
-                    new_rows.append(tuple(r))
+        if aname.startswith(("jpV1_", "jpV2_")):
+            if aname not in jp_arrays:
+                continue
+            rows = jp_arrays[aname]
         else:
-            bank = rows[0][3]
-            if bank not in BANK_INFO:
-                new_rows = [tuple(r) for r in rows]
-            else:
-                if aname == "str_str7000E_319C40":
-                    bin_base = str7000_min_ofs
-                else:
-                    sub_offsets = [new_loc[row_ref[(aname, ri)]][0] for ri in range(1, len(rows)) if (aname, ri) in row_ref]
-                    bin_base = min(sub_offsets) if sub_offsets else 0
-                hdr = rows[0]
-                new_rows.append((hdr[0], bin_base, hdr[2], hdr[3], hdr[4], hdr[5]))
-                for ri in range(1, len(rows)):
-                    r = rows[ri]
-                    if (aname, ri) in row_ref:
-                        n_abs, n_sz, n_gz = new_loc[row_ref[(aname, ri)]]
-                        new_rows.append((r[0], n_abs - bin_base, n_sz, r[3], r[4], n_gz))
-                    else:
-                        new_rows.append(tuple(r))
-
-        out_lines.append(f"{qual}STREAMDATA {aname}[{len(new_rows)}] = {{\n")
-        for r in new_rows:
+            rows = [tuple(r) for r in arr["rows"]]
+        qual = "static " if arr["static"] else ""
+        out_lines.append(f"{qual}STREAMDATA {aname}[{len(rows)}] = {{\n")
+        for r in rows:
             name_tok = f'"{r[0]}"' if r[0] is not None else "0"
             out_lines.append(f"    {{ {name_tok}, 0x{r[1]:x}, {r[2]}, {r[3]}, {r[4]}, {r[5]} }},\n")
         out_lines.append("};\n\n")
 
     write_if_changed(table_dir / "strtbl_files.inc", "".join(out_lines))
-    print(
-        f"  ALL 6 STREAM/*.BIN TOTAL: {total_new_bytes/1048576:.1f} MiB "
-        f"(was {total_old_bytes/1048576:.1f} MiB across 8 files, net {(total_new_bytes-total_old_bytes)/1048576:+.1f} MiB) in {time.monotonic()-t0:.1f}s"
-    )
+    print(f"  Japanese cutscene banks built in {time.monotonic() - t0:.1f}s")
 
 
 def main() -> int:
@@ -643,7 +555,7 @@ def main() -> int:
     table_dir = root_dir / "include/source"
     table_dir.mkdir(parents=True, exist_ok=True)
     repack_data_bin(manifest, iso_paths["quarantine"], iso_maps["quarantine"], build_dir, lib, args.workers, table_dir)
-    repack_stream_bins(manifest, iso_paths, iso_maps, build_dir, lib, args.workers, table_dir)
+    repack_stream_bins(manifest, iso_paths, iso_maps, build_dir, args.workers, table_dir)
     print("Asset repacking complete! Now run `ninja` and `ninja iso`.")
     return 0
 

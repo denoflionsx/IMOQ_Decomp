@@ -110,7 +110,7 @@ void ccStreamLoadPlay::WaitEnd()
         else {
             if (decodeNum < ccsTbl.size() && !(ccsTbl[decodeNum].flag & 0x80) && frameStart == 1) {
                 // Test boots skip every skippable stream
-                if (ccTestBootActive() || ((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel))
+                if (ccTestSkipStreams() || ((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel))
                     || ((ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & SCE_PADstart))) {
                     goto cancel;
                 }
@@ -415,11 +415,11 @@ ccStreamLoadPlay* ccStreamInit(int code)
 
     ccCd->cdMode.spindlctrl = 0;
 
-    if (code < 0 || code >= ccGetStreamCount() || !streamTbl[code]) {
+    sdata = ccGetStreamData(code, saveData->voice);
+    if (!sdata) {
         fprintf(stderr, "Unknown cutscene stream %d\n", code);
         abort();
     }
-    sdata = streamTbl[code];
 
     ccSnd->strSeInit(code);
 

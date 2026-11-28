@@ -110,11 +110,13 @@ void ccThDemo(void* data)
         switch (flg) {
         case 2:
             saveData->NewGame(0);
+            ccTestApplyBootOptions();
             ExitFlg = 1;
             break;
 
         case 3:
             saveData->LoadGame();
+            ccTestApplyBootOptions();
             ExitFlg = 1;
             break;
 

@@ -26,9 +26,37 @@ STREAMDATA* streamTbl[] = {
     str_str3200E_31CBC0, str_str3340E_31CC10, str_str3420E_31CC60, str_str3430E_31CCB0, str_str3440E_31CD00, str_str3450E_31CD50, str_strdummy_31CDA0,
 };
 
+// Japanese-voice tables for the Vol 1/2 streams (banks 6 and 7); 0 where the stream is the same in
+// both languages.
+STREAMDATA* streamTblJp[] = {
+    jpV1_strTitle1_1Tbl, jpV1_strTitle1_2Tbl, jpV1_str0001Tbl, jpV1_str0090Tbl, jpV1_str0110Tbl, jpV1_str0120Tbl,
+    jpV1_str0130Tbl, jpV1_str0150Tbl, jpV1_str0240Tbl, jpV1_str0250Tbl, jpV1_str0300Tbl, jpV1_str0301Tbl,
+    jpV1_str0305Tbl, jpV1_str0350Tbl, jpV1_str0570Tbl, jpV1_str0580Tbl, jpV1_str0610Tbl, jpV1_str9101Tbl,
+    jpV1_str9102Tbl, 0, jpV1_str9104Tbl, jpV2_strTitle2_1Tbl, jpV2_strTitle2_2Tbl, jpV2_str0695Tbl, jpV2_str0710Tbl,
+    jpV2_str0770Tbl, jpV2_str0780Tbl, jpV2_str0820Tbl, jpV2_str0880Tbl, jpV2_str0885Tbl, jpV2_str0932Tbl,
+    jpV2_str1040Tbl, jpV2_str1041Tbl, jpV2_str1050Tbl, jpV2_str1070Tbl, jpV2_str1090Tbl, jpV2_str9201Tbl,
+    jpV2_str9202Tbl, jpV2_str9203Tbl, jpV2_str9204Tbl, jpV2_str9205Tbl, jpV2_str9206Tbl, jpV2_str9207Tbl,
+    jpV2_str9301Tbl, jpV2_str9302Tbl, jpV2_str9303Tbl, jpV2_str9304Tbl, 0, jpV2_str9902Tbl, jpV2_str9903Tbl, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0,
+};
+static_assert(std::size(streamTblJp) == std::size(streamTbl));
+
 int ccGetStreamCount()
 {
     return static_cast<int>(std::size(streamTbl));
+}
+
+STREAMDATA* ccGetStreamData(int code, int voice)
+{
+    if (code < 0 || code >= ccGetStreamCount()) {
+        return 0;
+    }
+    if (voice == 0 && streamTblJp[code]) {
+        return streamTblJp[code];
+    }
+    return streamTbl[code];
 }
 
 STREAMDATA* ccGetGateHackTown(int town, bool crisis)
