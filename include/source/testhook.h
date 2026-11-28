@@ -48,6 +48,7 @@ enum class TestCommand : int {
     // menu closes, and the scene's script carries on. Result 0 when no tutorial menu is open.
     FinishTutorialMenu = 27,
     Ascend = 28, // in a dungeon below B1: take the up stairs to the floor above
+    GotoMarker = 29, // in The World: move the player onto event marker arg (as walking there); 0 if there is none
 };
 
 inline constexpr int kAllocCensusRows = 8;
