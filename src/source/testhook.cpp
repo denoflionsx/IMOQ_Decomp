@@ -58,9 +58,8 @@ enum SaveExtCheckError : int {
     kOverflowAccepted = -19,
     kUnreadableExtensionLoaded = -22,
     kGameChangedByFailedLoad = -23,
+    kNotSavePoint = -24,
 };
-
-
 
 // Live allocations while the driver tracks them (TestHook::trackAllocs), by address
 struct AllocRecord {
@@ -208,7 +207,7 @@ int SaveExtCheck()
     ccSetBbsState(saveData, 2, static_cast<int>(std::size(saveData->bbsList[0])) + 12, 3);
     const int keyItem = std::ssize(saveData->KeyItems()) - 1; // the last key item, past the retail table when there are more than 320
     saveData->AddItem(0, 15, keyItem, 2);
-    saveData->AddTradeCount(4, 25);  // party member past the retail slots
+    saveData->AddTradeCount(4, 25); // party member past the retail slots
     saveData->AddTradeCount(4, 25);
     saveData->SetTradeCount(8, 300, 7); // NPC without a retail slot
     // Counters, quantities and earlier event steps carry over from the loaded slot, so compare
@@ -224,8 +223,8 @@ int SaveExtCheck()
 
     saveExt.Clear();
     ccSyncExtensionFromSave();
-    if (ccKeywordKnown(keyword) || ccCheckEventBit(grp, bit) || ccSharedStorage()[storageSlot].id >= 0 || ccEnemyKills(enemy) || ccEventWordValue(lateEvent) || ccEventStatus(lateStatus)
-        || WallOn(saveData, lateWallpaper)) {
+    if (ccKeywordKnown(keyword) || ccCheckEventBit(grp, bit) || ccSharedStorage()[storageSlot].id >= 0 || ccEnemyKills(enemy) || ccEventWordValue(lateEvent)
+        || ccEventStatus(lateStatus) || WallOn(saveData, lateWallpaper)) {
         return kNotCleared;
     }
 
@@ -364,39 +363,6 @@ int StartDataDrain()
     return kResultOk;
 }
 
-// Moves the player next to the nearest active magic portal, close enough for it to open
-int GotoPortal()
-{
-    constexpr float kBeside = 150.0f;
-    if (!g_entCtrl) {
-        return 0;
-    }
-    ccEntryObj* best = 0;
-    float bestDist = 0.0f;
-    ccEntryObj* obj = g_entCtrl->mcHead;
-    for (int i = 0; i < g_entCtrl->mcNum && obj; i++, obj = obj->next) {
-        if (!obj->objFlag || obj->condition.dead) {
-            continue;
-        }
-        const float dx = obj->pos[0] - plw.pw->pos[0];
-        const float dy = obj->pos[1] - plw.pw->pos[1];
-        const float dist = dx * dx + dy * dy;
-        if (!best || dist < bestDist) {
-            best = obj;
-            bestDist = dist;
-        }
-    }
-    if (!best) {
-        return 0;
-    }
-    sceVu0CopyVector(plw.pw->pos, best->pos);
-    plw.pw->pos[0] += kBeside;
-    // posP is the player's position in player space, which is centred on the player: always zero
-    // for the player itself (the player's update moves pos by it each frame)
-    ZERO_VECTOR(plw.pw->posP);
-    return kResultOk;
-}
-
 // A room exists when some cell of the floor's layout belongs to it (the map the game uses to tell
 // which room the player is in); generated and event dungeons alike, and indices can have gaps
 bool RoomExists(DUNGEON* dungeon, int floor, int room)
@@ -434,6 +400,71 @@ void RoomArrival(DUNGEON* dungeon, int floor, int room, float* out)
     out[0] = door[0] + dx * step;
     out[1] = door[1] + dy * step;
     out[2] = centre[2];
+}
+
+// A magic portal not yet opened: the enemy kind (type 0) or the item kind (gimmick 15)
+bool IsClosedPortal(const ccEntryObj* obj, bool gimmick)
+{
+    constexpr int kPortalGimmick = 15;
+    return obj->objFlag && !obj->condition.dead && (!gimmick || obj->entParam.id == kPortalGimmick);
+}
+
+// Swaps the loaded dungeon room for another on this floor, as GotoNextRoom does
+void SwapRoom(DUNGEON* dungeon, int room)
+{
+    dungeon->room[dungeon->level][game->block]->HitDisable();
+    dungeon->DeleteRoom(dungeon->level, game->block);
+    dungeon->SetRoom(dungeon->level, room);
+}
+
+// Moves the player beside the nearest magic portal not yet opened, close enough for it to open.
+// In a dungeon only this floor's portals count, and one in another room is reached by walking into
+// that room (a scene change: result 2). Result 0 when none is left.
+int GotoPortal()
+{
+    constexpr float kBeside = 150.0f;
+    if (!g_entCtrl || !plw.pw) {
+        return 0;
+    }
+    DUNGEON* dungeon = game->GetArea() == 2 ? worldman->dungeon[game->GetDungeon()] : nullptr;
+    ccEntryObj* best = 0;
+    float bestDist = 0.0f;
+    const auto consider = [&](ccEntryObj* head, int num, bool gimmick) {
+        ccEntryObj* obj = head;
+        for (int i = 0; i < num && obj; i++, obj = obj->next) {
+            if (!IsClosedPortal(obj, gimmick) || (dungeon && obj->entParam.floor != dungeon->level)) {
+                continue;
+            }
+            const float dx = obj->pos[0] - plw.pw->pos[0];
+            const float dy = obj->pos[1] - plw.pw->pos[1];
+            const float dist = dx * dx + dy * dy;
+            if (!best || dist < bestDist) {
+                best = obj;
+                bestDist = dist;
+            }
+        }
+    };
+    consider(g_entCtrl->mcHead, g_entCtrl->mcNum, false);
+    consider(g_entCtrl->gimHead, g_entCtrl->gimNum, true);
+    if (!best) {
+        return 0;
+    }
+    if (dungeon && best->entParam.block != game->block) {
+        if (!dungeon->room[dungeon->level][game->block] || !RoomExists(dungeon, dungeon->level, best->entParam.block)) {
+            return 0;
+        }
+        SwapRoom(dungeon, best->entParam.block);
+        sceVu0CopyVector(worldman->position, best->entParam.pos);
+        worldman->position[0] += kBeside;
+        game->ChangeScene(-2, -2, -2, -2, -2, best->entParam.block);
+        return 2;
+    }
+    sceVu0CopyVector(plw.pw->pos, best->pos);
+    plw.pw->pos[0] += kBeside;
+    // posP is the player's position in player space, which is centred on the player: always zero
+    // for the player itself (the player's update moves pos by it each frame)
+    ZERO_VECTOR(plw.pw->posP);
+    return kResultOk;
 }
 
 // Story actions (see TestCommand); each mirrors the game's menu for the same choice
@@ -552,6 +583,23 @@ int Descend()
     return kResultOk;
 }
 
+int Ascend()
+{
+    // As DUNGEON::GotoNextRoom from the up-stair room, then the world manager's floor change
+    DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
+    if (!dungeon || game->GetArea() != 2 || dungeon->level == 0 || !dungeon->room[dungeon->level][game->block]) {
+        return 0;
+    }
+    const int level = dungeon->level;
+    dungeon->room[level][game->block]->HitDisable();
+    dungeon->DeleteRoom(level, game->block);
+    sceVu0CopyVector(worldman->position, dungeon->startpos[level - 1][1]);
+    dungeon->SetRoom(level - 1, dungeon->DownRoom[level - 1]);
+    dungeon->level--;
+    game->ChangeScene(2, -2, -2, -2, dungeon->level, dungeon->GetDownRoom());
+    return kResultOk;
+}
+
 int Attack()
 {
     // The action button on an enemy: a normal attack (skill 1) held on that target
@@ -634,7 +682,14 @@ int RunCommand(imoq::TestCommand command, int arg)
 {
     switch (command) {
     case imoq::TestCommand::Save:
-        return OpenTestSlot() ? WriteTestSave() : kNoTestSlot;
+        // Where the player can save: the desktop, the top page, or a town (not fields and dungeons)
+        if (game->GetStatus() == 5 && game->GetArea() != 0) {
+            return kNotSavePoint;
+        }
+        if (!OpenTestSlot()) {
+            return kNoTestSlot;
+        }
+        return WriteTestSave() == 0x101C ? kResultOk : kWriteFailed;
     case imoq::TestCommand::Load:
         return OpenCard(arg, false) ? saveSys->ReadSlot() : kNoSaveDirectory;
     case imoq::TestCommand::SaveExtCheck:
@@ -644,7 +699,12 @@ int RunCommand(imoq::TestCommand command, int arg)
         game->ChangeArea(0, saveData->lastTown);
         return kResultOk;
     case imoq::TestCommand::EnterDungeon:
-        game->ChangeArea(2, 0);
+        // Touching the field's door: its dungeon, or in a field built from blocks (Hidden Forbidden
+        // Holy Ground) the other block
+        if (game->GetArea() != 1 || !plw.pw) {
+            return 0;
+        }
+        worldman->Enter(plw.pw->pos);
         return kResultOk;
     case imoq::TestCommand::GotoRoom: {
         // Swap the loaded room as GotoNextRoom does, then arrive inside the new room
@@ -652,9 +712,7 @@ int RunCommand(imoq::TestCommand command, int arg)
         if (!dungeon || !RoomExists(dungeon, dungeon->level, arg) || arg == game->block || !dungeon->room[dungeon->level][game->block]) {
             return 0;
         }
-        dungeon->room[dungeon->level][game->block]->HitDisable();
-        dungeon->DeleteRoom(dungeon->level, game->block);
-        dungeon->SetRoom(dungeon->level, arg);
+        SwapRoom(dungeon, arg);
         sceVu0FVECTOR arrive;
         RoomArrival(dungeon, dungeon->level, arg, arrive);
         sceVu0CopyVector(worldman->position, arrive);
@@ -701,6 +759,8 @@ int RunCommand(imoq::TestCommand command, int arg)
         return ChangeServer(arg);
     case imoq::TestCommand::FinishTutorialMenu:
         return FinishTutorialMenu();
+    case imoq::TestCommand::Ascend:
+        return Ascend();
     case imoq::TestCommand::GotoPortal:
         return GotoPortal();
     case imoq::TestCommand::DataDrain:
