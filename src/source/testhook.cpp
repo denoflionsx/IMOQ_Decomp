@@ -9,6 +9,11 @@
 #include "source/dungeon.h"
 #include "source/enemy.h"
 #include "source/entctrl.h"
+#include "source/event.h"
+#include "source/party.h"
+#include "source/skill.h"
+#include "source/spcchar.h"
+#include "system/thread.h"
 #include "source/gamectrl.h"
 #include "source/mcard.h"
 #include "system/sysmem.h"
@@ -431,6 +436,200 @@ void RoomArrival(DUNGEON* dungeon, int floor, int room, float* out)
     out[2] = centre[2];
 }
 
+// Story actions (see TestCommand); each mirrors the game's menu for the same choice
+
+int ReadMail(int msg)
+{
+    // The mail viewer marks an opened mail read unless it already holds a reply choice
+    const int state = saveData->GetMailStatus(msg);
+    if (game->GetStatus() != 2 || state < 1 || state > 6) {
+        return 0;
+    }
+    if (state != 5 && state != 6) {
+        saveData->SetMailStatus(msg, 4);
+    }
+    return kResultOk;
+}
+
+int ReadBbs(int thread, int post)
+{
+    // The BBS marks a post read (state 3) once it has been opened; locked posts are not listed
+    if (game->GetStatus() != 3 || !ccBbsState(saveData, thread, post)) {
+        return 0;
+    }
+    ccSetBbsState(saveData, thread, post, 3);
+    return kResultOk;
+}
+
+int TalkTo(int type, int code)
+{
+    // The action button on the targeted character: an event that registered the target takes it
+    ccChar* target = ccCheckTargetTypeId(1 << type, code);
+    if (!target || !plw.pw) {
+        return 0;
+    }
+    cmndTarget = target;
+    return eventMng->CheckOperate(9, 0) ? 2 : kResultOk;
+}
+
+void ThreadPartyAdd(ccTscb* tscb)
+{
+    // As the party menu's join thread: loading the member needs a thread of its own
+    tscb->mask |= 0x12;
+    tscb->name = "TEST PARTY ADD";
+    ccPartyManager.AddMember(tscb->param[1]);
+    tscb->param[0] = 0;
+    for (;;) {
+        tscb->Breath(1);
+    }
+}
+
+int AddMember(int id)
+{
+    // Member Address: an address the player holds, a free party slot, someone not already along
+    constexpr int kPartyMax = 3;
+    if (id <= 0 || id >= 32 || !(saveData->partyMemberCall & (1 << id)) || ccPartyManager.GetNum() >= kPartyMax || ccPartyManager.CheckMemberID(id) != -1) {
+        return 0;
+    }
+    ccTscb* tscb = ccStartThread(reinterpret_cast<void (*)(void*)>(ThreadPartyAdd), 0x22, 0x1000);
+    tscb->SetParam(0, 1);
+    tscb->SetParam(1, id);
+    return kResultOk;
+}
+
+int ChaosGate(int w0, int w1, int w2)
+{
+    // The Chaos Gate menu's word entry: events see the words and may refuse; an unhacked protected
+    // area needs Gate Hacking; otherwise the party transfers
+    if (game->GetArea() != 0) {
+        return 0;
+    }
+    worldman->SimGenerateCode(w0, w1, w2);
+    if (!eventMng->CheckAreaCode(w0, w1, w2)) {
+        return 0;
+    }
+    if (worldman->GetEventAreaNumber()) {
+        EVENTAREA_INFO* info = worldman->GetEventAreaInfo();
+        const bool broken = saveData->protectArea[info->code / 32] & (1 << (info->code % 32));
+        if (!broken && info->server == game->GetServer() && (info->protect[1] || info->protect[3] || info->protect[5] || info->protect[7])) {
+            return 0;
+        }
+    }
+    ccSpcManager.DeleteNoPartyMember();
+    if (!worldman->GetEventAreaNumber()) {
+        saveData->SetGateRecord(game->GetServer(), w0 * 1000000 + w1 * 1000 + w2);
+    }
+    saveData->areaCount = std::min(saveData->areaCount + 1, 10000);
+    worldman->SetGenerateCode(w0, w1, w2);
+    return kResultOk;
+}
+
+int EventPoint(int num)
+{
+    for (int i = 0; i < 16; i++) {
+        ccEvPoint* p = eventMng->GetEvPoint(i);
+        if (p->evnum == num) {
+            return p->floor << 16 | p->block;
+        }
+    }
+    return -1;
+}
+
+int Descend()
+{
+    // As DUNGEON::GotoNextRoom from the down-stair room, then the world manager's floor change
+    DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
+    if (!dungeon || game->GetArea() != 2 || dungeon->level + 1 >= dungeon->maxFloor || !dungeon->room[dungeon->level][game->block]) {
+        return 0;
+    }
+    const int level = dungeon->level;
+    dungeon->room[level][game->block]->HitDisable();
+    dungeon->DeleteRoom(level, game->block);
+    sceVu0CopyVector(worldman->position, dungeon->startpos[level + 1][0]);
+    dungeon->SetRoom(level + 1, dungeon->UpRoom[level + 1]);
+    dungeon->level++;
+    game->ChangeScene(2, -2, -2, -2, dungeon->level, 0);
+    return kResultOk;
+}
+
+int Attack()
+{
+    // The action button on an enemy: a normal attack (skill 1) held on that target
+    ccChar* best = 0;
+    float bestDist = 0.0f;
+    for (ccChar* c = cmndEneRoot; c; c = c->cmndLink) {
+        if (c->condition.dead || !(c->base->type & 0xE0)) {
+            continue;
+        }
+        const float dx = c->pos[0] - plw.pw->pos[0];
+        const float dy = c->pos[1] - plw.pw->pos[1];
+        if (!best || dx * dx + dy * dy < bestDist) {
+            best = c;
+            bestDist = dx * dx + dy * dy;
+        }
+    }
+    if (!best || ccSkillCheck(plw.pw)) {
+        return 0;
+    }
+    cmndTarget = best;
+    cmndTargetFix = 1;
+    ccSkillRequest(plw.pw, best, 1);
+    ccMenu->plAttack = 1;
+    return kResultOk;
+}
+
+// FinishTutorialMenu, carried out by the menu thread (ccTestMenuFrame)
+enum class TutorialFinish {
+    Idle,
+    Requested,
+    Joining, // Orca is being added (the party tutorial's join thread)
+};
+TutorialFinish tutorialFinish = TutorialFinish::Idle;
+ccTscb* tutorialJoin = 0;
+constexpr int kTutorialPartner = 2; // Orca: the party tutorial invites him (PartyInMenuT faceNum)
+
+bool PartyTutorialMenu(int menu)
+{
+    return menu == kMenuPersonalT || menu == kMenuPartyT || menu == kMenuPartyInT;
+}
+
+bool TutorialMenu(int menu)
+{
+    switch (menu) {
+    case kMenuGateT:
+    case kMenuGtNewT:
+    case kMenuPersonalTS:
+    case kMenuSkillT:
+    case kMenuTargetT:
+    case kMenuChatT:
+    case kMenuItemBoxT:
+    case kMenuItemBoxT2:
+        return true;
+    default:
+        return PartyTutorialMenu(menu);
+    }
+}
+
+int FinishTutorialMenu()
+{
+    if (!ccMenu || !TutorialMenu(ccMenu->menu) || tutorialFinish != TutorialFinish::Idle) {
+        return 0;
+    }
+    tutorialFinish = TutorialFinish::Requested;
+    return kResultOk;
+}
+
+int ChangeServer(int town)
+{
+    // Chaos Gate "Other Servers" (operation 16): an unlocked town other than this one
+    if (game->GetArea() != 0 || town < 0 || town >= 16 || town == game->town || !(saveData->townMoveFlag & (1 << town)) || !eventMng->CheckOperate(16, 0)) {
+        return 0;
+    }
+    ccSpcManager.DeleteNoPartyMember();
+    game->ChangeArea(0, town);
+    return kResultOk;
+}
+
 int RunCommand(imoq::TestCommand command, int arg)
 {
     switch (command) {
@@ -480,6 +679,28 @@ int RunCommand(imoq::TestCommand command, int arg)
         ccMenu->mode = 0;
         ccMenu->firstTime = 1;
         return kResultOk;
+    case imoq::TestCommand::ReadMail:
+        return ReadMail(arg);
+    case imoq::TestCommand::ReadBbs:
+        return ReadBbs(arg >> 16, arg & 0xFFFF);
+    case imoq::TestCommand::Operate:
+        return eventMng->CheckOperate(arg, 0) ? kResultOk : 0;
+    case imoq::TestCommand::TalkTo:
+        return TalkTo(arg >> 16, arg & 0xFFFF);
+    case imoq::TestCommand::AddMember:
+        return AddMember(arg);
+    case imoq::TestCommand::ChaosGate:
+        return ChaosGate(arg & 0x3FF, (arg >> 10) & 0x3FF, (arg >> 20) & 0x3FF);
+    case imoq::TestCommand::EventPoint:
+        return EventPoint(arg);
+    case imoq::TestCommand::Descend:
+        return Descend();
+    case imoq::TestCommand::Attack:
+        return Attack();
+    case imoq::TestCommand::ChangeServer:
+        return ChangeServer(arg);
+    case imoq::TestCommand::FinishTutorialMenu:
+        return FinishTutorialMenu();
     case imoq::TestCommand::GotoPortal:
         return GotoPortal();
     case imoq::TestCommand::DataDrain:
@@ -515,6 +736,49 @@ bool ccTestArmed()
 bool ccTestBootActive()
 {
     return ccTestArmed() && ccTestHook.boot != imoq::TestBoot::Normal;
+}
+
+void ccTestMenuFrame()
+{
+    switch (tutorialFinish) {
+    case TutorialFinish::Idle:
+        break;
+    case TutorialFinish::Requested:
+        if (!TutorialMenu(ccMenu->menu)) {
+            tutorialFinish = TutorialFinish::Idle;
+        }
+        else if (PartyTutorialMenu(ccMenu->menu) && ccPartyManager.CheckMemberID(kTutorialPartner) == -1) {
+            // As PartyInMenuT: the join thread adds Orca, then the menu shows his face and closes
+            tutorialJoin = ccStartThread(reinterpret_cast<void (*)(void*)>(ThreadPartyAdd), 0x22, 0x1000);
+            tutorialJoin->SetParam(0, 1);
+            tutorialJoin->SetParam(1, kTutorialPartner);
+            tutorialFinish = TutorialFinish::Joining;
+        }
+        else {
+            ccMenu->CloseMenu();
+            tutorialFinish = TutorialFinish::Idle;
+        }
+        break;
+    case TutorialFinish::Joining:
+        if (!tutorialJoin->param[0]) {
+            ccDeleteThread(tutorialJoin);
+            tutorialJoin = 0;
+            ccMenu->SetMenuFace(kTutorialPartner);
+            ccMenu->CloseMenu();
+            tutorialFinish = TutorialFinish::Idle;
+        }
+        break;
+    }
+}
+
+unsigned int ccTestTakePadTap()
+{
+    if (!ccTestArmed() || !ccTestHook.padTap) {
+        return 0;
+    }
+    const unsigned int tap = ccTestHook.padTap;
+    ccTestHook.padTap = 0;
+    return tap;
 }
 
 bool ccTestSkipStreams()
@@ -588,6 +852,9 @@ void ccTestTick()
         ccFreeObserver = ObserveFree;
     }
     ccTestHook.heapUsed = ccHeap::useSize;
+    if (saveData) {
+        ccTestHook.padOk = saveData->assignPADok;
+    }
 }
 
 void ccTestOnFrame()

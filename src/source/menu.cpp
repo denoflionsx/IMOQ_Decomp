@@ -4385,6 +4385,7 @@ void ccThMenu(void* data)
     } while (!pl);
     for (;;) {
         tsmMenu->Breath(1);
+        ccTestMenuFrame();
         ccTestHook.menuId = ccMenu->menu;
         if (ccMenu->menu >= 0 && ccMenu->menu < std::ssize(menuList)) {
             ccTestHook.menuSelect = menuList[ccMenu->menu].select;
