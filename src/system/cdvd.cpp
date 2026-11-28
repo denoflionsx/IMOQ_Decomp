@@ -39,7 +39,8 @@ void ccCdInit()
     while (!sceCdSearchFile(&ccCd->fpData, "\\DATA\\DATA.BIN;1")) {
     }
 
-    // All 6 stream banks are unified dual-audio (JP + EN interleaved, LZ4-HC).
+    // Cutscene banks, indexed by STREAMDATA::type: the retail English and dual-audio banks (0-5)
+    // and the Japanese Vol 1/2 banks (6, 7)
     while (!sceCdSearchFile(&ccCd->fpStreamP[0], "\\STREAM\\STRCMNE.BIN;1")) {
     }
 
@@ -56,6 +57,12 @@ void ccCdInit()
     }
 
     while (!sceCdSearchFile(&ccCd->fpStreamP[4], "\\STREAM\\STR4E.BIN;1")) {
+    }
+
+    while (!sceCdSearchFile(&ccCd->fpStreamP[6], "\\STREAM\\STR1.BIN;1")) {
+    }
+
+    while (!sceCdSearchFile(&ccCd->fpStreamP[7], "\\STREAM\\STR2.BIN;1")) {
     }
 
     sceSifInitRpc(0);

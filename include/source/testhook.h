@@ -56,6 +56,8 @@ struct TestHook {
     int overlayReleases;   // game: times an overlay freed its globals' memory before being replaced
     int overlayFreed;      // game: bytes that release returned to ccHeap
     int testSaveDir;       // driver: 1 to send the game's card saves to a test-only directory
+    int playStreams;       // driver: 1 to let cutscene streams play instead of skipping them
+    int bootVoice;         // driver: voice language + 1 for the test boot (1 Japanese, 2 English); 0 keeps the save's
     int trackAllocs;       // driver: 1 to record live allocations and their callers
     int allocCycle;        // driver: tracking cycle new allocations are tagged with
     int allocOverflow;     // game: 1 if the allocation table filled up
@@ -75,6 +77,10 @@ extern volatile imoq::TestHook ccTestHook;
 bool ccTestArmed();
 // True for any armed test boot (cutscenes skip and dialogue advances)
 bool ccTestBootActive();
+// Test boots skip cutscene streams unless the driver asked to watch them
+bool ccTestSkipStreams();
+// Applies the driver's boot options (voice language) once the boot's save data is in place
+void ccTestApplyBootOptions();
 bool ccTestBootNewGame();
 // True once the save requested by TestBoot::LoadSlot has loaded (false while pending or on failure).
 bool ccTestBootLoadSlot();

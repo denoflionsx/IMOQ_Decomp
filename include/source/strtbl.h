@@ -22,7 +22,10 @@ extern STREAMDATA str7000TblPre[];
 STREAMDATA* ccGetGateHackTown(int town, bool crisis);
 STREAMDATA* ccGetGateHackDestination(int area);
 extern STREAMDATA* streamTbl[];
+extern STREAMDATA* streamTblJp[];
 
 int ccGetStreamCount();
+// The table for stream code in the given voice language (0 Japanese, 1 English), or 0 if unknown
+STREAMDATA* ccGetStreamData(int code, int voice);
 
 #endif
