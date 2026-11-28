@@ -1,9 +1,14 @@
 #include "source/testhook.h"
+#include <algorithm>
 #include "imoq/text.h"
 
 #include "string.h"
 #include "source/ccSaveData.h"
+#include "source/boss.h"
 #include "source/dungeon.h"
+#include "source/enemy.h"
+#include "source/entctrl.h"
+#include "source/gamectrl.h"
 #include "source/mcard.h"
 #include "system/sysmem.h"
 #include "source/menu.h"
@@ -18,7 +23,11 @@ volatile imoq::TestHook ccTestHook;
 
 namespace {
 
-constexpr int kTestPort = 0;
+// Memory card port the test commands and boot load use (the driver's choice, slot 1 by default)
+int TestPort()
+{
+    return ccTestHook.cardPort == 1 ? 1 : 0;
+}
 constexpr int kResultOk = 1;
 
 // Result codes for TestCommand::SaveExtCheck; each names the step that failed.
@@ -136,20 +145,20 @@ int AllocCensus(int first, int last)
 // the card for saving as the save menu does; otherwise a missing directory just fails.
 bool OpenCard(int slot, bool create)
 {
-    saveSys->port = kTestPort;
+    saveSys->port = TestPort();
     saveSys->fileNum = slot;
     if (!create) {
         return saveSys->ReadInfo();
     }
     // As the save menu does: acknowledges a newly inserted card. An unformatted card (a new
     // emulator card) holds no data, so it is formatted, as the menu would offer to.
-    if (ccMc->CheckPort(kTestPort, 0) == 2 && ccMc->Format(kTestPort, 0) == 8) {
+    if (ccMc->CheckPort(TestPort(), 0) == 2 && ccMc->Format(TestPort(), 0) == 8) {
         return false;
     }
     if (saveSys->ReadInfo()) {
         return true;
     }
-    const int made = ccMc->MakeDir(kTestPort, 0);
+    const int made = ccMc->MakeDir(TestPort(), 0);
     return made != 9 && made != 6;
 }
 
@@ -248,7 +257,7 @@ int SaveExtCheck()
     // An extension file from a newer build fails the load and leaves the game as it was; saving
     // again replaces it
     const unsigned int future[] = { 0x58514D49, 99, 0 };
-    if (ccMc->SlotWrite(kTestPort, saveSys->fileNum, ccMcard::kSlotExt, future, sizeof(future)) != 0) {
+    if (ccMc->SlotWrite(TestPort(), saveSys->fileNum, ccMcard::kSlotExt, future, sizeof(future)) != 0) {
         return kWriteFailed;
     }
     ccSetEventStatus(lateStatus, 9);
@@ -300,6 +309,88 @@ int SaveFormatCheck()
     return kResultOk;
 }
 
+bool ProtectBroken(ccChar* c)
+{
+    if (c->base->type & 0x60) {
+        return static_cast<ccEnemyParam*>(c->personality)->PPcount != 0;
+    }
+    if (c->base->type & 0x80) {
+        return static_cast<ccBossParam*>(c->personality)->PPcount != 0;
+    }
+    return false;
+}
+
+// Target of a DataDrain command, held until the drain menu has frozen the world
+ccChar* pendingDrainTarget = 0;
+
+// Starts Data Drain the way the skill menu does once a target is confirmed: the menu runs
+// kMenuDataDrain with the basic drain skill and the target holds still (affect 13). The skill menu
+// has the world asleep when it does this, so the affect waits until the drain menu has frozen it
+// (ApplyPendingDrain); applied earlier, the enemy would drain itself before the menu runs.
+int StartDataDrain()
+{
+    constexpr int kBasicDrainSkill = 2;
+    ccChar* best = 0;
+    float bestDist = 0.0f;
+    for (ccChar* c = cmndEneRoot; c; c = c->cmndLink) {
+        if (c->condition.dead || !ProtectBroken(c)) {
+            continue;
+        }
+        const float dx = c->pos[0] - plw.pw->pos[0];
+        const float dy = c->pos[1] - plw.pw->pos[1];
+        const float dist = dx * dx + dy * dy;
+        if (!best || dist < bestDist) {
+            best = c;
+            bestDist = dist;
+        }
+    }
+    if (!best) {
+        return 0;
+    }
+    cmndTarget = best;
+    cmndTargetFix = 1;
+    pendingDrainTarget = best;
+    ccMenu->itemNum = kBasicDrainSkill;
+    // Mode 0: opening the menu puts the world to sleep
+    ccMenu->openReqNum = kMenuOpenNoWindow | kMenuDataDrain;
+    ccMenu->mode = 0;
+    ccMenu->firstTime = 1;
+    return kResultOk;
+}
+
+// Moves the player next to the nearest active magic portal, close enough for it to open
+int GotoPortal()
+{
+    constexpr float kBeside = 150.0f;
+    if (!g_entCtrl) {
+        return 0;
+    }
+    ccEntryObj* best = 0;
+    float bestDist = 0.0f;
+    ccEntryObj* obj = g_entCtrl->mcHead;
+    for (int i = 0; i < g_entCtrl->mcNum && obj; i++, obj = obj->next) {
+        if (!obj->objFlag || obj->condition.dead) {
+            continue;
+        }
+        const float dx = obj->pos[0] - plw.pw->pos[0];
+        const float dy = obj->pos[1] - plw.pw->pos[1];
+        const float dist = dx * dx + dy * dy;
+        if (!best || dist < bestDist) {
+            best = obj;
+            bestDist = dist;
+        }
+    }
+    if (!best) {
+        return 0;
+    }
+    sceVu0CopyVector(plw.pw->pos, best->pos);
+    plw.pw->pos[0] += kBeside;
+    // posP is the player's position in player space, which is centred on the player: always zero
+    // for the player itself (the player's update moves pos by it each frame)
+    ZERO_VECTOR(plw.pw->posP);
+    return kResultOk;
+}
+
 int RunCommand(imoq::TestCommand command, int arg)
 {
     switch (command) {
@@ -319,7 +410,9 @@ int RunCommand(imoq::TestCommand command, int arg)
     case imoq::TestCommand::GotoRoom: {
         // Swap the loaded room as GotoNextRoom does, then arrive at the new room's centre
         DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
-        if (!dungeon || arg < 0 || arg >= dungeon->roomsPerFloor || !dungeon->room[dungeon->level][game->block]) {
+        // Generated floors use their first floorRoomNum room slots; the rest hold no room
+        const int rooms = dungeon && dungeon->floorRoomNum > 0 ? std::min(dungeon->floorRoomNum, dungeon->roomsPerFloor) : 0;
+        if (!dungeon || arg < 0 || arg >= rooms || !dungeon->room[dungeon->level][game->block]) {
             return 0;
         }
         dungeon->room[dungeon->level][game->block]->HitDisable();
@@ -347,6 +440,10 @@ int RunCommand(imoq::TestCommand command, int arg)
         ccMenu->mode = 0;
         ccMenu->firstTime = 1;
         return kResultOk;
+    case imoq::TestCommand::GotoPortal:
+        return GotoPortal();
+    case imoq::TestCommand::DataDrain:
+        return StartDataDrain();
     case imoq::TestCommand::AllocCensus:
         return AllocCensus(arg & 0xFFFF, arg >> 16);
     case imoq::TestCommand::SaveFormatCheck:
@@ -434,7 +531,7 @@ bool ccTestRunBootLoad()
     const int slot = ccTestHook.bootSlot;
     bootLoadOk = vol >= 1 && vol <= imoq::kUnifiedSaveVolume && slot >= 0 && slot < imoq::kSaveSlotCount;
     if (bootLoadOk) {
-        saveSys->port = kTestPort;
+        saveSys->port = TestPort();
         saveSys->fileNum = slot;
         bootLoadOk = saveSys->ReadInfo(vol) && saveSys->ReadSlot(vol) == 0x1017;
     }
@@ -455,6 +552,10 @@ void ccTestTick()
 
 void ccTestOnFrame()
 {
+    if (pendingDrainTarget && ccMenu && ccMenu->menu == kMenuDataDrain) {
+        pendingDrainTarget->EntryAffect(plw.pw, 13, 0, 0, 0);
+        pendingDrainTarget = 0;
+    }
     if (!ccTestArmed() || ccTestHook.command == imoq::TestCommand::None) {
         return;
     }
