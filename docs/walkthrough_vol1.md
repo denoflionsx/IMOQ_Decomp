@@ -78,8 +78,9 @@ the words; scripts check the party at the Chaos Gate and refuse otherwise.
 5. **G10** (ML0040) — desktop / top page. Read mail **6**; on the top page select the first entry
    (maintenance notice, operation 6) and read BBS post **thread 2 / post 0**. Then read mail **7**
    (desktop), and visit the top page once more to complete.
-6. **G11** (MG0150) — Mac Anu. Talk to BlackRose (or try the Chaos Gate); answer **"Yes, by all
-   means"** (choice 1 of message 4; "Yeah, I'll go" if asked again). Add BlackRose (ID 15) to the
+6. **G11** (MG0150) — Mac Anu. Use the **Chaos Gate** (target type 13, code 16): BlackRose calls
+   out (talking to her first only gets "I'm busy"); answer **"Yes, by all means"** (choice 1 of
+   message 4; "Yeah, I'll go" if asked again). Add BlackRose (ID 15) to the
    party and enter **Hidden Forbidden Holy Ground** (code 15). At the field's block 1 the book scene
    plays: **Kite gets the bracelet** (Data Drain, Gate Hacking) and returns to Mac Anu.
 7. **G12** (ML0070) — read mails **8** and **9** (desktop) and BBS **thread 2 / post 1** (top page).

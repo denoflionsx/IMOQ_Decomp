@@ -37,6 +37,10 @@ ISO = ROOT / 'build' / 'IMOQ.iso'
 NM = ROOT / 'tools/toolchain/ps2dev/ps2dev/ee/bin/mips64r5900el-ps2-elf-nm'
 LOG = ROOT / 'build' / 'pcsx2_test.log'
 PINE_PORT = 28011
+MYMC = ROOT / '.venv' / 'bin' / 'mymcplus'
+TEST_SAVE_DIR = 'BASLUS-20564IMOQTEST'  # include/source/mcard.cpp kTestSaveDir
+# --test story keeps the save made after each group here (vol1_gNN.psu) as a starting point
+STORY_SAVES = Path(os.environ.get('IMOQ_STORY_SAVES', Path.home() / '.local/share/imoq/story_saves'))
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
@@ -182,6 +186,37 @@ def wait_for_card_flush(folder, quiet=5, limit=90):
     return False
 
 
+def story_save_path(group):
+    return STORY_SAVES / f'vol1_g{group:02d}.psu'
+
+
+def keep_story_save(group, card):
+    """Copy the test save directory, just written after `group`, off the card as that group's save."""
+    if not wait_for_card_flush(card.parent):
+        return False
+    STORY_SAVES.mkdir(parents=True, exist_ok=True)
+    out = subprocess.run([str(MYMC), str(card), 'export', '-f', '-o', str(story_save_path(group)), TEST_SAVE_DIR],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        print(f'  could not export the G{group} save: {out.stderr.strip()}')
+        return False
+    print(f'  kept the G{group} save as {story_save_path(group)}', flush=True)
+    return True
+
+
+def restore_story_save(first, card):
+    """Put the latest kept save from before group `first` into the card's test save directory.
+    Returns its group, or None when there is none."""
+    saved = [g for g in range(first - 1, 0, -1) if story_save_path(g).exists()]
+    if not saved:
+        return None
+    subprocess.run([str(MYMC), str(card), 'delete', TEST_SAVE_DIR], capture_output=True)
+    out = subprocess.run([str(MYMC), str(card), 'import', str(story_save_path(saved[0]))], capture_output=True, text=True)
+    if out.returncode != 0:
+        raise SystemExit(f'could not import {story_save_path(saved[0])}: {out.stderr.strip()}')
+    return saved[0]
+
+
 def close(pid, grace=30):
     """Ask the emulator started by this run to close; force-stop only that process if it does not.
     Returns True only when it closed by itself and is confirmed gone."""
@@ -233,6 +268,18 @@ def linux_main(args):
     probe = subprocess.run([py, winpath(Path(__file__).resolve()), '--pine-probe'], capture_output=True, text=True)
     if probe.returncode == 0:
         raise SystemExit(f'Another emulator is already serving PINE on port {PINE_PORT}; close it before running tests')
+    card = None
+    if args.test == 'story':
+        folder = memcard_dir()  # from the last run's log unless PCSX2_MEMCARDS is set
+        if not folder:
+            raise SystemExit('memory card folder unknown; set PCSX2_MEMCARDS')
+        card = folder / f'Mcd00{args.port}.ps2'
+        if args.resume:
+            group = restore_story_save(args.first, card)
+            if group is None:
+                raise SystemExit(f'no kept save from before G{args.first} in {STORY_SAVES}')
+            print(f'  resuming from the G{group} save')
+            args.first, args.load = group + 1, f'4:1'
     LOG.unlink(missing_ok=True)
     pid = launch(exe, ['-batch', '-fastboot', '-nofullscreen', '-logfile', winpath(LOG), '--', winpath(ISO)])
     print(f'  PCSX2 started (pid {pid})', flush=True)
@@ -243,14 +290,19 @@ def linux_main(args):
     cmd += ['--save-data', hex(syms['saveData']), '--from', str(args.first), '--to', str(args.last)]
     cmd += ['--jump'] if args.jump else []
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
+    rc_save = 0
     for line in proc.stdout:
+        if line.startswith('SAVED '):
+            if not keep_story_save(int(line.split()[1]), card):
+                rc_save = 1
+            continue
         if line.startswith('ALLOC '):
             _, addr, count, size = line.split()
             where = subprocess.run([str(NM).replace('-nm', '-addr2line'), '-f', '-C', '-e', str(ELF), addr],
                                    capture_output=True, text=True).stdout.split('\n')[0]
             line = f'  live: {size} bytes in {count} blocks from {where} ({addr})\n'
         print(line, end='', flush=True)
-    rc = proc.wait()
+    rc = proc.wait() or rc_save
     if args.shot:
         screenshot(Path(args.shot))
 
@@ -366,6 +418,8 @@ def pine_main(args):
         hook['playStreams'] = int(args.play_streams)
         hook['bootVoice'] = {'ja': 1, 'en': 2}.get(args.voice, 0)
         hook['cardPort'] = args.port - 1
+        # Story runs save after each group, and resume by loading volume 4 slot 1: the test-only directory
+        hook['testSaveDir'] = int(args.test == 'story')
         if args.load:
             vol, slot = load_target(args.load)
             hook['bootVolume'] = vol
@@ -577,6 +631,7 @@ def main():
     ap.add_argument('--port', type=int, choices=(1, 2), default=1, help='memory card slot for --load and test saves')
     ap.add_argument('--from', dest='first', type=int, default=1, help='--test story: first Vol. 1 main event group')
     ap.add_argument('--to', dest='last', type=int, default=31, help='--test story: last Vol. 1 main event group')
+    ap.add_argument('--resume', action='store_true', help='--test story: load the latest kept save from before --from (see IMOQ_STORY_SAVES) and run on from it')
     ap.add_argument('--jump', action='store_true', help='--test story: mark the groups before --from complete first (a new game, no save needed)')
     ap.add_argument('--save-data', help=argparse.SUPPRESS)
     ap.add_argument('--shot', metavar='PNG', help='save a screenshot of the screen when the test ends')

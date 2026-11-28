@@ -13,8 +13,9 @@ CMD = {
     'warp': 4, 'enter_world': 5, 'enter_dungeon': 6, 'goto_room': 7, 'check_floor': 8, 'log_out': 11,
     'data_drain': 15, 'goto_portal': 16, 'read_mail': 17, 'read_bbs': 18, 'operate': 19, 'talk_to': 20,
     'add_member': 21, 'chaos_gate': 22, 'event_point': 23, 'descend': 24, 'attack': 25, 'change_server': 26,
-    'finish_tutorial_menu': 27,
+    'finish_tutorial_menu': 27, 'ascend': 28, 'save': 1,
 }
+NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
 COMPLETE = 1 << 62
 # Bit 63: finished, pending. Scripts end with "set event flag -1"; the event manager turns every
 # pending group complete (bit 62) at its next refresh (a scene change), which opens the next group.
@@ -26,6 +27,7 @@ TOPPAGE_MENU = 2
 # Character IDs, target types and operations (docs/walkthrough_vol1.md)
 KITE, MIA, ORCA, PIROS, ELK, BLACKROSE, MISTRAL = 0, 1, 2, 8, 10, 15, 16
 TARGET_PC, TARGET_GATE = 2, 13
+GATE = 16  # the Chaos Gate's target code
 OP_TOPPAGE_LOGIN, OP_TOPPAGE_BBS, OP_GATE_OUT = 6, 7, 14
 
 
@@ -53,6 +55,19 @@ class Story:
     def done(self, group):
         return bool(self.word(group) & (COMPLETE | FINISHED))
 
+    def save(self, group):
+        """Save after a group, as a player would at the next save point (the runner keeps a copy of
+        each, vol1_gNN.psu). The scene must be at the desktop, the top page or a town; a group that
+        ends in a field or dungeon has no save of its own."""
+        self.settle(30)
+        result = self.cmd('save')
+        if result == NOT_SAVE_POINT:
+            print(f'  G{group}: ends away from a save point; no save')
+            return
+        if result != 1:
+            raise StoryError(f'save after G{group} failed ({result})')
+        print(f'SAVED {group}', flush=True)
+
     def jump_to(self, group):
         """Mark every main group before `group` complete, as if a run had played them (testing one
         scenario from a new game). Area state the skipped groups would leave (party, items, gate
@@ -66,8 +81,22 @@ class Story:
         return bool(self.word(group) >> step & 1)
 
     def until(self, desc, cond, timeout=None):
-        if not self.wait(desc, cond, timeout or self.timeout, self.hook):
-            raise StoryError(f'timed out: {desc}')
+        """Wait for cond, finishing any tutorial menu a scene opens meanwhile (as a player would)."""
+        def check():
+            self.finish_tutorial_menu()
+            return cond()
+        if not self.wait(desc, check, timeout or self.timeout, self.hook):
+            raise StoryError(f'timed out: {desc} (menu {self.hook["menuId"]})')
+
+    def finish_tutorial_menu(self):
+        """Close an open tutorial menu (75-85); returns whether one was finished."""
+        menu = self.hook['menuId']
+        if menu not in TUTORIAL_MENUS or self.cmd('finish_tutorial_menu') != 1:
+            return False
+        if not self.wait('', lambda: self.hook['menuId'] != menu, 30, self.hook):
+            raise StoryError(f'tutorial menu {menu} did not close')
+        print(f'  tutorial menu {menu} finished')
+        return True
 
     def settle(self, frames=30):
         start = self.hook['frames']
@@ -121,7 +150,7 @@ class Story:
     def tap(self, buttons):
         """Press buttons for exactly one frame (the game clears padTap), then let a frame release them."""
         self.hook['padTap'] = buttons
-        self.until('button tap', lambda: self.hook['padTap'] == 0, 10)
+        self.until('', lambda: self.hook['padTap'] == 0, 10)
         self.settle(2)
 
     def tutorial_menus(self, done, desc, timeout=120, confirm_when_locked=False):
@@ -132,11 +161,9 @@ class Story:
         while not done():
             if time.time() > end:
                 raise StoryError(f'timed out: {desc} (menu {self.hook["menuId"]})')
-            menu = self.hook['menuId']
-            if menu in TUTORIAL_MENUS:
-                if self.cmd('finish_tutorial_menu') == 1:
-                    self.until(f'tutorial menu {menu} finished', lambda: self.hook['menuId'] != menu, 30)
-            elif confirm_when_locked and self.hook['playerReady'] != 1:
+            if self.finish_tutorial_menu():
+                continue
+            if confirm_when_locked and self.hook['playerReady'] != 1:
                 self.tap(self.hook['padOk'])
                 continue
             time.sleep(0.1)
@@ -166,16 +193,16 @@ class Story:
     def enter_dungeon(self, timeout=180):
         """Enter the field's dungeon. Story scenes in the field may open tutorial menus first, and a
         request made while one is up is dropped, so finish them and ask again until the scene changes."""
+        self.player_ready()
+        self.clear_enemies(desc='field portals')
         serial = self.hook['sceneSerial']
         end = time.time() + timeout
         while self.hook['sceneSerial'] == serial:
             if time.time() > end:
                 raise StoryError(f'timed out: dungeon (menu {self.hook["menuId"]})')
-            menu = self.hook['menuId']
-            if menu in TUTORIAL_MENUS:
-                if self.cmd('finish_tutorial_menu') == 1:
-                    self.until(f'tutorial menu {menu} finished', lambda: self.hook['menuId'] != menu, 30)
-            elif self.hook['playerReady'] == 1:
+            if self.finish_tutorial_menu():
+                continue
+            if self.hook['playerReady'] == 1:
                 self.cmd('enter_dungeon')
                 self.settle(60)
                 continue
@@ -190,23 +217,49 @@ class Story:
         if where < 0:
             raise StoryError(f'no event point {num} in this dungeon')
         floor, room = where >> 16, where & 0xFFFF
-        while self.floor < floor:
-            self.scene_change(f'floor {self.floor + 2}', 'descend')
-            self.floor += 1
+        while self.floor != floor:
+            self.leave_floor()
+            up = self.floor > floor
+            self.scene_change(f'floor B{self.floor + (0 if up else 2)}', 'ascend' if up else 'descend')
+            self.floor += -1 if up else 1
         serial = self.hook['sceneSerial']
         if self.cmd('goto_room', room) == 1:  # refused when already in that room
-            self.until(f'event point {num} (room {room})', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+            # The point's scene may end the dungeon (a change to the desktop) instead of handing back control
+            self.until(f'event point {num} (B{floor + 1} room {room})', lambda: self.hook['sceneSerial'] != serial and
+                       (self.hook['playerReady'] == 1 or self.hook['scene'] != SCENE_WORLD))
 
-    def clear_enemies(self, until, desc='enemies cleared', timeout=120):
-        """Fight until `until()`: approach portals to open them and attack whatever is nearest."""
+    def leave_floor(self):
+        """Before leaving a dungeon floor (stairs, or a scene that ends the dungeon): open every magic
+        portal on it and defeat what comes out."""
+        self.player_ready()
+        self.clear_enemies(desc=f'B{self.floor + 1} portals')
+
+    def clear_enemies(self, ready=lambda: True, desc='enemies cleared', timeout=180):
+        """Fight until no enemy or active magic portal is left (once `ready()`): attack the nearest
+        enemy; with none, step beside the nearest portal to open it."""
         end = time.time() + timeout
-        while not until():
+        portals = attacks = 0
+        while True:
             if time.time() > end:
-                raise StoryError(f'timed out: {desc}')
-            if self.hook['playerReady'] == 1:
-                if self.cmd('attack') != 1:
-                    self.cmd('goto_portal')
-            time.sleep(0.25)
+                raise StoryError(f'timed out: {desc} ({portals} portals, {attacks} attacks so far)')
+            if self.finish_tutorial_menu() or self.hook['playerReady'] != 1:
+                time.sleep(0.1)
+                continue
+            if self.cmd('attack') == 1:
+                attacks += 1
+                time.sleep(0.25)
+                continue
+            serial = self.hook['sceneSerial']
+            portal = self.cmd('goto_portal')
+            if portal:
+                portals += 1
+            if portal == 1:
+                self.settle(30)
+            elif portal == 2:  # the portal is in another room of this floor
+                self.until('', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+            elif ready():
+                print(f'  {desc}: {portals} portal visits, {attacks} attacks')
+                return
 
 
 # -- scenarios: one per main event group ---------------------------------------------------------
@@ -242,11 +295,40 @@ def g4(s):
     for point in (1, 6, 4, 2):
         s.goto_point(point)
         s.settle()
-    s.clear_enemies(lambda: s.step_done(4, 6) and s.cmd('attack') != 1, 'trap room cleared')
-    for point in (5, 3):
-        s.goto_point(point)
-        s.settle()
+    s.clear_enemies(lambda: s.step_done(4, 6), 'trap room cleared')
+    s.goto_point(5)
+    s.settle()
+    s.leave_floor()  # point 3's scene ends the dungeon
+    s.goto_point(3)
     s.until('tutorial over, back at the desktop', lambda: s.done(4), 300)
+
+
+def g10(s):
+    """Kite's friend is hospitalized (desktop): read mail 6; on the top page read BBS thread 2 post 0;
+    back at the desktop read the unreadable mail 7; one more top page visit completes the group."""
+    s.read_mail(6)
+    s.top_page()
+    s.read_bbs((2, 0))
+    s.log_out()
+    s.read_mail(7)
+    s.top_page()
+
+
+def g11(s):
+    """Mac Anu: at the Chaos Gate BlackRose asks for help ("Yes, by all means", the first choice). Invite her, gate to
+    Hidden Forbidden Holy Ground and enter the church (the field's block 1): the book scene gives
+    Kite the bracelet and returns to Mac Anu."""
+    s.log_in()
+    s.tutorial_menus(lambda: s.hook['playerReady'] == 1, 'arrival scene', confirm_when_locked=True)
+    s.talk(GATE, TARGET_GATE)  # she only brushes Kite off when talked to; she calls out at the gate
+    s.tutorial_menus(lambda: s.step_done(11, 7), 'BlackRose\'s request', confirm_when_locked=True)
+    s.player_ready()
+    s.cmd('add_member', BLACKROSE, need=1)
+    s.gate((1, 14, 27))
+    s.talk(BLACKROSE)
+    s.tutorial_menus(lambda: s.hook['playerReady'] == 1, 'BlackRose at the church', confirm_when_locked=True)
+    s.enter_dungeon()
+    s.tutorial_menus(lambda: s.done(11), 'the book and the bracelet', timeout=600, confirm_when_locked=True)
 
 
 def g31(s):
@@ -261,7 +343,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
@@ -286,4 +368,9 @@ def run(story, first, last):
             print(f'  G{group}: {e} (event word {story.word(group):#x})')
             return 1
         print(f'  G{group}: complete in {time.time() - start:.1f}s')
+        try:
+            story.save(group)
+        except StoryError as e:
+            print(f'  G{group}: {e}')
+            return 1
     return 0
