@@ -30,7 +30,11 @@ enum class TestCommand : int {
     SaveFormatCheck = 12, // save extension encoding checks, without card access
     AllocCensus = 14, // arg: first | last << 16 tracking cycles; reports their live allocations
     DataDrain = 15, // Data Drain on the nearest enemy whose protect is broken; result 0 when there is none
-    GotoPortal = 16, // beside the nearest unopened magic portal (a dungeon: this floor's; 2 when that means entering its room); 0 when none is left
+    // Beside the nearest unopened magic portal. In a dungeon, this floor's in the order the rooms
+    // connect, rooms that start an event last; result 2 when it walked one room toward the next
+    // portal; 3 while a message or menu is up. Arg 0: the area's own portals, 1: any, 2: only those a
+    // scene brought. 0: none left.
+    GotoPortal = 16,
     // Story actions for a scenario runner. Each does what the game's own menu does for the player
     // (mail viewer, BBS, top page, Member Address, Chaos Gate), with the same preconditions.
     ReadMail = 17, // desktop: open delivered mail arg; result 0 when it is not delivered
@@ -38,7 +42,7 @@ enum class TestCommand : int {
     Operate = 19, // a player operation (desktop icon, top page entry, menu); result 0 if an event refuses it
     TalkTo = 20, // action button on target (type << 16 | code); result 1 when an event takes it, 2 when not
     AddMember = 21, // Member Address: invite character arg into the party; result 0 if not possible
-    ChaosGate = 22, // in a town: enter words w0 | w1 << 10 | w2 << 20; 1 transferring, 0 refused (by an event or a protect)
+    ChaosGate = 22, // in a town: enter words w0 | w1 << 10 | w2 << 20; 1 transferring, 2 gate hack menu opened (a protected area), 0 refused
     EventPoint = 23, // in an event dungeon: result floor << 16 | room of event point arg, or -1
     Descend = 24, // in a dungeon: take the stairs from this floor's down-stair room to the next floor
     Attack = 25, // normal attack on the nearest living enemy (the debug build reaches it from anywhere); 2 still attacking, 0 none
@@ -49,6 +53,7 @@ enum class TestCommand : int {
     FinishTutorialMenu = 27,
     Ascend = 28, // in a dungeon below B1: take the up stairs to the floor above
     GotoMarker = 29, // in The World: move the player onto event marker arg (as walking there); 0 if there is none
+    FillGateHack = 30, // gate hack menu: fill the core slots as the D-pad does (the player confirms with OK); 0 if not possible
 };
 
 inline constexpr int kAllocCensusRows = 8;
@@ -104,6 +109,8 @@ bool ccTestBootActive();
 void ccTestMenuFrame();
 // Buttons the driver asked to tap this frame (cleared once read, so the next frame releases them)
 unsigned int ccTestTakePadTap();
+// The gate hack menu's loop: whether the driver asked it to fill the core slots (FillGateHack)
+bool ccTestTakeGateHackFill();
 // Test boots skip cutscene streams unless the driver asked to watch them
 bool ccTestSkipStreams();
 // Applies the driver's boot options (voice language) once the boot's save data is in place

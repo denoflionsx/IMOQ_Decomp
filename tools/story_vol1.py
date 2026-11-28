@@ -7,16 +7,20 @@ set; the runner checks that flag, so scenarios chain: --from 1 --to 31 plays the
 Scenarios run on the PINE side (Windows python) through the Story object the runner builds.
 """
 import time
-from pathlib import Path
 
 # Must match include/source/testhook.h
 CMD = {
     'warp': 4, 'enter_world': 5, 'enter_dungeon': 6, 'goto_room': 7, 'check_floor': 8, 'log_out': 11,
     'data_drain': 15, 'goto_portal': 16, 'read_mail': 17, 'read_bbs': 18, 'operate': 19, 'talk_to': 20,
     'add_member': 21, 'chaos_gate': 22, 'event_point': 23, 'descend': 24, 'attack': 25, 'change_server': 26,
-    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'save': 1,
+    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'save': 1,
 }
 NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
+ROOM_STEP = 2  # goto_portal's result when it walked into the next room toward a portal
+PORTAL_BUSY = 3  # goto_portal's result while a message or menu is up
+ALL_PORTALS, SCENE_PORTALS = 1, 2  # goto_portal's arg (0: the area's own; a scene's portal waits for its story)
+MENU_DATA_DRAIN = 66  # kMenuDataDrain
+GATE_HACK_MENU = 2  # chaos_gate's result when the words open the gate hack menu
 ATTACK_BUSY = 2  # attack's result while an enemy is there but Kite is still in his last attack
 PORTAL_SPAWN_FRAMES = 150  # longest a portal takes from the player's arrival to its enemies appearing
 COMPLETE = 1 << 62
@@ -245,9 +249,10 @@ class Story:
             self.until(f'event point {num} (B{floor + 1} room {room})', lambda: self.hook['sceneSerial'] != serial and
                        (self.hook['playerReady'] == 1 or self.hook['scene'] != SCENE_WORLD))
 
-    def defeat(self, until, desc, timeout=300):
+    def defeat(self, until, desc, timeout=300, point=None):
         """Boss and Data Bug fights: Data Drain an enemy whose protect is broken (a Data Bug cannot be
-        beaten otherwise), attack the nearest one otherwise, until `until()`."""
+        beaten otherwise), attack the nearest one otherwise, and with no enemy in sight open the magic
+        portal a scene brings it in, until `until()`."""
         end = time.time() + timeout
         drains = attacks = 0
         while not until():
@@ -258,26 +263,53 @@ class Story:
                 continue
             if self.cmd('data_drain') == 1:
                 drains += 1
-                self.settle(60)
-                self.until('', lambda: self.hook['playerReady'] == 1 or until(), 120)
+                # The drain menu opens on the menu thread's next frame; act again only once it closed
+                self.wait('', lambda: self.hook['menuId'] == MENU_DATA_DRAIN, 10, self.hook)
+                self.until('', lambda: self.hook['menuId'] != MENU_DATA_DRAIN and self.hook['playerReady'] == 1 or until(), 120)
+                self.settle(30)
             elif self.cmd('attack') in (1, ATTACK_BUSY):
                 attacks += 1
                 time.sleep(0.25)
             else:
-                time.sleep(0.25)
+                # Scenes often bring the enemy in a magic portal, which opens when Kite comes near
+                serial = self.hook['sceneSerial']
+                portal = self.cmd('goto_portal', SCENE_PORTALS)
+                if portal == PORTAL_BUSY:
+                    time.sleep(0.2)
+                elif portal == ROOM_STEP:
+                    self.until('', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+                    self.wait_for_enemy()
+                elif portal:
+                    self.wait_for_enemy()
+                elif point is not None:
+                    # Chasing an enemy can carry Kite through a door; the scene's condition is checked in
+                    # the event point's room
+                    self.goto_point(point)
+                    self.settle(60)
+                else:
+                    self.settle(8)
         print(f'  {desc}: {drains} drains, {attacks} attacks')
+
+    def wait_for_enemy(self):
+        """A portal opens about 50 frames after the player arrives, then its enemies appear: wait for
+        one to attack before moving on (an item portal brings none). Returns whether one attacked."""
+        start = self.hook['frames']
+        while self.hook['frames'] < start + PORTAL_SPAWN_FRAMES:
+            if self.hook['playerReady'] == 1 and self.cmd('attack') in (1, ATTACK_BUSY):
+                return True
+            time.sleep(0.1)
+        return False
 
     def leave_floor(self):
         """Before leaving a dungeon floor (stairs, or a scene that ends the dungeon): open every magic
         portal on it and defeat what comes out."""
         self.player_ready()
-        if Path(__file__).with_name('.stop_at_floor').exists():
-            raise StoryError('stopped for a portal dump')
         self.clear_enemies(desc=f'B{self.floor + 1} portals')
 
-    def clear_enemies(self, ready=lambda: True, desc='enemies cleared', timeout=180):
+    def clear_enemies(self, ready=lambda: True, desc='enemies cleared', timeout=180, scene=False):
         """Fight until no enemy or active magic portal is left (once `ready()`): attack the nearest
-        enemy; with none, step beside the nearest portal to open it."""
+        enemy; with none, open the next portal (in a dungeon, walking room to room through the doors,
+        rooms that start an event last)."""
         end = time.time() + timeout
         portals = attacks = 0
         while True:
@@ -291,19 +323,18 @@ class Story:
                 time.sleep(0.25)
                 continue
             serial = self.hook['sceneSerial']
-            portal = self.cmd('goto_portal')
-            if portal:
+            portal = self.cmd('goto_portal', ALL_PORTALS if scene else 0)
+            if portal == PORTAL_BUSY:
+                time.sleep(0.2)
+            elif portal == ROOM_STEP:
+                self.until('', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+                # Rooms are small: arriving can bring Kite within a portal's opening range
+                if self.wait_for_enemy():
+                    attacks += 1
+            elif portal:
                 portals += 1
-                if portal == 2:  # the portal is in another room of this floor
-                    self.until('', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
-                # A portal opens about 50 frames after the player arrives, then its enemies appear: wait
-                # for one to attack before moving on (an item portal brings none)
-                start = self.hook['frames']
-                while self.hook['frames'] < start + PORTAL_SPAWN_FRAMES:
-                    if self.hook['playerReady'] == 1 and self.cmd('attack') in (1, ATTACK_BUSY):
-                        attacks += 1
-                        break
-                    time.sleep(0.1)
+                if self.wait_for_enemy():
+                    attacks += 1
             elif ready():
                 print(f'  {desc}: {portals} portal visits, {attacks} attacks')
                 return
@@ -342,7 +373,7 @@ def g4(s):
     for point in (1, 6, 4, 2):
         s.goto_point(point)
         s.settle()
-    s.clear_enemies(lambda: s.step_done(4, 6), 'trap room cleared')
+    s.clear_enemies(lambda: s.step_done(4, 6), 'trap room cleared', scene=True)  # the trap's portal
     s.goto_point(5)
     s.settle()
     s.leave_floor()  # point 3's scene ends the dungeon
@@ -406,7 +437,7 @@ def g14(s):
     s.goto_point(1)
     s.settle()
     s.goto_point(2)
-    s.defeat(lambda: s.step_done(14, 10), 'the Data Bug')
+    s.defeat(lambda: s.step_done(14, 10), 'the Data Bug', point=2)
     s.until('back in Mac Anu', lambda: s.done(14), 300)
 
 
@@ -420,7 +451,7 @@ def g15(s):
     s.goto_point(2)
     s.settle()
     s.goto_point(1)
-    s.defeat(lambda: s.step_done(15, 8), 'the Data Bug')
+    s.defeat(lambda: s.step_done(15, 8), 'the Data Bug', point=1)
     s.until('back in Mac Anu', lambda: s.done(15), 300)
 
 
@@ -446,8 +477,47 @@ def g17(s):
     s.settle()
     s.goto_point(4)
     s.goto_marker(1)
-    s.defeat(lambda: s.step_done(17, 15), 'the Data Bug')
+    s.defeat(lambda: s.step_done(17, 15), 'the Data Bug', point=4)
     s.until('back in Mac Anu', lambda: s.done(17), 300)
+
+
+def g18(s):
+    """Mac Anu: Mia and Elk give their addresses; with both in the party, the Chaos Gate starts Mia's
+    gate hacking lesson. Closed Oblivious Twin Hills' words open the gate hack menu, which takes the
+    party there once confirmed. Dungeon points 2, then 1: a Data Bug. Back in Mac Anu, the
+    top page's BBS thread 5 posts 1 and 2 complete the group."""
+    words = (4, 17, 30)
+    s.log_in()
+    s.tutorial_menus(lambda: s.hook['playerReady'] == 1, 'Mia and Elk', confirm_when_locked=True)
+    for member in (MIA, ELK):
+        s.cmd('add_member', member, need=1)
+        s.player_ready()
+    s.talk(GATE, TARGET_GATE)
+    s.tutorial_menus(lambda: s.step_done(18, 7), 'Mia\'s lesson', confirm_when_locked=True)
+    s.player_ready()
+    # A protected area: the words open the gate hack menu (Mia explains the gauge); confirming it
+    # hacks the gate and the party transfers
+    serial = s.hook['sceneSerial']
+    s.cmd('chaos_gate', words[0] | words[1] << 10 | words[2] << 20, need=GATE_HACK_MENU)
+    # Fill the gauge with the cores the area needs (the debug build's refill gives them), then Execute
+    s.until('the gate hack menu', lambda: s.cmd('fill_gate_hack') == 1, 60)
+    end = time.time() + 300
+    while s.hook['sceneSerial'] == serial:  # OK (Execute, then Mia's lines) until the party transfers
+        if time.time() > end:
+            raise StoryError(f'timed out: the gate hack (menu {s.hook["menuId"]})')
+        s.tap(s.hook['padOk'])
+        time.sleep(0.3)
+    s.player_ready()
+    s.floor = 0
+    s.enter_dungeon()
+    s.goto_point(2)
+    s.settle()
+    s.goto_point(1)
+    s.defeat(lambda: s.step_done(18, 20), 'the Data Bug', point=1)
+    s.until('back in Mac Anu', lambda: s.hook['scene'] == SCENE_WORLD and s.hook['playerReady'] == 1, 300)
+    s.to_desktop()
+    s.top_page()
+    s.read_bbs((5, 1), (5, 2))
 
 
 def g31(s):
@@ -462,7 +532,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 

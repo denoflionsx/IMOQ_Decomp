@@ -315,7 +315,7 @@ def linux_main(args):
     pid = launch(exe, ['-batch', '-fastboot', '-nofullscreen'] + log_args + ['--', winpath(ISO)])
     print(f'  PCSX2 started (pid {pid})', flush=True)
 
-    cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--pad', hex(pad), '--entry', hex(entry), '--entry-word', hex(word),
+    cmd = [py, '-u', winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--pad', hex(pad), '--entry', hex(entry), '--entry-word', hex(word),
            '--test', args.test, '--timeout', str(args.timeout), '--words', args.words, '--cycles', str(args.cycles)] + (['--load', args.load] if args.load else [])
     cmd += (['--play-streams'] if args.play_streams else []) + (['--voice', args.voice] if args.voice else []) + ['--port', str(args.port)]
     cmd += ['--save-data', hex(syms['saveData']), '--from', str(args.first), '--to', str(args.last)]
