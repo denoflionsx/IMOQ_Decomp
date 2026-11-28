@@ -40,7 +40,7 @@ PINE_PORT = 28011
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'playStreams', 'bootVoice', 'cardPort', 'trackAllocs', 'allocCycle', 'allocOverflow',
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'playStreams', 'bootVoice', 'cardPort', 'padTap', 'trackAllocs', 'allocCycle', 'allocOverflow',
                *[f'censusCaller{i}' for i in range(8)], *[f'censusCount{i}' for i in range(8)], *[f'censusBytes{i}' for i in range(8)], 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
@@ -240,6 +240,8 @@ def linux_main(args):
     cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--pad', hex(pad), '--entry', hex(entry), '--entry-word', hex(word),
            '--test', args.test, '--timeout', str(args.timeout), '--words', args.words, '--cycles', str(args.cycles)] + (['--load', args.load] if args.load else [])
     cmd += (['--play-streams'] if args.play_streams else []) + (['--voice', args.voice] if args.voice else []) + ['--port', str(args.port)]
+    cmd += ['--save-data', hex(syms['saveData']), '--from', str(args.first), '--to', str(args.last)]
+    cmd += ['--jump'] if args.jump else []
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
     for line in proc.stdout:
         if line.startswith('ALLOC '):
@@ -385,6 +387,16 @@ def pine_main(args):
         print(f'  scene {SCENES.get(hook["scene"], hook["scene"])}, frame {hook["frames"]}')
         return 1
     in_world = hook['scene'] == 6
+
+    if args.test == 'story':
+        # Chain Vol. 1 scenarios (tools/story_vol1.py); each must set its event group's complete flag
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import story_vol1
+        ctx = {'hook': hook, 'r32': r32, 'w32': w32, 'wait': wait, 'timeout': args.timeout, 'save_data': int(args.save_data, 16)}
+        story = story_vol1.Story(ctx)
+        if args.jump:
+            story.jump_to(args.first)
+        return story_vol1.run(story, args.first, args.last)
 
     if args.test == 'bbs':
         pad = int(args.pad, 16)
@@ -554,7 +566,7 @@ def pine_main(args):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--pcsx2')
-    ap.add_argument('--test', choices=('desktop', 'saveext', 'town', 'field', 'dungeon', 'portal', 'drain', 'bbs', 'relogin'), default='desktop')
+    ap.add_argument('--test', choices=('desktop', 'saveext', 'town', 'field', 'dungeon', 'portal', 'drain', 'bbs', 'relogin', 'story'), default='desktop')
     ap.add_argument('--timeout', type=int, default=180)
     ap.add_argument('--load', metavar='VOL:SLOT', help='boot from a save instead of a new game; VOL 1-3 retail directories, 4 IMOQ; SLOT 1-12')
     ap.add_argument('--cycles', type=int, default=6, help='logouts for --test relogin')
@@ -563,6 +575,10 @@ def main():
     ap.add_argument('--play-streams', action='store_true', help='let cutscene streams play instead of skipping them')
     ap.add_argument('--voice', choices=('en', 'ja'), help='voice language for the boot (default: the save\'s)')
     ap.add_argument('--port', type=int, choices=(1, 2), default=1, help='memory card slot for --load and test saves')
+    ap.add_argument('--from', dest='first', type=int, default=1, help='--test story: first Vol. 1 main event group')
+    ap.add_argument('--to', dest='last', type=int, default=31, help='--test story: last Vol. 1 main event group')
+    ap.add_argument('--jump', action='store_true', help='--test story: mark the groups before --from complete first (a new game, no save needed)')
+    ap.add_argument('--save-data', help=argparse.SUPPRESS)
     ap.add_argument('--shot', metavar='PNG', help='save a screenshot of the screen when the test ends')
     ap.add_argument('--pine', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--pine-probe', action='store_true', help=argparse.SUPPRESS)

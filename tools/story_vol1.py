@@ -1,0 +1,289 @@
+"""Vol. 1 story scenarios for tools/pcsx2_test.py --test story.
+
+One function per main event group (see docs/walkthrough_vol1.md and tools/evdecode.py). Each drives
+the game with the test hook's story actions until its group's complete flag (event word bit 62) is
+set; the runner checks that flag, so scenarios chain: --from 1 --to 31 plays the volume.
+
+Scenarios run on the PINE side (Windows python) through the Story object the runner builds.
+"""
+import time
+
+# Must match include/source/testhook.h
+CMD = {
+    'warp': 4, 'enter_world': 5, 'enter_dungeon': 6, 'goto_room': 7, 'check_floor': 8, 'log_out': 11,
+    'data_drain': 15, 'goto_portal': 16, 'read_mail': 17, 'read_bbs': 18, 'operate': 19, 'talk_to': 20,
+    'add_member': 21, 'chaos_gate': 22, 'event_point': 23, 'descend': 24, 'attack': 25, 'change_server': 26,
+    'finish_tutorial_menu': 27,
+}
+COMPLETE = 1 << 62
+# Bit 63: finished, pending. Scripts end with "set event flag -1"; the event manager turns every
+# pending group complete (bit 62) at its next refresh (a scene change), which opens the next group.
+FINISHED = 1 << 63
+EVENT_FLAGS = 0x54F8  # ccSaveData::eventFlag
+SCENE_DESKTOP, SCENE_TOPPAGE, SCENE_WORLD = 3, 4, 6
+TOPPAGE_MENU = 2
+
+# Character IDs, target types and operations (docs/walkthrough_vol1.md)
+KITE, MIA, ORCA, PIROS, ELK, BLACKROSE, MISTRAL = 0, 1, 2, 8, 10, 15, 16
+TARGET_PC, TARGET_GATE = 2, 13
+OP_TOPPAGE_LOGIN, OP_TOPPAGE_BBS, OP_GATE_OUT = 6, 7, 14
+
+
+class StoryError(Exception):
+    pass
+
+
+class Story:
+    """Story actions over the test hook. `ctx` gives the runner's hook, PINE reads and waits."""
+
+    def __init__(self, ctx):
+        self.hook = ctx['hook']
+        self.r32 = ctx['r32']
+        self.w32 = ctx.get('w32')
+        self.wait = ctx['wait']
+        self.timeout = ctx['timeout']
+        self.save_data = ctx['save_data']
+        self.floor = 0
+
+    # -- state
+    def word(self, group):
+        base = self.r32(self.save_data) + EVENT_FLAGS + 8 * group
+        return self.r32(base) | self.r32(base + 4) << 32
+
+    def done(self, group):
+        return bool(self.word(group) & (COMPLETE | FINISHED))
+
+    def jump_to(self, group):
+        """Mark every main group before `group` complete, as if a run had played them (testing one
+        scenario from a new game). Area state the skipped groups would leave (party, items, gate
+        marks) is not recreated."""
+        base = self.r32(self.save_data) + EVENT_FLAGS
+        for g in range(group):
+            self.w32(base + 8 * g, 0)
+            self.w32(base + 8 * g + 4, COMPLETE >> 32)
+
+    def step_done(self, group, step):
+        return bool(self.word(group) >> step & 1)
+
+    def until(self, desc, cond, timeout=None):
+        if not self.wait(desc, cond, timeout or self.timeout, self.hook):
+            raise StoryError(f'timed out: {desc}')
+
+    def settle(self, frames=30):
+        start = self.hook['frames']
+        self.wait('', lambda: self.hook['frames'] > start + frames, 30, self.hook)
+
+    # -- commands
+    def cmd(self, name, arg=0, need=None):
+        seq = self.hook['seq']
+        self.hook['arg'] = arg
+        self.hook['command'] = CMD[name]
+        if not self.wait('', lambda: self.hook['seq'] != seq, 30, self.hook):
+            raise StoryError(f'{name}({arg}): no response')
+        result = self.hook['result']
+        if result > 0x7FFFFFFF:
+            result -= 1 << 32
+        if need is not None and result != need:
+            raise StoryError(f'{name}({arg:#x}) returned {result}, expected {need}')
+        return result
+
+    def scene_change(self, desc, name, arg=0, ready=lambda h: h['playerReady'] == 1):
+        serial = self.hook['sceneSerial']
+        self.cmd(name, arg, need=1)
+        self.until(desc, lambda: self.hook['sceneSerial'] != serial and ready(self.hook))
+
+    def player_ready(self):
+        self.until('player can act', lambda: self.hook['playerReady'] == 1)
+
+    def desktop_idle(self):
+        self.until('desktop idle', lambda: self.hook['scene'] == SCENE_DESKTOP and self.hook['desktopIdle'] == 1)
+
+    # -- story actions
+    def read_mail(self, *mails):
+        self.desktop_idle()
+        for m in mails:
+            self.until(f'mail {m} delivered', lambda: self.cmd('read_mail', m) == 1, 60)
+
+    def read_bbs(self, *posts):
+        for thread, post in posts:
+            self.until(f'BBS {thread}/{post} posted', lambda: self.cmd('read_bbs', thread << 16 | post) == 1, 60)
+
+    def top_page(self):
+        """Desktop: launch The World and wait for the top page menu."""
+        self.desktop_idle()
+        self.hook['desktopLaunch'] = 1
+        self.until('top page', lambda: self.hook['scene'] == SCENE_TOPPAGE and self.hook['toppageMode'] == TOPPAGE_MENU)
+
+    def log_in(self):
+        """Desktop or top page: log in to The World at the last town (story scenes may start at once)."""
+        self.scene_change('town', 'enter_world', ready=lambda h: h['scene'] == SCENE_WORLD)
+
+    def tap(self, buttons):
+        """Press buttons for exactly one frame (the game clears padTap), then let a frame release them."""
+        self.hook['padTap'] = buttons
+        self.until('button tap', lambda: self.hook['padTap'] == 0, 10)
+        self.settle(2)
+
+    def tutorial_menus(self, done, desc, timeout=120, confirm_when_locked=False):
+        """Story scenes open tutorial menus and wait for the player; finish each as a player would.
+        With confirm_when_locked, also press OK while the player cannot act (scripted fights wait for
+        attacks on a held target; prompts wait for OK)."""
+        end = time.time() + timeout
+        while not done():
+            if time.time() > end:
+                raise StoryError(f'timed out: {desc} (menu {self.hook["menuId"]})')
+            menu = self.hook['menuId']
+            if menu in TUTORIAL_MENUS:
+                if self.cmd('finish_tutorial_menu') == 1:
+                    self.until(f'tutorial menu {menu} finished', lambda: self.hook['menuId'] != menu, 30)
+            elif confirm_when_locked and self.hook['playerReady'] != 1:
+                self.tap(self.hook['padOk'])
+                continue
+            time.sleep(0.1)
+
+    def log_out(self):
+        serial = self.hook['sceneSerial']
+        self.cmd('log_out', need=1)
+        self.until('desktop', lambda: self.hook['sceneSerial'] != serial)
+        self.desktop_idle()
+
+    def log_out_any(self):
+        """Log out without waiting for an idle desktop (desktop story scenes may start at once)."""
+        serial = self.hook['sceneSerial']
+        self.cmd('log_out', need=1)
+        self.until('desktop', lambda: self.hook['sceneSerial'] != serial and self.hook['scene'] == SCENE_DESKTOP)
+
+    def talk(self, code, type_=TARGET_PC):
+        self.player_ready()
+        self.until(f'talk to {code}', lambda: self.cmd('talk_to', type_ << 16 | code) == 1, 30)
+
+    def gate(self, words):
+        w0, w1, w2 = words
+        self.player_ready()
+        self.scene_change(f'gate {words}', 'chaos_gate', w0 | w1 << 10 | w2 << 20)
+        self.floor = 0
+
+    def enter_dungeon(self, timeout=180):
+        """Enter the field's dungeon. Story scenes in the field may open tutorial menus first, and a
+        request made while one is up is dropped, so finish them and ask again until the scene changes."""
+        serial = self.hook['sceneSerial']
+        end = time.time() + timeout
+        while self.hook['sceneSerial'] == serial:
+            if time.time() > end:
+                raise StoryError(f'timed out: dungeon (menu {self.hook["menuId"]})')
+            menu = self.hook['menuId']
+            if menu in TUTORIAL_MENUS:
+                if self.cmd('finish_tutorial_menu') == 1:
+                    self.until(f'tutorial menu {menu} finished', lambda: self.hook['menuId'] != menu, 30)
+            elif self.hook['playerReady'] == 1:
+                self.cmd('enter_dungeon')
+                self.settle(60)
+                continue
+            time.sleep(0.1)
+        self.player_ready()
+        self.floor = 0
+
+    def goto_point(self, num):
+        """Walk to dungeon event point num: down the stairs to its floor, then into its room."""
+        self.player_ready()
+        where = self.cmd('event_point', num)
+        if where < 0:
+            raise StoryError(f'no event point {num} in this dungeon')
+        floor, room = where >> 16, where & 0xFFFF
+        while self.floor < floor:
+            self.scene_change(f'floor {self.floor + 2}', 'descend')
+            self.floor += 1
+        serial = self.hook['sceneSerial']
+        if self.cmd('goto_room', room) == 1:  # refused when already in that room
+            self.until(f'event point {num} (room {room})', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+
+    def clear_enemies(self, until, desc='enemies cleared', timeout=120):
+        """Fight until `until()`: approach portals to open them and attack whatever is nearest."""
+        end = time.time() + timeout
+        while not until():
+            if time.time() > end:
+                raise StoryError(f'timed out: {desc}')
+            if self.hook['playerReady'] == 1:
+                if self.cmd('attack') != 1:
+                    self.cmd('goto_portal')
+            time.sleep(0.25)
+
+
+# -- scenarios: one per main event group ---------------------------------------------------------
+
+def g1(s):
+    """Opening (desktop): read Orca's and the operator's first mails."""
+    s.read_mail(4, 5)
+
+
+# Tutorial menus scenes open and wait on (MenuId in include/source/menu.h)
+# 75 personal, 76 party, 77 invite, 78 Chaos Gate, 79 gate words, 80 personal (skills), 81 skill,
+# 82 target, 83 chat, 84/85 item box
+TUTORIAL_MENUS = tuple(range(75, 86))
+
+
+def g2(s):
+    """Log in to Mac Anu: Orca gives his address, Kite invites him (the party tutorial menu), and
+    Orca takes him to Aqua Field (the Chaos Gate tutorial menu)."""
+    s.log_in()
+    s.tutorial_menus(lambda: s.done(2), 'Orca\'s party and gate tutorial')
+
+
+def g3(s):
+    """Aqua Field with Orca: the camera, map, battle (a held portal enemy), skill and chat tutorials
+    run on arrival. The group sets no finished flag of its own; G4's ending completes it."""
+    s.tutorial_menus(lambda: s.step_done(3, 5), 'Orca\'s field tutorials', timeout=300, confirm_when_locked=True)
+    s.player_ready()
+
+
+def g4(s):
+    """Aqua Field's dungeon: the tutorial rooms, the trap room's portal, the statue; Orca is drained."""
+    s.enter_dungeon()
+    for point in (1, 6, 4, 2):
+        s.goto_point(point)
+        s.settle()
+    s.clear_enemies(lambda: s.step_done(4, 6) and s.cmd('attack') != 1, 'trap room cleared')
+    for point in (5, 3):
+        s.goto_point(point)
+        s.settle()
+    s.until('tutorial over, back at the desktop', lambda: s.done(4), 300)
+
+
+def g31(s):
+    """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
+    (through the GCMN overlay), the ending text and the Vol. 1 clear."""
+    s.settle(120)
+    if s.word(31) == 0 and s.hook['scene'] == SCENE_DESKTOP and s.hook['desktopIdle'] == 1:
+        # Not arriving from G30 (a jump): the ending waits for a fresh desktop arrival
+        s.log_in()
+        s.player_ready()
+        s.log_out_any()
+    s.until('ending over', lambda: s.done(31), 600)
+
+
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 31: g31}
+# Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
+SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
+
+
+def run(story, first, last):
+    for group in range(first, last + 1):
+        scenario = SCENARIOS.get(group)
+        if scenario is None:
+            if group in (5, 6, 7, 8, 9):  # no main events between the tutorial and G10
+                continue
+            print(f'  G{group}: no scenario yet')
+            return 1
+        if SCENARIO_DONE.get(group, lambda s: s.done(group))(story):
+            print(f'  G{group}: already complete')
+            continue
+        start = time.time()
+        try:
+            scenario(story)
+            finished = SCENARIO_DONE.get(group, lambda s: s.done(group))
+            story.until(f'G{group} complete', lambda: finished(story), 120)
+        except StoryError as e:
+            print(f'  G{group}: {e} (event word {story.word(group):#x})')
+            return 1
+        print(f'  G{group}: complete in {time.time() - start:.1f}s')
+    return 0

@@ -31,6 +31,22 @@ enum class TestCommand : int {
     AllocCensus = 14,       // arg: first | last << 16 tracking cycles; reports their live allocations
     DataDrain = 15,         // Data Drain on the nearest enemy whose protect is broken; result 0 when there is none
     GotoPortal = 16,        // in a field: move the player beside the nearest magic portal; result 0 when none is left
+    // Story actions for a scenario runner. Each does what the game's own menu does for the player
+    // (mail viewer, BBS, top page, Member Address, Chaos Gate), with the same preconditions.
+    ReadMail = 17,          // desktop: open delivered mail arg; result 0 when it is not delivered
+    ReadBbs = 18,           // top page: read BBS post (thread << 16 | post); result 0 when it is not posted
+    Operate = 19,           // a player operation (desktop icon, top page entry, menu); result 0 if an event refuses it
+    TalkTo = 20,            // action button on target (type << 16 | code); result 1 when an event takes it, 2 when not
+    AddMember = 21,         // Member Address: invite character arg into the party; result 0 if not possible
+    ChaosGate = 22,         // in a town: enter words w0 | w1 << 10 | w2 << 20; 1 transferring, 0 refused (by an event or a protect)
+    EventPoint = 23,        // in an event dungeon: result floor << 16 | room of event point arg, or -1
+    Descend = 24,           // in a dungeon: take the stairs from this floor's down-stair room to the next floor
+    Attack = 25,            // normal attack on the nearest living enemy (the debug build reaches it from anywhere)
+    ChangeServer = 26,      // Chaos Gate "Other Servers": go to town arg's server; result 0 if not unlocked
+    // Story scenes open tutorial menus (party, Chaos Gate, skill, target, chat, item box) that take free cursor
+    // input; this finishes the open one as the player would: Orca joins (party tutorial) and the
+    // menu closes, and the scene's script carries on. Result 0 when no tutorial menu is open.
+    FinishTutorialMenu = 27,
 };
 
 inline constexpr int kAllocCensusRows = 8;
@@ -61,6 +77,7 @@ struct TestHook {
     int playStreams;       // driver: 1 to let cutscene streams play instead of skipping them
     int bootVoice;         // driver: voice language + 1 for the test boot (1 Japanese, 2 English); 0 keeps the save's
     int cardPort;          // driver: memory card port for test card I/O and the boot load (0 slot 1, 1 slot 2)
+    int padTap;            // driver: buttons to press for exactly one frame (port 0); the game clears it
     int trackAllocs;       // driver: 1 to record live allocations and their callers
     int allocCycle;        // driver: tracking cycle new allocations are tagged with
     int allocOverflow;     // game: 1 if the allocation table filled up
@@ -80,6 +97,11 @@ extern volatile imoq::TestHook ccTestHook;
 bool ccTestArmed();
 // True for any armed test boot (cutscenes skip and dialogue advances)
 bool ccTestBootActive();
+// Called by the menu thread each frame: finishes a tutorial menu the driver asked to (in the thread
+// that owns the menu state)
+void ccTestMenuFrame();
+// Buttons the driver asked to tap this frame (cleared once read, so the next frame releases them)
+unsigned int ccTestTakePadTap();
 // Test boots skip cutscene streams unless the driver asked to watch them
 bool ccTestSkipStreams();
 // Applies the driver's boot options (voice language) once the boot's save data is in place

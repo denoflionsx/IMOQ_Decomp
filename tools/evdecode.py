@@ -61,10 +61,10 @@ OPEN_NAMES = {3: 'phase', 4: 'game status', 6: 'scene', 7: 'town', 8: 'field', 9
               2: 'own step done', 5: 'event point', 10: 'event status', 11: 'event status in range'}
 # Execute opcodes worth naming for a walkthrough; the rest print as their argument struct
 OP_NAMES = {
-    0x1: 'set event flag (grp -2: complete)', 0x4: 'step repeats (sets no flag)', 0x7: 'clear message choice', 0x2: 'set step flag', 0x3: 'clear step flag',
+    0x1: 'set event flag (grp -1: finished, completes at the next scene change; -2: complete)', 0x4: 'step repeats (sets no flag)', 0x7: 'clear message choice', 0x2: 'set step flag', 0x3: 'clear step flag',
     0x5: 'wait', 0x6: 'message', 0x8: 'message', 0x9: 'message', 0xa: 'play cutscene stream',
-    0xb: 'spawn entry', 0xc: 'spawn magic portal', 0xd: 'remove character', 0xe: 'allow operation',
-    0xf: 'forbid operation', 0xa5: 'allow operation', 0xa6: 'forbid operation', 0x10: 'add target',
+    0xb: 'spawn entry', 0xc: 'spawn magic portal', 0xd: 'remove character', 0xe: 'forbid operation',
+    0xf: 'allow operation', 0xa5: 'forbid operation', 0xa6: 'allow operation', 0x10: 'add target',
     0x11: 'remove target', 0x12: 'ban menus', 0x13: 'clear menu ban', 0x14: 'register area code',
     0x15: 'unregister area code', 0x25: 'message', 0x26: 'message', 0x27: 'message',
     0x4d: 'add party member', 0x4e: 'remove party member', 0x4f: 'set party member flag',

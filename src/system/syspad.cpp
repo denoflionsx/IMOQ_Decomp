@@ -2,6 +2,7 @@
 #include "math.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/testhook.h"
 #include <iterator>
 
 unsigned char ccPad::actuaterSw = 1;
@@ -486,6 +487,9 @@ void ccPad::Read()
 
             if (port < std::ssize(ccPadInject)) {
                 p0 |= ccPadInject[port];
+            }
+            if (port == 0) {
+                p0 |= ccTestTakePadTap();
             }
             push = ~direct & p0;
             unpush = direct & ~p0;
