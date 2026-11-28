@@ -5141,8 +5141,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccSpcParam* ch = saveData->GetSpcParam(eos->code);
 
                 ch->base.gold += eos->num;
-                if (ch->base.gold > 9999999) {
-                    ch->base.gold = 9999999;
+                if (ch->base.gold > imoq::kMaxGold) {
+                    ch->base.gold = imoq::kMaxGold;
                 }
                 else if (ch->base.gold < 0) {
                     ch->base.gold = 0;

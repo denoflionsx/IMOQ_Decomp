@@ -651,11 +651,10 @@ static inline int GetGold(ccChar* c)
     return c->base->gold;
 }
 
-// Capped to the seven digits the gold display shows
 static inline void SetGold(ccChar* c, int gold)
 {
-    if (gold > 9999999) {
-        gold = 9999999;
+    if (gold > imoq::kMaxGold) {
+        gold = imoq::kMaxGold;
     }
 
     c->base->gold = gold;
@@ -4313,8 +4312,8 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
         if (!game->area) {
             in = in + num - 99;
             pr = GetGold(spc) + pr * in / 2;
-            if (pr > 9999999) {
-                pr = 9999999;
+            if (pr > imoq::kMaxGold) {
+                pr = imoq::kMaxGold;
             }
 
             SetGold(spc, pr);
@@ -4356,8 +4355,8 @@ void ccMenuCtrl::AddSpcItemSub(ccChar* spc, int ca, int id, int num)
 
         if (!game->area) {
             pr = GetGold(spc) + vp * vpn / 2;
-            if (pr > 9999999) {
-                pr = 9999999;
+            if (pr > imoq::kMaxGold) {
+                pr = imoq::kMaxGold;
             }
 
             SetGold(spc, pr);
@@ -18500,8 +18499,8 @@ void ccMenuCtrl::SellMenu()
             imoq::AppendText(str, ccGetItemName(il->category, il->id));
             imoq::AppendText(str, ccKanjiStrSeparate(sellMenuHelp[1], 1));
             i = waitCount * (ccGetItemPrice(il->category, il->id) / 2);
-            if (i > 9999999) {
-                i = 9999999;
+            if (i > imoq::kMaxGold) {
+                i = imoq::kMaxGold;
             }
 
             dec2sjis(i, strN, 16, 0);
@@ -18614,8 +18613,8 @@ void ccMenuCtrl::SellMenuDisp()
 
         font->SetPos(n0 + 8, n1);
         pr = waitCount * (ccGetItemPrice(il->category, il->id) / 2);
-        if (pr > 9999999) {
-            pr = 9999999;
+        if (pr > imoq::kMaxGold) {
+            pr = imoq::kMaxGold;
         }
         font->MakeNum(0, 7, pr);
         font->MakePacketStr((char*)"GP", 0);
@@ -18854,8 +18853,8 @@ void ccMenuCtrl::BuyMenu()
             imoq::AppendText(str, ccGetItemName(*il >> 16, *il & 0xFFFF));
             imoq::AppendText(str, ccKanjiStrSeparate(buyMenuHelp[1], 1));
             i = waitCount * ccGetItemPrice(*il >> 16, *il & 0xFFFF);
-            if (i > 9999999) {
-                i = 9999999;
+            if (i > imoq::kMaxGold) {
+                i = imoq::kMaxGold;
             }
 
             dec2sjis(i, strN, 16, 0);
@@ -19135,8 +19134,8 @@ void ccMenuCtrl::BuyMenuDisp()
             font->SetColor(22);
         }
 
-        if (i > 9999999) {
-            i = 9999999;
+        if (i > imoq::kMaxGold) {
+            i = imoq::kMaxGold;
         }
 
         font->SetAlpha(alpha);
