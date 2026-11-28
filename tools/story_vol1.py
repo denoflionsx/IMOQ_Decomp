@@ -31,6 +31,7 @@ TOPPAGE_MENU = 2
 KITE, MIA, ORCA, PIROS, ELK, BLACKROSE, MISTRAL = 0, 1, 2, 8, 10, 15, 16
 TARGET_PC, TARGET_GATE = 2, 13
 GATE = 16  # the Chaos Gate's target code
+TARGET_ITEM_SHOP = 8  # shop targets are types 8-12 (codes 0-4)
 OP_TOPPAGE_LOGIN, OP_TOPPAGE_BBS, OP_GATE_OUT = 6, 7, 14
 
 
@@ -423,6 +424,15 @@ def g15(s):
     s.until('back in Mac Anu', lambda: s.done(15), 300)
 
 
+def g16(s):
+    """Desktop: mails 10 and 11. Mac Anu: using a shop (the item shop here) gives the Book of Law."""
+    s.to_desktop()
+    s.read_mail(10, 11)
+    s.log_in()
+    s.talk(0, TARGET_ITEM_SHOP)
+    s.tutorial_menus(lambda: s.done(16), 'the Book of Law', confirm_when_locked=True)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -435,7 +445,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
