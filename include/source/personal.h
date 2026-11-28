@@ -405,7 +405,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < std::ssize(msgBuff); i++) {
             if (msgBuff[i].state && (msgBuff[i].name & 0xFFFF0000) == n && msgBuff[i].receiver == r) {
                 return &msgBuff[i];
             }
@@ -418,7 +418,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 16; i++) {
+        for (i = 0; i < std::ssize(msgBuff); i++) {
             if (msgBuff[i].state && SendMessage(&msgBuff[i]) == 1) {
                 msgBuff[i].name = -1;
                 msgBuff[i].state = 0;
