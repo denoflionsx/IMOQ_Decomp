@@ -30,8 +30,8 @@ The `IMOQ` branch drops Metrowerks CodeWarrior matching in favor of the modern `
 `python configure.py --debug-mode` (then `ninja` / `ninja iso`) builds with `IMOQ_DEBUG_MODE` defined. This is a cheat build for testing progression; run `python configure.py` without the flag to go back to a normal build.
 
 - Kite and the party deal 9999 damage with every hit on an enemy or boss, and take no HP or SP damage (`ccChar::EntryAffect` in [common.cpp](../src/source/common.cpp)).
-- Enemies that can be protect broken break as soon as Kite has the bracelet and stay broken, so Data Drain is always available on them. This covers drainable field enemies and bosses whose protect is up ([common.cpp](../src/source/common.cpp), `ccChar::CalcReal`).
-- Kite carries 99 of every Virus Core (A–Z) and the maximum 9,999,999 GP, refilled on a new game and on every load ([sdmng.cpp](../src/source/sdmng.cpp)).
+- Enemies that can be protect broken break once Kite has the bracelet and the player is in control (not during events, text boxes or menus), and stay broken, so Data Drain is always available on them. This covers drainable field enemies and bosses whose protect is up ([common.cpp](../src/source/common.cpp), `ccChar::CalcReal`).
+- Kite has the maximum 9,999,999 GP, and 99 of every Virus Core (A–Z) once the story has taught gate hacking (Vol. 1 event M118, Mia at Closed Oblivious Twin Hills, or a game started in a later volume); hacking a gate before then softlocks that tutorial. Both refill on a new game, on every load and when the gate hacking menu opens (`ccDebugRefill` in [sdmng.cpp](../src/source/sdmng.cpp)).
 
 ## Overlay & Memory Layout
 
