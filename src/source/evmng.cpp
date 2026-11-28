@@ -3328,7 +3328,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 int i = 0;
                 while (i < 150) {
-                    if (camCtrlType) {
+                    if (ccTestBootActive()) { // test boots answer the camera prompts, as they do messages
+                        i++;
+                    }
+                    else if (camCtrlType) {
                         if (ccSys->pad[0].direct & 12) {
                             i++;
                         }
@@ -3377,7 +3380,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 int i = 0;
                 while (i < 150) {
-                    if (camCtrlType) {
+                    if (ccTestBootActive()) {
+                        i++;
+                    }
+                    else if (camCtrlType) {
                         if (ccSys->pad[0].powR >= 32) {
                             i++;
                         }
@@ -3426,7 +3432,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     else {
                         i = 4;
                     }
-                    if (ccSys->pad[0].push & i) {
+                    if ((ccSys->pad[0].push & i) || ccTestBootActive()) {
                         cam.cpCtrl = 7;
                         if (!camTscb) {
                             camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
