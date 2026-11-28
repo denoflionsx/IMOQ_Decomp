@@ -433,6 +433,23 @@ def g16(s):
     s.tutorial_menus(lambda: s.done(16), 'the Book of Law', confirm_when_locked=True)
 
 
+def g17(s):
+    """Desktop: mail 12 gives Boundless Corrupted Fort Walls, entered alone. Dungeon point 1, then
+    point 4: near marker 1 a Data Bug appears; once drained, Mia and Elk arrive and the game returns
+    to Mac Anu."""
+    s.to_desktop()
+    s.read_mail(12)
+    s.log_in()
+    s.gate((3, 16, 29))
+    s.enter_dungeon()
+    s.goto_point(1)
+    s.settle()
+    s.goto_point(4)
+    s.goto_marker(1)
+    s.defeat(lambda: s.step_done(17, 15), 'the Data Bug')
+    s.until('back in Mac Anu', lambda: s.done(17), 300)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -445,7 +462,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
