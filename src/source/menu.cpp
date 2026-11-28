@@ -1,5 +1,6 @@
 #include "source/testhook.h"
 #include "source/menu.h"
+#include "source/debugmode.h"
 extern "C" const unsigned char menuSlashStr[8];
 extern const char anmXdhfram1[];
 #include "source/dtmenu.h"
@@ -22890,6 +22891,9 @@ void ccMenuCtrl::GtHackMenu()
 
     switch (proccess) {
     case 0:
+#ifdef IMOQ_DEBUG_MODE
+        ccDebugRefill(saveData);
+#endif
         menuStatus = 3;
         exceptionDisp = 0;
         waitCount = 30;

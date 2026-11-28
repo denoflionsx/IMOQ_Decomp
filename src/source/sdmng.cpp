@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <iterator>
 #include "source/constants.h"
+#include "source/debugmode.h"
 #include "source/sdmng.h"
 #include "source/ccSaveData.h"
 #include "source/evmng.h"
@@ -825,17 +826,26 @@ namespace {
 // Virus Core A-Z are key items 0-25 (itemTblE)
 constexpr int kVirusCoreCount = 26;
 constexpr int kMaxKeyItemQuantity = 99;
+// Vol. 1 event M118: Mia's gate hacking tutorial at Closed Oblivious Twin Hills
+constexpr int kGateHackTutorialEvent = 118;
 
-// Debug mode: Kite carries as many of every Virus Core as the inventory holds, and the most gold
-void DebugRefill(ccSaveData* s)
+// Games started in a later volume are past the tutorial
+bool GateHackingTaught()
 {
-    for (int id = 0; id < kVirusCoreCount; id++) {
-        s->AddItem(0, 15, id, kMaxKeyItemQuantity);
-    }
-    s->GetSpcParam(0)->base.gold = imoq::kMaxGold;
+    return volumeNum >= 2 || (ccEventWordValue(kGateHackTutorialEvent) & imoq::kEventCompleteBit);
 }
 
 } // namespace
+
+void ccDebugRefill(ccSaveData* s)
+{
+    if (s == saveData && GateHackingTaught()) {
+        for (int id = 0; id < kVirusCoreCount; id++) {
+            s->AddItem(0, 15, id, kMaxKeyItemQuantity);
+        }
+    }
+    s->GetSpcParam(0)->base.gold = imoq::kMaxGold;
+}
 #endif
 
 // Reads slot fileNum on port from volume vol's save directory into saveData and saveDataEx;
@@ -869,7 +879,7 @@ int ccSaveSys::ReadSlot(int vol)
             saveExt = loaded;
             ccSyncExtensionFromSave();
 #ifdef IMOQ_DEBUG_MODE
-            DebugRefill(saveData);
+            ccDebugRefill(saveData);
 #endif
             ret = 0x1017;
         }
@@ -1478,7 +1488,7 @@ void ccSaveData::NewGame(int f)
 
     SetSoundEnv();
 #ifdef IMOQ_DEBUG_MODE
-    DebugRefill(this);
+    ccDebugRefill(this);
 #endif
 }
 
