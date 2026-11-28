@@ -323,7 +323,7 @@ def configure(clean=False, debug_mode=False):
     catalog_banks = {
         'source/filelib': 'build/DATA/DATA.BIN',
         'source/datatbl': 'build/DATA/DATA.BIN',
-        'source/strtbl': 'build/STREAM/STRCMNE.BIN',
+        'source/strtbl': 'build/STREAM/STR1.BIN',
     } if all(Path(disc).is_file() for disc in DEFAULT_ISOS.values()) else {}
     by_target = {}
     compile_commands = []
@@ -368,7 +368,7 @@ def configure(clean=False, debug_mode=False):
         ninja.rule(
             'repack',
             '$python tools/repack_assets.py --build-dir build',
-            description='REPACK DUAL-AUDIO & LZ4-HC ASSETS',
+            description='REPACK DATA.BIN & JAPANESE CUTSCENE BANKS',
         )
         ninja.rule(
             'build_iso',
@@ -459,12 +459,9 @@ def configure(clean=False, debug_mode=False):
         )
         repacked_assets = [
             'build/DATA/DATA.BIN',
-            'build/STREAM/STRCMNE.BIN',
-            'build/STREAM/STR1E.BIN',
-            'build/STREAM/STR2E.BIN',
-            'build/STREAM/STR3E.BIN',
-            'build/STREAM/STR4E.BIN',
-            'build/STREAM/STRSUBE.BIN',
+            # Japanese Vol 1/2 cutscene banks; the other banks ship as the retail files
+            'build/STREAM/STR1.BIN',
+            'build/STREAM/STR2.BIN',
         ]
         ninja.build(
             repacked_assets,

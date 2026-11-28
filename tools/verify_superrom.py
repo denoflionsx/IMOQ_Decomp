@@ -6,12 +6,13 @@ Verifies:
   1. Bootable PS2 ELF (build/SLUS_205.64) + full linked ELF (build/IMOQ_full.elf)
   2. All 4 MWo3 overlay binaries (build/DATA/{GCMN,DEMO,DESKTOP,TOPPAGE}.PRG)
   3. ECMA-119 ISO9660 compliance and PS2 DVD-9 structure of build/IMOQ.iso
-  4. Byte-exact match of all 12 built files inside the ISO vs build/
-     (SLUS_205.64, 4 DATA/*.PRG overlays, DATA/DATA.BIN, and 6 STREAM/*.BIN banks)
-  5. Complete presence of every disc file across all 4 volumes with zero duplicated STR1/STR2 files
-  6. Offset/size bounds, Standard LZ4 Frame magic (0x184D2204), full LZ4 decompression,
-     and dual-audio CCS chunk integrity (both voice=1 EN & voice=0 JP 0x2200 + 16-byte 0x2201)
-     across DATA.BIN and all 6 STREAM/*.BIN banks (Vol 1-4 + Common + Sub-events)
+  4. Byte-exact match of every built file inside the ISO vs build/
+     (SLUS_205.64, 4 DATA/*.PRG overlays, DATA/DATA.BIN, and the Japanese STREAM/STR1.BIN, STR2.BIN)
+  5. Complete presence of every disc file across all 4 volumes; the 6 retail cutscene banks
+     byte-identical to the retail discs
+  6. DATA.BIN offsets and LZ4 Frames; cutscene tables in bounds of all 8 STREAM banks as gzip
+     members, the voice language of each bank (English, Japanese, or both), and the Japanese
+     banks' data rate within retail's
   7. All 16 VOICE/VOICE_E banks + Vol 1-4 dialogue & subtitle tables
   8. Modern C++20 codebase cleanliness audit
 """
@@ -19,6 +20,7 @@ Verifies:
 from __future__ import annotations
 
 import ctypes
+import gzip
 import hashlib
 import re
 import struct
@@ -32,6 +34,7 @@ BUILD = ROOT / "build"
 ISO_PATH = BUILD / "IMOQ.iso"
 SECTOR_SIZE = 2048
 LZ4_MAGIC = b"\x04\x22\x4d\x18"
+MAX_STREAM_KBPS = 880  # retail peak cutscene data rate (~864 KB/s of playback) plus margin
 
 sys.path.insert(0, str(ROOT / "tools"))
 from build_iso import DEFAULT_ISOS, IsoExtent, collect_sources, parse_iso9660_files  # noqa: E402
@@ -249,9 +252,13 @@ def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
     iso_files = parse_iso9660_files(ISO_PATH)
     sources = collect_sources(ROOT, BUILD)
     r.check(set(iso_files) == {src.iso_rel_path for src in sources}, f"ISO contains the {len(sources)} files in the disc manifest")
+    # Cutscene banks taken from the retail discs must be the retail files, so their catalog offsets
+    # and data rates are retail's
+    retail_streams = [src for src in sources if src.iso_rel_path.startswith("STREAM/") and src.iso_extent]
+    stream_mismatch = [src.iso_rel_path for src in retail_streams if sha256_extent(iso_files[src.iso_rel_path]) != sha256_extent(src.iso_extent)]
     r.check(
-        "STREAM/STR1.BIN" not in iso_files and "STREAM/STR2.BIN" not in iso_files,
-        "Redundant STREAM/STR1.BIN and STREAM/STR2.BIN removed (merged into dual-audio STR1E/STR2E)",
+        len(retail_streams) == 6 and not stream_mismatch,
+        f"{len(retail_streams)} retail cutscene banks are byte-identical to the retail discs (mismatch={stream_mismatch})",
     )
 
     with ISO_PATH.open("rb") as f:
@@ -285,6 +292,8 @@ def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
         "STREAM/STR2E.BIN",
         "STREAM/STR3E.BIN",
         "STREAM/STR4E.BIN",
+        "STREAM/STR1.BIN",
+        "STREAM/STR2.BIN",
         "VOICE/BGM.BIN",
         "VOICE/BOSSTALK.BIN",
         "VOICE/EVVOL1.BIN",
@@ -312,7 +321,7 @@ def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
 
 
 def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> None:
-    print("\n[3/5] Verifying LZ4-HC DATA.BIN & Unified Dual-Audio STREAM/*.BIN...")
+    print("\n[3/5] Verifying LZ4-HC DATA.BIN & the cutscene STREAM/*.BIN banks...")
     lib = load_lz4_lib(BUILD)
 
     with ISO_PATH.open("rb") as f:
@@ -351,7 +360,7 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
         )
         r.check(key_ccs_ok == key_ccs, f"All 8 Vol 1-4 title/credits CCS archives LZ4-decompressed with valid 0xCCCC0001 magic ({len(key_ccs_ok)}/8)")
 
-        # 2. Unified STREAM/*.BIN tables (all 6 banks + str7000 Gate Hacking tables)
+        # 2. Cutscene stream tables: retail banks 0-5 + Japanese Vol 1/2 banks 6-7 + str7000 Gate Hacking tables
         st_inc = (ROOT / "include/source/strtbl_files.inc").read_text(encoding="utf-8")
         st_cpp = (ROOT / "src/source/strtbl.cpp").read_text(encoding="utf-8")
         sd_pat = re.compile(r"^(?:static\s+)?STREAMDATA\s+(\w+)\s*\[[^\]]*\]\s*=\s*\{(.*?)\n\};", re.M | re.S)
@@ -365,10 +374,19 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
                 for rm in row_pat.finditer(m.group(2))
             ]
 
-        m_tbl = re.search(r"STREAMDATA\*\s+streamTbl\[\d*\]\s*=\s*\{(.*?)\};", st_cpp, re.S)
-        assert m_tbl
-        en_tbl = [x.strip() for x in m_tbl.group(1).split(",") if x.strip()]
+        def table_names(var: str) -> List[str]:
+            m_tbl = re.search(var + r"\[\d*\]\s*=\s*\{(.*?)\};", st_cpp, re.S)
+            assert m_tbl, var
+            return [x.strip() for x in m_tbl.group(1).split(",") if x.strip()]
+
+        en_tbl = table_names(r"STREAMDATA\*\s+streamTbl")
+        jp_tbl = table_names(r"STREAMDATA\*\s+streamTblJp")
+        jp_names = [n for n in jp_tbl if n != "0"]
         r.check(len(en_tbl) >= 140 and all(name in arrs for name in en_tbl), f"All retail stream IDs present and all {len(en_tbl)} stream records defined")
+        r.check(
+            len(jp_tbl) == len(en_tbl) and len(jp_names) == 48 and all(name in arrs and arrs[name][0][3] in (6, 7) for name in jp_names),
+            f"Japanese-voice table covers the {len(jp_names)} Vol 1/2 streams, all in banks 6-7",
+        )
 
         fp_map = {
             0: iso_files["STREAM/STRCMNE.BIN"],
@@ -377,30 +395,34 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
             3: iso_files["STREAM/STR3E.BIN"],
             4: iso_files["STREAM/STR4E.BIN"],
             5: iso_files["STREAM/STRSUBE.BIN"],
+            6: iso_files["STREAM/STR1.BIN"],
+            7: iso_files["STREAM/STR2.BIN"],
         }
+
+        def sub_location(table: str, sub) -> Tuple[IsoExtent, int]:
+            hdr = arrs[table][0]
+            return fp_map[hdr[3]], ((hdr[1] + 0x7FF) // 0x800 + (sub[1] + 0x7FF) // 0x800) * SECTOR_SIZE
+
+        def read_sub(table: str, sub) -> bytes:
+            ext, byte_ofs = sub_location(table, sub)
+            return gzip.decompress(read_extent_slice(f, ext, byte_ofs, sub[2]))
 
         checked = 0
         oob = 0
-        bad_lz4 = 0
-        for name in en_tbl:
+        bad_gz = 0
+        for name in en_tbl + jp_names:
             rows = arrs[name]
-            if not rows:
+            if not rows or rows[0][3] not in fp_map:
                 continue
-            _hdr_name, bin_ofs, _bin_sz, stype, _flag, _gz = rows[0]
-            if stype not in fp_map:
-                continue
-            ext = fp_map[stype]
-            base_sec = (bin_ofs + 0x7FF) // 0x800
-            for sub_name, sub_ofs, sub_sz, _sub_type, _sub_flag, sub_gz in rows[1:]:
-                if not sub_name or sub_sz <= 0:
+            for sub in rows[1:]:
+                if not sub[0] or sub[2] <= 0:
                     continue
                 checked += 1
-                byte_ofs = (base_sec + (sub_ofs + 0x7FF) // 0x800) * SECTOR_SIZE
-                if byte_ofs + sub_sz > ext.size:
+                ext, byte_ofs = sub_location(name, sub)
+                if byte_ofs + sub[2] > ext.size:
                     oob += 1
-                elif sub_gz > 0:
-                    if read_extent_slice(f, ext, byte_ofs, 4) != LZ4_MAGIC:
-                        bad_lz4 += 1
+                elif sub[5] > 0 and read_extent_slice(f, ext, byte_ofs, 2) != b"\x1f\x8b":
+                    bad_gz += 1
 
         # Also check str7000TblPre/Town/TownC/After inside STRCMNE.BIN
         gh_base_sec = (arrs["str_str7000E_319C40"][0][1] + 0x7FF) // 0x800
@@ -414,39 +436,51 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
                 byte_ofs = (gh_base_sec + (sub_ofs + 0x7FF) // 0x800) * SECTOR_SIZE
                 if byte_ofs + sub_sz > gh_ext.size:
                     oob += 1
-                elif sub_gz > 0 and read_extent_slice(f, gh_ext, byte_ofs, 4) != LZ4_MAGIC:
-                    bad_lz4 += 1
+                elif sub_gz > 0 and read_extent_slice(f, gh_ext, byte_ofs, 2) != b"\x1f\x8b":
+                    bad_gz += 1
 
         r.check(
-            oob == 0 and bad_lz4 == 0 and checked > 250 and gh_checked == 75,
-            f"All 6 STREAM/*.BIN banks: {checked} cutscene + {gh_checked} Gate Hacking sub-streams verified in-bounds LZ4 Frame (oob={oob}, bad_lz4={bad_lz4})",
+            oob == 0 and bad_gz == 0 and checked > 300 and gh_checked == 75,
+            f"All 8 STREAM/*.BIN banks: {checked} cutscene + {gh_checked} Gate Hacking sub-streams in-bounds gzip members (oob={oob}, bad={bad_gz})",
         )
 
-        # Decompress & verify dual-audio CCS chunks (BOTH voice=1 EN AND voice=0 JP 16-byte PCM!) across ALL 4 volumes!
-        dual_checks = [
-            ("Vol1 Dual (STR1E.BIN str0090)", en_tbl[3], 2),
-            ("Vol1 Dual Multi-Part (STR1E.BIN str0580)", en_tbl[15], 2),
-            ("Vol2 Dual (STR2E.BIN str0770)", en_tbl[25], 2),
-            ("Vol2 Dual +1 JP Frame (STR2E.BIN str9202)", en_tbl[37], 2),
-            ("Vol3 Dual (STR3E.BIN str1210)", en_tbl[54], 2),
-            ("Vol4 Dual (STR4E.BIN str1800)", en_tbl[78], 2),
+        # Voice languages per bank: English banks carry voice=1 only, Japanese banks voice=0 only,
+        # and the native dual-audio banks both
+        def voices(table: str, row_i: int) -> Tuple[set, set, int]:
+            parsed = parse_stream_ccs(read_sub(table, arrs[table][row_i]), legacy_pcm=False)
+            setup_v = {v for v, _ in parsed["setup_pcms"]}
+            frame_v = {ch[8 + 4] for _, _, cl in parsed["frames"] for t, ch in cl if t == 0x2201}
+            return setup_v, frame_v, len(parsed["frames"])
+
+        lang_checks = [
+            ("Vol1 English (STR1E.BIN str0090)", en_tbl[3], {1}),
+            ("Vol1 Japanese (STR1.BIN str0090)", jp_tbl[3], {0}),
+            ("Vol1 Japanese multi-part (STR1.BIN str0580)", jp_tbl[15], {0}),
+            ("Vol2 English (STR2E.BIN str0770)", en_tbl[25], {1}),
+            ("Vol2 Japanese (STR2.BIN str0770)", jp_tbl[25], {0}),
+            ("Vol2 Japanese +1 frame (STR2.BIN str9202)", jp_tbl[37], {0}),
+            ("Vol3 dual (STR3E.BIN str1210)", en_tbl[54], {0, 1}),
+            ("Vol4 dual (STR4E.BIN str1800)", en_tbl[78], {0, 1}),
         ]
-        for label, sname, row_i in dual_checks:
-            rows = arrs[sname]
-            _, bin_ofs, _, stype, _, _ = rows[0]
-            ext = fp_map[stype]
-            sub = rows[row_i]
-            byte_ofs = ((bin_ofs + 0x7FF) // 0x800 + (sub[1] + 0x7FF) // 0x800) * SECTOR_SIZE
-            comp = read_extent_slice(f, ext, byte_ofs, sub[2])
-            dec = lz4_decompress(lib, comp, sub[5])
-            parsed = parse_stream_ccs(dec, legacy_pcm=False)
-            setup_v = [v for v, _ in parsed["setup_pcms"]]
-            v0_frames = sum(1 for _, _, cl in parsed["frames"] for t, ch in cl if t == 0x2201 and ch[8 + 4] == 0)
-            v1_frames = sum(1 for _, _, cl in parsed["frames"] for t, ch in cl if t == 0x2201 and ch[8 + 4] == 1)
-            r.check(
-                0 in setup_v and 1 in setup_v and v0_frames > 0 and v1_frames > 0,
-                f"LZ4-decompressed {label}: valid dual-audio CCS (setup={setup_v}, JP frames={v0_frames}, EN frames={v1_frames}, {len(dec):,} B)",
-            )
+        for label, sname, want in lang_checks:
+            row_i = next(i for i, sub in enumerate(arrs[sname]) if i > 0 and sub[4] & 64)
+            setup_v, frame_v, frames = voices(sname, row_i)
+            r.check(setup_v == want and frame_v == want, f"{label}: voice {sorted(want)} only (setup={sorted(setup_v)}, frames={sorted(frame_v)}, {frames} frames)")
+
+        # The built Japanese banks must stream at retail data rates: the slowest retail medium the
+        # game is played from (OPL over the PS2's USB 1.1 ports) cannot sustain more. Retail's peak
+        # is Outbreak's dual-audio STR3E.BIN at ~864 KB/s of playback.
+        worst = (0.0, "")
+        for name in jp_names:
+            for sub in arrs[name][1:]:
+                if not sub[0] or sub[2] <= 0 or not sub[4] & 64:
+                    continue
+                parsed = parse_stream_ccs(read_sub(name, sub), legacy_pcm=False)
+                frames = max((fr[0] for fr in parsed["frames"] if fr[0] != 0xFFFFFFFF), default=0) + 1
+                if frames >= 60:
+                    rate = sub[2] / (frames / 60) / 1024
+                    worst = max(worst, (rate, f"{name}/{sub[0]}"))
+        r.check(worst[0] <= MAX_STREAM_KBPS, f"Japanese cutscene banks stream at retail rates (peak {worst[0]:.0f} KB/s in {worst[1]}, limit {MAX_STREAM_KBPS})")
 
 
 def verify_voice_banks_and_dialogue(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> None:

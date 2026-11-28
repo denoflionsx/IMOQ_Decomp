@@ -40,7 +40,7 @@ PINE_PORT = 28011
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'trackAllocs', 'allocCycle', 'allocOverflow',
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'playStreams', 'bootVoice', 'trackAllocs', 'allocCycle', 'allocOverflow',
                *[f'censusCaller{i}' for i in range(8)], *[f'censusCount{i}' for i in range(8)], *[f'censusBytes{i}' for i in range(8)], 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
@@ -235,6 +235,7 @@ def linux_main(args):
 
     cmd = [py, winpath(Path(__file__).resolve()), '--pine', '--hook', hex(hook), '--pad', hex(pad), '--entry', hex(entry), '--entry-word', hex(word),
            '--test', args.test, '--timeout', str(args.timeout), '--words', args.words, '--cycles', str(args.cycles)] + (['--load', args.load] if args.load else [])
+    cmd += (['--play-streams'] if args.play_streams else []) + (['--voice', args.voice] if args.voice else [])
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
     for line in proc.stdout:
         if line.startswith('ALLOC '):
@@ -356,6 +357,8 @@ def pine_main(args):
     # crt0 clears .bss after the load, so keep arming until the scene loop has reported a scene
     def arm():
         hook['magic'] = MAGIC
+        hook['playStreams'] = int(args.play_streams)
+        hook['bootVoice'] = {'ja': 1, 'en': 2}.get(args.voice, 0)
         if args.load:
             vol, slot = load_target(args.load)
             hook['bootVolume'] = vol
@@ -519,6 +522,8 @@ def main():
     ap.add_argument('--cycles', type=int, default=6, help='logouts for --test relogin')
     ap.add_argument('--words', default='0,13,26', help='Chaos Gate word IDs for --test field')
     ap.add_argument('--keep', action='store_true', help='leave the emulator running')
+    ap.add_argument('--play-streams', action='store_true', help='let cutscene streams play instead of skipping them')
+    ap.add_argument('--voice', choices=('en', 'ja'), help='voice language for the boot (default: the save\'s)')
     ap.add_argument('--shot', metavar='PNG', help='save a screenshot of the screen when the test ends')
     ap.add_argument('--pine', action='store_true', help=argparse.SUPPRESS)
     ap.add_argument('--pine-probe', action='store_true', help=argparse.SUPPRESS)
