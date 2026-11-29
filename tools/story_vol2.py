@@ -117,7 +117,17 @@ def g105(s):
     s.play_scene(lambda: s.done(105), 'back to Carmina Gadelica')
 
 
-SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103, 104: g104, 105: g105}
+def g106(s):
+    """Desktop: mail 34. Logging in to Carmina Gadelica plays a short scene; mails 35/36 and the
+    gate mark on Pulsating Worst Core follow."""
+    s.to_desktop()
+    s.read_mail(34)
+    s.until('mail 34 read', lambda: s.step_done(106, 3))
+    s.log_in()
+    s.play_scene(lambda: s.done(106), 'Carmina Gadelica')
+
+
+SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103, 104: g104, 105: g105, 106: g106}
 # Between the volumes' main events (Vol. 1 sub events and the unused range), and the Vol. 2 ending
 # (116), which G115's return to the desktop plays
 NO_SCENARIO = tuple(range(31, 100)) + (116,)
