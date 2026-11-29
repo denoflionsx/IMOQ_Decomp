@@ -162,7 +162,30 @@ def g208(s):
     s.play_scene(lambda: s.done(208), 'cutscene 61')
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208}
+def g209(s):
+    """Desktop: mail 66. Fort Ouph: Balmung waits at marker 7; walking up to him gives key item 15
+    and opens Rising Implacable Sipping Bug (protected). With him, dungeon point 1, then 2: a scene
+    enemy; once it is beaten, back to Fort Ouph."""
+    s.to_desktop()
+    s.read_mail(66)
+    s.until('mail 66 read', lambda: s.step_done(209, 1))
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.play_scene(lambda: s.step_done(209, 4) and s.hook['playerReady'] == 1, 'Fort Ouph')
+    s.goto_marker(7)
+    s.play_scene(lambda: s.step_done(209, 5) and s.hook['playerReady'] == 1, 'Balmung')
+    s.invite(BALMUNG)
+    s.gate((71, 78, 85))
+    s.enter_dungeon()
+    s.goto_point(1)
+    s.play_scene(lambda: False, 'point 1')
+    s.leave_floor()  # point 2's scene ends the dungeon
+    s.goto_point(2)
+    s.defeat(lambda: s.step_done(209, 16), 'the scene enemy', point=2)
+    s.play_scene(lambda: s.done(209), 'back to Fort Ouph', timeout=600)
+
+
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
