@@ -728,6 +728,20 @@ int AddMember(int id)
     return kResultOk;
 }
 
+// The party menu's dismiss: member id leaves the party
+int RemoveMember(int id)
+{
+    if (game->GetStatus() != 5 || !PlayerFree() || id <= 0) {
+        return 0;
+    }
+    const int slot = ccPartyManager.CheckMemberID(id);
+    if (slot <= 0) {
+        return 0;
+    }
+    ccPartyManager.DelMember(slot);
+    return kResultOk;
+}
+
 constexpr int kGateHackMenu = 2;
 bool gateHackFill = false; // TestCommand::FillGateHack, for the gate hack menu's loop
 
@@ -1004,6 +1018,8 @@ int RunCommand(imoq::TestCommand command, int arg)
         return ChangeServer(arg);
     case imoq::TestCommand::FinishTutorialMenu:
         return FinishTutorialMenu();
+    case imoq::TestCommand::RemoveMember:
+        return RemoveMember(arg);
     case imoq::TestCommand::FillGateHack:
         // Carried out by the gate hack menu's own loop (GCMN code), which takes the request
         if (ccMenu->menu != kMenuGtHack) {

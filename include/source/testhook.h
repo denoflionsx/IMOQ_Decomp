@@ -54,6 +54,7 @@ enum class TestCommand : int {
     Ascend = 28, // in a dungeon below B1: take the up stairs to the floor above
     GotoMarker = 29, // in The World: move the player onto event marker arg (as walking there); 0 if there is none
     FillGateHack = 30, // gate hack menu: fill the core slots as the D-pad does (the player confirms with OK); 0 if not possible
+    RemoveMember = 31, // party menu: dismiss member arg; 0 if not in the party
 };
 
 inline constexpr int kAllocCensusRows = 8;
