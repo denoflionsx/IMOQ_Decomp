@@ -700,6 +700,26 @@ def g25(s):
         s.tutorial_menus(lambda: s.done(25), 'the Aura scene', timeout=300, confirm_when_locked=True)
 
 
+def g26(s):
+    """Top page: BBS 6/1-4 bring mail 18; mail 18 posts BBS 8/0, which gives Aqua Field back. From
+    Mac Anu, Aqua Field: Bob gives Buried Pagan Fiery Sands and item (12, 15), and the game returns
+    to Mac Anu."""
+    s.to_desktop()
+    s.top_page()
+    s.read_bbs((6, 1), (6, 2), (6, 3), (6, 4))
+    s.log_out()
+    s.read_mail(18)
+    s.until('mail 18 read', lambda: s.step_done(26, 2))
+    s.top_page()
+    s.read_bbs((8, 0))
+    s.until('Aqua Field\'s keywords', lambda: s.step_done(26, 3))
+    s.log_in()
+    s.player_ready()
+    s.cmd('change_server', MAC_ANU)  # refused when already on Mac Anu's server
+    s.gate((0, 13, 26))
+    s.tutorial_menus(lambda: s.done(26), 'Bob', timeout=300, confirm_when_locked=True)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -712,7 +732,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 26: g26, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
