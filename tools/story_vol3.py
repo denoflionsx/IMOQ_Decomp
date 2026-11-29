@@ -133,7 +133,26 @@ def g206(s):
     s.play_scene(lambda: s.done(206), 'back to Fort Ouph', timeout=600)
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206}
+def g207(s):
+    """Desktop: mail 61. Fort Ouph: key item 14. With BlackRose, Turbulent Distrusting Ice Wall
+    (protected). Dungeon point 1; its room leads out to field 4: a boss, cutscenes 66/59; once it
+    is gone, back to Fort Ouph, cutscene 60."""
+    s.to_desktop()
+    s.read_mail(61)
+    s.until('mail 61 read', lambda: s.step_done(207, 1))
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.play_scene(lambda: s.step_done(207, 3) and s.hook['playerReady'] == 1, 'Fort Ouph')
+    s.invite(BLACKROSE)
+    s.gate((70, 77, 84))
+    s.enter_dungeon()
+    s.leave_floor()  # point 1's boss scene ends the dungeon
+    s.goto_point(1)
+    s.defeat(lambda: s.step_done(207, 11), 'the boss', timeout=600, point=1)
+    s.play_scene(lambda: s.done(207), 'back to Fort Ouph', timeout=600)
+
+
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
