@@ -235,6 +235,10 @@ class Story:
         self.player_ready()
         serial = self.hook['sceneSerial']
         self.cmd('chaos_gate', words[0] | words[1] << 10 | words[2] << 20, need=GATE_HACK_MENU)
+        self.finish_gate_hack(serial)
+
+    def finish_gate_hack(self, serial):
+        """The gate hack menu is open: fill the gauge, Execute, OK through lines until the transfer."""
         self.until('the gate hack menu', lambda: self.cmd('fill_gate_hack') == 1, 60)
         end = time.time() + 300
         while self.hook['sceneSerial'] == serial:
@@ -250,9 +254,18 @@ class Story:
         self.until(f'talk to {code}', lambda: self.cmd('talk_to', type_ << 16 | code) == 1, 30)
 
     def gate(self, words):
+        """Chaos Gate words: the party transfers, or for a protected area the gate hack menu opens
+        and is filled and confirmed (hack_gate)."""
         w0, w1, w2 = words
         self.player_ready()
-        self.scene_change(f'gate {words}', 'chaos_gate', w0 | w1 << 10 | w2 << 20)
+        serial = self.hook['sceneSerial']
+        result = self.cmd('chaos_gate', w0 | w1 << 10 | w2 << 20)
+        if result == GATE_HACK_MENU:
+            self.finish_gate_hack(serial)
+        elif result == 1:
+            self.until(f'gate {words}', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+        else:
+            raise StoryError(f'gate {words} refused ({result})')
         self.floor = 0
 
     def enter_dungeon(self, timeout=180):
@@ -720,6 +733,20 @@ def g26(s):
     s.tutorial_menus(lambda: s.done(26), 'Bob', timeout=300, confirm_when_locked=True)
 
 
+def g27(s):
+    """From Mac Anu, Buried Pagan Fiery Sands' dungeon, points 2 then 1: Linda gives Lonely Silent
+    Great Seal, and the game returns to Mac Anu."""
+    s.log_in()
+    s.player_ready()
+    s.cmd('change_server', MAC_ANU)  # refused when already on Mac Anu's server
+    s.gate((9, 22, 35))
+    s.enter_dungeon()
+    s.goto_point(2)
+    s.settle()
+    s.goto_point(1)
+    s.tutorial_menus(lambda: s.done(27), 'Linda', timeout=300, confirm_when_locked=True)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -732,7 +759,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 26: g26, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 26: g26, 27: g27, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
