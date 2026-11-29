@@ -315,6 +315,17 @@ int ReadMail(int msg)
     return kResultOk;
 }
 
+int ReadNews(int news)
+{
+    // The News app lists delivered items (state 1-2) and marks an opened one read (state 3)
+    const int state = saveData->GetWebnewsList(news);
+    if (game->GetStatus() != 2 || state < 1 || state > 3) {
+        return 0;
+    }
+    saveData->SetWebnewsState(news, 3);
+    return kResultOk;
+}
+
 int ReadBbs(int thread, int post)
 {
     // The BBS marks a post read (state 3) once it has been opened; locked posts are not listed
@@ -362,6 +373,8 @@ int RunCommand(imoq::TestCommand command, int arg)
         return ReadMail(arg);
     case imoq::TestCommand::ReadBbs:
         return ReadBbs(arg >> 16, arg & 0xFFFF);
+    case imoq::TestCommand::ReadNews:
+        return ReadNews(arg);
     case imoq::TestCommand::Operate:
         return eventMng->CheckOperate(arg, 0) ? kResultOk : 0;
     case imoq::TestCommand::EventPoint:
