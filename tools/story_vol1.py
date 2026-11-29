@@ -35,7 +35,7 @@ COMPLETE = 1 << 62
 # pending group complete (bit 62) at its next refresh (a scene change), which opens the next group.
 FINISHED = 1 << 63
 EVENT_FLAGS = 0x54F8  # ccSaveData::eventFlag
-SCENE_DESKTOP, SCENE_TOPPAGE, SCENE_WORLD = 3, 4, 6
+SCENE_TITLE, SCENE_DESKTOP, SCENE_TOPPAGE, SCENE_WORLD = 2, 3, 4, 6
 TOPPAGE_MENU = 2
 
 # Character IDs, target types and operations (docs/walkthrough_vol1.md)
@@ -137,10 +137,18 @@ class Story:
     def until(self, desc, cond, timeout=None):
         """Wait for cond, finishing any tutorial menu a scene opens meanwhile (as a player would)."""
         def check():
+            self.check_alive()
             self.finish_tutorial_menu()
             return cond()
         if not self.wait(desc, check, (timeout or self.timeout) + self.slack, self.hook):
             raise StoryError(f'timed out: {desc} (menu {self.hook["menuId"]})')
+
+    def check_alive(self):
+        """A party wipe resets the save and returns to the title (scene 2), which the test boot then
+        turns into a new game: stop at once instead of playing on in a fresh save. Story runs need
+        the debug mode build (configure.py --debug-mode), where the party takes no damage."""
+        if self.hook['scene'] == SCENE_TITLE:
+            raise StoryError('game over: back at the title (is the build configured with --debug-mode?)')
 
     def finish_tutorial_menu(self):
         """Close an open tutorial menu (75-85), or back out of a party member's menu that a confirm
@@ -223,6 +231,7 @@ class Story:
         while not done():
             if time.time() > end:
                 raise StoryError(f'timed out: {desc} (menu {self.hook["menuId"]})')
+            self.check_alive()
             if self.finish_tutorial_menu():
                 continue
             if confirm_when_locked and self.hook['playerReady'] != 1:
@@ -395,6 +404,7 @@ class Story:
         while not until():
             if time.time() > end:
                 raise StoryError(f'timed out: {desc} ({drains} drains, {attacks} attacks)')
+            self.check_alive()
             if self.finish_tutorial_menu() or self.hook['playerReady'] != 1:
                 time.sleep(0.1)
                 continue
@@ -455,6 +465,7 @@ class Story:
         while True:
             if time.time() > end:
                 raise StoryError(f'timed out: {desc} ({portals} portals, {attacks} attacks so far)')
+            self.check_alive()
             if self.finish_tutorial_menu() or self.hook['playerReady'] != 1:
                 time.sleep(0.1)
                 continue
@@ -901,15 +912,15 @@ CONTINUES_IN_FIELD = (2, 3)
 # ending (31), which G30's return to the desktop plays
 NO_SCENARIO = (5, 6, 7, 8, 9, 31)
 # The last group: its ending ends at the game's own clear-data save prompt, so it neither logs out
-# nor saves
+# nor saves (the Vol. 2 runner's G100 answers the prompt)
 LAST_GROUP = 30
 
 
-def run(story, first, last):
+def run(story, first, last, scenarios=SCENARIOS, no_scenario=NO_SCENARIO):
     for group in range(first, last + 1):
-        scenario = SCENARIOS.get(group)
+        scenario = scenarios.get(group)
         if scenario is None:
-            if group in NO_SCENARIO:
+            if group in no_scenario:
                 continue
             print(f'  G{group}: no scenario yet')
             return 1
@@ -926,7 +937,7 @@ def run(story, first, last):
             return 1
         print(f'  G{group}: complete in {time.time() - start:.1f}s')
         if group == LAST_GROUP:
-            print('  Vol. 1 cleared: the game asks to save the clear data (left for the player)')
+            print('  Vol. 1 cleared: the game asks to save the clear data (G100 answers it)')
             continue
         try:
             if group not in CONTINUES_IN_FIELD:

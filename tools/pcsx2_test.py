@@ -45,7 +45,7 @@ STORY_SAVES = Path(os.environ.get('IMOQ_STORY_SAVES', Path.home() / '.local/shar
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
 HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'padCancel', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'playStreams', 'bootVoice', 'cardPort', 'padTap', 'trackAllocs', 'allocCycle', 'allocOverflow',
-               *[f'censusCaller{i}' for i in range(8)], *[f'censusCount{i}' for i in range(8)], *[f'censusBytes{i}' for i in range(8)], 'command', 'arg', 'result', 'seq')
+               *[f'censusCaller{i}' for i in range(8)], *[f'censusCount{i}' for i in range(8)], *[f'censusBytes{i}' for i in range(8)], 'command', 'arg', 'result', 'seq', 'dtMenuId', 'volume')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2
 CMD_SAVE_EXT_CHECK = 3
@@ -212,7 +212,8 @@ def wait_for_card_flush(folder, quiet=5, limit=90):
 
 
 def story_save_path(group):
-    return STORY_SAVES / f'vol1_g{group:02d}.psu'
+    # Vol. 2 main events are groups 100-116
+    return STORY_SAVES / (f'vol2_g{group}.psu' if group >= 100 else f'vol1_g{group:02d}.psu')
 
 
 def keep_story_save(group, card):
@@ -489,15 +490,17 @@ def pine_main(args):
     in_world = hook['scene'] == 6
 
     if args.test == 'story':
-        # Chain Vol. 1 scenarios (tools/story_vol1.py); each must set its event group's complete flag
+        # Chain the story scenarios (tools/story_vol1.py, story_vol2.py); each must set its event
+        # group's complete flag
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import story_vol1
+        import story_vol2
         ctx = {'hook': hook, 'r32': r32, 'w32': w32, 'wait': wait, 'timeout': args.timeout, 'save_data': int(args.save_data, 16),
                'play_streams': args.play_streams}
         story = story_vol1.Story(ctx)
         if args.jump:
             story.jump_to(args.first)
-        return story_vol1.run(story, args.first, args.last)
+        return story_vol2.run(story, args.first, args.last)
 
     if args.test == 'bbs':
         pad = int(args.pad, 16)
@@ -676,8 +679,8 @@ def main():
     ap.add_argument('--play-streams', action='store_true', help='let cutscene streams play instead of skipping them')
     ap.add_argument('--voice', choices=('en', 'ja'), help='voice language for the boot (default: the save\'s)')
     ap.add_argument('--port', type=int, choices=(1, 2), default=1, help='memory card slot for --load and test saves')
-    ap.add_argument('--from', dest='first', type=int, default=1, help='--test story: first Vol. 1 main event group')
-    ap.add_argument('--to', dest='last', type=int, default=31, help='--test story: last Vol. 1 main event group')
+    ap.add_argument('--from', dest='first', type=int, default=1, help='--test story: first main event group (Vol. 1: 1-30, Vol. 2: 100-115)')
+    ap.add_argument('--to', dest='last', type=int, default=116, help='--test story: last main event group')
     ap.add_argument('--resume', action='store_true', help='--test story: load the latest kept save from before --from (see IMOQ_STORY_SAVES) and run on from it')
     ap.add_argument('--log', action='store_true',
                     help='have PCSX2 write build/pcsx2_test.log and check it for alarms. Off by default: with story '
