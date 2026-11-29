@@ -273,7 +273,20 @@ def g214(s):
     s.play_scene(lambda: s.done(214), 'back to Fort Ouph', timeout=600)
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209, 210: g210, 211: g211, 212: g212, 213: g213, 214: g214}
+def g215(s):
+    """Top page: BBS 3/6 opens Resonating False Grasslands (protected). Dungeon point 1: key item
+    45, back to Fort Ouph, mail 69."""
+    s.to_desktop()
+    s.top_page()
+    s.read_bbs((3, 6))
+    s.until('the BBS step', lambda: s.step_done(215, 1))
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.gate((74, 81, 88))
+    dungeon_points(s, (1,), 215, 'back to Fort Ouph')
+
+
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209, 210: g210, 211: g211, 212: g212, 213: g213, 214: g214, 215: g215}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
