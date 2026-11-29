@@ -35,6 +35,7 @@ TOPPAGE_MENU = 2
 KITE, MIA, ORCA, PIROS, ELK, BLACKROSE, MISTRAL = 0, 1, 2, 8, 10, 15, 16
 TARGET_PC, TARGET_GATE = 2, 13
 GATE = 16  # the Chaos Gate's target code
+MAC_ANU, DUN_LOIREAG = 0, 1  # towns (servers)
 TARGET_ITEM_SHOP = 8  # shop targets are types 8-12 (codes 0-4)
 OP_TOPPAGE_LOGIN, OP_TOPPAGE_BBS, OP_GATE_OUT = 6, 7, 14
 
@@ -200,6 +201,13 @@ class Story:
         """Walk onto event marker num (scenes that start when Kite comes near a spot)."""
         self.player_ready()
         self.cmd('goto_marker', num, need=1)
+
+    def change_server(self, town):
+        """Chaos Gate "Other Servers": go to town's server."""
+        self.player_ready()
+        serial = self.hook['sceneSerial']
+        self.cmd('change_server', town, need=1)
+        self.until(f'server {town}', lambda: self.hook['sceneSerial'] != serial and self.hook['scene'] == SCENE_WORLD)
 
     def talk(self, code, type_=TARGET_PC):
         self.player_ready()
@@ -526,6 +534,29 @@ def g19(s):
     s.tutorial_menus(lambda: s.done(19), 'the arrival scene', confirm_when_locked=True)
 
 
+def g20(s):
+    """Top page: BBS 3/1, 4/2 and 6/0; desktop: mails 13 and 14 open the Theta server. From Mac Anu
+    to Dun Loireag, where BlackRose waits and joins. Quiet Eternal White Devil's dungeon, points 2
+    and 1: nobody is there, and the game returns to Dun Loireag."""
+    s.to_desktop()
+    s.top_page()
+    s.read_bbs((3, 1), (4, 2), (6, 0))
+    s.log_out()
+    s.read_mail(13, 14)
+    s.until('the Theta server opened', lambda: s.step_done(20, 5))  # the desktop reacts to both mails
+    s.log_in()
+    s.tutorial_menus(lambda: s.step_done(20, 6) and s.hook['playerReady'] == 1, 'Mac Anu', confirm_when_locked=True)
+    s.change_server(DUN_LOIREAG)
+    s.tutorial_menus(lambda: s.step_done(20, 8) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
+    s.cmd('add_member', BLACKROSE, need=1)
+    s.gate((5, 18, 31))
+    s.enter_dungeon()
+    s.goto_point(2)
+    s.settle()
+    s.goto_point(1)
+    s.tutorial_menus(lambda: s.done(20), 'nobody there', timeout=300, confirm_when_locked=True)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -538,7 +569,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
