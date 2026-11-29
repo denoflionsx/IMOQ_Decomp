@@ -310,7 +310,35 @@ def g217(s):
     s.play_scene(lambda: s.done(217), 'Elk')
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209, 210: g210, 211: g211, 212: g212, 213: g213, 214: g214, 215: g215, 216: g216, 217: g217}
+def g218(s):
+    """Desktop: mail 70. Pulsating Truth's Core: the scene sends Kite back to Carmina Gadelica.
+    Fort Ouph, with BlackRose: Chatting Snaring Twins. Dungeon points 1, then 5, whose scene moves
+    to field 5: a boss, cutscene 64; once it is gone the game returns to the desktop, where the
+    ending (G219) plays and the game asks to save the clear data."""
+    s.to_desktop()
+    s.read_mail(70)
+    s.until('mail 70 read', lambda: s.step_done(218, 1))
+    s.log_in()
+    to_town(s, CARMINA_GADELICA)
+    s.gate((48, 298, 67))
+    s.play_scene(lambda: s.step_done(218, 3) and back_in_town(s), 'back to Carmina Gadelica', timeout=600)
+    to_town(s, FORT_OUPH)
+    s.invite(BLACKROSE)
+    s.gate((68, 75, 82))
+    s.enter_dungeon()
+    s.goto_point(1)
+    s.play_scene(lambda: False, 'point 1')
+    s.leave_floor()  # point 5's scene ends the dungeon
+    s.goto_point(5)
+    s.defeat(lambda: s.done(218), 'the boss', timeout=900, point=5)
+    s.until('back at the desktop', lambda: s.done(218), 900)
+    # The desktop arrival plays the ending (group 219: cutscenes 70/65 and the Vol. 3 clear)
+    s.until('the ending', lambda: s.done(219), 900)
+
+
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208,
+             209: g209, 210: g210, 211: g211, 212: g212, 213: g213, 214: g214, 215: g215, 216: g216, 217: g217,
+             218: g218}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
