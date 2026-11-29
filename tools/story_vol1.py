@@ -16,6 +16,10 @@ CMD = {
     'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'save': 1,
 }
 NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
+MENU_IDLE_IDS = (0xFFFFFFFF, 92)  # no menu, kMenuIdle (menuId reads unsigned)
+QUIET_FRAMES = 60  # frames the player must be free before a group logs out
+SCENE_OVER_FRAMES = 180  # frames free to act after which a scene is taken to be over
+STREAM_SLACK = 900  # seconds added to every wait when cutscene streams play (--play-streams)
 ROOM_STEP = 2  # goto_portal's result when it walked into the next room toward a portal
 PORTAL_BUSY = 3  # goto_portal's result while a message or menu is up
 ALL_PORTALS, SCENE_PORTALS = 1, 2  # goto_portal's arg (0: the area's own; a scene's portal waits for its story)
@@ -56,6 +60,8 @@ class Story:
         self.w32 = ctx.get('w32')
         self.wait = ctx['wait']
         self.timeout = ctx['timeout']
+        # With cutscene streams playing, any wait may span minutes of video
+        self.slack = STREAM_SLACK if ctx.get('play_streams') else 0
         self.save_data = ctx['save_data']
         self.floor = 0
 
@@ -80,6 +86,42 @@ class Story:
             raise StoryError(f'save after G{group} failed ({result})')
         print(f'SAVED {group}', flush=True)
 
+    def play_scene(self, until, desc, timeout=300):
+        """Play a scene through (OK through lines, tutorial menus) until `until()`, or until the player
+        has been free to act for a while, meaning the scene is over without it. Returns until()."""
+        quiet = [None]
+
+        def over():
+            if until():
+                return True
+            free = self.hook['playerReady'] == 1 and self.hook['menuId'] in MENU_IDLE_IDS
+            if not free:
+                quiet[0] = None
+            elif quiet[0] is None:
+                quiet[0] = self.hook['frames']
+            return free and self.hook['frames'] - quiet[0] >= SCENE_OVER_FRAMES
+        self.tutorial_menus(over, desc, timeout=timeout, confirm_when_locked=True)
+        return until()
+
+    def end_at_desktop(self):
+        """Finish a group on the desktop: let any scene or dialog play out until the player has been
+        free to act for a while, then log out and wait for the desktop. Saving mid-dialog and
+        reloading The World would replay the scene from a half-finished state."""
+        if self.hook['scene'] == SCENE_WORLD:
+            quiet = [None]
+
+            def settled():
+                free = self.hook['playerReady'] == 1 and self.hook['menuId'] in MENU_IDLE_IDS
+                if not free:
+                    quiet[0] = None
+                elif quiet[0] is None:
+                    quiet[0] = self.hook['frames']
+                return free and self.hook['frames'] - quiet[0] >= QUIET_FRAMES
+            self.tutorial_menus(settled, 'the scene to finish', timeout=300, confirm_when_locked=True)
+        if self.hook['scene'] != SCENE_DESKTOP:
+            self.log_out()
+        self.desktop_idle()
+
     def jump_to(self, group):
         """Mark every main group before `group` complete, as if a run had played them (testing one
         scenario from a new game). Area state the skipped groups would leave (party, items, gate
@@ -97,7 +139,7 @@ class Story:
         def check():
             self.finish_tutorial_menu()
             return cond()
-        if not self.wait(desc, check, timeout or self.timeout, self.hook):
+        if not self.wait(desc, check, (timeout or self.timeout) + self.slack, self.hook):
             raise StoryError(f'timed out: {desc} (menu {self.hook["menuId"]})')
 
     def finish_tutorial_menu(self):
@@ -177,7 +219,7 @@ class Story:
         """Story scenes open tutorial menus and wait for the player; finish each as a player would.
         With confirm_when_locked, also press OK while the player cannot act (scripted fights wait for
         attacks on a held target; prompts wait for OK)."""
-        end = time.time() + timeout
+        end = time.time() + timeout + self.slack
         while not done():
             if time.time() > end:
                 raise StoryError(f'timed out: {desc} (menu {self.hook["menuId"]})')
@@ -240,7 +282,7 @@ class Story:
     def finish_gate_hack(self, serial):
         """The gate hack menu is open: fill the gauge, Execute, OK through lines until the transfer."""
         self.until('the gate hack menu', lambda: self.cmd('fill_gate_hack') == 1, 60)
-        end = time.time() + 300
+        end = time.time() + 300 + self.slack
         while self.hook['sceneSerial'] == serial:
             if time.time() > end:
                 raise StoryError(f'timed out: the gate hack (menu {self.hook["menuId"]})')
@@ -248,6 +290,15 @@ class Story:
             time.sleep(0.3)
         self.player_ready()
         self.floor = 0
+
+    def invite(self, *members):
+        """Member Address invites, one at a time (each join loads its member; the hook reports busy
+        until it has), then wait for the last join to finish."""
+        for member in members:
+            self.player_ready()
+            self.until(f'invite {member}', lambda: self.cmd('add_member', member) == 1, 60)  # busy: retried
+        self.until('the party joined', lambda: self.cmd('add_member', members[-1]) != PORTAL_BUSY, 60)
+        self.player_ready()
 
     def talk(self, code, type_=TARGET_PC):
         self.player_ready()
@@ -274,7 +325,7 @@ class Story:
         self.player_ready()
         self.clear_enemies(desc='field portals')
         serial = self.hook['sceneSerial']
-        end = time.time() + timeout
+        end = time.time() + timeout + self.slack
         while self.hook['sceneSerial'] == serial:
             if time.time() > end:
                 raise StoryError(f'timed out: dungeon (menu {self.hook["menuId"]})')
@@ -339,7 +390,7 @@ class Story:
         """Boss and Data Bug fights: Data Drain an enemy whose protect is broken (a Data Bug cannot be
         beaten otherwise), attack the nearest one otherwise, and with no enemy in sight open the magic
         portal a scene brings it in, until `until()`."""
-        end = time.time() + timeout
+        end = time.time() + timeout + self.slack
         drains = attacks = 0
         while not until():
             if time.time() > end:
@@ -399,7 +450,7 @@ class Story:
         """Fight until no enemy or active magic portal is left (once `ready()`): attack the nearest
         enemy; with none, open the next portal (in a dungeon, walking room to room through the doors,
         rooms that start an event last)."""
-        end = time.time() + timeout
+        end = time.time() + timeout + self.slack
         portals = attacks = 0
         while True:
             if time.time() > end:
@@ -490,7 +541,7 @@ def g11(s):
     s.talk(GATE, TARGET_GATE)  # she only brushes Kite off when talked to; she calls out at the gate
     s.tutorial_menus(lambda: s.step_done(11, 7), 'BlackRose\'s request', confirm_when_locked=True)
     s.player_ready()
-    s.cmd('add_member', BLACKROSE, need=1)
+    s.invite(BLACKROSE)
     s.gate((1, 14, 27))
     s.talk(BLACKROSE)
     s.tutorial_menus(lambda: s.hook['playerReady'] == 1, 'BlackRose at the church', confirm_when_locked=True)
@@ -578,10 +629,7 @@ def g18(s):
     words = (4, 17, 30)
     s.log_in()
     s.tutorial_menus(lambda: s.hook['playerReady'] == 1, 'Mia and Elk', confirm_when_locked=True)
-    for member in (MIA, ELK):
-        s.cmd('add_member', member, need=1)
-        s.player_ready()
-    s.settle(60)  # the invites join on a thread of their own; the gate's event checks the party
+    s.invite(MIA, ELK)
     s.talk(GATE, TARGET_GATE)
     s.tutorial_menus(lambda: s.step_done(18, 7), 'Mia\'s lesson', confirm_when_locked=True)
     s.player_ready()
@@ -617,7 +665,7 @@ def g20(s):
     s.tutorial_menus(lambda: s.step_done(20, 6) and s.hook['playerReady'] == 1, 'Mac Anu', confirm_when_locked=True)
     s.change_server(DUN_LOIREAG)
     s.tutorial_menus(lambda: s.step_done(20, 8) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
-    s.cmd('add_member', BLACKROSE, need=1)
+    s.invite(BLACKROSE)
     s.gate((5, 18, 31))
     s.enter_dungeon()
     s.goto_point(2)
@@ -636,7 +684,7 @@ def g21(s):
     s.cmd('remove_member', BLACKROSE)  # the party must be Kite and Elk alone
     s.talk(ELK)
     s.tutorial_menus(lambda: s.hook['playerReady'] == 1, 'Elk\'s request', confirm_when_locked=True)
-    s.cmd('add_member', ELK, need=1)
+    s.invite(ELK)
     s.gate((6, 19, 32))
     s.enter_dungeon()
     s.goto_point(1)
@@ -655,7 +703,7 @@ def g22(s):
     s.until('the top page step', lambda: s.step_done(22, 1))
     s.log_in()
     s.tutorial_menus(lambda: s.step_done(22, 4) and s.hook['playerReady'] == 1, 'the potion', confirm_when_locked=True)
-    s.cmd('add_member', PIROS, need=1)
+    s.invite(PIROS)
     s.gate((118, 134, 157))
     s.enter_dungeon()
     for point in range(1, 5):
@@ -664,9 +712,7 @@ def g22(s):
         while not s.step_done(22, 20 + point):
             s.open_chest()
             s.settle(30)
-    try:  # the recovery usually plays as the last remedy is taken
-        s.tutorial_menus(lambda: s.done(22), 'Piros recovers', timeout=60, confirm_when_locked=True)
-    except StoryError:
+    if not s.play_scene(lambda: s.done(22), 'Piros recovers'):  # it usually plays as the last remedy is taken
         s.goto_point(5)
     s.tutorial_menus(lambda: s.done(22), 'Piros recovers', timeout=300, confirm_when_locked=True)
     s.player_ready()
@@ -689,10 +735,10 @@ def g23(s):
     s.player_ready()
     s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
     s.tutorial_menus(lambda: s.step_done(23, 5) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
-    s.cmd('add_member', BLACKROSE, need=1)
+    s.invite(BLACKROSE)
     s.player_ready()
     s.cmd('chaos_gate', words[0] | words[1] << 10 | words[2] << 20, need=GATE_HACK_MENU)
-    end = time.time() + 300
+    end = time.time() + 300 + s.slack
     while not s.done(23):  # cancel the hack menu; OK only for the message boxes around it
         if time.time() > end:
             raise StoryError(f'timed out: not enough virus cores (menu {s.hook["menuId"]})')
@@ -714,7 +760,7 @@ def g24(s):
     s.player_ready()
     s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
     s.tutorial_menus(lambda: s.step_done(24, 6) and s.hook['playerReady'] == 1, 'Mistral', confirm_when_locked=True)
-    s.cmd('add_member', MISTRAL, need=1)
+    s.invite(MISTRAL)
     s.hack_gate((7, 20, 33))
     s.enter_dungeon()
     s.goto_point(1)
@@ -735,13 +781,11 @@ def g25(s):
     s.player_ready()
     s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
     s.tutorial_menus(lambda: s.step_done(25, 8) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
-    s.cmd('add_member', BLACKROSE, need=1)
+    s.invite(BLACKROSE)
     s.hack_gate((8, 21, 34))
     s.enter_dungeon()
     s.goto_point(2)
-    try:
-        s.tutorial_menus(lambda: s.done(25), 'the Aura scene', timeout=120, confirm_when_locked=True)
-    except StoryError:
+    if not s.play_scene(lambda: s.done(25), 'point 2'):
         s.goto_point(1)
         s.tutorial_menus(lambda: s.done(25), 'the Aura scene', timeout=300, confirm_when_locked=True)
 
@@ -804,7 +848,7 @@ def g29(s):
     s.player_ready()
     s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
     s.tutorial_menus(lambda: s.step_done(29, 6) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
-    s.cmd('add_member', BLACKROSE, need=1)
+    s.invite(BLACKROSE)
     s.gate((11, 24, 37))
     s.enter_dungeon()
     s.goto_point(2)
@@ -833,7 +877,7 @@ def g30(s):
     s.player_ready()
     s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
     s.tutorial_menus(lambda: s.step_done(30, 11) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
-    s.cmd('add_member', BLACKROSE, need=1)
+    s.invite(BLACKROSE)
     s.gate((12, 25, 38))
     s.enter_dungeon()
     s.goto_point(2)
@@ -841,30 +885,31 @@ def g30(s):
     s.goto_point(1)
     s.defeat(lambda: s.done(30) or s.step_done(30, 22), 'Skeith', timeout=600)
     s.until('back at the desktop', lambda: s.done(30), 300)
+    # The desktop arrival plays the ending (group 31: cutscene 15, the ending text, the Vol. 1 clear)
+    # (no taps: the test boot advances its text, and taps could cut into cutscene 15)
+    s.until('the ending', lambda: s.done(31), 900)
 
 
-def g31(s):
-    """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
-    (through the GCMN overlay), the ending text and the Vol. 1 clear."""
-    s.settle(120)
-    if s.word(31) == 0 and s.hook['scene'] == SCENE_DESKTOP and s.hook['desktopIdle'] == 1:
-        # Not arriving from G30 (a jump): the ending waits for a fresh desktop arrival
-        s.log_in()
-        s.player_ready()
-        s.log_out_any()
-    s.until('ending over', lambda: s.done(31), 600)
-
-
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 26: g26, 27: g27, 28: g28, 29: g29, 30: g30, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 26: g26, 27: g27, 28: g28, 29: g29, 30: g30}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
+# Groups that end in Aqua Field mid-tutorial: the next group's scenes play on that same arrival, so
+# they do not log out (a player cannot save there either). Every other group ends on the desktop and
+# the next starts from it.
+CONTINUES_IN_FIELD = (2, 3)
+# Groups without a scenario of their own: no main events between the tutorial and G10, and the
+# ending (31), which G30's return to the desktop plays
+NO_SCENARIO = (5, 6, 7, 8, 9, 31)
+# The last group: its ending ends at the game's own clear-data save prompt, so it neither logs out
+# nor saves
+LAST_GROUP = 30
 
 
 def run(story, first, last):
     for group in range(first, last + 1):
         scenario = SCENARIOS.get(group)
         if scenario is None:
-            if group in (5, 6, 7, 8, 9):  # no main events between the tutorial and G10
+            if group in NO_SCENARIO:
                 continue
             print(f'  G{group}: no scenario yet')
             return 1
@@ -880,7 +925,12 @@ def run(story, first, last):
             print(f'  G{group}: {e} (event word {story.word(group):#x})')
             return 1
         print(f'  G{group}: complete in {time.time() - start:.1f}s')
+        if group == LAST_GROUP:
+            print('  Vol. 1 cleared: the game asks to save the clear data (left for the player)')
+            continue
         try:
+            if group not in CONTINUES_IN_FIELD:
+                story.end_at_desktop()
             story.save(group)
         except StoryError as e:
             print(f'  G{group}: {e}')

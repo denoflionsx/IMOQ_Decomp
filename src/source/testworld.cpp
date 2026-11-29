@@ -445,16 +445,27 @@ void ThreadPartyAdd(ccTscb* tscb)
     }
 }
 
+// The join thread of the last Member Address invite. The party menu loads one member at a time;
+// two joins loading at once deadlock the file loader, so another waits until this one is done.
+ccTscb* memberJoin = 0;
+
 int AddMember(int id)
 {
     // Member Address: an address the player holds, a free party slot, someone not already along
     constexpr int kPartyMax = 3;
+    if (memberJoin) {
+        if (memberJoin->param[0]) {
+            return kPortalBusy; // the previous invite is still loading its member
+        }
+        ccDeleteThread(memberJoin);
+        memberJoin = 0;
+    }
     if (id <= 0 || id >= 32 || !(saveData->partyMemberCall & (1 << id)) || ccPartyManager.GetNum() >= kPartyMax || ccPartyManager.CheckMemberID(id) != -1) {
         return 0;
     }
-    ccTscb* tscb = ccStartThread(reinterpret_cast<void (*)(void*)>(ThreadPartyAdd), 0x22, 0x1000);
-    tscb->SetParam(0, 1);
-    tscb->SetParam(1, id);
+    memberJoin = ccStartThread(reinterpret_cast<void (*)(void*)>(ThreadPartyAdd), 0x22, 0x1000);
+    memberJoin->SetParam(0, 1);
+    memberJoin->SetParam(1, id);
     return kResultOk;
 }
 

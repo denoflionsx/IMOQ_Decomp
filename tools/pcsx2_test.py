@@ -492,7 +492,8 @@ def pine_main(args):
         # Chain Vol. 1 scenarios (tools/story_vol1.py); each must set its event group's complete flag
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import story_vol1
-        ctx = {'hook': hook, 'r32': r32, 'w32': w32, 'wait': wait, 'timeout': args.timeout, 'save_data': int(args.save_data, 16)}
+        ctx = {'hook': hook, 'r32': r32, 'w32': w32, 'wait': wait, 'timeout': args.timeout, 'save_data': int(args.save_data, 16),
+               'play_streams': args.play_streams}
         story = story_vol1.Story(ctx)
         if args.jump:
             story.jump_to(args.first)
