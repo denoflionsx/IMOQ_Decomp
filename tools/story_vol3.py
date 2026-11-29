@@ -299,7 +299,18 @@ def g216(s):
     s.play_scene(lambda: s.done(216), 'back to Carmina Gadelica', timeout=600)
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209, 210: g210, 211: g211, 212: g212, 213: g213, 214: g214, 215: g215, 216: g216}
+def g217(s):
+    """Top page: BBS 22/1-3. Carmina Gadelica: Elk's scene (mails 70/321)."""
+    s.to_desktop()
+    s.top_page()
+    s.read_bbs((22, 1), (22, 2), (22, 3))
+    s.until('the BBS step', lambda: s.step_done(217, 2))
+    s.log_in()
+    to_town(s, CARMINA_GADELICA)
+    s.play_scene(lambda: s.done(217), 'Elk')
+
+
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209, 210: g210, 211: g211, 212: g212, 213: g213, 214: g214, 215: g215, 216: g216, 217: g217}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
