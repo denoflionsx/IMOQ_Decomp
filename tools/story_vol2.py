@@ -13,17 +13,22 @@ CARMINA_GADELICA = 2  # the Λ server's town
 CARMINA_ITEM_SHOP = 11  # its item shop's target code (type 8)
 
 
-def g100(s):
-    """Vol. 1's ending stops on the clear-data save prompt. Answer No (the runner keeps its own
-    save after this group instead): the game moves to Vol. 2, converts the save (group 100) and
-    plays the Vol. 2 opening, ending on the desktop. G101's first step (cutscenes 23/24, mail 25)
-    runs at once."""
+def answer_clear_prompt(s, volume):
+    """A volume's ending stops on the clear-data save prompt. Answer No (the runner keeps its own
+    save after this group instead): the game moves to the next volume, converts the save (that
+    volume's group 100 * (volume - 1)) and plays its opening, ending on the desktop."""
     s.until('the clear-data prompt', lambda: s.hook['dtMenuId'] == CLEAR_PROMPT, 900)
     while s.hook['dtMenuId'] == CLEAR_PROMPT:
         s.tap(s.hook['padCancel'])
         s.settle(10)
-    s.until('Vol. 2', lambda: s.hook['volume'] == 2 and s.done(100), 600)
-    s.until('the Vol. 2 desktop', lambda: s.hook['scene'] == SCENE_DESKTOP and s.hook['desktopIdle'] == 1, 900)
+    s.until(f'Vol. {volume}', lambda: s.hook['volume'] == volume and s.done(100 * (volume - 1)), 600)
+    s.until(f'the Vol. {volume} desktop', lambda: s.hook['scene'] == SCENE_DESKTOP and s.hook['desktopIdle'] == 1, 900)
+
+
+def g100(s):
+    """Vol. 1's clear-data prompt: on to Vol. 2. G101's first step (cutscenes 23/24, mail 25) runs
+    at once."""
+    answer_clear_prompt(s, 2)
 
 
 def g101(s):
@@ -327,7 +332,7 @@ SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103, 104: g104, 105: g105, 1
 # Groups whose ending stops on the game's clear-data save prompt: no log out and no save
 VOLUME_ENDS = {
     story_vol1.LAST_GROUP: 'Vol. 1 cleared: the game asks to save the clear data (G100 answers it)',
-    115: 'Vol. 2 cleared: the game asks to save the clear data',
+    115: 'Vol. 2 cleared: the game asks to save the clear data (G200 answers it)',
 }
 # Between the volumes' main events (Vol. 1 sub events and the unused range), and the Vol. 2 ending
 # (116), which G115's return to the desktop plays

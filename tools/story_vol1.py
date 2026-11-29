@@ -13,7 +13,7 @@ CMD = {
     'warp': 4, 'enter_world': 5, 'enter_dungeon': 6, 'goto_room': 7, 'check_floor': 8, 'log_out': 11,
     'data_drain': 15, 'goto_portal': 16, 'read_mail': 17, 'read_bbs': 18, 'operate': 19, 'talk_to': 20,
     'add_member': 21, 'chaos_gate': 22, 'event_point': 23, 'descend': 24, 'attack': 25, 'change_server': 26,
-    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'save': 1,
+    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'read_news': 33, 'save': 1,
 }
 NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
 MENU_IDLE_IDS = (0xFFFFFFFF, 92)  # no menu, kMenuIdle (menuId reads unsigned)
@@ -205,6 +205,11 @@ class Story:
         self.desktop_idle()
         for m in mails:
             self.until(f'mail {m} delivered', lambda: self.cmd('read_mail', m) == 1, 60)
+
+    def read_news(self, *items):
+        self.desktop_idle()
+        for n in items:
+            self.until(f'news {n} delivered', lambda: self.cmd('read_news', n) == 1, 60)
 
     def read_bbs(self, *posts):
         for thread, post in posts:
