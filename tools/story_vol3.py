@@ -77,12 +77,27 @@ def g203(s):
     s.play_scene(lambda: s.done(203), 'back to Fort Ouph', timeout=600)
 
 
+def g204(s):
+    """Desktop: mail 53. Mac Anu, alone: Hidden Forbidden Holy Ground. Entering the cathedral plays
+    cutscene 58 and sends Kite back to Mac Anu (mail 54)."""
+    s.to_desktop()
+    s.read_mail(53)
+    s.until('mail 53 read', lambda: s.step_done(204, 1))
+    s.log_in()
+    to_town(s, MAC_ANU)
+    s.play_scene(lambda: s.step_done(204, 3) and s.hook['playerReady'] == 1, 'Mac Anu')
+    s.gate((1, 14, 27))  # alone: the event blocks the words while anyone is along
+    s.play_scene(lambda: s.step_done(204, 8) and s.hook['playerReady'] == 1, 'Hidden Forbidden Holy Ground')
+    s.enter_dungeon()  # the field's door leads into the cathedral (block 1), where cutscene 58 plays
+    s.play_scene(lambda: s.done(204), 'the cathedral', timeout=600)
+
+
 def back_in_town(s):
     """True once a story's return to town has handed control back."""
     return s.hook['scene'] == SCENE_WORLD and s.hook['playerReady'] == 1
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203}
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
