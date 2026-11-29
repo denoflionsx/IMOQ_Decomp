@@ -6,7 +6,7 @@ event group, every group starts and ends on the desktop, and the runner saves af
 answering it converts the game to Vol. 2.
 """
 import story_vol1
-from story_vol1 import BLACKROSE, DUN_LOIREAG, ELK, MIA, SCENE_DESKTOP, SCENE_WORLD, TARGET_ITEM_SHOP
+from story_vol1 import BLACKROSE, DUN_LOIREAG, ELK, MIA, MISTRAL, SCENE_DESKTOP, SCENE_WORLD, TARGET_ITEM_SHOP
 
 CLEAR_PROMPT = 8  # desktop menu: "Data Flag for .hack//<volume>. Save?" (ccDtMenu::SaveSelMenu)
 CARMINA_GADELICA = 2  # the Λ server's town
@@ -153,7 +153,28 @@ def g107(s):
     s.top_page_back()
 
 
-SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103, 104: g104, 105: g105, 106: g106, 107: g107}
+def g108(s):
+    """Desktop: mail 38. Carmina Gadelica: Mistral asks to come along (six event NPCs there only
+    talk). With her, Merciless Grieving Furnace. Dungeon points 4, 1, then 2: a boss; once it is
+    gone, cutscene 30, Helba (cutscene 49) and back to Carmina Gadelica with item (12, 21)."""
+    s.to_desktop()
+    s.read_mail(38)
+    s.until('mail 38 read', lambda: s.step_done(108, 1))
+    s.log_in()
+    s.play_scene(lambda: s.step_done(108, 7) and s.hook['playerReady'] == 1, 'Mistral')
+    s.invite(MISTRAL)
+    s.gate((43, 53, 62))
+    s.enter_dungeon()
+    for point in (4, 1):
+        s.goto_point(point)
+        s.play_scene(lambda: False, f'point {point}')
+    s.leave_floor()  # point 2's boss scene ends the dungeon
+    s.goto_point(2)
+    s.defeat(lambda: s.step_done(108, 23), 'the boss', timeout=600, point=2)
+    s.play_scene(lambda: s.done(108), 'Helba, then Carmina Gadelica', timeout=600)
+
+
+SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103, 104: g104, 105: g105, 106: g106, 107: g107, 108: g108}
 # Between the volumes' main events (Vol. 1 sub events and the unused range), and the Vol. 2 ending
 # (116), which G115's return to the desktop plays
 NO_SCENARIO = tuple(range(31, 100)) + (116,)
