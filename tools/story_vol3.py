@@ -222,7 +222,25 @@ def g211(s):
     s.play_scene(lambda: s.done(211), 'back to Carmina Gadelica', timeout=600)
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209, 210: g210, 211: g211}
+def g212(s):
+    """Desktop: mail 67. Top page: logging in stays locked until BBS 19/8 is read. Carmina
+    Gadelica: BlackRose. With her, Pulsating Truth's Core: the arrival scene sends Kite back to
+    Carmina Gadelica, cutscene 63, and opens Sorrowful Sweltering Arena."""
+    s.to_desktop()
+    s.read_mail(67)
+    s.until('mail 67 read', lambda: s.step_done(212, 1))
+    s.top_page()
+    s.read_bbs((19, 8))
+    s.until('the BBS step', lambda: s.step_done(212, 4))
+    s.log_in()
+    to_town(s, CARMINA_GADELICA)
+    s.play_scene(lambda: s.step_done(212, 7) and s.hook['playerReady'] == 1, 'BlackRose')
+    s.invite(BLACKROSE)
+    s.gate((48, 298, 67))
+    s.play_scene(lambda: s.done(212), 'back to Carmina Gadelica', timeout=600)
+
+
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209, 210: g210, 211: g211, 212: g212}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
