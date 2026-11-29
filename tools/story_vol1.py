@@ -220,6 +220,22 @@ class Story:
         self.tutorial_menus(lambda: self.hook['menuId'] != MENU_ITEM_BOX and self.hook['playerReady'] == 1,
                             'the treasure box', confirm_when_locked=True)
 
+    def hack_gate(self, words):
+        """A protected area: the words open the gate hack menu; fill the gauge with the cores it needs
+        (as the D-pad does), Execute, and OK through any lines until the party transfers."""
+        self.player_ready()
+        serial = self.hook['sceneSerial']
+        self.cmd('chaos_gate', words[0] | words[1] << 10 | words[2] << 20, need=GATE_HACK_MENU)
+        self.until('the gate hack menu', lambda: self.cmd('fill_gate_hack') == 1, 60)
+        end = time.time() + 300
+        while self.hook['sceneSerial'] == serial:
+            if time.time() > end:
+                raise StoryError(f'timed out: the gate hack (menu {self.hook["menuId"]})')
+            self.tap(self.hook['padOk'])
+            time.sleep(0.3)
+        self.player_ready()
+        self.floor = 0
+
     def talk(self, code, type_=TARGET_PC):
         self.player_ready()
         self.until(f'talk to {code}', lambda: self.cmd('talk_to', type_ << 16 | code) == 1, 30)
@@ -514,20 +530,7 @@ def g18(s):
     s.talk(GATE, TARGET_GATE)
     s.tutorial_menus(lambda: s.step_done(18, 7), 'Mia\'s lesson', confirm_when_locked=True)
     s.player_ready()
-    # A protected area: the words open the gate hack menu (Mia explains the gauge); confirming it
-    # hacks the gate and the party transfers
-    serial = s.hook['sceneSerial']
-    s.cmd('chaos_gate', words[0] | words[1] << 10 | words[2] << 20, need=GATE_HACK_MENU)
-    # Fill the gauge with the cores the area needs (the debug build's refill gives them), then Execute
-    s.until('the gate hack menu', lambda: s.cmd('fill_gate_hack') == 1, 60)
-    end = time.time() + 300
-    while s.hook['sceneSerial'] == serial:  # OK (Execute, then Mia's lines) until the party transfers
-        if time.time() > end:
-            raise StoryError(f'timed out: the gate hack (menu {s.hook["menuId"]})')
-        s.tap(s.hook['padOk'])
-        time.sleep(0.3)
-    s.player_ready()
-    s.floor = 0
+    s.hack_gate(words)  # Mia explains the gauge while the menu is up
     s.enter_dungeon()
     s.goto_point(2)
     s.settle()
@@ -645,6 +648,27 @@ def g23(s):
         time.sleep(0.3)
 
 
+def g24(s):
+    """Desktop: mail 16. Dun Loireag: Mistral gives key item 61 and Collapsed Momentary Spiral's
+    keywords; it is protected, so its words open the gate hack menu. Party: Mistral. Dungeon point 1, then point 2: a portal (code
+    224) whose Data Bug is drained; the game returns to Dun Loireag."""
+    s.to_desktop()
+    s.read_mail(16)
+    s.until('mail 16 read', lambda: s.step_done(24, 3))
+    s.log_in()
+    s.player_ready()
+    s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
+    s.tutorial_menus(lambda: s.step_done(24, 6) and s.hook['playerReady'] == 1, 'Mistral', confirm_when_locked=True)
+    s.cmd('add_member', MISTRAL, need=1)
+    s.hack_gate((7, 20, 33))
+    s.enter_dungeon()
+    s.goto_point(1)
+    s.settle()
+    s.goto_point(2)
+    s.defeat(lambda: s.step_done(24, 13), 'the Data Bug', point=2)
+    s.until('back in Dun Loireag', lambda: s.done(24), 300)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -657,7 +681,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 

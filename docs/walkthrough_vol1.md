@@ -120,7 +120,7 @@ the words; scripts check the party at the Chaos Gate and refuse otherwise.
     expected beat. Mail 16 arrives.
 19. **G24** (ML0130) — desktop: read mail **16**. Dun Loireag: Mistral (gives key item 61, unlocks
     Collapsed Momentary Spiral). **Party: Mistral (16).** Enter **Collapsed Momentary Spiral**
-    (code 22, hacked by the script); dungeon point 1, then point 2: clear the portal (code 224)
+    (code 22, protected: its words open the gate hack menu, filled with the cores already held); dungeon point 1, then point 2: clear the portal (code 224)
     and Data Drain its bug (Virus Core for Paradise).
 20. **G25** (ML0150) — desktop: read mail **17**. Dun Loireag: BlackRose. **Party: BlackRose.**
     Enter **Cursed Despaired Paradise** (code 23, hacked by the script); dungeon event points 2 → 1:
