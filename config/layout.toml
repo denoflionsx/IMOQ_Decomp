@@ -339,6 +339,7 @@ gcmn = [
     "source/gameover",
     "source/gamectrl",
     "source/menu",
+    "source/testworld",
     "source/common",
     "source/hit",
     "source/skill",

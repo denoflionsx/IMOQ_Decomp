@@ -568,6 +568,7 @@ int ccLoadOverlay(int num, const char* fn)
 {
     ccTscb* tsm;
     int ret;
+    ccTestWorld = nullptr; // the in-world test commands go with the overlay
     if (ccOverlayRelease) {
         const unsigned int before = ccHeap::useSize;
         ccOverlayRelease();
