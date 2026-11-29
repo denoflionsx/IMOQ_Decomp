@@ -460,7 +460,10 @@ int AddMember(int id)
         ccDeleteThread(memberJoin);
         memberJoin = 0;
     }
-    if (id <= 0 || id >= 32 || !(saveData->partyMemberCall & (1 << id)) || ccPartyManager.GetNum() >= kPartyMax || ccPartyManager.CheckMemberID(id) != -1) {
+    if (id > 0 && id < 32 && ccPartyManager.CheckMemberID(id) != -1) {
+        return kResultOk; // already along (a party stays together through a story's return to town)
+    }
+    if (id <= 0 || id >= 32 || !(saveData->partyMemberCall & (1 << id)) || ccPartyManager.GetNum() >= kPartyMax) {
         return 0;
     }
     memberJoin = ccStartThread(reinterpret_cast<void (*)(void*)>(ThreadPartyAdd), 0x22, 0x1000);
@@ -612,6 +615,9 @@ int StepTowardRoom(DUNGEON* dungeon, int target)
     return 0;
 }
 
+// WORLD_MAN::GetFieldType of an area built as a dungeon: dungeon 0 stands in for the field
+constexpr int kDungeonField = 4;
+
 int Descend()
 {
     if (!PlayerFree()) {
@@ -619,7 +625,19 @@ int Descend()
     }
     // As DUNGEON::GotoNextRoom from the down-stair room, then the world manager's floor change
     DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
-    if (!dungeon || game->GetArea() != 2 || dungeon->level + 1 >= dungeon->maxFloor || LoadedRoom(dungeon) < 0) {
+    if (!dungeon || game->GetArea() != 2 || LoadedRoom(dungeon) < 0) {
+        return 0;
+    }
+    if (worldman->GetFieldType() == kDungeonField && game->GetDungeon() == 0) {
+        // An area built as a dungeon (Dying Madness Haunted Land): its down stairs lead into
+        // dungeon 1, as WORLD_MAN::Enter does for them
+        UnloadFloorRooms(dungeon);
+        worldman->entryFlag[1] = 0;
+        worldman->lastRoom = game->GetBlock();
+        game->ChangeScene(2, -2, -2, 1, 0, 0);
+        return kResultOk;
+    }
+    if (dungeon->level + 1 >= dungeon->maxFloor) {
         return 0;
     }
     const int level = dungeon->level;

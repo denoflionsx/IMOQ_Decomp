@@ -53,7 +53,7 @@ All Λ (Carmina Gadelica) except the two Θ areas from G101/G102.
    `ccStartEventConvert` (group 100 complete), plays `opening2.pss` and lands on the desktop in
    Vol. 2. Saving the clear data also gives a resumable start: loading a clear save
    (`clearFlag` 1, group 100 not complete) converts it the same way.
-1. **G101** (M201). Step 0 on the desktop: name entry (the test boot handles it as in G1),
+1. **G101** (M201). Step 0 on the desktop: name entry (it did not stop the runner in testing),
    streams 23/24, every member address, mail 25. Log in to **Dun Loireag**: BlackRose waits (spawn,
    marker 6). Invite her, gate to **Chosen Hopeless Nothingness** (27), enter the dungeon, event
    points 2, 3, 4, 5, 6, 7 in order (point 7 runs three phases: arrival, setup, act). Streams 25/26,
@@ -77,8 +77,8 @@ All Λ (Carmina Gadelica) except the two Θ areas from G101/G102.
    (15, 12). **Party: BlackRose.** Gate to **Resurrecting Confused Judgment** (46, protected).
    Field, dungeon, event points 4, 1, 2, 3 (streams 28 and 29 on the way). Point 3: boss **(7, 1)**
    spawns; defeat it (stream 36), scene change, stream 38, back to Carmina Gadelica. Then **act on
-   the Chaos Gate** (target 13, code 16) and continue to the top page (steps 26–29; the top-page
-   entries 6/7/8 only add dialogue).
+   the Chaos Gate** (target 13, code 16; Lios has shut it, so this only talks), Gate Out to the top
+   page, where log in and BBS are forbidden: "back" (operation 8) completes the group.
    *Ignore:* step 5 (reply to mail 36: BlackRose friendship).
 8. **G108** (M208). Desktop: read mail 38. Log in: Mistral (marker 5) plus six NPCs (3, 122–127,
    talking optional). **Party: Mistral.** Gate to **Merciless Grieving Furnace** (47). Dungeon event
@@ -89,8 +89,9 @@ All Λ (Carmina Gadelica) except the two Θ areas from G101/G102.
 10. **G110** (M210). Read mail 39. Top page: read **BBS 13/2**. Log in: BlackRose spawns (marker 5)
     and the arrival step completes the group. Mail 41.
 11. **G111** (M211). Read mail 41. Log in, then **Dying Madness Haunted Land** (48, protected).
-    The events are in **dungeon 1**: event points 2 → 1 (Balmung). Key item (15, 43), back to town,
-    mails 40/42.
+    The area is built as a dungeon (field type 4): its dungeon 0 stands in for the field, and its
+    down stairs lead into **dungeon 1** (`WORLD_MAN::Enter`), where the events are: event points
+    2 → 1 (Balmung). Key item (15, 43), back to town, mails 40/42.
 12. **G112** (M212). Read mail 40. **Party: BlackRose.** Gate to **Dazzling Sage's Arctic** (49).
     Dungeon points 2 → 1 (Wiseman, NPCs 80/81); back to town, mail 43.
 13. **G113** (M213). Read mail 43. **Party: BlackRose.** Gate to **Blooming Promised Walkway** (50,
@@ -126,11 +127,11 @@ them; the party is made through invites as a player would.
 | G104 | `read_bbs(3, 2)`; `log_in`; `invite(1, 10)`; `gate(44)` (hack); dungeon 2 → 1; `clear_enemies(scene=True)` | — |
 | G105 | `read_bbs(5, 3)`; `log_in`; `gate(45)` (hack); dungeon 2 → 1; `clear_enemies(scene=True)` | — |
 | G106 | `read_mail(34)`; `log_in`; `log_out` | — |
-| G107 | `read_mail(35, 36)`; `log_in`; `invite(15)`; `gate(46)` (hack); dungeon 4, 1, 2, 3; `defeat` boss (7, 1); `play_scene`; act on the gate; `top_page` | gate touch that leads to the top page (step 25) |
+| G107 | `read_mail(35, 36)`; `log_in`; `invite(15)`; `gate(46)` (hack); dungeon 4, 1, 2, 3; `defeat` boss (7, 1); `play_scene`; `gate_out`; `top_page_back` | the gate is shut (step 25 only talks); Gate Out to the top page and "back" (operation 8) end the group |
 | G108 | `read_mail(38)`; `log_in`; `invite(16)`; `gate(47)`; dungeon 4, 1, 2; `defeat` (7, 12); `play_scene` (field 9) | — |
 | G109 | `read_mail(118)`; `log_in`; `invite(8)`; `gate(61)`; dungeon 2 → 1 | — |
 | G110 | `read_mail(39)`; `read_bbs(13, 2)`; `log_in` | — |
-| G111 | `read_mail(41)`; `log_in`; `gate(48)` (hack); `enter_dungeon` into dungeon 1; 2 → 1 | **area 48 events are in dungeon 1**: check `worldman->dungeon[1]` and that `GotoRoom`/`GotoPoint`/stairs use `game->GetDungeon()` |
+| G111 | `read_mail(41)`; `log_in`; `gate(48)` (hack); `leave_floor`; `take_stairs(up=False)` into dungeon 1; 2 → 1 | `Descend` follows a field-type-4 area's stairs from dungeon 0 into dungeon 1 |
 | G112 | `read_mail(40)`; `log_in`; `invite(15)`; `gate(49)`; dungeon 2 → 1 | — |
 | G113 | `read_mail(43)`; `log_in`; `invite(15)`; `gate(50)` (hack); dungeon point; `clear_enemies(scene=True)`; `play_scene`; `gate(49)`; dungeon to Wiseman's point | first runner that needs two areas in one group |
 | G114 | `read_mail(44)`; `read_bbs(3, 5)`; `log_in`; `invite(15)` + any second member; `gate(51)`; dungeon points | — |

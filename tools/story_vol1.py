@@ -934,7 +934,8 @@ NO_SCENARIO = (5, 6, 7, 8, 9, 31)
 LAST_GROUP = 30
 
 
-def run(story, first, last, scenarios=SCENARIOS, no_scenario=NO_SCENARIO):
+def run(story, first, last, scenarios=SCENARIOS, no_scenario=NO_SCENARIO, volume_ends=None):
+    volume_ends = volume_ends or {LAST_GROUP: 'Vol. 1 cleared: the game asks to save the clear data (G100 answers it)'}
     for group in range(first, last + 1):
         scenario = scenarios.get(group)
         if scenario is None:
@@ -954,8 +955,8 @@ def run(story, first, last, scenarios=SCENARIOS, no_scenario=NO_SCENARIO):
             print(f'  G{group}: {e} (event word {story.word(group):#x})')
             return 1
         print(f'  G{group}: complete in {time.time() - start:.1f}s')
-        if group == LAST_GROUP:
-            print('  Vol. 1 cleared: the game asks to save the clear data (G100 answers it)')
+        if group in volume_ends:
+            print(f'  {volume_ends[group]}')
             continue
         try:
             if group not in CONTINUES_IN_FIELD:
