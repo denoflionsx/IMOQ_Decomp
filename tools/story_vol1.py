@@ -13,7 +13,7 @@ CMD = {
     'warp': 4, 'enter_world': 5, 'enter_dungeon': 6, 'goto_room': 7, 'check_floor': 8, 'log_out': 11,
     'data_drain': 15, 'goto_portal': 16, 'read_mail': 17, 'read_bbs': 18, 'operate': 19, 'talk_to': 20,
     'add_member': 21, 'chaos_gate': 22, 'event_point': 23, 'descend': 24, 'attack': 25, 'change_server': 26,
-    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'save': 1,
+    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'save': 1,
 }
 NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
 ROOM_STEP = 2  # goto_portal's result when it walked into the next room toward a portal
@@ -557,6 +557,26 @@ def g20(s):
     s.tutorial_menus(lambda: s.done(20), 'nobody there', timeout=300, confirm_when_locked=True)
 
 
+def g21(s):
+    """Back to Mac Anu: Mia and Elk, then Elk asks for help. Party: Kite and Elk only. Plenteous
+    Smiling Hypha's dungeon, points 1 and 2: Mia, and a portal (code 235) to clear; the game returns
+    to Mac Anu."""
+    s.log_in()  # at Dun Loireag, where G20 ended
+    s.change_server(MAC_ANU)
+    s.tutorial_menus(lambda: s.step_done(21, 4) and s.hook['playerReady'] == 1, 'Mia and Elk', confirm_when_locked=True)
+    s.cmd('remove_member', BLACKROSE)  # the party must be Kite and Elk alone
+    s.talk(ELK)
+    s.tutorial_menus(lambda: s.hook['playerReady'] == 1, 'Elk\'s request', confirm_when_locked=True)
+    s.cmd('add_member', ELK, need=1)
+    s.gate((6, 19, 32))
+    s.enter_dungeon()
+    s.goto_point(1)
+    s.settle()
+    s.goto_point(2)
+    s.defeat(lambda: s.step_done(21, 15), 'the portal', point=2)
+    s.until('back in Mac Anu', lambda: s.done(21), 300)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -569,7 +589,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
