@@ -185,7 +185,25 @@ def g209(s):
     s.play_scene(lambda: s.done(209), 'back to Fort Ouph', timeout=600)
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209}
+def g210(s):
+    """Fort Ouph: Piros waits. With him, Dying Windmill's Neigh: dungeon point 1 sends Kite back to
+    Fort Ouph with mail 72, and reading it on the desktop completes the group."""
+    s.to_desktop()
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.play_scene(lambda: s.step_done(210, 2) and s.hook['playerReady'] == 1, 'Piros')
+    s.invite(PIROS)
+    s.gate((44, 235, 236))
+    s.enter_dungeon()
+    s.leave_floor()
+    s.goto_point(1)
+    s.play_scene(lambda: s.step_done(210, 6) and back_in_town(s), 'back to Fort Ouph', timeout=600)
+    s.end_at_desktop()
+    s.read_mail(72)
+    s.until('mail 72 read', lambda: s.done(210))
+
+
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209, 210: g210}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
