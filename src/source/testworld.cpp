@@ -204,7 +204,7 @@ bool IsClosedPortal(const ccEntryObj* obj)
 
 // Swaps the loaded dungeon room for another on this floor, as GotoNextRoom does (every room loaded
 // on the floor is unloaded first)
-void SwapRoom(DUNGEON* dungeon, int room)
+void UnloadFloorRooms(DUNGEON* dungeon)
 {
     for (int i = 0; i < dungeon->room.Height(); i++) {
         if (dungeon->room[dungeon->level][i]) {
@@ -212,7 +212,49 @@ void SwapRoom(DUNGEON* dungeon, int room)
             dungeon->DeleteRoom(dungeon->level, i);
         }
     }
+}
+
+void SwapRoom(DUNGEON* dungeon, int room)
+{
+    UnloadFloorRooms(dungeon);
     dungeon->SetRoom(dungeon->level, room);
+}
+
+// Set by EnterThroughDoor; the player's own update takes it (ccTestTakeDoorEnter). Dropped if the
+// player has not moved on it within kDoorEnterFrames, so it cannot fire later somewhere else.
+bool doorEnterPending = false;
+int doorEnterAge = 0;
+constexpr int kDoorEnterFrames = 120;
+
+// Walks from room here into next through the door between them, as the player does: stands on the
+// door cell and has the player's own collision check touch the door on its next update
+// (ccPlayer::CollisionTest -> WORLD_MAN::Enter -> DUNGEON::GotoNextRoom), on the player's thread.
+// That matters: a scene change ends the calling thread, and WORLD_MAN::Enter relies on it (Chosen
+// Hopeless Nothingness falls through from ChangeArea(1, 1) to ChangeArea(1, 2), which the player's
+// thread never reaches). Rooms joined only in the room data are swapped directly.
+void EnterThroughDoor(DUNGEON* dungeon, int here, int next)
+{
+    const auto& map = dungeon->realmap[dungeon->level];
+    for (int x = 0; x < map.Width(); x++) {
+        for (int y = 0; y < map.Height(); y++) {
+            const MAP_INFO& cell = map[x][y];
+            if (cell.here == here && cell.next == next && cell.d) {
+                sceVu0FVECTOR door;
+                sceVu0CopyVector(door, plw.pw->pos);
+                door[0] = (x + 0.5f) * DUNGEON::kCellUnits;
+                door[1] = (y + 0.5f) * DUNGEON::kCellUnits;
+                MovePlayer(door);
+                doorEnterPending = true;
+                doorEnterAge = 0;
+                return;
+            }
+        }
+    }
+    SwapRoom(dungeon, next);
+    sceVu0FVECTOR arrive;
+    RoomArrival(dungeon, dungeon->level, next, arrive);
+    sceVu0CopyVector(worldman->position, arrive);
+    game->ChangeScene(-2, -2, -2, -2, -2, next);
 }
 
 // Moves the player beside the nearest magic portal not yet opened, close enough for it to open.
@@ -222,6 +264,7 @@ void SwapRoom(DUNGEON* dungeon, int room)
 constexpr int kFieldPortals = 0; // the field's or dungeon floor's own
 constexpr int kScenePortals = 2; // only those a scene brought
 constexpr int kPortalBusy = 3; // result while the player cannot act
+constexpr int kRoomStep = 2; // result after walking one room toward a destination
 
 // Whether a portal counts for GotoPortal's arg; a scene's portal (entRoot 0) opens when the story
 // calls for it, so only on request
@@ -306,7 +349,8 @@ int GotoDungeonPortal(DUNGEON* dungeon, int which)
     });
     const auto doors = FloorDoors(dungeon);
     const auto event = EventRooms(dungeon);
-    for (const bool throughEvents : { false, true }) {
+    { // never into a room that starts an event: entering one can end the floor or the dungeon
+        constexpr bool throughEvents = false;
         imoq::Vector<int> from(rooms, -1);
         imoq::Vector<int> queue;
         queue.push_back(here);
@@ -331,11 +375,7 @@ int GotoDungeonPortal(DUNGEON* dungeon, int which)
                 while (from[step] != here) {
                     step = from[step];
                 }
-                SwapRoom(dungeon, step);
-                sceVu0FVECTOR arrive;
-                RoomArrival(dungeon, dungeon->level, step, arrive);
-                sceVu0CopyVector(worldman->position, arrive);
-                game->ChangeScene(-2, -2, -2, -2, -2, step);
+                EnterThroughDoor(dungeon, here, step);
                 return 2;
             }
             for (const int next : doors[room]) {
@@ -521,6 +561,46 @@ int ChaosGate(int w0, int w1, int w2)
     return kResultOk;
 }
 
+// One room toward target on this floor through its doors (rooms that start an event last): 1 when
+// already there, 2 after the step, 0 when it cannot be reached
+int StepTowardRoom(DUNGEON* dungeon, int target)
+{
+    const int here = RoomUnderPlayer(dungeon) >= 0 ? RoomUnderPlayer(dungeon) : LoadedRoom(dungeon);
+    if (here < 0 || target < 0 || target >= dungeon->NoRoom()) {
+        return 0;
+    }
+    if (here == target) {
+        return kResultOk;
+    }
+    const int rooms = dungeon->NoRoom();
+    const auto doors = FloorDoors(dungeon);
+    const auto event = EventRooms(dungeon);
+    for (const bool throughEvents : { false, true }) {
+        imoq::Vector<int> from(rooms, -1);
+        imoq::Vector<int> queue;
+        queue.push_back(here);
+        from[here] = here;
+        for (int q = 0; q < std::ssize(queue); q++) {
+            const int room = queue[q];
+            if (room == target) {
+                int step = room;
+                while (from[step] != here) {
+                    step = from[step];
+                }
+                EnterThroughDoor(dungeon, here, step);
+                return kRoomStep;
+            }
+            for (const int next : doors[room]) {
+                if (from[next] < 0 && (throughEvents || !event[next] || next == target)) {
+                    from[next] = room;
+                    queue.push_back(next);
+                }
+            }
+        }
+    }
+    return 0;
+}
+
 int Descend()
 {
     if (!PlayerFree()) {
@@ -532,9 +612,7 @@ int Descend()
         return 0;
     }
     const int level = dungeon->level;
-    const int here = LoadedRoom(dungeon);
-    dungeon->room[level][here]->HitDisable();
-    dungeon->DeleteRoom(level, here);
+    UnloadFloorRooms(dungeon); // every room loaded on this floor, not just one
     sceVu0CopyVector(worldman->position, dungeon->startpos[level + 1][0]);
     dungeon->SetRoom(level + 1, dungeon->UpRoom[level + 1]);
     dungeon->level++;
@@ -567,9 +645,7 @@ int Ascend()
         return 0;
     }
     const int level = dungeon->level;
-    const int here = LoadedRoom(dungeon);
-    dungeon->room[level][here]->HitDisable();
-    dungeon->DeleteRoom(level, here);
+    UnloadFloorRooms(dungeon); // every room loaded on this floor, not just one
     sceVu0CopyVector(worldman->position, dungeon->startpos[level - 1][1]);
     dungeon->SetRoom(level - 1, dungeon->DownRoom[level - 1]);
     dungeon->level--;
@@ -667,6 +743,9 @@ int ChangeServer(int town)
 // target may hold still
 void ApplyPendingDrain()
 {
+    if (doorEnterPending && ++doorEnterAge > kDoorEnterFrames) {
+        doorEnterPending = false;
+    }
     if (pendingDrainTarget && ccMenu && ccMenu->menu == kMenuDataDrain) {
         pendingDrainTarget->EntryAffect(plw.pw, 13, 0, 0, 0);
         pendingDrainTarget = 0;
@@ -685,21 +764,15 @@ int RunWorldCommand(imoq::TestCommand command, int arg)
         worldman->Enter(plw.pw->pos);
         return kResultOk;
     case imoq::TestCommand::GotoRoom: {
+        // Walks room by room through the doors: 2 after each step, 1 once in room arg
         if (!PlayerFree()) {
             return 0;
         }
-        // Swap the loaded room as GotoNextRoom does, then arrive inside the new room
         DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
-        // Refused when already there (both the loaded room and the scene's block)
-        if (!dungeon || !RoomExists(dungeon, dungeon->level, arg) || (arg == LoadedRoom(dungeon) && arg == game->block) || LoadedRoom(dungeon) < 0) {
+        if (!dungeon || game->GetArea() != 2 || !RoomExists(dungeon, dungeon->level, arg)) {
             return 0;
         }
-        SwapRoom(dungeon, arg);
-        sceVu0FVECTOR arrive;
-        RoomArrival(dungeon, dungeon->level, arg, arrive);
-        sceVu0CopyVector(worldman->position, arrive);
-        game->ChangeScene(-2, -2, -2, -2, -2, arg);
-        return kResultOk;
+        return StepTowardRoom(dungeon, arg);
     }
     case imoq::TestCommand::CheckFloor: {
         if (!plw.pw) {
@@ -804,4 +877,11 @@ bool ccTestTakeGateHackFill()
     const bool requested = gateHackFill;
     gateHackFill = false;
     return requested;
+}
+
+bool ccTestTakeDoorEnter()
+{
+    const bool pending = doorEnterPending;
+    doorEnterPending = false;
+    return pending;
 }

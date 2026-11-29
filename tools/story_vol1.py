@@ -288,6 +288,21 @@ class Story:
         self.player_ready()
         self.floor = 0
 
+    def take_stairs(self, up):
+        """Walk room by room to this floor's stair room and take the stairs (the game's own floor
+        change)."""
+        name = 'ascend' if up else 'descend'
+        while True:
+            self.player_ready()
+            serial = self.hook['sceneSerial']
+            result = self.cmd(name)
+            if result not in (1, ROOM_STEP):
+                raise StoryError(f'{name} refused ({result})')
+            self.until(f'{name} scene', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+            if result == 1:
+                print(f'  floor B{self.floor + (0 if up else 2)}')
+                return
+
     def goto_point(self, num):
         """Walk to dungeon event point num: down the stairs to its floor, then into its room."""
         self.player_ready()
@@ -298,13 +313,27 @@ class Story:
         while self.floor != floor:
             self.leave_floor()
             up = self.floor > floor
-            self.scene_change(f'floor B{self.floor + (0 if up else 2)}', 'ascend' if up else 'descend')
+            self.take_stairs(up)
             self.floor += -1 if up else 1
-        serial = self.hook['sceneSerial']
-        if self.cmd('goto_room', room) == 1:  # refused when already in that room
-            # The point's scene may end the dungeon (a change to the desktop) instead of handing back control
-            self.until(f'event point {num} (B{floor + 1} room {room})', lambda: self.hook['sceneSerial'] != serial and
+        start = time.time()
+        steps = 0
+        while True:  # room by room through the doors; 1 once in the point's room
+            self.player_ready()
+            serial = self.hook['sceneSerial']
+            result = self.cmd('goto_room', room)
+            if result == 1:
+                break
+            if result != ROOM_STEP:
+                if steps:  # a door led out of the dungeon (Skeith's arena is a field scene)
+                    break
+                raise StoryError(f'goto_room({room}) refused ({result})')
+            steps += 1
+            # A room's scene may end the dungeon (a change to the desktop) instead of handing back control
+            self.until(f'door toward room {room}', lambda: self.hook['sceneSerial'] != serial and
                        (self.hook['playerReady'] == 1 or self.hook['scene'] != SCENE_WORLD))
+            if self.hook['scene'] != SCENE_WORLD:
+                break
+        print(f'  event point {num} (B{floor + 1} room {room}): {time.time() - start:.1f}s')
 
     def defeat(self, until, desc, timeout=300, point=None):
         """Boss and Data Bug fights: Data Drain an enemy whose protect is broken (a Data Bug cannot be
@@ -334,14 +363,17 @@ class Story:
                 if portal == PORTAL_BUSY:
                     time.sleep(0.2)
                 elif portal == ROOM_STEP:
-                    self.until('', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+                    self.until('door toward the scene portal', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
                     self.wait_for_enemy()
                 elif portal:
                     self.wait_for_enemy()
-                elif point is not None:
+                elif point is not None and not until():
                     # Chasing an enemy can carry Kite through a door; the scene's condition is checked in
-                    # the event point's room
-                    self.goto_point(point)
+                    # the event point's room (the scene may also have ended the dungeon meanwhile)
+                    try:
+                        self.goto_point(point)
+                    except StoryError:
+                        pass
                     self.settle(60)
                 else:
                     self.settle(8)
@@ -384,7 +416,7 @@ class Story:
             if portal == PORTAL_BUSY:
                 time.sleep(0.2)
             elif portal == ROOM_STEP:
-                self.until('', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
+                self.until('door toward a portal', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
                 # Rooms are small: arriving can bring Kite within a portal's opening range
                 if self.wait_for_enemy():
                     attacks += 1
@@ -549,6 +581,7 @@ def g18(s):
     for member in (MIA, ELK):
         s.cmd('add_member', member, need=1)
         s.player_ready()
+    s.settle(60)  # the invites join on a thread of their own; the gate's event checks the party
     s.talk(GATE, TARGET_GATE)
     s.tutorial_menus(lambda: s.step_done(18, 7), 'Mia\'s lesson', confirm_when_locked=True)
     s.player_ready()
@@ -780,6 +813,36 @@ def g29(s):
     s.tutorial_menus(lambda: s.done(29), 'Meg', timeout=300, confirm_when_locked=True)
 
 
+def g30(s):
+    """Top page: BBS 6/5-6. Desktop: mail 20, then on the next arrival mails 21/22 (mail 21 gives
+    Chosen Hopeless Nothingness). Dun Loireag: BlackRose insists on coming. The dungeon's point 2
+    (the bracelet shines), then point 1: Skeith, defeated and drained; the game returns to the
+    desktop."""
+    s.to_desktop()
+    s.top_page()
+    s.read_bbs((6, 5), (6, 6))
+    s.until('the BBS step', lambda: s.step_done(30, 1))
+    s.log_out()  # the desktop arrival delivers mail 20
+    s.read_mail(20)
+    s.until('mail 20 read', lambda: s.step_done(30, 5))
+    s.top_page()
+    s.log_out()  # the next arrival delivers mails 21 and 22
+    s.read_mail(21)
+    s.until('Nothingness\'s keywords', lambda: s.step_done(30, 8))
+    s.log_in()
+    s.player_ready()
+    s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
+    s.tutorial_menus(lambda: s.step_done(30, 11) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
+    s.cmd('add_member', BLACKROSE, need=1)
+    s.gate((12, 25, 38))
+    s.enter_dungeon()
+    s.goto_point(2)
+    s.tutorial_menus(lambda: s.hook['playerReady'] == 1, 'the bracelet', confirm_when_locked=True)
+    s.goto_point(1)
+    s.defeat(lambda: s.done(30) or s.step_done(30, 22), 'Skeith', timeout=600)
+    s.until('back at the desktop', lambda: s.done(30), 300)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -792,7 +855,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 26: g26, 27: g27, 28: g28, 29: g29, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 26: g26, 27: g27, 28: g28, 29: g29, 30: g30, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 

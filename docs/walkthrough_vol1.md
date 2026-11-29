@@ -138,7 +138,7 @@ the words; scripts check the party at the Chaos Gate and refuse otherwise.
     **Party: BlackRose.** **Great Distant Fertile Land** (code 26) dungeon, points 2 → 1: Meg.
 25. **G30** (ML0180) — top page: read BBS **thread 6 / posts 5, 6** (and thread 8 posts 1–4);
     desktop: read mail **20**, then mails **21**/**22** (unlocks Nothingness). Dun Loireag:
-    BlackRose. **Party: BlackRose.** **Chosen Hopeless Nothingness** (code 27, hacked by the script)
+    BlackRose. **Party: BlackRose.** **Chosen Hopeless Nothingness** (code 27, protected: hack it in the gate hack menu)
     dungeon, points 2 → 1: the bracelet shines; **boss 0 (Skeith)** spawns (cutscenes 14, 17).
     Defeat it ("target gone" type 7 code 0). The game returns to the desktop.
 26. **G31** (ENDING) — desktop: cutscene 15, ending text, mails 23 and 84. Sets
