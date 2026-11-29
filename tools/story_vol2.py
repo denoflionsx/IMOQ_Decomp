@@ -94,7 +94,30 @@ def g104(s):
     s.play_scene(lambda: s.done(104), 'back to Carmina Gadelica')
 
 
-SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103, 104: g104}
+def g105(s):
+    """Top page: BBS 5/3. With a party member (any of them has lines; BlackRose here), Nameless
+    Seeker's Prairie (protected). Dungeon points 2, then 1: Sheraton and a magic portal; once
+    nothing is left, back to Carmina Gadelica and mail 34."""
+    s.to_desktop()
+    s.top_page()
+    s.read_bbs((5, 3))
+    s.until('the BBS step', lambda: s.step_done(105, 1))
+    s.log_in()
+    s.player_ready()
+    s.invite(BLACKROSE)
+    s.gate((41, 51, 60))
+    s.enter_dungeon()
+    s.goto_point(2)
+    s.play_scene(lambda: False, 'point 2')
+    s.leave_floor()
+    s.goto_point(1)
+    s.play_scene(lambda: s.step_done(105, 4), 'Sheraton')
+    # Drains what a drain beats, attacks the rest, and opens the point's portal
+    s.defeat(lambda: s.step_done(105, 15) or s.done(105), 'the event portal', point=1)
+    s.play_scene(lambda: s.done(105), 'back to Carmina Gadelica')
+
+
+SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103, 104: g104, 105: g105}
 # Between the volumes' main events (Vol. 1 sub events and the unused range), and the Vol. 2 ending
 # (116), which G115's return to the desktop plays
 NO_SCENARIO = tuple(range(31, 100)) + (116,)
