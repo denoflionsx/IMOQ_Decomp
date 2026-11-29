@@ -152,7 +152,17 @@ def g207(s):
     s.play_scene(lambda: s.done(207), 'back to Fort Ouph', timeout=600)
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207}
+def g208(s):
+    """Desktop: The World stays locked until news 20, 21 and 22 are read. Logging in plays
+    cutscene 61 (mail 66)."""
+    s.to_desktop()
+    s.read_news(20, 21, 22)
+    s.until('the news read', lambda: s.step_done(208, 3))
+    s.log_in()
+    s.play_scene(lambda: s.done(208), 'cutscene 61')
+
+
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
