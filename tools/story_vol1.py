@@ -22,6 +22,7 @@ ALL_PORTALS, SCENE_PORTALS = 1, 2  # goto_portal's arg (0: the area's own; a sce
 MENU_DATA_DRAIN = 66  # kMenuDataDrain
 MENU_ITEM_BOX = 32  # kMenuItemBox
 MENU_GATE_HACK = 62  # kMenuGtHack
+STRAY_MENUS = (21, 22)  # kMenuSpc, kMenuPc: talking to a party member, opened by a stray confirm tap
 GATE_HACK_MENU = 2  # chaos_gate's result when the words open the gate hack menu
 ATTACK_BUSY = 2  # attack's result while an enemy is there but Kite is still in his last attack
 PORTAL_SPAWN_FRAMES = 150  # longest a portal takes from the player's arrival to its enemies appearing
@@ -100,8 +101,16 @@ class Story:
             raise StoryError(f'timed out: {desc} (menu {self.hook["menuId"]})')
 
     def finish_tutorial_menu(self):
-        """Close an open tutorial menu (75-85); returns whether one was finished."""
+        """Close an open tutorial menu (75-85), or back out of a party member's menu that a confirm
+        tap opened (confirm is also the action button); returns whether one was closed."""
         menu = self.hook['menuId']
+        if menu in STRAY_MENUS:
+            self.hook['padTap'] = self.hook['padCancel']
+            self.wait('', lambda: self.hook['padTap'] == 0, 10, self.hook)
+            if self.wait('', lambda: self.hook['menuId'] != menu, 3, self.hook):
+                print(f'  closed menu {menu}')
+                return True
+            return False
         if menu not in TUTORIAL_MENUS or self.cmd('finish_tutorial_menu') != 1:
             return False
         if not self.wait('', lambda: self.hook['menuId'] != menu, 30, self.hook):
@@ -669,6 +678,28 @@ def g24(s):
     s.until('back in Dun Loireag', lambda: s.done(24), 300)
 
 
+def g25(s):
+    """Desktop: mail 17. Dun Loireag: BlackRose joins. Cursed Despaired Paradise is still protected:
+    hack its gate. Dungeon point 2 (point 1 if the group is not done by then): the Aura scene, key
+    items 48 and 42; the game returns to Dun Loireag."""
+    s.to_desktop()
+    s.read_mail(17)
+    s.until('mail 17 read', lambda: s.step_done(25, 1))
+    s.log_in()
+    s.player_ready()
+    s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
+    s.tutorial_menus(lambda: s.step_done(25, 8) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
+    s.cmd('add_member', BLACKROSE, need=1)
+    s.hack_gate((8, 21, 34))
+    s.enter_dungeon()
+    s.goto_point(2)
+    try:
+        s.tutorial_menus(lambda: s.done(25), 'the Aura scene', timeout=120, confirm_when_locked=True)
+    except StoryError:
+        s.goto_point(1)
+        s.tutorial_menus(lambda: s.done(25), 'the Aura scene', timeout=300, confirm_when_locked=True)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -681,7 +712,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 

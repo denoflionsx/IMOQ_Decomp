@@ -123,7 +123,8 @@ the words; scripts check the party at the Chaos Gate and refuse otherwise.
     (code 22, protected: its words open the gate hack menu, filled with the cores already held); dungeon point 1, then point 2: clear the portal (code 224)
     and Data Drain its bug (Virus Core for Paradise).
 20. **G25** (ML0150) — desktop: read mail **17**. Dun Loireag: BlackRose. **Party: BlackRose.**
-    Enter **Cursed Despaired Paradise** (code 23, hacked by the script); dungeon event points 2 → 1:
+    Enter **Cursed Despaired Paradise** (code 23, protected: hack it in the gate hack menu); dungeon
+    event points 2 → 1:
     the Aura scene; key items 48 and 42.
 21. **G26** (MB0115) — top page: read BBS **thread 6 / posts 1–4**, then mail **18**, then BBS
     **thread 8 / post 0**. Go to **Bursting Passed Over Aqua Field** (code 14): Bob (unlocks Fiery
