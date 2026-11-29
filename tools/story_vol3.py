@@ -92,12 +92,22 @@ def g204(s):
     s.play_scene(lambda: s.done(204), 'the cathedral', timeout=600)
 
 
+def g205(s):
+    """Desktop: mail 54 (its reply is optional). Fort Ouph: Wiseman gives key item 14 and mail 64."""
+    s.to_desktop()
+    s.read_mail(54)
+    s.until('mail 54 read', lambda: s.step_done(205, 2))
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.play_scene(lambda: s.done(205), 'Wiseman')
+
+
 def back_in_town(s):
     """True once a story's return to town has handed control back."""
     return s.hook['scene'] == SCENE_WORLD and s.hook['playerReady'] == 1
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204}
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
