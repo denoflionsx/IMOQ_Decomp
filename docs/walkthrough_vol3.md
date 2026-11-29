@@ -85,9 +85,9 @@ The new server is **Σ Fort Ouph** (town 3), opened in G203. Areas are on Σ unl
 10. **G210** (M310). Fort Ouph: Piros waits (marker 6). **Party: Piros.** Gate to **Dying
     Windmill's Neigh** (86). Dungeon point 1 sends Kite back to Fort Ouph with mail 72. The group
     completes when **mail 72 is read on the desktop**.
-11. **G211** (M311). Fort Ouph: Balmung (marker 2) and BlackRose (marker 4). **Party: Balmung and
-    BlackRose.** Gate to **Merciless Grieving Furnace** (47, a Λ area: the script expects its words
-    at Fort Ouph's gate). In the dungeon, the room
+11. **G211** (M311). Fort Ouph, then Carmina Gadelica: Balmung (marker 2) and BlackRose (marker 4). **Party: Balmung and
+    BlackRose.** Gate to **Merciless Grieving Furnace** (47) from Carmina Gadelica, where the scene with
+    the two plays. In the dungeon, the room
     with Vol. 2's point 2 has a door out of the dungeon (`WORLD_MAN::Enter`, n = −255, area 47 →
     field 10 in Vol. 3): through it, boss **(7, 13)** and cutscene 62; once it is gone, cutscene 74
     and back to Carmina Gadelica, mail 67.
@@ -134,7 +134,7 @@ volumes, with G115 and G218 as volume ends.
 | G208 | `read_news(20, 21, 22)`; `log_in`; `play_scene` | — |
 | G209 | `read_mail(66)`; `log_in`; `goto_marker(7)`; `invite(BALMUNG)`; `gate(74)`; points 1, 2; `defeat` (6, 295) | Balmung's ID (6) |
 | G210 | `log_in`; `invite(PIROS)`; `gate(86)`; point 1; `to_desktop`; `read_mail(72)` | the group completes on the desktop, after the town return |
-| G211 | `log_in`; `change_server(FORT_OUPH)`; `invite(BALMUNG, BLACKROSE)`; `gate(47)`; walk to the exit room (Vol. 2's point 2) and through its door; `defeat` (7, 13) | if the event point table has no point 2 in Vol. 3, a hook command to walk to the dungeon's exit door (the −255 room) |
+| G211 | `log_in`; `change_server(FORT_OUPH)`; `change_server(CARMINA)`; `invite(BALMUNG, BLACKROSE)`; `gate(47)`; walk to the exit room (Vol. 2's point 2) and through its door; `defeat` (7, 13) | if the event point table has no point 2 in Vol. 3, a hook command to walk to the dungeon's exit door (the −255 room) |
 | G212 | `read_mail(67)`; `read_bbs((19, 8))`; `log_in`; `change_server(CARMINA)`; `invite(BLACKROSE)`; `gate(13)`; `play_scene` | — |
 | G213 | `log_in`; `change_server(FORT_OUPH)`; `invite(BLACKROSE)`; `gate(75)`; point 1; `defeat` until "no active objects" | — |
 | G214 | `read_bbs((23, 1))`; `log_in`; `gate(76)`; point 1; `defeat` (portal 127) | — |
@@ -151,10 +151,10 @@ volumes, with G115 and G218 as volume ends.
    `NO_SCENARIO` covers 116–199 and 219; `VOLUME_ENDS` gains 218.
 3. **Transition helper:** Vol. 2's `g100` becomes `answer_clear_prompt(volume)`, used by G100 and
    G200.
-4. **Servers:** area words work at any server's gate (G211's Furnace words are checked at Fort
-   Ouph), so the server matters only for the town scenes: each runner changes server to the town
-   its scene runs in (Mac Anu: G202, G204; Fort Ouph: G203, G205–G207, G209–G211, G213–G215, G218;
-   Carmina Gadelica: G206's first half, G212, G216–G218's first half).
+4. **Servers:** an area's event steps name the server it is entered from (`field [town=2, field=13]`
+   is Truth's Core as entered at Carmina Gadelica's gate), so each runner changes server both for
+   the town scenes and before gating: Mac Anu for G202 and G204; Carmina Gadelica for Truth's Core
+   (G206, G212, G216, G218) and the Furnace (G211); Fort Ouph for the Σ areas.
 5. **Unknowns to settle in the first run of each:** Fort Ouph's markers and gate; whether Tested
    Quicksilver Valkyrie is built like area 48 (dungeon 0 standing in for the field); the exit door
    in area 47 for G211; what forbidden operation 17 is in G213 (it does not block the path).

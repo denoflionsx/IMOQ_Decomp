@@ -15,7 +15,8 @@ BALMUNG = 6
 
 def to_town(s, town):
     """Chaos Gate "Other Servers" to town's server, unless Kite is already there (the gate refuses
-    the server it is on)."""
+    the server it is on). Area events check the area as entered from its own server's gate, so a
+    group changes server before gating too."""
     s.player_ready()
     serial = s.hook['sceneSerial']
     if s.cmd('change_server', town) == 1:
@@ -107,7 +108,32 @@ def back_in_town(s):
     return s.hook['scene'] == SCENE_WORLD and s.hook['playerReady'] == 1
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205}
+def g206(s):
+    """Desktop: mail 64 opens Pulsating Truth's Core. There, a scene enemy at marker 1; once it is
+    beaten, item (12, 6) and back to Carmina Gadelica. Fort Ouph, alone: Tested Quicksilver
+    Valkyrie, built as a dungeon: its down stairs lead into dungeon 1, where point 1 has Helba and
+    a magic portal; once nothing is left, back to Fort Ouph, mails 61/65."""
+    s.to_desktop()
+    s.read_mail(64)
+    s.until('mail 64 read', lambda: s.step_done(206, 1))
+    s.log_in()
+    to_town(s, CARMINA_GADELICA)  # the events check the area as entered from its own server
+    s.gate((48, 298, 67))
+    s.play_scene(lambda: s.step_done(206, 3), "Truth's Core")
+    s.defeat(lambda: s.step_done(206, 4), 'the scene enemy')
+    s.play_scene(lambda: back_in_town(s), 'back to Carmina Gadelica', timeout=600)
+    to_town(s, FORT_OUPH)
+    s.play_scene(lambda: s.step_done(206, 6) and s.hook['playerReady'] == 1, 'Fort Ouph')
+    s.gate((69, 76, 83))  # alone: the event blocks the words while anyone is along
+    s.leave_floor()
+    s.take_stairs(up=False)
+    s.floor = 0
+    s.goto_point(1)
+    s.defeat(lambda: s.step_done(206, 11) or s.done(206), 'the event portal', point=1)
+    s.play_scene(lambda: s.done(206), 'back to Fort Ouph', timeout=600)
+
+
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
