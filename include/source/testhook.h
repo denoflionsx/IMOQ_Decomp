@@ -22,7 +22,7 @@ enum class TestCommand : int {
     Warp = 4, // arg: Chaos Gate word IDs w0 | w1 << 10 | w2 << 20; from inside The World
     EnterWorld = 5, // from the desktop: log in to The World at the last town, as the top page does
     EnterDungeon = 6, // in a field: touch its door (its dungeon, or a block field's other block)
-    GotoRoom = 7, // in a dungeon: load room arg on this floor and move to its centre
+    GotoRoom = 7, // in a dungeon: walk one room toward room arg through the doors (2), or 1 once there
     CheckFloor = 8, // result 1 when there is ground under the player, 0 over the void
     GiveItem = 9, // arg: category << 16 | item ID; adds one to the in-memory save
     OpenMenu = 10, // arg: MenuId to open, as the game control's buttons request it
@@ -123,6 +123,8 @@ void ccTestMenuFrame();
 unsigned int ccTestTakePadTap();
 // The gate hack menu's loop: whether the driver asked it to fill the core slots (FillGateHack)
 bool ccTestTakeGateHackFill();
+// The player's collision check (GCMN): whether the driver stood the player on a door to touch it
+bool ccTestTakeDoorEnter();
 // Test boots skip cutscene streams unless the driver asked to watch them
 bool ccTestSkipStreams();
 // Applies the driver's boot options (voice language) once the boot's save data is in place
