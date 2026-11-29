@@ -728,6 +728,56 @@ int AddMember(int id)
     return kResultOk;
 }
 
+// The action button on the nearest unopened treasure box in this area: step beside it and open the
+// item box menu on it, as the game control does for a target of that type (the menu opens the box
+// and hands over its item). 0 when none is left or the action is refused, 3 while not free.
+constexpr int kChestApproach = 2;
+
+int OpenChest()
+{
+    constexpr int kItemBoxType = 0x4000; // base->type: an item box (gamectrl's action button)
+    constexpr float kBeside = 150.0f;
+    if (game->GetStatus() != 5 || !g_entCtrl) {
+        return 0;
+    }
+    if (!PlayerFree()) {
+        return kPortalBusy;
+    }
+    ccEntryObj* best = 0;
+    float bestDist = 0.0f;
+    ccEntryObj* obj = g_entCtrl->gimHead;
+    for (int i = 0; i < g_entCtrl->gimNum && obj; i++, obj = obj->next) {
+        if (!obj->objFlag || !(obj->base->type & kItemBoxType) || static_cast<const ccGimmick*>(obj)->actNum >= 2) {
+            continue;
+        }
+        const float dist = DistanceSq(obj->pos);
+        if (!best || dist < bestDist) {
+            best = obj;
+            bestDist = dist;
+        }
+    }
+    if (!best) {
+        return 0;
+    }
+    if (!ccCheckTarget(best)) {
+        // A box becomes a target once the player has been near it: walk up first (result 2)
+        sceVu0FVECTOR beside;
+        sceVu0CopyVector(beside, best->pos);
+        beside[0] += kBeside;
+        MovePlayer(beside);
+        return kChestApproach;
+    }
+    if (!eventMng->CheckOperate(9, 0)) {
+        return 0;
+    }
+    cmndTarget = best;
+    cmndTargetFix = 1; // held, or the nearest target (a party member beside Kite) replaces it
+    ccMenu->openReqNum = kMenuOpenNoWindow | kMenuItemBox;
+    ccMenu->mode = 1;
+    ccMenu->firstTime = 1;
+    return kResultOk;
+}
+
 // The party menu's dismiss: member id leaves the party
 int RemoveMember(int id)
 {
@@ -1018,6 +1068,8 @@ int RunCommand(imoq::TestCommand command, int arg)
         return ChangeServer(arg);
     case imoq::TestCommand::FinishTutorialMenu:
         return FinishTutorialMenu();
+    case imoq::TestCommand::OpenChest:
+        return OpenChest();
     case imoq::TestCommand::RemoveMember:
         return RemoveMember(arg);
     case imoq::TestCommand::FillGateHack:
