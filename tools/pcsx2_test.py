@@ -44,7 +44,7 @@ STORY_SAVES = Path(os.environ.get('IMOQ_STORY_SAVES', Path.home() / '.local/shar
 
 # Must match include/source/testhook.h
 MAGIC = 0x54534554
-HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'playStreams', 'bootVoice', 'cardPort', 'padTap', 'trackAllocs', 'allocCycle', 'allocOverflow',
+HOOK_FIELDS = ('magic', 'boot', 'bootSlot', 'bootVolume', 'scene', 'frames', 'desktopIdle', 'playerReady', 'sceneSerial', 'desktopLaunch', 'toppageMode', 'toppageCursor', 'bbsReady', 'padOk', 'padCancel', 'menuId', 'menuSelect', 'menuPage', 'bookOpen', 'heapUsed', 'overlayReleases', 'overlayFreed', 'testSaveDir', 'playStreams', 'bootVoice', 'cardPort', 'padTap', 'trackAllocs', 'allocCycle', 'allocOverflow',
                *[f'censusCaller{i}' for i in range(8)], *[f'censusCount{i}' for i in range(8)], *[f'censusBytes{i}' for i in range(8)], 'command', 'arg', 'result', 'seq')
 BOOT_NEW_GAME = 1
 BOOT_LOAD_SLOT = 2

@@ -21,6 +21,7 @@ PORTAL_BUSY = 3  # goto_portal's result while a message or menu is up
 ALL_PORTALS, SCENE_PORTALS = 1, 2  # goto_portal's arg (0: the area's own; a scene's portal waits for its story)
 MENU_DATA_DRAIN = 66  # kMenuDataDrain
 MENU_ITEM_BOX = 32  # kMenuItemBox
+MENU_GATE_HACK = 62  # kMenuGtHack
 GATE_HACK_MENU = 2  # chaos_gate's result when the words open the gate hack menu
 ATTACK_BUSY = 2  # attack's result while an enemy is there but Kite is still in his last attack
 PORTAL_SPAWN_FRAMES = 150  # longest a portal takes from the player's arrival to its enemies appearing
@@ -614,6 +615,36 @@ def g22(s):
     s.log_out()  # out of the dungeon (Sprite Ocarina, Gate Out, log out): G23 starts at the top page
 
 
+def g23(s):
+    """Top page: BBS 4/3-5 and 7/0 bring mail 15, which gives Cursed Despaired Paradise. Dun
+    Loireag: BlackRose joins. The area is protected and Kite lacks the virus cores: the words open
+    the gate hack menu, which he cancels (a player would hold too few cores to fill it; the debug
+    build's refill would let the hack through). Mail 16 follows."""
+    words = (8, 21, 34)
+    s.to_desktop()
+    s.top_page()
+    s.read_bbs((4, 3), (4, 4), (4, 5), (7, 0))
+    s.log_out()
+    s.read_mail(15)
+    s.until('Paradise\'s keywords', lambda: s.step_done(23, 2))
+    s.log_in()
+    s.player_ready()
+    s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
+    s.tutorial_menus(lambda: s.step_done(23, 5) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
+    s.cmd('add_member', BLACKROSE, need=1)
+    s.player_ready()
+    s.cmd('chaos_gate', words[0] | words[1] << 10 | words[2] << 20, need=GATE_HACK_MENU)
+    end = time.time() + 300
+    while not s.done(23):  # cancel the hack menu; OK only for the message boxes around it
+        if time.time() > end:
+            raise StoryError(f'timed out: not enough virus cores (menu {s.hook["menuId"]})')
+        if s.hook['menuId'] == MENU_GATE_HACK:
+            s.tap(s.hook['padCancel'])
+        elif s.hook['playerReady'] != 1:
+            s.tap(s.hook['padOk'])
+        time.sleep(0.3)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -626,7 +657,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 
