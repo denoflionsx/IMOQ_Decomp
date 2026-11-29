@@ -6,10 +6,11 @@ event group, every group starts and ends on the desktop, and the runner saves af
 answering it converts the game to Vol. 2.
 """
 import story_vol1
-from story_vol1 import BLACKROSE, DUN_LOIREAG, SCENE_DESKTOP
+from story_vol1 import BLACKROSE, DUN_LOIREAG, SCENE_DESKTOP, TARGET_ITEM_SHOP
 
 CLEAR_PROMPT = 8  # desktop menu: "Data Flag for .hack//<volume>. Save?" (ccDtMenu::SaveSelMenu)
-NO_DT_MENU = 0xFFFFFFFF  # dtMenuId reads unsigned
+CARMINA_GADELICA = 2  # the Λ server's town
+CARMINA_ITEM_SHOP = 11  # its item shop's target code (type 8)
 
 
 def g100(s):
@@ -57,7 +58,20 @@ def g102(s):
     s.play_scene(lambda: s.done(102), 'back to Dun Loireag')
 
 
-SCENARIOS = {100: g100, 101: g101, 102: g102}
+def g103(s):
+    """Desktop: mail 33 opens the Λ server. Carmina Gadelica: the arrival scene, then the item
+    shop (target 8, code 11) gives key item 15 and the gate mark on Dolorous Evil-eyed Widow."""
+    s.to_desktop()
+    s.read_mail(33)
+    s.until('mail 33 read', lambda: s.step_done(103, 1))
+    s.log_in()
+    s.change_server(CARMINA_GADELICA)
+    s.play_scene(lambda: s.step_done(103, 4) and s.hook['playerReady'] == 1, 'Carmina Gadelica')
+    s.talk(CARMINA_ITEM_SHOP, TARGET_ITEM_SHOP)
+    s.play_scene(lambda: s.done(103), 'the item shop')
+
+
+SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103}
 # Between the volumes' main events (Vol. 1 sub events and the unused range), and the Vol. 2 ending
 # (116), which G115's return to the desktop plays
 NO_SCENARIO = tuple(range(31, 100)) + (116,)
