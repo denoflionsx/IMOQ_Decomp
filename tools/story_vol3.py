@@ -7,7 +7,7 @@ one (vol3_gNNN.psu). Group 200 is the volume change from Vol. 2.
 import story_vol1
 import story_vol2
 from story_vol1 import BLACKROSE, PIROS, SCENE_WORLD
-from story_vol2 import answer_clear_prompt
+from story_vol2 import answer_clear_prompt, dungeon_points
 
 MAC_ANU, CARMINA_GADELICA, FORT_OUPH = 0, 2, 3  # towns (servers)
 BALMUNG = 6
@@ -49,12 +49,40 @@ def g202(s):
     s.play_scene(lambda: s.done(202), 'Mistral', timeout=600)
 
 
+def g203(s):
+    """Desktop: mails 52 and 51. Top page: BBS 8/7 opens Fort Ouph and Chatting Snaring Twins
+    (protected). Dungeon points 1-4, then 5: Balmung and a scene enemy; once it is beaten, cutscene
+    56; point 6: cutscene 57, key item 44, back to Fort Ouph, mail 53."""
+    s.to_desktop()
+    s.read_mail(52, 51)
+    s.until('mails 51 and 52 read', lambda: s.step_done(203, 1) and s.step_done(203, 2))
+    s.top_page()
+    s.read_bbs((8, 7))
+    s.until('the BBS step', lambda: s.step_done(203, 3))
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.gate((68, 75, 82))
+    s.enter_dungeon()
+    for point in (1, 2, 3, 4):
+        s.goto_point(point)
+        s.play_scene(lambda: False, f'point {point}')
+    s.goto_point(5)
+    s.play_scene(lambda: s.step_done(203, 13), 'Balmung')
+    s.defeat(lambda: s.step_done(203, 14) or s.done(203), 'the scene enemy', point=5)
+    # Balmung can carry the party on to point 6's scene, which ends the group
+    s.play_scene(lambda: s.done(203), 'after the fight')
+    if not s.done(203):
+        s.leave_floor()  # point 6's scene ends the dungeon
+        s.goto_point(6)
+    s.play_scene(lambda: s.done(203), 'back to Fort Ouph', timeout=600)
+
+
 def back_in_town(s):
     """True once a story's return to town has handed control back."""
     return s.hook['scene'] == SCENE_WORLD and s.hook['playerReady'] == 1
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202}
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
