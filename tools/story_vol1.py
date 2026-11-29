@@ -37,6 +37,9 @@ FINISHED = 1 << 63
 EVENT_FLAGS = 0x54F8  # ccSaveData::eventFlag
 SCENE_TITLE, SCENE_DESKTOP, SCENE_TOPPAGE, SCENE_WORLD = 2, 3, 4, 6
 TOPPAGE_MENU = 2
+TOPPAGE_BACK = 2  # top page cursor rows: 0 log in, 1 BBS, 2 back
+GATE_OUT_TO_TOPPAGE = 1  # log_out's arg for the personal menu's Gate Out
+PAD_UP = 0x1000
 
 # Character IDs, target types and operations (docs/walkthrough_vol1.md)
 KITE, MIA, ORCA, PIROS, ELK, BLACKROSE, MISTRAL = 0, 1, 2, 8, 10, 15, 16
@@ -212,6 +215,21 @@ class Story:
         self.desktop_idle()
         self.hook['desktopLaunch'] = 1
         self.until('top page', lambda: self.hook['scene'] == SCENE_TOPPAGE and self.hook['toppageMode'] == TOPPAGE_MENU)
+
+    def gate_out(self):
+        """The World: Gate Out to the top page (story scenes may wait there)."""
+        self.player_ready()
+        self.cmd('log_out', GATE_OUT_TO_TOPPAGE, need=1)
+        self.until('top page', lambda: self.hook['scene'] == SCENE_TOPPAGE and self.hook['toppageMode'] == TOPPAGE_MENU)
+
+    def top_page_back(self):
+        """Top page: choose "back" (operation 8) and wait for the desktop."""
+        while self.hook['toppageCursor'] != TOPPAGE_BACK:
+            self.tap(PAD_UP)
+            self.settle(8)
+        serial = self.hook['sceneSerial']
+        self.tap(self.hook['padOk'])
+        self.until('desktop', lambda: self.hook['sceneSerial'] != serial and self.hook['scene'] == SCENE_DESKTOP)
 
     def log_in(self):
         """Desktop or top page: log in to The World at the last town (story scenes may start at once)."""

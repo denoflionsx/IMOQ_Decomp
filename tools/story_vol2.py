@@ -6,7 +6,7 @@ event group, every group starts and ends on the desktop, and the runner saves af
 answering it converts the game to Vol. 2.
 """
 import story_vol1
-from story_vol1 import BLACKROSE, DUN_LOIREAG, ELK, MIA, SCENE_DESKTOP, TARGET_ITEM_SHOP
+from story_vol1 import BLACKROSE, DUN_LOIREAG, ELK, MIA, SCENE_DESKTOP, SCENE_WORLD, TARGET_ITEM_SHOP
 
 CLEAR_PROMPT = 8  # desktop menu: "Data Flag for .hack//<volume>. Save?" (ccDtMenu::SaveSelMenu)
 CARMINA_GADELICA = 2  # the Λ server's town
@@ -127,7 +127,33 @@ def g106(s):
     s.play_scene(lambda: s.done(106), 'Carmina Gadelica')
 
 
-SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103, 104: g104, 105: g105, 106: g106}
+def g107(s):
+    """Desktop: mails 35 and 36. Carmina Gadelica: BlackRose waits (key item 12). With her,
+    Resurrecting Confused Judgment (protected). Dungeon points 4, 1, 2 (cutscenes 28, 29), then 3:
+    a boss; once it is gone, cutscenes 36/38 and back to Carmina Gadelica, where Lios has shut the
+    server down. Gate Out: on the top page only "back" works, which completes the group."""
+    s.to_desktop()
+    s.read_mail(35, 36)
+    s.until('mail 35 read', lambda: s.step_done(107, 4))
+    s.log_in()
+    s.play_scene(lambda: s.step_done(107, 7) and s.hook['playerReady'] == 1, 'BlackRose')
+    s.invite(BLACKROSE)
+    s.gate((42, 52, 61))
+    s.enter_dungeon()
+    for point in (4, 1, 2):
+        s.goto_point(point)
+        s.play_scene(lambda: False, f'point {point}')
+    s.leave_floor()  # point 3's boss scene ends the dungeon
+    s.goto_point(3)
+    s.defeat(lambda: s.step_done(107, 20), 'the boss', timeout=600, point=3)
+    s.play_scene(lambda: s.step_done(107, 24) and s.hook['scene'] == SCENE_WORLD and s.hook['playerReady'] == 1,
+                 'back to Carmina Gadelica', timeout=600)
+    s.gate_out()
+    s.until('the top page scene', lambda: s.step_done(107, 26))
+    s.top_page_back()
+
+
+SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103, 104: g104, 105: g105, 106: g106, 107: g107}
 # Between the volumes' main events (Vol. 1 sub events and the unused range), and the Vol. 2 ending
 # (116), which G115's return to the desktop plays
 NO_SCENARIO = tuple(range(31, 100)) + (116,)

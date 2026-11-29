@@ -371,7 +371,8 @@ int RunCommand(imoq::TestCommand command, int arg)
     case imoq::TestCommand::SaveFormatCheck:
         return SaveFormatCheck();
     case imoq::TestCommand::LogOut:
-        game->ChangeRequest(3, 7);
+        // Arg 1 is the personal menu's Gate Out, which leaves for the top page
+        game->ChangeRequest(arg == 1 ? 4 : 3, 7);
         return kResultOk;
     case imoq::TestCommand::Warp:
         worldman->SetGenerateCode(arg & 0x3FF, (arg >> 10) & 0x3FF, (arg >> 20) & 0x3FF);

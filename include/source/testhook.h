@@ -26,7 +26,7 @@ enum class TestCommand : int {
     CheckFloor = 8, // result 1 when there is ground under the player, 0 over the void
     GiveItem = 9, // arg: category << 16 | item ID; adds one to the in-memory save
     OpenMenu = 10, // arg: MenuId to open, as the game control's buttons request it
-    LogOut = 11, // from The World: return to the desktop
+    LogOut = 11, // from The World: return to the desktop; arg 1: Gate Out to the top page instead
     SaveFormatCheck = 12, // save extension encoding checks, without card access
     AllocCensus = 14, // arg: first | last << 16 tracking cycles; reports their live allocations
     DataDrain = 15, // Data Drain on the nearest enemy whose protect is broken; result 0 when there is none
