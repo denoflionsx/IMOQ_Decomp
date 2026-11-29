@@ -501,6 +501,7 @@ void ccTestTick()
     ccTestHook.heapUsed = ccHeap::useSize;
     if (saveData) {
         ccTestHook.padOk = saveData->assignPADok;
+        ccTestHook.padCancel = saveData->assignPADcancel;
     }
 }
 

@@ -81,6 +81,7 @@ struct TestHook {
     int toppageCursor; // game: top page menu cursor (0 log in, 1 BBS, 2 back)
     int bbsReady; // game: 1 once the BBS has loaded its threads
     int padOk; // game: the save's confirm button mask
+    int padCancel; // game: the save's cancel button mask
     int menuId; // game: menu thread's current MenuId (-1 none)
     int menuSelect; // game: that menu's cursor row
     int menuPage; // game: that menu's page (tab)
