@@ -7,6 +7,7 @@
 #include "source/mcard.h"
 #include "system/sysmem.h"
 #include "source/mother.h"
+#include "source/dtmenu.h"
 #include "source/savext.h"
 #include "source/sdmng.h"
 #include "source/world_man.h"
@@ -503,6 +504,8 @@ void ccTestTick()
         ccTestHook.padOk = saveData->assignPADok;
         ccTestHook.padCancel = saveData->assignPADcancel;
     }
+    ccTestHook.dtMenuId = dtMenu ? dtMenu->CheckMenuType() : -1;
+    ccTestHook.volume = volumeNum;
 }
 
 void ccTestOnFrame()
