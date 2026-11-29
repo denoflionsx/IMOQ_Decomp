@@ -41,7 +41,7 @@ enum class TestCommand : int {
     ReadBbs = 18, // top page: read BBS post (thread << 16 | post); result 0 when it is not posted
     Operate = 19, // a player operation (desktop icon, top page entry, menu); result 0 if an event refuses it
     TalkTo = 20, // action button on target (type << 16 | code); result 1 when an event takes it, 2 when not
-    AddMember = 21, // Member Address: invite character arg into the party; result 0 if not possible
+    AddMember = 21, // Member Address: invite character arg into the party; 3 while the last invite is still loading, 0 if not possible
     ChaosGate = 22, // in a town: enter words w0 | w1 << 10 | w2 << 20; 1 transferring, 2 gate hack menu opened (a protected area), 0 refused
     EventPoint = 23, // in an event dungeon: result floor << 16 | room of event point arg, or -1
     Descend = 24, // in a dungeon: take the stairs from this floor's down-stair room to the next floor
