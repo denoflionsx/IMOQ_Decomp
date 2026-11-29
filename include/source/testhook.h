@@ -104,6 +104,8 @@ struct TestHook {
     int arg;
     int result; // game: command result, written before `command` is cleared
     int seq; // game: count of completed commands
+    int dtMenuId; // game: desktop menu (ccDtMenu::CheckMenuType, -1 none; 8 the clear-data save prompt)
+    int volume; // game: current volume (volumeNum, 1-4)
 };
 
 } // namespace imoq
