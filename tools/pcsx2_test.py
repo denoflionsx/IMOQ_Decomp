@@ -235,7 +235,9 @@ def restore_story_save(first, card):
     saved = [g for g in range(first - 1, 0, -1) if story_save_path(g).exists()]
     if not saved:
         return None
-    subprocess.run([str(MYMC), str(card), 'delete', TEST_SAVE_DIR], capture_output=True)
+    out = subprocess.run([str(MYMC), str(card), 'delete', TEST_SAVE_DIR], capture_output=True, text=True)
+    if out.returncode != 0 and 'Permission denied' in out.stderr:
+        raise SystemExit(f'{card} is locked (another emulator has it open?): {out.stderr.strip()}')
     out = subprocess.run([str(MYMC), str(card), 'import', str(story_save_path(saved[0]))], capture_output=True, text=True)
     if out.returncode != 0:
         raise SystemExit(f'could not import {story_save_path(saved[0])}: {out.stderr.strip()}')
