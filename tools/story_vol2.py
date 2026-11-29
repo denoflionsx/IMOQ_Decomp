@@ -6,7 +6,7 @@ event group, every group starts and ends on the desktop, and the runner saves af
 answering it converts the game to Vol. 2.
 """
 import story_vol1
-from story_vol1 import BLACKROSE, DUN_LOIREAG, SCENE_DESKTOP, TARGET_ITEM_SHOP
+from story_vol1 import BLACKROSE, DUN_LOIREAG, ELK, MIA, SCENE_DESKTOP, TARGET_ITEM_SHOP
 
 CLEAR_PROMPT = 8  # desktop menu: "Data Flag for .hack//<volume>. Save?" (ccDtMenu::SaveSelMenu)
 CARMINA_GADELICA = 2  # the Λ server's town
@@ -71,7 +71,30 @@ def g103(s):
     s.play_scene(lambda: s.done(103), 'the item shop')
 
 
-SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103}
+def g104(s):
+    """Top page: BBS 3/2. Carmina Gadelica: Mia and Elk wait; with both in the party, Dolorous
+    Evil-eyed Widow (protected: the gate hack menu). Dungeon points 2, then 1, where a magic portal
+    brings a Data Bug; once it is drained the party returns to Carmina Gadelica."""
+    s.to_desktop()
+    s.top_page()
+    s.read_bbs((3, 2))
+    s.until('the BBS step', lambda: s.step_done(104, 1))
+    s.log_in()
+    s.play_scene(lambda: s.step_done(104, 3) and s.hook['playerReady'] == 1, 'Mia and Elk')
+    s.invite(MIA, ELK)
+    s.gate((40, 50, 59))
+    s.enter_dungeon()
+    s.goto_point(2)
+    s.play_scene(lambda: False, 'point 2')
+    s.leave_floor()
+    s.goto_point(1)
+    s.play_scene(lambda: s.step_done(104, 11), 'point 1')
+    # The point's portal brings a Data Bug: only a Data Drain beats it
+    s.defeat(lambda: s.step_done(104, 12) or s.done(104), 'the Data Bug', point=1)
+    s.play_scene(lambda: s.done(104), 'back to Carmina Gadelica')
+
+
+SCENARIOS = {100: g100, 101: g101, 102: g102, 103: g103, 104: g104}
 # Between the volumes' main events (Vol. 1 sub events and the unused range), and the Vol. 2 ending
 # (116), which G115's return to the desktop plays
 NO_SCENARIO = tuple(range(31, 100)) + (116,)
