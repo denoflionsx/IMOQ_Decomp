@@ -747,6 +747,20 @@ def g27(s):
     s.tutorial_menus(lambda: s.done(27), 'Linda', timeout=300, confirm_when_locked=True)
 
 
+def g28(s):
+    """From Mac Anu, Lonely Silent Great Seal's dungeon, points 2 then 1: the gouged room, key item
+    47; mail 19 follows, and the game returns to Mac Anu."""
+    s.log_in()
+    s.player_ready()
+    s.cmd('change_server', MAC_ANU)  # refused when already on Mac Anu's server
+    s.gate((10, 23, 36))
+    s.enter_dungeon()
+    s.goto_point(2)
+    s.settle()
+    s.goto_point(1)
+    s.tutorial_menus(lambda: s.done(28), 'the gouged room', timeout=300, confirm_when_locked=True)
+
+
 def g31(s):
     """Ending (desktop): G30's last step returns to the desktop, whose arrival plays cutscene 15
     (through the GCMN overlay), the ending text and the Vol. 1 clear."""
@@ -759,7 +773,7 @@ def g31(s):
     s.until('ending over', lambda: s.done(31), 600)
 
 
-SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 26: g26, 27: g27, 31: g31}
+SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 26: g26, 27: g27, 28: g28, 31: g31}
 # Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
 

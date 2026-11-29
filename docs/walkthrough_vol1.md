@@ -131,7 +131,8 @@ the words; scripts check the party at the Chaos Gate and refuse otherwise.
     Sands, item (12, 15)).
 22. **G27** (MG0612) — **Buried Pagan Fiery Sands** (code 24) dungeon, event points 2 → 1: Linda
     (unlocks Great Seal).
-23. **G28** (MG0613) — **Lonely Silent Great Seal** (code 25, hacked by the script) dungeon, points
+23. **G28** (MG0613) — **Lonely Silent Great Seal** (code 25, protected: hack it in the gate hack
+    menu) dungeon, points
     2 → 1: the gouged room; key item 47.
 24. **G29** (ML0170) — desktop: read mail **19** (unlocks Fertile Land). Dun Loireag: BlackRose.
     **Party: BlackRose.** **Great Distant Fertile Land** (code 26) dungeon, points 2 → 1: Meg.
