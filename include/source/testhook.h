@@ -59,6 +59,12 @@ enum class TestCommand : int {
 
 inline constexpr int kAllocCensusRows = 8;
 
+// Entry points of the in-world test commands (testworld.cpp), which use GCMN code and data
+struct TestWorldHooks {
+    int (*command)(TestCommand command, int arg); // runs an in-world command; results as TestCommand documents
+    void (*frame)(); // every frame from the scene loop
+};
+
 struct TestHook {
     unsigned int magic;
     TestBoot boot;
@@ -101,11 +107,14 @@ struct TestHook {
 } // namespace imoq
 
 extern volatile imoq::TestHook ccTestHook;
+// Registered by the GCMN overlay's static constructors while it is loaded; ccLoadOverlay clears it
+// before replacing the overlay. Main code reaches the in-world commands only through it.
+extern const imoq::TestWorldHooks* ccTestWorld;
 
 bool ccTestArmed();
 // True for any armed test boot (cutscenes skip and dialogue advances)
 bool ccTestBootActive();
-// Called by the menu thread each frame: finishes a tutorial menu the driver asked to (in the thread
+// Called by the menu thread (GCMN) each frame: finishes a tutorial menu the driver asked to (in the thread
 // that owns the menu state)
 void ccTestMenuFrame();
 // Buttons the driver asked to tap this frame (cleared once read, so the next frame releases them)
