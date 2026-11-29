@@ -203,7 +203,26 @@ def g210(s):
     s.until('mail 72 read', lambda: s.done(210))
 
 
-SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209, 210: g210}
+def g211(s):
+    """Fort Ouph, then Carmina Gadelica: Balmung and BlackRose make up. With both, Merciless
+    Grieving Furnace: the room with point 2 has a door out of the dungeon to field 10, where a boss
+    waits (cutscene 62); once it is gone, cutscene 74 and back to Carmina Gadelica, mail 67."""
+    s.to_desktop()
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.play_scene(lambda: s.step_done(211, 2) and s.hook['playerReady'] == 1, 'Fort Ouph')
+    to_town(s, CARMINA_GADELICA)
+    s.play_scene(lambda: s.step_done(211, 4) and s.hook['playerReady'] == 1, 'Balmung and BlackRose')
+    s.invite(BALMUNG, BLACKROSE)
+    s.gate((43, 53, 62))
+    s.enter_dungeon()
+    s.leave_floor()  # the boss's field ends the dungeon
+    s.goto_point(2)
+    s.defeat(lambda: s.step_done(211, 13), 'the boss', timeout=600, point=2)
+    s.play_scene(lambda: s.done(211), 'back to Carmina Gadelica', timeout=600)
+
+
+SCENARIOS = {200: g200, 201: g201, 202: g202, 203: g203, 204: g204, 205: g205, 206: g206, 207: g207, 208: g208, 209: g209, 210: g210, 211: g211}
 VOLUME_ENDS = {**story_vol2.VOLUME_ENDS, 218: 'Vol. 3 cleared: the game asks to save the clear data'}
 # Between Vol. 2's and Vol. 3's main events, and the Vol. 3 ending (219), which G218's return to
 # the desktop plays
