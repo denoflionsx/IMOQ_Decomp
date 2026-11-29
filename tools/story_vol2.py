@@ -46,7 +46,18 @@ def g101(s):
     s.play_scene(lambda: s.done(101), 'back to Dun Loireag', timeout=600)
 
 
-SCENARIOS = {100: g100, 101: g101}
+def g102(s):
+    """Desktop: mail 32 gives Soaring Sky Bounded Abyss. Arriving in the field sends Kite back to
+    Dun Loireag, where cutscene 27 plays and mail 33 arrives."""
+    s.to_desktop()
+    s.read_mail(32)
+    s.until('mail 32 read', lambda: s.step_done(102, 3))
+    s.log_in()
+    s.gate((39, 49, 297))
+    s.play_scene(lambda: s.done(102), 'back to Dun Loireag')
+
+
+SCENARIOS = {100: g100, 101: g101, 102: g102}
 # Between the volumes' main events (Vol. 1 sub events and the unused range), and the Vol. 2 ending
 # (116), which G115's return to the desktop plays
 NO_SCENARIO = tuple(range(31, 100)) + (116,)
