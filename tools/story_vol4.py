@@ -35,6 +35,20 @@ def g301(s):
     s.play_scene(lambda: s.done(301), 'Helba', timeout=600)
 
 
+def g302(s):
+    """Lia Fail: Bigoted Snowflake's Capsule (protected). Dungeon point 1: a scene enemy; once it
+    is beaten, back to Lia Fail, mail 82."""
+    s.to_desktop()
+    s.log_in()
+    to_town(s, LIA_FAIL)
+    s.gate((89, 98, 107))
+    s.enter_dungeon()
+    s.leave_floor()  # point 1's scene ends the dungeon
+    s.goto_point(1)
+    s.defeat(lambda: s.step_done(302, 3) or s.done(302), 'the scene enemy', point=1)
+    s.play_scene(lambda: s.done(302), 'back to Lia Fail', timeout=600)
+
+
 # G311's four areas: words, whether it is built as a dungeon (events in dungeon 1), and the step
 # whose flag marks its portal cleared
 G311_AREAS = (
@@ -49,7 +63,7 @@ G311_AREAS = (
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301}
+SCENARIOS = {300: g300, 301: g301, 302: g302}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
