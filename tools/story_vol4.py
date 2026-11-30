@@ -62,6 +62,18 @@ def g303(s):
     s.play_scene(lambda: s.done(303), 'the NPC')
 
 
+def g304(s):
+    """Fort Ouph. With BlackRose, Screaming Wind Sand's Fate Castle (protected). Dungeon points 1-6;
+    point 6: key item 46, back to Fort Ouph, where Elk sends mail 249."""
+    s.to_desktop()
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.player_ready()
+    s.invite(BLACKROSE)
+    s.gate((90, 99, 108))
+    dungeon_points(s, (1, 2, 3, 4, 5, 6), 304, 'Elk in Fort Ouph')
+
+
 # G311's four areas: words, whether it is built as a dungeon (events in dungeon 1), and the step
 # whose flag marks its portal cleared
 G311_AREAS = (
@@ -76,7 +88,7 @@ G311_AREAS = (
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303}
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 

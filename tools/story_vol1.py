@@ -29,6 +29,7 @@ MENU_GATE_HACK = 62  # kMenuGtHack
 STRAY_MENUS = (21, 22)  # kMenuSpc, kMenuPc: talking to a party member, opened by a stray confirm tap
 GATE_HACK_MENU = 2  # chaos_gate's result when the words open the gate hack menu
 ATTACK_BUSY = 2  # attack's result while an enemy is there but Kite is still in his last attack
+DATA_BUG_ATTACKS = 20  # attacks in a row without clearing the enemies before clear_enemies drains
 PORTAL_SPAWN_FRAMES = 150  # longest a portal takes from the player's arrival to its enemies appearing
 COMPLETE = 1 << 62
 # Bit 63: finished, pending. Scripts end with "set event flag -1"; the event manager turns every
@@ -431,12 +432,8 @@ class Story:
             if self.finish_tutorial_menu() or self.hook['playerReady'] != 1:
                 time.sleep(0.1)
                 continue
-            if self.cmd('data_drain') == 1:
+            if self.drain(until):
                 drains += 1
-                # The drain menu opens on the menu thread's next frame; act again only once it closed
-                self.wait('', lambda: self.hook['menuId'] == MENU_DATA_DRAIN, 10, self.hook)
-                self.until('', lambda: self.hook['menuId'] != MENU_DATA_DRAIN and self.hook['playerReady'] == 1 or until(), 120)
-                self.settle(30)
             elif self.cmd('attack') in (1, ATTACK_BUSY):
                 attacks += 1
                 time.sleep(0.25)
@@ -463,6 +460,17 @@ class Story:
                     self.settle(8)
         print(f'  {desc}: {drains} drains, {attacks} attacks')
 
+    def drain(self, until=lambda: False):
+        """Data Drain the nearest enemy whose protect is broken, as a player does to beat a Data Bug
+        (attacks cannot). Returns whether a drain started."""
+        if self.cmd('data_drain') != 1:
+            return False
+        # The drain menu opens on the menu thread's next frame; act again only once it closed
+        self.wait('', lambda: self.hook['menuId'] == MENU_DATA_DRAIN, 10, self.hook)
+        self.until('', lambda: self.hook['menuId'] != MENU_DATA_DRAIN and self.hook['playerReady'] == 1 or until(), 120)
+        self.settle(30)
+        return True
+
     def wait_for_enemy(self):
         """A portal opens about 50 frames after the player arrives, then its enemies appear: wait for
         one to attack before moving on (an item portal brings none). Returns whether one attacked."""
@@ -481,10 +489,10 @@ class Story:
 
     def clear_enemies(self, ready=lambda: True, desc='enemies cleared', timeout=180, scene=False):
         """Fight until no enemy or active magic portal is left (once `ready()`): attack the nearest
-        enemy; with none, open the next portal (in a dungeon, walking room to room through the doors,
+        enemy (draining one that outlasts a run of attacks); with none, open the next portal (in a dungeon, walking room to room through the doors,
         rooms that start an event last)."""
         end = time.time() + timeout + self.slack
-        portals = attacks = 0
+        portals = attacks = streak = 0
         while True:
             if time.time() > end:
                 raise StoryError(f'timed out: {desc} ({portals} portals, {attacks} attacks so far)')
@@ -492,10 +500,16 @@ class Story:
             if self.finish_tutorial_menu() or self.hook['playerReady'] != 1:
                 time.sleep(0.1)
                 continue
+            # An enemy still standing after a run of attacks is a Data Bug, which only a drain beats
+            if streak >= DATA_BUG_ATTACKS and self.drain():
+                streak = 0
+                continue
             if self.cmd('attack') in (1, ATTACK_BUSY):
                 attacks += 1
+                streak += 1
                 time.sleep(0.25)
                 continue
+            streak = 0
             serial = self.hook['sceneSerial']
             portal = self.cmd('goto_portal', ALL_PORTALS if scene else 0)
             if portal == PORTAL_BUSY:
