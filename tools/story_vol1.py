@@ -421,9 +421,9 @@ class Story:
         print(f'  event point {num} (B{floor + 1} room {room}): {time.time() - start:.1f}s')
 
     def defeat(self, until, desc, timeout=300, point=None):
-        """Boss and Data Bug fights: Data Drain an enemy whose protect is broken (a Data Bug cannot be
-        beaten otherwise), attack the nearest one otherwise, step onto a lit floor glyph (Cubia's
-        last form), and with no enemy in sight open the magic portal a scene brings it in, until
+        """Boss and Data Bug fights: attack the nearest enemy, Data Drain one that outlasts a few
+        swings (a Data Bug cannot be beaten otherwise), step onto a lit floor glyph (Cubia's last
+        form), and with no enemy in sight open the magic portal a scene brings it in, until
         `until()`."""
         end = time.time() + timeout + self.slack
         drains = attacks = glyphs = 0
@@ -434,6 +434,8 @@ class Story:
             if self.finish_tutorial_menu() or self.hook['playerReady'] != 1:
                 time.sleep(0.1)
                 continue
+            # The hook drains only an enemy that has outlasted a few swings (a Data Bug, or a boss
+            # whose story needs the drain): the debug build kills a normal one with the first
             if self.drain(until):
                 drains += 1
             elif self.cmd('attack') in (1, ATTACK_BUSY):
@@ -467,10 +469,10 @@ class Story:
         print(f'  {desc}: {drains} drains, {attacks} attacks' + (f', {glyphs} glyphs' if glyphs else ''))
 
     def drain(self, until=lambda: False):
-        """Data Drain the nearest enemy whose protect is broken, as a player does to beat a Data Bug
-        (attacks cannot). Returns whether a drain started. Each drain raises the bracelet's erosion;
-        at its maximum a drain can end the game (a forced game over that wipes the save), so the
-        runner refuses then: normal kills bring it back down."""
+        """Data Drain the enemy the last attacks were held on once it has outlasted a few swings, as a
+        player does to beat a Data Bug (attacks cannot). Returns whether a drain started. Each drain
+        raises the bracelet's erosion; at its maximum a drain can end the game (a forced game over
+        that wipes the save), so the runner refuses then: normal kills bring it back down."""
         if self.hook['erosion'] >= MAX_EROSION:
             raise StoryError(f'erosion at {self.hook["erosion"]}: a drain now could end the game')
         if self.cmd('data_drain') != 1:
@@ -498,9 +500,9 @@ class Story:
         self.clear_enemies(desc=f'B{self.floor + 1} portals', timeout=PORTAL_CLEAR_SECONDS)
 
     def clear_enemies(self, ready=lambda: True, desc='enemies cleared', timeout=180, scene=False):
-        """Fight until no enemy or active magic portal is left (once `ready()`): drain an enemy whose
-        protect is broken, attack the nearest one otherwise; with none, open the next portal (in a dungeon, walking room to room through the doors,
-        rooms that start an event last)."""
+        """Fight until no enemy or active magic portal is left (once `ready()`): attack the nearest
+        enemy, draining one that outlasts a few swings; with none, open the next portal (in a
+        dungeon, walking room to room through the doors, rooms that start an event last)."""
         end = time.time() + timeout + self.slack
         portals = attacks = 0
         while True:
@@ -510,7 +512,7 @@ class Story:
             if self.finish_tutorial_menu() or self.hook['playerReady'] != 1:
                 time.sleep(0.1)
                 continue
-            if self.drain():  # a portal's Data Bug only falls to a drain
+            if self.drain():  # only an enemy that outlasted a few swings: a portal's Data Bug
                 continue
             if self.cmd('attack') in (1, ATTACK_BUSY):
                 attacks += 1

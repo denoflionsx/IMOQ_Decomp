@@ -29,7 +29,7 @@ enum class TestCommand : int {
     LogOut = 11, // from The World: return to the desktop; arg 1: Gate Out to the top page instead
     SaveFormatCheck = 12, // save extension encoding checks, without card access
     AllocCensus = 14, // arg: first | last << 16 tracking cycles; reports their live allocations
-    DataDrain = 15, // Data Drain on the nearest enemy whose protect is broken; result 0 when there is none
+    DataDrain = 15, // Data Drain on the enemy Attack has held on for 3 swings, if its protect is broken (a Data Bug or a boss: the debug build kills others at once); 0 otherwise
     // Beside the nearest unopened magic portal. In a dungeon, this floor's in the order the rooms
     // connect, rooms that start an event last; result 2 when it walked one room toward the next
     // portal; 3 while a message or menu is up. Arg 0: the area's own portals, 1: any, 2: only those a
