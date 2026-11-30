@@ -49,6 +49,19 @@ def g302(s):
     s.play_scene(lambda: s.done(302), 'back to Lia Fail', timeout=600)
 
 
+def g303(s):
+    """Desktop: The World stays locked until news 28 is read. Lia Fail: BlackRose and an NPC;
+    talking to the NPC opens Screaming Wind Sand's Fate Castle."""
+    s.to_desktop()
+    s.read_news(28)
+    s.until('news 28 read', lambda: s.step_done(303, 3))
+    s.log_in()
+    to_town(s, LIA_FAIL)
+    s.play_scene(lambda: s.step_done(303, 6) and s.hook['playerReady'] == 1, 'BlackRose')
+    s.talk(104, TARGET_NPC)
+    s.play_scene(lambda: s.done(303), 'the NPC')
+
+
 # G311's four areas: words, whether it is built as a dungeon (events in dungeon 1), and the step
 # whose flag marks its portal cleared
 G311_AREAS = (
@@ -63,7 +76,7 @@ G311_AREAS = (
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302}
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
