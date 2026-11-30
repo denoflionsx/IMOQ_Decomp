@@ -169,11 +169,40 @@ G311_AREAS = (
 )
 
 
+def g311(s):
+    """Desktop: mails 77 and 79. Top page: BBS 27/0-3 open four Ω areas. In each, dungeon point 1
+    brings a magic portal; no scene sends Kite back, so he Gates Out after each one. The group
+    completes once all four are cleared."""
+    s.to_desktop()
+    s.read_mail(77, 79)
+    s.until('mails 77 and 79 read', lambda: s.step_done(311, 1) and s.step_done(311, 2))
+    s.top_page()
+    s.read_bbs((27, 0), (27, 1), (27, 2), (27, 3))
+    s.until('the BBS steps', lambda: s.step_done(311, 7))
+    for words, dungeon_built, step in G311_AREAS:
+        s.log_in()
+        to_town(s, LIA_FAIL)
+        s.gate(words)
+        if dungeon_built:
+            s.leave_floor()
+            s.take_stairs(up=False)
+            s.floor = 0
+        else:
+            s.enter_dungeon()
+            s.leave_floor()
+        s.goto_point(1)
+        s.defeat(lambda: s.step_done(311, step), f'the portal in {words}', point=1)
+        s.player_ready()
+        if s.done(311):
+            break
+        s.gate_out()
+
+
 # Mac Anu's epilogue NPCs to talk to before Orca: four event NPCs (type 3), then BlackRose
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308, 309: g309, 310: g310}
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308, 309: g309, 310: g310, 311: g311}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
