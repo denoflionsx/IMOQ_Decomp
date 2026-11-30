@@ -215,11 +215,30 @@ def g312(s):
     s.play_scene(lambda: s.done(312), 'Helba, then Lia Fail', timeout=900)
 
 
+def g313(s):
+    """Lia Fail. With BlackRose and Balmung, talk to BlackRose: "Are you ready?" Yes (the first
+    choice). The town reloads with everyone, then field 8: the final boss, in two rounds; the game
+    returns to the desktop, where the ending (G314) plays and asks to save the clear data. There is
+    no next volume: the prompt closes and the desktop carries on."""
+    s.to_desktop()
+    s.log_in()
+    to_town(s, LIA_FAIL)
+    s.player_ready()
+    s.invite(BLACKROSE, BALMUNG)  # step 10 needs BlackRose and someone else along
+    s.talk(BLACKROSE)
+    s.play_scene(lambda: s.step_done(313, 10), '"Are you ready?"')  # confirm taps choose Yes
+    s.defeat(lambda: s.step_done(313, 21), 'the final boss', timeout=1200)
+    s.until('back at the desktop', lambda: s.done(313), 900)
+    # The desktop arrival plays the ending (group 314: cutscenes 89-93, Mac Anu, the Vol. 4 clear)
+    s.until('the ending', lambda: s.done(314), 900)
+    answer_final_prompt(s)
+
+
 # Mac Anu's epilogue NPCs to talk to before Orca: four event NPCs (type 3), then BlackRose
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308, 309: g309, 310: g310, 311: g311, 312: g312}
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308, 309: g309, 310: g310, 311: g311, 312: g312, 313: g313}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
