@@ -757,6 +757,9 @@ int FinishTutorialMenu()
     return kResultOk;
 }
 
+constexpr int kLiaFail = 4;
+constexpr int kLiaFailOverrun = 5;
+
 int ChangeServer(int town)
 {
     // Chaos Gate "Other Servers" (operation 16): an unlocked town other than this one
@@ -764,6 +767,11 @@ int ChangeServer(int town)
         return 0;
     }
     ccSpcManager.DeleteNoPartyMember();
+    // As the server menu: while Vol. 4's opening holds event status 51, Lia Fail is its overrun
+    // copy (town 5)
+    if (town == kLiaFail && saveData->eventStatus[51]) {
+        town = kLiaFailOverrun;
+    }
     game->ChangeArea(0, town);
     return kResultOk;
 }
