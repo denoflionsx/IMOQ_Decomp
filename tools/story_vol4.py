@@ -259,7 +259,22 @@ def g315(s):
     dungeon_points(s, (3,), 315, 'back to Mac Anu')
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308, 309: g309, 310: g310, 311: g311, 312: g312, 313: g313, 315: g315}
+def g316(s):
+    """Optional post-game reward: read mail 329."""
+    s.to_desktop()
+    s.read_mail(329)
+    s.until('mail 329 read', lambda: s.done(316))
+
+
+def g317(s):
+    """Optional post-game reward: read mail 328."""
+    s.to_desktop()
+    s.read_mail(328)
+    s.until('mail 328 read', lambda: s.done(317))
+
+
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308,
+             309: g309, 310: g310, 311: g311, 312: g312, 313: g313, 315: g315, 316: g316, 317: g317}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
