@@ -102,6 +102,20 @@ def g306(s):
     dungeon_points(s, (3,), 306, 'back to Lia Fail')
 
 
+def g307(s):
+    """Fort Ouph: Graceful Tempting Fallen Angel (protected). Dungeon point 1 leads to field 6: a
+    boss, cutscenes 79/80/95; once it is gone, back to Fort Ouph, cutscenes 97/81."""
+    s.to_desktop()
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.gate((96, 105, 114))
+    s.enter_dungeon()
+    s.leave_floor()  # point 1's boss scene ends the dungeon
+    s.goto_point(1)
+    s.defeat(lambda: s.step_done(307, 4), 'the boss', timeout=600, point=1)
+    s.play_scene(lambda: s.done(307), 'back to Fort Ouph', timeout=600)
+
+
 # G311's four areas: words, whether it is built as a dungeon (events in dungeon 1), and the step
 # whose flag marks its portal cleared
 G311_AREAS = (
@@ -116,7 +130,7 @@ G311_AREAS = (
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306}
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
