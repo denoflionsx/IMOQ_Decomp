@@ -116,6 +116,32 @@ def g307(s):
     s.play_scene(lambda: s.done(307), 'back to Fort Ouph', timeout=600)
 
 
+def g308(s):
+    """Lia Fail: Cruel Vindictive Scars again. Dungeon points 2, then 3, which leads to field 11: a
+    boss, cutscene 82; once it is gone, cutscene 109 and back to Lia Fail."""
+    s.to_desktop()
+    s.log_in()
+    to_town(s, LIA_FAIL)
+    s.play_scene(lambda: s.step_done(308, 1) and s.hook['playerReady'] == 1, 'Lia Fail')
+    s.gate((91, 100, 109))
+    s.enter_dungeon()
+    s.goto_point(2)
+    s.play_scene(lambda: False, 'point 2')
+    s.leave_floor()  # point 3's boss scene ends the dungeon
+    s.goto_point(3)
+    s.defeat(lambda: s.step_done(308, 8), 'the boss', timeout=600, point=3)
+    s.play_scene(lambda: s.done(308), 'back to Lia Fail', timeout=600)
+
+
+def g309(s):
+    """Lia Fail: Helba and the others; the arrival scene runs on, reloads the town and completes
+    the group."""
+    s.to_desktop()
+    s.log_in()
+    to_town(s, LIA_FAIL)
+    s.play_scene(lambda: s.done(309), 'Lia Fail', timeout=600)
+
+
 # G311's four areas: words, whether it is built as a dungeon (events in dungeon 1), and the step
 # whose flag marks its portal cleared
 G311_AREAS = (
@@ -130,7 +156,7 @@ G311_AREAS = (
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307}
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308, 309: g309}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
