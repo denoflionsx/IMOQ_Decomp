@@ -57,6 +57,7 @@ enum class TestCommand : int {
     RemoveMember = 31, // party menu: dismiss member arg; 0 if not in the party
     OpenChest = 32, // action button on the nearest unopened treasure box here (item box menu); 2 walked up to it, 0 none, 3 not free
     ReadNews = 33, // desktop: open delivered news item arg in the News app; result 0 when it is not delivered
+    GotoGlyph = 34, // Cubia's last form: stand on the lit floor glyph that calls its next core; 0 when none is lit
 };
 
 inline constexpr int kAllocCensusRows = 8;
@@ -107,6 +108,7 @@ struct TestHook {
     int seq; // game: count of completed commands
     int dtMenuId; // game: desktop menu (ccDtMenu::CheckMenuType, -1 none; 8 the clear-data save prompt)
     int volume; // game: current volume (volumeNum, 1-4)
+    int erosion; // game: the bracelet's virus erosion (0-100); a drain at 100 can end the game
 };
 
 } // namespace imoq

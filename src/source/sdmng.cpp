@@ -2854,6 +2854,13 @@ void ccSaveData::AddTradeCount(int charType, int id)
 
 void ccSaveData::AddLvErosion(int n, float f)
 {
+#ifdef IMOQ_DEBUG_MODE
+    // Debug mode: Data Drain leaves the bracelet's erosion alone, so a drain never risks the forced
+    // game over it can roll at full erosion
+    static_cast<void>(n);
+    static_cast<void>(f);
+    return;
+#endif
     int erosionTbl[16] = { 7, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20 };
 
     if (n < -5) {

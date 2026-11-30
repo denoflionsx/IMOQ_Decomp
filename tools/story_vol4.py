@@ -198,11 +198,28 @@ def g311(s):
         s.gate_out()
 
 
+def g312(s):
+    """Mac Anu: BlackRose. With her, Reincarnated Purgatorial Altar (protected): point 1, on B10, is
+    the room whose door leads out of the dungeon to field 12: Cubia's last form, cutscenes 83/84,
+    its floor glyphs and cores; once it is gone, Helba in field 11 (cutscene 86), then Lia Fail."""
+    s.to_desktop()
+    s.log_in()
+    to_town(s, MAC_ANU)
+    s.play_scene(lambda: s.step_done(312, 3) and s.hook['playerReady'] == 1, 'BlackRose')
+    s.invite(BLACKROSE)
+    s.gate((97, 106, 115))
+    s.enter_dungeon()
+    s.leave_floor()  # the boss's field ends the dungeon
+    s.goto_point(1)
+    s.defeat(lambda: s.step_done(312, 12), 'the boss', timeout=600, point=1)
+    s.play_scene(lambda: s.done(312), 'Helba, then Lia Fail', timeout=900)
+
+
 # Mac Anu's epilogue NPCs to talk to before Orca: four event NPCs (type 3), then BlackRose
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308, 309: g309, 310: g310, 311: g311}
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308, 309: g309, 310: g310, 311: g311, 312: g312}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 

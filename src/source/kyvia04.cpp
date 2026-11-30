@@ -240,9 +240,26 @@ static const char* Kyvia04AnmTbl_EX[25] = {
     "ANM_ex04dmg0",
 };
 
+// The running fight, for the story runner (ccKyvia04LitGlyph)
+static ccBossKyvia04* activeKyvia04 = 0;
+
 static void ccThKyvia04Delete(void* bs)
 {
+    if (activeKyvia04 == bs) {
+        activeKyvia04 = 0;
+    }
     delete (ccBossKyvia04*)bs;
+}
+
+bool ccKyvia04LitGlyph(float* pos)
+{
+    // A lit floor glyph waits for the player to stand on it (CheckCorePoint), which calls the next core
+    ccBossKyvia04* bs = activeKyvia04;
+    if (!bs || bs->StFlg != 1 || bs->CorePointFlg || bs->DiscLV < bs->CoreLvCount || bs->CoreLvCount >= std::ssize(bs->CoreAppearPos)) {
+        return false;
+    }
+    sceVu0CopyVector(pos, bs->CoreAppearPos[bs->CoreLvCount]);
+    return true;
 }
 
 void ccThKyvia04(ccTscb* tscb)
@@ -251,6 +268,7 @@ void ccThKyvia04(ccTscb* tscb)
     tscb->name = "Kyvia04";
 
     bs = new ccBossKyvia04(4);
+    activeKyvia04 = bs;
 
     SetDeleteFunc(tscb, ccThKyvia04Delete, bs);
 

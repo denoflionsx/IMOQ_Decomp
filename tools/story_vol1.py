@@ -13,7 +13,7 @@ CMD = {
     'warp': 4, 'enter_world': 5, 'enter_dungeon': 6, 'goto_room': 7, 'check_floor': 8, 'log_out': 11,
     'data_drain': 15, 'goto_portal': 16, 'read_mail': 17, 'read_bbs': 18, 'operate': 19, 'talk_to': 20,
     'add_member': 21, 'chaos_gate': 22, 'event_point': 23, 'descend': 24, 'attack': 25, 'change_server': 26,
-    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'read_news': 33, 'save': 1,
+    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'read_news': 33, 'goto_glyph': 34, 'save': 1,
 }
 NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
 MENU_IDLE_IDS = (0xFFFFFFFF, 92)  # no menu, kMenuIdle (menuId reads unsigned)
@@ -29,7 +29,8 @@ MENU_GATE_HACK = 62  # kMenuGtHack
 STRAY_MENUS = (21, 22)  # kMenuSpc, kMenuPc: talking to a party member, opened by a stray confirm tap
 GATE_HACK_MENU = 2  # chaos_gate's result when the words open the gate hack menu
 ATTACK_BUSY = 2  # attack's result while an enemy is there but Kite is still in his last attack
-DATA_BUG_ATTACKS = 20  # attacks in a row without clearing the enemies before clear_enemies drains
+PORTAL_CLEAR_SECONDS = 600  # a big late-game field holds over a dozen portals
+MAX_EROSION = 100  # the bracelet's erosion at which a drain can roll a forced game over
 PORTAL_SPAWN_FRAMES = 150  # longest a portal takes from the player's arrival to its enemies appearing
 COMPLETE = 1 << 62
 # Bit 63: finished, pending. Scripts end with "set event flag -1"; the event manager turns every
@@ -356,7 +357,7 @@ class Story:
         """Enter the field's dungeon. Story scenes in the field may open tutorial menus first, and a
         request made while one is up is dropped, so finish them and ask again until the scene changes."""
         self.player_ready()
-        self.clear_enemies(desc='field portals')
+        self.clear_enemies(desc='field portals', timeout=PORTAL_CLEAR_SECONDS)
         serial = self.hook['sceneSerial']
         end = time.time() + timeout + self.slack
         while self.hook['sceneSerial'] == serial:
@@ -421,10 +422,11 @@ class Story:
 
     def defeat(self, until, desc, timeout=300, point=None):
         """Boss and Data Bug fights: Data Drain an enemy whose protect is broken (a Data Bug cannot be
-        beaten otherwise), attack the nearest one otherwise, and with no enemy in sight open the magic
-        portal a scene brings it in, until `until()`."""
+        beaten otherwise), attack the nearest one otherwise, step onto a lit floor glyph (Cubia's
+        last form), and with no enemy in sight open the magic portal a scene brings it in, until
+        `until()`."""
         end = time.time() + timeout + self.slack
-        drains = attacks = 0
+        drains = attacks = glyphs = 0
         while not until():
             if time.time() > end:
                 raise StoryError(f'timed out: {desc} ({drains} drains, {attacks} attacks)')
@@ -437,6 +439,10 @@ class Story:
             elif self.cmd('attack') in (1, ATTACK_BUSY):
                 attacks += 1
                 time.sleep(0.25)
+            elif self.cmd('goto_glyph') == 1:
+                # Cubia's last form: a lit floor glyph calls its next core once Kite stands on it
+                glyphs += 1
+                self.settle(60)
             else:
                 # Scenes often bring the enemy in a magic portal, which opens when Kite comes near
                 serial = self.hook['sceneSerial']
@@ -458,11 +464,15 @@ class Story:
                     self.settle(60)
                 else:
                     self.settle(8)
-        print(f'  {desc}: {drains} drains, {attacks} attacks')
+        print(f'  {desc}: {drains} drains, {attacks} attacks' + (f', {glyphs} glyphs' if glyphs else ''))
 
     def drain(self, until=lambda: False):
         """Data Drain the nearest enemy whose protect is broken, as a player does to beat a Data Bug
-        (attacks cannot). Returns whether a drain started."""
+        (attacks cannot). Returns whether a drain started. Each drain raises the bracelet's erosion;
+        at its maximum a drain can end the game (a forced game over that wipes the save), so the
+        runner refuses then: normal kills bring it back down."""
+        if self.hook['erosion'] >= MAX_EROSION:
+            raise StoryError(f'erosion at {self.hook["erosion"]}: a drain now could end the game')
         if self.cmd('data_drain') != 1:
             return False
         # The drain menu opens on the menu thread's next frame; act again only once it closed
@@ -485,14 +495,14 @@ class Story:
         """Before leaving a dungeon floor (stairs, or a scene that ends the dungeon): open every magic
         portal on it and defeat what comes out."""
         self.player_ready()
-        self.clear_enemies(desc=f'B{self.floor + 1} portals')
+        self.clear_enemies(desc=f'B{self.floor + 1} portals', timeout=PORTAL_CLEAR_SECONDS)
 
     def clear_enemies(self, ready=lambda: True, desc='enemies cleared', timeout=180, scene=False):
-        """Fight until no enemy or active magic portal is left (once `ready()`): attack the nearest
-        enemy (draining one that outlasts a run of attacks); with none, open the next portal (in a dungeon, walking room to room through the doors,
+        """Fight until no enemy or active magic portal is left (once `ready()`): drain an enemy whose
+        protect is broken, attack the nearest one otherwise; with none, open the next portal (in a dungeon, walking room to room through the doors,
         rooms that start an event last)."""
         end = time.time() + timeout + self.slack
-        portals = attacks = streak = 0
+        portals = attacks = 0
         while True:
             if time.time() > end:
                 raise StoryError(f'timed out: {desc} ({portals} portals, {attacks} attacks so far)')
@@ -500,16 +510,12 @@ class Story:
             if self.finish_tutorial_menu() or self.hook['playerReady'] != 1:
                 time.sleep(0.1)
                 continue
-            # An enemy still standing after a run of attacks is a Data Bug, which only a drain beats
-            if streak >= DATA_BUG_ATTACKS and self.drain():
-                streak = 0
+            if self.drain():  # a portal's Data Bug only falls to a drain
                 continue
             if self.cmd('attack') in (1, ATTACK_BUSY):
                 attacks += 1
-                streak += 1
                 time.sleep(0.25)
                 continue
-            streak = 0
             serial = self.hook['sceneSerial']
             portal = self.cmd('goto_portal', ALL_PORTALS if scene else 0)
             if portal == PORTAL_BUSY:
