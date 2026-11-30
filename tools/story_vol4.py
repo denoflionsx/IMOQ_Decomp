@@ -238,7 +238,28 @@ def g313(s):
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308, 309: g309, 310: g310, 311: g311, 312: g312, 313: g313}
+def g315(s):
+    """Desktop: only the mailer works until mail 81 is read; it opens Aqua Field. Mac Anu: talk to
+    four NPCs and BlackRose, then Orca. With Orca, Aqua Field: dungeon point 3, back to Mac Anu."""
+    s.to_desktop()
+    s.read_mail(81)
+    s.until('mail 81 read', lambda: s.step_done(315, 3))
+    s.log_in()
+    to_town(s, MAC_ANU)
+    s.play_scene(lambda: s.step_done(315, 5) and s.hook['playerReady'] == 1, 'Mac Anu')
+    for code in EPILOGUE_NPCS:
+        s.talk(code, TARGET_NPC)
+        s.play_scene(lambda: False, f'NPC {code}')
+    s.talk(BLACKROSE)
+    s.play_scene(lambda: s.step_done(315, 13), 'everyone talked to')
+    s.talk(ORCA)
+    s.play_scene(lambda: s.step_done(315, 17) and s.hook['playerReady'] == 1, 'Orca')
+    s.invite(ORCA)
+    s.gate((0, 13, 26))
+    dungeon_points(s, (3,), 315, 'back to Mac Anu')
+
+
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306, 307: g307, 308: g308, 309: g309, 310: g310, 311: g311, 312: g312, 313: g313, 315: g315}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
