@@ -88,6 +88,20 @@ def g305(s):
     dungeon_points(s, (1,), 305, 'back to Fort Ouph')
 
 
+def g306(s):
+    """Desktop: mail 76. Lia Fail: Helba gives key item 12 and opens Cruel Vindictive Scars; the
+    scene reloads the town. Cruel Vindictive Scars (protected): dungeon point 3 opens Graceful
+    Tempting Fallen Angel and sends Kite back to Lia Fail."""
+    s.to_desktop()
+    s.read_mail(76)
+    s.until('mail 76 read', lambda: s.step_done(306, 1))
+    s.log_in()
+    to_town(s, LIA_FAIL)
+    s.play_scene(lambda: s.step_done(306, 4) and s.hook['playerReady'] == 1, 'Helba', timeout=600)
+    s.gate((91, 100, 109))
+    dungeon_points(s, (3,), 306, 'back to Lia Fail')
+
+
 # G311's four areas: words, whether it is built as a dungeon (events in dungeon 1), and the step
 # whose flag marks its portal cleared
 G311_AREAS = (
@@ -102,7 +116,7 @@ G311_AREAS = (
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305}
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 306: g306}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
