@@ -74,6 +74,20 @@ def g304(s):
     dungeon_points(s, (1, 2, 3, 4, 5, 6), 304, 'Elk in Fort Ouph')
 
 
+def g305(s):
+    """Desktop: mail 249 opens Unmatched Worst Abyss. Fort Ouph, with Piros: dungeon point 1, an
+    NPC; item (10, 20), mail 76, back to Fort Ouph."""
+    s.to_desktop()
+    s.read_mail(249)
+    s.until('mail 249 read', lambda: s.step_done(305, 0))
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.player_ready()
+    s.invite(PIROS)
+    s.gate((265, 58, 297))
+    dungeon_points(s, (1,), 305, 'back to Fort Ouph')
+
+
 # G311's four areas: words, whether it is built as a dungeon (events in dungeon 1), and the step
 # whose flag marks its portal cleared
 G311_AREAS = (
@@ -88,7 +102,7 @@ G311_AREAS = (
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304}
+SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
