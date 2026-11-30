@@ -453,6 +453,8 @@ ccSkillParam* ccGetBossSkillParam(int skillID);
 void ccSetFileListBoss(int id);
 
 ccTscb* ccBossEntryStart(int bn);
+// Cubia's last form (kyvia04.cpp): the floor glyph the player must stand on next, if one is lit
+bool ccKyvia04LitGlyph(float* pos);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam);
 
 void ccThBoss01(ccTscb* tscb);

@@ -407,6 +407,7 @@ int RunCommand(imoq::TestCommand command, int arg)
     case imoq::TestCommand::GotoMarker:
     case imoq::TestCommand::Ascend:
     case imoq::TestCommand::GotoPortal:
+    case imoq::TestCommand::GotoGlyph:
     case imoq::TestCommand::DataDrain:
         // In-world commands live in the GCMN overlay (testworld.cpp); refused while it is not loaded
         return ccTestWorld ? ccTestWorld->command(command, arg) : 0;
@@ -517,6 +518,7 @@ void ccTestTick()
     if (saveData) {
         ccTestHook.padOk = saveData->assignPADok;
         ccTestHook.padCancel = saveData->assignPADcancel;
+        ccTestHook.erosion = saveData->GetErosion();
     }
     ccTestHook.dtMenuId = dtMenu ? dtMenu->CheckMenuType() : -1;
     ccTestHook.volume = volumeNum;
