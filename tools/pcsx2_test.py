@@ -212,8 +212,8 @@ def wait_for_card_flush(folder, quiet=5, limit=90):
 
 
 def story_save_path(group):
-    # Vol. 2 main events are groups 100-116, Vol. 3's 200-219
-    volume = 1 + min(group // 100, 2)
+    # Vol. 2 main events are groups 100-116, Vol. 3's 200-219, Vol. 4's 300-317
+    volume = 1 + min(group // 100, 3)
     return STORY_SAVES / (f'vol{volume}_g{group}.psu' if group >= 100 else f'vol1_g{group:02d}.psu')
 
 
@@ -491,17 +491,17 @@ def pine_main(args):
     in_world = hook['scene'] == 6
 
     if args.test == 'story':
-        # Chain the story scenarios (tools/story_vol1.py to story_vol3.py); each must set its event
+        # Chain the story scenarios (tools/story_vol1.py to story_vol4.py); each must set its event
         # group's complete flag
         sys.path.insert(0, str(Path(__file__).resolve().parent))
         import story_vol1
-        import story_vol3
+        import story_vol4
         ctx = {'hook': hook, 'r32': r32, 'w32': w32, 'wait': wait, 'timeout': args.timeout, 'save_data': int(args.save_data, 16),
                'play_streams': args.play_streams}
         story = story_vol1.Story(ctx)
         if args.jump:
             story.jump_to(args.first)
-        return story_vol3.run(story, args.first, args.last)
+        return story_vol4.run(story, args.first, args.last)
 
     if args.test == 'bbs':
         pad = int(args.pad, 16)
@@ -680,8 +680,8 @@ def main():
     ap.add_argument('--play-streams', action='store_true', help='let cutscene streams play instead of skipping them')
     ap.add_argument('--voice', choices=('en', 'ja'), help='voice language for the boot (default: the save\'s)')
     ap.add_argument('--port', type=int, choices=(1, 2), default=1, help='memory card slot for --load and test saves')
-    ap.add_argument('--from', dest='first', type=int, default=1, help='--test story: first main event group (Vol. 1: 1-30, Vol. 2: 100-115, Vol. 3: 200-218)')
-    ap.add_argument('--to', dest='last', type=int, default=219, help='--test story: last main event group')
+    ap.add_argument('--from', dest='first', type=int, default=1, help='--test story: first main event group (Vol. 1: 1-30, Vol. 2: 100-115, Vol. 3: 200-218, Vol. 4: 300-317)')
+    ap.add_argument('--to', dest='last', type=int, default=317, help='--test story: last main event group')
     ap.add_argument('--resume', action='store_true', help='--test story: load the latest kept save from before --from (see IMOQ_STORY_SAVES) and run on from it')
     ap.add_argument('--log', action='store_true',
                     help='have PCSX2 write build/pcsx2_test.log and check it for alarms. Off by default: with story '

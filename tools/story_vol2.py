@@ -25,6 +25,16 @@ def answer_clear_prompt(s, volume):
     s.until(f'the Vol. {volume} desktop', lambda: s.hook['scene'] == SCENE_DESKTOP and s.hook['desktopIdle'] == 1, 900)
 
 
+def answer_final_prompt(s):
+    """The last volume's ending also asks to save the clear data, but there is no next volume: the
+    prompt closes and the desktop carries on in the same volume."""
+    s.until('the clear-data prompt', lambda: s.hook['dtMenuId'] == CLEAR_PROMPT, 900)
+    while s.hook['dtMenuId'] == CLEAR_PROMPT:
+        s.tap(s.hook['padCancel'])
+        s.settle(10)
+    s.desktop_idle()
+
+
 def g100(s):
     """Vol. 1's clear-data prompt: on to Vol. 2. G101's first step (cutscenes 23/24, mail 25) runs
     at once."""
