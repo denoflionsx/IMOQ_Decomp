@@ -859,6 +859,14 @@ int RunWorldCommand(imoq::TestCommand command, int arg)
         return kResultOk;
     case imoq::TestCommand::GotoMarker:
         return GotoMarker(arg);
+    case imoq::TestCommand::GotoGlyph: {
+        sceVu0FVECTOR pos;
+        if (!PlayerFree() || !plw.pw || !ccKyvia04LitGlyph(pos)) {
+            return 0;
+        }
+        MovePlayer(pos);
+        return kResultOk;
+    }
     case imoq::TestCommand::Ascend:
         return Ascend();
     case imoq::TestCommand::GotoPortal:
