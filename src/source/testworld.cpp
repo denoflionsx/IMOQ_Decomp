@@ -63,6 +63,12 @@ bool InactiveEntry(const ccChar* c)
     return inactiveIn(g_entCtrl->enHead, g_entCtrl->enNum) || inactiveIn(g_entCtrl->mcHead, g_entCtrl->mcNum);
 }
 
+// The enemy the last attacks were held on, and how many swings it has survived (Attack). A drain
+// is only for an enemy that does not fall to attacks: the debug build kills a normal one at once.
+ccChar* swingTarget = 0;
+int swingCount = 0;
+constexpr int kDrainAfterSwings = 3;
+
 // Starts Data Drain the way the skill menu does once a target is confirmed: the menu runs
 // kMenuDataDrain with the basic drain skill and the target holds still (affect 13). The skill menu
 // has the world asleep when it does this, so the affect waits until the drain menu has frozen it
@@ -74,17 +80,9 @@ int StartDataDrain()
         return 0;
     }
     ccChar* best = 0;
-    float bestDist = 0.0f;
     for (ccChar* c = cmndEneRoot; c; c = c->cmndLink) {
-        if (c->condition.dead || !ProtectBroken(c) || InactiveEntry(c)) {
-            continue;
-        }
-        const float dx = c->pos[0] - plw.pw->pos[0];
-        const float dy = c->pos[1] - plw.pw->pos[1];
-        const float dist = dx * dx + dy * dy;
-        if (!best || dist < bestDist) {
+        if (c == swingTarget && swingCount >= kDrainAfterSwings && !c->condition.dead && ProtectBroken(c) && !InactiveEntry(c)) {
             best = c;
-            bestDist = dist;
         }
     }
     if (!best) {
@@ -713,6 +711,8 @@ int Attack()
     cmndTargetFix = 1;
     ccSkillRequest(plw.pw, best, 1);
     ccMenu->plAttack = 1;
+    swingCount = best == swingTarget ? swingCount + 1 : 1;
+    swingTarget = best;
     return kResultOk;
 }
 
