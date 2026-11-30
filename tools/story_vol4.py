@@ -21,6 +21,20 @@ def g300(s):
     answer_clear_prompt(s, 4)
 
 
+def g301(s):
+    """Desktop: only the mailer works until mails 74 and 75 are read; they open Lia Fail. Fort
+    Ouph: Elk asks about Mia. Lia Fail is overrun (Helba, BlackRose, Balmung) until Helba warps
+    everyone to the real Lia Fail, where Wiseman joins them; the group completes at once."""
+    s.to_desktop()
+    s.read_mail(74, 75)
+    s.until('mails 74 and 75 read', lambda: s.step_done(301, 4))
+    s.log_in()
+    to_town(s, FORT_OUPH)
+    s.play_scene(lambda: s.step_done(301, 6) and s.hook['playerReady'] == 1, 'Elk')
+    to_town(s, LIA_FAIL)  # while event status 51 is set this is the overrun Lia Fail
+    s.play_scene(lambda: s.done(301), 'Helba', timeout=600)
+
+
 # G311's four areas: words, whether it is built as a dungeon (events in dungeon 1), and the step
 # whose flag marks its portal cleared
 G311_AREAS = (
@@ -35,7 +49,7 @@ G311_AREAS = (
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
-SCENARIOS = {300: g300}
+SCENARIOS = {300: g300, 301: g301}
 # Between Vol. 3's and Vol. 4's main events, and the Vol. 4 ending (314), which G313 plays through
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
