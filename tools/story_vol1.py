@@ -23,6 +23,8 @@ STREAM_SLACK = 900  # seconds added to every wait when cutscene streams play (--
 ROOM_STEP = 2  # goto_portal's result when it walked into the next room toward a portal
 PORTAL_BUSY = 3  # goto_portal's result while a message or menu is up
 ALL_PORTALS, SCENE_PORTALS = 1, 2  # goto_portal's arg (0: the area's own; a scene's portal waits for its story)
+PORTALS_IN_EVENT_ROOMS = 8  # goto_portal flag: also walk into rooms that start an event
+EVERY_CIRCLE = 16  # goto_portal flag: every magic circle not yet finished, loaded or not
 MENU_DATA_DRAIN = 66  # kMenuDataDrain
 MENU_ITEM_BOX = 32  # kMenuItemBox
 CHEST_APPROACH = 2  # open_chest / open_gimmick's result after walking up to it
@@ -432,30 +434,36 @@ class Story:
         if where < 0:
             raise StoryError(f'no event point {num} in this dungeon')
         floor, room = where >> 16, where & 0xFFFF
-        while self.floor != floor:
+        start = time.time()
+        self.goto_room(room, floor)
+        print(f'  event point {num} (B{floor + 1} room {room}): {time.time() - start:.1f}s')
+
+    def goto_room(self, room, floor=None):
+        """Walk to dungeon room `room` on `floor` (this one by default): portals cleared, the stairs to
+        its floor, then room by room through the doors. Stops early where a door leads out of the
+        dungeon (Skeith's arena, Mirror World's B3 room 3)."""
+        while floor is not None and self.floor != floor:
             self.leave_floor()
             up = self.floor > floor
             self.take_stairs(up)
             self.floor += -1 if up else 1
-        start = time.time()
         steps = 0
-        while True:  # room by room through the doors; 1 once in the point's room
+        while True:  # room by room through the doors; 1 once in the room
             self.player_ready()
             serial = self.hook['sceneSerial']
             result = self.cmd('goto_room', room)
             if result == 1:
-                break
+                return
             if result != ROOM_STEP:
-                if steps:  # a door led out of the dungeon (Skeith's arena is a field scene)
-                    break
+                if steps:  # the last door led out of the dungeon
+                    return
                 raise StoryError(f'goto_room({room}) refused ({result})')
             steps += 1
             # A room's scene may end the dungeon (a change to the desktop) instead of handing back control
             self.until(f'door toward room {room}', lambda: self.hook['sceneSerial'] != serial and
                        (self.hook['playerReady'] == 1 or self.hook['scene'] != SCENE_WORLD))
             if self.hook['scene'] != SCENE_WORLD:
-                break
-        print(f'  event point {num} (B{floor + 1} room {room}): {time.time() - start:.1f}s')
+                return
 
     def defeat(self, until, desc, timeout=300, point=None):
         """Boss and Data Bug fights: attack the nearest enemy, Data Drain one that outlasts a few
@@ -536,7 +544,8 @@ class Story:
         self.player_ready()
         self.clear_enemies(desc=f'B{self.floor + 1} portals', timeout=PORTAL_CLEAR_SECONDS)
 
-    def clear_enemies(self, ready=lambda: True, desc='enemies cleared', timeout=180, scene=False):
+    def clear_enemies(self, ready=lambda: True, desc='enemies cleared', timeout=180, scene=False, event_rooms=False):
+        # event_rooms: a quest that needs every portal: into event rooms too, and every unfinished circle
         """Fight until no enemy or active magic portal is left (once `ready()`): attack the nearest
         enemy, draining one that outlasts a few swings; with none, open the next portal (in a
         dungeon, walking room to room through the doors, rooms that start an event last)."""
@@ -556,7 +565,7 @@ class Story:
                 time.sleep(0.25)
                 continue
             serial = self.hook['sceneSerial']
-            portal = self.cmd('goto_portal', ALL_PORTALS if scene else 0)
+            portal = self.cmd('goto_portal', (ALL_PORTALS if scene else 0) | ((PORTALS_IN_EVENT_ROOMS | EVERY_CIRCLE) if event_rooms else 0))
             if portal == PORTAL_BUSY:
                 time.sleep(0.2)
             elif portal == ROOM_STEP:

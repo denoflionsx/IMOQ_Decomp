@@ -354,7 +354,10 @@ def linux_main(args):
             # from the save of the last one in the list already done (a failed run's progress)
             sys.path.insert(0, str(Path(__file__).resolve().parent))
             import story_side
-            groups = side_groups(args.side)
+            groups = story_side.with_prerequisites(side_groups(args.side))
+            if groups != side_groups(args.side):
+                print(f'  sidequests with their prerequisites: {groups}')
+            args.side = ','.join(map(str, groups))
             start = story_side.start_group(groups)
             # A run stopped early (--stop-after-gate) is for watching its last sidequest: replay it
             done = side_resume_point(groups[:-1] if args.stop_after_gate else groups, start)

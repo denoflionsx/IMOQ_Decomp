@@ -13,7 +13,11 @@ need earlier volumes' sidequests complete. Main-story saves hold no sidequest pr
 must include every sidequest the chosen ones depend on.
 """
 import importlib
+import re
+import subprocess
+import sys
 import time
+from pathlib import Path
 
 from story_vol1 import StoryError
 
@@ -30,6 +34,39 @@ def sidequests():
             continue
         table.update(module.SIDEQUESTS)
     return table
+
+
+# Prerequisites the scripts check some other way than "event complete": G162 opens once the three
+# Moonstone sightings (event status 3 = 3) are done, in G155, G157 and G159
+EXTRA_PREREQUISITES = {162: (155, 157, 159)}
+HEADER_GROUP = re.compile(r'event complete \[grp=(\d+)\]')
+
+
+def prerequisites(group):
+    """The sidequests `group` needs complete first: the sub events in its script's header ("runs
+    when: event complete [grp=N]", via tools/evdecode.py), plus EXTRA_PREREQUISITES."""
+    decoded = subprocess.run([sys.executable, str(Path(__file__).with_name('evdecode.py')), '--group', str(group)],
+                             capture_output=True, text=True).stdout
+    header = next((line for line in decoded.splitlines() if 'runs when:' in line), '')
+    needs = [int(g) for g in HEADER_GROUP.findall(header) if int(g) % 100 >= 50]
+    return needs + [g for g in EXTRA_PREREQUISITES.get(group, ()) if g not in needs]
+
+
+def with_prerequisites(groups):
+    """`groups` with every sidequest they need added before them, in a playable order."""
+    ordered = []
+
+    def add(group, chain=()):
+        if group in ordered:
+            return
+        if group in chain:
+            raise SystemExit(f'sidequest prerequisites loop at S{group}')
+        for need in prerequisites(group):
+            add(need, chain + (group,))
+        ordered.append(group)
+    for group in groups:
+        add(group)
+    return ordered
 
 
 def start_group(groups):
