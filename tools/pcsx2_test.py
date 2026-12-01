@@ -262,6 +262,20 @@ def side_resume_point(groups, start):
     return -1
 
 
+def furthest_save_from(start):
+    """The kept save furthest along from main group `start` on (the most main groups, then the most
+    sidequests): for sidequests opening after a group that kept no save of its own (G201 completes
+    inside G200). None when there is none."""
+    best = None
+    for group in range(start, 400):
+        contents = save_contents(group)
+        if contents and story_save_path(group).exists() and contents['main'] >= start:
+            key = (contents['main'], len(contents['side']))
+            if best is None or key > best[0]:
+                best = (key, group)
+    return best and best[1]
+
+
 def is_side_group(group):
     # Each volume's sub events (sidequests) are groups 50-99 of its hundred
     return group % 100 >= 50
@@ -368,12 +382,27 @@ def linux_main(args):
                 args.side = ','.join(map(str, groups[done + 1:]))
                 if not args.side:
                     raise SystemExit('every sidequest in the list is already in a kept save')
-            else:
-                if restore_story_save(start, card, exact=True) is None:
-                    raise SystemExit(f'no kept G{start} save in {STORY_SAVES} to start the sidequests from')
-                contents = {'main': start, 'side': []}
+            elif story_save_path(start).exists():
+                restore_story_save(start, card, exact=True)
+                contents = save_contents(start) or {'main': start, 'side': []}
                 print(f'  starting the sidequests from the G{start} save')
+            else:
+                later = furthest_save_from(start)
+                if later is None:
+                    raise SystemExit(f'no kept save from G{start} on in {STORY_SAVES} to start the sidequests from')
+                restore_story_save(later, card, exact=True)
+                contents = save_contents(later)
+                print(f'  no G{start} save: starting the sidequests from the G{later} save (it holds G{contents["main"]} '
+                      f'and sidequests {contents["side"]})')
             args.load = '4:1'
+        elif args.from_save:
+            # Any kept save, sidequest ones too: the main chain runs on from the main group it holds
+            if restore_story_save(args.from_save, card, exact=True) is None:
+                raise SystemExit(f'no kept G{args.from_save} save in {STORY_SAVES}')
+            contents = save_contents(args.from_save) or {'main': args.from_save, 'side': []}
+            print(f'  running on from the G{args.from_save} save (it holds G{contents["main"]} and sidequests {contents["side"]})')
+            # From its own main group: already complete, so only the sidequests opening after it run
+            args.first, args.load = contents['main'], '4:1'
         elif args.resume:
             group = restore_story_save(args.first, card)
             if group is None:
@@ -394,6 +423,7 @@ def linux_main(args):
     cmd += ['--side', args.side] if args.side else []
     cmd += ['--with-side'] if args.with_side else []
     cmd += ['--stop-after-gate'] if args.stop_after_gate else []
+    cmd += ['--town', str(args.town)] if args.town is not None else []
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
     rc_save = 0
     for line in proc.stdout:
@@ -579,6 +609,8 @@ def pine_main(args):
             return story_side.run(story, side_groups(args.side))
         if args.jump:
             story.jump_to(args.first)
+        if args.town is not None:
+            story.return_to_town(args.town)
         after_group = None
         if args.with_side:
             import story_side
@@ -765,6 +797,10 @@ def main():
     ap.add_argument('--from', dest='first', type=int, default=1, help='--test story: first main event group (Vol. 1: 1-30, Vol. 2: 100-115, Vol. 3: 200-218, Vol. 4: 300-317)')
     ap.add_argument('--to', dest='last', type=int, default=317, help='--test story: last main event group')
     ap.add_argument('--resume', action='store_true', help='--test story: load the latest kept save from before --from (see IMOQ_STORY_SAVES) and run on from it')
+    ap.add_argument('--from-save', type=int, metavar='G', help='--test story: load the kept save of group G (a sidequest\'s too) '
+                    'and run the main chain on from the main group it holds; with --with-side, its sidequests stay in later saves')
+    ap.add_argument('--town', type=int, help='--test story, with --from-save: first make logging in land in this town (server), '
+                    'for a sidequest save kept before sidequests returned to the main story\'s town')
     ap.add_argument('--log', action='store_true',
                     help='have PCSX2 write build/pcsx2_test.log and check it for alarms. Off by default: with story '
                          'characters on screen the game writes GS register 0x6E (as retail does; the GS ignores it) and '

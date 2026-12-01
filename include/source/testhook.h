@@ -60,6 +60,7 @@ enum class TestCommand : int {
     ReadNews = 33, // desktop: open delivered news item arg in the News app; result 0 when it is not delivered
     GotoGlyph = 34, // Cubia's last form: stand on the lit floor glyph that calls its next core; 0 when none is lit
     OpenGimmick = 35, // as OpenChest for the nearest gimmick of type arg (0x4000 item box, 0x10000 item object, 0x40000 symbol, 0x100000 item idol, 0x200000 time idol)
+    MakeRoom = 36, // throw bag items away (consumables first) until arg slots are empty, as the item menu does; result: the empty slots
 };
 
 inline constexpr int kAllocCensusRows = 8;

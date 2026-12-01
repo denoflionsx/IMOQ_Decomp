@@ -84,10 +84,12 @@ def play(story, group, scenario):
         print(f'  S{group}: already complete')
         return 0
     start = time.time()
+    town = story.last_town()  # where the main story left off: logging in after the save lands there
     try:
         scenario(story)
         story.until(f'S{group} complete', lambda: story.done(group), 120)
         story.end_at_desktop()
+        story.return_to_town(town)
         story.save(group)
     except StoryError as e:
         print(f'  S{group}: {e} (event word {story.word(group):#x})')

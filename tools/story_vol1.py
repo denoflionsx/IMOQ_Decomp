@@ -13,7 +13,7 @@ CMD = {
     'warp': 4, 'enter_world': 5, 'enter_dungeon': 6, 'goto_room': 7, 'check_floor': 8, 'log_out': 11,
     'data_drain': 15, 'goto_portal': 16, 'read_mail': 17, 'read_bbs': 18, 'operate': 19, 'talk_to': 20,
     'add_member': 21, 'chaos_gate': 22, 'event_point': 23, 'descend': 24, 'attack': 25, 'change_server': 26,
-    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'read_news': 33, 'goto_glyph': 34, 'open_gimmick': 35, 'save': 1,
+    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'read_news': 33, 'goto_glyph': 34, 'open_gimmick': 35, 'make_room': 36, 'save': 1,
 }
 NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
 MENU_IDLE_IDS = (0xFFFFFFFF, 92)  # no menu, kMenuIdle (menuId reads unsigned)
@@ -27,6 +27,9 @@ PORTALS_IN_EVENT_ROOMS = 8  # goto_portal flag: also walk into rooms that start 
 EVERY_CIRCLE = 16  # goto_portal flag: every magic circle not yet finished, loaded or not
 MENU_DATA_DRAIN = 66  # kMenuDataDrain
 MENU_ITEM_BOX = 32  # kMenuItemBox
+MENU_GET_ITEM = 29  # kMenuGetItem: a pickup's window, or with 40 kinds held, "Exchange with a current item?"
+MENU_REPLACE_ITEM = 30  # kMenuReplaceItem: the exchange's item list and confirmation
+BAG_SLOTS_FOR_A_PICKUP = 4  # empty bag slots make_room leaves before a statue or a treasure box
 CHEST_APPROACH = 2  # open_chest / open_gimmick's result after walking up to it
 GIMMICK_ITEM_IDOL = 0x100000  # base->type of a dungeon's Gott Statue (the action button opens kMenuItemIdol)
 MENU_GATE_HACK = 62  # kMenuGtHack
@@ -46,12 +49,14 @@ TOPPAGE_MENU = 2
 TOPPAGE_BACK = 2  # top page cursor rows: 0 log in, 1 BBS, 2 back
 GATE_OUT_TO_TOPPAGE = 1  # log_out's arg for the personal menu's Gate Out
 PAD_UP = 0x1000
+PAD_DOWN = 0x4000
 
 # Character IDs, target types and operations (docs/walkthrough_vol1.md)
 KITE, MIA, ORCA, PIROS, ELK, BLACKROSE, MISTRAL = 0, 1, 2, 8, 10, 15, 16
 TARGET_PC, TARGET_GATE = 2, 13
 GATE = 16  # the Chaos Gate's target code
 MAC_ANU, DUN_LOIREAG = 0, 1  # towns (servers)
+LAST_TOWN = 0x8426  # ccSaveData::lastTown
 TARGET_ITEM_SHOP = 8  # shop targets are types 8-12 (codes 0-4)
 OP_TOPPAGE_LOGIN, OP_TOPPAGE_BBS, OP_GATE_OUT = 6, 7, 14
 
@@ -80,6 +85,24 @@ class Story:
     def word(self, group):
         base = self.r32(self.save_data) + EVENT_FLAGS + 8 * group
         return self.r32(base) | self.r32(base + 4) << 32
+
+    def last_town(self):
+        """The town (server) logging in lands in: ccSaveData::lastTown, a byte."""
+        word = self.r32(self.r32(self.save_data) + (LAST_TOWN & ~3))
+        return word >> 8 * (LAST_TOWN & 3) & 0xFF
+
+    def return_to_town(self, town):
+        """Make `town` the one logging in lands in again (after a sidequest elsewhere): log in, change
+        server, and back to the desktop."""
+        if self.last_town() == town:
+            return
+        self.to_desktop()
+        self.log_in()
+        self.player_ready()
+        serial = self.hook['sceneSerial']
+        if self.cmd('change_server', town) == 1:
+            self.until(f'server {town}', lambda: self.hook['sceneSerial'] != serial and self.hook['scene'] == SCENE_WORLD)
+        self.end_at_desktop()
 
     def done(self, group):
         return bool(self.word(group) & (COMPLETE | FINISHED))
@@ -172,6 +195,18 @@ class Story:
                 print(f'  closed menu {menu}')
                 return True
             return False
+        if menu in (MENU_GET_ITEM, MENU_REPLACE_ITEM):  # open over a statue even while the player counts as ready
+            # A pickup's window. With 40 kinds held it asks to exchange, taking only OK (GetItemMenu
+            # case 21): Cancel, then OK, leaves a battle drop, as a player keeping their bag would
+            # (statues and treasure boxes get room first: make_room). In the plain window Down does
+            # nothing and OK closes it. Not tap(): until() calls back in here
+            for button in (PAD_DOWN, self.hook['padOk']):
+                self.hook['padTap'] = button
+                self.wait('', lambda: self.hook['padTap'] == 0, 10, self.hook)
+                self.settle(8)
+            if self.hook['menuId'] not in (MENU_GET_ITEM, MENU_REPLACE_ITEM):
+                print('  closed an item window')
+            return True
         if menu not in TUTORIAL_MENUS or self.cmd('finish_tutorial_menu') != 1:
             return False
         if not self.wait('', lambda: self.hook['menuId'] != menu, 30, self.hook):
@@ -306,15 +341,22 @@ class Story:
         """Open the nearest treasure box in this room (the action button's item box menu) and wait for
         the menu to close."""
         self.player_ready()
+        self.make_room()
         self.until('a treasure box', lambda: self.cmd('open_chest') == 1, 30)  # 2: walked up to it first
         self.wait('', lambda: self.hook['menuId'] == MENU_ITEM_BOX, 10, self.hook)
         self.tutorial_menus(lambda: self.hook['menuId'] != MENU_ITEM_BOX and self.hook['playerReady'] == 1,
                             'the treasure box', confirm_when_locked=True)
 
+    def make_room(self):
+        """Before a statue or a treasure box: throw bag items away (consumables first) so what it holds
+        fits, as a player with 40 kinds would in the item menu."""
+        self.cmd('make_room', BAG_SLOTS_FOR_A_PICKUP)
+
     def open_statue(self):
         """Take the items from the room's Gott Statue (an item idol: the action button opens its menu,
         one window per item, OK through each)."""
         self.player_ready()
+        self.make_room()
         self.until('a statue', lambda: self.cmd('open_gimmick', GIMMICK_ITEM_IDOL) == 1, 30)  # 2: walked up first
         self.statue_menu()
 
@@ -330,6 +372,7 @@ class Story:
         then clear the floor (its portals count too) and step back onto the point."""
         if self.play_scene(done, desc, timeout=timeout):
             return True
+        self.make_room()
         statue = self.cmd('open_gimmick', GIMMICK_ITEM_IDOL)
         if statue in (1, CHEST_APPROACH):
             if statue == 1:
@@ -1021,6 +1064,9 @@ def run(story, first, last, scenarios=SCENARIOS, no_scenario=NO_SCENARIO, volume
             return 1
         if SCENARIO_DONE.get(group, lambda s: s.done(group))(story):
             print(f'  G{group}: already complete')
+            # Its sidequests still open after it (G201 completes inside G200)
+            if after_group and after_group(story, group):
+                return 1
             continue
         start = time.time()
         try:
