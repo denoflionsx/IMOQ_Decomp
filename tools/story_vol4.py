@@ -10,7 +10,7 @@ import story_vol2
 import story_vol3
 from story_vol1 import BLACKROSE, ORCA, PIROS
 from story_vol2 import TARGET_NPC, answer_clear_prompt, answer_final_prompt, dungeon_points
-from story_vol3 import BALMUNG, FORT_OUPH, MAC_ANU, back_in_town, to_town
+from story_vol3 import BALMUNG, FORT_OUPH, MAC_ANU, to_town
 
 LIA_FAIL = 4  # the Ω server's town
 
@@ -279,10 +279,10 @@ SCENARIOS = {300: g300, 301: g301, 302: g302, 303: g303, 304: g304, 305: g305, 3
 NO_SCENARIO = tuple(range(220, 300)) + (314,)
 
 
-def run(story, first, last):
+def run(story, first, last, after_group=None):
     """All four volumes' scenarios, in group order (each volume's last group runs into the next
     volume's prompt group; Vol. 4's G313 answers the final prompt itself)."""
     scenarios = {**story_vol1.SCENARIOS, **story_vol2.SCENARIOS, **story_vol3.SCENARIOS, **SCENARIOS}
     no_scenario = (set(story_vol1.NO_SCENARIO) | set(story_vol2.NO_SCENARIO) | set(story_vol3.NO_SCENARIO)
                    | set(NO_SCENARIO))
-    return story_vol1.run(story, first, last, scenarios, no_scenario, story_vol3.VOLUME_ENDS)
+    return story_vol1.run(story, first, last, scenarios, no_scenario, story_vol3.VOLUME_ENDS, after_group)

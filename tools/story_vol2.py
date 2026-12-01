@@ -198,7 +198,7 @@ def dungeon_points(s, points, group, desc):
         s.play_scene(lambda: False, f'point {point}')
     s.leave_floor()
     s.goto_point(points[-1])
-    s.play_scene(lambda: s.done(group), desc, timeout=600)
+    s.finish_at_point(points[-1], lambda: s.done(group), desc)
 
 
 def g109(s):

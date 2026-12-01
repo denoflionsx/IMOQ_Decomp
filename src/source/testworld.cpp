@@ -476,11 +476,31 @@ int AddMember(int id)
 // is refused, 3 while not free.
 constexpr int kChestApproach = 2;
 
-int OpenChest()
+// The menu the action button opens on a gimmick of each type (gamectrl.cpp's action button)
+int GimmickMenu(int type)
 {
-    constexpr int kItemBoxType = 0x4000; // base->type: an item box (gamectrl's action button)
+    switch (type) {
+    case 0x4000:
+        return kMenuItemBox;
+    case 0x10000:
+        return kMenuItemObj;
+    case 0x40000:
+        return kMenuSymbol;
+    case 0x100000:
+        return kMenuItemIdol;
+    case 0x200000:
+        return kMenuTimeIdol;
+    default:
+        return -1;
+    }
+}
+
+int OpenGimmick(int type)
+{
+    // The action button on the nearest unused gimmick of this type (an item box, a dungeon's statue)
     constexpr float kBeside = 150.0f;
-    if (game->GetStatus() != 5 || !g_entCtrl) {
+    const int menu = GimmickMenu(type);
+    if (game->GetStatus() != 5 || !g_entCtrl || menu < 0) {
         return 0;
     }
     if (!PlayerFree()) {
@@ -490,7 +510,7 @@ int OpenChest()
     float bestDist = 0.0f;
     ccEntryObj* obj = g_entCtrl->gimHead;
     for (int i = 0; i < g_entCtrl->gimNum && obj; i++, obj = obj->next) {
-        if (!obj->objFlag || !(obj->base->type & kItemBoxType) || static_cast<const ccGimmick*>(obj)->actNum >= 2) {
+        if (!obj->objFlag || !(obj->base->type & type) || static_cast<const ccGimmick*>(obj)->actNum >= 2) {
             continue;
         }
         const float dist = DistanceSq(obj->pos);
@@ -503,7 +523,7 @@ int OpenChest()
         return 0;
     }
     if (!ccCheckTarget(best)) {
-        // A box becomes a target once the player has been near it: walk up first (result 2)
+        // A gimmick becomes a target once the player has been near it: walk up first (result 2)
         sceVu0FVECTOR beside;
         sceVu0CopyVector(beside, best->pos);
         beside[0] += kBeside;
@@ -515,10 +535,16 @@ int OpenChest()
     }
     cmndTarget = best;
     cmndTargetFix = 1; // held, or the nearest target (a party member beside Kite) replaces it
-    ccMenu->openReqNum = kMenuOpenNoWindow | kMenuItemBox;
+    ccMenu->openReqNum = kMenuOpenNoWindow | menu;
     ccMenu->mode = 1;
     ccMenu->firstTime = 1;
     return kResultOk;
+}
+
+int OpenChest()
+{
+    constexpr int kItemBoxType = 0x4000; // base->type: an item box
+    return OpenGimmick(kItemBoxType);
 }
 
 // The party menu's dismiss: member id leaves the party
@@ -848,6 +874,8 @@ int RunWorldCommand(imoq::TestCommand command, int arg)
         return FinishTutorialMenu();
     case imoq::TestCommand::OpenChest:
         return OpenChest();
+    case imoq::TestCommand::OpenGimmick:
+        return OpenGimmick(arg);
     case imoq::TestCommand::RemoveMember:
         return RemoveMember(arg);
     case imoq::TestCommand::FillGateHack:

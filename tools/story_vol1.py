@@ -13,7 +13,7 @@ CMD = {
     'warp': 4, 'enter_world': 5, 'enter_dungeon': 6, 'goto_room': 7, 'check_floor': 8, 'log_out': 11,
     'data_drain': 15, 'goto_portal': 16, 'read_mail': 17, 'read_bbs': 18, 'operate': 19, 'talk_to': 20,
     'add_member': 21, 'chaos_gate': 22, 'event_point': 23, 'descend': 24, 'attack': 25, 'change_server': 26,
-    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'read_news': 33, 'goto_glyph': 34, 'save': 1,
+    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'read_news': 33, 'goto_glyph': 34, 'open_gimmick': 35, 'save': 1,
 }
 NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
 MENU_IDLE_IDS = (0xFFFFFFFF, 92)  # no menu, kMenuIdle (menuId reads unsigned)
@@ -25,6 +25,8 @@ PORTAL_BUSY = 3  # goto_portal's result while a message or menu is up
 ALL_PORTALS, SCENE_PORTALS = 1, 2  # goto_portal's arg (0: the area's own; a scene's portal waits for its story)
 MENU_DATA_DRAIN = 66  # kMenuDataDrain
 MENU_ITEM_BOX = 32  # kMenuItemBox
+CHEST_APPROACH = 2  # open_chest / open_gimmick's result after walking up to it
+GIMMICK_ITEM_IDOL = 0x100000  # base->type of a dungeon's Gott Statue (the action button opens kMenuItemIdol)
 MENU_GATE_HACK = 62  # kMenuGtHack
 STRAY_MENUS = (21, 22)  # kMenuSpc, kMenuPc: talking to a party member, opened by a stray confirm tap
 GATE_HACK_MENU = 2  # chaos_gate's result when the words open the gate hack menu
@@ -69,6 +71,8 @@ class Story:
         self.slack = STREAM_SLACK if ctx.get('play_streams') else 0
         self.save_data = ctx['save_data']
         self.floor = 0
+        # Debugging (--stop-after-gate): stop once a Chaos Gate transfer lands, to look around there
+        self.stop_after_gate = ctx.get('stop_after_gate', False)
 
     # -- state
     def word(self, group):
@@ -305,6 +309,37 @@ class Story:
         self.tutorial_menus(lambda: self.hook['menuId'] != MENU_ITEM_BOX and self.hook['playerReady'] == 1,
                             'the treasure box', confirm_when_locked=True)
 
+    def open_statue(self):
+        """Take the items from the room's Gott Statue (an item idol: the action button opens its menu,
+        one window per item, OK through each)."""
+        self.player_ready()
+        self.until('a statue', lambda: self.cmd('open_gimmick', GIMMICK_ITEM_IDOL) == 1, 30)  # 2: walked up first
+        self.statue_menu()
+
+    def statue_menu(self):
+        """The statue's menu has been asked for: OK through its item windows until it closes."""
+        self.wait('', lambda: self.hook['menuId'] not in MENU_IDLE_IDS, 10, self.hook)
+        self.tutorial_menus(lambda: self.hook['menuId'] in MENU_IDLE_IDS and self.hook['playerReady'] == 1,
+                            'the statue', confirm_when_locked=True)
+
+    def finish_at_point(self, point, done, desc, timeout=600):
+        """At a dungeon event point whose step waits for "no active objects": play its scene until
+        done(); if it does not come, take the room's statue item (an untaken one counts as active),
+        then clear the floor (its portals count too) and step back onto the point."""
+        if self.play_scene(done, desc, timeout=timeout):
+            return True
+        statue = self.cmd('open_gimmick', GIMMICK_ITEM_IDOL)
+        if statue in (1, CHEST_APPROACH):
+            if statue == 1:
+                self.statue_menu()  # the check itself opened it
+            else:
+                self.open_statue()
+            if self.play_scene(done, desc, timeout=timeout):
+                return True
+        self.leave_floor()
+        self.goto_point(point)
+        return self.play_scene(done, desc, timeout=timeout)
+
     def hack_gate(self, words):
         """A protected area: the words open the gate hack menu; fill the gauge with the cores it needs
         (as the D-pad does), Execute, and OK through any lines until the party transfers."""
@@ -352,6 +387,8 @@ class Story:
         else:
             raise StoryError(f'gate {words} refused ({result})')
         self.floor = 0
+        if self.stop_after_gate:
+            raise StoryError(f'stopped after the gate {words} (--stop-after-gate)')
 
     def enter_dungeon(self, timeout=180):
         """Enter the field's dungeon. Story scenes in the field may open tutorial menus first, and a
@@ -961,7 +998,10 @@ NO_SCENARIO = (5, 6, 7, 8, 9, 31)
 LAST_GROUP = 30
 
 
-def run(story, first, last, scenarios=SCENARIOS, no_scenario=NO_SCENARIO, volume_ends=None):
+def run(story, first, last, scenarios=SCENARIOS, no_scenario=NO_SCENARIO, volume_ends=None, after_group=None):
+    """Play main groups first..last in order, each ending on the desktop with a save. after_group
+    (story, group), when given, runs once each group is saved (the sidequests that open there);
+    it returns non-zero to stop the run."""
     volume_ends = volume_ends or {LAST_GROUP: 'Vol. 1 cleared: the game asks to save the clear data (G100 answers it)'}
     for group in range(first, last + 1):
         scenario = scenarios.get(group)
@@ -991,5 +1031,7 @@ def run(story, first, last, scenarios=SCENARIOS, no_scenario=NO_SCENARIO, volume
             story.save(group)
         except StoryError as e:
             print(f'  G{group}: {e}')
+            return 1
+        if after_group and after_group(story, group):
             return 1
     return 0

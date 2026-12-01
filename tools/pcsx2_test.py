@@ -22,6 +22,7 @@ resolves symbols and launches the emulator, then re-runs this file with Windows 
 PINE part ("--pine" mode).
 """
 import argparse
+import json
 import os
 import shutil
 import socket
@@ -211,14 +212,32 @@ def wait_for_card_flush(folder, quiet=5, limit=90):
     return False
 
 
+def side_groups(text):
+    return [int(g) for g in text.split(',') if g.strip()]
+
+
 def story_save_path(group):
     # Vol. 2 main events are groups 100-116, Vol. 3's 200-219, Vol. 4's 300-317
     volume = 1 + min(group // 100, 3)
     return STORY_SAVES / (f'vol{volume}_g{group}.psu' if group >= 100 else f'vol1_g{group:02d}.psu')
 
 
-def keep_story_save(group, card):
-    """Copy the test save directory, just written after `group`, off the card as that group's save."""
+def save_contents_path(group):
+    return story_save_path(group).with_suffix('.json')
+
+
+def save_contents(group):
+    """What a kept save holds: {'main': the last main group, 'side': the sidequests done}, or None
+    for a save kept before contents were recorded."""
+    try:
+        return json.loads(save_contents_path(group).read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def keep_story_save(group, card, contents):
+    """Copy the test save directory, just written after `group`, off the card as that group's save,
+    with a note of what it holds (`contents`, see save_contents)."""
     if not wait_for_card_flush(card.parent):
         return False
     STORY_SAVES.mkdir(parents=True, exist_ok=True)
@@ -227,14 +246,35 @@ def keep_story_save(group, card):
     if out.returncode != 0:
         print(f'  could not export the G{group} save: {out.stderr.strip()}')
         return False
+    save_contents_path(group).write_text(json.dumps(contents))
     print(f'  kept the G{group} save as {story_save_path(group)}', flush=True)
     return True
 
 
-def restore_story_save(first, card):
-    """Put the latest kept save from before group `first` into the card's test save directory.
-    Returns its group, or None when there is none."""
-    saved = [g for g in range(first - 1, 0, -1) if story_save_path(g).exists()]
+def side_resume_point(groups, start):
+    """The furthest sidequest in `groups` whose kept save already holds it and every one before it
+    in the list, on top of at least main group `start`; returns its index, or -1 for none."""
+    for i in range(len(groups) - 1, -1, -1):
+        contents = save_contents(groups[i])
+        if (contents and story_save_path(groups[i]).exists() and contents['main'] >= start
+                and set(groups[:i + 1]) <= set(contents['side'])):
+            return i
+    return -1
+
+
+def is_side_group(group):
+    # Each volume's sub events (sidequests) are groups 50-99 of its hundred
+    return group % 100 >= 50
+
+
+def restore_story_save(first, card, exact=False):
+    """Put the latest kept main-story save from before group `first` (with exact, the save of group
+    `first` itself) into the card's test save directory. Returns its group, or None when there is
+    none. Sidequest saves are never picked for a main-story resume."""
+    if exact:
+        saved = [first] if story_save_path(first).exists() else []
+    else:
+        saved = [g for g in range(first - 1, 0, -1) if not is_side_group(g) and story_save_path(g).exists()]
     if not saved:
         return None
     out = subprocess.run([str(MYMC), str(card), 'delete', TEST_SAVE_DIR], capture_output=True, text=True)
@@ -303,17 +343,41 @@ def linux_main(args):
     if probe.returncode == 0:
         raise SystemExit(f'Another emulator is already serving PINE on port {PINE_PORT}; close it before running tests')
     card = None
+    contents = {'main': 0, 'side': []}  # what the next kept save holds (a new game: nothing yet)
     if args.test == 'story':
         folder = memcard_dir()
         if not folder:
             raise SystemExit('memory card folder unknown; set PCSX2_MEMCARDS')
         card = folder / f'Mcd00{args.port}.ps2'
-        if args.resume:
+        if args.side:
+            # Sidequests start from the save of the main group they first open after, or pick up
+            # from the save of the last one in the list already done (a failed run's progress)
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import story_side
+            groups = side_groups(args.side)
+            start = story_side.start_group(groups)
+            # A run stopped early (--stop-after-gate) is for watching its last sidequest: replay it
+            done = side_resume_point(groups[:-1] if args.stop_after_gate else groups, start)
+            if done >= 0:
+                restore_story_save(groups[done], card, exact=True)
+                contents = save_contents(groups[done])
+                print(f'  picking up the sidequests after S{groups[done]} (its save holds {contents["side"]})')
+                args.side = ','.join(map(str, groups[done + 1:]))
+                if not args.side:
+                    raise SystemExit('every sidequest in the list is already in a kept save')
+            else:
+                if restore_story_save(start, card, exact=True) is None:
+                    raise SystemExit(f'no kept G{start} save in {STORY_SAVES} to start the sidequests from')
+                contents = {'main': start, 'side': []}
+                print(f'  starting the sidequests from the G{start} save')
+            args.load = '4:1'
+        elif args.resume:
             group = restore_story_save(args.first, card)
             if group is None:
                 raise SystemExit(f'no kept save from before G{args.first} in {STORY_SAVES}')
+            contents = save_contents(group) or {'main': group, 'side': []}
             print(f'  resuming from the G{group} save')
-            args.first, args.load = group + 1, f'4:1'
+            args.first, args.load = group + 1, '4:1'
     LOG.unlink(missing_ok=True)
     log_args = ['-logfile', winpath(LOG)] if args.log else []
     pid = launch(exe, ['-batch', '-fastboot', '-nofullscreen'] + log_args + ['--', winpath(ISO)])
@@ -324,11 +388,19 @@ def linux_main(args):
     cmd += (['--play-streams'] if args.play_streams else []) + (['--voice', args.voice] if args.voice else []) + ['--port', str(args.port)]
     cmd += ['--save-data', hex(syms['saveData']), '--from', str(args.first), '--to', str(args.last)]
     cmd += ['--jump'] if args.jump else []
+    cmd += ['--side', args.side] if args.side else []
+    cmd += ['--with-side'] if args.with_side else []
+    cmd += ['--stop-after-gate'] if args.stop_after_gate else []
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, text=True)
     rc_save = 0
     for line in proc.stdout:
         if line.startswith('SAVED '):
-            if not keep_story_save(int(line.split()[1]), card):
+            group = int(line.split()[1])
+            if is_side_group(group):
+                contents['side'] = sorted(set(contents['side']) | {group})
+            else:
+                contents['main'] = group
+            if not keep_story_save(group, card, contents):
                 rc_save = 1
             continue
         if line.startswith('ALLOC '):
@@ -497,11 +569,18 @@ def pine_main(args):
         import story_vol1
         import story_vol4
         ctx = {'hook': hook, 'r32': r32, 'w32': w32, 'wait': wait, 'timeout': args.timeout, 'save_data': int(args.save_data, 16),
-               'play_streams': args.play_streams}
+               'play_streams': args.play_streams, 'stop_after_gate': args.stop_after_gate}
         story = story_vol1.Story(ctx)
+        if args.side:
+            import story_side
+            return story_side.run(story, side_groups(args.side))
         if args.jump:
             story.jump_to(args.first)
-        return story_vol4.run(story, args.first, args.last)
+        after_group = None
+        if args.with_side:
+            import story_side
+            after_group = story_side.after_main
+        return story_vol4.run(story, args.first, args.last, after_group)
 
     if args.test == 'bbs':
         pad = int(args.pad, 16)
@@ -687,6 +766,12 @@ def main():
                     help='have PCSX2 write build/pcsx2_test.log and check it for alarms. Off by default: with story '
                          'characters on screen the game writes GS register 0x6E (as retail does; the GS ignores it) and '
                          'PCSX2 logs every write, which slows emulation to a third of full speed')
+    ap.add_argument('--side', help='--test story: comma-separated sidequest (sub event) groups to run, starting from the kept save of '
+                    'the main group they first open after (tools/story_side.py)')
+    ap.add_argument('--stop-after-gate', action='store_true', help='--test story (debugging): stop once a Chaos Gate transfer lands '
+                    'and leave the emulator there; with --side, the last listed sidequest is replayed')
+    ap.add_argument('--with-side', action='store_true', help='--test story: play each sidequest inside the chain, right after the main '
+                    'group it opens after')
     ap.add_argument('--jump', action='store_true', help='--test story: mark the groups before --from complete first (a new game, no save needed)')
     ap.add_argument('--save-data', help=argparse.SUPPRESS)
     ap.add_argument('--shot', metavar='PNG', help='save a screenshot of the screen when the test ends')

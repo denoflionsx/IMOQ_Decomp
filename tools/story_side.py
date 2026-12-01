@@ -1,0 +1,76 @@
+"""Sidequest (sub event) runner for tools/pcsx2_test.py --test story: --side G[,G...] runs chosen
+sidequests from a kept main-story save; --with-side plays each one inside the main chain, right after
+the main group it opens after.
+
+Each volume's sidequests live in tools/side_volN.py as SIDEQUESTS = {group: (after_main_group,
+scenario)}: the scenario plays the sub event from a desktop where the main story has reached
+`after_main_group`, and must leave the group complete. Like the main story, each starts and ends on
+the desktop and is saved after (volN_gNNN.psu: sub event groups never clash with main ones).
+
+The event thread checks every volume's sub events in every volume (evmng.cpp ccThEvent), so a
+sidequest stays open past its own volume unless its script checks the volume, and later ones may
+need earlier volumes' sidequests complete. Main-story saves hold no sidequest progress: a --side run
+must include every sidequest the chosen ones depend on.
+"""
+import importlib
+import time
+
+from story_vol1 import StoryError
+
+VOLUMES = (1, 2, 3, 4)
+
+
+def sidequests():
+    """Every volume's SIDEQUESTS merged; volumes without a side module yet are skipped."""
+    table = {}
+    for volume in VOLUMES:
+        try:
+            module = importlib.import_module(f'side_vol{volume}')
+        except ModuleNotFoundError:
+            continue
+        table.update(module.SIDEQUESTS)
+    return table
+
+
+def start_group(groups):
+    """The main group whose save a run of these sidequests starts from: the latest any of them needs."""
+    table = sidequests()
+    missing = [g for g in groups if g not in table]
+    if missing:
+        raise SystemExit(f'no sidequest scenario for groups {missing}')
+    return max(table[g][0] for g in groups)
+
+
+def play(story, group, scenario):
+    """One sidequest, from the desktop back to it, then saved. Returns non-zero on failure."""
+    if story.done(group):
+        print(f'  S{group}: already complete')
+        return 0
+    start = time.time()
+    try:
+        scenario(story)
+        story.until(f'S{group} complete', lambda: story.done(group), 120)
+        story.end_at_desktop()
+        story.save(group)
+    except StoryError as e:
+        print(f'  S{group}: {e} (event word {story.word(group):#x})')
+        return 1
+    print(f'  S{group}: complete in {time.time() - start:.1f}s')
+    return 0
+
+
+def run(story, groups):
+    table = sidequests()
+    for group in groups:
+        if play(story, group, table[group][1]):
+            return 1
+    return 0
+
+
+def after_main(story, main_group):
+    """For the main chain (--with-side): play every sidequest that opens after main_group, in group
+    order."""
+    for group, (after, scenario) in sorted(sidequests().items()):
+        if after == main_group and play(story, group, scenario):
+            return 1
+    return 0
