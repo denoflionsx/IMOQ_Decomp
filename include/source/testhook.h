@@ -33,7 +33,8 @@ enum class TestCommand : int {
     // Beside the nearest unopened magic portal. In a dungeon, this floor's in the order the rooms
     // connect, rooms that start an event last; result 2 when it walked one room toward the next
     // portal; 3 while a message or menu is up. Arg 0: the area's own portals, 1: any, 2: only those a
-    // scene brought. 0: none left.
+    // scene brought; | 8: also into rooms that start an event; | 16: every magic circle not yet
+    // finished, its room loaded or not (both for a quest that needs every portal). 0: none left.
     GotoPortal = 16,
     // Story actions for a scenario runner. Each does what the game's own menu does for the player
     // (mail viewer, BBS, top page, Member Address, Chaos Gate), with the same preconditions.
