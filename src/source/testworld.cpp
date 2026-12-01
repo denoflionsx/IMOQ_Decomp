@@ -4,6 +4,7 @@
 // these commands through it and refuses them when The World is not loaded.
 #include "source/testhook.h"
 #include <algorithm>
+#include <span>
 
 #include "math.h"
 #include "source/ccSaveData.h"
@@ -23,6 +24,8 @@
 #include "source/player.h"
 #include "source/mother.h"
 #include "source/world_man.h"
+#include "source/shoplist.h"
+#include "source/sdmng.h"
 
 namespace {
 
@@ -630,6 +633,90 @@ int OpenChest()
     return OpenGimmick(kItemBoxType);
 }
 
+// The action button on a character target (type << 16 | code, as TalkTo): when no event takes it,
+// the menu the player's action button opens (gamectrl.cpp): a party member's (Talk, Trade, Present)
+// or a shop's (Talk, Buy, Sell)
+int ActionButton(int type, int code)
+{
+    if (game->GetStatus() != 5 || !plw.pw || !ccMenu) {
+        return 0;
+    }
+    if (!PlayerFree()) {
+        return kPortalBusy;
+    }
+    ccChar* target = ccCheckTargetTypeId(1 << type, code);
+    if (!target || !eventMng->CheckOperate(9, 0)) {
+        return 0;
+    }
+    const int kind = target->GetBaseParam()->type;
+    int menu;
+    int mode = 1;
+    if (kind & 0x6) {
+        menu = kMenuSpc;
+        mode = game->area == 0 ? 1 : 0;
+    }
+    else if (kind & 0x8) {
+        menu = kMenuPc;
+    }
+    else if (kind & 0x10) {
+        menu = kMenuNpc;
+    }
+    else if (kind & 0xD00) {
+        menu = kMenuVender;
+    }
+    else {
+        return 0;
+    }
+    cmndTarget = target;
+    cmndTargetFix = 1;
+    ccMenu->openReqNum = menu;
+    ccMenu->mode = mode;
+    ccMenu->firstTime = 1;
+    return kResultOk;
+}
+
+// Whether some town's shop sells this item (category << 16 | id): one the player can buy back
+bool SoldInAShop(int code)
+{
+    for (int* const* lists : { itemShopItemList, equipShopItemList, magicShopItemList }) {
+        for (int server = 0; server < imoq::kServerCount; server++) {
+            const int* stock = lists[server];
+            for (int i = 0; i < ShopStockSlots && stock[i] >= 0; i++) {
+                if (stock[i] == code) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+// Frees bag slots until `slots` are empty, as the player throws items away in the item menu before
+// an area, a statue or a treasure box. Only items a shop sells go (the cheapest first): rare drops,
+// quest rewards and statue items stay, so later quests and gifts still have them. Key items have
+// no bag slot. Returns the empty slots there are afterwards.
+int MakeRoom(int slots)
+{
+    const std::span<ccItemList> bag(saveData->GetItemList(0), imoq::kSpcInventoryMax);
+    const auto empty = [&] {
+        return static_cast<int>(std::count_if(bag.begin(), bag.end(), [](const ccItemList& it) { return it.id < 0 && it.category < 0; }));
+    };
+    while (empty() < slots) {
+        ccItemList* cheapest = nullptr;
+        for (ccItemList& it : bag) {
+            if (it.id >= 0 && SoldInAShop(it.category << 16 | it.id)
+                && (!cheapest || ccGetItemPrice(it.category, it.id) < ccGetItemPrice(cheapest->category, cheapest->id))) {
+                cheapest = &it;
+            }
+        }
+        if (!cheapest) {
+            break;
+        }
+        saveData->DelItem(0, cheapest->category, cheapest->id, cheapest->num);
+    }
+    return empty();
+}
+
 // The party menu's dismiss: member id leaves the party
 int RemoveMember(int id)
 {
@@ -725,6 +812,17 @@ int StepTowardRoom(DUNGEON* dungeon, int target)
 // WORLD_MAN::GetFieldType of an area built as a dungeon: dungeon 0 stands in for the field
 constexpr int kDungeonField = 4;
 
+// As the stairs do (DUNGEON::GotoNextRoom): hide the minimap through the floor change, and have its
+// next draw repaint the whole texture for the new floor (BlitMiniMap(true)). Without it the old
+// floor's pixels stay, and each floor's map is drawn over the last.
+void ResetMiniMap(DUNGEON* dungeon)
+{
+    dungeon->mapHideFlag = 1;
+    if (ccMenu) {
+        SetMapStatus(3, ccMenu);
+    }
+}
+
 int Descend()
 {
     if (!PlayerFree()) {
@@ -754,6 +852,7 @@ int Descend()
     sceVu0CopyVector(worldman->position, dungeon->startpos[level + 1][0]);
     dungeon->SetRoom(level + 1, dungeon->UpRoom[level + 1]);
     dungeon->level++;
+    ResetMiniMap(dungeon);
     game->ChangeScene(2, -2, -2, -2, dungeon->level, 0);
     return kResultOk;
 }
@@ -787,6 +886,7 @@ int Ascend()
     sceVu0CopyVector(worldman->position, dungeon->startpos[level - 1][1]);
     dungeon->SetRoom(level - 1, dungeon->DownRoom[level - 1]);
     dungeon->level--;
+    ResetMiniMap(dungeon);
     game->ChangeScene(2, -2, -2, -2, dungeon->level, dungeon->GetDownRoom());
     return kResultOk;
 }
@@ -938,6 +1038,10 @@ int RunWorldCommand(imoq::TestCommand command, int arg)
         return kResultOk;
     case imoq::TestCommand::TalkTo:
         return TalkTo(arg >> 16, arg & 0xFFFF);
+    case imoq::TestCommand::ActionButton:
+        return ActionButton(arg >> 16, arg & 0xFFFF);
+    case imoq::TestCommand::MakeRoom:
+        return MakeRoom(arg);
     case imoq::TestCommand::AddMember:
         return AddMember(arg);
     case imoq::TestCommand::ChaosGate:
