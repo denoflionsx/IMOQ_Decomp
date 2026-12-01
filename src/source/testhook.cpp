@@ -2,6 +2,8 @@
 #include "imoq/text.h"
 
 #include "string.h"
+#include <algorithm>
+#include <span>
 #include "source/ccSaveData.h"
 #include "source/event.h"
 #include "source/mcard.h"
@@ -335,6 +337,29 @@ int ReadBbs(int thread, int post)
     ccSetBbsState(saveData, thread, post, 3);
     return kResultOk;
 }
+// Frees bag slots until `slots` are empty, as the player throws items away in the item menu before
+// a statue or a treasure box: consumables first, then equipment, each in the bag's display order.
+// Key items have no bag slot. Returns the empty slots there are afterwards.
+int MakeRoom(int slots)
+{
+    constexpr int discardOrder[] = { 10, 13, 11, 12, 14, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+    const std::span<ccItemList> bag(saveData->GetItemList(0), imoq::kSpcInventoryMax);
+    const auto empty = [&] {
+        return std::count_if(bag.begin(), bag.end(), [](const ccItemList& it) { return it.id < 0 && it.category < 0; });
+    };
+    for (const int category : discardOrder) {
+        for (const ccItemList& it : bag) {
+            if (empty() >= slots) {
+                return empty();
+            }
+            if (it.category == category && it.id >= 0) {
+                saveData->DelItem(0, it.category, it.id, it.num);
+            }
+        }
+    }
+    return empty();
+}
+
 int EventPoint(int num)
 {
     for (int i = 0; i < std::ssize(eventMng->evPoint); i++) {
@@ -366,6 +391,8 @@ int RunCommand(imoq::TestCommand command, int arg)
         game->ChangeRequest(5, 8);
         game->ChangeArea(0, saveData->lastTown);
         return kResultOk;
+    case imoq::TestCommand::MakeRoom:
+        return MakeRoom(arg);
     case imoq::TestCommand::GiveItem:
         saveData->AddItem(0, arg >> 16, arg & 0xFFFF, 1);
         return kResultOk;
