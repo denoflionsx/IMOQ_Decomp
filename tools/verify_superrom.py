@@ -32,6 +32,14 @@ from typing import Dict, List, Tuple
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 ISO_PATH = BUILD / "IMOQ.iso"
+
+
+def catalog(name: str) -> Path:
+    """The DATA/STREAM catalog the ELF was built with: repack's copy, else the checked-in one."""
+    built = BUILD / "include/source" / name
+    return built if built.is_file() else ROOT / "include/source" / name
+
+
 SECTOR_SIZE = 2048
 LZ4_MAGIC = b"\x04\x22\x4d\x18"
 MAX_STREAM_KBPS = 880  # retail peak cutscene data rate (~864 KB/s of playback) plus margin
@@ -326,8 +334,8 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
 
     with ISO_PATH.open("rb") as f:
         # 1. DATA.BIN all 1,072 entries across 19 categories
-        dt_src = (ROOT / "include/source/datatbl_files.inc").read_text(encoding="utf-8")
-        dt_ofs_src = (ROOT / "include/source/datatbl_offsets.inc").read_text(encoding="utf-8")
+        dt_src = catalog("datatbl_files.inc").read_text(encoding="utf-8")
+        dt_ofs_src = catalog("datatbl_offsets.inc").read_text(encoding="utf-8")
         cat_offsets = [int(x, 0) for x in re.findall(r"0x[0-9A-Fa-f]+", dt_ofs_src)]
         cat_blocks = re.findall(r"FILEDATA\s+(\w+)\s*\[\d+\]\s*=\s*\{(.*?)\n\};", dt_src, re.S)
         data_ext = iso_files["DATA/DATA.BIN"]
@@ -361,7 +369,7 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
         r.check(key_ccs_ok == key_ccs, f"All 8 Vol 1-4 title/credits CCS archives LZ4-decompressed with valid 0xCCCC0001 magic ({len(key_ccs_ok)}/8)")
 
         # 2. Cutscene stream tables: retail banks 0-5 + Japanese Vol 1/2 banks 6-7 + str7000 Gate Hacking tables
-        st_inc = (ROOT / "include/source/strtbl_files.inc").read_text(encoding="utf-8")
+        st_inc = catalog("strtbl_files.inc").read_text(encoding="utf-8")
         st_cpp = (ROOT / "src/source/strtbl.cpp").read_text(encoding="utf-8")
         sd_pat = re.compile(r"^(?:static\s+)?STREAMDATA\s+(\w+)\s*\[[^\]]*\]\s*=\s*\{(.*?)\n\};", re.M | re.S)
         row_pat = re.compile(

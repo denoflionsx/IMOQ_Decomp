@@ -9,8 +9,9 @@ Repack DATA.BIN and build the Japanese cutscene banks for the .hack//IMOQ 4-in-1
      upgraded to the 16-byte voice=0 format), gzipped like retail. The English and native
      dual-audio banks ship as the retail files, so every cutscene streams at its retail
      data rate (real hardware reading over USB cannot sustain more).
-  3. Regenerate include/source/{datatbl_offsets,datatbl_files,strtbl_files}.inc
-     deterministically from config/retail_tables.json.
+  3. Write the matching catalogs to <build-dir>/include/source/{datatbl_offsets,datatbl_files,
+     strtbl_files}.inc. The bank offsets depend on the host's zlib, so these are build outputs;
+     the copies checked in under include/source serve ELF-only builds without the discs.
 """
 
 from __future__ import annotations
@@ -552,7 +553,7 @@ def main() -> int:
     iso_maps = {k: parse_iso9660_files(p) for k, p in iso_paths.items()}
 
     lib = load_lz4_lib(build_dir)
-    table_dir = root_dir / "include/source"
+    table_dir = build_dir / "include/source"
     table_dir.mkdir(parents=True, exist_ok=True)
     repack_data_bin(manifest, iso_paths["quarantine"], iso_maps["quarantine"], build_dir, lib, args.workers, table_dir)
     repack_stream_bins(manifest, iso_paths, iso_maps, build_dir, args.workers, table_dir)
