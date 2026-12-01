@@ -21,6 +21,11 @@ from pathlib import Path
 
 from story_vol1 import StoryError
 
+
+class SidequestSkipped(StoryError):
+    """A sidequest whose header can never be met by the runner yet (a known gap): reported, not a
+    failure, so a chain runs on."""
+
 VOLUMES = (1, 2, 3, 4)
 
 
@@ -91,6 +96,10 @@ def play(story, group, scenario):
         story.end_at_desktop()
         story.return_to_town(town)
         story.save(group)
+    except SidequestSkipped as e:
+        print(f'  S{group}: SKIPPED: {e}')
+        story.end_at_desktop()
+        return 0
     except StoryError as e:
         print(f'  S{group}: {e} (event word {story.word(group):#x})')
         return 1

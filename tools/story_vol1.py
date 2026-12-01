@@ -13,7 +13,7 @@ CMD = {
     'warp': 4, 'enter_world': 5, 'enter_dungeon': 6, 'goto_room': 7, 'check_floor': 8, 'log_out': 11,
     'data_drain': 15, 'goto_portal': 16, 'read_mail': 17, 'read_bbs': 18, 'operate': 19, 'talk_to': 20,
     'add_member': 21, 'chaos_gate': 22, 'event_point': 23, 'descend': 24, 'attack': 25, 'change_server': 26,
-    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'read_news': 33, 'goto_glyph': 34, 'open_gimmick': 35, 'make_room': 36, 'save': 1,
+    'finish_tutorial_menu': 27, 'ascend': 28, 'goto_marker': 29, 'fill_gate_hack': 30, 'remove_member': 31, 'open_chest': 32, 'read_news': 33, 'goto_glyph': 34, 'open_gimmick': 35, 'make_room': 36, 'action_button': 37, 'save': 1,
 }
 NOT_SAVE_POINT = -24  # Save's result in a field or dungeon
 MENU_IDLE_IDS = (0xFFFFFFFF, 92)  # no menu, kMenuIdle (menuId reads unsigned)
@@ -29,6 +29,7 @@ MENU_DATA_DRAIN = 66  # kMenuDataDrain
 MENU_ITEM_BOX = 32  # kMenuItemBox
 MENU_GET_ITEM = 29  # kMenuGetItem: a pickup's window, or with 40 kinds held, "Exchange with a current item?"
 MENU_REPLACE_ITEM = 30  # kMenuReplaceItem: the exchange's item list and confirmation
+AREA_BAG_SLOTS = 30  # empty bag slots gate() leaves before an area (of 40): drops are picked up, not declined
 BAG_SLOTS_FOR_A_PICKUP = 4  # empty bag slots make_room leaves before a statue or a treasure box
 CHEST_APPROACH = 2  # open_chest / open_gimmick's result after walking up to it
 GIMMICK_ITEM_IDOL = 0x100000  # base->type of a dungeon's Gott Statue (the action button opens kMenuItemIdol)
@@ -366,21 +367,25 @@ class Story:
         self.tutorial_menus(lambda: self.hook['menuId'] in MENU_IDLE_IDS and self.hook['playerReady'] == 1,
                             'the statue', confirm_when_locked=True)
 
+    def take_statue(self):
+        """Empty this room's Gott Statue if it has one (an untaken item counts as an active object);
+        returns whether there was one."""
+        self.make_room()
+        statue = self.cmd('open_gimmick', GIMMICK_ITEM_IDOL)
+        if statue == 1:
+            self.statue_menu()  # the check itself opened it
+        elif statue == CHEST_APPROACH:
+            self.open_statue()
+        return statue in (1, CHEST_APPROACH)
+
     def finish_at_point(self, point, done, desc, timeout=600):
         """At a dungeon event point whose step waits for "no active objects": play its scene until
         done(); if it does not come, take the room's statue item (an untaken one counts as active),
         then clear the floor (its portals count too) and step back onto the point."""
         if self.play_scene(done, desc, timeout=timeout):
             return True
-        self.make_room()
-        statue = self.cmd('open_gimmick', GIMMICK_ITEM_IDOL)
-        if statue in (1, CHEST_APPROACH):
-            if statue == 1:
-                self.statue_menu()  # the check itself opened it
-            else:
-                self.open_statue()
-            if self.play_scene(done, desc, timeout=timeout):
-                return True
+        if self.take_statue() and self.play_scene(done, desc, timeout=timeout):
+            return True
         self.leave_floor()
         self.goto_point(point)
         return self.play_scene(done, desc, timeout=timeout)
@@ -418,11 +423,15 @@ class Story:
         self.player_ready()
         self.until(f'talk to {code}', lambda: self.cmd('talk_to', type_ << 16 | code) == 1, 30)
 
-    def gate(self, words):
+    def gate(self, words, clear_bag=True):
         """Chaos Gate words: the party transfers, or for a protected area the gate hack menu opens
-        and is filled and confirmed (hack_gate)."""
+        and is filled and confirmed (hack_gate). First the bag is cleared to AREA_BAG_SLOTS empty
+        slots, as a player tidies up before a long area: with a full bag every battle drop asks to
+        exchange, and declining takes several windows (clear_bag=False keeps what was just bought)."""
         w0, w1, w2 = words
         self.player_ready()
+        if clear_bag:
+            self.cmd('make_room', AREA_BAG_SLOTS)
         serial = self.hook['sceneSerial']
         result = self.cmd('chaos_gate', w0 | w1 << 10 | w2 << 20)
         if result == GATE_HACK_MENU:
