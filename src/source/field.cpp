@@ -44,18 +44,19 @@ void FIELD::SetCCS(ccStream* p)
 
 float FIELD::GetHeight(int x, int y)
 {
-    // Negative coordinates land one quad short of the far edge (retail behavior)
+    // Negative coordinates land one quad short of the far edge (retail behavior). Retail wrapped
+    // once; a point more than a field's width off the map (drifting snow) wraps the whole way
     if (x >= quads) {
-        x -= quads;
+        x %= quads;
     }
     if (x < 0) {
-        x += quads - 1;
+        x = (x % (quads - 1) + quads - 1) % (quads - 1);
     }
     if (y >= quads) {
-        y -= quads;
+        y %= quads;
     }
     if (y < 0) {
-        y += quads - 1;
+        y = (y % (quads - 1) + quads - 1) % (quads - 1);
     }
 
     return map[x][y];

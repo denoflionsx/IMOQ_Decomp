@@ -1173,8 +1173,15 @@ void bgmBreed()
     if (ccSnd->pgBgmFlag) {
         return;
     }
+    // The sound thread runs on while logging out frees the player and the town
+    if (!plw.pw || !worldman->roottown) {
+        return;
+    }
     if (ccSnd->free[3] == 0) {
         dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant6", 0);
+        if (!dmy) {
+            return;
+        }
         sceVu0CopyVector(ccSnd->freeVec, dmy->pos);
         ccSnd->free[3] = 1;
     }

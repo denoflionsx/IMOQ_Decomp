@@ -1625,10 +1625,11 @@ static int Int2StrFF(char* str, int r, int k)
     return i;
 }
 
-// Fly-font glyph indices; no terminator
-static const char ffstrLEVELDOWN[10] = { '1', '.', '2', '.', '1', ' ', '3', '4', '5', '6' };
-static const char ffstrMISS[4] = { '+', ',', '-', '-' };
-static const char ffstrEXP[3] = { '.', '/', '0' };
+// Fly-font glyph indices, zero-terminated: AddStr and strcat copy up to the zero (retail sized
+// them without one and relied on the next byte)
+static const char ffstrLEVELDOWN[] = { '1', '.', '2', '.', '1', ' ', '3', '4', '5', '6', '\0' };
+static const char ffstrMISS[] = { '+', ',', '-', '-', '\0' };
+static const char ffstrEXP[] = { '.', '/', '0', '\0' };
 
 ccDamUprStr* ccEntryFlyFontNewExp(int col, int exp, float*, ccChar* ch)
 {

@@ -74,7 +74,7 @@ extern ccFont* fontSys;
 void fontSetup();
 void fontOnFlip();
 void fontOffFlip();
-void ccKanjiStrcat(const char* s0, const char* s1, int m);
+void ccKanjiStrcat(char* s0, const char* s1, int m);
 int sjis2dec(char* sj);
 
 extern ccLayer* fontLayer;
