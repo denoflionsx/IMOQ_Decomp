@@ -4128,28 +4128,28 @@ DUNGEON::DUNGEON(int c)
         effccs = ccStream::GetCCSAdrs("field_eff");
         switch (worldman->GetBG()) {
         case 0:
-            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0), i));
-            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0), i));
-            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l0_", 0), i));
-            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m0_", 0), i));
+            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0));
+            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0));
+            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l0_", 0));
+            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m0_", 0));
             break;
         case 1:
-            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0), i));
-            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0), i));
-            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l1_", 0), i));
-            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m1_", 0), i));
+            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0));
+            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0));
+            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l1_", 0));
+            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m1_", 0));
             break;
         case 2:
-            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0), i));
-            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0), i));
-            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l2_", 0), i));
-            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m2_", 0), i));
+            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0));
+            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0));
+            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l2_", 0));
+            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m2_", 0));
             break;
         case 3:
-            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0), i));
-            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0), i));
-            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l3_", 0), i));
-            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m3_", 0), i));
+            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0));
+            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0));
+            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l3_", 0));
+            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m3_", 0));
             break;
         }
 
@@ -4163,32 +4163,32 @@ DUNGEON::DUNGEON(int c)
         effccs = ccStream::GetCCSAdrs("field_eff");
         switch (worldman->GetBG()) {
         case 0:
-            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0), i));
-            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0), i));
-            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l0_", 0), i));
-            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m0_", 0), i));
-            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s0_", 0), i));
+            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0));
+            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0));
+            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l0_", 0));
+            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m0_", 0));
+            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s0_", 0));
             break;
         case 1:
-            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0), i));
-            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0), i));
-            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l1_", 0), i));
-            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m1_", 0), i));
-            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s1_", 0), i));
+            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0));
+            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0));
+            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l1_", 0));
+            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m1_", 0));
+            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s1_", 0));
             break;
         case 2:
-            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0), i));
-            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0), i));
-            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l2_", 0), i));
-            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m2_", 0), i));
-            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s2_", 0), i));
+            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0));
+            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0));
+            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l2_", 0));
+            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m2_", 0));
+            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s2_", 0));
             break;
         case 3:
-            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0), i));
-            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0), i));
-            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l3_", 0), i));
-            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m3_", 0), i));
-            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s3_", 0), i));
+            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0));
+            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0));
+            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l3_", 0));
+            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m3_", 0));
+            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s3_", 0));
             break;
         }
 

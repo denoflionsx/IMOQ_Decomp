@@ -585,6 +585,22 @@ int GimmickMenu(int type)
     }
 }
 
+// The action button on `target`: it becomes the held target first, so events see it; when an
+// event takes the action, the previous target comes back. Returns whether the action was free
+bool PressActionOn(ccChar* target)
+{
+    ccChar* const previous = cmndTarget;
+    const int previousFix = cmndTargetFix;
+    cmndTarget = target;
+    cmndTargetFix = 1;
+    if (eventMng->CheckOperate(9, 0)) {
+        return true;
+    }
+    cmndTarget = previous;
+    cmndTargetFix = previousFix;
+    return false;
+}
+
 int OpenGimmick(int type)
 {
     // The action button on the nearest unused gimmick of this type (an item box, a dungeon's statue)
@@ -616,11 +632,11 @@ int OpenGimmick(int type)
         MoveBeside(best->pos);
         return kChestApproach;
     }
-    if (!eventMng->CheckOperate(9, 0)) {
+    // Target it (held, or the nearest target, a party member beside Kite, replaces it) before the
+    // action button goes to the events: they see the gimmick, not whoever was targeted
+    if (!PressActionOn(best)) {
         return 0;
     }
-    cmndTarget = best;
-    cmndTargetFix = 1; // held, or the nearest target (a party member beside Kite) replaces it
     ccMenu->openReqNum = kMenuOpenNoWindow | menu;
     ccMenu->mode = 1;
     ccMenu->firstTime = 1;
@@ -645,7 +661,7 @@ int ActionButton(int type, int code)
         return kPortalBusy;
     }
     ccChar* target = ccCheckTargetTypeId(1 << type, code);
-    if (!target || !eventMng->CheckOperate(9, 0)) {
+    if (!target) {
         return 0;
     }
     const int kind = target->GetBaseParam()->type;
@@ -667,8 +683,9 @@ int ActionButton(int type, int code)
     else {
         return 0;
     }
-    cmndTarget = target;
-    cmndTargetFix = 1;
+    if (!PressActionOn(target)) {
+        return 0;
+    }
     ccMenu->openReqNum = menu;
     ccMenu->mode = mode;
     ccMenu->firstTime = 1;

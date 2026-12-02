@@ -1,6 +1,8 @@
 #ifndef PARTY_H
 #define PARTY_H
 
+#include <iterator>
+
 class ccChar;
 
 class ccParty {
@@ -9,14 +11,16 @@ public:
     /* 0x0C */ int memberID[3];
     /* 0x18 */ int num;
 
+    // Event scripts name members 1-3 (code -1..-3), so slot 3 is asked for: outside 0-2 there is
+    // no member (retail read past the array: memberID[0] as a null pointer)
     ccChar* GetMemberChar(int n)
     {
-        return memberChar[n];
+        return n >= 0 && n < std::ssize(memberChar) ? memberChar[n] : nullptr;
     }
 
     int GetMemberID(int n)
     {
-        return memberID[n];
+        return n >= 0 && n < std::ssize(memberID) ? memberID[n] : -1;
     }
 
     int GetNum()

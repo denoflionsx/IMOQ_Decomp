@@ -873,7 +873,7 @@ ccKanji* ccInitKanji(int m, int t)
     return k;
 }
 
-void ccKanjiStrcat(const char* s0, const char* s1, int m)
+void ccKanjiStrcat(char* s0, const char* s1, int m)
 {
     char str[51];
     char* s2;

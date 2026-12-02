@@ -647,9 +647,12 @@ static inline void UpdatePartyTime(ccSaveData* data, int id)
     }
 }
 
+// The desktop menu is gone once the scene changes (logging in while a message is up)
 static inline void SetExternFlag(ccDtMenu* menu, int flag)
 {
-    menu->externFlag = flag;
+    if (menu) {
+        menu->externFlag = flag;
+    }
 }
 
 static inline void SetAffectColor(ccChar* ch, unsigned int color, int rate)
@@ -5880,7 +5883,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvFade* eos = (ccEvFade*)eot;
 
             eot = (signed short*)(eos + 1);
-            if (lv > 1) {
+            // ccMenu is null while the MENU thread is remade around a scene change: no fade then
+            if (lv > 1 && ccMenu) {
                 ccScFade* fd = ccMenu->menuFade;
                 // Clears the fades first
                 fd->Init();
@@ -5894,7 +5898,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             ccEvFade* eos = (ccEvFade*)eot;
 
             eot = (signed short*)(eos + 1);
-            if (lv > 1) {
+            if (lv > 1 && ccMenu) {
                 ccScFade* fd = ccMenu->menuFade;
                 int fn = eventMng->GetFadeNum();
 
