@@ -34,7 +34,8 @@ class NinjaWriter:
     def variable(self, key: str, value: str, indent: int = 0):
         self.output.write(f'{"  " * indent}{key} = {value}\n')
 
-    def rule(self, name: str, command: str, description: str = None, depfile: str = None, deps: str = None):
+    def rule(self, name: str, command: str, description: str = None, depfile: str = None, deps: str = None,
+             restat: bool = False):
         self.output.write(f'rule {name}\n')
         self.variable('command', command, indent=1)
         if description:
@@ -43,6 +44,8 @@ class NinjaWriter:
             self.variable('depfile', depfile, indent=1)
         if deps:
             self.variable('deps', deps, indent=1)
+        if restat:
+            self.variable('restat', '1', indent=1)
         self.output.write('\n')
 
     def build(self, outputs, rule: str, inputs=None, implicit=None, implicit_outputs=None, variables=None):
@@ -371,6 +374,9 @@ def configure(clean=False, debug_mode=False):
             'repack',
             '$python tools/repack_assets.py --build-dir build',
             description='REPACK DATA.BIN & JAPANESE CUTSCENE BANKS',
+            # The catalogs are written only when they change; without restat an
+            # unchanged repack leaves them older than its inputs and reruns forever.
+            restat=True,
         )
         ninja.rule(
             'build_iso',

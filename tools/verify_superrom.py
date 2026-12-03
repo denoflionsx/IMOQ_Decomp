@@ -35,9 +35,12 @@ ISO_PATH = BUILD / "IMOQ.iso"
 
 
 def catalog(name: str) -> Path:
-    """The DATA/STREAM catalog the ELF was built with: repack's copy, else the checked-in one."""
+    """The DATA/STREAM catalog the ELF was built with: repack's copy when configure.py saw all
+    four discs (as it does for an ISO build), else the checked-in one."""
     built = BUILD / "include/source" / name
-    return built if built.is_file() else ROOT / "include/source" / name
+    if built.is_file() and all((ROOT / disc).is_file() for disc in DEFAULT_ISOS.values()):
+        return built
+    return ROOT / "include/source" / name
 
 
 SECTOR_SIZE = 2048

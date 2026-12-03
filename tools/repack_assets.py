@@ -340,14 +340,14 @@ def repack_data_bin(
             new_cats_rows.append((cat["name"], out_rows))
     new_cat_offsets.append(0)  # category 19 = direct files
 
-    # Write include/source/datatbl_offsets.inc
+    # Write <build-dir>/include/source/datatbl_offsets.inc
     ofs_lines = ["// DATA.BIN category offsets (LZ4-HC 32 KiB repacked)\n"]
     for i in range(0, len(new_cat_offsets), 10):
         chunk = ", ".join(f"0x{x:08X}" for x in new_cat_offsets[i : i + 10])
         ofs_lines.append(chunk + ",\n")
     write_if_changed(table_dir / "datatbl_offsets.inc", "".join(ofs_lines))
 
-    # Write include/source/datatbl_files.inc
+    # Write <build-dir>/include/source/datatbl_files.inc
     f_lines = ["// DATA.BIN files per category: name, offset, packed (LZ4-HC) and unpacked size\n\n"]
     for cname, rows in new_cats_rows:
         f_lines.append(f"FILEDATA {cname}[{len(rows)}] = {{\n")
