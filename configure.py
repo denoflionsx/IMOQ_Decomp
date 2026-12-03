@@ -34,7 +34,8 @@ class NinjaWriter:
     def variable(self, key: str, value: str, indent: int = 0):
         self.output.write(f'{"  " * indent}{key} = {value}\n')
 
-    def rule(self, name: str, command: str, description: str = None, depfile: str = None, deps: str = None):
+    def rule(self, name: str, command: str, description: str = None, depfile: str = None, deps: str = None,
+             restat: bool = False):
         self.output.write(f'rule {name}\n')
         self.variable('command', command, indent=1)
         if description:
@@ -43,6 +44,8 @@ class NinjaWriter:
             self.variable('depfile', depfile, indent=1)
         if deps:
             self.variable('deps', deps, indent=1)
+        if restat:
+            self.variable('restat', '1', indent=1)
         self.output.write('\n')
 
     def build(self, outputs, rule: str, inputs=None, implicit=None, implicit_outputs=None, variables=None):
@@ -319,11 +322,13 @@ def configure(clean=False, debug_mode=False):
 
     overlays = [t for t in layout['targets'] if t != 'main']
     # ELF-only builds can use the checked-in catalogs. With all discs available,
-    # the three consumers must see the offsets produced by this repack.
-    catalog_banks = {
-        'source/filelib': 'build/DATA/DATA.BIN',
-        'source/datatbl': 'build/DATA/DATA.BIN',
-        'source/strtbl': 'build/STREAM/STR1.BIN',
+    # the three consumers must see the offsets produced by this repack: gzip output
+    # (and so every bank offset) depends on the host's zlib, so repack writes its
+    # catalogs under build/include, which -iquote puts ahead of include/.
+    catalog_incs = {
+        'source/filelib': 'build/include/source/datatbl_offsets.inc',
+        'source/datatbl': 'build/include/source/datatbl_files.inc',
+        'source/strtbl': 'build/include/source/strtbl_files.inc',
     } if all(Path(disc).is_file() for disc in DEFAULT_ISOS.values()) else {}
     by_target = {}
     compile_commands = []
@@ -369,6 +374,9 @@ def configure(clean=False, debug_mode=False):
             'repack',
             '$python tools/repack_assets.py --build-dir build',
             description='REPACK DATA.BIN & JAPANESE CUTSCENE BANKS',
+            # The catalogs are written only when they change; without restat an
+            # unchanged repack leaves them older than its inputs and reruns forever.
+            restat=True,
         )
         ninja.rule(
             'build_iso',
@@ -417,8 +425,9 @@ def configure(clean=False, debug_mode=False):
                         else:
                             extra = f'-include {pch_default}'
                             implicit = [pch_default + '.gch']
-                        if unit in catalog_banks:
-                            implicit.append(catalog_banks[unit])
+                        if unit in catalog_incs:
+                            extra = f'-iquote build/include {extra}'.strip()
+                            implicit.append(catalog_incs[unit])
                         ninja.build(obj, 'cxx', src_str, implicit=implicit, variables={'extra': extra})
                         compile_commands.append({
                             'directory': str(Path.cwd()),
@@ -464,7 +473,7 @@ def configure(clean=False, debug_mode=False):
             'build/STREAM/STR2.BIN',
         ]
         ninja.build(
-            repacked_assets,
+            [*repacked_assets, *sorted(set(catalog_incs.values()))],
             'repack',
             'config/retail_tables.json',
             implicit=['tools/repack_assets.py', 'tools/lz4_hc.c', *DEFAULT_ISOS.values()],
