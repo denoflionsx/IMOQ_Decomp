@@ -1189,11 +1189,12 @@ void ccScrollBar::SetPos(int lpos)
 {
     m_lPos = lpos;
 
-    if (m_lmax - m_lmin <= 0) {
+    // Lines past the first page; none when the list fits on it, even exactly (retail divided by zero)
+    const int scroll = m_lmax - m_lmin - m_nPage;
+    if (scroll <= 0) {
         m_bPos = 0;
     }
-
     else {
-        m_bPos = m_lPos * (m_sLength - m_bLength) / (m_lmax - m_lmin - m_nPage);
+        m_bPos = m_lPos * (m_sLength - m_bLength) / scroll;
     }
 }

@@ -430,7 +430,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < std::ssize(entry); i++) {
             if (entry[i] && entry[i]->id == n) {
                 return entryAI[i];
             }
@@ -443,7 +443,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < std::ssize(entry); i++) {
             if (entry[i] && entry[i]->id == n) {
                 return i;
             }
@@ -456,7 +456,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < std::ssize(entry); i++) {
             if (entry[i] && entry[i]->id == n) {
                 return entryAI[i]->bodyPtr;
             }
@@ -469,7 +469,7 @@ public:
     {
         int i;
 
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < std::ssize(entry); i++) {
             if (entry[i] && entry[i]->id == id) {
                 entry[i]->id = -1;
                 entry[i] = 0;
