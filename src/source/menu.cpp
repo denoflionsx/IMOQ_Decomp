@@ -5940,9 +5940,9 @@ void ccMenuCtrl::ChatMenu3()
         DrawTargetNames();
         cmndt = menuTargets[ml->select];
         ccChangeCmndTarget(cmndt);
-        spm = ccGetSkillParam(chatSkill);
+        spm = chatSkill >= 0 ? ccGetSkillParam(chatSkill) : nullptr;
         subTarget.clear();
-        if (spm->type & 0x6000) {
+        if (spm && (spm->type & 0x6000)) {
             sceVu0CopyVector(pos0, cmndTarget->posP);
             if (cmndTarget->base->type & 6) {
                 cmndc = cmndPcRoot;
