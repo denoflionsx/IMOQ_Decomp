@@ -1909,11 +1909,11 @@ void ccSaveData::SetSpcItemTown()
 void ccSaveData::InitTradeItem()
 {
     ccItemList* il;
-    ccTradeList* tl;
+    const ccTradeList* tl;
     for (int i = 1; i < 21; i++) {
         int j;
         il = GetSpcTradeList(i - 1);
-        tl = spcDefTradeList[i - 1];
+        tl = spcDefTradeList[volumeNum - 1][i - 1];
         for (j = 0; j < 16; j++) {
             *il = tl->lst;
             tl++;
@@ -1923,13 +1923,12 @@ void ccSaveData::InitTradeItem()
 
     for (int i = 0; i < 54; i++) {
         int j;
+        tl = npcDefTradeList[volumeNum - 1][i];
         if (i >= 48) {
             il = saveDataEx->GetNpcTradeList(i - 48);
-            tl = npcDefTradeList[i];
         }
         else {
             il = npcTradeList[i];
-            tl = npcDefTradeList[i];
         }
 
         for (j = 0; j < 16; j++) {
@@ -1942,7 +1941,7 @@ void ccSaveData::InitTradeItem()
     for (int i = 0; i < 24; i++) {
         int j;
         for (j = 0; j < 3; j++) { // Retail tests list 0 for all three
-            if (tpcTradeList[i][0][0].category >= 0) {
+            if (tpcTradeList[volumeNum - 1][i][0][0].category >= 0) {
                 tpcTradeListSW[i][j] = 1;
             }
             else {
@@ -1955,13 +1954,13 @@ void ccSaveData::InitTradeItem()
 void ccSaveData::SetTradeItemTown()
 {
     ccItemList* il;
-    ccTradeList* tl;
+    const ccTradeList* tl;
     ccItemList* ilt;
 
     for (int i = 1; i < 21; i++) {
         int j;
         il = GetSpcTradeList(i - 1);
-        tl = spcDefTradeList[i - 1];
+        tl = spcDefTradeList[volumeNum - 1][i - 1];
         for (j = 0; j < 16; j++) {
             if (tl->sw) {
                 *il = tl->lst;
@@ -1973,13 +1972,12 @@ void ccSaveData::SetTradeItemTown()
 
     for (int i = 0; i < 54; i++) {
         int j;
+        tl = npcDefTradeList[volumeNum - 1][i];
         if (i >= 48) {
             il = saveDataEx->GetNpcTradeList(i - 48);
-            tl = npcDefTradeList[i];
         }
         else {
             il = npcTradeList[i];
-            tl = npcDefTradeList[i];
         }
 
         ilt = il;
