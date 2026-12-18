@@ -17802,8 +17802,13 @@ void ccMenuCtrl::TradeMenuDisp()
     }
 }
 
-// Friendship thresholds for a gift value: equipment upgrades, then other items
-static int presentFriendThreshold[8] = { -3000, 0, 1000, 3000, 100, 5000, 10000, 20000 };
+// Friendship thresholds for equipment upgrades, then other gifts.
+static constexpr int sGiftThresholds[imoq::kVolumeCount][8] = {
+    { -3000, 0, 1000, 3000, 100, 5000, 10000, 20000 },
+    { -2000, 0, 500, 1000, 100, 1500, 3000, 6000 },
+    { -3000, 0, 600, 1300, 100, 2000, 4000, 8000 },
+    { -3000, 0, 1000, 3000, 100, 5000, 10000, 20000 },
+};
 
 // The gift's trade value sets the friendship gained and the reply
 void ccMenuCtrl::PresentMenu()
@@ -18035,8 +18040,9 @@ void ccMenuCtrl::PresentMenu()
             int ca;
             int id;
             ccSpcParam* sp;
-            int* th;
-            ccItemList* tl;
+            const int member = CharacterIDOf(cmndTargetPrev) - 1;
+            const int* th = sGiftThresholds[volumeNum - 1];
+            short* rates = spcTradeRateTbl2[member];
             ccItemList* list;
             int e;
             int max;
@@ -18052,15 +18058,12 @@ void ccMenuCtrl::PresentMenu()
             id = itemNum & 0xFFFF;
             sp = (ccSpcParam*)cmndTargetPrev->personality;
             price = ccGetItemPrice(ca, id);
-            price *= ccGetItemTradeRate(spcTradeRateTbl2[CharacterIDOf(cmndTargetPrev) - 1], ca, id);
+            price *= ccGetItemTradeRate(rates, ca, id);
             price /= 10;
-            th = presentFriendThreshold;
 
-            // A listed item is worth 50000 unless the member holds or wears one;
-            // equipment counts only by how much it beats the member's best of that kind
-            tl = spcTradeLimitList[CharacterIDOf(cmndTargetPrev) - 1];
-            for (i = 0; i < 16; tl++, i++) {
-                if (tl->category == ca && tl->id == id) {
+            // Preferred equipment earns a bonus unless already held or worn.
+            for (const auto& gift : spcTradeLimitList[volumeNum - 1][member]) {
+                if (gift.num && gift.category == ca && gift.id == id) {
                     if (ca >= 0 && ca < 10) {
                         list = saveData->GetItemList(CharacterIDOf(cmndTargetPrev));
                         for (i = 0; i < 40; list++, i++) {
@@ -18169,7 +18172,7 @@ void ccMenuCtrl::PresentMenu()
                     max = p;
                     id = eq;
                 }
-                max *= ccGetItemTradeRate(spcTradeRateTbl2[CharacterIDOf(cmndTargetPrev) - 1], ca, id);
+                max *= ccGetItemTradeRate(rates, ca, id);
                 price -= max / 10;
             }
             else {

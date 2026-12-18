@@ -491,7 +491,7 @@ extern signed short npcTradeRateTbl[][14];
 extern const ccTradeList spcDefTradeList[imoq::kVolumeCount][imoq::kPartyMemberCount][16];
 extern signed short spcTradeRateTbl[][14];
 extern signed short spcTradeRateTbl2[][14];
-extern ccItemList spcTradeLimitList[][16];
+extern const ccItemList spcTradeLimitList[imoq::kVolumeCount][imoq::kPartyMemberCount][6];
 
 inline ccSaveData* SaveOf()
 {
