@@ -7629,40 +7629,16 @@ void ccThEvent(ccTscb* tscb)
             continue;
         }
         eventMng->actEvent = -1;
-        int grp;
 
-        // Volume 2's groups; each pass stops once an event disables the manager
-        for (grp = 50; grp < 100; grp++) {
-            if (eventMng->enablePhase < 0) {
-                break;
+        // Each volume's story precedes its sidequests. Earlier sidequests stay available.
+        const int main_bank = (volumeNum - 1) * 2;
+        for (int bank = 0; bank < imoq::kVolumeCount * 2; bank++) {
+            if (bank % 2 == 0 && bank != main_bank) {
+                continue;
             }
-            eventSub(grp);
-        }
-        for (grp = 150; grp < 200; grp++) {
-            if (eventMng->enablePhase < 0) {
-                break;
+            for (int index = 0; index < imoq::kEventBankSize && eventMng->enablePhase >= 0; index++) {
+                eventSub(bank * imoq::kEventBankSize + index);
             }
-            eventSub(grp);
-        }
-        for (grp = 250; grp < 300; grp++) {
-            if (eventMng->enablePhase < 0) {
-                break;
-            }
-            eventSub(grp);
-        }
-        // Active volume's main story bank (Vol 1: 0..49, Vol 2: 100..149, Vol 3: 200..249, Vol 4: 300..349)
-        const int mainBankStart = (volumeNum - 1) * 100;
-        for (grp = mainBankStart; grp < mainBankStart + 50; grp++) {
-            if (eventMng->enablePhase < 0) {
-                break;
-            }
-            eventSub(grp);
-        }
-        for (grp = 350; grp < 400; grp++) {
-            if (eventMng->enablePhase < 0) {
-                break;
-            }
-            eventSub(grp);
         }
 
         if (!saveData->parodyFlag) {
@@ -7677,7 +7653,7 @@ void ccThEvent(ccTscb* tscb)
                 m = 2;
             }
             if (m) {
-                for (grp = 400; grp < 500; grp++) {
+                for (int grp = 400; grp < 500 && eventMng->enablePhase >= 0; grp++) {
                     if (grp < 407 || grp >= 411 || m != 2) {
                         eventSub(grp);
                     }
