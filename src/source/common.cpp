@@ -1034,7 +1034,7 @@ int ccChar::CheckLevelUp()
     ccSpcParam* p;
     ccCharParamElement* elm;
     c = 0;
-    tbl = ccGetLevelUpParam(volumeNum, base->id);
+    tbl = &LevelUpParamTbl[base->id];
     p = (ccSpcParam*)personality;
     elm = &p->elm;
 
@@ -1097,7 +1097,7 @@ void ccChar::LevelDown()
         return;
     }
 
-    tbl = ccGetLevelUpParam(volumeNum, base->id);
+    tbl = &LevelUpParamTbl[base->id];
     p = (ccSpcParam*)personality;
     elm = &p->elm;
 
@@ -2917,7 +2917,7 @@ void ccSetLevelParam(ccSpcParam* p, int lvs)
     ccTolerance tol;
     base = &p->base;
     elm = &p->elm;
-    tbl = ccGetLevelUpParam(volumeNum, base->id);
+    tbl = &LevelUpParamTbl[base->id];
 
     lv = lvs - base->level;
 

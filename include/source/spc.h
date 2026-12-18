@@ -34,7 +34,7 @@ public:
 
 const char* ccGateHackOutCcsName();
 
-ccLevelUpTbl* ccGetLevelUpParam(int volume, int character);
+extern ccLevelUpTbl LevelUpParamTbl[];
 extern STPOS StartPos[];
 extern int gateHackingOutID;
 
