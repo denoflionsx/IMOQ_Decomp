@@ -3,7 +3,7 @@
 #include "source/constants.h"
 #include <iterator>
 
-ccLevelUpTbl LevelUpParamTbl[] = {
+static ccLevelUpTbl sLevelUpParamTbl[] = {
     { 18, 3, { 5, 4, 13, 13, 4, 4, 6, 6 }, { 2, 2, 2, 2, 2, 2 }, { 10, 10 } }, { 20, 3, { 6, 6, 11, 11, 3, 3, 6, 6 }, { 0, 3, 0, 0, 0, 0 }, { 1, 10 } },
     { 20, 3, { 6, 6, 11, 11, 3, 3, 6, 6 }, { 3, 0, 0, 0, 0, 0 }, { 1, 10 } },  { 20, 3, { 6, 6, 11, 11, 3, 3, 6, 6 }, { 0, 0, 0, 0, 0, 3 }, { 1, 10 } },
     { 20, 3, { 7, 5, 12, 10, 3, 3, 6, 6 }, { 0, 0, 0, 3, 0, 0 }, { 1, 10 } },  { 20, 3, { 7, 6, 13, 12, 3, 4, 6, 6 }, { 0, 0, 0, 0, 3, 0 }, { 1, 10 } },
@@ -16,4 +16,23 @@ ccLevelUpTbl LevelUpParamTbl[] = {
     { 15, 5, { 1, 4, 10, 11, 9, 3, 12, 8 }, { 3, 3, 3, 3, 3, 3 }, { 10, 2 } }, { 25, 3, { 8, 4, 13, 13, 6, 3, 6, 6 }, { 0, 0, 0, 3, 0, 0 }, { 12, 12 } },
     { 18, 3, { 7, 4, 13, 13, 4, 4, 6, 6 }, { 0, 0, 0, 0, 0, 3 }, { 8, 3 } },
 };
-static_assert(std::size(LevelUpParamTbl) == imoq::kTotalCharacterCount);
+static_assert(std::size(sLevelUpParamTbl) == imoq::kTotalCharacterCount);
+
+static ccLevelUpTbl sInfectionNukeUsagimaru = { 20, 3, { 7, 6, 13, 12, 2, 4, 6, 6 }, { 0, 0, 0, 0, 3, 0 }, { 1, 10 } };
+static ccLevelUpTbl sInfectionGardenia = { 20, 3, { 7, 4, 13, 12, 2, 4, 6, 6 }, { 0, 0, 0, 0, 0, 3 }, { 1, 10 } };
+static ccLevelUpTbl sInfectionTerajimaRyoko = { 25, 3, { 8, 4, 13, 13, 4, 4, 6, 6 }, { 0, 0, 0, 0, 0, 3 }, { 1, 10 } };
+
+ccLevelUpTbl* ccGetLevelUpParam(int volume, int character)
+{
+    if (volume == 1) {
+        switch (character) {
+        case 5:
+            return &sInfectionNukeUsagimaru;
+        case 13:
+            return &sInfectionGardenia;
+        case 14:
+            return &sInfectionTerajimaRyoko;
+        }
+    }
+    return &sLevelUpParamTbl[character];
+}
