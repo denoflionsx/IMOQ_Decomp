@@ -7,7 +7,6 @@
 #include "source/debugmode.h"
 #include "source/sdmng.h"
 #include "source/ccSaveData.h"
-#include "source/evmng.h"
 #include "source/gamectrl.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
@@ -1433,9 +1432,10 @@ bool ccSaveData::LoadGame()
     int j;
 
     volumeNum = ccGetVolumeFromClearFlag(clearFlag);
-    const bool start_volume = clearFlag >= 1 && clearFlag < kMaxVolume && !(eventFlag[clearFlag * 100] & 0x4000000000000000L);
+    const int first_event = clearFlag * imoq::kEventBankStride;
+    const bool start_volume = clearFlag >= 1 && clearFlag < kMaxVolume && !(eventFlag[first_event] & imoq::kEventCompleteBit);
     if (start_volume) {
-        ccStartEventConvert();
+        eventFlag[first_event] |= imoq::kEventCompleteBit;
         ConvGame();
     }
     else if (volumeNum < kMaxVolume) {
@@ -1724,7 +1724,7 @@ void ccSaveData::InitSpcParam()
             }
         }
         ChangeEquipment(index, ccGetJobWeaponCategory(GetSpcParam(index)->job), -1);
-        for (int category = 6; category <= 9; category++) {
+        for (int category = imoq::kCatArmorHead; category <= imoq::kCatArmorFeet; category++) {
             ChangeEquipment(index, category, -1);
         }
     }

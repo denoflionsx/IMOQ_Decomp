@@ -329,17 +329,15 @@ static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
     int isStarted = 0;
 
     while (writerest > 4 && videoDecGetState(vd) != 3) {
+        unsigned int buttons = ccSys->pad[0].push;
 #ifdef IMOQ_WALKTHROUGH
-        // Test boots skip movies as if the player pressed start
-        if ((ccSys->pad[0].push || ccTestSkipStreams()) && vd->mpeg.frameCount > 10) {
-            if (ccTestSkipStreams() || (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | SCE_PADstart))) {
-#else
-        if (ccSys->pad[0].push && vd->mpeg.frameCount > 10) {
-            if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | SCE_PADstart)) {
+        if (ccTestSkipStreams()) {
+            buttons |= SCE_PADstart;
+        }
 #endif
-                videoDecAbort(videoDec);
-                retFlag = -1;
-            }
+        if (buttons && vd->mpeg.frameCount > 10 && (buttons & (saveData->assignPADok | saveData->assignPADcancel | SCE_PADstart))) {
+            videoDecAbort(videoDec);
+            retFlag = -1;
         }
 
         putsize = readBufBeginPut(rb, &put_ptr);

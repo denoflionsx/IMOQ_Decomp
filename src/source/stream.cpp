@@ -111,13 +111,12 @@ void ccStreamLoadPlay::WaitEnd()
         }
         else {
             if (decodeNum < ccsTbl.size() && !(ccsTbl[decodeNum].flag & 0x80) && frameStart == 1) {
+                const int button = (ccsTbl[decodeNum].flag & 0x40) ? SCE_PADstart : saveData->assignPADcancel;
+                bool cancel = ccSys->pad[0].push & button;
 #ifdef IMOQ_WALKTHROUGH
-                // Test boots skip every skippable stream
-                if (ccTestSkipStreams() || ((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel))
-#else
-                if (((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel))
+                cancel |= ccTestSkipStreams();
 #endif
-                    || ((ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & SCE_PADstart))) {
+                if (cancel) {
                     goto cancel;
                 }
             }
