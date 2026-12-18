@@ -3,6 +3,7 @@
 #include "math.h"
 #include "imoq/vector.h"
 #include "string.h"
+#include <algorithm>
 #include <iterator>
 #include "source/calc.h"
 #include "source/ccSaveData.h"
@@ -342,7 +343,6 @@ void ccInitRegisterAll()
     ccInitRegisterNpc();
 }
 
-int ccRegisterEnemyRange = -1;
 static imoq::Vector<int> ccRegisterEnemyTbl;
 int ccRegisterEnemyNum = -1;
 static imoq::Vector<int> ccRegisterDrainTbl;
@@ -362,7 +362,6 @@ void ccInitRegisterEnemy()
 
     ccRegisterEnemyTbl.clear();
     ccRegisterDrainTbl.clear();
-    ccRegisterEnemyRange = 3;
     ccRegisterEnemyNum = 0;
     ccRegisterDrainNum = 0;
 }
@@ -405,60 +404,20 @@ void ccRegisterEnemyOne(int lid)
     ccRegisterDrain(did);
 }
 
-void ccRegisterEnemyList(int lsv, int ltp, int lrk)
+void ccRegisterEnemyList(int server, int category, int rank)
 {
-    int i;
-    int lid;
-    int* registerTable;
-    const ccEnemyList* eneList;
-    int* eneListP;
-
-    eneList = &Get_Enemy_List(volumeNum, lsv, ltp);
-    eneListP = eneList->list;
-    // The window is clamped to the list instead of repeating its last entry
-    if (lrk + ccRegisterEnemyRange > eneList->num) {
-        lrk = eneList->num - ccRegisterEnemyRange;
-    }
-    registerTable = &eneListP[lrk];
-    for (i = 0; i < ccRegisterEnemyRange; i++) {
-        lid = *registerTable;
-        ccRegisterEnemyOne(lid);
-        registerTable++;
-        lrk++;
+    for (int enemy : Get_Enemy_Group(volumeNum, server, category, rank)) {
+        ccRegisterEnemyOne(enemy);
     }
 }
 
-int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
+int ccAnalyzeEnemyList(int server, int category, int rank)
 {
-    int i;
-    int lid;
-    int* registerTable;
-    const ccEnemyList* eneList;
-    int* eneListP;
-    int eneLevel[3];
-    int ret;
-    ccCharBaseParam* bParam;
-
-    eneList = &Get_Enemy_List(volumeNum, lsv, ltp);
-    eneListP = eneList->list;
-    // Clamped like ccRegisterEnemyList
-    if (lrk + ccRegisterEnemyRange > eneList->num) {
-        lrk = eneList->num - ccRegisterEnemyRange;
+    int level = 0;
+    for (int enemy : Get_Enemy_Group(volumeNum, server, category, rank)) {
+        level = std::max<int>(level, enemyTbl[enemy].param.base.level);
     }
-    registerTable = &eneListP[lrk];
-    for (i = 0; i < ccRegisterEnemyRange; i++) {
-        lid = *registerTable;
-        bParam = &enemyTbl[lid].param.base;
-        eneLevel[i] = bParam->level;
-        registerTable++;
-    }
-
-    for (i = 0, ret = 0; i < std::ssize(eneLevel); i++) {
-        if (ret < eneLevel[i]) {
-            ret = eneLevel[i];
-        }
-    }
-    return ret;
+    return level;
 }
 
 static imoq::Vector<int> ccRegisterGimmickTbl;
