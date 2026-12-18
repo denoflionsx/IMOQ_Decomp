@@ -80,7 +80,7 @@ void ccThDemo(void* data)
     open->SetMaxCur(saveSys->CheckClearData());
     while (1) {
 #ifdef IMOQ_WALKTHROUGH
-        while (!ccTestBootActive() || (!ccTestBootNewGame() && !ccTestBootLoadSlot())) {
+        while (!ccTestBootNewGame() && !ccTestBootLoadSlot()) {
             tsm->Breath(1);
         }
         dtMenu->SetDispFlag(1);

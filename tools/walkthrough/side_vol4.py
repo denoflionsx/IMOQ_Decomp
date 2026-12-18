@@ -1,7 +1,8 @@
 """Volume 4 sidequests."""
 import gifts
+from side_vol1 import quest_chain
 from story_vol1 import BLACKROSE, ELK, StoryError
-from story_vol3 import CARMINA_GADELICA, FORT_OUPH, to_town
+from story_vol3 import FORT_OUPH, to_town
 from story_vol4 import LIA_FAIL
 
 # Character IDs
@@ -70,33 +71,6 @@ def golden_goblin(s, group):
     s.play_scene(lambda: False, 'the goblin\'s farewell')
     s.end_at_desktop()
 
-
-def s350(s):
-    """GOB4-1: Stehoney X in Detestable Elusive Sunny Demon."""
-    golden_goblin(s, 350)
-
-
-def s351(s):
-    """GOB4-2: Jonue X in Detestable Elusive Messenger."""
-    golden_goblin(s, 351)
-
-
-def s352(s):
-    """GOB4-3: Zyan X in Detestable Elusive Scent."""
-    golden_goblin(s, 352)
-
-
-def s353(s):
-    """GOB4-4: Albert X in Detestable Elusive New Truth."""
-    golden_goblin(s, 353)
-
-
-def s354(s):
-    """GOB4-5: Martina X in Detestable Elusive Gate (after the ending); the Gob Z reward."""
-    golden_goblin(s, 354)
-
-
-# G355-G357: member quests
 
 def s355(s):
     """MOON-3. Desktop: mail 262 opens Breezing Sage's Walkway (Σ). Fort Ouph, with Moonstone:
@@ -245,7 +219,7 @@ def s360(s):
     s.top_page()
     s.read_bbs((61, 1))
     s.until('BBS 61/1 read', lambda: s.step_done(360, 1))
-    s.to_desktop()  # step 1 shows a line on the top page (see the doc's unknowns)
+    s.to_desktop()  # step 1 shows a line on the top page
     s.read_mail(327)
     s.until('mail 327 read', lambda: s.step_done(360, 2))
     s.log_in()
@@ -265,40 +239,23 @@ def s360(s):
     s.end_at_desktop()
 
 
-# G361: Vol. 3's SIGN-6 carried over
-
 def s361(s):
-    """Vol3-SIGN06 completes by itself once Vol. 3's SIGN-6 (G264) is complete. Sub events of every
-    volume run in every volume, so G264 is played here if the save lacks it: top page, BBS 59/0;
-    Carmina Gadelica, Stalking Betrayed Nothingness (Λ, without Sora): point 1 (B3, cutscene 126),
-    item (0, 80), back to Carmina Gadelica."""
-    if not s.done(264):
-        bbs_then_log_in(s, 264, (59, 0), 1)
-        to_town(s, CARMINA_GADELICA)
-        s.gate((161, 300, 38))
-        s.enter_dungeon()
-        s.goto_point(1)
-        s.play_scene(lambda: s.done(264), 'cutscene 126, back to Carmina Gadelica', timeout=600)
-        s.end_at_desktop()
-    s.until('G361 follows G264', lambda: s.done(361), 60)
+    s.until('S361 follows S264', lambda: s.done(361), 60)
 
 
-# Each group: the main group whose kept save a run starts from (the earliest one after which the
-# group can be played; G354 opens after G313, but the epilogue's desktop and Mac Anu locks come
-# first, so it starts from G315), and its scenario
+# G315 releases the desktop and Mac Anu after the ending.
 SIDEQUESTS = {
-    350: (304, s350), 351: (304, s351), 352: (310, s352), 353: (310, s353), 354: (315, s354),
-    355: (304, s355), 356: (310, s356), 357: (310, s357), 358: (310, s358), 359: (310, s359),
-    360: (315, s360), 361: (300, s361),
+    **quest_chain(golden_goblin, {350: 304, 351: 304, 352: 310, 353: 310, 354: 315}),
+    355: (304, s355),
+    356: (310, s356),
+    357: (310, s357),
+    358: (310, s358),
+    359: (310, s359),
+    360: (315, s360),
+    361: (304, s361),
 }
 
-# Sub events of earlier volumes (and within Vol. 4) each group's header also needs complete
 REQUIRES = {
     350: (254,), 351: (350,), 352: (351,), 353: (352,), 354: (353,),
-    355: (261,), 356: (256,), 357: (257,), 358: (), 359: (266,), 360: (), 361: (264,),
+    355: (261,), 356: (256,), 357: (257,), 359: (266,), 361: (264,),
 }
-
-
-def missing_requirements(s, group):
-    """The prerequisite sub events `group` still lacks in the running game (empty when it can start)."""
-    return [g for g in REQUIRES[group] if not s.done(g)]

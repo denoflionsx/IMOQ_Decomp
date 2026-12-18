@@ -1,5 +1,6 @@
 """Volume 2 sidequests."""
 import story_vol1
+from side_vol1 import quest_chain
 from story_vol1 import DUN_LOIREAG, TARGET_PC
 from story_vol2 import TARGET_NPC
 from story_vol3 import CARMINA_GADELICA, MAC_ANU, back_in_town, to_town
@@ -70,32 +71,6 @@ def golden_goblin(s, group):
     s.play_scene(lambda: s.step_done(group, GOBLIN_CHALLENGE_STEP) and s.hook['playerReady'] == 1, 'the challenge')
     s.defeat(lambda: s.done(group), 'the golden goblin', timeout=600)
     s.play_scene(lambda: False, 'the reward')
-
-
-def s150(s):
-    """GOB-6: Stehoney R in Detestable Vengeful Sunny Demon; reward item (6, 61)."""
-    golden_goblin(s, 150)
-
-
-def s151(s):
-    """GOB-7: Jonue R in Detestable Vengeful Messenger; reward item (7, 61)."""
-    golden_goblin(s, 151)
-
-
-def s152(s):
-    """GOB-8: Zyan R in Detestable Vengeful Scent; reward item (8, 61)."""
-    golden_goblin(s, 152)
-
-
-def s153(s):
-    """GOB-9: Albert R in Detestable Vengeful New Truth; reward item (9, 61)."""
-    golden_goblin(s, 153)
-
-
-def s154(s):
-    """GOB-10: Martina R in Detestable Vengeful Gate; reward key item (15, 51). Needs G115 complete,
-    so it only starts from a Vol. 3 save (whether that volume's BBS shows thread 14 is unverified)."""
-    golden_goblin(s, 154)
 
 
 def s155(s):
@@ -313,38 +288,9 @@ def left_behind_memory(s, group):
     s.play_scene(lambda: s.done(group) and back_in_town(s), 'the memory', timeout=600)
 
 
-def s165(s):
-    """SIGN-02: stream 127; key item 287 and item (12, 30)."""
-    left_behind_memory(s, 165)
-
-
-def s166(s):
-    """SIGN-03: stream 128; key item 288 and item (12, 31)."""
-    left_behind_memory(s, 166)
-
-
-def s167(s):
-    """SIGN-04: stream 129; key item 289 and item (12, 30)."""
-    left_behind_memory(s, 167)
-
-
-def s168(s):
-    """SIGN-05: stream 130; key item 290 and item (12, 31)."""
-    left_behind_memory(s, 168)
-
-
-# Vol. 3's first group: the save GOB-10 and SERVER2 start from (they need G115 complete)
-VOL3_START = 200
-
-# group: (the main group whose kept save a run starts from, scenario). Chains run in order: GOB-6
-# needs Vol. 1's GOB1-5 (G54), GALDE-3 G60, SANJYURO-3 G58, NATUME-3 G61; G162 needs G155, G157
-# and G159's Moonstone sightings; SIGN-03 to SIGN-05 each need the one before.
+# Wait for mails 35/36 at G108 and the server reopening at G205.
 SIDEQUESTS = {
-    150: (103, s150),
-    151: (103, s151),
-    152: (108, s152),
-    153: (108, s153),
-    154: (VOL3_START, s154),
+    **quest_chain(golden_goblin, {150: 103, 151: 103, 152: 108, 153: 108, 154: 205}),
     155: (103, s155),
     156: (108, s156),
     157: (103, s157),
@@ -352,10 +298,7 @@ SIDEQUESTS = {
     160: (108, s160),
     161: (108, s161),
     162: (103, s162),
-    163: (VOL3_START, s163),
+    163: (205, s163),
     164: (110, s164),
-    165: (101, s165),
-    166: (106, s166),
-    167: (110, s167),
-    168: (114, s168),
+    **quest_chain(left_behind_memory, {165: 102, 166: 108, 167: 110, 168: 114}),
 }

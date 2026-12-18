@@ -1,7 +1,4 @@
-// Test commands that act on The World: the player, party, menus, enemies and dungeon rooms. They
-// use GCMN code and data, so this unit is linked into the GCMN overlay and registers its entry
-// points with the main-side hook (ccTestWorld) while that overlay is loaded; testhook.cpp forwards
-// these commands through it and refuses them when The World is not loaded.
+// GCMN registers these commands only while The World is loaded.
 #include "source/testhook.h"
 #include <algorithm>
 #include <span>
@@ -52,7 +49,6 @@ bool PlayerFree()
     return plw.pw && ccMenu && !ccMenu->forbid && ccMenu->openReqNum < 0 && (ccMenu->menu < 0 || ccMenu->menu == kMenuIdle);
 }
 
-// An entry (enemy or portal) whose room is not the current one: inactive, not to be targeted
 bool InactiveEntry(const ccChar* c)
 {
     const auto inactiveIn = [c](ccEntryObj* obj, int num) {
@@ -68,16 +64,12 @@ bool InactiveEntry(const ccChar* c)
 
 bool InPlayersRoom(ccChar* c);
 
-// The enemy the last attacks were held on, and how many swings it has survived (Attack). A drain
-// is only for an enemy that does not fall to attacks: the debug build kills a normal one at once.
+// Debug attacks kill ordinary enemies before the third swing.
 ccChar* swingTarget = 0;
 int swingCount = 0;
 constexpr int kDrainAfterSwings = 3;
 
-// Starts Data Drain the way the skill menu does once a target is confirmed: the menu runs
-// kMenuDataDrain with the basic drain skill and the target holds still (affect 13). The skill menu
-// has the world asleep when it does this, so the affect waits until the drain menu has frozen it
-// (ApplyPendingDrain); applied earlier, the enemy would drain itself before the menu runs.
+// Wait until the drain menu freezes the target before applying affect 13.
 int StartDataDrain()
 {
     constexpr int kBasicDrainSkill = 2;
@@ -105,9 +97,6 @@ int StartDataDrain()
     return kResultOk;
 }
 
-// The room the player stands in, from the floor's layout cells as DUNGEON::GotoNextRoom reads them;
-// -1 off the layout
-// The room a spot on this floor belongs to (realmap cell), or -1
 int RoomAt(DUNGEON* dungeon, const float* pos)
 {
     const auto& map = dungeon->realmap[dungeon->level];
@@ -124,9 +113,7 @@ int RoomUnderPlayer(DUNGEON* dungeon)
     return RoomAt(dungeon, plw.pw->pos);
 }
 
-// In a dungeon, whether c stands in the room the player is in: attacks and drains stay there, as a
-// player's do. Otherwise the debug build's reach-anywhere attack pulls the player into a room that
-// is not loaded, and the room reload after the floor's last fight leaves him in the void.
+// Attacking across rooms can pull Kite into an unloaded room.
 bool InPlayersRoom(ccChar* c)
 {
     if (game->GetArea() != 2) {
@@ -150,8 +137,12 @@ int LoadedRoom(DUNGEON* dungeon)
     return -1;
 }
 
-// A room exists when some cell of the floor's layout belongs to it (the map the game uses to tell
-// which room the player is in); generated and event dungeons alike, and indices can have gaps
+int Current_Room(DUNGEON* dungeon)
+{
+    const int room = RoomUnderPlayer(dungeon);
+    return room >= 0 ? room : LoadedRoom(dungeon);
+}
+
 bool RoomExists(DUNGEON* dungeon, int floor, int room)
 {
     if (floor < 0 || floor >= std::ssize(dungeon->realmap) || room < 0 || room >= dungeon->NoRoom()) {
@@ -213,10 +204,7 @@ float DistanceSq(float* pos)
     return offset[0] * offset[0] + offset[1] * offset[1];
 }
 
-// A magic portal not yet opened. The portal gimmick (ccMagicCircle, type 1 id 15) opens when the player
-// comes near (actNum leaves 0) and removes itself once open; one in a dungeon room that is not
-// loaded keeps objFlag clear, so only its own state counts. Other entries on the portal list count
-// while active.
+// Unloaded portals have objFlag clear. Check the gimmick state instead.
 bool IsClosedPortal(const ccEntryObj* obj)
 {
     constexpr int kPortalGimmick = 15;
@@ -238,24 +226,13 @@ void UnloadFloorRooms(DUNGEON* dungeon)
     }
 }
 
-void SwapRoom(DUNGEON* dungeon, int room)
-{
-    UnloadFloorRooms(dungeon);
-    dungeon->SetRoom(dungeon->level, room);
-}
-
-// Set by EnterThroughDoor; the player's own update takes it (ccTestTakeDoorEnter). Dropped if the
-// player has not moved on it within kDoorEnterFrames, so it cannot fire later somewhere else.
+// A pending door expires if collision detection never consumes it.
 bool doorEnterPending = false;
 int doorEnterAge = 0;
 constexpr int kDoorEnterFrames = 120;
 
-// Walks from room here into next through the door between them, as the player does: stands on the
-// door cell and has the player's own collision check touch the door on its next update
-// (ccPlayer::CollisionTest -> WORLD_MAN::Enter -> DUNGEON::GotoNextRoom), on the player's thread.
-// That matters: a scene change ends the calling thread, and WORLD_MAN::Enter relies on it (Chosen
-// Hopeless Nothingness falls through from ChangeArea(1, 1) to ChangeArea(1, 2), which the player's
-// thread never reaches). Rooms joined only in the room data are swapped directly.
+// WORLD_MAN::Enter may end the calling thread. Trigger it from player collision.
+// Some warp doors only exist in the room data.
 void EnterThroughDoor(DUNGEON* dungeon, int here, int next)
 {
     const auto& map = dungeon->realmap[dungeon->level];
@@ -274,57 +251,39 @@ void EnterThroughDoor(DUNGEON* dungeon, int here, int next)
             }
         }
     }
-    SwapRoom(dungeon, next);
+    UnloadFloorRooms(dungeon);
+    dungeon->SetRoom(dungeon->level, next);
     sceVu0FVECTOR arrive;
     RoomArrival(dungeon, dungeon->level, next, arrive);
     sceVu0CopyVector(worldman->position, arrive);
     game->ChangeScene(-2, -2, -2, -2, -2, next);
 }
 
-// Moves the player beside the nearest magic portal not yet opened, close enough for it to open.
-// In a dungeon only this floor's portals count, and one in another room is reached by walking into
-// that room (a scene change: result 2). Result 0 when none is left.
-// GotoPortal's arg: which portals count
-constexpr int kFieldPortals = 0; // the field's or dungeon floor's own
-constexpr int kScenePortals = 2; // only those a scene brought
-constexpr int kThroughEventRooms = 8; // flag: also walk into rooms that start an event (a quest that needs every portal)
-constexpr int kEveryCircle = 16; // flag: every magic circle not yet finished, loaded or not (a quest that needs every portal)
-constexpr int kPortalBusy = 3; // result while the player cannot act
-constexpr int kRoomStep = 2; // result after walking one room toward a destination
+constexpr int kFieldPortals = 0;
+constexpr int kScenePortals = 2;
+constexpr int kThroughEventRooms = 8;
+constexpr int kEveryCircle = 16;
+constexpr int kPortalBusy = 3;
+constexpr int kRoomStep = 2;
 
-// Whether a portal counts for GotoPortal's arg; a scene's portal (entRoot 0) opens when the story
-// calls for it, so only on request
-// Whether obj is in the magic circle list: a circle stays there until it has run its course
-// (ccEntryCtrl::routineMagicCircle deletes it), whether its room is loaded (objFlag) or not
-bool InCircleList(const ccEntryObj* obj)
+template <typename F> void For_Each_Portal(int which, F visit)
 {
-    const ccEntryObj* c = g_entCtrl->mcHead;
-    for (int i = 0; i < g_entCtrl->mcNum && c; i++, c = c->next) {
-        if (c == obj) {
-            return true;
+    const bool every_circle = which & kEveryCircle;
+    const int kind = which & ~(kEveryCircle | kThroughEventRooms);
+    const auto scan = [&](ccEntryObj* entry, int count) {
+        for (int index = 0; index < count && entry; index++, entry = entry->next) {
+            const bool scene = entry->entParam.entRoot == 0;
+            if (scene ? kind == kFieldPortals : kind == kScenePortals) {
+                continue;
+            }
+            if (every_circle ? !entry->condition.dead : IsClosedPortal(entry)) {
+                visit(entry);
+            }
         }
-    }
-    return false;
-}
-
-bool PortalWanted(const ccEntryObj* obj, int which)
-{
-    if (which & kEveryCircle) {
-        const bool scene = obj->entParam.entRoot == 0;
-        const int kinds = which & ~kEveryCircle;
-        return InCircleList(obj) && !obj->condition.dead && (scene ? kinds != kFieldPortals : kinds != kScenePortals);
-    }
-    const bool scene = obj->entParam.entRoot == 0;
-    return IsClosedPortal(obj) && (scene ? which != kFieldPortals : which != kScenePortals);
-}
-
-// Calls f(obj) for every portal entry on both lists
-template <typename F> void ForEachPortalEntry(F f)
-{
-    for (auto [obj, num] : { std::pair { g_entCtrl->mcHead, g_entCtrl->mcNum }, std::pair { g_entCtrl->gimHead, g_entCtrl->gimNum } }) {
-        for (int i = 0; i < num && obj; i++, obj = obj->next) {
-            f(obj);
-        }
+    };
+    scan(g_entCtrl->mcHead, g_entCtrl->mcNum);
+    if (!every_circle) {
+        scan(g_entCtrl->gimHead, g_entCtrl->gimNum);
     }
 }
 
@@ -373,11 +332,57 @@ imoq::Vector<bool> EventRooms(DUNGEON* dungeon)
     return event;
 }
 
-// Dungeon portals in the order the rooms connect: a breadth-first walk from the loaded room through
-// doors, first without entering a room that starts an event (those come last). Walks one room
-// toward the nearest room with a wanted portal (result 2), or stands beside the portal when it is in
-// this room (1). 0 when none is left on the floor.
-// Ground under a spot: a ray down through it, as the dungeon minimap samples rooms
+// Breadth-first search returns the first door on the shortest allowed path.
+int Next_Room(const imoq::Vector<imoq::Vector<int>>& doors, int here, const imoq::Vector<bool>& blocked, auto goal)
+{
+    imoq::Vector<int> first(doors.size(), -1);
+    imoq::Vector<int> queue;
+    first[here] = here;
+    queue.push_back(here);
+    for (int index = 0; index < std::ssize(queue); index++) {
+        const int room = queue[index];
+        for (const int next : doors[room]) {
+            if (first[next] >= 0 || (!blocked.empty() && blocked[next])) {
+                continue;
+            }
+            first[next] = room == here ? next : first[room];
+            if (goal(next)) {
+                return first[next];
+            }
+            queue.push_back(next);
+        }
+    }
+    return -1;
+}
+
+int StepTowardRoom(DUNGEON* dungeon, int target)
+{
+    const int here = Current_Room(dungeon);
+    if (here < 0 || here >= dungeon->NoRoom()) {
+        return 0;
+    }
+    if (here == target) {
+        return kResultOk;
+    }
+
+    // Avoid unrelated event rooms unless they are the only path.
+    const auto doors = FloorDoors(dungeon);
+    auto blocked = EventRooms(dungeon);
+    blocked[target] = false;
+    const auto reached = [target](int room) {
+        return room == target;
+    };
+    int next = Next_Room(doors, here, blocked, reached);
+    if (next < 0) {
+        next = Next_Room(doors, here, {}, reached);
+    }
+    if (next < 0) {
+        return 0;
+    }
+    EnterThroughDoor(dungeon, here, next);
+    return kRoomStep;
+}
+
 bool GroundAt(float* pos)
 {
     sceVu0FVECTOR top;
@@ -409,75 +414,47 @@ void MoveBeside(float* target)
     MovePlayer(beside);
 }
 
-// The room a portal stands in: where it is on the floor's map. The block it was entered with is
-// not always that room (a scene's portals carry the block that was loaded when they were spawned),
-// and walking up to a portal in a room that is not loaded would leave the player in the void.
+// Scene portals may carry the block that was loaded when they spawned.
 int PortalRoom(DUNGEON* dungeon, ccEntryObj* obj)
 {
     const int room = RoomAt(dungeon, obj->pos);
     return room >= 0 ? room : obj->entParam.block;
 }
 
-// Whether a portal is on the floor the player is on. Some are entered with no floor at all (floor
-// and block -1: the empty portals a quest's dungeon scatters); those belong to the loaded floor.
-bool OnThisFloor(DUNGEON* dungeon, ccEntryObj* obj)
-{
-    return obj->entParam.floor == dungeon->level || obj->entParam.floor < 0;
-}
-
 int GotoDungeonPortal(DUNGEON* dungeon, int which)
 {
-    const bool intoEvents = which & kThroughEventRooms;
-    which &= ~kThroughEventRooms;
-    const int here = RoomUnderPlayer(dungeon) >= 0 ? RoomUnderPlayer(dungeon) : LoadedRoom(dungeon);
-    if (here < 0) {
+    const int here = Current_Room(dungeon);
+    if (here < 0 || here >= dungeon->NoRoom()) {
         return 0;
     }
-    const int rooms = dungeon->NoRoom();
-    imoq::Vector<bool> portalIn(rooms, false);
-    ForEachPortalEntry([&](ccEntryObj* obj) {
-        const int room = PortalRoom(dungeon, obj);
-        if (PortalWanted(obj, which) && OnThisFloor(dungeon, obj) && room >= 0 && room < rooms) {
-            portalIn[room] = true;
+    imoq::Vector<ccEntryObj*> portals(dungeon->NoRoom(), nullptr);
+    For_Each_Portal(which, [&](ccEntryObj* entry) {
+        // Scattered circles have no assigned floor.
+        if (entry->entParam.floor >= 0 && entry->entParam.floor != dungeon->level) {
+            return;
+        }
+        const int room = PortalRoom(dungeon, entry);
+        if (room >= 0 && room < std::ssize(portals) && !portals[room]) {
+            portals[room] = entry;
         }
     });
-    const auto doors = FloorDoors(dungeon);
-    const auto event = EventRooms(dungeon);
-    { // never into a room that starts an event: entering one can end the floor or the dungeon
-        const bool throughEvents = intoEvents;
-        imoq::Vector<int> from(rooms, -1);
-        imoq::Vector<int> queue;
-        queue.push_back(here);
-        from[here] = here;
-        for (int q = 0; q < std::ssize(queue); q++) {
-            const int room = queue[q];
-            if (portalIn[room]) {
-                if (room == here) {
-                    ccEntryObj* best = 0;
-                    ForEachPortalEntry([&](ccEntryObj* obj) {
-                        if (!best && PortalWanted(obj, which) && OnThisFloor(dungeon, obj) && PortalRoom(dungeon, obj) == here) {
-                            best = obj;
-                        }
-                    });
-                    MoveBeside(best->pos);
-                    return kResultOk;
-                }
-                int step = room;
-                while (from[step] != here) {
-                    step = from[step];
-                }
-                EnterThroughDoor(dungeon, here, step);
-                return 2;
-            }
-            for (const int next : doors[room]) {
-                if (from[next] < 0 && (throughEvents || !event[next])) {
-                    from[next] = room;
-                    queue.push_back(next);
-                }
-            }
-        }
+    if (portals[here]) {
+        MoveBeside(portals[here]->pos);
+        return kResultOk;
     }
-    return 0;
+
+    imoq::Vector<bool> blocked;
+    if (!(which & kThroughEventRooms)) {
+        blocked = EventRooms(dungeon);
+    }
+    const int next = Next_Room(FloorDoors(dungeon), here, blocked, [&](int room) {
+        return portals[room] != nullptr;
+    });
+    if (next < 0) {
+        return 0;
+    }
+    EnterThroughDoor(dungeon, here, next);
+    return kRoomStep;
 }
 
 int GotoPortal(int which)
@@ -491,12 +468,11 @@ int GotoPortal(int which)
     if (game->GetArea() == 2) {
         return GotoDungeonPortal(worldman->dungeon[game->GetDungeon()], which);
     }
-    which &= ~kThroughEventRooms;
     ccEntryObj* best = 0;
     float bestDist = 0.0f;
-    ForEachPortalEntry([&](ccEntryObj* obj) {
+    For_Each_Portal(which, [&](ccEntryObj* obj) {
         const float dist = DistanceSq(obj->pos);
-        if (PortalWanted(obj, which) && (!best || dist < bestDist)) {
+        if (!best || dist < bestDist) {
             best = obj;
             bestDist = dist;
         }
@@ -540,7 +516,6 @@ ccTscb* memberJoin = 0;
 int AddMember(int id)
 {
     // Member Address: an address the player holds, a free party slot, someone not already along
-    constexpr int kPartyMax = 3;
     if (memberJoin) {
         if (memberJoin->param[0]) {
             return kPortalBusy; // the previous invite is still loading its member
@@ -551,7 +526,7 @@ int AddMember(int id)
     if (id > 0 && id < 32 && ccPartyManager.CheckMemberID(id) != -1) {
         return kResultOk; // already along (a party stays together through a story's return to town)
     }
-    if (id <= 0 || id >= 32 || !(saveData->partyMemberCall & (1 << id)) || ccPartyManager.GetNum() >= kPartyMax) {
+    if (id <= 0 || id >= 32 || !(saveData->partyMemberCall & (1 << id)) || ccPartyManager.GetNum() >= imoq::kActivePartyMax) {
         return 0;
     }
     memberJoin = ccStartThread(reinterpret_cast<void (*)(void*)>(ThreadPartyAdd), 0x22, 0x1000);
@@ -560,10 +535,6 @@ int AddMember(int id)
     return kResultOk;
 }
 
-// The action button on the nearest unopened treasure box in this area: step beside it and open the
-// item box menu on it, as the game control does for a target of that type (the menu opens the box
-// and hands over its item). 2 when it walked up to the box first, 0 when none is left or the action
-// is refused, 3 while not free.
 constexpr int kChestApproach = 2;
 
 // The menu the action button opens on a gimmick of each type (gamectrl.cpp's action button)
@@ -641,12 +612,6 @@ int OpenGimmick(int type)
     ccMenu->mode = 1;
     ccMenu->firstTime = 1;
     return kResultOk;
-}
-
-int OpenChest()
-{
-    constexpr int kItemBoxType = 0x4000; // base->type: an item box
-    return OpenGimmick(kItemBoxType);
 }
 
 // The action button on a character target (type << 16 | code, as TalkTo): when no event takes it,
@@ -820,46 +785,6 @@ int ChaosGate(int w0, int w1, int w2)
     saveData->areaCount = std::min(saveData->areaCount + 1, 10000);
     worldman->SetGenerateCode(w0, w1, w2);
     return kResultOk;
-}
-
-// One room toward target on this floor through its doors (rooms that start an event last): 1 when
-// already there, 2 after the step, 0 when it cannot be reached
-int StepTowardRoom(DUNGEON* dungeon, int target)
-{
-    const int here = RoomUnderPlayer(dungeon) >= 0 ? RoomUnderPlayer(dungeon) : LoadedRoom(dungeon);
-    if (here < 0 || target < 0 || target >= dungeon->NoRoom()) {
-        return 0;
-    }
-    if (here == target) {
-        return kResultOk;
-    }
-    const int rooms = dungeon->NoRoom();
-    const auto doors = FloorDoors(dungeon);
-    const auto event = EventRooms(dungeon);
-    for (const bool throughEvents : { false, true }) {
-        imoq::Vector<int> from(rooms, -1);
-        imoq::Vector<int> queue;
-        queue.push_back(here);
-        from[here] = here;
-        for (int q = 0; q < std::ssize(queue); q++) {
-            const int room = queue[q];
-            if (room == target) {
-                int step = room;
-                while (from[step] != here) {
-                    step = from[step];
-                }
-                EnterThroughDoor(dungeon, here, step);
-                return kRoomStep;
-            }
-            for (const int next : doors[room]) {
-                if (from[next] < 0 && (throughEvents || !event[next] || next == target)) {
-                    from[next] = room;
-                    queue.push_back(next);
-                }
-            }
-        }
-    }
-    return 0;
 }
 
 // WORLD_MAN::GetFieldType of an area built as a dungeon: dungeon 0 stands in for the field
@@ -1096,8 +1021,6 @@ int RunWorldCommand(imoq::TestCommand command, int arg)
         return ChangeServer(arg);
     case imoq::TestCommand::FinishTutorialMenu:
         return FinishTutorialMenu();
-    case imoq::TestCommand::OpenChest:
-        return OpenChest();
     case imoq::TestCommand::OpenGimmick:
         return OpenGimmick(arg);
     case imoq::TestCommand::RemoveMember:

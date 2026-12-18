@@ -1,21 +1,9 @@
-"""Raising a party member's friendship with gifts, as a player does through the member's menu
-(Talk, Trade, Present): ccMenuCtrl::PresentMenu case 6 values a gift and adds friendship by tier.
-The plan is made from the running game (Kite's bag, the members' bags and equipment) and the shop
-stock in the source tables; the runner then buys at a town's weapon shop and gives in a field.
-
-Gift values (PresentMenu): price * the member's trade rate / 10. An item on the member's wanted list
-(spcTradeLimitList) is worth 50000 unless they hold or wear one. Equipment counts only by how much it
-beats the member's best of that kind (a weapon: of their job's kind), against thresholds -3000, 0,
-1000 and 3000; anything else against 100, 5000, 10000 and 20000. Below each: +1, +10, +20, +50;
-above the last: +100.
-"""
+"""Plan Quarantine gifts from live inventories, then buy and give them through the menus."""
 import re
-from pathlib import Path
 
-from pcsx2 import wait
+from pcsx2 import ROOT, wait
 from story_vol1 import MAKE_ROOM_EQUIPMENT, MENU_IDLE_IDS, PORTAL_CLEAR_SECONDS, StoryError
 
-SRC = Path(__file__).resolve().parents[2]
 FRIENDSHIP_MAX = 1000  # Vol. 4's cap (ccSaveData::AddFriendship)
 SAVE_ITEMS = 0x30  # ccSaveData::itemList[18][40]
 SPC_PARAM, SPC_SIZE = 0x7488, 0xDC  # ccSaveData::spcParam[18]
@@ -48,44 +36,37 @@ def _block(src, name):
 
 def _tables():
     items = {}  # (category, id) -> (name, price, level)
-    item_src = (SRC / 'include/source/itemtbl_text.inc').read_text(encoding='latin-1')
+    item_src = (ROOT / 'include/source/itemtbl_text.inc').read_text(encoding='latin-1')
     for category, table in enumerate(ITEM_TABLES, 10):
         rows = re.finditer(r'\{ "([^"]*)", \'\w+\', -?\d+, (-?\d+),', _block(item_src, f'ccItemParam {table}[]'))
         for i, m in enumerate(rows):
             items[category, i] = (m.group(1), int(m.group(2)), 0)
-    equip_src = (SRC / 'include/source/equiptbl_text.inc').read_text(encoding='latin-1')
+    equip_src = (ROOT / 'include/source/equiptbl_text.inc').read_text(encoding='latin-1')
     equip_src = re.sub(r',\s*\n\s*', ', ', equip_src)
     for category, table in enumerate(EQUIP_TABLES):
         rows = re.finditer(r'\{ "([^"]*)", (?:"[^"]*"|nullptr|0), -?\d+, .*?\'\w+\', (-?\d+), \{ [^}]*\}, (-?\d+),',
                            _block(equip_src, f'ccEquipmentParam {table}[]'))
         for i, m in enumerate(rows):
             items[category, i] = (m.group(1), int(m.group(3)), int(m.group(2)))
-    trade_src = (SRC / 'src/source/tradelst.cpp').read_text(encoding='latin-1')
+    trade_src = (ROOT / 'src/source/tradelst.cpp').read_text(encoding='latin-1')
     rates = [[int(x) for x in r.split(',')] for r in re.findall(r'\{ ([-\d, ]+) \}', _block(trade_src, 'spcTradeRateTbl2['))]
-    wanted = []
-    for row in re.findall(r'\{ (\{ -?\d+, -?\d+, -?\d+ \}(?:,\s*\{ -?\d+, -?\d+, -?\d+ \})*),?\s*\}',
-                          _block(trade_src, 'spcTradeLimitList[').split('// Quarantine')[1]):
-        wanted.append({(int(c), int(i)) for i, c, _ in re.findall(r'\{ (-?\d+), (-?\d+), (-?\d+) \}', row)})
+    # Quarantine is the last volume. Keep empty rows so member IDs stay aligned.
+    table = _block(trade_src, 'spcTradeLimitList[')
+    rows = re.findall(r'^\s*\{((?:\s*\{[^{}]+\},?)*\s*)\},\s*$', table, re.M)
+    wanted = [{(int(category), int(item)) for item, category in re.findall(r'\{\s*(\d+),\s*(\d+),\s*1\s*\}', row)}
+              for row in rows[-len(rates):]]
     return items, rates, wanted
 
 
 ITEMS, RATES, WANTED = _tables()
 
 
-def shop_stock(kind, server):
-    """A town shop's stock in its list order (BuyMenu's rows): kind 'equip', 'item' or 'magic'."""
-    src = (SRC / 'src/source/shoplist.cpp').read_text()
-    names = [n.strip() for n in re.search(kind + r'ShopItemList\[[^\]]*\] = \{([^}]*)\}', src).group(1).split(',') if n.strip()]
-    body = re.search(r'static int ' + names[server] + r'\[ShopStockSlots\] = \{([^}]*)\}', src).group(1)
-    for macro in re.findall(r'#define (\w+)\s*\\?\s*\n?\s*([^\n]*0x[^\n]*)', src):
-        body = body.replace(macro[0], macro[1])
-    stock = []
-    for value in re.findall(r'0x[0-9A-Fa-f]+|-1', body):
-        if value == '-1':
-            break
-        v = int(value, 16)
-        stock.append((v >> 16, v & 0xFFFF))
-    return stock
+def equipment_stock(town):
+    source = (ROOT / 'src/source/shoplist.cpp').read_text(encoding='utf-8')
+    shops = _block(source, 'equipShopItemList[')[1:-1].split(',')
+    stock = _block(source, shops[town].strip() + '[').split('-1', 1)[0]
+    codes = (int(value, 16) for value in re.findall(r'0x[0-9A-Fa-f]+', stock))
+    return [(code >> 16, code & 0xFFFF) for code in codes]
 
 
 def item_name(item):
@@ -262,9 +243,8 @@ def _close_menus(s):
     raise StoryError(f'menu {s.hook["menuId"]} did not close')
 
 
-def buy(s, town, purchases):
+def buy(s, town, stock, purchases):
     """The town's weapon shop: Buy, each item's row, its count (Up adds one), OK and Yes."""
-    stock = shop_stock('equip', town)
     _open(s, TARGET_SHOP, WEAPON_SHOPS[town], MENU_VENDER, 'the weapon shop')
     _cursor_to(s, 'menuSelect', VENDER_BUY_ROW, PAD_DOWN, PAD_UP)
     _press(s, s.hook['padOk'])
@@ -313,26 +293,25 @@ def give(s, member_id, item):
     print(f'  gave {item_name(item)} to {member_id}: friendship {before} -> {after}', flush=True)
 
 
-
 def raise_friendship(s, town, members, words):
-    """From `town`: plan the gifts, buy what the bag lacks at the weapon shop, invite `members` and
-    gate to the field `words`, give, and back to the desktop."""
     s.player_ready()
-    state = [read_member(s, m) for m in members]
-    if all(m.friendship >= FRIENDSHIP_MAX for m in state):
-        return
-    purchases, gifts = plan(dict(read_bag(s)), [read_member(s, m) for m in members], shop_stock('equip', town))
-    for _ in range(3):  # (a new plan after making room can want other new kinds)
+    stock = equipment_stock(town)
+    for attempt in range(4):
+        state = [read_member(s, member) for member in members]
+        if all(member.friendship >= FRIENDSHIP_MAX for member in state):
+            return
         held = dict(read_bag(s))
-        new_kinds = sum(1 for item in purchases if item not in held)
+        purchases, gifts = plan(held, state, stock)
+        new_kinds = len(purchases.keys() - held.keys())
         if new_kinds <= BAG_SLOTS - len(held):
             break
-        s.cmd('make_room', new_kinds | MAKE_ROOM_EQUIPMENT)  # as a player clears the bag before shopping
-        purchases, gifts = plan(dict(read_bag(s)), [read_member(s, m) for m in members], shop_stock('equip', town))
+        if attempt == 3:
+            raise StoryError('No room for the planned gifts')
+        s.cmd('make_room', new_kinds | MAKE_ROOM_EQUIPMENT)
     cost = sum(price(item) * n for item, n in purchases.items())
     print(f'  gift plan: {len(gifts)} gifts, buying {sum(purchases.values())} items for {cost} GP', flush=True)
     if purchases:
-        buy(s, town, purchases)
+        buy(s, town, stock, purchases)
     s.invite(*members)
     s.gate(words, clear_bag=False)  # the gifts were just bought
     # A member's menu closes in battle (SpcMenu): clear the field first, as a player would
