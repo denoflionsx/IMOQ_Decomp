@@ -34,6 +34,7 @@ public:
     /* 0x2AC */ int proccess;
     /* 0x2B0 */ int operate;
     /* 0x2B4 */ ccTscb* tscb;
+    /* 0x2B8 */ int ImportVolume = 0;
 
     int GetPort()
     {
@@ -79,7 +80,7 @@ public:
     void EndReq();
     void SlotSelectReq();
     void LoadInfoReq(int pn);
-    void LoadInfoPrevReq(int pn);
+    void LoadInfoPrevReq(int pn, int volume);
     void LoadSelectReq();
     void LoadDataReq(int fn);
     void LoadDataPrevReq(int fn);
@@ -88,8 +89,8 @@ public:
     void BootCheckReq();
     void NextProccess(int sel);
     const char* GetMessage(int pn);
-}; /* size 0x2b8 */
-static_assert(sizeof(ccSaveSys) == 0x2b8);
+}; /* size 0x2bc */
+static_assert(sizeof(ccSaveSys) == 0x2bc);
 
 extern ccSaveSys* saveSys;
 
