@@ -1,4 +1,6 @@
 """Volume 1 sidequests."""
+from functools import partial
+
 from story_vol1 import DUN_LOIREAG, MAC_ANU, StoryError
 from story_vol2 import dungeon_points
 from story_vol3 import back_in_town, to_town
@@ -56,52 +58,22 @@ def bbs_unlock(s, group, thread, post, step=1):
     s.log_out()
 
 
-def open_gott_statue(s):
-    """Open the room's Gott Statue and take its three items (the event dungeon's room itemID is the
-    third: the Kotetsu Sword in Far Thunder, the Spiral Edge in Melody)."""
-    s.open_statue()
+def quest_chain(play, unlocks):
+    return {group: (after, partial(play, group=group)) for group, after in unlocks.items()}
 
 
 def goblin(s, group):
     """The Gob Kings' tag: BBS 9/(group - 50) gives a Δ field; from Mac Anu, alone (any party member
     makes the event block the words), gate there; a golden goblin appears beside Kite and runs.
     Catching and defeating it gives the reward."""
+    if group != FIRST_GOBLIN:
+        require(s, group - 1)
     bbs_unlock(s, group, GOBLIN_THREAD, group - FIRST_GOBLIN, GOBLIN_UNLOCK_STEP)
     arrive(s, MAC_ANU)  # a party disbands on logging out: Kite is alone, as the event needs
     s.gate(GOBLIN_FIELDS[group])
     s.play_scene(lambda: s.step_done(group, GOBLIN_CHALLENGE_STEP) and s.hook['playerReady'] == 1,
                  "the goblin's challenge")
     s.defeat(lambda: s.done(group), 'the golden goblin', timeout=GOBLIN_TIMEOUT)
-
-
-def s50(s):
-    """GOB1-1 (after G11): Stehoney in Detestable Golden Sunny Demon; item (6, 60)."""
-    goblin(s, 50)
-
-
-def s51(s):
-    """GOB1-2 (after G17 and S50): Jonue in Detestable Golden Messenger; item (7, 60)."""
-    require(s, 50)
-    goblin(s, 51)
-
-
-def s52(s):
-    """GOB1-3 (after G21 and S51): Detestable Golden Scent; item (8, 60)."""
-    require(s, 51)
-    goblin(s, 52)
-
-
-def s53(s):
-    """GOB1-4 (after G24 and S52): Detestable Golden New Truth; item (9, 60)."""
-    require(s, 52)
-    goblin(s, 53)
-
-
-def s54(s):
-    """GOB1-5 (after the Vol. 1 ending, G31, and S53): Detestable Golden Gate; key item 50. Runs
-    from the Vol. 2 start save."""
-    require(s, 53)
-    goblin(s, 54)
 
 
 def s55(s):
@@ -128,7 +100,7 @@ def s58(s):
     # The statue's sword is what point 2's step 5 waits for ("no active objects" counts the untaken
     # item): once Kite has it, "(Sanjuro was looking for this.)" and a room change to point 1 (B1),
     # where his "Give" (step 6; OK picks "Give", choice 1) sends the game back to Mac Anu
-    open_gott_statue(s)
+    s.open_statue()
     s.play_scene(lambda: s.done(58), 'the Kotetsu Sword for Sanjuro', timeout=600)
     if not s.done(58):
         s.floor = 0 if s.step_done(58, 5) else s.floor  # the room change put the party on B1
@@ -188,7 +160,7 @@ def s61(s):
     s.play_scene(lambda: False, 'Natsume')
     s.goto_point(2)
     s.play_scene(lambda: False, 'the statue room')
-    open_gott_statue(s)
+    s.open_statue()
     # With the Spiral Edge, Natsume's "Give" (step 5) can run at once, in the statue room; OK picks
     # "Give" (choice 1) and the game returns to Mac Anu. Otherwise it runs back at point 1.
     s.play_scene(lambda: s.done(61), 'the Spiral Edge for Natsume', timeout=300)
@@ -214,19 +186,13 @@ def s62(s):
     s.until('back in Mac Anu', lambda: s.done(62) and back_in_town(s), 300)
 
 
-# group: (the main group whose kept save is the earliest valid start, scenario). Chains (GOB1-1..5,
-# GALDE01 -> 02) need the earlier group in the same run; G100 is the Vol. 2 start, the first
-# save after the Vol. 1 ending (G31).
+# Quest -> (play after main event, scenario). Mail 32 locks the desktop until G102.
 SIDEQUESTS = {
-    50: (11, s50),
-    51: (17, s51),
-    52: (21, s52),
-    53: (24, s53),
-    54: (100, s54),
+    **quest_chain(goblin, {50: 11, 51: 17, 52: 21, 53: 24, 54: 102}),
     55: (12, s55),
     58: (21, s58),
     59: (21, s59),
     60: (24, s60),
     61: (17, s61),
-    62: (100, s62),
+    62: (102, s62),
 }

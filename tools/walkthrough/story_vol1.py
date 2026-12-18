@@ -20,7 +20,8 @@ AREA_BAG_SLOTS = 30  # empty bag slots gate() leaves before an area (of 40): dro
 MAKE_ROOM_EQUIPMENT = 0x10000  # make_room may throw away equipment no shop sells too (never a story's item)
 MAKE_ROOM_ASK = 0x20000  # make_room only answers whether the open pickup window leaves its find
 BAG_SLOTS_FOR_A_PICKUP = 4  # empty bag slots make_room leaves before a statue or a treasure box
-CHEST_APPROACH = 2  # open_chest / open_gimmick's result after walking up to it
+CHEST_APPROACH = 2
+GIMMICK_ITEM_BOX = 0x4000
 GIMMICK_ITEM_IDOL = 0x100000  # base->type of a dungeon's Gott Statue (the action button opens kMenuItemIdol)
 MENU_GATE_HACK = 62  # kMenuGtHack
 STRAY_MENUS = (21, 22, 28)  # kMenuSpc, kMenuPc: talking to a party member; kMenuGate: a gate object (G310's after-boss scene). Opened by a stray confirm tap
@@ -101,38 +102,29 @@ class Story:
         self.hook.checkpoint()
         print(f'SAVED {group}', flush=True)
 
-    def play_scene(self, until, desc, timeout=300):
-        """Play a scene through (OK through lines, tutorial menus) until `until()`, or until the player
-        has been free to act for a while, meaning the scene is over without it. Returns until()."""
-        quiet = [None]
+    def play_scene(self, until, desc, timeout=300, quiet_frames=SCENE_OVER_FRAMES):
+        """Advance dialogue until the condition fires or control returns to the player."""
+        quiet_since = None
 
         def over():
+            nonlocal quiet_since
             if until():
                 return True
-            free = self.hook['playerReady'] == 1 and self.hook['menuId'] in MENU_IDLE_IDS
-            if not free:
-                quiet[0] = None
-            elif quiet[0] is None:
-                quiet[0] = self.hook['frames']
-            return free and self.hook['frames'] - quiet[0] >= SCENE_OVER_FRAMES
+            if self.hook['playerReady'] != 1 or self.hook['menuId'] not in MENU_IDLE_IDS:
+                quiet_since = None
+                return False
+            frame = self.hook['frames']
+            if quiet_since is None:
+                quiet_since = frame
+            return frame - quiet_since >= quiet_frames
+
         self.tutorial_menus(over, desc, timeout=timeout, confirm_when_locked=True)
         return until()
 
     def end_at_desktop(self):
-        """Finish a group on the desktop: let any scene or dialog play out until the player has been
-        free to act for a while, then log out and wait for the desktop. Saving mid-dialog and
-        reloading The World would replay the scene from a half-finished state."""
+        # Saving during dialogue can replay a partially completed scene on reload.
         if self.hook['scene'] == SCENE_WORLD:
-            quiet = [None]
-
-            def settled():
-                free = self.hook['playerReady'] == 1 and self.hook['menuId'] in MENU_IDLE_IDS
-                if not free:
-                    quiet[0] = None
-                elif quiet[0] is None:
-                    quiet[0] = self.hook['frames']
-                return free and self.hook['frames'] - quiet[0] >= QUIET_FRAMES
-            self.tutorial_menus(settled, 'the scene to finish', timeout=300, confirm_when_locked=True)
+            self.play_scene(lambda: False, 'the scene to finish', quiet_frames=QUIET_FRAMES)
         if self.hook['scene'] != SCENE_DESKTOP:
             self.log_out()
         self.desktop_idle()
@@ -339,7 +331,7 @@ class Story:
         the menu to close."""
         self.player_ready()
         self.make_room()
-        self.until('a treasure box', lambda: self.cmd('open_chest') == 1, 30)  # 2: walked up to it first
+        self.until('a treasure box', lambda: self.cmd('open_gimmick', GIMMICK_ITEM_BOX) == 1, 30)  # 2: walked up to it first
         wait('', lambda: self.hook['menuId'] == MENU_ITEM_BOX, 10, self.hook)
         self.tutorial_menus(lambda: self.hook['menuId'] != MENU_ITEM_BOX and self.hook['playerReady'] == 1,
                             'the treasure box', confirm_when_locked=True)

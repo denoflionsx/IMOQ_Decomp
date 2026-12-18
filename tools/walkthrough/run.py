@@ -20,13 +20,6 @@ from story_vol1 import Story, StoryError
 
 MAIN = {**story_vol1.SCENARIOS, **story_vol2.SCENARIOS, **story_vol3.SCENARIOS, **story_vol4.SCENARIOS}
 SIDE = {**side_vol1.SIDEQUESTS, **side_vol2.SIDEQUESTS, **side_vol3.SIDEQUESTS, **side_vol4.SIDEQUESTS}
-# Wait out the desktop locks (mail 32, mails 35/36, news 28), the server shutdown
-# and the opening sequences that temporarily remove member addresses.
-QUESTS_RESUME_AFTER = {
-    100: 102, 101: 102, 106: 108,
-    200: 205, 201: 205, 202: 205, 203: 205, 204: 205,
-    300: 304, 301: 304,
-}
 ENDINGS = {30: 31, 115: 116, 218: 219, 313: 314}
 CONVERSIONS = {100, 200, 300}
 # The return to Lia Fail starts G309. S264 also completes S361 without another visit.
@@ -34,29 +27,32 @@ AUTOMATIC = {309: (308, 6), 361: (264, 0)}
 
 
 def route():
+    quests = sorted(SIDE.items())
     for main, play in sorted(MAIN.items()):
         yield main, main, play
-        for quest, (after, scenario) in sorted(SIDE.items()):
-            if QUESTS_RESUME_AFTER.get(after, after) == main:
+        for quest, (after, scenario) in quests:
+            if after == main:
                 yield quest, main, scenario
 
 
 def event_tables():
-    source = (pcsx2.ROOT / 'src/source/evtbl.cpp').read_text()
+    source = (pcsx2.ROOT / 'src/source/evtbl.cpp').read_text(encoding='utf-8')
+
+    def table(name, base):
+        body = source.split(f'ccEvTbl eventTbl{name}[', 1)[1].split('};', 1)[0]
+        rows = re.findall(r'\{\s*(\w+),\s*(.*?)\s*\}', body)
+        return {base + index: title.strip('"') for index, (script, title) in enumerate(rows) if script != '0'}
+
     events = {}
     for volume in range(4):
-        for kind, offset in [('M', 0), ('S', 50)]:
-            table = source.split(f'ccEvTbl eventTbl{kind}{volume + 1}[', 1)[1].split('};', 1)[0]
-            for index, row in enumerate(re.findall(r'\{\s*(\w+),\s*(.*?)\s*\}', table)):
-                if row[0] != '0':
-                    events[volume * 100 + offset + index] = row[1].strip('"')
+        events.update(table(f'M{volume + 1}', volume * 100))
+        events.update(table(f'S{volume + 1}', volume * 100 + 50))
     planned = [group for group, _, _ in route()]
     expected = set(events) | CONVERSIONS
     covered = set(planned) | set(ENDINGS.values())
-    if expected != covered or len(planned) != len(set(planned)) or not events:
+    if expected != covered or len(covered) != len(planned) + len(ENDINGS) or not events:
         raise StoryError(f'Route differs from evtbl.cpp. Missing {sorted(expected - covered)}, extra {sorted(covered - expected)}')
-    table = source.split('ccEvTbl eventTblM[', 1)[1].split('};', 1)[0]
-    letters = {400 + index for index, row in enumerate(re.findall(r'\{\s*(\w+),', table)) if row != '0'}
+    letters = table('M', 400).keys()
     if letters != mail.THREADS.keys():
         raise StoryError(f'Mail groups differ from evtbl.cpp {sorted(letters ^ mail.THREADS.keys())}')
     return events
@@ -90,10 +86,7 @@ def run(story, args, events, report):
                     raise StoryError(f'{name} finished ahead of the walkthrough')
                 row['status'] = 'automatic'
             else:
-                if group in side_vol4.REQUIRES:
-                    missing = side_vol4.missing_requirements(story, group)
-                    if missing:
-                        raise StoryError(f'{name} requires {missing}')
+                check_flags(story, side_vol4.REQUIRES.get(group, ()))
                 town = story.last_town()
                 play(story)
                 story.until(f'{name} complete', lambda: finished(story), 120)
@@ -164,7 +157,10 @@ def main():
     parser.add_argument('--until', type=int, metavar='GROUP', help='stop after a main event or sidequest')
     parser.add_argument('--check', action='store_true', help='check event coverage without launching PCSX2')
     args = parser.parse_args()
-    events = event_tables()
+    try:
+        events = event_tables()
+    except StoryError as error:
+        parser.error(str(error))
     print(f'{len(events) - len(SIDE)} story events, {len(SIDE)} sidequests, {len(CONVERSIONS)} conversions, {len(mail.THREADS)} mail threads')
     if args.check:
         return 0

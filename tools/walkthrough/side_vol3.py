@@ -1,4 +1,5 @@
 """Volume 3 sidequests."""
+from side_vol1 import quest_chain
 from story_vol1 import DUN_LOIREAG, MAC_ANU, ROOM_STEP, StoryError
 from story_vol2 import TARGET_NPC, dungeon_points
 from story_vol3 import CARMINA_GADELICA, FORT_OUPH, to_town
@@ -111,32 +112,6 @@ def search(s, group):
         s.play_scene(lambda: s.step_done(group, step), f'{name} in town {town}')
     s.until(f'{name} found everywhere', lambda: s.done(group))
     s.end_at_desktop()
-
-
-# scenarios: one per sub event group
-def s250(s):
-    """Stehoney T, round 1: BBS 24/0, Detestable Gambler's Sunny Demon. Reward (6, 62)."""
-    gambler(s, 250)
-
-
-def s251(s):
-    """Round 2: BBS 24/1, Detestable Gambler's Messenger. Reward (7, 62)."""
-    gambler(s, 251)
-
-
-def s252(s):
-    """Round 3 (after G210): BBS 24/2, Detestable Gambler's Scent. Reward (8, 62)."""
-    gambler(s, 252)
-
-
-def s253(s):
-    """Round 4 (after G210): BBS 24/3, Detestable Gambler's New Truth. Reward (9, 62)."""
-    gambler(s, 253)
-
-
-def s254(s):
-    """Round 5 (after G218, so in Vol. 4): BBS 24/4, Detestable Gambler's Gate. Key item 52."""
-    gambler(s, 254)
 
 
 def s255(s):
@@ -324,57 +299,19 @@ def s266(s):
     s.end_at_desktop()
 
 
-def s267(s):
-    """SEARCH Mimiru (needs Vol. 2's key item 287, from G165)."""
-    search(s, 267)
-
-
-def s268(s):
-    """SEARCH BT."""
-    search(s, 268)
-
-
-def s269(s):
-    """SEARCH Bear (needs Vol. 2's key item 288, from G166)."""
-    search(s, 269)
-
-
-def s270(s):
-    """SEARCH Sora."""
-    search(s, 270)
-
-
-def s271(s):
-    """SEARCH Crim (needs Vol. 2's key item 290, from G168)."""
-    search(s, 271)
-
-
-def s272(s):
-    """SEARCH Silver Knight."""
-    search(s, 272)
-
-
-def s273(s):
-    """SEARCH A-20 (needs Vol. 2's key item 289, from G167)."""
-    search(s, 273)
-
-
-def s274(s):
-    """SEARCH Subaru."""
-    search(s, 274)
-
-
-def s275(s):
-    """SEARCH Tsukasa: appears once all eight other searches are done (event status 41 = 8)."""
-    search(s, 275)
-
-
-# Fort Ouph opens in G203; the Gambler, partner and Ryoko groups need G204 or G210; G254 and G263
-# need G218, whose ending converts the game to Vol. 4 (G301 unlocks logging in again)
+# Wait for the server at G205 and Quarantine's news 28 at G304.
 SIDEQUESTS = {
-    250: (204, s250), 251: (204, s251), 252: (210, s252), 253: (210, s253), 254: (301, s254),
-    255: (204, s255), 256: (204, s256), 257: (210, s257), 259: (204, s259), 260: (204, s260),
-    261: (210, s261), 262: (204, s262), 263: (301, s263), 264: (201, s264), 265: (203, s265),
-    266: (204, s266), 267: (203, s267), 268: (203, s268), 269: (203, s269), 270: (203, s270),
-    271: (203, s271), 272: (203, s272), 273: (203, s273), 274: (203, s274), 275: (203, s275),
+    **quest_chain(gambler, {250: 205, 251: 205, 252: 210, 253: 210, 254: 304}),
+    255: (205, s255),
+    256: (205, s256),
+    257: (210, s257),
+    259: (205, s259),
+    260: (205, s260),
+    261: (210, s261),
+    262: (205, s262),
+    263: (304, s263),
+    264: (205, s264),
+    265: (205, s265),
+    266: (205, s266),
+    **quest_chain(search, dict.fromkeys(SEARCHES, 205)),
 }

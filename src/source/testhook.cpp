@@ -94,7 +94,7 @@ int RunCommand(imoq::TestCommand command, int arg)
 
 } // namespace
 
-bool ccTestArmed()
+static bool ccTestArmed()
 {
     return ccTestHook.magic == imoq::kTestHookMagic;
 }
@@ -124,44 +124,41 @@ bool ccTestBootNewGame()
     return ccTestArmed() && ccTestHook.boot == imoq::TestBoot::NewGame;
 }
 
-// TestBoot::LoadSlot: the demo thread requests the load and the save system's thread performs it
-// (ccTestRunBootLoad), since that thread is still using the card for its boot check and card
-// commands must not interleave.
+// Only the save thread may access the card during its boot check.
 enum class BootLoad {
     Idle,
     Requested,
-    Done,
+    Loaded,
 };
-static BootLoad bootLoad = BootLoad::Idle;
-static bool bootLoadOk = false;
+static BootLoad sBootLoad = BootLoad::Idle;
 
 bool ccTestBootLoadSlot()
 {
     if (!ccTestArmed() || ccTestHook.boot != imoq::TestBoot::LoadSlot) {
         return false;
     }
-    if (bootLoad == BootLoad::Idle) {
-        bootLoad = BootLoad::Requested;
+    if (sBootLoad == BootLoad::Idle) {
+        sBootLoad = BootLoad::Requested;
     }
-    if (bootLoad != BootLoad::Done) {
-        return false;
-    }
-    if (!bootLoadOk) {
-        ccTestHook.boot = imoq::TestBoot::Normal; // try once; the driver reports the failure
-    }
-    return bootLoadOk;
+    return sBootLoad == BootLoad::Loaded;
 }
 
 bool ccTestRunBootLoad()
 {
-    if (bootLoad != BootLoad::Requested) {
+    if (sBootLoad != BootLoad::Requested) {
         return false;
     }
     saveSys->port = 0;
     saveSys->fileNum = 0;
-    bootLoadOk = saveSys->ReadInfo() && saveSys->ReadSlot() == 0x1017;
-    ccTestHook.result = bootLoadOk ? kResultOk : -4;
-    bootLoad = BootLoad::Done;
+    if (saveSys->ReadInfo() && saveSys->ReadSlot() == 0x1017) {
+        ccTestHook.result = kResultOk;
+        sBootLoad = BootLoad::Loaded;
+    }
+    else {
+        ccTestHook.result = -4;
+        ccTestHook.boot = imoq::TestBoot::Normal;
+        sBootLoad = BootLoad::Idle;
+    }
     return true;
 }
 
