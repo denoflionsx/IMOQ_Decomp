@@ -1988,7 +1988,7 @@ void ccSpcCheckLevelUp()
             if (CheckPartyMemberExp(saveData, n)) {
                 if (checkPartyMenberNum(n) == -1) {
                     p = saveData->GetSpcParam(n);
-                    tbl = &LevelUpParamTbl[p->base.id];
+                    tbl = ccGetLevelUpParam(volumeNum, p->base.id);
                     elm = &p->elm;
 
                     while (p->base.exp >= imoq::kExpPerLevel) {
