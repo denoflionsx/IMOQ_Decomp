@@ -413,7 +413,7 @@ int ccSaveSys::CheckClearData()
     int i;
 
     for (port = 0; port < 2; port++) {
-        if (ccMc->CheckPort(port, 0) < 0) {
+        if (ccMc->CheckPort(port, 0, false) < 0) {
             if (ccMc->ReadSys(port, 0, infoTemp, sizeof(infoTemp), imoq::kUnifiedSaveVolume) != 5) {
                 if (CheckRightInfo(infoTemp)) {
                     for (i = 0; i < std::ssize(infoTemp); i++) {
@@ -460,7 +460,7 @@ void ccSaveSys::MainProccess()
     if ((result & 0xFFF) == 1) {
         return;
     }
-    chk = ccMc->CheckPort(port, 0);
+    chk = ccMc->CheckPort(port, 0, operate != 1 && operate != 2);
     if (chk == 0) {
         if (port == 0) {
             result = 0x2005;
@@ -496,27 +496,6 @@ void ccSaveSys::MainProccess()
                     proccess = 1;
                     return;
                 case 3:
-                    if (operate == 2) {
-                        break;
-                    }
-                    if (operate == 1) {
-                        switch (volumeNum) {
-                        default:
-                            result = 0x103B;
-                            break;
-                        case 2:
-                            result = 0x103C;
-                            break;
-                        case 3:
-                            result = 0x103D;
-                            break;
-                        case 4:
-                            result = 0x103E;
-                            break;
-                        }
-                        proccess = 1;
-                        return;
-                    }
                     result = 0x2008;
                     proccess = 1;
                     return;
