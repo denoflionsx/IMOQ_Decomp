@@ -184,6 +184,7 @@ void ccThGameCtrl(ccTscb* tsm)
             ccSndGameOver();
             {
                 ccTscb* tscbG;
+                int cnt;
                 int i;
                 ccSpcChar* ch;
                 int df;
@@ -192,7 +193,11 @@ void ccThGameCtrl(ccTscb* tsm)
 
                 SetStatus(6, game);
 
+                cnt = 0;
                 while (tscbG->param[0] <= 0) {
+                    if (cnt++ == 20) {
+                        compulsionGameOver = 2;
+                    }
                     for (i = 0; i < 5; i++) {
                         ch = SpcChar(i);
                         if (ch && ccCheckTarget(ch)) {
@@ -213,7 +218,7 @@ void ccThGameCtrl(ccTscb* tsm)
 
                     tsm->Breath(1);
                 }
-
+                compulsionGameOver = 2;
                 game->InitScene();
                 tsm->mask |= 1;
                 ccDeleteAllThread();
@@ -561,6 +566,11 @@ void ccThGameCtrl(ccTscb* tsm)
 
                             else if (fn & 0x1000000) {
                                 OpenMenu(ccMenu, 0x2E, 1);
+                                pl->pauseSW = 1;
+                                cmndNum = 5;
+                            }
+                            else if (fn & 0x10000000) {
+                                OpenMenu(ccMenu, 0x5A, 1);
                                 pl->pauseSW = 1;
                                 cmndNum = 5;
                             }
@@ -921,7 +931,7 @@ static int ccCheckTargetRange(ccChar* cmnd)
                     ds = 400.0f;
                 }
             }
-            else if (cmnd->base->type & 0x8001F00) {
+            else if (cmnd->base->type & 0x18001F00) {
                 ds = 300.0f;
             }
 

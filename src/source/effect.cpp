@@ -1609,9 +1609,7 @@ void ccEffect::Main()
             if (temp[1].i-- < 0) {
                 flags = 1;
                 if (ccCheckTarget(targetPtr)) {
-                    sceVu0CopyVector(sp, targetPtr->pos);
-                    sp[2] += 0.5f * targetPtr->base->height;
-                    sceVu0SubVector(speed, sp, pos);
+                    sceVu0SubVector(speed, posT, pos);
                     sceVu0Normalize(speed, speed);
                 }
                 else {
@@ -2118,6 +2116,7 @@ void ccEffect::Main()
             anm = (ccAnm*)temp[1].i;
             delete anm;
             temp[1].i = 0;
+            endFlag = 1;
         default:
             goto end;
         }
@@ -3151,9 +3150,7 @@ void ccEffect::Main()
             int maxFragmentTbl[4] = { 6, 8, 10, 12 };
 
             if (ccCheckTarget(targetPtr)) {
-                sceVu0CopyVector(sp, targetPtr->pos);
-                sp[2] += 0.5f * targetPtr->base->height;
-                sceVu0SubVector(sp, sp, pos);
+                sceVu0SubVector(sp, posT, pos);
                 dd = sqrtf(sceVu0InnerProduct(sp, sp));
                 if (dd < fabs(velocity)) {
                     (*sw)++;
@@ -3196,7 +3193,7 @@ void ccEffect::Main()
                 td = 0.033f * rr;
                 rr += 100.0f;
                 if (ccCheckTarget(targetPtr)) {
-                    effSkillChargeObj(targetPtr, rr, param, (int*)&temp[0], cnt >> 1);
+                    effSkillChargeObj(targetPtr, posT, rr, param, (int*)&temp[0], cnt >> 1);
                 }
 
                 b--;
@@ -6835,6 +6832,7 @@ void effSkillTornadeThunderPos(float* tpos, float* offset, int level)
 ccEffect* effSkillChargeObject(ccChar* tp, int atr, int lvl)
 {
     ccEffect* eff;
+    sceVu0FVECTOR p;
 
     eff = effc->NewEffect(-18, 0);
 
@@ -6842,6 +6840,10 @@ ccEffect* effSkillChargeObject(ccChar* tp, int atr, int lvl)
         eff->lifeTime = 200;
 
         SetTarget(eff, tp);
+        // Aim at the target's middle
+        sceVu0CopyVector(p, tp->pos);
+        p[2] += 0.5f * tp->base->height;
+        sceVu0CopyVector(eff->posT, p);
 
         eff->param = atr;
 
@@ -6857,7 +6859,7 @@ ccEffect* effSkillChargeObject(ccChar* tp, int atr, int lvl)
 
 static float effIV = -4.0f;
 
-void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait)
+void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wait)
 {
     ccEffect* eff;
     float sc;
@@ -6867,7 +6869,6 @@ void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait)
     float d2;
     float v = -40.0f;
     sceVu0FVECTOR sp;
-    sceVu0FVECTOR cp;
     sceVu0FVECTOR deg;
     sceVu0FVECTOR ap;
     int rn;
@@ -6908,9 +6909,6 @@ void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait)
     eff = effc->NewEffect(en, 0);
 
     if (eff) {
-        sceVu0CopyVector(cp, tp->pos);
-        cp[2] += 0.5f * tp->base->height;
-
         rr = (r + (rn & 0xFF0) % 20) - 10.0f;
         d1 = DEG2RAD(rn % 0x6000 - 0x2400);
         rz = rr * cosf(d1);
@@ -6945,6 +6943,7 @@ void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait)
         }
 
         sceVu0CopyVector(eff->pos, sp);
+        sceVu0CopyVector(eff->posT, cp);
 
         eff->lifeTime = 60;
 
@@ -7584,6 +7583,7 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
     ccEffect* eff;
     ccAnm* ap;
     sceVu0FVECTOR r;
+    sceVu0FVECTOR pos;
     short ds;
     short dd;
     int i;
@@ -7607,19 +7607,19 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
             r[2] = DEG2RAD(dd + ds + 0x4000);
 
             rd = DEG2RAD(dd + ds + 0x8000);
-            p[0] = tcdRadius[size] * cosf(rd);
-            p[1] = tcdRadius[size] * sinf(rd);
-            sceVu0AddVector(p, p, c);
-            p[2] += 300.0f;
-            p[3] = 1.0f;
-            zd = p[2];
-            p[2] = ccLandHitCheck(p, 0x20000001);
-            if (zd == p[2]) {
-                p[2] = zd - 300.0f;
+            sceVu0CopyVector(pos, c);
+            pos[0] += tcdRadius[size] * cosf(rd);
+            pos[1] += tcdRadius[size] * sinf(rd);
+            pos[2] += 300.0f;
+            pos[3] = 1.0f;
+            zd = pos[2];
+            pos[2] = ccLandHitCheck(pos, 0x20000001);
+            if (zd == pos[2]) {
+                pos[2] = zd - 300.0f;
             }
-            p[2] += -96.5f;
+            pos[2] += -96.5f;
 
-            sceVu0CopyVector(eff->pos, p);
+            sceVu0CopyVector(eff->pos, pos);
             sceVu0CopyVector(eff->posT, c);
             sceVu0CopyVector(eff->rot, r);
             eff->scale[3] = tcdRadius[size];
@@ -7640,6 +7640,7 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
             eff->temp[1].i = (spointer)ap;
 
             eff->temp[2].i = i;
+            eff->lifeTime = 600;
         }
     }
     return eff;

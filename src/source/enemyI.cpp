@@ -197,7 +197,7 @@ void ccEnemyI::action()
                 }
 
                 if (atkCnt < 24 && targetDist > 250.0f) {
-#pragma stale_hascall(0, 0, 0, 1, 0, 0, 1, 1)
+#pragma stale_hascall(0, 0, 0, 1, 0, 0, 0, 1)
                     actFollow(targetDirc, 0.16f, 40.0f, 0.1f, 0.0f);
                 }
                 else {

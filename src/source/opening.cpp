@@ -131,7 +131,7 @@ int ccOpening_Control::Main()
 
 int ccOpening_Control::LogoMain()
 {
-    static const char openingFile[12] = "opening.pss";
+    static const char openingFile[13] = "opening2.pss";
     int br;
     switch (m_LogoAct) {
     case 0:
@@ -873,6 +873,20 @@ void ccOpening_Control::Delete()
 
     cc3d->DelLightGrp(m_O_light);
     delete m_O_light;
+}
+
+// The title menu gains a fourth entry from volume 2 on; clear is unused
+void ccOpening_Control::SetMaxCur(int clear)
+{
+    switch (m_NowVol) {
+    case 1:
+        break;
+    case 2:
+    case 3:
+    case 4:
+        m_Max_CurNO = 4;
+        break;
+    }
 }
 
 ccOpening_Control::ccOpening_Control()

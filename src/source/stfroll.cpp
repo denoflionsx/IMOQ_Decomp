@@ -200,11 +200,11 @@ public:
 }; /* size 0x13e4 */
 typedef char check_size_ccThStaffRollCtrl[sizeof(ccThStaffRollCtrl) == 0x13e4 ? 1 : -1];
 
-static int SR_RND_FADEIN_TIME = 66;
-static int SR_RND_FADEOUT_TIME = 50;
+static int SR_RND_FADEIN_TIME = 55;
+static int SR_RND_FADEOUT_TIME = 45;
 static int SR_BG_FIX_TIME = 110;
-static int SR_BG_FADEIN_TIME = 50;
-static int SR_BG_FADEOUT_TIME = 30;
+static int SR_BG_FADEIN_TIME = 45;
+static int SR_BG_FADEOUT_TIME = 25;
 static int SR_ONLYBG_FADEIN_TIME = 60;
 static int SR_ONLYBG_FADEOUT_TIME = 96;
 static int SR_ONLYBG_FIX_TIME = 90;

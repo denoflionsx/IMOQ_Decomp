@@ -26,6 +26,7 @@
 #include "system/system.h"
 #include "system/sysblt.h"
 #include "source/vector.h"
+#include "source/ccSaveData.h"
 
 class FIELDMAPICON {
 public:
@@ -147,6 +148,12 @@ BG_INFO_TABLE BG_TBL_A2[4] = {
       6000.0f,
       90.0f },
 };
+BG_INFO_TABLE BG_TBL_A3[4] = {
+    { 0, "CMP_sfa7bac1", "CMP_sfa7clo1_1", "CMP_sfa7clo1_2", "CMP_sfa7mou1", "LGT_sfa7lig_1", "ANM_sfa7bac1a", 0.0f, 0.0f, 0.0f, 3500.0f, 7500.0f, 100.0f },
+    { 0, "CMP_sfa7bac2", "CMP_sfa7clo2_1", "CMP_sfa7clo2_2", "CMP_sfa7mou2", "LGT_sfa7lig_2", "ANM_sfa7bac2a", 10.0f, 15.0f, 5.0f, 500.0f, 6500.0f, 90.0f },
+    { 0, "CMP_sfa7bac3", "CMP_sfa7clo3_1", "CMP_sfa7clo3_2", "CMP_sfa7mou3", "LGT_sfa7lig_3", "ANM_sfa7bac3a", 0.0f, 15.0f, 10.0f, 3000.0f, 6000.0f, 90.0f },
+    { 0, "CMP_sfa7bac4", "CMP_sfa7clo4_1", "CMP_sfa7clo4_2", "CMP_sfa7mou4", "LGT_sfa7lig_4", "ANM_sfa7bac4a", 0.0f, 10.0f, 20.0f, 2000.0f, 6000.0f, 90.0f },
+};
 char* BaseMesh_A[1] = { "MDL_sfa5tur1" };
 char* SmallCoverMesh_A[7] = { "MDL_sfa5tur2", "MDL_sfa5tur3", "MDL_sfa5tur4", "MDL_sfa5tur5", "MDL_sfa5tur6", "MDL_sfa5tur7", "MDL_sfa5tur8" };
 // Unused
@@ -228,6 +235,12 @@ BG_INFO_TABLE BG_TBL_B2[4] = {
       300.0f,
       5500.0f,
       100.0f },
+};
+BG_INFO_TABLE BG_TBL_B3[4] = {
+    { 0, "CMP_sfb7bac1", "CMP_sfb7clo1_1", "CMP_sfb7clo1_2", "CMP_sfb7mou1", "LGT_sfb7lig_1", "ANM_sfb7bac1a", 35.0f, 20.0f, 5.0f, 0.0f, 7500.0f, 100.0f },
+    { 0, "CMP_sfb7bac2", "CMP_sfb7clo2_1", "CMP_sfb7clo2_2", "CMP_sfb7mou2", "LGT_sfb7lig_2", "ANM_sfb7bac2a", 50.0f, 18.0f, 20.0f, 4700.0f, 8500.0f, 100.0f },
+    { 0, "CMP_sfb7bac3", "CMP_sfb7clo3_1", "CMP_sfb7clo3_2", "CMP_sfb7mou3", "LGT_sfb7lig_3", "ANM_sfb7bac3a", 15.0f, 7.0f, 9.0f, 3000.0f, 6000.0f, 100.0f },
+    { 0, "CMP_sfb7bac4", "CMP_sfb7clo4_1", "CMP_sfb7clo4_2", "CMP_sfb7mou4", "LGT_sfb7lig_4", "ANM_sfb7bac4a", 45.0f, 10.0f, 20.0f, 1000.0f, 6500.0f, 90.0f },
 };
 char* BaseMesh_B[1] = { "MDL_sfb5tur1" };
 char* SmallCoverMesh_B[7] = { "MDL_sfb5tur2", "MDL_sfb5tur3", "MDL_sfb5tur4", "MDL_sfb5tur5", "MDL_sfb5tur6", "MDL_sfb5tur7", "MDL_sfb5tur8" };
@@ -311,6 +324,12 @@ BG_INFO_TABLE BG_TBL_C2[4] = {
       1500.0f,
       7000.0f,
       80.0f },
+};
+BG_INFO_TABLE BG_TBL_C3[4] = {
+    { 0, "CMP_sfc7bac1", "CMP_sfc7clo1_1", "CMP_sfc7clo1_2", "CMP_sfc7mou1", "LGT_sfc7lig_1", "ANM_sfc7bac1a", 45.0f, 75.0f, 80.0f, 1050.0f, 6000.0f, 80.0f },
+    { 0, "CMP_sfc7bac2", "CMP_sfc7clo2_1", "CMP_sfc7clo2_2", "CMP_sfc7mou2", "LGT_sfc7lig_2", "ANM_sfc7bac2a", 40.0f, 5.0f, 10.0f, 250.0f, 5000.0f, 80.0f },
+    { 0, "CMP_sfc7bac3", "CMP_sfc7clo3_1", "CMP_sfc7clo3_2", "CMP_sfc7mou3", "LGT_sfc7lig_3", "ANM_sfc7bac3a", 10.0f, 10.0f, 30.0f, 2050.0f, 6000.0f, 80.0f },
+    { 0, "CMP_sfc7bac4", "CMP_sfc7clo4_1", "CMP_sfc7clo4_2", "CMP_sfc7mou4", "LGT_sfc7lig_4", "ANM_sfc7bac4a", 16.0f, 31.0f, 43.0f, 1200.0f, 4500.0f, 80.0f },
 };
 char* BaseMesh_C[1] = { "MDL_sfc5tur1" };
 char* SmallCoverMesh_C[7] = { "MDL_sfc5tur2", "MDL_sfc5tur3", "MDL_sfc5tur4", "MDL_sfc5tur5", "MDL_sfc5tur6", "MDL_sfc5tur7", "MDL_sfc5tur8" };
@@ -398,6 +417,12 @@ BG_INFO_TABLE BG_TBL_D2[4] = {
       200.0f,
       5500.0f,
       80.0f },
+};
+BG_INFO_TABLE BG_TBL_D3[4] = {
+    { 0, "CMP_sfd7bac1", "CMP_sfd7clo1_1", "CMP_sfd7clo1_2", "CMP_sfd7mou1", "LGT_sfd7lig_1", "ANM_sfd7bac1a", 25.0f, 115.0f, 135.0f, 2050.0f, 4000.0f, 50.0f },
+    { 0, "CMP_sfd7bac2", "CMP_sfd7clo2_1", "CMP_sfd7clo2_2", "CMP_sfd7mou2", "LGT_sfd7lig_2", "ANM_sfd7bac2a", 80.0f, 63.0f, 139.0f, 250.0f, 5800.0f, 60.0f },
+    { 0, "CMP_sfd7bac3", "CMP_sfd7clo3_1", "CMP_sfd7clo3_2", "CMP_sfd7mou3", "LGT_sfd7lig_3", "ANM_sfd7bac3a", 3.0f, 5.0f, 15.0f, 1250.0f, 6500.0f, 80.0f },
+    { 0, "CMP_sfd7bac4", "CMP_sfd7clo4_1", "CMP_sfd7clo4_2", "CMP_sfd7mou4", "LGT_sfd7lig_4", "ANM_sfd7bac4a", 46.0f, 68.0f, 76.0f, 200.0f, 7500.0f, 70.0f },
 };
 char* BaseMesh_D[1] = { "MDL_sfd5tur1" };
 char* SmallCoverMesh_D[7] = { "MDL_sfd5tur2", "MDL_sfd5tur3", "MDL_sfd5tur4", "MDL_sfd5tur5", "MDL_sfd5tur6", "MDL_sfd5tur7", "MDL_sfd5tur8" };
@@ -511,6 +536,14 @@ BG_INFO_TABLE BG_TBL_G2[6] = {
       7000.0f,
       90.0f },
 };
+BG_INFO_TABLE BG_TBL_G3[6] = {
+    { "sfg7bac1", "CMP_sfg7bac1", "CMP_sfg7clo1_1", "CMP_sfg7clo1_2", "CMP_sfg7mou1", "LGT_sfg7lig_1", "ANM_sfg7bac1a", 85.0f, 170.0f, 185.0f, 2200.0f, 7800.0f, 70.0f },
+    { "sfg7bac2", "CMP_sfg7bac2", "CMP_sfg7clo2_1", "CMP_sfg7clo2_2", "CMP_sfg7mou2", "LGT_sfg7lig_2", "ANM_sfg7bac2a", 80.0f, 40.0f, 70.0f, 200.0f, 3800.0f, 70.0f },
+    { "sfg7bac3", "CMP_sfg7bac3", "CMP_sfg7clo3_1", "CMP_sfg7clo3_2", "CMP_sfg7mou3", "LGT_sfg7lig_3", "ANM_sfg7bac3a", 25.0f, 20.0f, 35.0f, 200.0f, 5800.0f, 90.0f },
+    { "sfg7bac4", "CMP_sfg7bac4", "CMP_sfg7clo4_1", "CMP_sfg7clo4_2", "CMP_sfg7mou4", "LGT_sfg7lig_4", "ANM_sfg7bac4a", 85.0f, 90.0f, 90.0f, 200.0f, 5800.0f, 70.0f },
+    { "sfg7bac5", "CMP_sfg7bac5", "CMP_sfg7clo5_1", "CMP_sfg7clo5_2", "CMP_sfg7mou5", "LGT_sfg7lig_5", "ANM_sfg7bac5a", 52.0f, 56.0f, 55.0f, 400.0f, 7000.0f, 90.0f },
+    { "sfg7bac6", "CMP_sfg7bac6", "CMP_sfg7clo6_1", "CMP_sfg7clo6_2", "CMP_sfg7mou6", "LGT_sfg7lig_6", "ANM_sfg7bac6a", 25.0f, 39.0f, 37.0f, 1000.0f, 7000.0f, 90.0f },
+};
 FOBJECT_INFO_TABLE EnterObjTBL_H[1] = { { 0, "CMP_sfh1tow1", 3, 3, 3, 2, 2 } };
 FOBJECT_INFO_TABLE KeyObjTBL_H[2] = { { "ANM_sfh2mam1a", "CMP_sfh2mam1", 0, 2, 2, 0, 8 }, { 0, "CMP_sfh2mam2", 0, 2, 2, 0, 8 } };
 FOBJECT_INFO_TABLE SubObjTBL_H[7] = {
@@ -617,6 +650,14 @@ BG_INFO_TABLE BG_TBL_H2[6] = {
       250.0f,
       2800.0f,
       90.0f },
+};
+BG_INFO_TABLE BG_TBL_H3[6] = {
+    { "sfh7bac1", "CMP_sfh7bac1", "CMP_sfh7clo1_1", "CMP_sfh7clo1_2", "CMP_sfh7mou1", "LGT_sfh7lig_1", "ANM_sfh7bac1a", 160.0f, 205.0f, 218.0f, 250.0f, 7800.0f, 90.0f },
+    { "sfh7bac2", "CMP_sfh7bac2", "CMP_sfh7clo2_1", "CMP_sfh7clo2_2", "CMP_sfh7mou2", "LGT_sfh7lig_2", "ANM_sfh7bac2a", 210.0f, 150.0f, 101.0f, 250.0f, 9800.0f, 90.0f },
+    { "sfh7bac3", "CMP_sfh7bac3", "CMP_sfh7clo3_1", "CMP_sfh7clo3_2", "CMP_sfh7mou3", "LGT_sfh7lig_3", "ANM_sfh7bac3a", 26.0f, 60.0f, 70.0f, 2400.0f, 6800.0f, 70.0f },
+    { "sfh7bac4", "CMP_sfh7bac4", "CMP_sfh7clo4_1", "CMP_sfh7clo4_2", "CMP_sfh7mou4", "LGT_sfh7lig_4", "ANM_sfh7bac4a", 86.0f, 105.0f, 102.0f, 300.0f, 2800.0f, 70.0f },
+    { "sfh7bac5", "CMP_sfh7bac5", "CMP_sfh7clo5_1", "CMP_sfh7clo5_2", "CMP_sfh7mou5", "LGT_sfh7lig_5", "ANM_sfh7bac5a", 35.0f, 67.0f, 75.0f, 250.0f, 3000.0f, 75.0f },
+    { "sfh7bac6", "CMP_sfh7bac6", "CMP_sfh7clo6_1", "CMP_sfh7clo6_2", "CMP_sfh7mou6", "LGT_sfh7lig_6", "ANM_sfh7bac6a", 30.0f, 45.0f, 50.0f, 250.0f, 2800.0f, 90.0f },
 };
 FOBJECT_INFO_TABLE EnterObjTBL_I[1] = { { "ANM_sfi1tow1a", "CMP_sfi1tow1", 3, 3, 3, 2, 2 } };
 FOBJECT_INFO_TABLE KeyObjTBL_I[2] = { { "ANM_sfi2tow1a", "CMP_sfi2tow1", 0, 3, 1, 2, 8 }, { "ANM_sfi2tow2a", "CMP_sfi2tow2", 0, 3, 1, 2, 8 } };
@@ -734,6 +775,16 @@ BG_INFO_TABLE BG_TBL_I2[8] = {
       6500.0f,
       80.0f },
     { "CMP_sfi9bac8", "CMP_sfi9dat8_1", "CMP_sfi9dat8_2", "CMP_sfi9dat8_3", "CMP_sfi9mou8", "LGT_sfi9lig_8", "ANM_sfi9bac8a", 8.0f, 0.0f, 8.0f, 400.0f, 6500.0f, 85.0f },
+};
+BG_INFO_TABLE BG_TBL_I3[8] = {
+    { 0, "CMP_sfi7bac1", "CMP_sfi7clo1_1", "CMP_sfi7clo1_2", "CMP_sfi7mou1", "LGT_sfi7lig_1", "ANM_sfi7bac1a", 10.0f, 5.0f, 25.0f, 1250.0f, 6800.0f, 80.0f },
+    { 0, "CMP_sfi7bac2", "CMP_sfi7clo2_1", "CMP_sfi7clo2_2", "CMP_sfi7mou2", "LGT_sfi7lig_2", "ANM_sfi7bac2a", 10.0f, 7.0f, 10.0f, 1250.0f, 6800.0f, 84.0f },
+    { 0, "CMP_sfi7bac3", "CMP_sfi7clo3_1", "CMP_sfi7clo3_2", "CMP_sfi7mou3", "LGT_sfi7lig_3", "ANM_sfi7bac3a", 10.0f, 5.0f, 30.0f, 500.0f, 6500.0f, 60.0f },
+    { 0, "CMP_sfi7bac4", "CMP_sfi7clo4_1", "CMP_sfi7clo4_2", "CMP_sfi7mou4", "LGT_sfi7lig_4", "ANM_sfi7bac4a", 0.0f, 6.0f, 25.0f, 250.0f, 6500.0f, 70.0f },
+    { 0, "CMP_sfi7bac5", "CMP_sfi7clo5_1", "CMP_sfi7clo5_2", "CMP_sfi7mou5", "LGT_sfi7lig_5", "ANM_sfi7bac5a", 30.0f, 27.0f, 40.0f, 250.0f, 4500.0f, 75.0f },
+    { 0, "CMP_sfi7bac6", "CMP_sfi7clo6_1", "CMP_sfi7clo6_2", "CMP_sfi7mou6", "LGT_sfi7lig_6", "ANM_sfi7bac6a", 5.0f, 25.0f, 35.0f, 200.0f, 4300.0f, 80.0f },
+    { 0, "CMP_sfi7bac7", "CMP_sfi7clo7_1", "CMP_sfi7clo7_2", "CMP_sfi7mou7", "LGT_sfi7lig_7", "ANM_sfi7bac7a", 18.0f, 13.0f, 18.0f, 400.0f, 7500.0f, 90.0f },
+    { 0, "CMP_sfi7bac8", "CMP_sfi7clo8_1", "CMP_sfi7clo8_2", "CMP_sfi7mou8", "LGT_sfi7lig_8", "ANM_sfi7bac8a", 15.0f, 10.0f, 20.0f, 500.0f, 6500.0f, 75.0f },
 };
 char* BaseMesh_I[1] = { "MDL_sfi5tur1" };
 char* SmallCoverMesh_I[7] = { "MDL_sfi5tur2", "MDL_sfi5tur3", "MDL_sfi5tur4", "MDL_sfi5tur5", "MDL_sfi5tur6", "MDL_sfi5tur7", "MDL_sfi5tur8" };
@@ -885,6 +936,16 @@ BG_INFO_TABLE BG_TBL_K2[8] = {
       7000.0f,
       65.0f },
 };
+BG_INFO_TABLE BG_TBL_K3[8] = {
+    { 0, "CMP_sfk7bac1", "CMP_sfk7clo1_1", "CMP_sfk7clo1_2", "CMP_sfk7mou1", "LGT_sfk7lig_1", "ANM_sfk7bac1a", 33.0f, 28.0f, 27.0f, 2050.0f, 6500.0f, 90.0f },
+    { 0, "CMP_sfk7bac2", "CMP_sfk7clo2_1", "CMP_sfk7clo2_2", "CMP_sfk7mou2", "LGT_sfk7lig_2", "ANM_sfk7bac2a", 255.0f, 240.0f, 80.0f, 300.0f, 8500.0f, 70.0f },
+    { 0, "CMP_sfk7bac3", "CMP_sfk7clo3_1", "CMP_sfk7clo3_2", "CMP_sfk7mou3", "LGT_sfk7lig_3", "ANM_sfk7bac3a", 32.0f, 27.0f, 12.0f, 3200.0f, 8500.0f, 70.0f },
+    { 0, "CMP_sfk7bac4", "CMP_sfk7clo4_1", "CMP_sfk7clo4_2", "CMP_sfk7mou4", "LGT_sfk7lig_4", "ANM_sfk7bac4a", 33.0f, 25.0f, 10.0f, 300.0f, 7500.0f, 85.0f },
+    { 0, "CMP_sfk7bac5", "CMP_sfk7clo5_1", "CMP_sfk7clo5_2", "CMP_sfk7mou5", "LGT_sfk7lig_5", "ANM_sfk7bac5a", 10.0f, 10.0f, 35.0f, 1100.0f, 5500.0f, 70.0f },
+    { 0, "CMP_sfk7bac6", "CMP_sfk7clo6_1", "CMP_sfk7clo6_2", "CMP_sfk7mou6", "LGT_sfk7lig_6", "ANM_sfk7bac6a", 33.0f, 32.0f, 35.0f, 200.0f, 4800.0f, 85.0f },
+    { 0, "CMP_sfk7bac7", "CMP_sfk7clo7_1", "CMP_sfk7clo7_2", "CMP_sfk7mou7", "LGT_sfk7lig_7", "ANM_sfk7bac7a", 18.0f, 17.0f, 16.0f, 1100.0f, 4500.0f, 70.0f },
+    { 0, "CMP_sfk7bac8", "CMP_sfk7clo8_1", "CMP_sfk7clo8_2", "CMP_sfk7mou8", "LGT_sfk7lig_8", "ANM_sfk7bac8a", 29.0f, 19.0f, 17.0f, 900.0f, 5000.0f, 80.0f },
+};
 FOBJECT_INFO_TABLE EnterObjTBL_M[1] = { { 0, "CMP_sfm1sto1", 3, 2, 2, 2, 2 } };
 FOBJECT_INFO_TABLE KeyObjTBL_M[2] = { { "ANM_sfm2mus1a", "CMP_sfm2mus1", 0, 2, 2, 2, 2 }, { "ANM_sfm2mus2a", "CMP_sfm2mus2", 0, 2, 2, 2, 2 } };
 FOBJECT_INFO_TABLE LakeObjTBL_M[1] = { { 0, "CMP_sfm4lak1", 1, 1, 1, 0, 4 } };
@@ -1010,6 +1071,16 @@ BG_INFO_TABLE BG_TBL_M2[8] = {
       1000.0f,
       7500.0f,
       60.0f },
+};
+BG_INFO_TABLE BG_TBL_M3[8] = {
+    { 0, "CMP_sfm7bac1", "CMP_sfm7clo1_1", "CMP_sfm7clo1_2", "CMP_sfm7mou1", "LGT_sfm7lig_1", "ANM_sfm7bac1a", 10.0f, 60.0f, 90.0f, 3300.0f, 8500.0f, 85.0f },
+    { 0, "CMP_sfm7bac2", "CMP_sfm7clo2_1", "CMP_sfm7clo2_2", "CMP_sfm7mou2", "LGT_sfm7lig_2", "ANM_sfm7bac2a", 10.0f, 20.0f, 20.0f, 500.0f, 8000.0f, 85.0f },
+    { 0, "CMP_sfm7bac3", "CMP_sfm7clo3_1", "CMP_sfm7clo3_2", "CMP_sfm7mou3", "LGT_sfm7lig_3", "ANM_sfm7bac3a", 0.0f, 14.0f, 25.0f, 300.0f, 6500.0f, 80.0f },
+    { 0, "CMP_sfm7bac4", "CMP_sfm7clo4_1", "CMP_sfm7clo4_2", "CMP_sfm7mou4", "LGT_sfm7lig_4", "ANM_sfm7bac4a", 12.0f, 34.0f, 42.0f, 800.0f, 5500.0f, 69.0f },
+    { 0, "CMP_sfm7bac5", "CMP_sfm7clo5_1", "CMP_sfm7clo5_2", "CMP_sfm7mou5", "LGT_sfm7lig_5", "ANM_sfm7bac5a", 0.0f, 10.0f, 40.0f, 200.0f, 4100.0f, 70.0f },
+    { 0, "CMP_sfm7bac6", "CMP_sfm7clo6_1", "CMP_sfm7clo6_2", "CMP_sfm7mou6", "LGT_sfm7lig_6", "ANM_sfm7bac6a", 0.0f, 10.0f, 20.0f, 2000.0f, 7500.0f, 60.0f },
+    { 0, "CMP_sfm7bac7", "CMP_sfm7clo7_1", "CMP_sfm7clo7_2", "CMP_sfm7mou7", "LGT_sfm7lig_7", "ANM_sfm7bac7a", 0.0f, 10.0f, 15.0f, 1000.0f, 8000.0f, 90.0f },
+    { 0, "CMP_sfm7bac8", "CMP_sfm7clo8_1", "CMP_sfm7clo8_2", "CMP_sfm7mou8", "LGT_sfm7lig_8", "ANM_sfm7bac8a", 0.0f, 13.0f, 18.0f, 1500.0f, 7500.0f, 80.0f },
 };
 char* BaseMesh_M[1] = { "MDL_sfm5tur1" };
 char* SmallCoverMesh_M[7] = { "MDL_sfm5tur2", "MDL_sfm5tur3", "MDL_sfm5tur4", "MDL_sfm5tur5", "MDL_sfm5tur6", "MDL_sfm5tur7", "MDL_sfm5tur8" };
@@ -1163,6 +1234,16 @@ BG_INFO_TABLE BG_TBL_P2[8] = {
       7800.0f,
       100.0f },
 };
+BG_INFO_TABLE BG_TBL_P3[8] = {
+    { 0, "CMP_sfp7bac1", "CMP_sfp7clo1_1", "CMP_sfp7clo1_2", "CMP_sfp7mou1", "LGT_sfp7lig_1", "ANM_sfp7bac1a", 126.0f, 125.0f, 110.0f, 1000.0f, 8800.0f, 90.0f },
+    { 0, "CMP_sfp7bac2", "CMP_sfp7clo2_1", "CMP_sfp7clo2_2", "CMP_sfp7mou2", "LGT_sfp7lig_2", "ANM_sfp7bac2a", 54.0f, 62.0f, 37.0f, 250.0f, 7800.0f, 85.0f },
+    { 0, "CMP_sfp7bac3", "CMP_sfp7clo3_1", "CMP_sfp7clo3_2", "CMP_sfp7mou3", "LGT_sfp7lig_3", "ANM_sfp7bac3a", 19.0f, 32.0f, 40.0f, 150.0f, 6800.0f, 90.0f },
+    { 0, "CMP_sfp7bac4", "CMP_sfp7clo4_1", "CMP_sfp7clo4_2", "CMP_sfp7mou4", "LGT_sfp7lig_4", "ANM_sfp7bac4a", 66.0f, 89.0f, 68.0f, 200.0f, 7700.0f, 84.0f },
+    { 0, "CMP_sfp7bac5", "CMP_sfp7clo5_1", "CMP_sfp7clo5_2", "CMP_sfp7mou5", "LGT_sfp7lig_5", "ANM_sfp7bac5a", 25.0f, 33.0f, 34.0f, 200.0f, 8000.0f, 95.0f },
+    { 0, "CMP_sfp7bac6", "CMP_sfp7clo6_1", "CMP_sfp7clo6_2", "CMP_sfp7mou6", "LGT_sfp7lig_6", "ANM_sfp7bac6a", 29.0f, 44.0f, 42.0f, 100.0f, 8800.0f, 95.0f },
+    { 0, "CMP_sfp7bac7", "CMP_sfp7clo7_1", "CMP_sfp7clo7_2", "CMP_sfp7mou7", "LGT_sfp7lig_7", "ANM_sfp7bac7a", 20.0f, 30.0f, 28.0f, 250.0f, 7800.0f, 100.0f },
+    { 0, "CMP_sfp7bac8", "CMP_sfp7clo8_1", "CMP_sfp7clo8_2", "CMP_sfp7mou8", "LGT_sfp7lig_8", "ANM_sfp7bac8a", 19.0f, 26.0f, 6.0f, 100.0f, 7800.0f, 100.0f },
+};
 #include "source/mapmsg.h"
 char* fieldccs[11] = {
     "field_a", "field_b", "field_c", "field_d", 0, "field_g", "field_h", "field_i", "field_k", "field_m", "field_p",
@@ -1204,6 +1285,11 @@ BG_TABLE BGTBL[11] = {
 BG_TABLE BGTBL2[11] = {
     { BG_TBL_A2, 4 }, { BG_TBL_B2, 4 }, { BG_TBL_C2, 4 }, { BG_TBL_D2, 4 }, { 0, 0 },         { BG_TBL_G2, 6 },
     { BG_TBL_H2, 6 }, { BG_TBL_I2, 8 }, { BG_TBL_K2, 8 }, { BG_TBL_M2, 8 }, { BG_TBL_P2, 8 },
+};
+// Fog color and range of the normal backgrounds during the crisis
+BG_TABLE BGTBL3[11] = {
+    { BG_TBL_A3, 4 }, { BG_TBL_B3, 4 }, { BG_TBL_C3, 4 }, { BG_TBL_D3, 4 }, { 0, 0 },         { BG_TBL_G3, 6 },
+    { BG_TBL_H3, 6 }, { BG_TBL_I3, 8 }, { BG_TBL_K3, 8 }, { BG_TBL_M3, 8 }, { BG_TBL_P3, 8 },
 };
 FOBJECT_TABLE EnterObjTABLE[11] = {
     { EnterObjTBL_A, 1 }, { EnterObjTBL_B, 1 }, { EnterObjTBL_C, 1 }, { EnterObjTBL_D, 1 }, { EnterObjTBL_P, 1 }, { EnterObjTBL_G, 1 },
@@ -1612,8 +1698,7 @@ void WORLD::DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos)
         minimap->SetSize(4, 4);
     }
 
-    temp = g_entCtrl->mcHead;
-    for (; temp; temp = temp->next) {
+    for (temp = g_entCtrl->mcHead; temp; temp = temp->next) {
         if (worldman->fieldMapMode == 1) {
             x = temp->entParam.x * 2;
             x = 160 - x;
@@ -2057,7 +2142,7 @@ void WORLD::Quit()
 
     delete lgtAnm;
 
-    if (worldman->GetTime() == 2 || isHacked == 3) {
+    if (worldman->GetTime() == 2 || isHacked == 3 || saveData->crisis == 1) {
         if (worldman->GetFieldType() != 9) {
             for (i = 0; i < 5; i++) {
                 delete firefly[i];
@@ -2215,27 +2300,20 @@ void WORLD::Init()
     int g;
     int b;
     unsigned int fogcolor;
+
     texChunk = 0;
-
     fireNum = 0;
-
     field = new FIELD;
-
     fieldType = worldman->GetFieldType();
     bgNum = worldman->GetBG();
-#pragma stale_hascall(0, 0, 0, 0, 1)
-    dungeonNum = 0;
-    KeyObjNum = 0;
-    mountNum = 0;
+    mountNum = KeyObjNum = dungeonNum = 0;
     flag = 0;
+#pragma stale_hascall(1)
     ofs_x = 0.0f;
     ofs_y = 0.0f;
-
     mapFlag = 0;
-
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
-
     minimap = new ccMask(512, 64);
     minimap->SetDrawLayer(worldman->mapLayer);
     if (isHacked == 2) {
@@ -2244,19 +2322,16 @@ void WORLD::Init()
     else {
         minimap->SetTex(fieldccs2[fieldType], fieldminimap[fieldType], 1);
     }
+
     minimap2 = new ccMask(16, 16);
     minimap2->SetDrawLayer(worldman->mapLayer);
     minimap2->SetTex("xallow0", "TEX_xallow0", 1);
-
     eff2d = new ccMask(64, 64);
     eff2d->SetDrawLayer(worldman->effLayer);
     eff2d->SetTex("field_eff", "TEX_sfsmo1", 1);
-
     kanji = ccInitKanji(16, 0);
     kanji->ctrl |= 0x10;
-
     kanji->SetDrawLayer(worldman->mapLayer);
-
     if (isHacked == 2) {
         ccs = ccStream::GetCCSAdrs(fieldccs[fieldType]);
     }
@@ -2270,21 +2345,19 @@ void WORLD::Init()
     else {
         tccs = 0;
     }
+
     effccs = ccStream::GetCCSAdrs("field_eff");
-
     lensflare = new LENSFLARE(effccs);
-
     for (i = 0; i < 50; i++) {
         rain[i].eff = 0;
         rain[i].mark = 0;
     }
+
     thunder.eff[0] = 0;
     thunder.eff[1] = 0;
     thunder.eff[2] = 0;
     thunder.eff[3] = 0;
-
     field->SetCCS(ccs);
-
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
             fobj[i][j] = 0;
@@ -2301,37 +2374,24 @@ void WORLD::Init()
     for (i = 0; i < 200; i++) {
         fobj2[i] = 0;
     }
+
     waterSurface = 0;
     waterSurface2 = 0;
     waterSurface3 = 0;
-
     for (i = 0; i < 5; i++) {
         BG[i] = 0;
     }
 
-    if (isHacked == 2) {
-        backccs[fieldType][4] = bgNum + '1';
-        bgccs = ccStream::GetCCSAdrs(backccs[fieldType]);
-    }
-    else {
+    if (saveData->crisis == 1 || isHacked == 3) {
         backccs2[fieldType][6] = bgNum + '1';
         bgccs = ccStream::GetCCSAdrs(backccs2[fieldType]);
     }
-
-    if (isHacked == 2) {
-        BG[0] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname0, 0));
-        BG[1] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname1, 0));
-        BG[2] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname2, 0));
-        BG[3] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname3, 0));
-        BG[0]->SetFogSw(0);
-        BG[1]->SetFogSw(0);
-        BG[2]->SetFogSw(0);
-        BG[3]->SetFogSw(0);
-        r = BGTBL[fieldType].p[bgNum].fr;
-        g = BGTBL[fieldType].p[bgNum].fg;
-        b = BGTBL[fieldType].p[bgNum].fb;
-    }
     else {
+        backccs[fieldType][4] = bgNum + '1';
+        bgccs = ccStream::GetCCSAdrs(backccs[fieldType]);
+    }
+
+    if (saveData->crisis == 1 || isHacked == 3) {
         BG[0] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].p, 0));
         BG[1] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].clumpname0, 0));
         BG[2] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].clumpname1, 0));
@@ -2342,9 +2402,33 @@ void WORLD::Init()
         BG[2]->SetFogSw(0);
         BG[3]->SetFogSw(0);
         BG[4]->SetFogSw(0);
+    }
+    else {
+        BG[0] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname0, 0));
+        BG[1] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname1, 0));
+        BG[2] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname2, 0));
+        BG[3] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].clumpname3, 0));
+        BG[0]->SetFogSw(0);
+        BG[1]->SetFogSw(0);
+        BG[2]->SetFogSw(0);
+        BG[3]->SetFogSw(0);
+    }
+
+    if (isHacked == 3) {
         r = BGTBL2[fieldType].p[bgNum].fr;
         g = BGTBL2[fieldType].p[bgNum].fg;
         b = BGTBL2[fieldType].p[bgNum].fb;
+    }
+    else {
+        r = BGTBL[fieldType].p[bgNum].fr;
+        g = BGTBL[fieldType].p[bgNum].fg;
+        b = BGTBL[fieldType].p[bgNum].fb;
+    }
+
+    if (saveData->crisis == 1 && isHacked == 2) {
+        r = BGTBL3[fieldType].p[bgNum].fr;
+        g = BGTBL3[fieldType].p[bgNum].fg;
+        b = BGTBL3[fieldType].p[bgNum].fb;
     }
 
     if (fieldType == 6) {
@@ -2353,51 +2437,57 @@ void WORLD::Init()
         BG[5] = new ccClump((ccClumpChunk*)bgccs->GetChunkAdrsF(aur_name[bgNum], 0));
         BG[5]->SetFogSw(0);
     }
+
     sceVu0FVECTOR ambient;
     ccDistantLight* light;
     ccTexChunk* texc;
-    fogcolor = (b << 16) | (g << 8) | r;
 
-    if (isHacked == 2) {
-        cc3d->SetFog(BGTBL[fieldType].p[bgNum].near, BGTBL[fieldType].p[bgNum].far, 0.0f, BGTBL[fieldType].p[bgNum].per, fogcolor);
+    fogcolor = (b << 16) | (g << 8) | r;
+    if (isHacked == 3) {
+        cc3d->SetFog(BGTBL2[fieldType].p[bgNum].near, BGTBL2[fieldType].p[bgNum].far, 0.0f, BGTBL2[fieldType].p[bgNum].per, fogcolor);
     }
     else {
-        cc3d->SetFog(BGTBL2[fieldType].p[bgNum].near, BGTBL2[fieldType].p[bgNum].far, 0.0f, BGTBL2[fieldType].p[bgNum].per, fogcolor);
+        cc3d->SetFog(BGTBL[fieldType].p[bgNum].near, BGTBL[fieldType].p[bgNum].far, 0.0f, BGTBL[fieldType].p[bgNum].per, fogcolor);
+    }
+
+    if (saveData->crisis == 1 && isHacked == 2) {
+        cc3d->SetFog(BGTBL3[fieldType].p[bgNum].near, BGTBL3[fieldType].p[bgNum].far, 0.0f, BGTBL3[fieldType].p[bgNum].per, fogcolor);
     }
 
     ccSys->SetClearColor(fogcolor & 0xFFFFFF);
-
     lgtAnm = new ccAnm;
     lgtAnm->SetLightEnv(LIGHT_ENV_GLOBAL);
-
-    if (isHacked == 2) {
-        lgtAnm->SetAnm((ccAnmChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].anmname, 0), 0);
-        lgtAnm->AnimateForward();
-        light = (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL[fieldType].p[bgNum].lgname, false);
-    }
-    else {
+    if (saveData->crisis == 1 || isHacked == 3) {
         lgtAnm->SetAnm((ccAnmChunk*)bgccs->GetChunkAdrsF(BGTBL2[fieldType].p[bgNum].anmname, 0), 0);
         lgtAnm->AnimateForward();
         light = (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL2[fieldType].p[bgNum].lgname, false);
     }
+    else {
+        lgtAnm->SetAnm((ccAnmChunk*)bgccs->GetChunkAdrsF(BGTBL[fieldType].p[bgNum].anmname, 0), 0);
+        lgtAnm->AnimateForward();
+        light = (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL[fieldType].p[bgNum].lgname, false);
+    }
+
     lgtAnm->GetAmbient(ambient);
     cc3d->lightGrp.AddGrp(light);
     cc3d->SetAmbient(ambient);
-
     worldman->SetLightDirection(light);
-
     for (i = 0; i < EnterObjTABLE[fieldType].num; i++) {
         CalcClumpVertexColor(ambient, ccs, EnterObjTABLE[fieldType].p[i].clumpname, light);
     }
+
     for (i = 0; i < BaseObjTABLE[fieldType].num; i++) {
         CalcClumpVertexColor(ambient, ccs, BaseObjTABLE[fieldType].p[i].clumpname, light);
     }
+
     for (i = 0; i < SubObjTABLE[fieldType].num; i++) {
         CalcClumpVertexColor(ambient, ccs, SubObjTABLE[fieldType].p[i].clumpname, light);
     }
+
     for (i = 0; i < KeyObjTABLE[fieldType].num; i++) {
         CalcClumpVertexColor(ambient, ccs, KeyObjTABLE[fieldType].p[i].clumpname, light);
     }
+
     for (i = 0; i < TreeObjTABLE[fieldType].num; i++) {
         CalcClumpVertexColor(ambient, ccs, TreeObjTABLE[fieldType].p[i].clumpname, light);
     }
@@ -2432,7 +2522,6 @@ void WORLD::Init()
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     objTexGrp2 = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj2", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
-
     for (i = 0; i < 200; i++) {
         snow[i] = 0;
     }
@@ -2459,7 +2548,6 @@ void WORLD::Init()
     if (fieldType == 2 || fieldType == 3 || fieldType == 5 || fieldType == 6) {
         smokeSleepTime = fieldrand(300);
         smokeSleepTime += 150;
-
         for (i = 0; i < 5; i++) {
             SetSmoke2d(i);
         }
@@ -2467,11 +2555,9 @@ void WORLD::Init()
 
     tobj = 0;
     bird = 0;
-
     particle = ccStream::GetCCSAdrs("particle");
     cmnEff = 0;
     cmnEff = new ccEff((ccEffChunk*)particle->GetChunkAdrsF("EFF_x001", 0), 1);
-
     switch (fieldType) {
     case 0:
         DrawSteam(0);
@@ -2485,7 +2571,6 @@ void WORLD::Init()
         mirageWall->SetFogSw(0);
         obj = (ccObj*)mirageWall->GetSubstAdrsF("OBJ_sfzair00", false);
         obj->Duplicate(0x2008);
-
         desc.flag = 0x50;
         desc.psm = 0;
         desc.tw = 7;
@@ -2593,10 +2678,9 @@ void WORLD::Generate()
     unsigned char* texp;
     float h;
     ccTexChunk* texc;
+
     water = 0;
-
     field->MakeField(0);
-
     if (game->field) {
         for (j = -1; j < 2; j++) {
             for (i = -1; i < 2; i++) {
@@ -2612,7 +2696,6 @@ void WORLD::Generate()
 
     switch (worldman->wordparam->ground) {
     case 0:
-
         small = 3;
         large = 1;
         break;
@@ -2621,7 +2704,6 @@ void WORLD::Generate()
         large = 1;
         break;
     case 2:
-
         small = 8;
         large = 1;
         break;
@@ -2629,7 +2711,6 @@ void WORLD::Generate()
 
     while (large) {
         cnt = fieldrand(10);
-
         size = cnt + 20;
         if (MakeHill(size) == 1) {
             large--;
@@ -2638,7 +2719,6 @@ void WORLD::Generate()
 
     while (small) {
         cnt = fieldrand(10);
-
         size = cnt + 10;
         if (MakeHill(size) == 1) {
             small--;
@@ -2646,7 +2726,6 @@ void WORLD::Generate()
     }
 
     cc3d->GetAmbient(ambient);
-
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
             chip[i][j]->SetClump(ccs, BaseMeshName[fieldType].p[0]);
@@ -2688,16 +2767,16 @@ void WORLD::Generate()
     maxBaseObj = 35;
     maxSubObj = 30;
     maxTreeObj = 35;
-
     if (fieldType == 7) {
         maxKeyObj /= 2;
-
         maxBaseObj /= 3;
         maxTreeObj /= 2;
     }
+
     if (fieldType == 1) {
         maxTreeObj /= 6;
     }
+
     percent = 1.0f;
     switch (worldman->wordparam->object) {
     case 0:
@@ -2712,15 +2791,10 @@ void WORLD::Generate()
     maxSubObj = maxSubObj * percent;
     maxBaseObj = maxBaseObj * percent;
     maxTreeObj = maxTreeObj * percent;
-
     field->InitQuad();
-
     SetKeyObject(&KeyObjTABLE[fieldType], maxKeyObj);
-
     SetSubObject(&SubObjTABLE[fieldType], maxSubObj);
-
     SetBaseObject(&BaseObjTABLE[fieldType], maxBaseObj);
-
     if (fieldType != 1) {
         SetTreeObject(&TreeObjTABLE[fieldType], maxTreeObj);
     }
@@ -2729,50 +2803,46 @@ void WORLD::Generate()
     }
 
     field->InitQuad();
-    if (isHacked == 2) {
-        field->CalcVertexColor(ambient, (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL[fieldType].p[bgNum].lgname, false));
+    if (saveData->crisis == 1 || isHacked == 3) {
+        field->CalcVertexColor(ambient, (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL2[fieldType].p[bgNum].lgname, false));
     }
     else {
-        field->CalcVertexColor(ambient, (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL2[fieldType].p[bgNum].lgname, false));
+        field->CalcVertexColor(ambient, (ccDistantLight*)lgtAnm->GetSubstAdrsF(BGTBL[fieldType].p[bgNum].lgname, false));
     }
 
     SetCover();
     for (;;) {
         for (j = 0; j < 40; j++) {
             for (i = 0; i < 40; i++) {
-                if (!field->check[i][j] && !field->check[i + 1][j] && !field->check[i][j + 1] && !field->check[i + 1][j + 1]) {
-                    if (fieldrand(100) > 95) {
-                        field->CalcWorldMeshPosition(startPos, i, j);
-                        if (!worldman->IsProtectArea()) {
-                            goto found;
-                        }
-                        dist = ccGetDist(startPos, worldman->dungeonPos[0]);
-                        if (!(dist <= 7000.0f)) {
-                            goto found;
-                        }
+                if (!field->check[i][j] && !field->check[i + 1][j] && !field->check[i][j + 1] && !field->check[i + 1][j + 1] && fieldrand(100) > 95) {
+                    field->CalcWorldMeshPosition(startPos, i, j);
+                    if (!worldman->IsProtectArea()) {
+                        goto found;
+                    }
+
+                    dist = ccGetDist(startPos, worldman->dungeonPos[0]);
+                    if (!(dist <= 7000.0f)) {
+                        goto found;
                     }
                 }
             }
         }
     }
 found:
-
     if (game->field) {
         field->CalcWorldMeshPosition(startPos, 20, 20);
     }
 
     worldman->SetStartPos(startPos);
-
-    if (game->server == 0 || game->server == 1 || game->server == 2 || game->server == 3 || game->server == 4) {
-        if (fieldrand(100) > 85) {
-            tobj = new TOBJ;
-            tobj->Init(tccs, tobjAnm[game->server], game->server);
-        }
+    if ((game->server == 0 || game->server == 1 || game->server == 2 || game->server == 3 || game->server == 4) && fieldrand(100) > 85) {
+        tobj = new TOBJ;
+        tobj->Init(tccs, tobjAnm[game->server], game->server);
     }
 
     if (worldman->GetWeather() == 2 || worldman->GetWeather() == 3) {
         SetRainEffect();
     }
+
     if (worldman->GetWeather() == 3) {
         thunder.cnt = 0;
         thunder.eff[0] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu1", 0), 1);
@@ -2785,27 +2855,23 @@ found:
         thunder.eff[3]->SetPrim(thunder.eff[3]->GetPrim() & ~0x20);
     }
 
-    if (worldman->GetTime() == 2 || isHacked == 3) {
-        if (worldman->GetFieldType() != 9) {
-            for (i = 0; i < 5; i++) {
-                firefly[i] = new FIREFLY;
-
-                flag = 1;
-                while (flag) {
-                    pos[0] = fieldrand(worldman->maxx);
-                    pos[1] = fieldrand(worldman->maxy);
-
-                    pos[2] = GetHeight(pos[0], pos[1]);
-                    firefly[i]->SetBasePosition(pos);
-
-                    if (isHacked == 3) {
-                        firefly[i]->Init(effccs, 600);
-                    }
-                    else {
-                        firefly[i]->Init(effccs, "EFF_sfpfir_1", "EFF_sfpfir_2", 300);
-                    }
-                    flag = 0;
+    if ((worldman->GetTime() == 2 || isHacked == 3 || saveData->crisis == 1) && worldman->GetFieldType() != 9) {
+        for (i = 0; i < 5; i++) {
+            firefly[i] = new FIREFLY;
+            flag = 1;
+            while (flag) {
+                pos[0] = fieldrand(worldman->maxx);
+                pos[1] = fieldrand(worldman->maxy);
+                pos[2] = GetHeight(pos[0], pos[1]);
+                firefly[i]->SetBasePosition(pos);
+                if (isHacked == 3) {
+                    firefly[i]->Init(effccs, 600);
                 }
+                else {
+                    firefly[i]->Init(effccs, "EFF_sfpfir_1", "EFF_sfpfir_2", 300);
+                }
+
+                flag = 0;
             }
         }
     }
@@ -2818,10 +2884,8 @@ found:
             dirc[1] = j / 1000.0f;
             j = fieldrand(2000) - 1000;
             dirc[2] = j / 1000.0f;
-
             sceVu0CopyVector(flyPos, startPos);
             flyPos[2] = flyPos[2] + fieldrand(300);
-
             firefly2[i] = new FIREFLY2;
             firefly2[i]->Init(effccs, "EFF_sfzfir1");
             firefly2[i]->SetDirc(dirc);
@@ -2842,12 +2906,10 @@ found:
         }
     }
 
-    if (fieldType == 10) {
-        if (worldman->GetTime() != 2 && worldman->GetWeather() != 2 && worldman->GetWeather() != 3) {
-            bird = new BIRD;
-            bird->Init(effccs, "CMP_sfp8how1", 0);
-            bird->SetPos(worldman->dungeonPos[0][0], worldman->dungeonPos[0][1]);
-        }
+    if (fieldType == 10 && worldman->GetTime() != 2 && worldman->GetWeather() != 2 && worldman->GetWeather() != 3) {
+        bird = new BIRD;
+        bird->Init(effccs, "CMP_sfp8how1", 0);
+        bird->SetPos(worldman->dungeonPos[0][0], worldman->dungeonPos[0][1]);
     }
 
     desc.flag = 0x50;
@@ -2862,6 +2924,7 @@ found:
         texc = new ccTexChunk(&nullTexIndex, &nullClutIndex, &desc);
         texChunk = texc;
     }
+
     if (waterSurface2) {
         obj = (ccObj*)waterSurface2->GetSubstAdrsF("OBJ_water00", false);
         obj->Duplicate(0x2008);
@@ -2909,16 +2972,7 @@ void WORLD::DrawBG()
     BGPos[1] = ofs_y;
     BGPos[2] = 0.0f;
 
-    if (isHacked == 2) {
-        mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName[fieldType].p[bgNum], 0);
-        mat->v = Ftoi12(v) - mat->chunk->cropV;
-
-        v += 0.003f;
-        if (v > 1.0f) {
-            v -= 1.0f;
-        }
-    }
-    else {
+    if (saveData->crisis == 1 || isHacked == 3) {
         rot2[2] += 0.001f;
         if (rot2[2] > 3.14f) {
             rot2[2] = -3.14f;
@@ -2938,6 +2992,15 @@ void WORLD::DrawBG()
         v -= 0.003f;
         if (v < 0.0f) {
             v += 1.0f;
+        }
+    }
+    else {
+        mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName[fieldType].p[bgNum], 0);
+        mat->v = Ftoi12(v) - mat->chunk->cropV;
+
+        v += 0.003f;
+        if (v > 1.0f) {
+            v -= 1.0f;
         }
     }
 
@@ -3151,7 +3214,7 @@ void WORLD::DrawRain()
         }
 
         if (!secnt && seflag == 1) {
-            ccSeOn(0xEC);
+            ccSeOn(0xEB);
             seflag = 0;
         }
 
@@ -3205,7 +3268,6 @@ void WORLD::DrawEffect()
     static int sleep = 0;
 
     cameraGetPos(camPos, camID);
-
     if (weather == 2 || weather == 3) {
         DrawRain();
     }
@@ -3215,40 +3277,33 @@ void WORLD::DrawEffect()
             ccTransPosW2P(tmp, firePos[i]);
             ccTransPosP2W(firePos[i], tmp);
             dist = ccGetDist(camPos, firePos[i]);
-
-            if (dist < 6500.0f) {
-                if (!(ccSys->count & 1)) {
-                    sceVu0UnitMatrix(lmat);
-                    sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                    sceVu0RotMatrixY(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                    sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-
-                    ClearVector(expSpd);
-                    expSpd[0] = 10.0f;
-                    sceVu0ApplyMatrix(expSpd, lmat, expSpd);
-                    sceVu0CopyVector(expPos, firePos[i]);
-                    expPos[0] += expSpd[0];
-                    expPos[1] += expSpd[1];
-                    expPos[2] += expSpd[2];
-
-                    ClearVector(expSpd);
-                    expSpd[0] = 1.0f;
-                    sceVu0ApplyMatrix(expSpd, lmat, expSpd);
-
-                    expSpd[2] += 2.5f;
-
-                    effSmoke(expPos, expSpd, 1.0f, 8, 0xD0, 0x200, 0x20);
-                }
+            if (dist < 6500.0f && !(ccSys->count & 1)) {
+                sceVu0UnitMatrix(lmat);
+                sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                sceVu0RotMatrixY(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                ClearVector(expSpd);
+                expSpd[0] = 10.0f;
+                sceVu0ApplyMatrix(expSpd, lmat, expSpd);
+                sceVu0CopyVector(expPos, firePos[i]);
+                expPos[0] += expSpd[0];
+                expPos[1] += expSpd[1];
+                expPos[2] += expSpd[2];
+                ClearVector(expSpd);
+                expSpd[0] = 1.0f;
+                sceVu0ApplyMatrix(expSpd, lmat, expSpd);
+                expSpd[2] += 2.5f;
+                effSmoke(expPos, expSpd, 1.0f, 8, 0xD0, 0x200, 0x20);
             }
         }
     }
 
     DrawSnow();
-
     if (fieldType == 0) {
         for (i = 0; i < 16; i++) {
             snow[i]->Move();
         }
+
         for (i = 0; i < 16; i++) {
             snow[i]->Draw();
         }
@@ -3257,7 +3312,6 @@ void WORLD::DrawEffect()
     if (fieldType == 2 || fieldType == 3 || fieldType == 5 || fieldType == 6) {
         if (smokeSleepTime) {
             smokeSleepTime--;
-
             if (!smokeSleepTime) {
                 smokeActiveTime = fieldrand(300);
                 smokeActiveTime += 150;
@@ -3274,6 +3328,7 @@ void WORLD::DrawEffect()
                 if (smokeAlpha) {
                     smokeAlpha -= 0.005f;
                 }
+
                 if (smokeAlpha <= 0.0f) {
                     smokeSleepTime = fieldrand(300);
                     smokeSleepTime += 150;
@@ -3281,7 +3336,6 @@ void WORLD::DrawEffect()
             }
 
             eff2d->transp = smokeAlpha;
-
             for (i = 0; i < smokeNum; i++) {
                 eff2d->SetDrawSize(512.0f, 512.0f);
                 eff2d->SetTexelSize(0x80, 0x80);
@@ -3289,10 +3343,8 @@ void WORLD::DrawEffect()
                 eff2d->SetCenter(0.0f, 0.0f);
                 eff2d->SetAlpha(0x60);
                 eff2d->MakePacket(0, 1);
-
                 smoke2d[i].x += smoke2d[i].speedX;
                 smoke2d[i].y += smoke2d[i].speedY;
-
                 if (smoke2d[i].x > 512.0f || smoke2d[i].y > 384.0f || smoke2d[i].y < -512) {
                     smoke2d[i].x = fieldrand(512);
                     smoke2d[i].x = -smoke2d[i].x;
@@ -3313,12 +3365,17 @@ void WORLD::DrawEffect()
             if (worldman->GetWeather() == 2 || worldman->GetWeather() == 3) {
                 return;
             }
+
             for (i = 0; i < 15; i++) {
                 firefly2[i]->Move();
                 firefly2[i]->Draw();
             }
         }
         else {
+            if (saveData->eventFlag[314] & 0x4000000000000000L) {
+                return;
+            }
+
             for (i = 0; i < 5; i++) {
                 firefly[i]->Move();
                 firefly[i]->Draw();
@@ -3904,22 +3961,20 @@ void WORLD::SetSpecialObj()
             fobj2[i]->clump->GetObjAdrsF("OBJ_xgsymb*", 0, &result);
         }
 
-        if (result.num) {
-            if (fieldrand(100) > 40) {
-                coord = (ccCoord*)result.tbl[fieldrand(result.num)].adrs;
-                coord->GetWorldPos(pos);
-                sceVu0AddVector(pos, pos, fobj2[i]->wp);
-                pos[3] = 1.0f;
-                ccEntryParamClear(&param);
-                sceVu0CopyVector(param.pos, pos);
-                param.type = 1;
-                param.id = 0x12;
-                param.area = 1;
-                param.entRoot = -1;
-                param.areaNum = game->field;
-                param.land = 0;
-                g_entCtrl->entryObject(&param);
-            }
+        if (result.num && fieldrand(100) > 40) {
+            coord = (ccCoord*)result.tbl[fieldrand(result.num)].adrs;
+            coord->GetWorldPos(pos);
+            sceVu0AddVector(pos, pos, fobj2[i]->wp);
+            pos[3] = 1.0f;
+            ccEntryParamClear(&param);
+            sceVu0CopyVector(param.pos, pos);
+            param.type = 1;
+            param.id = 0x12;
+            param.area = 1;
+            param.entRoot = -1;
+            param.areaNum = game->field;
+            param.land = 0;
+            g_entCtrl->entryObject(&param);
         }
     }
 
@@ -3931,22 +3986,20 @@ void WORLD::SetSpecialObj()
                     fobj[i][j]->anm->GetSubstAdrs("OBJ_xgsymb*", &result);
                 }
 
-                if (result.num) {
-                    if (fieldrand(100) > 40) {
-                        coord = (ccCoord*)result.tbl[fieldrand(result.num)].adrs;
-                        coord->GetWorldPos(pos);
-                        sceVu0AddVector(pos, pos, fobj[i][j]->wp);
-                        pos[3] = 1.0f;
-                        ccEntryParamClear(&param);
-                        sceVu0CopyVector(param.pos, pos);
-                        param.type = 1;
-                        param.id = 0x12;
-                        param.area = 1;
-                        param.entRoot = -1;
-                        param.areaNum = game->field;
-                        param.land = 0;
-                        g_entCtrl->entryObject(&param);
-                    }
+                if (result.num && fieldrand(100) > 40) {
+                    coord = (ccCoord*)result.tbl[fieldrand(result.num)].adrs;
+                    coord->GetWorldPos(pos);
+                    sceVu0AddVector(pos, pos, fobj[i][j]->wp);
+                    pos[3] = 1.0f;
+                    ccEntryParamClear(&param);
+                    sceVu0CopyVector(param.pos, pos);
+                    param.type = 1;
+                    param.id = 0x12;
+                    param.area = 1;
+                    param.entRoot = -1;
+                    param.areaNum = game->field;
+                    param.land = 0;
+                    g_entCtrl->entryObject(&param);
                 }
             }
         }

@@ -134,6 +134,12 @@ public:
         kAtkFlg = f;
     }
 
+    // Mutation
+    short GetAtkFlag()
+    {
+        return kAtkFlg;
+    }
+
     void SetDammyBossCam(ccBossCam* c)
     {
         DammyBossCam = c;

@@ -61,12 +61,12 @@ int* equipShopItemList[sMerchantServerCount] = {
     equipShopItemList_01, equipShopItemList_02, equipShopItemList_03, equipShopItemList_04, equipShopItemList_05,
 };
 
-static int magicShopItemList_01[] = {
-    0x000B0038, 0x000B0039, SHOP_BANE_SCROLLS, 0x000B0000, 0x000B0006, 0x000B000C, 0x000B0012, 0x000B0018, 0x000B001E, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+static int magicShopItemList_01[ShopStockSlots] = {
+    0x000B0038, 0x000B0039, SHOP_BANE_SCROLLS, 0x000B0000, 0x000B0006, 0x000B000C, 0x000B0012, 0x000B0018, 0x000B001E, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
 };
 
-static int magicShopItemList_02[] = {
-    0x000B0038, 0x000B0039, SHOP_BANE_SCROLLS, 0x000B0001, 0x000B0007, 0x000B000D, 0x000B0013, 0x000B0019, 0x000B001F, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
+static int magicShopItemList_02[ShopStockSlots] = {
+    0x000B0038, 0x000B0039, SHOP_BANE_SCROLLS, 0x000B0001, 0x000B0007, 0x000B000D, 0x000B0013, 0x000B0019, 0x000B001F, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
 };
 
 static int magicShopItemList_03[ShopStockSlots] = {

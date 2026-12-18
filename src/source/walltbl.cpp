@@ -61,8 +61,15 @@ ccFileList wall48[2] = { { 3, "XDDWAL48.CCS" }, { -1, 0 } };
 ccFileList wall0[2] = { { 3, "XDDWALL0.CCS" }, { -1, 0 } };
 ccFileList wall1[2] = { { 3, "XDDWALL1.CCS" }, { -1, 0 } };
 ccFileList wall2[2] = { { 3, "XDDWALL2.CCS" }, { -1, 0 } };
+ccFileList wall49[2] = { { 3, "XDDWAL49.CCS" }, { -1, 0 } };
+ccFileList wall50[2] = { { 3, "XDDWAL50.CCS" }, { -1, 0 } };
+ccFileList wall51[2] = { { 3, "XDDWAL51.CCS" }, { -1, 0 } };
+ccFileList wall52[2] = { { 3, "XDDWAL52.CCS" }, { -1, 0 } };
+ccFileList wall53[2] = { { 3, "XDDWAL53.CCS" }, { -1, 0 } };
+ccFileList wall54[2] = { { 3, "XDDWAL54.CCS" }, { -1, 0 } };
+ccFileList wall55[2] = { { 3, "XDDWAL55.CCS" }, { -1, 0 } };
 
-WallData WallTbl[53] = {
+WallData WallTbl[60] = {
     { "Image 01", 0, wall00, "xddwal00", "ANM_xddwal00_a", "Yoshiyuki Sadamoto\0Kite Color" },
     { "Image 02", 1, wall01, "xddwal01", "ANM_xddwal01_a", "Yoshiyuki Sadamoto\0Kite Rough 1" },
     { "Image 03", 2, wall02, "xddwal02", "ANM_xddwal02_a", "Yoshiyuki Sadamoto\0Kite Rough 2" },
@@ -107,13 +114,20 @@ WallData WallTbl[53] = {
     { "Image 42", 41, wall41, "xddwal41", "ANM_xddwal41_a", "Yoshiyuki Sadamoto\0Rachel Color" },
     { "Image 43", 42, wall42, "xddwal42", "ANM_xddwal42_a", "Yoshiyuki Sadamoto\0Marlo Color" },
     { "Image 44", 43, wall43, "xddwal43", "ANM_xddwal43_a", "Yoshiyuki Sadamoto\0Terashima Ryoko Color" },
-    { "Image 45", 44, wall44, "xddwal44", "ANM_xddwal44_a", "\x96\xA2\x92\xE8\0\x96\xA2\x92\xE8" },
-    { "Image 46", 45, wall45, "xddwal45", "ANM_xddwal45_a", "\x96\xA2\x92\xE8\0\x96\xA2\x92\xE8" },
-    { "Image 47", 46, wall46, "xddwal46", "ANM_xddwal46_a", "\x96\xA2\x92\xE8\0\x96\xA2\x92\xE8" },
-    { "Image 48", 47, wall47, "xddwal47", "ANM_xddwal47_a", "\x96\xA2\x92\xE8\0\x96\xA2\x92\xE8" },
-    { "Image 49", 48, wall48, "xddwal48", "ANM_xddwal48_a", "\x96\xA2\x92\xE8\0\x96\xA2\x92\xE8" },
+    { "Image 45", 44, wall44, "xddwal44", "ANM_xddwal44_a", "Yoshiyuki Sadamoto\0Characters 1" },
+    { "Image 46", 45, wall45, "xddwal45", "ANM_xddwal45_a", "Yoshiyuki Sadamoto\0Characters 2" },
+    { "Image 47", 46, wall46, "xddwal46", "ANM_xddwal46_a", "SIGN\0Color Illustration 5" },
+    { "Image 48", 47, wall47, "xddwal47", "ANM_xddwal47_a", "SIGN\0Color Illustration 6" },
+    { "Image 49", 48, wall48, "xddwal48", "ANM_xddwal48_a", "SIGN\0Color Illustration 7" },
     { "Original 01", 49, wall0, "xddwall0", "ANM_xddwall0", "ALTIMIT\0Orange Blossom" },
     { "Original 02", 50, wall1, "xddwall1", "ANM_xddwall1", "ALTIMIT\0Red Eye" },
     { "Original 03", 51, wall2, "xddwall2", "ANM_xddwall2", "ALTIMIT\0Blue Moon" },
+    { "Image 50", 52, wall49, "xddwal49", "ANM_xddwal49_a", "SIGN\0Phantom of Nine" },
+    { "Image 51", 53, wall50, "xddwal50", "ANM_xddwal50_a", "Grunty 1" },
+    { "Image 52", 54, wall51, "xddwal51", "ANM_xddwal51_a", "Grunty 2" },
+    { "Image 53", 55, wall52, "xddwal52", "ANM_xddwal52_a", "Grunty 3" },
+    { "Image 54", 56, wall53, "xddwal53", "ANM_xddwal53_a", "Grunty 4" },
+    { "Image 55", 57, wall54, "xddwal54", "ANM_xddwal54_a", "Grunty 5" },
+    { "Image 56", 58, wall55, "xddwal55", "ANM_xddwal55_a", "Item Completion\0Certificate" },
     { DESKTOP_MEDIA_END, -1, 0, "", 0, 0 },
 };

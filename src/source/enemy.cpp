@@ -1165,7 +1165,7 @@ void ccEnemy::defaultThink()
 
         if (atkNum == 4 || atkNum == 5) {
             if (ccSkillRangeCheck(skillParam, targetDist)) {
-                targetPtr->EntryAffect(this, 5, 0, 0, 0);
+                skillTarget->EntryAffect(this, 5, 0, 0, 0);
             }
         }
 
@@ -1258,6 +1258,7 @@ void ccEnemy::interruptThink()
         madFlag = 0;
 
         selectTarget();
+        setAct(0);
     }
 
     if (madFlag) {

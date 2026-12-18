@@ -422,6 +422,7 @@ public:
     void ReleaseAfterImage();
     ccBossAfterImageEx* EntryAfterImage(ENTRYAFTERIMAGE_T* eai);
     void DrawAfterImages();
+    void SetPreDrawCBAfterImage(ccPreDrawCB cb);
     void SetBlendTypeAfterImage(unsigned char t);
     ccBossAfterImageEx* EntryAfterImageAnm(ccAnm* a, float* p, float* d, ENTRYAFTERIMAGE_T* eai);
     void EraseCmndTarget();

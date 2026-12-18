@@ -90,6 +90,7 @@ public:
     /* 0x4C8 */ ccLayer* effLayer;
     /* 0x4CC */ ccLayer* charLayer;
     /* 0x4D0 */ ccLayer* refLayer;
+    /* 0x4D4 */ ccLayer* refLayer2; // Mutation
 
     WORLD_MAN();
     int CheckEventArea();
@@ -116,6 +117,7 @@ public:
     void SleepDistantLight();
     void AwakeDistantLight();
     void SetLightDirection(ccDistantLight* light);
+    void SetLightDirc(float* dirc);
     void SetStartPos(float* pos);
     void SetTransMode(int mode);
     int GetTransMode();
@@ -130,6 +132,7 @@ public:
     int GetBG();
     void Init();
     void Quit();
+    int CanUsePgRider();
     void SetEventData();
     void DeleteEvent();
     void RequestCCS(int type);
@@ -236,8 +239,8 @@ void dungeonSel();
 extern char* DungeonName[];
 extern char* DungeonName2[];
 
-extern char* TownCCS[5];
-extern char* TownDCCS[5];
+extern char* TownCCS[6];
+extern char* TownDCCS[6];
 extern char* tobjName[5];
 
 #endif

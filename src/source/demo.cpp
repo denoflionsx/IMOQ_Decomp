@@ -74,7 +74,8 @@ void ccThDemo(void* data)
     }
 
     SetDeleteFunc(tsm, ccThDemoDelete, open);
-    do {
+    open->SetMaxCur(saveSys->CheckClearData());
+    while (1) {
         while (!flg) {
             flg = open->LogoMain();
             tsm->Breath(1);
@@ -116,7 +117,11 @@ void ccThDemo(void* data)
             open->m_LogoAct = 3;
             break;
         }
-    } while (!ExitFlg);
+
+        if (ExitFlg) {
+            break;
+        }
+    }
 
     ccSqFade(0, 0, 8, 3);
 

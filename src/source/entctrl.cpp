@@ -419,28 +419,19 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     int* registerTable;
     ccEnemyList* eneList;
     int* eneListP;
-    int eneListEnd;
 
     eneList = &ccEnemyListInfo[lsv][ltp];
-
     eneListP = eneList->list;
+    // The window is clamped to the list instead of repeating its last entry
+    if (lrk + ccRegisterEnemyRange > eneList->num) {
+        lrk = eneList->num - ccRegisterEnemyRange;
+    }
     registerTable = &eneListP[lrk];
-
     for (i = 0; i < ccRegisterEnemyRange; i++) {
         lid = *registerTable;
-
         ccRegisterEnemyOne(lid);
-
         registerTable++;
-
-        eneListEnd = eneList->num;
-        ++lrk;
-
-        if (lrk == eneListEnd) {
-            lrk--;
-
-            registerTable--;
-        }
+        lrk++;
     }
 }
 
@@ -458,21 +449,16 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 
     eneList = &ccEnemyListInfo[lsv][ltp];
     eneListP = eneList->list;
+    // Clamped like ccRegisterEnemyList
+    if (lrk + ccRegisterEnemyRange > eneList->num) {
+        lrk = eneList->num - ccRegisterEnemyRange;
+    }
     registerTable = &eneListP[lrk];
-
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ccRegisterEnemyRange; i++) {
         lid = *registerTable;
         bParam = &enemyTbl[lid].param.base;
         eneLevel[i] = bParam->level;
-
         registerTable++;
-
-        eneListEnd = eneList->num;
-        lrk++;
-        if (lrk == eneListEnd) {
-            lrk--;
-            registerTable--;
-        }
     }
 
     for (i = 0, ret = 0; i < 3; i++) {
@@ -483,7 +469,7 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
     return ret;
 }
 
-int ccRegisterGimmickTbl[45];
+int ccRegisterGimmickTbl[46];
 int ccRegisterGimmickNum = -1;
 
 void ccInitRegisterGimmick()
@@ -491,12 +477,12 @@ void ccInitRegisterGimmick()
     ccEntry* ent;
     int i;
 
-    for (i = 0; i < 45; i++) {
+    for (i = 0; i < 46; i++) {
         ent = &gimmickTbl[i].entry;
         ent->exist = 0;
     }
 
-    for (i = 0; i < 45; i++) {
+    for (i = 0; i < 46; i++) {
         ccRegisterGimmickTbl[i] = -1;
     }
     ccRegisterGimmickNum = 0;
@@ -528,7 +514,7 @@ void ccInitRegisterNpc()
     ccEntry* ent;
     int i;
 
-    for (i = 0; i < 175; i++) {
+    for (i = 0; i < 184; i++) {
         ent = &npcTbl[i].entry;
         ent->exist = 0;
     }
@@ -627,14 +613,14 @@ void ccAddRequestFileListEntry()
         }
     }
 
-    for (i = 0; i < 0x2D; i++) {
+    for (i = 0; i < 0x2E; i++) {
         ent = &gimmickTbl[i].entry;
         if (ent->exist) {
             ccAddFileListOne(&ent->fileList);
         }
     }
 
-    for (i = 0; i < 0xAF; i++) {
+    for (i = 0; i < 0xB8; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccAddFileListOne(&ent->fileList);
@@ -830,7 +816,7 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 
-    for (i = 0; i < 0x2D; i++) {
+    for (i = 0; i < 0x2E; i++) {
         ent = &gimmickTbl[i].entry;
         if (ent->exist) {
             ccGetNameCCS(ent->fileList.name, ccsName);
@@ -839,7 +825,7 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 
-    for (i = 0; i < 0xAF; i++) {
+    for (i = 0; i < 0xB8; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccGetNameCCS(ent->fileList.name, ccsName);

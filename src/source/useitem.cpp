@@ -48,9 +48,9 @@ char* epitaphStr00p[2] = {
     "#R\x95\xAA\x8A\x84\x82\xA0\x82\xE8\0",
 };
 char* epitaphStr01[1] = {
-    "#R\x8Ew\x82\xAA\x8C\x8E\x82\xF0\x8E\xA6\x82\xB5\x82\xC6\x82\xAB\0"
-    "#R\x8B\xF0\x82\xA9\x82\xC8\x82\xE9\x8E\xD2\0"
-    "#R\x8Ew\x90\xE6\x82\xF0\x8C\xA9\x82\xF1\0",
+    "#RWhen the finger points to the\0"
+    "#Ryonder moon,\0"
+    "#RThe fool will not look at the fingertip.\0",
 };
 char* epitaphStr01p[1] = {
     "#R\x8Ew\x82\xAA\x8C\x8E\x82\xF0\x8E\xA6\x82\xB5\x82\xC6\x82\xAB\0"
@@ -177,31 +177,17 @@ char* epitaphStr10p[3] = {
     "\0",
 };
 char* epitaphStr11[4] = {
-    "#R\x82\xC7\x82\xA4\x82\xB5\x82\xC4\x82\xE0\x81"
-    "c\x81"
-    "c\0"
-    "#R\x83\x82\x83\x8B\x83K\x83i\x82\xC6\x98"
-    "b\x82\xB5\x8D\x87\x82\xA4\x95K\x97v\x82\xAA\x82\xA0\x82\xE9\x81"
-    "B\0"
+    "#RI must...\0"
+    "#Rspeak with Morganna.\0"
     "\0",
-    "#R\x94\xDE\x8F\x97\x82\xCC\x82\xC6\x82\xB1\x82\xEB\x82\xC9\x8Ds\x82\xAD\x82\xC9\x82\xCD\x81"
-    "A\0"
-    "#R\x90\xB6\x90g\x82\xCC\x90g\x91\xCC\x82\xAA\x8E\xD7\x96\x82\x82\xC9\x82\xC8\x82\xE9\x81"
-    "B\0"
+    "#RTo go where she is...\0"
+    "#Rthe living flesh poses a hindrance.\0"
     "\0",
-    "#R\x82\xBE\x82\xC6\x82\xB5\x82\xC4\x82\xE0\x81"
-    "A\x8Ds\x82\xA9\x82\xC8\x82\xAD\x82\xC4\x82\xCD\x81"
-    "B\0"
-    "#R\x8E\x84\x82\xBD\x82\xBF\x82\xCC\x83"
-    "A\x83"
-    "E\x83\x89\x82\xCC\x82\xBD\x82\xDF\x82\xC9\x81"
-    "B\0"
+    "#RBut I must...\0"
+    "#RI must go. For our Aura.\0"
     "\0",
-    "#R\x83G\x83}\x81"
-    "A\x8E\x84\x82\xC9\x82\xA0\x82\xC6\x8F\xAD\x82\xB5\x82\xCC\x97"
-    "E\x8B"
-    "C\x82\xF0\x81\\\x81\\\0"
-    "\0"
+    "#REmma, please give me a little more\0"
+    "#Rcourage.\0"
     "\0",
 };
 char* epitaphStr11p[4] = {
@@ -231,85 +217,45 @@ char* epitaphStr11p[4] = {
     "\0",
 };
 char* epitaphStrM0[3] = {
-    "#R\x83\x8D\x83O\x83"
-    "A\x83"
-    "E\x83g\x82\xC5\x82\xAB\x82\xC8\x82\xA2\x82\xF1\x82\xB6\x82\xE1\x82\xC8\x82\xAD\x82\xC4\0"
-    "#R\x82\xB5\x82\xC8\x82\xAD\x82\xC4\x82\xA2\x82\xA2\x82\xF1\x82\xBE\x82\xC6\x8Ev\x82\xA6\x82\xCE\0"
-    "#R\x81\\\x81\\\x81\\\x82\xC7\x82\xC1\x82\xC4\x82\xB1\x82\xC6\x82\xC8\x82\xA2\0",
-    "#R\x82\xBE\x82\xC1\x82\xC4\x81"
-    "c\0"
-    "#R\x82\xA0\x82\xCC\x83N\x83\\\x82\xDD\x82\xBD\x82\xA2\x82\xC8\x90\xA2\x8A"
-    "E\x82\xC9\x8B"
-    "A\x82\xE7\x82\xC8\x82\xAD\x82\xC4\0"
-    "#R\x82\xA2\x82\xA2\x82\xF1\x82\xBE\x82\xA9\x82\xE7\x81"
-    "B\0",
-    "#R\x82\xB1\x82\xEA\x82\xCD\x82\xB1\x82\xEA\x82\xC5\x88\xAB\x82\xAD\x82\xC8\x82\xA2\x81"
-    "B\0"
+    "#RInstead of dwelling on the fact that\0"
+    "#RI can't log out, just think that I\0"
+    "#Rdon't have to.\0",
+    "#RAfter all, now I don't have to\0"
+    "#Rreturn to that ludicrous world.\0"
+    "#R\0",
+    "#RI like it this way... it's not so bad.\0"
     "\0"
     "\0",
 };
 char* epitaphStrM1[3] = {
-    "#R\x83L\x81[\x81@\x83I\x83u\x81@\x83U\x81@\x83g\x83\x8F\x83"
-    "C\x83\x89\x83"
-    "C\x83g\x81"
-    "c\0"
-    "#R\x82\xA0\x82\xF1\x82\xBD\x81h\x82\xA0\x82\xEA\x81h\x82\xAA\x97~\x82\xB5\x82\xA2\x82\xF1\x82\xC5\x82\xB5\x82\xE5\x81H\0"
+    "#RThe Key of the Twilight...\0"
+    "#RYou want that, am I correct?\0"
     "\0",
-    "#R\x83I\x83\x8C\x94\xAD\x8C\xA9\x8E\xD2\x82\xC9\x82\xC8\x82\xE8\x82\xBD\x82\xA2\x82\xBE\x82\xAF\x81"
-    "B\0"
-    "#R\x83"
-    "A\x83"
-    "C\x83"
-    "e\x83\x80\x82\xBB\x82\xCC\x82\xE0\x82\xCC\x82\xC9\x8B\xBB\x96\xA1\x82\xC8\x82\xA2\x81"
-    "B\0"
-    "\0",
-    "#R\x82\xBE\x82\xA9\x82\xE7\x81"
-    "A\x82\xA0\x82\xB0\x82\xE9\0"
-    "#R\x82\xC5\x82\xE0\x81"
-    "c\x81"
-    "B\0"
+    "#RI just want to find it before\0"
+    "#Ranyone else.\0"
+    "#RI have no interest in the item itself.\0",
+    "#RSo, I'll give it to you.\0"
+    "#RBut...\0"
     "\0",
 };
 char* epitaphStrM2[3] = {
-    "#R\x81"
-    "c\x8E\x84\x82\xBD\x82\xBF\x82\xCD\x96\xA2\x82\xBE\x81"
-    "A\x91\xE5\x82\xAB\x82\xC8\x97\xAC\x82\xEA\x82\xCC\x8C\xB9\x82\xE0\x81"
-    "A\0"
-    "#R\x8Ds\x82\xAB\x92\x85\x82\xAD\x90\xE6\x82\xE0\x92m\x82\xE7\x82\xB8\x82\xC9\x82\xA2\x82\xDC\x82\xB7\x81"
-    "B\0"
+    "#R...We don't even have an idea of where\0"
+    "#Rthis large flow is coming from or why.\0"
     "\0",
-    "#R\x82\xC5\x82\xE0\x81"
-    "A\0"
-    "#R\x82\xB1\x82\xCC\x93r\x95\xFB\x82\xE0\x82\xC8\x82\xA2\x97\xAC\x82\xEA\x82\xC9\x8B"
-    "C\x82\xC3\x82\xA2\x82\xC4\0"
-    "#R\x82\xA2\x82\xE9\x8E\xD2\x82\xCD\x81"
-    "A\x82\xA2\x82\xE9\x82\xCC\x82\xC5\x82\xB7\x82\xCB\x81"
-    "c\x81"
-    "B\0",
-    "#R\x81"
-    "c\x82\xA8\x82\xBB\x82\xE7\x82\xAD\x82\xCD\x81"
-    "A\x83t\x83"
-    "B\x83"
-    "A\x83i\x82\xCC\x96\x96\xE5\xE1\x82\xBD\x82\xE9\0"
-    "#R\x91\x93\x93V\x82\xCC\x83o\x83\x8B\x83\x80\x83\x93\x83N\x81"
-    "A\x91\x93\x8A"
-    "C\x82\xCC\x83I\x83\x8B\x83J\x82\xCC\0"
-    "#R\x82\xA8\x93\xF1\x90l\x82\xE0\x81"
-    "c\x81"
-    "B\0",
+    "#RBut there are many who have noticed it...\0"
+    "\0"
+    "\0",
+    "#RI'm afraid that the Descendants of Fianna -\0"
+    "#RBalmung of the Azure Sky and\0"
+    "#ROrca of the Azure Sea have...\0",
 };
 char* epitaphStrM3[2] = {
-    "#R\x82\xB7\x82\xD7\x82\xC4\x82\xF0\x95\xA2\x82\xB7\x8C\xAE\x82\xC5\x81"
-    "A\x82\xB1\x82\xCC\x90\xA2\x8A"
-    "E\x82\xC9\0"
-    "#R\x83\x8A\x83Z\x83"
-    "b\x83g\x82\xF0\x82\xA9\x82\xAF\x82\xE6\x82\xA4\x82\xC6\x82\xB7\x82\xE9\x90_\x81"
-    "c\0"
+    "#RThe key to overturning everything,\0"
+    "#Ra god that tries to reset this world...\0"
     "\0",
-    "#R\x8C\x99\x82\xA2\x82\xBE\x82\xC8\x81"
-    "B\0"
-    "#R\x89\xB4\x82\xCD\x82\xBB\x82\xF1\x82\xC8\x90_\x97l\x82\xCC\x95\xD0\x96_\x82\xF0\x82\xA9\x82\xC2\x82\xAE\x82\xC2\x82\xE0\x82\xE8\x82\xCD\0"
-    "#R\x82\xC8\x82\xA2\x81I\0",
+    "#RI don't like it.\0"
+    "#RI have no intention of being the right-hand\0"
+    "#Rman for such a god!\0",
 };
 
 void ccPuccigusoStart(int num);
@@ -408,6 +354,10 @@ int ccCheckSkillUseful(int sid)
                     sceVu0CopyVector(pos, cmnd->pos);
                     if (ccCheckCameraDeg(pos, 0x1400)) {
                         if (sid == 2 || sid == 3 || sid == 4 || sid == 5) {
+                            if (saveData->eventStatus[40]) {
+                                cmnd = cmnd->cmndSort;
+                                continue;
+                            }
                             if (cmnd->base->type & 0x60) {
                                 ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
                                 if (ep->PPcount == 0) {
@@ -444,6 +394,11 @@ inline void SetBgStatus(ccMenuCtrl* m, short st)
     m->bgStatus = st;
 }
 
+inline void SetWordsOffFlag(ccSound* snd, unsigned char flag)
+{
+    snd->wordsOffFlag = flag;
+}
+
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
 {
     int category;
@@ -451,6 +406,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
     char str[52];
     char strNum[34];
     sceVu0FVECTOR pos;
+
     if (itemID >= 0) {
         if (cp == plw.pw) {
             plw.pw->pauseSW = 1;
@@ -458,55 +414,39 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
 
         category = itemID >> 16;
         id = itemID & 0xFFFF;
-
         sceVu0CopyVector(pos, tp->pos);
-
         switch (category) {
         case 10:
             if (ccCheckTarget(tp)) {
                 switch (id) {
                 case 21:
-                case 22: {
-                    int i;
+                case 22:
                     effHeal(tp, 1);
                     tp->EntryAffect(cp, 7, tp->GetMaxHP(), 0, 0);
-
-                    ccMenu->CloseMenuDisp();
-                    for (i = 0; i < 10; i++) {
-                        ccMenu->Disp();
-                        ccBreathThread(1);
-                    }
-
                     tp->EntryAffect(cp, 8, tp->GetMaxSP(), 0, 0);
                     break;
-                }
                 case 20:
                     tp->EntryAffect(cp, 8, tp->GetMaxSP(), 0, 0);
-
                     effHeal(tp, 1);
                     break;
                 case 19:
                     tp->EntryAffect(cp, 8, 250, 0, 0);
-
                     effHeal(tp, 1);
                     break;
                 case 18:
                     tp->EntryAffect(cp, 8, 100, 0, 0);
-
                     effHeal(tp, 1);
                     break;
                 case 23:
                     ccItemSkillRequestParam(cp, tp, ccGetItemParam(itemID)->skillID, 800, 0);
                     break;
                 default:
-
                     ccItemSkillRequest(cp, tp, ccGetItemParam(itemID)->skillID, 0);
                     break;
                 }
             }
             break;
         case 11:
-
             ccItemSkillRequest(cp, tp, ccGetItemParam(itemID)->skillID, 1);
             break;
         case 12: {
@@ -516,9 +456,9 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             ccAttribute* atr;
             int sn;
             int un;
+
             if (cp == plw.pw && tp == plw.pw) {
                 ccSeOn(0x5C);
-
                 for (i = 0; i < 8; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
@@ -532,327 +472,343 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             un = 0;
             switch (id) {
             case 0:
-
                 bta->pAtk += 10;
                 if (bta->pAtk > 999) {
                     bta->pAtk = 999;
                 }
+
                 sn = 2;
                 un = 1;
                 break;
             case 1:
-
                 bta->pDef += 10;
                 if (bta->pDef > 999) {
                     bta->pDef = 999;
                 }
+
                 sn = 3;
                 un = 1;
                 break;
             case 2:
-
                 bta->mAtk += 10;
                 if (bta->mAtk > 999) {
                     bta->mAtk = 999;
                 }
+
                 sn = 6;
                 un = 1;
                 break;
             case 3:
-
                 bta->mDef += 10;
                 if (bta->mDef > 999) {
                     bta->mDef = 999;
                 }
+
                 sn = 7;
                 un = 1;
                 break;
             case 4:
-
                 bta->pHit += 10;
                 if (bta->pHit > 999) {
                     bta->pHit = 999;
                 }
+
                 sn = 4;
                 un = 1;
                 break;
             case 5:
-
                 bta->pEva += 10;
                 if (bta->pEva > 999) {
                     bta->pEva = 999;
                 }
+
                 sn = 5;
                 un = 1;
                 break;
             case 6:
-
                 atr->soil += 10;
                 if (atr->soil > 999) {
                     atr->soil = 999;
                 }
+
                 sn = 10;
                 un = 1;
                 break;
             case 7:
-
                 atr->water += 10;
                 if (atr->water > 999) {
                     atr->water = 999;
                 }
+
                 sn = 11;
                 un = 1;
                 break;
             case 8:
-
                 atr->fire += 10;
                 if (atr->fire > 999) {
                     atr->fire = 999;
                 }
+
                 sn = 12;
                 un = 1;
                 break;
             case 9:
-
                 atr->wind += 10;
                 if (atr->wind > 999) {
                     atr->wind = 999;
                 }
+
                 sn = 13;
                 un = 1;
                 break;
             case 10:
-
                 atr->thunder += 10;
                 if (atr->thunder > 999) {
                     atr->thunder = 999;
                 }
+
                 sn = 14;
                 un = 1;
                 break;
             case 11:
-
                 atr->dark += 10;
                 if (atr->dark > 999) {
                     atr->dark = 999;
                 }
+
                 sn = 15;
                 un = 1;
                 break;
             case 12:
-
                 bta->pAtk += 20;
                 if (bta->pAtk > 999) {
                     bta->pAtk = 999;
                 }
+
                 sn = 2;
                 un = 2;
                 break;
             case 13:
-
                 bta->pDef += 20;
                 if (bta->pDef > 999) {
                     bta->pDef = 999;
                 }
+
                 sn = 3;
                 un = 2;
                 break;
             case 14:
-
                 bta->mAtk += 20;
                 if (bta->mAtk > 999) {
                     bta->mAtk = 999;
                 }
+
                 sn = 6;
                 un = 2;
                 break;
             case 15:
-
                 bta->mDef += 20;
                 if (bta->mDef > 999) {
                     bta->mDef = 999;
                 }
+
                 sn = 7;
                 un = 2;
                 break;
             case 16:
-
                 bta->pHit += 20;
                 if (bta->pHit > 999) {
                     bta->pHit = 999;
                 }
+
                 sn = 4;
                 un = 2;
                 break;
             case 17:
-
                 bta->pEva += 20;
                 if (bta->pEva > 999) {
                     bta->pEva = 999;
                 }
+
                 sn = 5;
                 un = 2;
                 break;
             case 18:
-
                 atr->soil += 20;
                 if (atr->soil > 999) {
                     atr->soil = 999;
                 }
+
                 sn = 10;
                 un = 2;
                 break;
             case 19:
-
                 atr->water += 20;
                 if (atr->water > 999) {
                     atr->water = 999;
                 }
+
                 sn = 11;
                 un = 2;
                 break;
             case 20:
-
                 atr->fire += 20;
                 if (atr->fire > 999) {
                     atr->fire = 999;
                 }
+
                 sn = 12;
                 un = 2;
                 break;
             case 21:
-
                 atr->wind += 20;
                 if (atr->wind > 999) {
                     atr->wind = 999;
                 }
+
                 sn = 13;
                 un = 2;
                 break;
             case 22:
-
                 atr->thunder += 20;
                 if (atr->thunder > 999) {
                     atr->thunder = 999;
                 }
+
                 sn = 14;
                 un = 2;
                 break;
             case 23:
-
                 atr->dark += 20;
                 if (atr->dark > 999) {
                     atr->dark = 999;
                 }
+
                 sn = 15;
                 un = 2;
                 break;
             case 24:
-
                 bta->mAtk -= 10;
                 if (bta->mAtk < 0) {
                     bta->mAtk = 0;
                 }
+
                 sn = 6;
                 un = -1;
                 break;
             case 25:
-
                 atr->water += 30;
                 if (atr->water > 999) {
                     atr->water = 999;
                 }
+
                 sn = 11;
                 un = 3;
                 break;
             case 26:
-
                 bta->mHit += 10;
                 if (bta->mHit > 999) {
                     bta->mHit = 999;
                 }
+
                 sn = 8;
                 un = 1;
                 break;
             case 27:
-
                 bta->mEva += 10;
                 if (bta->mEva > 999) {
                     bta->mEva = 999;
                 }
+
                 sn = 9;
                 un = 1;
                 break;
             case 28:
-
                 bta->mHit += 20;
                 if (bta->mHit > 999) {
                     bta->mHit = 999;
                 }
+
                 sn = 8;
                 un = 2;
                 break;
             case 29:
-
                 bta->mEva += 20;
                 if (bta->mEva > 999) {
                     bta->mEva = 999;
                 }
+
                 sn = 9;
                 un = 2;
                 break;
             case 30:
-
                 spc->maxHP += 30;
+                if (spc->maxHP > 9999) {
+                    spc->maxHP = 9999;
+                }
+
                 sn = tp->HP;
                 sn += 30;
                 if (sn > 9999) {
                     sn = 9999;
                 }
+
                 tp->HP = sn;
                 sn = 16;
                 un = 30;
                 break;
             case 31:
-
                 spc->maxSP += 15;
+                if (spc->maxSP > 999) {
+                    spc->maxSP = 999;
+                }
+
                 sn = tp->SP;
                 sn += 15;
                 if (sn > 999) {
                     sn = 999;
                 }
+
                 tp->SP = sn;
                 sn = 17;
                 un = 15;
                 break;
             case 32:
-
                 spc->maxHP += 10;
+                if (spc->maxHP > 9999) {
+                    spc->maxHP = 9999;
+                }
+
                 sn = tp->HP;
                 sn += 10;
                 if (sn > 9999) {
                     sn = 9999;
                 }
+
                 tp->HP = sn;
                 sn = 16;
                 un = 10;
                 break;
             case 33:
-
                 spc->maxSP += 5;
+                if (spc->maxSP > 999) {
+                    spc->maxSP = 999;
+                }
+
                 sn = tp->SP;
                 sn += 5;
                 if (sn > 999) {
                     sn = 999;
                 }
+
                 tp->SP = sn;
                 sn = 17;
                 un = 5;
                 break;
             }
+
             if (cp == plw.pw && tp == plw.pw) {
                 strcpy(str, ccKanjiStrSeparate(statusUpStr, sn));
-
                 if (un < 0) {
                     un = -un;
                     dec2sjis(un, strNum, 16, 0);
@@ -870,11 +826,11 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
                 SetPanelStatus(ccMenu, 3);
                 SetBgStatus(ccMenu, 1);
-
                 while (!ccMsg->Check(0)) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->Close();
             }
             break;
@@ -884,14 +840,12 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             case 0: {
                 int boxent;
                 int i;
+
                 ccChangeCmndTarget(0);
                 ccSeOn(0xE4);
-
                 effRemoveTrap(pos, -1, -1);
                 ccMenu->CloseMenuDisp();
-
                 boxent = ((ccEntryObj*)tp)->entParam.entRoot;
-
                 ((ccEntryObj*)tp)->entParam.entRoot = -1;
                 for (i = 0; i < 20; i++) {
                     ccMenu->Disp();
@@ -907,29 +861,23 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->Close();
-
                 ((ccEntryObj*)tp)->entParam.entRoot = boxent;
-
                 tp->EntryAffect(cp, 12, 0, 0, 0);
                 break;
             }
             case 1: {
                 int i;
                 ccSpcChar* ch;
+
                 ccSeOn(0x60);
-
                 dneFlag = 1;
-
                 ccDisableThEvent();
-
-                if (cp == plw.pw) {
-                    if (plw.pw->CheckControlMode() == 0) {
-                        plw.pw->ManualModeAI(1);
-
-                        ccAISysMsgSend(6, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 1);
-                        ccAISysMsgSend(7, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 50);
-                    }
+                if (cp == plw.pw && plw.pw->CheckControlMode() == 0) {
+                    plw.pw->ManualModeAI(1);
+                    ccAISysMsgSend(6, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 1);
+                    ccAISysMsgSend(7, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 50);
                 }
 
                 for (i = 0; i < 3; i++) {
@@ -939,17 +887,19 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     }
                 }
 
+                worldman->warpFlag = 0;
                 ccMenu->ChangeMenu(0x56);
                 break;
             }
             case 2: {
                 int cnt;
+
                 ccSeOn(0x61);
-                cnt = 0;
-                for (; cnt < 7; cnt++) {
+                for (cnt = 0; cnt < 7; cnt++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 OpenInfoMsg(showMapInfo, 0, 0);
                 for (cnt = 0; cnt < 7; cnt++) {
                     ccMenu->Disp();
@@ -962,10 +912,12 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 while (cnt++ < 20) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->Close();
                 break;
             }
@@ -979,11 +931,11 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 int ndf;
                 int i;
 
+                SetWordsOffFlag(ccSnd, 1);
                 ndf = plw.pw->noDeathFlag;
                 plw.pw->noDeathFlag = 1;
                 ccMenu->CloseMenuDisp();
                 SetPanelStatus(ccMenu, 3);
-
                 ccWakeAllThread();
                 ccMenu->Disp();
                 ccBreathThread(1);
@@ -992,8 +944,8 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
-                ccMsg->CloseInstant();
 
+                ccMsg->CloseInstant();
                 while (checkPartyAnnihilation() || compulsionGameOver) {
                     ccDamUprStr::CtrlAll();
                     ccChat->Disp(0);
@@ -1003,12 +955,11 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 }
 
                 ccSeOn(0x51);
-
                 ccClearConditionAllEnemy();
-
                 if (pn < 0 || pn > 8) {
                     pn = 0;
                 }
+
                 ccPuccigusoStart(pn);
                 plw.pauseSW = 0;
                 while (pgRideFlag) {
@@ -1018,6 +969,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     menuWin->Trans();
                     ccBreathThread(1);
                 }
+
                 plw.pw->noDeathFlag = ndf != 0;
                 break;
             }
@@ -1028,6 +980,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr00, 2);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x2B:
@@ -1037,6 +990,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr01, 1);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x2C:
@@ -1046,6 +1000,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr02, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x2D:
@@ -1055,6 +1010,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr03, 2);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x2E:
@@ -1064,19 +1020,23 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr04, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x2F: {
                 int i;
+
                 ccMsg->OpenInfo(ccKanjiStrSeparate(epitaphStr0X[0], 0), 0, 0, 0, -1, -1);
                 for (i = 0; i < 8; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 while (!ccMsg->Check(0)) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->Close();
                 break;
             }
@@ -1087,6 +1047,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr10, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x44:
@@ -1096,26 +1057,29 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStr11, 4);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x3C:
             case 0x3D:
             case 0x45: {
                 OpenInfoMsg(ccKanjiStrSeparate(installWarnStr, 0), ccKanjiStrSeparate(installWarnStr, 1), ccKanjiStrSeparate(installWarnStr, 2));
-
                 for (int i = 0; i < 8; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccSeOnNote(0xC4, 0x34);
                 for (int i = 0; i < 8; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 while (!ccMsg->Check(0)) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
+
                 ccMsg->Close();
                 break;
             }
@@ -1128,25 +1092,23 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             case 0x117:
             case 0x118: {
                 ccTscb* booktsm;
+
                 booktsm = ccStartThread(ccThBook, 0x23, 0x1000);
                 booktsm->param[0] = id - 0x111;
                 booktsm->param[1] = 1;
-
                 ccChat->CloseChat();
-
                 SetBgStatus(ccMenu, 3);
                 ccMenu->Disp();
                 ccBreathThread(1);
-
                 while (booktsm->param[1]) {
                     if (booktsm->param[1] == 1) {
                         ccMenu->Disp();
                     }
+
                     ccBreathThread(1);
                 }
 
                 ccDeleteThread(booktsm);
-
                 break;
             }
             case 0x11F:
@@ -1156,6 +1118,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStrM0, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x120:
@@ -1165,6 +1128,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStrM1, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x121:
@@ -1174,6 +1138,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStrM2, 3);
                 }
+
                 ccMsg->Close();
                 break;
             case 0x122:
@@ -1183,12 +1148,12 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 else {
                     ccEpitaphMsg(epitaphStrM3, 2);
                 }
+
                 ccMsg->Close();
                 break;
             }
             break;
         default:
-
             ccItemSkillRequest(cp, tp, ccGetItemParam(itemID)->skillID, 0);
             break;
         }

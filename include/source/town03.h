@@ -7,11 +7,13 @@
 
 class ROOTTOWN03 : public ROOTTOWN {
 public:
-    /* 0x1B0 */ ccAnm* waterAnm[3];
-    /* 0x1BC */ ccClump* bg2[5];
-    /* 0x1D0 */ ccTexChunkDesc desc;
-    /* 0x1E8 */ ccTexChunk* texChunk;
-    /* 0x1EC */ ccStream* effccs;
+    /* 0x1B4 */ ccLayer* mapBaseLayer;
+    /* 0x1B8 */ ccLayer* fullMapLayer;
+    /* 0x1BC */ ccAnm* waterAnm[3];
+    /* 0x1C8 */ ccClump* bg2[5];
+    /* 0x1DC */ ccTexChunkDesc desc;
+    /* 0x1F4 */ ccTexChunk* texChunk;
+    /* 0x1F8 */ ccStream* effccs;
 
     ROOTTOWN03();
     ~ROOTTOWN03();
@@ -21,7 +23,7 @@ public:
     void DrawObj2();
     void DrawFloor();
     void DrawMap();
-}; /* size 0x1F0 */
-typedef char check_size_ROOTTOWN03[sizeof(ROOTTOWN03) == 0x1F0 ? 1 : -1];
+}; /* size 0x1FC */
+typedef char check_size_ROOTTOWN03[sizeof(ROOTTOWN03) == 0x1FC ? 1 : -1];
 
 #endif

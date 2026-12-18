@@ -155,6 +155,78 @@ ccEvMsgData* breedTeachMsgTbl2[3] = {
     breedTeachMsg2,
 };
 
+ccEvMsgData pgAdultTalkMsg[6] = {
+    { 0x1, 0, "The rules of the Flag Race are\0simple. Ride on your Grunty and\0get the 3 flags in the town.\0" },
+    { 0x1, 0, "The basic controls of riding your\0Grunty do not change. Quit the\0race by pushing the \x81\x9B button.\0" },
+    { 0x1, 0, "Flags are not in order, so you may\0grab them in any order.\0\0" },
+    { 0x1, 0, "Choose your Grunty out of the\0three by looking at their specs\0and finding one that fits you.\0" },
+    { 0x1, 0, "Be careful of players walking\0about during the race.\0\0" },
+    { 0, 0, "Avoiding them makes you go\0faster.\0\0" },
+};
+
+ccEvMsgData raceEntryMsg[2] = {
+    { 0x1, 0, "Thank you for entering the Flag\0Race.\0\0" },
+    { 0, 0, "Each race will cost 100GP.\0\0\0" },
+};
+
+ccEvMsgData raceResultMsg0[2] = {
+    { 0x1, 0, "You did not make it into the\0rankings. Better luck next time!\0\0" },
+    { 0, 0, "Please accept this consolation\0prize on our behalf.\0\0" },
+};
+
+ccEvMsgData raceResultMsg8[2] = {
+    { 0x1, 0, "Congratulations! You just broke\0the record! You are the fastest\0Flagger in this town!\0" },
+    { 0, 0, "This is special Image data for\0players who have become number 1\0for the first time.\0" },
+};
+
+ccEvMsgData raceResultMsg1[2] = {
+    { 0x1, 0, "Congratulations! You have just\0surpassed your own record!\0\0" },
+    { 0, 0, "Please accept the prize for first\0place.\0\0" },
+};
+
+ccEvMsgData raceResultMsg2[2] = {
+    { 0x1, 0, "Oh! Very close! You ranked in\0second place. You almost have\0the fastest time.\0" },
+    { 0, 0, "Please accept the prize for second\0place.\0\0" },
+};
+
+ccEvMsgData raceResultMsg3[2] = {
+    { 0x1, 0, "Amazing speed. You ranked in third\0place.\0\0" },
+    { 0, 0, "Please accept the prize for third\0place.\0\0" },
+};
+
+ccEvMsgData raceResultMsg4[2] = {
+    { 0x1, 0, "Oh, you were very close. You\0almost made it into the rankings.\0\0" },
+    { 0, 0, "Please accept this consolation\0prize.\0\0" },
+};
+
+ccEvMsgData raceResultMsg5[2] = {
+    { 0x1, 0, "Oh? All the prizes for this rank\0are gone.\0\0" },
+    { 0, 0, "Please accept this prize instead.\0\0\0" },
+};
+
+ccEvMsgData raceResultMsg6[1] = {
+    { 0, 0, "Please take this prize for first\0place as well.\0\0" },
+};
+
+ccEvMsgData raceResultMsg7[2] = {
+    { 0x1, 0, "You have achieved the Grand Slam\0of the Flag Race! You are the\0fastest in all of the servers!\0" },
+    { 0, 0, "For this outstanding achievement,\0we would like to present this to\0you.\0" },
+};
+
+// The Flag Race results by placing (0 unplaced, 4 just outside, 5 prizes gone), then the
+// extra first place, the Grand Slam and a first record
+ccEvMsgData* raceResultMsgTbl[9] = {
+    raceResultMsg0,
+    raceResultMsg1,
+    raceResultMsg2,
+    raceResultMsg3,
+    raceResultMsg4,
+    raceResultMsg5,
+    raceResultMsg6,
+    raceResultMsg7,
+    raceResultMsg8,
+};
+
 ccEvMsgData sysopeMsg[3] = {
     { 0x1, 0, "Thank you for playing \"The World.\"\0\0\0" },
     { 0x1, 0, "This area is currently unstable\0due to corrupted data\0configurations.\0" },
@@ -166,7 +238,7 @@ ccEvMsgData pcMsg0_00[1] = {
 };
 
 ccEvMsgData pcMsg0_10[1] = {
-    { 0, 0, "Um... I really don't like to talk\0much... There's nothing to talk\0about.\0" },
+    { 0, 0, "Um... I really don't like to talk\0much. There's nothing to talk\0about.\0" },
 };
 
 ccEvMsgData pcMsg0_20[1] = {
@@ -216,48 +288,53 @@ ccEvMsgData pcMsg0_04[1] = {
     { 0, 0, "Seems like things are returning\0normal. I can get back to\0\x83\xA9 server now.\0" },
 };
 
-ccEvMsgData pcMsg0_14[1] = {
-    { 0, 0, "Seems like things are returning\0normal. I can get back to\0\x83\xA9 server now.\0" },
+ccEvMsgData pcMsg0_14[2] = {
+    { 1, 0, "I'm running an errand right now.\0Cima told me to get some Healing\0Potions...\0" },
+    { 0, 0, "She says that I'm dependable! We\0all gotta do what we gotta do.\0Heh heh heh...\0" },
 };
 
 ccEvMsgData pcMsg0_24[1] = {
-    { 0, 0, "Seems like things are returning\0normal. I can get back to\0\x83\xA9 server now.\0" },
+    { 0, 0, "\x83\xA9 Server is always at night, but\0my mom told me that I can't play\0at night.\0" },
 };
 
 ccEvMsgData pcMsg0_05[1] = {
     { 0, 0, "There have been a lot of server\0problems lately...\0Is it always like this?\0" },
 };
 
-ccEvMsgData pcMsg0_15[1] = {
-    { 0, 0, "There have been a lot of server\0problems lately...\0Is it always like this?\0" },
+ccEvMsgData pcMsg0_15[2] = {
+    { 1, 0, "Cima always asks me to get stuff,\0but she never pays me for it.\0:-(\0" },
+    { 0, 0, "But if it's for Cima... I don't\0mind spending my life savings on\0her! Cima!!!\0" },
 };
 
 ccEvMsgData pcMsg0_25[1] = {
-    { 0, 0, "There have been a lot of server\0problems lately...\0Is it always like this?\0" },
+    { 0, 0, "People problems in real life and\0server problems in the game! My\0life is just full of problems!\0" },
 };
 
 ccEvMsgData pcMsg0_06[1] = {
     { 0, 0, "They say it's hackers... I wonder\0if it's really OK...?\0\0" },
 };
 
-ccEvMsgData pcMsg0_16[1] = {
-    { 0, 0, "They say it's hackers... I wonder\0if it's really OK...?\0\0" },
+ccEvMsgData pcMsg0_16[2] = {
+    { 1, 0, "Cima is in a good mood these days,\0so she hasn't yelled at me in a\0while! :-)\0" },
+    { 0, 0, "But it's lonely... :-( Cima!\0Please pick on me again!!!\0\0" },
 };
 
 ccEvMsgData pcMsg0_26[1] = {
-    { 0, 0, "They say it's hackers... I wonder\0if it's really OK...?\0\0" },
+    { 0, 0, "I think hackers got picked on when\0they were little. I kind of\0understand their feelings.\0" },
 };
 
 ccEvMsgData pcMsg0_07[1] = {
     { 0, 0, "Lately, I just feel great playing\0this game.\0\0" },
 };
 
-ccEvMsgData pcMsg0_17[1] = {
-    { 0, 0, "Lately, I just feel great playing\0this game.\0\0" },
+ccEvMsgData pcMsg0_17[2] = {
+    { 1, 0, "\"The World\" is back to normal and\0Cima is back to normal! And she's\0back to yelling at me again...\0" },
+    { 0, 0, "Cima! I love you!!!\0\0\0" },
 };
 
-ccEvMsgData pcMsg0_27[1] = {
-    { 0, 0, "Lately, I just feel great playing\0this game.\0\0" },
+ccEvMsgData pcMsg0_27[2] = {
+    { 1, 0, "Are you taking enough calicum? You\0get short tempered if you don't\0have enough calcium.\0" },
+    { 0, 0, "Maybe bullies don't take enough\0calcium.\0\0" },
 };
 
 ccEvMsgData* pcMsg0[48] = {
@@ -366,24 +443,28 @@ ccEvMsgData pcMsg1_04[1] = {
     { 0, 0, "\x83\xA9 opened again, so I'm going\0to level up like crazy.\0\0" },
 };
 
-ccEvMsgData pcMsg1_14[1] = {
-    { 0, 0, "\x83\xA9 opened again, so I'm going\0to level up like crazy.\0\0" },
+ccEvMsgData pcMsg1_14[2] = {
+    { 1, 0, "Nevermind that, some guy at a TV\0station loved my workout, so I'm\0going to have my own show!\0" },
+    { 0, 0, "And it's going to be called, \"Build\0Up 1, 2, 3 Workout! How About You?\"\0\0" },
 };
 
-ccEvMsgData pcMsg1_24[1] = {
-    { 0, 0, "\x83\xA9 opened again, so I'm going\0to level up like crazy.\0\0" },
+ccEvMsgData pcMsg1_24[2] = {
+    { 1, 0, "I'm thinking about showing off my\0work out to celebrate \x83\xA9 Server\0opening again!\0" },
+    { 0, 0, "Build 'em up! Build 'em up!\0Muscle, muscle, muscle! Come on!\0\0" },
 };
 
 ccEvMsgData pcMsg1_05[1] = {
-    { 0, 0, "With all these problems, I don't \0have the luxury to level up...\0\0" },
+    { 0, 0, "With all these problems, I don't \0have the luxury of levelling up...\0\0" },
 };
 
-ccEvMsgData pcMsg1_15[1] = {
-    { 0, 0, "With all these problems, I don't \0have the luxury to level up...\0\0" },
+ccEvMsgData pcMsg1_15[2] = {
+    { 1, 0, "Hey, did you see my show, \"Build\0Up 1, 2, 3 Workout\"?\0\0" },
+    { 0, 0, "It got cancelled after only two\0shows... people just don't get\0the beauty of muscles!\0" },
 };
 
-ccEvMsgData pcMsg1_25[1] = {
-    { 0, 0, "With all these problems, I don't \0have the luxury to level up...\0\0" },
+ccEvMsgData pcMsg1_25[2] = {
+    { 1, 0, "I think the server goes down every\0time I show off my workout.\0\0" },
+    { 0, 0, "What, the server can't take my\0workout? It needs more muscles!\0\0" },
 };
 
 ccEvMsgData pcMsg1_06[1] = {
@@ -391,23 +472,26 @@ ccEvMsgData pcMsg1_06[1] = {
 };
 
 ccEvMsgData pcMsg1_16[1] = {
-    { 0, 0, "Hackers must be responsible for\0why I can't increase my levels!!!\0\0" },
+    { 0, 0, "Are the hackers responsible for me\0getting flabby as well?!\0\0" },
 };
 
-ccEvMsgData pcMsg1_26[1] = {
-    { 0, 0, "Hackers must be responsible for\0why I can't increase my levels!!!\0\0" },
+ccEvMsgData pcMsg1_26[2] = {
+    { 1, 0, "I'm getting really flabby these\0days. The guys think I'm getting\0chesty.\0" },
+    { 0, 0, "It feels kind of good though...\0\0\0" },
 };
 
 ccEvMsgData pcMsg1_07[1] = {
     { 0, 0, "Since I started forming parties\0with friends, who cares about \0leveling up. =)\0" },
 };
 
-ccEvMsgData pcMsg1_17[1] = {
-    { 0, 0, "Since I started forming parties\0with friends, who cares about \0leveling up. =)\0" },
+ccEvMsgData pcMsg1_17[2] = {
+    { 1, 0, "My real body has totally levelled\0down. My muscles are totally\0flabby now.\0" },
+    { 0, 0, "So, I started to take up sumo!0\0\0\0" },
 };
 
-ccEvMsgData pcMsg1_27[1] = {
-    { 0, 0, "Since I started forming parties\0with friends, who cares about \0leveling up. =)\0" },
+ccEvMsgData pcMsg1_27[2] = {
+    { 1, 0, "There's some guys who are really\0good.\0\0" },
+    { 0, 0, "They got great techniques!\0\0\0" },
 };
 
 ccEvMsgData* pcMsg1[48] = {
@@ -518,36 +602,42 @@ ccEvMsgData pcMsg2_04[1] = {
     { 0, 0, "Hey, you look kinda pale...\0...just kidding, it's the game.\0=)\0" },
 };
 
-ccEvMsgData pcMsg2_14[1] = {
-    { 0, 0, "Hey, you look kinda pale...\0...just kidding, it's the game.\0=)\0" },
+ccEvMsgData pcMsg2_14[2] = {
+    { 1, 0, "The baseball game went into extra\0innings, so I missed \"Space Ship\0Super Nova.\"\0" },
+    { 0, 0, "Oh well. Hachiro had a HR, so I\0guess it's OK.\0\0" },
 };
 
-ccEvMsgData pcMsg2_24[1] = {
-    { 0, 0, "Hey, you look kinda pale...\0...just kidding, it's the game.\0=)\0" },
+ccEvMsgData pcMsg2_24[2] = {
+    { 1, 0, "I'm trying to learn english, so I\0was watching some sitcoms, but I\0don't get what's so funny.\0" },
+    { 0, 0, "Is it a cultural thing?\0\0\0" },
 };
 
 ccEvMsgData pcMsg2_05[1] = {
     { 0, 0, "It's been getting crazy lately.\0Maybe it's time for you to quit\0too.\0" },
 };
 
-ccEvMsgData pcMsg2_15[1] = {
-    { 0, 0, "It's been getting crazy lately.\0Maybe it's time for you to quit\0too.\0" },
+ccEvMsgData pcMsg2_15[2] = {
+    { 1, 0, "Hey, isn't the new animation,\0\"New Generation Novangelion\"\0great?!\0" },
+    { 0, 0, "I love Japanese animation!\0\0\0" },
 };
 
-ccEvMsgData pcMsg2_25[1] = {
-    { 0, 0, "It's been getting crazy lately.\0Maybe it's time for you to quit\0too.\0" },
+ccEvMsgData pcMsg2_25[2] = {
+    { 1, 0, "I'm starting to understand\0sitcoms now, but...\0\0" },
+    { 0, 0, "I still don't understand the\0light bulbs!\0\0" },
 };
 
 ccEvMsgData pcMsg2_06[1] = {
     { 0, 0, "Did you hear? Apparently hackers\0caused the recent problems.\0\0" },
 };
 
-ccEvMsgData pcMsg2_16[1] = {
-    { 0, 0, "Did you hear? Apparently hackers\0caused the recent problems.\0\0" },
+ccEvMsgData pcMsg2_16[2] = {
+    { 1, 0, "Have you heard?\0\0\0" },
+    { 0, 0, "Shiosame who does the voice of the\0captain in \"Space Ship Super Nova\"\0passed away.\0" },
 };
 
-ccEvMsgData pcMsg2_26[1] = {
-    { 0, 0, "Did you hear? Apparently hackers\0caused the recent problems.\0\0" },
+ccEvMsgData pcMsg2_26[2] = {
+    { 1, 0, "I yelled, \"I am a Hacker!\" the\0other day to test my english, and\0they almost took my account.\0" },
+    { 0, 0, "I just used it because people were\0talking about it. What does it\0mean in the first place?\0" },
 };
 
 ccEvMsgData pcMsg2_07[2] = {
@@ -556,13 +646,13 @@ ccEvMsgData pcMsg2_07[2] = {
 };
 
 ccEvMsgData pcMsg2_17[2] = {
-    { 0x1, 0, "Hmm? You sure look fresh.\0Did something good happen?\0\0" },
-    { 0, 0, "Yeah right...\0It's the game... =)\0\0" },
+    { 0x1, 0, "They're analyzing Mr. Shiosame's\0voice data for \"Space Ship Super\0Nova.\"\0" },
+    { 0, 0, "Mr. Shiosame is the only guy who\0can be the voice of the captain,\0so it's totally cool.\0" },
 };
 
 ccEvMsgData pcMsg2_27[2] = {
-    { 0x1, 0, "Hmm? You sure look fresh.\0Did something good happen?\0\0" },
-    { 0, 0, "Yeah right...\0It's the game... =)\0\0" },
+    { 0x1, 0, "I got a friend in the United\0States! I hope my english gets\0better now!\0" },
+    { 0, 0, "Well, we only talk about anime.\0We're just a bunch of otakus. ;-)\0\0" },
 };
 
 ccEvMsgData* pcMsg2[48] = {
@@ -665,44 +755,50 @@ ccEvMsgData pcMsg3_13[1] = {
 };
 
 ccEvMsgData pcMsg3_23[2] = {
-    { 0, 0, "Just between you and me...\0I see... ghosts...\0\0" },
-    { 0x1, 0, "Like, I see a stone figure behind\0you. Hmmm... what does it all\0mean?\0" },
+    { 1, 0, "Just between you and me...\0I see... ghosts...\0\0" },
+    { 0, 0, "Like, I see a stone figure behind\0you. Hmmm... what does it all\0mean?\0" },
 };
 
 ccEvMsgData pcMsg3_04[1] = {
     { 0, 0, "Maybe I'll find some new stuff\0in \x83\xA9 server...\0Huh, yeah right...\0" },
 };
 
-ccEvMsgData pcMsg3_14[1] = {
-    { 0, 0, "Maybe I'll find some new stuff\0in \x83\xA9 server...\0Huh, yeah right...\0" },
+ccEvMsgData pcMsg3_14[2] = {
+    { 1, 0, "All the dishes in my house are\0plastic.\0\0" },
+    { 0, 0, "I'd break all of them if they were\0glass. It's just one of those\0\"feelings\"... you know?\0" },
 };
 
-ccEvMsgData pcMsg3_24[1] = {
-    { 0, 0, "Maybe I'll find some new stuff\0in \x83\xA9 server...\0Huh, yeah right...\0" },
+ccEvMsgData pcMsg3_24[2] = {
+    { 1, 0, "The city lights of Carmina\0Gadelica are very beautiful. They\0are like jewels in the sky.\0" },
+    { 0, 0, "They are too bright for me.\0\0\0" },
 };
 
 ccEvMsgData pcMsg3_05[1] = {
-    { 0, 0, "They call me \"Lady Luckless\".\0But I've only been lucky at...\0getting food poisoning...\0" },
+    { 0, 0, "They call me \"Lady Luckless.\" But\0I've only been lucky at... getting\0food poisoning...\0" },
 };
 
-ccEvMsgData pcMsg3_15[1] = {
-    { 0, 0, "They call me \"Lady Luckless\".\0But I've only been lucky at...\0getting food poisoning...\0" },
+ccEvMsgData pcMsg3_15[2] = {
+    { 1, 0, "There are no strings on any of my\0shoes.\0\0" },
+    { 0, 0, "The shoe strings keep breaking on\0me for some reason.\0\0" },
 };
 
-ccEvMsgData pcMsg3_25[1] = {
-    { 0, 0, "They call me \"Lady Luckless\".\0But I've only been lucky at...\0getting food poisoning...\0" },
+ccEvMsgData pcMsg3_25[2] = {
+    { 1, 0, "I met someone for the first time and\0we ended up playing together until\0early in the morning.\0" },
+    { 0, 0, "But everyone tells me that the\0server was down that day, so I\0couldn't have played.\0" },
 };
 
 ccEvMsgData pcMsg3_06[1] = {
     { 0, 0, "Viruses are scary...\0\0\0" },
 };
 
-ccEvMsgData pcMsg3_16[1] = {
-    { 0, 0, "Viruses are scary...\0\0\0" },
+ccEvMsgData pcMsg3_16[2] = {
+    { 1, 0, "I get about 10 mails each day, and\0at least 4 of them have some\0attachment on it.\0" },
+    { 0, 0, "So I should be well prepared.\0\0\0" },
 };
 
-ccEvMsgData pcMsg3_26[1] = {
-    { 0, 0, "Viruses are scary...\0\0\0" },
+ccEvMsgData pcMsg3_26[2] = {
+    { 1, 0, "This is just between you and me,\0but I fell asleep the other day\0when I was playing.\0" },
+    { 0, 0, "I woke up and apologized, but my\0friends said, \"What? You were\0playing just fine!\" Creepy...\0" },
 };
 
 ccEvMsgData pcMsg3_07[2] = {
@@ -711,13 +807,13 @@ ccEvMsgData pcMsg3_07[2] = {
 };
 
 ccEvMsgData pcMsg3_17[2] = {
-    { 0x1, 0, "Look at this!!\0Even with my horrible luck I\0got a rare item!\0" },
-    { 0, 0, "They can't call me\0\"Lady Luckless\" anymore!!\0\0" },
+    { 0x1, 0, "Oh, I used to only get spam, but\0I'm starting to get prize mails\0as well!\0" },
+    { 0, 0, "I got a new PC for just $200!\0\0\0" },
 };
 
 ccEvMsgData pcMsg3_27[2] = {
-    { 0x1, 0, "Look at this!!\0Even with my horrible luck I\0got a rare item!\0" },
-    { 0, 0, "They can't call me\0\"Lady Luckless\" anymore!!\0\0" },
+    { 0x1, 0, "Oh, I got a friend the other day.\0It's the girl in the red skirt\0that's always looking at me.\0" },
+    { 0, 0, "What? A ghost? There is no such\0things as ghost! Oh, wait. I'm on\0on the third floor... Huh?\0" },
 };
 
 ccEvMsgData* pcMsg3[48] = {
@@ -825,12 +921,13 @@ ccEvMsgData pcMsg4_04[1] = {
     { 0, 0, "Whoohoo! \x83\xA9 server is open!\0Things are going to get\0interesting!\0" },
 };
 
-ccEvMsgData pcMsg4_14[1] = {
-    { 0, 0, "Whoohoo! \x83\xA9 server is open!\0Things are going to get\0interesting!\0" },
+ccEvMsgData pcMsg4_14[2] = {
+    { 1, 0, "You seem to be playing a lot with\0girls, but this is an online game,\0so they may not actually be girls.\0" },
+    { 0, 0, "I'm not bragging or anything, but\0the girl that I play with is a\0priestess in real life!\0" },
 };
 
 ccEvMsgData pcMsg4_24[1] = {
-    { 0, 0, "Whoohoo! \x83\xA9 server is open!\0Things are going to get\0interesting!\0" },
+    { 0, 0, "I get so anxious when I'm in\0Carmina Gadelica! Hey, I don't\0have ulterior motives or anything.\0" },
 };
 
 ccEvMsgData pcMsg4_05[1] = {
@@ -838,11 +935,12 @@ ccEvMsgData pcMsg4_05[1] = {
 };
 
 ccEvMsgData pcMsg4_15[1] = {
-    { 0, 0, "Yeah, sounds like things are bad.\0But hey, it's part of the fun!\0\0" },
+    { 0, 0, "Even if the world ends, I can\0live on as long as the priestess\0is still around!\0" },
 };
 
-ccEvMsgData pcMsg4_25[1] = {
-    { 0, 0, "Yeah, sounds like things are bad.\0But hey, it's part of the fun!\0\0" },
+ccEvMsgData pcMsg4_25[2] = {
+    { 1, 0, "They terminated my account for some\0reason!\0\0" },
+    { 0, 0, "I did set up a dummy account in\0case these things happened, but I\0can't believe this!\0" },
 };
 
 ccEvMsgData pcMsg4_06[1] = {
@@ -850,23 +948,24 @@ ccEvMsgData pcMsg4_06[1] = {
 };
 
 ccEvMsgData pcMsg4_16[1] = {
-    { 0, 0, "Virus? Hackers?\0Who cares!?\0Just makes it more interesting!!\0" },
+    { 0, 0, "If the hacker was a priestess, I'd\0forgive her! Wouldn't a hacker\0priestess be great?!\0" },
 };
 
 ccEvMsgData pcMsg4_26[1] = {
-    { 0, 0, "Virus? Hackers?\0Who cares!?\0Just makes it more interesting!!\0" },
+    { 0, 0, "This isn't a bug! It's just pretty\0patterns!\0\0" },
 };
 
 ccEvMsgData pcMsg4_07[1] = {
     { 0, 0, "The more people that play, the\0more fun this game gets.\0\0" },
 };
 
-ccEvMsgData pcMsg4_17[1] = {
-    { 0, 0, "The more people that play, the\0more fun this game gets.\0\0" },
+ccEvMsgData pcMsg4_17[2] = {
+    { 1, 0, "I met the girl who's a priestess\0in real life.\0\0" },
+    { 0, 0, "I'm sorry, I was wrong!\0\0\0" },
 };
 
 ccEvMsgData pcMsg4_27[1] = {
-    { 0, 0, "The more people that play, the\0more fun this game gets.\0\0" },
+    { 0, 0, "Don't talk to me in some archaic\0speech! It gets on my nerves!\0\0" },
 };
 
 ccEvMsgData* pcMsg4[48] = {
@@ -995,37 +1094,46 @@ ccEvMsgData pcMsg5_04[3] = {
 ccEvMsgData pcMsg5_14[3] = {
     { 0x1, 0, ".........\0\0\0" },
     { 0x1, 0, ".........\0\0\0" },
-    { 0, 0, "...\x83\xA9 server... is open...\0...took me... 20 mins...\0...to get that... mail...\0" },
+    { 0, 0, "...For some... reason, \"The...\0World\"... eats up... my memory...\0I... should call CC... Corp...\0" },
 };
 
 ccEvMsgData pcMsg5_24[3] = {
     { 0x1, 0, ".........\0\0\0" },
     { 0x1, 0, ".........\0\0\0" },
-    { 0, 0, "...\x83\xA9 server... is open...\0...took me... 20 mins...\0...to get that... mail...\0" },
+    { 0, 0, "There are... more people in new\0...servers... so it's... heavier...\0than... usual...\0" },
 };
 
-ccEvMsgData pcMsg5_05[1] = {
+ccEvMsgData pcMsg5_05[3] = {
+    { 1, 0, ".........\0\0\0" },
+    { 1, 0, ".........\0\0\0" },
     { 0, 0, "...kind of... crazy...\0\0\0" },
 };
 
-ccEvMsgData pcMsg5_15[1] = {
-    { 0, 0, "...kind of... crazy...\0\0\0" },
+ccEvMsgData pcMsg5_15[3] = {
+    { 1, 0, ".........\0\0\0" },
+    { 1, 0, ".........\0\0\0" },
+    { 0, 0, "CC Corp's customer... service...\0...said... they... don't... know...\0..........\0" },
 };
 
-ccEvMsgData pcMsg5_25[1] = {
-    { 0, 0, "...kind of... crazy...\0\0\0" },
+ccEvMsgData pcMsg5_25[3] = {
+    { 1, 0, ".........\0\0\0" },
+    { 1, 0, ".........\0\0\0" },
+    { 0, 0, "...It freezes... every... time...\0I fight... monsters... so my level\0...won't go any... higher...\0" },
 };
 
-ccEvMsgData pcMsg5_06[1] = {
+ccEvMsgData pcMsg5_06[2] = {
+    { 1, 0, ".........\0\0\0" },
     { 0, 0, "...hackers are... petty scary...\0\0\0" },
 };
 
-ccEvMsgData pcMsg5_16[1] = {
-    { 0, 0, "...hackers are... petty scary...\0\0\0" },
+ccEvMsgData pcMsg5_16[2] = {
+    { 1, 0, ".........\0\0\0" },
+    { 0, 0, "I... think... I'll get... dis...\0connected before it... finishes...\0...downloading... the virus...\0" },
 };
 
-ccEvMsgData pcMsg5_26[1] = {
-    { 0, 0, "...hackers are... petty scary...\0\0\0" },
+ccEvMsgData pcMsg5_26[2] = {
+    { 1, 0, ".........\0\0\0" },
+    { 0, 0, "...I bet... hackers... have great\0connections...\0\0" },
 };
 
 ccEvMsgData pcMsg5_07[1] = {
@@ -1033,11 +1141,12 @@ ccEvMsgData pcMsg5_07[1] = {
 };
 
 ccEvMsgData pcMsg5_17[1] = {
-    { 0, 0, "I can't believe how great it\0feels to talk at this speed!\0I'm free at last!!\0" },
+    { 0, 0, "I think I'm getting out of shape\0because I just keep playing games\0all day...\0" },
 };
 
-ccEvMsgData pcMsg5_27[1] = {
-    { 0, 0, "I can't believe how great it\0feels to talk at this speed!\0I'm free at last!!\0" },
+ccEvMsgData pcMsg5_27[2] = {
+    { 1, 0, "...........................\0\0\0" },
+    { 0, 0, "...Oh, it's fixed. It slows down\0sometimes, but it's much much\0better than before!\0" },
 };
 
 ccEvMsgData* pcMsg5[48] = {
@@ -1146,13 +1255,13 @@ ccEvMsgData pcMsg6_04[2] = {
 };
 
 ccEvMsgData pcMsg6_14[2] = {
-    { 0x1, 0, "High \"Body\" tolerance can't\0defend against sleep and charm...\0\0" },
-    { 0, 0, "Just wish my \"Spirit\" tolerance\0will go up...\0\0" },
+    { 0x1, 0, "Although I'm a game character,\0I've got a weak point like the\0real Benkei.\0" },
+    { 0, 0, "I think I might have flunked my\0midterms. \0\0" },
 };
 
 ccEvMsgData pcMsg6_24[2] = {
-    { 0x1, 0, "High \"Body\" tolerance can't\0defend against sleep and charm...\0\0" },
-    { 0, 0, "Just wish my \"Spirit\" tolerance\0will go up...\0\0" },
+    { 0x1, 0, "I'm collecting weapons like the\0real weapons, but the real guy\0collected his enemy's weapons.\0" },
+    { 0, 0, "But I can't PK in this version of\0\"The World,\" so... oh, well.\0\0" },
 };
 
 ccEvMsgData pcMsg6_05[2] = {
@@ -1161,13 +1270,13 @@ ccEvMsgData pcMsg6_05[2] = {
 };
 
 ccEvMsgData pcMsg6_15[2] = {
-    { 0x1, 0, "I got all \"Fire\" Element armor,\0\0\0" },
-    { 0, 0, "but it was useless against the\0Dalaigon... maybe I'll increase\0\"Water\" Element this time...\0" },
+    { 0x1, 0, "I didn't flunk my midterms! I was\0pretty close though. :-)\0\0" },
+    { 0, 0, "If I flunked it, my mom would've\0taken the game away from me, but\0now I can play freely!\0" },
 };
 
 ccEvMsgData pcMsg6_25[2] = {
-    { 0x1, 0, "I got all \"Fire\" Element armor,\0\0\0" },
-    { 0, 0, "but it was useless against the\0Dalaigon... maybe I'll increase\0\"Water\" Element this time...\0" },
+    { 0x1, 0, "I've got a pretty good collection\0of weapons now. I wonder how much\0money I could make...\0" },
+    { 0, 0, "Oh! I shouldn't be having these\0thoughts!\0\0" },
 };
 
 ccEvMsgData pcMsg6_06[2] = {
@@ -1176,13 +1285,13 @@ ccEvMsgData pcMsg6_06[2] = {
 };
 
 ccEvMsgData pcMsg6_16[2] = {
-    { 0x1, 0, "I got all the attack skills, but\0couldn't heal anyone so we quit.\0\0" },
-    { 0, 0, "You really need to be able to\0heal.\0\0" },
+    { 0x1, 0, "Ushiwaka is late though... I'm\0waiting for him to show up, but he\0hasn't come yet.\0" },
+    { 0, 0, "Is he scared off by this? He'll\0never be my rival if he gets\0scared of something like this!\0" },
 };
 
 ccEvMsgData pcMsg6_26[2] = {
-    { 0x1, 0, "I got all the attack skills, but\0couldn't heal anyone so we quit.\0\0" },
-    { 0, 0, "You really need to be able to\0heal.\0\0" },
+    { 0x1, 0, "People have been giving me good\0weapons since the city got messed\0up.\0" },
+    { 0, 0, "There's a weird rumor going around\0as well. I wonder if people are\0going to quit? Oh well.\0" },
 };
 
 ccEvMsgData pcMsg6_07[1] = {
@@ -1190,11 +1299,11 @@ ccEvMsgData pcMsg6_07[1] = {
 };
 
 ccEvMsgData pcMsg6_17[1] = {
-    { 0, 0, "Heavy Axeman are slow, but\0they sure are dependable.\0\0" },
+    { 0, 0, "Benkei has the strength and\0Ushiwaka has the skills! We're\0as good as your Azure guys!\0" },
 };
 
 ccEvMsgData pcMsg6_27[1] = {
-    { 0, 0, "Heavy Axeman are slow, but\0they sure are dependable.\0\0" },
+    { 0, 0, "Oh, and I got 100 weapons, but now\0all my items are filled up. What\0should I do?\0" },
 };
 
 ccEvMsgData* pcMsg6[48] = {
@@ -1308,13 +1417,12 @@ ccEvMsgData pcMsg7_04[2] = {
 };
 
 ccEvMsgData pcMsg7_14[2] = {
-    { 0x1, 0, "Even with high spirit tolerance,\0I'm still wide open to poison and\0paralysis.\0" },
-    { 0, 0, "Argh! What should I do to\0increase body tolerance?\0\0" },
+    { 0x1, 0, "If you've got any problems, please\0tell me and the Beautiful Warrior\0Hayate will fix it!\0" },
+    { 0, 0, "Oh, but you seem stronger than me.\0I'll count on you when I'm in\0trouble.\0" },
 };
 
-ccEvMsgData pcMsg7_24[2] = {
-    { 0x1, 0, "Even with high spirit tolerance,\0I'm still wide open to poison and\0paralysis.\0" },
-    { 0, 0, "Argh! What should I do to\0increase body tolerance?\0\0" },
+ccEvMsgData pcMsg7_24[1] = {
+    { 0, 0, "What's the most powerful Twin\0Blade weapon in \x83\xA9 Server? I'll\0get it first this time!\0" },
 };
 
 ccEvMsgData pcMsg7_05[2] = {
@@ -1323,13 +1431,12 @@ ccEvMsgData pcMsg7_05[2] = {
 };
 
 ccEvMsgData pcMsg7_15[2] = {
-    { 0x1, 0, "Damn!!\0Attacks with skills from \"Water\"\0Element armors were useless...\0" },
-    { 0, 0, "...against the Hydrosaurus!\0I'm going back with \"Fire\"\0Element for revenge.\0" },
+    { 0x1, 0, "I tried to help some people the\0other day like a good hero should.\0\0" },
+    { 0, 0, "But the monsters were much more\0powerful than I thought, so I\0died! I need to get stronger!\0" },
 };
 
-ccEvMsgData pcMsg7_25[2] = {
-    { 0x1, 0, "Damn!!\0Attacks with skills from \"Water\"\0Element armors were useless...\0" },
-    { 0, 0, "...against the Hydrosaurus!\0I'm going back with \"Fire\"\0Element for revenge.\0" },
+ccEvMsgData pcMsg7_25[1] = {
+    { 0, 0, "What? Where did you get that weapon?!\0I open every single chest\0I find, but I've never seen it!\0" },
 };
 
 ccEvMsgData pcMsg7_06[2] = {
@@ -1337,26 +1444,27 @@ ccEvMsgData pcMsg7_06[2] = {
     { 0, 0, "Just goes to show, you need\0some kind of attack skills that\0kick some major butt.\0" },
 };
 
-ccEvMsgData pcMsg7_16[2] = {
-    { 0x1, 0, "I had plenty of healing skills,\0but they ganged up on us and it\0was GAME OVER...\0" },
-    { 0, 0, "Just goes to show, you need\0some kind of attack skills that\0kick some major butt.\0" },
+ccEvMsgData pcMsg7_16[1] = {
+    { 0, 0, "Roaring Twin Blade, Hayate\0Justice! Beatiful Warrior Hayate!\0\0" },
 };
 
 ccEvMsgData pcMsg7_26[2] = {
-    { 0x1, 0, "I had plenty of healing skills,\0but they ganged up on us and it\0was GAME OVER...\0" },
-    { 0, 0, "Just goes to show, you need\0some kind of attack skills that\0kick some major butt.\0" },
+    { 0x1, 0, "Wait one minute! I've never seen\0that weapon before!\0\0" },
+    { 0, 0, "You've got a lot of different\0weapons! I'm amazed. Give me\0anything you don't need! ;)\0" },
 };
 
 ccEvMsgData pcMsg7_07[1] = {
     { 0, 0, "Twin Blades are weak, but they\0got speed!\0\0" },
 };
 
-ccEvMsgData pcMsg7_17[1] = {
-    { 0, 0, "Twin Blades are weak, but they\0got speed!\0\0" },
+ccEvMsgData pcMsg7_17[2] = {
+    { 1, 0, "I'm getting better at being a\0hero! Beautiful Warrior Hayate!\0\0" },
+    { 0, 0, "Hmm... maybe I should form a team\0now. I'll be the Red Ranger!\0\0" },
 };
 
-ccEvMsgData pcMsg7_27[1] = {
-    { 0, 0, "Twin Blades are weak, but they\0got speed!\0\0" },
+ccEvMsgData pcMsg7_27[2] = {
+    { 1, 0, "Hey, isn't that one of the most\0powerful Twin Blade weapon? You\0truly are amazing!\0" },
+    { 0, 0, "Oh, I'm sorry! I shouldn't talk to\0you like that.\0\0" },
 };
 
 ccEvMsgData* pcMsg7[48] = {
@@ -1467,28 +1575,28 @@ ccEvMsgData pcMsg8_04[2] = {
 };
 
 ccEvMsgData pcMsg8_14[2] = {
-    { 0x1, 0, "If \x83\xA9 is open, that must mean they\0tightened up on the NEL. Hey, it\0goes on sale in 2 months.\0" },
-    { 0, 0, "No matter how well you know PA,\0they wouldn't start early with a\0J only, would they?\0" },
+    { 0x1, 0, "I went to Comiket the other day.\0\"Studio Red Frog\" had a huge line\0in front of it and they sold out!\0" },
+    { 0, 0, "I mean 10k copies were sold out in\0one hour! I got a copy, and it's\0great!\0" },
 };
 
 ccEvMsgData pcMsg8_24[2] = {
-    { 0x1, 0, "If \x83\xA9 is open, that must mean they\0tightened up on the NEL. Hey, it\0goes on sale in 2 months.\0" },
-    { 0, 0, "No matter how well you know PA,\0they wouldn't start early with a\0J Only, would they?\0" },
+    { 0x1, 0, "It's going to be on this month's\0\"Flesh!\" but Kaki and Sawa are\0going out!\0" },
+    { 0, 0, "I'm totally depressed! I don't\0think I'm going to get over it.\0\0" },
 };
 
 ccEvMsgData pcMsg8_05[2] = {
-    { 0x1, 0, "It's like, there's some spooky\0folks behind CC Corp., but aren't\0more than half with W anyway?\0" },
-    { 0, 0, "They don't mix very good with\0'white badges'. I bet 2 or 3 got\0the hook...\0" },
+    { 0x1, 0, "There's like, some spooky folks\0behind CC Corp., but aren't more\0than half with W anyway?\0" },
+    { 0, 0, "They don't mix very good with\0'white badges.' I bet 2 or 3 got\0the hook...\0" },
 };
 
 ccEvMsgData pcMsg8_15[2] = {
-    { 0x1, 0, "It's like, there's some spooky\0folks behind CC Corp., but aren't\0more than half with W anyway?\0" },
-    { 0, 0, "They don't mix very good with\0'white badges'. I bet 2 or 3 got\0the hook...\0" },
+    { 0x1, 0, "The magazine I got the other day\0was great! It's already going for\0$500 in an online auction!\0" },
+    { 0, 0, "I guess everyone is just in love\0with it. Really.\0\0" },
 };
 
 ccEvMsgData pcMsg8_25[2] = {
-    { 0x1, 0, "It's like, there's some spooky\0folks behind CC Corp., but aren't\0more than half with W anyway?\0" },
-    { 0, 0, "They don't mix very good with\0'white badges'. I bet 2 or 3 got\0the hook...\0" },
+    { 0x1, 0, "The novel \"Bonds of Blood\" has sold\0over 5 million copies, and George\0Stevens is going to make a film!\0" },
+    { 0, 0, "The guy was an unknown author. It\0really is the American dream.\0\0" },
 };
 
 ccEvMsgData pcMsg8_06[2] = {
@@ -1496,26 +1604,25 @@ ccEvMsgData pcMsg8_06[2] = {
     { 0, 0, "I bet they reminisce about the\0days of firewalls...\0\0" },
 };
 
-ccEvMsgData pcMsg8_16[2] = {
-    { 0x1, 0, "Security must be crying their\0eyes out, what with PD and\0Ice wiped out...\0" },
-    { 0, 0, "I bet they reminisce about the\0days of firewalls...\0\0" },
+ccEvMsgData pcMsg8_16[1] = {
+    { 0, 0, "In order to get Shira in \"Twinkle\0Diary,\" you got to samba at the\0school at 5 PM and clear it!\0" },
 };
 
-ccEvMsgData pcMsg8_26[2] = {
-    { 0x1, 0, "Security must be crying their\0eyes out, what with PD and\0Ice wiped out...\0" },
-    { 0, 0, "I bet they reminisce about the\0days of firewalls...\0\0" },
+ccEvMsgData pcMsg8_26[1] = {
+    { 0, 0, "Appelly surgically moved her mole\0by her lips! I'm totally into her!\0\0" },
 };
 
 ccEvMsgData pcMsg8_07[1] = {
     { 0, 0, "So, a fracto merger?\0I thought so...\0\0" },
 };
 
-ccEvMsgData pcMsg8_17[1] = {
-    { 0, 0, "So, a fracto merger?\0I thought so...\0\0" },
+ccEvMsgData pcMsg8_17[2] = {
+    { 1, 0, "Did you read Game 2? I am so into\0Hijiki in \"Twinkle Diary 2\"!\0\0" },
+    { 0, 0, "The Shira pillow on the auction\0site was $2000!\0\0" },
 };
 
 ccEvMsgData pcMsg8_27[1] = {
-    { 0, 0, "So, a fracto merger?\0I thought so...\0\0" },
+    { 0, 0, "The onion head on Tetsuko is\0getting so much bigger! I\0wonder why she does that.\0" },
 };
 
 ccEvMsgData* pcMsg8[45] = {
@@ -1571,7 +1678,7 @@ ccEvMsgData pcMsg9_00[1] = {
 };
 
 ccEvMsgData pcMsg9_10[1] = {
-    { 0, 0, "I turn my back for a sec to chat,\0and my mailbox is full... Hold on,\0let me sort everything out.\0" },
+    { 0, 0, "I turn my back for a sec to chat,\0and my mailbox is full. Hold on,\0let me sort everything out.\0" },
 };
 
 ccEvMsgData pcMsg9_20[1] = {
@@ -1622,12 +1729,14 @@ ccEvMsgData pcMsg9_04[1] = {
     { 0, 0, "Isn't it great that \x83\xA9 server\0is back online?\0\0" },
 };
 
-ccEvMsgData pcMsg9_14[1] = {
-    { 0, 0, "Isn't it great that \x83\xA9 server\0is back online?\0\0" },
+ccEvMsgData pcMsg9_14[2] = {
+    { 1, 0, "I saw Lord Balmung the other day\0in this town! *sigh* He is just\0sooooo good looking!\0" },
+    { 0, 0, "If I ever formed a party with him I\0think I'd faint.\0\0" },
 };
 
-ccEvMsgData pcMsg9_24[1] = {
-    { 0, 0, "Isn't is great that \x83\xA9 server\0is back online?\0\0" },
+ccEvMsgData pcMsg9_24[2] = {
+    { 1, 0, "People in this world are so mean\0to each other and are very\0hurtful.\0" },
+    { 0, 0, "I wish people would think more\0about others. Being at peace is\0the best.\0" },
 };
 
 ccEvMsgData pcMsg9_05[1] = {
@@ -1635,35 +1744,40 @@ ccEvMsgData pcMsg9_05[1] = {
 };
 
 ccEvMsgData pcMsg9_15[1] = {
-    { 0, 0, "I came, but the server's messed\0up so I don't think I'll go to\0any areas...\0" },
+    { 0, 0, "100 Friend List! I've got 54 right\0now! I'm past the half way point!\0\0" },
 };
 
-ccEvMsgData pcMsg9_25[1] = {
-    { 0, 0, "I came, but the server's messed\0up so I don't think I'll go to\0any areas...\0" },
+ccEvMsgData pcMsg9_25[2] = {
+    { 1, 0, "My friend and I went for a drive\0the other day. It was great! I\0love convertibles on a sunny day!\0" },
+    { 0, 0, "It sucked that it rained on the\0way back though. :)\0\0" },
 };
 
 ccEvMsgData pcMsg9_06[1] = {
     { 0, 0, "I can't believe these hackers...\0Going around spreading viruses...\0\0" },
 };
 
-ccEvMsgData pcMsg9_16[1] = {
-    { 0, 0, "I can't believe these hackers...\0Going around spreading viruses...\0\0" },
+ccEvMsgData pcMsg9_16[2] = {
+    { 1, 0, "100 Friend List! I'm up to 70 now!\0I only need 30 more for 100!\0\0" },
+    { 0, 0, "There's a lot less players these\0days, so I don't know if I'll be\0able to make it.\0" },
 };
 
-ccEvMsgData pcMsg9_26[1] = {
-    { 0, 0, "I can't believe these hackers...\0Going around spreading viruses...\0\0" },
+ccEvMsgData pcMsg9_26[2] = {
+    { 1, 0, "My cousin's PC got infected with a\0virus. I thought she didn't like\0me, so it's good to talk, but...\0" },
+    { 0, 0, "I only play \"The World\" on my PC,\0so I have no idea. What should I\0do?\0" },
 };
 
 ccEvMsgData pcMsg9_07[1] = {
     { 0, 0, "I'm glad the servers are doing\0pretty good.\0\0" },
 };
 
-ccEvMsgData pcMsg9_17[1] = {
-    { 0, 0, "I'm glad the servers are doing\0pretty good.\0\0" },
+ccEvMsgData pcMsg9_17[2] = {
+    { 1, 0, "100 Friend List! I finally reached\0" "100! Yaay!\0\0" },
+    { 0, 0, "But I get so many e-mails every\0day, so an entire day goes by with\0me just replying.\0" },
 };
 
-ccEvMsgData pcMsg9_27[1] = {
-    { 0, 0, "I'm glad the servers are doing\0pretty good.\0\0" },
+ccEvMsgData pcMsg9_27[2] = {
+    { 1, 0, "I got my friend to teach me about\0PC, so I was able to fix my\0cousin's computer!\0" },
+    { 0, 0, "I guess I was the only one who\0thought that she didn't like me.\0I'm so glad.\0" },
 };
 
 ccEvMsgData* pcMsg9[48] = {
@@ -1722,7 +1836,7 @@ ccEvMsgData pcMsg10_00[1] = {
 };
 
 ccEvMsgData pcMsg10_10[1] = {
-    { 0, 0, "I hope the cops don't overhear our\0conversation... Well, I'm outta\0here. Later.\0" },
+    { 0, 0, "I hope the cops don't overhear our\0conversation. Well, I'm outta\0here. Later.\0" },
 };
 
 ccEvMsgData pcMsg10_20[1] = {
@@ -1771,11 +1885,12 @@ ccEvMsgData pcMsg10_04[1] = {
 };
 
 ccEvMsgData pcMsg10_14[1] = {
-    { 0, 0, "I just got obliterated.\0\x83\xA9 server is a little too strong\0for me... (TT) \0" },
+    { 0, 0, "Damn \x83\xA9 monsters... If this was the\0real world, I wouldn't lose to\0small fry like them!\0" },
 };
 
-ccEvMsgData pcMsg10_24[1] = {
-    { 0, 0, "I just got obliterated.\0\x83\xA9 server is a little too strong\0for me... (TT) \0" },
+ccEvMsgData pcMsg10_24[2] = {
+    { 1, 0, "I come out of the big house and the\0family was already disbanded. It's\0going to be tough to live.\0" },
+    { 0, 0, "And trying to live clean... Well,\0it's going to be tough.\0\0" },
 };
 
 ccEvMsgData pcMsg10_05[1] = {
@@ -1783,11 +1898,12 @@ ccEvMsgData pcMsg10_05[1] = {
 };
 
 ccEvMsgData pcMsg10_15[1] = {
-    { 0, 0, "I feel kind of betrayed with\0all these problems...\0I used to like this game.\0" },
+    { 0, 0, "Is CC Corp. really doing its job?\0Maybe I should go there and ask.\0\0" },
 };
 
-ccEvMsgData pcMsg10_25[1] = {
-    { 0, 0, "I feel kind of betrayed with\0all these problems...\0I used to like this game.\0" },
+ccEvMsgData pcMsg10_25[2] = {
+    { 1, 0, "I met one of the young guys the\0other day. Now, he's clean and a\0father of two.\0" },
+    { 0, 0, "It's tough to go clean once you\0step into this world. I'm proud\0of him.\0" },
 };
 
 ccEvMsgData pcMsg10_06[1] = {
@@ -1795,23 +1911,24 @@ ccEvMsgData pcMsg10_06[1] = {
 };
 
 ccEvMsgData pcMsg10_16[1] = {
-    { 0, 0, "They don't even know when \x83\xB6\0will be back online...\0Can't believe all this...\0" },
+    { 0, 0, "But is it really true that this is\0all caused by a virus?\0\0" },
 };
 
 ccEvMsgData pcMsg10_26[1] = {
-    { 0, 0, "They don't even know when \x83\xB6\0will be back online...\0Can't believe all this...\0" },
+    { 0, 0, "Damn hackers! The boss just needs\0to say the word, and I'll teach\0'em a lesson!\0" },
 };
 
 ccEvMsgData pcMsg10_07[1] = {
     { 0, 0, "Your character is pretty cool!\0...Woah, deja vu...\0\0" },
 };
 
-ccEvMsgData pcMsg10_17[1] = {
-    { 0, 0, "Your character is pretty cool!\0...Woah, deja vu...\0\0" },
+ccEvMsgData pcMsg10_17[2] = {
+    { 1, 0, "The cops are waiting for me\0outside in the real world.\0\0" },
+    { 0, 0, "I wonder what \"The World\" is going\0to look like in seven years from\0now.\0" },
 };
 
 ccEvMsgData pcMsg10_27[1] = {
-    { 0, 0, "Your character is pretty cool!\0...Woah, deja vu...\0\0" },
+    { 0, 0, "When I get out next time, let's\0meet!\0\0" },
 };
 
 ccEvMsgData* pcMsg10[48] = {
@@ -1917,24 +2034,28 @@ ccEvMsgData pcMsg11_04[1] = {
     { 0, 0, "They should just open all of\0them and not just \x83\xA9...\0\0" },
 };
 
-ccEvMsgData pcMsg11_14[1] = {
-    { 0, 0, "They should just open all of\0them and not just \x83\xA9...\0\0" },
+ccEvMsgData pcMsg11_14[2] = {
+    { 1, 0, "Doesn't Grid bother you? He's\0always mumbling to himself!\0\0" },
+    { 0, 0, "If it's not fun, then don't login\0in the first place! Idiot!\0\0" },
 };
 
-ccEvMsgData pcMsg11_24[1] = {
-    { 0, 0, "They should just open all of\0them and not just \x83\xA9...\0\0" },
+ccEvMsgData pcMsg11_24[2] = {
+    { 1, 0, "I asked TASK about how to read \x83\xA9\0and he has no clue! He should pay\0attention!\0" },
+    { 0, 0, "What? Do I know how to read it?\0Of course, it's you-know-what!\0\0" },
 };
 
 ccEvMsgData pcMsg11_05[1] = {
     { 0, 0, "I mean, you'd think they would\0hook us up with free service or\0something... really...\0" },
 };
 
-ccEvMsgData pcMsg11_15[1] = {
-    { 0, 0, "I mean, you'd think they would\0hook us up with free service or\0something... really...\0" },
+ccEvMsgData pcMsg11_15[2] = {
+    { 1, 0, "There's this player named Hayate\0who calls herself a hero but\0steals monsters! Damn coward!\0" },
+    { 0, 0, "I mean come on! Hero? She's read\0too many comics!\0\0" },
 };
 
-ccEvMsgData pcMsg11_25[1] = {
-    { 0, 0, "I mean, you'd think they would\0hook us up with free service or\0something... really...\0" },
+ccEvMsgData pcMsg11_25[2] = {
+    { 1, 0, "I've got enough problems in this\0world. I don't want any in the\0game.\0" },
+    { 0, 0, "I need to call Kenji. He gets\0sulky. I hate jealous guys.\0\0" },
 };
 
 ccEvMsgData pcMsg11_06[1] = {
@@ -1942,11 +2063,11 @@ ccEvMsgData pcMsg11_06[1] = {
 };
 
 ccEvMsgData pcMsg11_16[1] = {
-    { 0, 0, "They should've made sure about\0the security before this virus\0got out.\0" },
+    { 0, 0, "Isn't Yuji totally out there?!\0He is like such a psycho! I bet\0he's making viruses and stuff.\0" },
 };
 
 ccEvMsgData pcMsg11_26[1] = {
-    { 0, 0, "They should've made sure about\0the security before this virus\0got out.\0" },
+    { 0, 0, "I've got so many split ends! I\0permed my hair straight, so I've\0got lots of them.\0" },
 };
 
 ccEvMsgData pcMsg11_07[1] = {
@@ -1954,11 +2075,12 @@ ccEvMsgData pcMsg11_07[1] = {
 };
 
 ccEvMsgData pcMsg11_17[1] = {
-    { 0, 0, "Although I complain quite a bit,\0I still like this game you know.\0\0" },
+    { 0, 0, "You know, they're all pretty nice\0people. Who's the one that's\0spreading nasty rumors?\0" },
 };
 
-ccEvMsgData pcMsg11_27[1] = {
-    { 0, 0, "Although I complain quite a bit,\0I still like this game you know.\0\0" },
+ccEvMsgData pcMsg11_27[2] = {
+    { 1, 0, "The guy that asked me out the\0other day wasn't that bad, though\0he's not very good looking.\0" },
+    { 0, 0, "What? I shouldn't judge someone by\0look? That is so lame.\0\0" },
 };
 
 ccEvMsgData* pcMsg11[48] = {
@@ -2017,7 +2139,7 @@ ccEvMsgData pcMsg12_00[1] = {
 };
 
 ccEvMsgData pcMsg12_10[1] = {
-    { 0, 0, "...Phew... I'm tired now, so I'm\0taking off. Bye.\0\0" },
+    { 0, 0, "Phew... I'm tired now, so I'm\0taking off. Bye.\0\0" },
 };
 
 ccEvMsgData pcMsg12_20[1] = {
@@ -2070,48 +2192,55 @@ ccEvMsgData pcMsg12_04[1] = {
     { 0, 0, "Damn...\0Think it's time to log off...\0\0" },
 };
 
-ccEvMsgData pcMsg12_14[1] = {
-    { 0, 0, "Damn...\0Think it's time to log off...\0\0" },
+ccEvMsgData pcMsg12_14[2] = {
+    { 1, 0, "Oh yeah. I think I still have\0postcards to send to the radio\0station.\0" },
+    { 0, 0, "E-mails are the norm, but I still\0like snail mail.\0\0" },
 };
 
 ccEvMsgData pcMsg12_24[1] = {
-    { 0, 0, "Damn...\0Think it's time to log off...\0\0" },
+    { 0, 0, "You know, I play the game because\0I don't have much to do, but\0there's not much to do here, either.\0" },
 };
 
 ccEvMsgData pcMsg12_05[1] = {
     { 0, 0, "Servers are flaky...\0Thinking about logging out...\0\0" },
 };
 
-ccEvMsgData pcMsg12_15[1] = {
-    { 0, 0, "Servers are flaky...\0Thinking about logging out...\0\0" },
+ccEvMsgData pcMsg12_15[2] = {
+    { 1, 0, "We don't get \"Sumi Sumi Night\"\0in our area.\0\0" },
+    { 0, 0, "But I think if I move the antenna\0I can hear it. It's not that bad.\0\0" },
 };
 
-ccEvMsgData pcMsg12_25[1] = {
-    { 0, 0, "Servers are flaky...\0Thinking about logging out...\0\0" },
+ccEvMsgData pcMsg12_25[2] = {
+    { 1, 0, "Servers are flaky, but I'm kinda\0feeling flaky these days, too.\0\0" },
+    { 0, 0, "I seem like I haven't got a lot on\0my mind, but I'm thinking... like\0about lunch tomorrow and stuff.\0" },
 };
 
 ccEvMsgData pcMsg12_06[1] = {
     { 0, 0, "I'm glad they figured out the\0problem...\0OK, I'm going to log out now...\0" },
 };
 
-ccEvMsgData pcMsg12_16[1] = {
-    { 0, 0, "I'm glad they figured out the\0problem...\0OK, I'm going to log out now...\0" },
+ccEvMsgData pcMsg12_16[2] = {
+    { 1, 0, "Hey, I should write some post\0cards right now. I send out about\0" "50 a month.\0" },
+    { 0, 0, "Of course, I don't get any\0replies back...\0\0" },
 };
 
-ccEvMsgData pcMsg12_26[1] = {
-    { 0, 0, "I'm glad they figured out the\0problem...\0OK, I'm going to log out now...\0" },
+ccEvMsgData pcMsg12_26[2] = {
+    { 1, 0, "I need to get a job soon though.\0I don't have much money left.\0\0" },
+    { 0, 0, "I'm getting tired of instant\0noodles and I have to pay my\0monthly fees as well.\0" },
 };
 
 ccEvMsgData pcMsg12_07[1] = {
     { 0, 0, "I think it's time to leave...\0But I can't stop...\0\0" },
 };
 
-ccEvMsgData pcMsg12_17[1] = {
-    { 0, 0, "I think it's time to leave...\0But I can't stop...\0\0" },
+ccEvMsgData pcMsg12_17[2] = {
+    { 1, 0, "I need to figure out the reason\0why I am so bored and deal with\0it. Let's see...\0" },
+    { 0, 0, "No job, no money, my girlfriend\0left me, and don't have friends\0either. OK, I'm depressed.\0" },
 };
 
-ccEvMsgData pcMsg12_27[1] = {
-    { 0, 0, "I think it's time to leave...\0But I can't stop...\0\0" },
+ccEvMsgData pcMsg12_27[2] = {
+    { 1, 0, "I'm hungry. I've got no job, so\0I have no income. I don't even\0have money to buy food.\0" },
+    { 0, 0, "I sometimes wish the GP that I\0have in \"The World\" was real\0money.\0" },
 };
 
 ccEvMsgData* pcMsg12[48] = {
@@ -2218,23 +2347,23 @@ ccEvMsgData pcMsg13_04[1] = {
 };
 
 ccEvMsgData pcMsg13_14[1] = {
-    { 0, 0, "They opened up \x83\xA9 server, but\0when are they opening \x83\xB0 and \x83\xB6?\0\0" },
+    { 0, 0, "Carmina Gadelica is filled with\0buildings, but we can't enter any\0of them.\0" },
 };
 
 ccEvMsgData pcMsg13_24[1] = {
-    { 0, 0, "They opened up \x83\xA9 server, but\0when are they opening \x83\xB0 and \x83\xB6?\0\0" },
+    { 0, 0, "I wonder what those vehicles in\0Carmina Gadelica fly on?\0\0" },
 };
 
 ccEvMsgData pcMsg13_05[1] = {
-    { 0, 0, "Why do they keep having server\0problems...?\0\0" },
+    { 0, 0, "Why do they keep having server\0problems?\0\0" },
 };
 
 ccEvMsgData pcMsg13_15[1] = {
-    { 0, 0, "Why do they keep having server\0problems...?\0\0" },
+    { 0, 0, "Why are there server problems on\0the day that I can play? Stupid\0Murphy's Law... :(\0" },
 };
 
 ccEvMsgData pcMsg13_25[1] = {
-    { 0, 0, "Why do they keep having server\0problems...?\0\0" },
+    { 0, 0, "Why do things that I want to buy\0go on sale when I have no money?\0\0" },
 };
 
 ccEvMsgData pcMsg13_06[1] = {
@@ -2242,11 +2371,11 @@ ccEvMsgData pcMsg13_06[1] = {
 };
 
 ccEvMsgData pcMsg13_16[1] = {
-    { 0, 0, "With the virus still around, why\0are there still so many people\0here?\0" },
+    { 0, 0, "I'm surprised that the servers\0are still working.\0\0" },
 };
 
 ccEvMsgData pcMsg13_26[1] = {
-    { 0, 0, "With the virus still around, why\0are there still so many people\0here?\0" },
+    { 0, 0, "The background is totally messed\0up, but the characters aren't. I\0wonder why.\0" },
 };
 
 ccEvMsgData pcMsg13_07[1] = {
@@ -2254,11 +2383,11 @@ ccEvMsgData pcMsg13_07[1] = {
 };
 
 ccEvMsgData pcMsg13_17[1] = {
-    { 0, 0, "It feels like there's something\0different... wonder what happened\0in \"The World?\"\0" },
+    { 0, 0, "It feels like somethings been\0lifted. Why is that?\0\0" },
 };
 
 ccEvMsgData pcMsg13_27[1] = {
-    { 0, 0, "It feels like there's something\0different... wonder what happened\0in \"The World?\"\0" },
+    { 0, 0, "So why did those people fall into\0comas?\0\0" },
 };
 
 ccEvMsgData* pcMsg13[48] = {
@@ -2367,35 +2496,50 @@ ccEvMsgData pcMsg14_04[1] = {
 };
 
 ccEvMsgData pcMsg14_14[1] = {
-    { 0, 0, "My cat always bites me...\0=)\0\0" },
+    { 0, 0, "I have a tendency to hunch and my\0mom always yell at me.\0\0" },
 };
 
 ccEvMsgData pcMsg14_24[1] = {
-    { 0, 0, "My cat always bites me...\0=)\0\0" },
+    { 0, 0, "When I go to a strange place, I\0just need to spend some time with\0the cats.\0" },
 };
 
 ccEvMsgData pcMsg14_05[1] = {
     { 0, 0, "You're not supposed to feed\0onions or leeks to cats.\0\0" },
 };
 
-ccEvMsgData pcMsg14_15[1] = {
-    { 0, 0, "You're not supposed to feed\0onions or leeks to cats.\0\0" },
+ccEvMsgData pcMsg14_28[2] = {
+    { 0x1, 0, "I'm actually pretty agile because\0I love cats!\0\0" },
+    { 0, 0, "I've been practicing the Chinese\0martial art Cat Punch! It's not\0that powerful though.\0" },
 };
 
-ccEvMsgData pcMsg14_25[1] = {
-    { 0, 0, "You're not supposed to feed\0onions or leeks to cats.\0\0" },
+ccEvMsgData pcMsg14_29[1] = {
+    { 0, 0, "My cat was asleep on my dad's car,\0so I decided to take a nap as well\0and got yelled at.\0" },
+};
+
+ccEvMsgData pcMsg14_15[1] = {
+    { 0, 0, "You're not supposed to feed onions\0or leeks to cats.\0\0" },
+};
+
+ccEvMsgData pcMsg14_30[1] = {
+    { 0, 0, "Like my cats, I can't eat hot\0food. I have to let it get cold\0before I eat anything.\0" },
+};
+
+ccEvMsgData pcMsg14_31[1] = {
+    { 0, 0, "I put cat ears on when I went out\0the other day and it felt GOOD.\0\0" },
 };
 
 ccEvMsgData pcMsg14_07[1] = {
     { 0, 0, "I think I can understand what\0cats are saying these days...\0\0" },
 };
 
-ccEvMsgData pcMsg14_17[1] = {
-    { 0, 0, "I think I can understand what\0cats are saying these days...\0\0" },
+ccEvMsgData pcMsg14_17[2] = {
+    { 1, 0, "There's actually this girl that\0I've kind of got a crush on.\0\0" },
+    { 0, 0, "She and I just have the greatest\0conversation about cats! I'm not\0gonna tell you who she is though.\0" },
 };
 
-ccEvMsgData pcMsg14_27[1] = {
-    { 0, 0, "I think I can understand what\0cats are saying these days...\0\0" },
+ccEvMsgData pcMsg14_27[2] = {
+    { 1, 0, "Ever since Ayumi was wearing cat\0ears, I've seen them around every\0where.\0" },
+    { 0, 0, "It's a revolution of cat ears! I\0hope more people gets into it!\0Meow!\0" },
 };
 
 ccEvMsgData* pcMsg14[48] = {
@@ -2415,11 +2559,11 @@ ccEvMsgData* pcMsg14[48] = {
     pcMsg14_14,
     pcMsg14_24,
     pcMsg14_05,
+    pcMsg14_28,
+    pcMsg14_29,
     pcMsg14_15,
-    pcMsg14_25,
-    pcMsg14_05,
-    pcMsg14_15,
-    pcMsg14_25,
+    pcMsg14_30,
+    pcMsg14_31,
     pcMsg14_07,
     pcMsg14_17,
     pcMsg14_27,
@@ -2510,12 +2654,14 @@ ccEvMsgData pcMsg15_04[1] = {
     { 0, 0, "You know a good ramen place?\0\0\0" },
 };
 
-ccEvMsgData pcMsg15_14[1] = {
-    { 0, 0, "You know a good ramen place?\0\0\0" },
+ccEvMsgData pcMsg15_14[2] = {
+    { 1, 0, "It feels different when I pull an\0all nighter for work than when\0I play a game.\0" },
+    { 0, 0, "I wonder if the people who debug\0games feel the same way.\0\0" },
 };
 
-ccEvMsgData pcMsg15_24[1] = {
-    { 0, 0, "You know a good ramen place?\0\0\0" },
+ccEvMsgData pcMsg15_24[2] = {
+    { 1, 0, "I'm really into this home therapy\0stuff. But I can't tell if it\0actually works.\0" },
+    { 0, 0, "Of course a girlfriend would be\0the best therapy. Heh heh.\0\0" },
 };
 
 ccEvMsgData pcMsg15_05[1] = {
@@ -2523,11 +2669,12 @@ ccEvMsgData pcMsg15_05[1] = {
 };
 
 ccEvMsgData pcMsg15_15[1] = {
-    { 0, 0, "I had this great nose-hair that\0I kept, but I lost it...\0What am I supposed to do?\0" },
+    { 0, 0, "The person who does illustrations\0for my column changed. Artists are\0a really weird group of people.\0" },
 };
 
-ccEvMsgData pcMsg15_25[1] = {
-    { 0, 0, "I had this great nose-hair that\0I kept, but I lost it...\0What am I supposed to do?\0" },
+ccEvMsgData pcMsg15_25[2] = {
+    { 1, 0, "Can you type without looking? I'm\0pretty good because of my work,\0but not perfect.\0" },
+    { 0, 0, "I just have to look sometimes to\0make sure my fingers are on the\0right keys...\0" },
 };
 
 ccEvMsgData pcMsg15_06[1] = {
@@ -2535,23 +2682,25 @@ ccEvMsgData pcMsg15_06[1] = {
 };
 
 ccEvMsgData pcMsg15_16[1] = {
-    { 0, 0, "Don't you just hate it when\0your nose starts to itch when\0you're out?\0" },
+    { 0, 0, "It would be great if my job was to\0play \"The World.\"\0\0" },
 };
 
 ccEvMsgData pcMsg15_26[1] = {
-    { 0, 0, "Don't you just hate it when\0your nose starts to itch when\0you're out?\0" },
+    { 0, 0, "I'm getting bored of regular food,\0so I've been creating new menus.\0Eel ramen is pretty good!\0" },
 };
 
 ccEvMsgData pcMsg15_07[1] = {
     { 0, 0, "Heh heh heh,\0I got a girlfriend.\0I met her here.\0" },
 };
 
-ccEvMsgData pcMsg15_17[1] = {
-    { 0, 0, "Heh heh heh,\0I got a girlfriend.\0I met her here.\0" },
+ccEvMsgData pcMsg15_17[2] = {
+    { 1, 0, "Huh? I should be working?  Oh,\0work...\0\0" },
+    { 0, 0, "My assignment this time is to\0review \"The World\"! Isn't work\0wonderful?\0" },
 };
 
-ccEvMsgData pcMsg15_27[1] = {
-    { 0, 0, "Heh heh heh,\0I got a girlfriend.\0I met her here.\0" },
+ccEvMsgData pcMsg15_27[2] = {
+    { 1, 0, "I love having a girlfriend! I\0don't have to worry about dinner\0and things like that anymore.\0" },
+    { 0, 0, "I haven't met her in real life yet\0though, but I'm sure she's great.\0...I hope.\0" },
 };
 
 ccEvMsgData* pcMsg15[48] = {
@@ -2606,11 +2755,11 @@ ccEvMsgData* pcMsg15[48] = {
 };
 
 ccEvMsgData pcMsg16_00[1] = {
-    { 0x100, 0, "Good Morning!\0...or is it good afternoon?\0\0" },
+    { 0x100, 0, "Good Morning! Or is it good\0afternoon?\0\0" },
 };
 
 ccEvMsgData pcMsg16_10[1] = {
-    { 0, 0, "I shouldn't be talking about\0this... it's really embarrassing.\0It's only going to get worse...\0" },
+    { 0, 0, "I shouldn't be talking about\0this... it's really embarrassing.\0It's only going to get worse.\0" },
 };
 
 ccEvMsgData pcMsg16_20[1] = {
@@ -2662,11 +2811,11 @@ ccEvMsgData pcMsg16_04[1] = {
 };
 
 ccEvMsgData pcMsg16_14[1] = {
-    { 0, 0, "You ever lost sleep trying to\0remember something and then\0slept all day?\0" },
+    { 0, 0, "I know guys playing as girls, but\0I wonder if any girls play as\0guys?\0" },
 };
 
 ccEvMsgData pcMsg16_24[1] = {
-    { 0, 0, "You ever lost sleep trying to\0remember something and then\0slept all day?\0" },
+    { 0, 0, "Have you ever bought the full\0screen version of a DVD when you\0actually wanted wide screen?\0" },
 };
 
 ccEvMsgData pcMsg16_05[1] = {
@@ -2674,11 +2823,11 @@ ccEvMsgData pcMsg16_05[1] = {
 };
 
 ccEvMsgData pcMsg16_15[1] = {
-    { 0, 0, "You ever thought you lost one\0of your contacts and then found\0you had both in one eye?\0" },
+    { 0, 0, "As soon as I got out of the house\0it started pouring. I hate life.\0\0" },
 };
 
 ccEvMsgData pcMsg16_25[1] = {
-    { 0, 0, "You ever thought you lost one\0of your contacts and then found\0you had both in one eye?\0" },
+    { 0, 0, "Why do the fish bite when I'm\0just about ready to leave? Is it\0just me?\0" },
 };
 
 ccEvMsgData pcMsg16_06[1] = {
@@ -2686,11 +2835,11 @@ ccEvMsgData pcMsg16_06[1] = {
 };
 
 ccEvMsgData pcMsg16_16[1] = {
-    { 0, 0, "The other day I got a nice warm\0can of orange juice from the\0vending machine...\0" },
+    { 0, 0, "Last time I went grocery shopping,\0I put ice cream in the fridge by\0mistake.\0" },
 };
 
 ccEvMsgData pcMsg16_26[1] = {
-    { 0, 0, "The other day I got a nice warm\0can of orange juice from the\0vending machine...\0" },
+    { 0, 0, "My nose started bleeding when I\0was brushing my teeth. You should\0have seen the bathroom!\0" },
 };
 
 ccEvMsgData pcMsg16_07[1] = {
@@ -2698,11 +2847,12 @@ ccEvMsgData pcMsg16_07[1] = {
 };
 
 ccEvMsgData pcMsg16_17[1] = {
-    { 0, 0, "Don't you sometimes end up with\0curry when you're making stew?\0...or am I the only one?\0" },
+    { 0, 0, "I waved for a cab and some guy on\0the other side of the street waved\0me back.\0" },
 };
 
-ccEvMsgData pcMsg16_27[1] = {
-    { 0, 0, "Don't you sometimes end up with\0curry when you're making stew?\0...or am I the only one?\0" },
+ccEvMsgData pcMsg16_27[2] = {
+    { 1, 0, "How does your hair look in the\0morning? I always have to take a\0shower or it just stays up!\0" },
+    { 0, 0, "I'm just imagining things when I\0feel like I've lost hair in the\0back of my head, right?\0" },
 };
 
 ccEvMsgData* pcMsg16[48] = {
@@ -2813,35 +2963,50 @@ ccEvMsgData pcMsg17_04[1] = {
 };
 
 ccEvMsgData pcMsg17_14[1] = {
-    { 0, 0, "If you want to use powerful\0weapons, you need to raise\0your level.\0" },
+    { 0, 0, "My neighbor's cat and my cat seem\0to be getting along! If they have\0kittens, you can have one.\0" },
 };
 
 ccEvMsgData pcMsg17_24[1] = {
-    { 0, 0, "If you want to use powerful\0weapons, you need to raise\0your level.\0" },
+    { 0, 0, "I wish \"The World\" had cats.\0Grunties are cute, but I\0don't like their burping. :-)\0" },
 };
 
 ccEvMsgData pcMsg17_05[1] = {
     { 0, 0, "Saving is good to avoid cats\0hitting the reset button...\0\0" },
 };
 
+ccEvMsgData pcMsg17_28[1] = {
+    { 0, 0, "Cats are so nice and warm! I\0always sleep with my cats. Well,\0not in the summer though.\0" },
+};
+
+ccEvMsgData pcMsg17_29[1] = {
+    { 0, 0, "It feels like my connection is slow.\0I guess its time for me to upgrade\0to a rocket or linear connection.\0" },
+};
+
 ccEvMsgData pcMsg17_15[1] = {
     { 0, 0, "Saving is good to avoid cats\0hitting the reset button...\0\0" },
 };
 
-ccEvMsgData pcMsg17_25[1] = {
-    { 0, 0, "Saving is good to avoid cats\0hitting the reset button...\0\0" },
+ccEvMsgData pcMsg17_30[2] = {
+    { 0x1, 0, "Did I tell you my cat's name? It's\0Bon Soir Francois! Isn't it an\0elegant name?\0" },
+    { 0, 0, "Of course it was born in Japan,\0but...\0\0" },
+};
+
+ccEvMsgData pcMsg17_31[1] = {
+    { 0, 0, "I changed to rocket connection,\0and it's ultra fast! 1GB/sec!\0\0" },
 };
 
 ccEvMsgData pcMsg17_07[1] = {
     { 0, 0, "I'm only playing 1 hour a day!\0...starting tomorrow =-)\0\0" },
 };
 
-ccEvMsgData pcMsg17_17[1] = {
-    { 0, 0, "I'm only playing 1 hour a day!\0...starting tomorrow =-)\0\0" },
+ccEvMsgData pcMsg17_17[2] = {
+    { 1, 0, "Nekoski and I have been talking\0about cats! He's so weird and\0funny!\0" },
+    { 0, 0, "He says, \"If you like cats, do\0you like me to?\" Isn't that funny?\0\0" },
 };
 
-ccEvMsgData pcMsg17_27[1] = {
-    { 0, 0, "I'm only playing 1 hour a day!\0...starting tomorrow =-)\0\0" },
+ccEvMsgData pcMsg17_27[2] = {
+    { 1, 0, "Oh, I bought the Cat Toilet! I\0thought it would be good, but...\0\0" },
+    { 0, 0, "Cats hate water, so they won't use\0it! :-(\0\0" },
 };
 
 ccEvMsgData* pcMsg17[48] = {
@@ -2861,11 +3026,11 @@ ccEvMsgData* pcMsg17[48] = {
     pcMsg17_14,
     pcMsg17_24,
     pcMsg17_05,
+    pcMsg17_28,
+    pcMsg17_29,
     pcMsg17_15,
-    pcMsg17_25,
-    pcMsg17_05,
-    pcMsg17_15,
-    pcMsg17_25,
+    pcMsg17_30,
+    pcMsg17_31,
     pcMsg17_07,
     pcMsg17_17,
     pcMsg17_27,
@@ -2951,36 +3116,52 @@ ccEvMsgData pcMsg18_04[1] = {
     { 0, 0, "My favorite band is going to\0break up...\0Leave me alone...\0" },
 };
 
+ccEvMsgData pcMsg18_28[1] = {
+    { 0, 0, "TOSHIKI, thank you for the dreams!\0\0\0" },
+};
+
+ccEvMsgData pcMsg18_29[1] = {
+    { 0, 0, "I'm sad that HEX is disbanding,\0but it's okay. Thanks for the\0memories.\0" },
+};
+
 ccEvMsgData pcMsg18_14[1] = {
     { 0, 0, "My favorite band is going to\0break up...\0Leave me alone...\0" },
 };
 
-ccEvMsgData pcMsg18_24[1] = {
-    { 0, 0, "My favorite band is going to\0break up...\0Leave me alone...\0" },
+ccEvMsgData pcMsg18_30[1] = {
+    { 0, 0, "I love all of their songs, but the\0best is \"Silent Rain.\" That is\0a masterpiece.\0" },
+};
+
+ccEvMsgData pcMsg18_31[1] = {
+    { 0, 0, "I was so depressed that I couldn't\0eat anything for three days! But\0I'm all right now.\0" },
 };
 
 ccEvMsgData pcMsg18_06[1] = {
     { 0, 0, "My friend is moving...\0We just got to know each other...\0\0" },
 };
 
-ccEvMsgData pcMsg18_16[1] = {
-    { 0, 0, "My friend is moving...\0We just got to know each other...\0\0" },
+ccEvMsgData pcMsg18_16[2] = {
+    { 1, 0, "My friends asked me come see them\0practice, so I went, but they were\0just sitting around in the dark.\0" },
+    { 0, 0, "I went in, and then there was this\0sound from no where! Freaky, man.\0\0" },
 };
 
-ccEvMsgData pcMsg18_26[1] = {
-    { 0, 0, "My friend is moving...\0We just got to know each other...\0\0" },
+ccEvMsgData pcMsg18_26[2] = {
+    { 1, 0, "I want a cap like Tetsuya from\0Oregon Ash, but I have no money!\0\0" },
+    { 0, 0, "I mean, come on. I can't wear one\0from last year!\0\0" },
 };
 
 ccEvMsgData pcMsg18_07[1] = {
     { 0, 0, "The net is just great!\0I can meet my friend here no\0matter how far away they live!\0" },
 };
 
-ccEvMsgData pcMsg18_17[1] = {
-    { 0, 0, "The net is just great!\0I can meet my friend here no\0matter how far away they live!\0" },
+ccEvMsgData pcMsg18_17[2] = {
+    { 1, 0, "I got a call to be a part of\0Oregon Ash from Tetsuya!\0\0" },
+    { 0, 0, "It's so amazing! I'm going to be\0big, I tell ya!\0\0" },
 };
 
-ccEvMsgData pcMsg18_27[1] = {
-    { 0, 0, "The net is just great!\0I can meet my friend here no\0matter how far away they live!\0" },
+ccEvMsgData pcMsg18_27[2] = {
+    { 1, 0, "I started to grow a goatie, but my\0friends all laugh at me!\0\0" },
+    { 0, 0, "They just don't get the beauty of\0it!\0\0" },
 };
 
 ccEvMsgData* pcMsg18[48] = {
@@ -2997,11 +3178,11 @@ ccEvMsgData* pcMsg18[48] = {
     pcMsg18_13,
     pcMsg18_23,
     pcMsg18_04,
+    pcMsg18_28,
+    pcMsg18_29,
     pcMsg18_14,
-    pcMsg18_24,
-    pcMsg18_04,
-    pcMsg18_14,
-    pcMsg18_24,
+    pcMsg18_30,
+    pcMsg18_31,
     pcMsg18_06,
     pcMsg18_16,
     pcMsg18_26,
@@ -3089,48 +3270,54 @@ ccEvMsgData pcMsg19_04[1] = {
     { 0, 0, "I heard that if you wander\0around here, you'll find a\0secret door, heh heh heh.\0" },
 };
 
+ccEvMsgData pcMsg19_25[2] = {
+    { 0x1, 0, "You know the entrance to the\0dungeon of the mushroom fields?\0\0" },
+    { 0, 0, "That thing is actually alive and\0you can sometimes get eaten by it!\0Heh heh heh.\0" },
+};
+
+ccEvMsgData pcMsg19_26[2] = {
+    { 0x1, 0, "Just between you and me, I'm not\0human. I'm researching earthlings\0with this game.\0" },
+    { 0, 0, "It's true! You guys are so\0distrustful. Heh heh heh.\0\0" },
+};
+
 ccEvMsgData pcMsg19_14[1] = {
-    { 0, 0, "I heard that if you wander\0around here, you'll find a\0secret door, heh heh heh.\0" },
+    { 0, 0, "I heard that if you wander\0around here, you'll get more\0money, heh heh heh.\0" },
+};
+
+ccEvMsgData pcMsg19_27[2] = {
+    { 0x1, 0, "You know the field with the submerged\0giant? The one with moving fingers.\0\0" },
+    { 0, 0, "If you get too close, sometimes\0it will grab your Grunty and eat\0it!\0" },
+};
+
+ccEvMsgData pcMsg19_28[2] = {
+    { 0x1, 0, "Get all of your female friends and\0go to \x83\xA6 Embarassing Forbidden\0Virgin!\0" },
+    { 0, 0, "There clothes become transparent\0there! Heh heh heh.\0\0" },
 };
 
 ccEvMsgData pcMsg19_24[1] = {
-    { 0, 0, "I heard that if you wander\0around here, you'll find a\0secret door, heh heh heh.\0" },
+    { 0, 0, "I heard that if you wander\0around here, you're wasting\0your time, heh heh heh.\0" },
+};
+
+ccEvMsgData pcMsg19_29[1] = {
+    { 0, 0, "Put the cursor on your skill menu\0and input D, U, R, L, during\0battle to use Sabbath! Heh heh heh.\0" },
+};
+
+ccEvMsgData pcMsg19_30[1] = {
+    { 0, 0, "The virus corrupted the data and\0you can't save anymore! I'm down\0to level 1 again!\0" },
 };
 
 ccEvMsgData pcMsg19_05[1] = {
-    { 0, 0, "I heard that if you wander\0around here, you'll get more\0money, heh heh heh.\0" },
-};
-
-ccEvMsgData pcMsg19_15[1] = {
-    { 0, 0, "I heard that if you wander\0around here, you'll get more\0money, heh heh heh.\0" },
-};
-
-ccEvMsgData pcMsg19_25[1] = {
-    { 0, 0, "I heard that if you wander\0around here, you'll get more\0money, heh heh heh.\0" },
-};
-
-ccEvMsgData pcMsg19_06[1] = {
-    { 0, 0, "I heard that if you wander\0around here, you're wasting\0your time, heh heh heh.\0" },
-};
-
-ccEvMsgData pcMsg19_16[1] = {
-    { 0, 0, "I heard that if you wander\0around here, you're wasting\0your time, heh heh heh.\0" },
-};
-
-ccEvMsgData pcMsg19_26[1] = {
-    { 0, 0, "I heard that if you wander\0around here, you're wasting\0your time, heh heh heh.\0" },
-};
-
-ccEvMsgData pcMsg19_07[1] = {
     { 0, 0, "I heard that if you wander\0around here, it raises your\0defense, heh heh heh.\0" },
 };
 
-ccEvMsgData pcMsg19_17[1] = {
-    { 0, 0, "I heard that if you wander\0around here, it raises your\0defense, heh heh heh.\0" },
+ccEvMsgData pcMsg19_31[2] = {
+    { 0x1, 0, "The \"Key of the Twilight\" is at\0\x83\xB6 Wimpy Dissapointing Paradise!\0\0" },
+    { 0, 0, "Don't tell anyone! Heh heh heh!\0\0\0" },
 };
 
-ccEvMsgData pcMsg19_27[1] = {
-    { 0, 0, "I heard that if you wander\0around here, it raises your\0defense, heh heh heh.\0" },
+ccEvMsgData pcMsg19_32[2] = {
+    { 0x1, 0, "\"The World\" is a fake online\0game where everyone besides you is\0an NPC\0" },
+    { 0, 0, "For instance, I only say the same\0thing over and over again, right?\0Heh heh heh.\0" },
 };
 
 ccEvMsgData* pcMsg19[48] = {
@@ -3147,17 +3334,17 @@ ccEvMsgData* pcMsg19[48] = {
     pcMsg19_13,
     pcMsg19_23,
     pcMsg19_04,
-    pcMsg19_14,
-    pcMsg19_24,
-    pcMsg19_05,
-    pcMsg19_15,
     pcMsg19_25,
-    pcMsg19_06,
-    pcMsg19_16,
     pcMsg19_26,
-    pcMsg19_07,
-    pcMsg19_17,
+    pcMsg19_14,
     pcMsg19_27,
+    pcMsg19_28,
+    pcMsg19_24,
+    pcMsg19_29,
+    pcMsg19_30,
+    pcMsg19_05,
+    pcMsg19_31,
+    pcMsg19_32,
     pcMsg19_01,
     pcMsg19_01,
     pcMsg19_01,
@@ -3189,7 +3376,7 @@ ccEvMsgData pcMsg20_00[1] = {
 };
 
 ccEvMsgData pcMsg20_10[1] = {
-    { 0, 0, "Hey hey hey hey. You're buggin'\0me. Do you have to talk to me\0now?\0" },
+    { 0, 0, "Hey, hey, hey, hey. You're buggin'\0me. Do you have to talk to me\0now?\0" },
 };
 
 ccEvMsgData pcMsg20_20[1] = {
@@ -3201,7 +3388,7 @@ ccEvMsgData pcMsg20_01[1] = {
 };
 
 ccEvMsgData pcMsg20_11[1] = {
-    { 0, 0, "Hey hey hey hey!\0Do you prefer bread or rice?\0\0" },
+    { 0, 0, "Hey, hey, hey, hey! Do you prefer\0bread or rice?\0\0" },
 };
 
 ccEvMsgData pcMsg20_21[2] = {
@@ -3214,11 +3401,11 @@ ccEvMsgData pcMsg20_02[1] = {
 };
 
 ccEvMsgData pcMsg20_12[1] = {
-    { 0, 0, "Hey hey hey hey!\0Isn't there an annoying guy that\0keeps asking you stuff?\0" },
+    { 0, 0, "Hey, hey, hey, hey! Isn't there an\0annoying guy that keeps asking you\0stuff?\0" },
 };
 
 ccEvMsgData pcMsg20_22[1] = {
-    { 0, 0, "Hey hey hey hey!\0Do you like me or hate me?\0\0" },
+    { 0, 0, "Hey, hey, hey, hey! Do you like me\0or hate me?\0\0" },
 };
 
 ccEvMsgData pcMsg20_03[1] = {
@@ -3226,23 +3413,24 @@ ccEvMsgData pcMsg20_03[1] = {
 };
 
 ccEvMsgData pcMsg20_13[1] = {
-    { 0, 0, "Hey hey hey hey!\0Am I bothering you?\0\0" },
+    { 0, 0, "Hey, hey, hey, hey! Am I bothering\0you?\0\0" },
 };
 
 ccEvMsgData pcMsg20_23[1] = {
-    { 0, 0, "Hey hey hey hey!\0Or yo yo yo yo!\0Which do you prefer?\0" },
+    { 0, 0, "Hey, hey, hey, hey!\0Or yo, yo, yo, yo!\0Which do you prefer?\0" },
 };
 
 ccEvMsgData pcMsg20_04[1] = {
     { 0, 0, "Hey, hey, hey, I haven't touched\0this game in ages and then got\0scolded for playing too much.\0" },
 };
 
-ccEvMsgData pcMsg20_14[1] = {
-    { 0, 0, "Hey, hey, hey, I haven't touched\0this game in ages and then got\0scolded for playing too much.\0" },
+ccEvMsgData pcMsg20_14[2] = {
+    { 1, 0, "Hey, hey, hey...\0\0\0" },
+    { 0, 0, "...wait, what did I want to ask?\0\0\0" },
 };
 
 ccEvMsgData pcMsg20_24[1] = {
-    { 0, 0, "Hey, hey, hey, I haven't touched\0this game in ages and then got\0scolded for playing too much.\0" },
+    { 0, 0, "Hey, hey, hey, is it true that\0Japanese only eat sushi, and\0Americans only eat steak?\0" },
 };
 
 ccEvMsgData pcMsg20_05[1] = {
@@ -3250,23 +3438,24 @@ ccEvMsgData pcMsg20_05[1] = {
 };
 
 ccEvMsgData pcMsg20_15[1] = {
-    { 0, 0, "Hey, hey, hey, have you ever had\0someone save over your data?\0\0" },
+    { 0, 0, "Hey, hey, hey, have you ever had\0someone in your family eat the\0leftovers you wanted?\0" },
 };
 
 ccEvMsgData pcMsg20_25[1] = {
-    { 0, 0, "Hey, hey, hey, have you ever had\0someone save over your data?\0\0" },
+    { 0, 0, "Hey, hey, hey, is it true that the\0eye of the storm has 20/20 vision?\0\0" },
 };
 
 ccEvMsgData pcMsg20_06[1] = {
     { 0, 0, "Hey, hey, hey, do you know\0about the server crash?\0\0" },
 };
 
-ccEvMsgData pcMsg20_16[1] = {
-    { 0, 0, "Hey, hey, hey, do you know\0about the server crash?\0\0" },
+ccEvMsgData pcMsg20_16[2] = {
+    { 1, 0, "Hey, hey, hey, give me that! That!\0\0\0" },
+    { 0, 0, "Oh, wait. I forgot what that was.\0\0\0" },
 };
 
 ccEvMsgData pcMsg20_26[1] = {
-    { 0, 0, "Hey, hey, hey, do you know\0about the server crash?\0\0" },
+    { 0, 0, "Hey, hey, hey, forget about it.\0You don't seem too reliable!\0\0" },
 };
 
 ccEvMsgData pcMsg20_07[1] = {
@@ -3274,11 +3463,12 @@ ccEvMsgData pcMsg20_07[1] = {
 };
 
 ccEvMsgData pcMsg20_17[1] = {
-    { 0, 0, "Hey, hey, hey, do you put\0soy sauce or hot sauce on\0fried foods?\0" },
+    { 0, 0, "Hey, hey, hey, what do you want?\0\0\0" },
 };
 
-ccEvMsgData pcMsg20_27[1] = {
-    { 0, 0, "Hey, hey, hey, do you put\0soy sauce or hot sauce on\0fried foods?\0" },
+ccEvMsgData pcMsg20_27[2] = {
+    { 1, 0, "Find Waldo!\0\0\0" },
+    { 0, 0, "Hey, hey, hey, hey, hey, hey, hey,\0hey, hey, hey, hey, hey, hey, hey,\0hey, hey, hay, hey, hey, hey, hey.\0" },
 };
 
 ccEvMsgData* pcMsg20[48] = {
@@ -3377,7 +3567,7 @@ ccEvMsgData pcMsg21_03[1] = {
 };
 
 ccEvMsgData pcMsg21_13[2] = {
-    { 0, 0, "Hmmm... it may not be good\0to have too many friends...\0I can't remember who's who....\0" },
+    { 1, 0, "Hmmm... it may not be good\0to have too many friends...\0I can't remember who's who....\0" },
     { 0, 0, "Oh sorry. Just seems like you\0don't have many friends, you know?\0\0" },
 };
 
@@ -3390,36 +3580,56 @@ ccEvMsgData pcMsg21_04[1] = {
     { 0, 0, "I heard they're going to open\0the servers besides \x83\xA9.\0\0" },
 };
 
+ccEvMsgData pcMsg21_28[2] = {
+    { 0x1, 0, "Hey, great timing! You haven't\0paid me back that 3000GP I lent\0you the other day!\0" },
+    { 0, 0, "What? It's not you? Hmm... I\0shouldn't have lent it to a guy.\0I can't remember guys' names.\0" },
+};
+
+ccEvMsgData pcMsg21_29[2] = {
+    { 0x1, 0, "I got a new car the other day!\0It's European! Yay!\0\0" },
+    { 0, 0, "But the wheel is on the right side.\0You're supposed to drive on the\0left, right?\0" },
+};
+
 ccEvMsgData pcMsg21_14[1] = {
     { 0, 0, "I heard they're going to open\0the servers besides \x83\xA9.\0\0" },
 };
 
-ccEvMsgData pcMsg21_24[1] = {
-    { 0, 0, "I heard they're going to open\0the servers besides \x83\xA9.\0\0" },
+ccEvMsgData pcMsg21_30[2] = {
+    { 0x1, 0, "The only male characters that I\0remember are Balmung and Orga.\0\0" },
+    { 0, 0, "What? That's not his name? Who\0cares. It doesn't matter.\0\0" },
+};
+
+ccEvMsgData pcMsg21_31[2] = {
+    { 0x1, 0, "I was driving down the waterfront\0the other day with this girl I\0just met.\0" },
+    { 0, 0, "I was totally cool until we ran\0out of gas. She wasn't too happy\0about that.\0" },
 };
 
 ccEvMsgData pcMsg21_06[1] = {
     { 0, 0, "I heard this game...\0...is dangerous...\0\0" },
 };
 
-ccEvMsgData pcMsg21_16[1] = {
-    { 0, 0, "I heard this game...\0...is dangerous...\0\0" },
+ccEvMsgData pcMsg21_16[2] = {
+    { 1, 0, "I know! You're Nishikawa, right?\0Are you still buying those stupid\0trading cards?\0" },
+    { 0, 0, "What? You're not Nishikawa? Oh, I\0mistook you for someone else the\0other day, too! Sorry, sorry!\0" },
 };
 
-ccEvMsgData pcMsg21_26[1] = {
-    { 0, 0, "I heard this game...\0...is dangerous...\0\0" },
+ccEvMsgData pcMsg21_26[2] = {
+    { 1, 0, "Sorry, I'm really bad at\0rememberign people's faces. At the\0last reunion...\0" },
+    { 0, 0, "...my teacher came up to me, and\0I said, \"Who the hell are you?\"\0Poor guy had a sad face.\0" },
 };
 
 ccEvMsgData pcMsg21_07[1] = {
     { 0, 0, "I heard the game continues on\0even after you finish it.\0\0" },
 };
 
-ccEvMsgData pcMsg21_17[1] = {
-    { 0, 0, "I heard the game continues on\0even after you finish it.\0\0" },
+ccEvMsgData pcMsg21_17[2] = {
+    { 1, 0, "I'm getting really forgetful these\0days. I even forgot my real name.\0\0" },
+    { 0, 0, "No, I'm serious. Who am I?\0\0\0" },
 };
 
-ccEvMsgData pcMsg21_27[1] = {
-    { 0, 0, "I heard the game continues on\0even after you finish it.\0\0" },
+ccEvMsgData pcMsg21_27[2] = {
+    { 1, 0, "I remeber girls names. Meg, Yuki,\0Shoko, Kana, Sayaka... I'm pretty\0sure I remember all of their names!\0" },
+    { 0, 0, "Hey! You're Kaori's other character,\0right? You sound the same. What?\0No? Hmmm...\0" },
 };
 
 ccEvMsgData* pcMsg21[48] = {
@@ -3436,11 +3646,11 @@ ccEvMsgData* pcMsg21[48] = {
     pcMsg21_13,
     pcMsg21_23,
     pcMsg21_04,
+    pcMsg21_28,
+    pcMsg21_29,
     pcMsg21_14,
-    pcMsg21_24,
-    pcMsg21_04,
-    pcMsg21_14,
-    pcMsg21_24,
+    pcMsg21_30,
+    pcMsg21_31,
     pcMsg21_06,
     pcMsg21_16,
     pcMsg21_26,
@@ -3516,7 +3726,7 @@ ccEvMsgData pcMsg22_03[1] = {
 };
 
 ccEvMsgData pcMsg22_13[2] = {
-    { 0x1, 0, "The Japanese version of \"The World\"\0is still Version 2.01.\0\0" },
+    { 0x1, 0, "The Japanese version of \"The World\"\0is still Version 2.75.\0\0" },
     { 0, 0, "I guess patches for different\0countries take a while.\0\0" },
 };
 
@@ -3529,12 +3739,27 @@ ccEvMsgData pcMsg22_04[1] = {
     { 0, 0, "There are items called \"Books\"\0that can permanently raise your\0status.\0" },
 };
 
-ccEvMsgData pcMsg22_14[1] = {
-    { 0, 0, "There are items called \"Books\"\0that can permanently raise your\0status.\0" },
+ccEvMsgData pcMsg22_28[2] = {
+    { 0x1, 0, "There's a rare weapon called\0\"Gemini Soul\" somewhere.\0\0" },
+    { 0, 0, "I'm assuming it's a Twin Blade\0weapon because of the \"Gemini.\"\0\0" },
 };
 
-ccEvMsgData pcMsg22_24[1] = {
-    { 0, 0, "There are items called \"Books\"\0that can permanently raise your\0status.\0" },
+ccEvMsgData pcMsg22_29[2] = {
+    { 0x1, 0, "I don't want to lose to TASK as an\0informer!\0\0" },
+    { 0, 0, "His information is all cheats and\0fakes! I want to tell the truth!\0\0" },
+};
+
+ccEvMsgData pcMsg22_30[1] = {
+    { 0, 0, "There are adult Grunties with\0lousy items, and then there\0are ones with rare items.\0" },
+};
+
+ccEvMsgData pcMsg22_31[2] = {
+    { 0x1, 0, "I heard that the legendary item,\0\"Golden Grunty,\" actually exists!\0\0" },
+    { 0, 0, "I wanted to keep it a secret, but\0as an informer, I have to tell\0people about it.\0" },
+};
+
+ccEvMsgData pcMsg22_32[1] = {
+    { 0, 0, "Bell is weird. I have this feeling\0that she's an actress or someone\0famous.\0" },
 };
 
 // Unused
@@ -3547,11 +3772,12 @@ ccEvMsgData pcMsg22_06[1] = {
 };
 
 ccEvMsgData pcMsg22_16[1] = {
-    { 0, 0, "I heard there's an item called\0Lady Killers.\0\0" },
+    { 0, 0, "I heard that you collect a series\0of equipments, you can summon!\0And it's cute!\0" },
 };
 
-ccEvMsgData pcMsg22_26[1] = {
-    { 0, 0, "I heard there's an item called\0Lady Killers.\0\0" },
+ccEvMsgData pcMsg22_26[2] = {
+    { 1, 0, "From my stand point, M-78 is a\0horrible liar.\0\0" },
+    { 0, 0, "I almost believed that he was\0actually from another planet.\0\0" },
 };
 
 ccEvMsgData pcMsg22_07[1] = {
@@ -3559,11 +3785,12 @@ ccEvMsgData pcMsg22_07[1] = {
 };
 
 ccEvMsgData pcMsg22_17[1] = {
-    { 0, 0, "The game creators are really\0grateful that you've played\0this far.\0" },
+    { 0, 0, "I heard that they are developing\0new job classes to change into!\0\0" },
 };
 
-ccEvMsgData pcMsg22_27[1] = {
-    { 0, 0, "The game creators are really\0grateful that you've played\0this far.\0" },
+ccEvMsgData pcMsg22_27[2] = {
+    { 1, 0, "I heard that someone has a weapon\0to summon a \"Wounded Warrior.\"\0\0" },
+    { 0, 0, "Apparently there's a big explosion.\0Scary, huh?\0\0" },
 };
 
 ccEvMsgData* pcMsg22[48] = {
@@ -3580,11 +3807,11 @@ ccEvMsgData* pcMsg22[48] = {
     pcMsg22_13,
     pcMsg22_23,
     pcMsg22_04,
-    pcMsg22_14,
-    pcMsg22_24,
-    pcMsg22_04,
-    pcMsg22_14,
-    pcMsg22_24,
+    pcMsg22_28,
+    pcMsg22_29,
+    pcMsg22_30,
+    pcMsg22_31,
+    pcMsg22_32,
     pcMsg22_06,
     pcMsg22_16,
     pcMsg22_26,
@@ -3664,7 +3891,7 @@ ccEvMsgData pcMsg23_13[2] = {
 };
 
 ccEvMsgData pcMsg23_23[2] = {
-    { 0x1, 0, "I'm so happy now!!\0Please meet Henako dad!\0\"So you're the boyfriend\".\0" },
+    { 0x1, 0, "I'm so happy now!! Please meet\0Henako dad! \"So you're the\0boyfriend.\"\0" },
     { 0, 0, "Daddy, is it OK if we get\0married tonight? \"OK.\"\0Cooool!!!! Thanks, dad!\0" },
 };
 
@@ -3672,12 +3899,28 @@ ccEvMsgData pcMsg23_04[1] = {
     { 0, 0, "Hey, you know what \x83\xA9 means?\0I think it has something to do\0with the cosmos!!\0" },
 };
 
-ccEvMsgData pcMsg23_14[1] = {
-    { 0, 0, "Hey, you know what \x83\xA9 means?\0I think it has something to do\0with the cosmos!!\0" },
+ccEvMsgData pcMsg23_28[2] = {
+    { 0x1, 0, "Are you the patient? Your symptoms\0are bad, so I think we'll have to\0roll you to surgery!\0" },
+    { 0, 0, "Crack open the chest! Your heart\0is so cute! Inject Henamin C! If\0you like Henako it's a success!\0" },
 };
 
-ccEvMsgData pcMsg23_24[1] = {
-    { 0, 0, "Hey, you know what \x83\xA9 means?\0I think it has something to do\0with the cosmos!!\0" },
+ccEvMsgData pcMsg23_29[2] = {
+    { 0x1, 0, "Un duex trois? Oh no! My feet are\0giving way! Please hold me!\0\0" },
+    { 0, 0, "You! You put something in my shoes!\0Now I can dance! Yeah!\0\0" },
+};
+
+ccEvMsgData pcMsg23_30[1] = {
+    { 0, 0, "The last server crash was because\0of my built up vibes I tell you!\0You got that?\0" },
+};
+
+ccEvMsgData pcMsg23_31[2] = {
+    { 0x1, 0, "Here you go! One fresh Henako!\0Have some love essence for spice!\0\0" },
+    { 0, 0, "The ingredients are great! You can\0eat it as is!\0\0" },
+};
+
+ccEvMsgData pcMsg23_32[2] = {
+    { 0x1, 0, "Toot toot! Henako Train is\0departing! Last stop, your heart!\0\0" },
+    { 0, 0, "Don't catch it, and several people\0are going to die! Of course it's a\0train, so you'll die, too.\0" },
 };
 
 // Unused
@@ -3689,27 +3932,29 @@ ccEvMsgData pcMsg23_06[1] = {
     { 0, 0, "Hackers and rockers. Oh, they're \0both live and go for the drive!\0\0" },
 };
 
-ccEvMsgData pcMsg23_16[1] = {
-    { 0, 0, "Hackers and rockers. Oh, they're \0both live and go for the drive!\0\0" },
+ccEvMsgData pcMsg23_16[2] = {
+    { 1, 0, "Henako Festival! Hey, you! Come on\0and dance!\0\0" },
+    { 0, 0, "Henako Song! Hena~ Hena~ (beep!)\0Hena~ Song and Hena!\0\0" },
 };
 
-ccEvMsgData pcMsg23_26[1] = {
-    { 0, 0, "Hackers and rockers. Oh, they're \0both live and go for the drive!\0\0" },
+ccEvMsgData pcMsg23_26[2] = {
+    { 1, 0, "Welcome to Henako 1 Grand Prix!\0Look at that nasty Henapin Curve!\0Is it a curse of Hena?!\0" },
+    { 0, 0, "Oh no! Wake up! Wake up with a\0kiss from Henako!\0\0" },
 };
 
 ccEvMsgData pcMsg23_07[2] = {
-    { 0x1, 0, "It seems the vibe went away and\0I'm a normal girl now.\x81\x99\0\0" },
+    { 0x1, 0, "It seems the vibe went away and\0I'm a normal girl now.%9%A\0\0" },
     { 0, 0, "But without this vibe the aura of\0the cosmos is weakened and there's\0me that wants you! Kiss kiss!!\0" },
 };
 
 ccEvMsgData pcMsg23_17[2] = {
-    { 0x1, 0, "It seems the vibe went away and\0I'm a normal girl now\x81\x99\0\0" },
-    { 0, 0, "But without this vibe the aura of\0the cosmos is weakened and there's\0me that wants you! Kiss kiss!!\0" },
+    { 0x1, 0, "Hey you! Come and get your fortune\0read by Henako!\0\0" },
+    { 0, 0, "Do you see it? I see it! I saw\0you and Henako in love!\0\0" },
 };
 
 ccEvMsgData pcMsg23_27[2] = {
-    { 0x1, 0, "It seems the vibe went away and\0I'm a normal girl now\x81\x99\0\0" },
-    { 0, 0, "But without this vibe the aura of\0the cosmos is weakened and there's\0me that wants you! Kiss kiss!!\0" },
+    { 0x1, 0, "Henamon get! Henapi (Level 5 bil.)\0Attacks: Hena Vibe, Hena Hold\0\0" },
+    { 0, 0, "I'll attack you with Hena Vibe and\0get you with Hena Hold!\0\0" },
 };
 
 ccEvMsgData* pcMsg23[48] = {
@@ -3726,11 +3971,11 @@ ccEvMsgData* pcMsg23[48] = {
     pcMsg23_13,
     pcMsg23_23,
     pcMsg23_04,
-    pcMsg23_14,
-    pcMsg23_24,
-    pcMsg23_04,
-    pcMsg23_14,
-    pcMsg23_24,
+    pcMsg23_28,
+    pcMsg23_29,
+    pcMsg23_30,
+    pcMsg23_31,
+    pcMsg23_32,
     pcMsg23_06,
     pcMsg23_16,
     pcMsg23_26,
@@ -3818,48 +4063,56 @@ ccEvMsgData pcMsg24_04[1] = {
     { 0, 0, "The server shutdown reopened...\0Hope it's only me...\0\0" },
 };
 
-ccEvMsgData pcMsg24_14[1] = {
-    { 0, 0, "The server shutdown reopened...\0Hope it's only me...\0\0" },
+ccEvMsgData pcMsg24_14[2] = {
+    { 1, 0, "\x83\xA9 Server is openeing without any\0real answers about the problems.\0\0" },
+    { 0, 0, "I have this feeling they're hiding\0something from the users since the\0server went down.\0" },
 };
 
-ccEvMsgData pcMsg24_24[1] = {
-    { 0, 0, "The server shutdown reopened...\0Hope it's only me...\0\0" },
+ccEvMsgData pcMsg24_24[2] = {
+    { 1, 0, "I wrote my own opinion about the\0current problems on my site.\0Come and read it.\0" },
+    { 0, 0, "The URL is http://www.big_a ...\0Huh? Oh, sorry, I was tripping\0for a moment, I'll tell you later.\0" },
 };
 
 ccEvMsgData pcMsg24_05[1] = {
     { 0, 0, "The net is filled with rumors...\0But it still bothers me...\0\0" },
 };
 
-ccEvMsgData pcMsg24_15[1] = {
-    { 0, 0, "The net is filled with rumors...\0But it still bothers me...\0\0" },
+ccEvMsgData pcMsg24_15[2] = {
+    { 1, 0, "Hmmm... I wonder...\0\0\0" },
+    { 0, 0, "I get the feeling that they are\0opening new servers to hide the\0problems.\0" },
 };
 
-ccEvMsgData pcMsg24_25[1] = {
-    { 0, 0, "The net is filled with rumors...\0But it still bothers me...\0\0" },
+ccEvMsgData pcMsg24_25[2] = {
+    { 1, 0, "The website I told you about the\0other day is gone.\0\0" },
+    { 0, 0, "I was using a free hosting site,\0but that went down. I guess things\0just don't go as you want.\0" },
 };
 
 ccEvMsgData pcMsg24_06[1] = {
     { 0, 0, "CC's announcement... it makes\0sense... but... it seems just too\0convenient...\0" },
 };
 
-ccEvMsgData pcMsg24_16[1] = {
-    { 0, 0, "CC's announcement... it makes\0sense... but... it seems just too\0convenient...\0" },
+ccEvMsgData pcMsg24_16[2] = {
+    { 1, 0, "CC Corp., hackers, viruses, and\0\"The World\"... There's gotta be\0something about this game!\0" },
+    { 0, 0, "But I don't know what that is!\0\0\0" },
 };
 
-ccEvMsgData pcMsg24_26[1] = {
-    { 0, 0, "CC's announcement... it makes\0sense... but... it seems just too\0convenient...\0" },
+ccEvMsgData pcMsg24_26[2] = {
+    { 1, 0, "Huh? What was it? Damn it, I've\0forgotten! Come on, what was it?\0\0" },
+    { 0, 0, "Oh yeah! Tomorrow is when the new\0photos of Yuka is coming out!\0\0" },
 };
 
 ccEvMsgData pcMsg24_07[1] = {
     { 0, 0, "I'm thinking of writing a\0nonfiction novel about what\0happened in \"The World.\"\0" },
 };
 
-ccEvMsgData pcMsg24_17[1] = {
-    { 0, 0, "I'm thinking of writing a\0nonfiction novel about what\0happened in \"The World.\"\0" },
+ccEvMsgData pcMsg24_17[2] = {
+    { 1, 0, "I've reached a conclusion about\0the comas and the bugs.\0\0" },
+    { 0, 0, "I don't understand the details of\0any of this.\0\0" },
 };
 
-ccEvMsgData pcMsg24_27[1] = {
-    { 0, 0, "I'm thinking of writing a\0nonfiction novel about what\0happened in \"The World.\"\0" },
+ccEvMsgData pcMsg24_27[2] = {
+    { 1, 0, "Huh? What was it? Damn it, I've\0forgotten! Come on, what was it?\0\0" },
+    { 0, 0, "Umm... oh, yeah! Today is my\0wife's birthday! Man, she'd killed\0me if I had forgotten that.\0" },
 };
 
 ccEvMsgData* pcMsg24[48] = {
@@ -3967,24 +4220,28 @@ ccEvMsgData pcMsg25_04[1] = {
     { 0, 0, "Didn't know they added effects\0in case the server went down. I\0must reevaluate this game.\0" },
 };
 
-ccEvMsgData pcMsg25_14[1] = {
-    { 0, 0, "Didn't know they added effects\0in case the server went down. I\0must reevaluate this game.\0" },
+ccEvMsgData pcMsg25_14[2] = {
+    { 1, 0, "I'm thinking that the opening of\0the new server is a result of us\0winning. Am I wrong?\0" },
+    { 0, 0, "But if that was the case, then\0what caused the server to go down\0in the first place?\0" },
 };
 
-ccEvMsgData pcMsg25_24[1] = {
-    { 0, 0, "Didn't know they added effects\0in case the server went down. I\0must reevaluate this game.\0" },
+ccEvMsgData pcMsg25_24[2] = {
+    { 1, 0, "Those peace loving fools are\0screaming their heads off about\0recent events.\0" },
+    { 0, 0, "But this is the true form of an\0online game! The ALTIMIT myth is\0now destroyed!\0" },
 };
 
 ccEvMsgData pcMsg25_05[1] = {
     { 0, 0, "This is getting good.\0This is how an RPG should be!\0\0" },
 };
 
-ccEvMsgData pcMsg25_15[1] = {
-    { 0, 0, "This is getting good.\0This is how an RPG should be!\0\0" },
+ccEvMsgData pcMsg25_15[2] = {
+    { 1, 0, "The repeated server crashes seem\0to be an ominous sign for \"The\0World.\"\0" },
+    { 0, 0, "The saturated world is deleting\0everything back to zero!\0Ha ha ha ha ha! Interesting!\0" },
 };
 
-ccEvMsgData pcMsg25_25[1] = {
-    { 0, 0, "This is getting good.\0This is how an RPG should be!\0\0" },
+ccEvMsgData pcMsg25_25[2] = {
+    { 1, 0, "The prelude to the destruction\0has started! Play the serenade of\0destruction!\0" },
+    { 0, 0, "Destroy! Destroy everything!\0Destruction is the beginning of\0creation!\0" },
 };
 
 ccEvMsgData pcMsg25_06[1] = {
@@ -3992,23 +4249,25 @@ ccEvMsgData pcMsg25_06[1] = {
 };
 
 ccEvMsgData pcMsg25_16[1] = {
-    { 0, 0, "This chaos is just what I have\0been waiting for.\0I'll take the initiative!\0" },
+    { 0, 0, "Ha ha ha ha! This chaos is the\0prelude to the revolution! Take up\0arms! Listen to my voice!\0" },
 };
 
-ccEvMsgData pcMsg25_26[1] = {
-    { 0, 0, "This chaos is just what I have\0been waiting for.\0I'll take the initiative!\0" },
+ccEvMsgData pcMsg25_26[2] = {
+    { 1, 0, "Man is a sinful being! The gods\0are returning everything to zero0to create a new utopia!\0\0" },
+    { 0, 0, "That is not bad!\0\0\0" },
 };
 
 ccEvMsgData pcMsg25_07[1] = {
     { 0, 0, "Dreams dashed...\0Hopes and ambition lost...\0No... I will recreate the chaos!!!\0" },
 };
 
-ccEvMsgData pcMsg25_17[1] = {
-    { 0, 0, "Dreams dashed...\0Hopes and ambition lost...\0No... I will recreate the chaos!!!\0" },
+ccEvMsgData pcMsg25_17[2] = {
+    { 1, 0, "People call me a rebel, and that\0may be true to those who are in\0the luke warm water of peace.\0" },
+    { 0, 0, "However! No. No matter what I say,\0it will only sound as a yelping of\0the loser. I will leave now.\0" },
 };
 
 ccEvMsgData pcMsg25_27[1] = {
-    { 0, 0, "Dreams dashed...\0Hopes and ambition lost...\0No... I will recreate the chaos!!!\0" },
+    { 0, 0, "This world is a transient dream.\0However, time will pass, and\0history will be repeated!\0" },
 };
 
 ccEvMsgData* pcMsg25[48] = {
@@ -4116,36 +4375,41 @@ ccEvMsgData pcMsg26_04[1] = {
     { 0, 0, "Seems like \x83\xA9 server isn't normal.\0Well it just shows how strong I\0am.\0" },
 };
 
-ccEvMsgData pcMsg26_14[1] = {
-    { 0, 0, "Seems like \x83\xA9 server isn't normal.\0Well it just shows how strong I\0am.\0" },
+ccEvMsgData pcMsg26_14[2] = {
+    { 1, 0, "I've been using WING these days to\0buy me items. It's not that bad.\0\0" },
+    { 0, 0, "I just say something nice and\0he's happy. He's like a dog.\0\0" },
 };
 
-ccEvMsgData pcMsg26_24[1] = {
-    { 0, 0, "Seems like \x83\xA9 server isn't normal.\0Well it just shows how strong I\0am.\0" },
+ccEvMsgData pcMsg26_24[2] = {
+    { 1, 0, "Balmung acts all cool now, but the\0character he has is a special one\0that he got in an event.\0" },
+    { 0, 0, "His old body was so lame! You'd\0laugh if you saw it now.\0\0" },
 };
 
 ccEvMsgData pcMsg26_05[1] = {
     { 0, 0, "You wouldn't believe the monster\0I met the other day!\0Where did it come from?!\0" },
 };
 
-ccEvMsgData pcMsg26_15[1] = {
-    { 0, 0, "You wouldn't believe the monster\0I met the other day!\0Where did it come from?!\0" },
+ccEvMsgData pcMsg26_15[2] = {
+    { 1, 0, "WING is such an idiot! It takes\0him 15 minutes just to bring me a\0Healing Potion!\0" },
+    { 0, 0, "I almost died because of him! He\0came at the last minute, so I used\0him as bait to run.\0" },
 };
 
-ccEvMsgData pcMsg26_25[1] = {
-    { 0, 0, "You wouldn't believe the monster\0I met the other day!\0Where did it come from?!\0" },
+ccEvMsgData pcMsg26_25[2] = {
+    { 1, 0, "It's getting freaky here with\0weird monsters and the servers\0crashing.\0" },
+    { 0, 0, "But depending on how you look at\0it, it's getting interesting!\0\0" },
 };
 
 ccEvMsgData pcMsg26_06[1] = {
     { 0, 0, "Death and destruction!\0And I will be the only one alive!\0Yes! Only me... hahahaha...\0" },
 };
 
-ccEvMsgData pcMsg26_16[1] = {
-    { 0, 0, "Death and destruction!\0And I will be the only one alive!\0Yes! Only me... hahahaha...\0" },
+ccEvMsgData pcMsg26_16[2] = {
+    { 1, 0, "You, dog! Bow down to me!\0\0\0" },
+    { 0, 0, "Chaos and destruction surrounds\0me! This ecstasy is unbelievable!\0\0" },
 };
 
 ccEvMsgData pcMsg26_26[1] = {
-    { 0, 0, "Death and destruction!\0And I will be the only one alive!\0Yes! Only me... hahahaha...\0" },
+    { 0, 0, "Sorry, but I don't have time to\0speak with a dog! Get out of my\0sight!\0" },
 };
 
 ccEvMsgData pcMsg26_07[1] = {
@@ -4153,11 +4417,12 @@ ccEvMsgData pcMsg26_07[1] = {
 };
 
 ccEvMsgData pcMsg26_17[1] = {
-    { 0, 0, "It's not fun any more...\0It's back to the way it used\0to be...\0" },
+    { 0, 0, "This is boring! It's back to the\0normal daily routine! Maybe I'll\0go make fun of WING.\0" },
 };
 
-ccEvMsgData pcMsg26_27[1] = {
-    { 0, 0, "It's not fun any more...\0It's back to the way it used\0to be...\0" },
+ccEvMsgData pcMsg26_27[2] = {
+    { 1, 0, "What? Do you want something from\0me? I'm bored right now, so I'll\0listen.\0" },
+    { 0, 0, "But if it's boring, it's going to\0cost you 50K! If it's good, 3K!\0\0" },
 };
 
 ccEvMsgData* pcMsg26[48] = {
@@ -4265,23 +4530,24 @@ ccEvMsgData pcMsg27_04[1] = {
 };
 
 ccEvMsgData pcMsg27_14[1] = {
-    { 0, 0, "There's more adventure now that \x83\xA9\0has opened, thanks.\0\0" },
+    { 0, 0, "CC Corp has always been a company\0that brings users first, so I'm\0all for CC Corp!\0" },
 };
 
 ccEvMsgData pcMsg27_24[1] = {
-    { 0, 0, "There's more adventure now that \x83\xA9\0has opened, thanks.\0\0" },
+    { 0, 0, "I think I should stop using\0certain words. I sound like an\0idiot.\0" },
 };
 
 ccEvMsgData pcMsg27_05[1] = {
-    { 0, 0, "There are a lot of server\0problems, but I know it will\0get fixed, thanks.\0" },
+    { 0, 0, "There are a lot of server\0problems, but I know they will\0get fixed, thanks.\0" },
 };
 
 ccEvMsgData pcMsg27_15[1] = {
-    { 0, 0, "There are a lot of server\0problems, but I know it will\0get fixed, thanks.\0" },
+    { 0, 0, "I was really into the game that CC\0Corp put out where you catch cats.\0\0" },
 };
 
-ccEvMsgData pcMsg27_25[1] = {
-    { 0, 0, "There's a lot of server\0problems, but I know it will\0get fixed, thanks.\0" },
+ccEvMsgData pcMsg27_25[2] = {
+    { 1, 0, "It's really hard to stop a habit.\0\0\0" },
+    { 0, 0, "There, I'm doing it again. Damn\0it!\0\0" },
 };
 
 ccEvMsgData pcMsg27_06[1] = {
@@ -4289,23 +4555,24 @@ ccEvMsgData pcMsg27_06[1] = {
 };
 
 ccEvMsgData pcMsg27_16[1] = {
-    { 0, 0, "Hackers... I'm worried... thanks.\0\0\0" },
+    { 0, 0, "Where do hackers get their ability?\0I don't think they teach you how\0to do that in school.\0" },
 };
 
 ccEvMsgData pcMsg27_26[1] = {
-    { 0, 0, "Hackers... I'm worried... thanks.\0\0\0" },
+    { 0, 0, "My last name is not Watanabe or\0Okada or Jokura.\0\0" },
 };
 
 ccEvMsgData pcMsg27_07[1] = {
     { 0, 0, "It's back to normal, but I feel\0there's something different,\0thanks.\0" },
 };
 
-ccEvMsgData pcMsg27_17[1] = {
-    { 0, 0, "It's back to normal, but I feel\0there's something different,\0thanks.\0" },
+ccEvMsgData pcMsg27_17[2] = {
+    { 1, 0, "Going for a run in the morning is\0agreat way to start the day!\0\0" },
+    { 0, 0, "The other day I ran into the girl\0that I have a crush on!\0\0" },
 };
 
 ccEvMsgData pcMsg27_27[1] = {
-    { 0, 0, "It's back to normal, but I feel\0there's something different,\0thanks.\0" },
+    { 0, 0, "I just got a new video card! The\0graphics are great!\0\0" },
 };
 
 ccEvMsgData* pcMsg27[48] = {
@@ -4412,16 +4679,31 @@ ccEvMsgData pcMsg28_23[2] = {
     { 0, 0, "This is too intense!\0What is the world coming to?!\0But this is why we conduct research.\0" },
 };
 
-ccEvMsgData pcMsg28_04[1] = {
-    { 0, 0, "I've never even gone into \x83\xA9 area\0yet. The enemies sounds stronger\0over there.\0" },
+ccEvMsgData pcMsg28_28[1] = {
+    { 0, 0, "I've haven't even gone into the\0\x83\xA9 areas yet. The enemies sounds\0stronger over there.\0" },
 };
 
-ccEvMsgData pcMsg28_14[1] = {
-    { 0, 0, "I've never even gone into \x83\xA9 area\0yet. The enemies sounds stronger\0over there.\0" },
+ccEvMsgData pcMsg28_29[2] = {
+    { 0x1, 0, "I guess a lot of people are\0playing in \x83\xA9 Server now.\0\0" },
+    { 0, 0, "That's pretty funny. Oh, I just\0had this image of mass migration\0like the Ten Commandments.\0" },
 };
 
-ccEvMsgData pcMsg28_24[1] = {
-    { 0, 0, "I've never even gone into \x83\xA9 area\0yet. The enemies sounds stronger\0over there.\0" },
+ccEvMsgData pcMsg28_30[1] = {
+    { 0, 0, "I've heard that your grades go\0down when you play a game, but\0that's a total lie!\0" },
+};
+
+ccEvMsgData pcMsg28_31[1] = {
+    { 0, 0, "I haven't even gone into the\0\x83\xA9 areas yet. The enemies sound\0stronger over there.\0" },
+};
+
+ccEvMsgData pcMsg28_32[2] = {
+    { 0x1, 0, "I met a new monster the other day,\0but I got killed before I had time\0to observe it or experiment.\0" },
+    { 0, 0, "Very aggressive. But I'm sure if I\0approach it with love, it'll open\0up to me.\0" },
+};
+
+ccEvMsgData pcMsg28_33[2] = {
+    { 0x1, 0, "Small creatures never show their\0weakness, because it would mean\0death.\0" },
+    { 0, 0, "Noise and server crashes. \"The\0World\" is very honest. I hope it\0gets fixed soon.\0" },
 };
 
 ccEvMsgData pcMsg28_06[1] = {
@@ -4429,23 +4711,25 @@ ccEvMsgData pcMsg28_06[1] = {
 };
 
 ccEvMsgData pcMsg28_16[1] = {
-    { 0, 0, "Just a virus from a hacker has\0this much effect on the game?\0\0" },
+    { 0, 0, "I major in biology, so if it was a\0real virus, I have some knowledge,\0but not the digital ones.\0" },
 };
 
 ccEvMsgData pcMsg28_26[1] = {
-    { 0, 0, "Just a virus from a hacker has\0this much effect on the game?\0\0" },
+    { 0, 0, "I heard from Henako that the\0hackers who are distributing the\0virus is also into soccer.\0" },
 };
 
 ccEvMsgData pcMsg28_07[1] = {
     { 0, 0, "I wonder...\0What was going on...\0\0" },
 };
 
-ccEvMsgData pcMsg28_17[1] = {
-    { 0, 0, "I wonder...\0What was going on...\0\0" },
+ccEvMsgData pcMsg28_17[2] = {
+    { 1, 0, "Have you heard of internet\0transvestites? I met one such\0person the other day.\0" },
+    { 0, 0, "I wonder if the frustrations in\0real life is the cause of it. This\0would be an interesting research.\0" },
 };
 
-ccEvMsgData pcMsg28_27[1] = {
-    { 0, 0, "I wonder...\0What was going on...\0\0" },
+ccEvMsgData pcMsg28_27[2] = {
+    { 1, 0, "I had Henako read my fortune, and\0she said that I will get married!\0\0" },
+    { 0, 0, "I don't believe in unscientific\0matters such as fortunes, but I do\0hope it comes true.\0" },
 };
 
 ccEvMsgData* pcMsg28[48] = {
@@ -4461,12 +4745,12 @@ ccEvMsgData* pcMsg28[48] = {
     pcMsg28_03,
     pcMsg28_13,
     pcMsg28_23,
-    pcMsg28_04,
-    pcMsg28_14,
-    pcMsg28_24,
-    pcMsg28_04,
-    pcMsg28_14,
-    pcMsg28_24,
+    pcMsg28_28,
+    pcMsg28_29,
+    pcMsg28_30,
+    pcMsg28_31,
+    pcMsg28_32,
+    pcMsg28_33,
     pcMsg28_06,
     pcMsg28_16,
     pcMsg28_26,
@@ -4517,11 +4801,11 @@ ccEvMsgData pcMsg29_01[1] = {
 };
 
 ccEvMsgData pcMsg29_11[1] = {
-    { 0, 0, "When I told Yuckey that I liked\0curry, she just said, \"Oh\".\0What does that mean?\0" },
+    { 0, 0, "When I told Yuckey that I liked\0curry, she just said, \"Oh.\"\0What does that mean?\0" },
 };
 
 ccEvMsgData pcMsg29_21[1] = {
-    { 0, 0, "When I told Yuckey that I liked\0bread, she just said, \"Oh\".\0What does that mean?\0" },
+    { 0, 0, "When I told Yuckey that I liked\0bread, she just said, \"Oh.\"\0What does that mean?\0" },
 };
 
 ccEvMsgData pcMsg29_02[1] = {
@@ -4553,24 +4837,25 @@ ccEvMsgData pcMsg29_04[1] = {
     { 0, 0, "Since they reopened the \x83\xA9 server,\0we might get more players.\0\0" },
 };
 
-ccEvMsgData pcMsg29_14[1] = {
-    { 0, 0, "Since they reopened the \x83\xA9 server,\0we might get more players.\0\0" },
+ccEvMsgData pcMsg29_14[2] = {
+    { 1, 0, "\x83\xA9 Server's town is always at\0night. I hate the dark.\0\0" },
+    { 0, 0, "I turn back immediately when I'm\0in a field at night time.\0\0" },
 };
 
 ccEvMsgData pcMsg29_24[1] = {
-    { 0, 0, "Since they reopened the \x83\xA9 server,\0we might get more players.\0\0" },
+    { 0, 0, "I got into an car accident and my\0insurance had just expired. What\0should I do?\0" },
 };
 
 ccEvMsgData pcMsg29_05[1] = {
-    { 0, 0, "The rare item I got went bye bye\0when the server crashed :-(\0\0" },
+    { 0, 0, "The rare item I got went bye-bye\0when the server crashed :-(\0\0" },
 };
 
 ccEvMsgData pcMsg29_15[1] = {
-    { 0, 0, "The rare item I got went bye bye\0when the server crashed :-(\0\0" },
+    { 0, 0, "Isn't it a bad sign that the\0servers keep crashing?\0\0" },
 };
 
 ccEvMsgData pcMsg29_25[1] = {
-    { 0, 0, "The rare item I got went bye bye\0when the server crashed :-(\0\0" },
+    { 0, 0, "I was able to settle on the\0accident I had the other day. I'm\0so relieved.\0" },
 };
 
 ccEvMsgData pcMsg29_06[1] = {
@@ -4578,23 +4863,25 @@ ccEvMsgData pcMsg29_06[1] = {
 };
 
 ccEvMsgData pcMsg29_16[1] = {
-    { 0, 0, "Maybe it's not a good idea to\0be playing right now...\0\0" },
+    { 0, 0, "This world is pretty broken up,\0but my machine is in bad shape as\0well. The HD is making noises.\0" },
 };
 
 ccEvMsgData pcMsg29_26[1] = {
-    { 0, 0, "Maybe it's not a good idea to\0be playing right now...\0\0" },
+    { 0, 0, "I was trashing unwanted items, and\0trashed 84 Healing Waters by\0mistake.\0" },
 };
 
 ccEvMsgData pcMsg29_07[1] = {
     { 0, 0, "All right.\0I'm gonna release everything I\0stored up till now and have fun!\0" },
 };
 
-ccEvMsgData pcMsg29_17[1] = {
-    { 0, 0, "All right.\0I'm gonna release everything I\0stored up till now and have fun!\0" },
+ccEvMsgData pcMsg29_17[2] = {
+    { 1, 0, "My HD is making weird sounds that\0sound like a song.\0\0" },
+    { 0, 0, "Do you think there's something in\0there? I'm too afraid to open it\0up.\0" },
 };
 
-ccEvMsgData pcMsg29_27[1] = {
-    { 0, 0, "All right.\0I'm gonna release everything I\0stored up till now and have fun!\0" },
+ccEvMsgData pcMsg29_27[2] = {
+    { 1, 0, "I threw an item that my friend gave\0me into the Spring by mistake.\0\0" },
+    { 0, 0, "It turned into a lame item. I\0don't know what to say to him.\0\0" },
 };
 
 ccEvMsgData* pcMsg29[48] = {
@@ -4686,7 +4973,7 @@ ccEvMsgData pcMsg30_22[2] = {
 };
 
 ccEvMsgData pcMsg30_03[1] = {
-    { 0, 0, "They say the good items are\0by the Zeit Statue...\0...I knew that.\0" },
+    { 0, 0, "They say the good items are\0by the statue...\0...I knew that.\0" },
 };
 
 ccEvMsgData pcMsg30_13[1] = {
@@ -4703,11 +4990,12 @@ ccEvMsgData pcMsg30_04[1] = {
 };
 
 ccEvMsgData pcMsg30_14[1] = {
-    { 0, 0, "They say there are better items\0in the un-opened servers...\0...I knew that.\0" },
+    { 0, 0, "Teria and Alicia are so cute! They\0are both my type!\0\0" },
 };
 
-ccEvMsgData pcMsg30_24[1] = {
-    { 0, 0, "They say there are better items\0in the un-opened servers...\0...I knew that.\0" },
+ccEvMsgData pcMsg30_24[2] = {
+    { 1, 0, "I'm writing a fanfic, but I can't\0come up with any good story lines.\0\0" },
+    { 0, 0, "The deadline is close. Do you\0have any interesting ideas?\0\0" },
 };
 
 ccEvMsgData pcMsg30_05[1] = {
@@ -4715,35 +5003,40 @@ ccEvMsgData pcMsg30_05[1] = {
 };
 
 ccEvMsgData pcMsg30_15[1] = {
-    { 0, 0, "They say there are items you \0can only get by trading...\0...I knew that.\0" },
+    { 0, 0, "Oboro is acting weird lately. I\0wonder if he's got someone he's\0interested in?\0" },
 };
 
-ccEvMsgData pcMsg30_25[1] = {
-    { 0, 0, "They say there are items you \0can only get by trading...\0...I knew that.\0" },
+ccEvMsgData pcMsg30_25[2] = {
+    { 1, 0, "Damn, I'm out of time. But Oboro\0hasn't sent anything either.\0\0" },
+    { 0, 0, "I'll wait for him, but this always\0happens when I try to put together\0a fanfic.\0" },
 };
 
 ccEvMsgData pcMsg30_06[1] = {
     { 0, 0, "They say there are skills only\0from event related items...\0...I knew that.\0" },
 };
 
-ccEvMsgData pcMsg30_16[1] = {
-    { 0, 0, "They say there are skills only\0from event related items...\0...I knew that.\0" },
+ccEvMsgData pcMsg30_16[2] = {
+    { 1, 0, "There's some guy hanging around my\0Alicia these days.\0\0" },
+    { 0, 0, "I think I saw him somewhere...\0\0\0" },
 };
 
-ccEvMsgData pcMsg30_26[1] = {
-    { 0, 0, "They say there are skills only\0from event related items...\0...I knew that.\0" },
+ccEvMsgData pcMsg30_26[2] = {
+    { 1, 0, "Damn it. I've lost my space. Where\0am I going to put it up?\0\0" },
+    { 0, 0, "Oh well, I'll just go put it up at\0the... (message deleted)\0\0" },
 };
 
 ccEvMsgData pcMsg30_07[1] = {
     { 0, 0, "...You know...\0\"The World\" is okay, but I like\0the cat chasing game too...\0" },
 };
 
-ccEvMsgData pcMsg30_17[1] = {
-    { 0, 0, "...You know...\0\"The World\" is okay, but I like\0the cat chasing game too...\0" },
+ccEvMsgData pcMsg30_17[2] = {
+    { 1, 0, "The guy that's been haging around\0Alicia was Oboro. He needs to work\0if he's got time to stalk!\0" },
+    { 0, 0, "I hope no on is bothering Teria.\0Maybe I'll go check. Hey, I'm not\0a stalker!\0" },
 };
 
-ccEvMsgData pcMsg30_27[1] = {
-    { 0, 0, "...You know...\0\"The World\" is okay, but I like\0the cat chasing game too...\0" },
+ccEvMsgData pcMsg30_27[2] = {
+    { 1, 0, "Oboro didn't send it after all, so\0I put it up already. He needs to\0stop chasing Alicia.\0" },
+    { 0, 0, "Well, I'm not done yet either, but\0oh well. Wait a minute, who's site\0is this?\0" },
 };
 
 ccEvMsgData* pcMsg30[45] = {
@@ -4852,23 +5145,26 @@ ccEvMsgData pcMsg31_04[1] = {
 };
 
 ccEvMsgData pcMsg31_14[1] = {
-    { 0, 0, "\x83\xA9 server opened so I'm going to\0play like there's no tomorrow.\0\0" },
+    { 0, 0, "Lady Alicia...\0\0\0" },
 };
 
-ccEvMsgData pcMsg31_24[1] = {
-    { 0, 0, "\x83\xA9 server opened so I'm going to\0play like there's no tomorrow.\0\0" },
+ccEvMsgData pcMsg31_24[2] = {
+    { 1, 0, "I totally forgot about the\0fanfic Mutsuki asked me about!\0\0" },
+    { 0, 0, "Oh well. It's not the first time!\0You have to think positive!\0\0" },
 };
 
 ccEvMsgData pcMsg31_05[1] = {
     { 0, 0, "There seems to be quite a lot\0of server problems lately...\0\0" },
 };
 
-ccEvMsgData pcMsg31_15[1] = {
-    { 0, 0, "There seems to be quite a lot\0of server problems lately...\0\0" },
+ccEvMsgData pcMsg31_15[2] = {
+    { 1, 0, "I don't have the courage to ask her\0out, so I'm just going to watch her\0from a distance!\0" },
+    { 0, 0, "If I use that ninja move she won't\0know, but... Oh, don't mind me.\0\0" },
 };
 
-ccEvMsgData pcMsg31_25[1] = {
-    { 0, 0, "There seems to be quite a lot\0of server problems lately...\0\0" },
+ccEvMsgData pcMsg31_25[2] = {
+    { 1, 0, "The deadline for Mutsuki's fanfic\0has completely passed by. That's\0not good.\0" },
+    { 0, 0, "I should just write something... but\0what should I write...\0\0" },
 };
 
 ccEvMsgData pcMsg31_06[1] = {
@@ -4876,23 +5172,25 @@ ccEvMsgData pcMsg31_06[1] = {
 };
 
 ccEvMsgData pcMsg31_16[1] = {
-    { 0, 0, "These hackers are quite an\0inconvenience...\0\0" },
+    { 0, 0, "It's my daily routine to watch\0Alicia from the shadows. My ninja\0powers conceal me!\0" },
 };
 
-ccEvMsgData pcMsg31_26[1] = {
-    { 0, 0, "These hackers are quite an\0inconvenience...\0\0" },
+ccEvMsgData pcMsg31_26[2] = {
+    { 1, 0, "I was asked to write a fanfic for\0Mutsuki, but it's too personal!\0\0" },
+    { 0, 0, "It's a love romance between me and\0Lady Alicia, but I think it's too\0risque to show it to other people.\0" },
 };
 
 ccEvMsgData pcMsg31_07[1] = {
     { 0, 0, "I'm going to play with renewed\0spirits!!\0\0" },
 };
 
-ccEvMsgData pcMsg31_17[1] = {
-    { 0, 0, "I'm going to play with renewed\0spirits!!\0\0" },
+ccEvMsgData pcMsg31_17[2] = {
+    { 1, 0, "Mutsuki found out that I've been\0watching Alicia, and he told her!\0\0" },
+    { 0, 0, "But Alicia just laughed and forgave\0me. Lady Alicia is my shining\0star!\0" },
 };
 
 ccEvMsgData pcMsg31_27[1] = {
-    { 0, 0, "I'm going to play with renewed\0spirits!!\0\0" },
+    { 0, 0, "Well, I'm going to dinner and\0think about writing later.\0\0" },
 };
 
 ccEvMsgData* pcMsg31[48] = {
@@ -5000,48 +5298,56 @@ ccEvMsgData pcMsg32_04[1] = {
     { 0, 0, "\x83\xA9 server is finally open!\0Even if I don't have to go,\0it's exciting!\0" },
 };
 
-ccEvMsgData pcMsg32_14[1] = {
-    { 0, 0, "\x83\xA9 server is finally open!\0Even if I don't have to go,\0it's exciting!\0" },
+ccEvMsgData pcMsg32_14[2] = {
+    { 1, 0, "Do you know what a figure is? It's\0basically a doll, but it's very\0detailed!\0" },
+    { 0, 0, "Especially the female ones. I\0think its sexual harrasment.\0\0" },
 };
 
-ccEvMsgData pcMsg32_24[1] = {
-    { 0, 0, "\x83\xA9 server is finally open!\0Even if I don't have to go,\0it's exciting!\0" },
+ccEvMsgData pcMsg32_24[2] = {
+    { 1, 0, "Carmina Gadelica reminds me of the\0set of \"Heaven's Gate\" that's on\0TV right now.\0" },
+    { 0, 0, "Where the main character first\0appears in... What? You haven't\0seen it?!\0" },
 };
 
 ccEvMsgData pcMsg32_05[1] = {
     { 0, 0, "After all that work leveling up,\0it's all wasted because of server\0problems!! I'm pissed off!!\0" },
 };
 
-ccEvMsgData pcMsg32_15[1] = {
-    { 0, 0, "After all that work leveling up,\0it's all wasted because of server\0problems!! I'm pissed off!!\0" },
+ccEvMsgData pcMsg32_15[2] = {
+    { 1, 0, "I just finished my work, so I can\0play for a while.\0\0" },
+    { 0, 0, "I don't know when it's going to\0crash, so I have to save often.\0\0" },
 };
 
-ccEvMsgData pcMsg32_25[1] = {
-    { 0, 0, "After all that work leveling up,\0it's all wasted because of server\0problems!! I'm pissed off!!\0" },
+ccEvMsgData pcMsg32_25[2] = {
+    { 1, 0, "Celebrities gets lots of mails,\0but some of them are really\0creepy.\0" },
+    { 0, 0, "There was a long strand of hair\0the other day! That was really\0scary!\0" },
 };
 
 ccEvMsgData pcMsg32_06[1] = {
     { 0, 0, "Those hackers should stop causing\0problems and play with me!\0\0" },
 };
 
-ccEvMsgData pcMsg32_16[1] = {
-    { 0, 0, "Those hackers should stop causing\0problems and play with me!\0\0" },
+ccEvMsgData pcMsg32_16[2] = {
+    { 1, 0, "You know the group that Yuka is\0in?\0\0" },
+    { 0, 0, "I heard that their manager likes\0really young girls! Oh, this is a\0secret, so don't tell anyone!\0" },
 };
 
-ccEvMsgData pcMsg32_26[1] = {
-    { 0, 0, "Those hackers should stop causing\0problems and play with me!\0\0" },
+ccEvMsgData pcMsg32_26[2] = {
+    { 1, 0, "I've been in the recording studio\0all day, so... I mean watching a\0band record, yeah!\0" },
+    { 0, 0, "Anyway, you are going to buy\0Yuka's solo album, right?\0\0" },
 };
 
 ccEvMsgData pcMsg32_07[1] = {
     { 0, 0, "Now this is it!\0It's showtime!\0\0" },
 };
 
-ccEvMsgData pcMsg32_17[1] = {
-    { 0, 0, "Now this is it!\0It's showtime!\0\0" },
+ccEvMsgData pcMsg32_17[2] = {
+    { 1, 0, "They just added a new girl to the\0group again! Yuka is much cuter!\0\0" },
+    { 0, 0, "Right?\0\0\0" },
 };
 
-ccEvMsgData pcMsg32_27[1] = {
-    { 0, 0, "Now this is it!\0It's showtime!\0\0" },
+ccEvMsgData pcMsg32_27[2] = {
+    { 1, 0, "Hey, I haven't told anyone, but\0you know, right Yuka?\0\0" },
+    { 0, 0, "I'm... uh... nevermind. A girl\0needs some secrets. :)\0\0" },
 };
 
 ccEvMsgData* pcMsg32[48] = {
@@ -5150,48 +5456,54 @@ ccEvMsgData pcMsg33_04[1] = {
     { 0, 0, "Hah!\0I've expanded the patrol now that\0\x83\xA9 server is open.\0" },
 };
 
+ccEvMsgData pcMsg33_28[2] = {
+    { 0x1, 0, "Hah! Carmina Gadelica is a city at\0night, so I must be more careful!\0\0" },
+    { 0, 0, "Kids shouldn't play at night! And\0no drinks for adults either!\0\0" },
+};
+
+ccEvMsgData pcMsg33_29[2] = {
+    { 0x1, 0, "Hah! I'm looking for individual in\0a sexual harrassment case!\0\0" },
+    { 0, 0, "The individual keeps talking about\0priestesses! If you find him, tell\0me!\0" },
+};
+
 ccEvMsgData pcMsg33_14[1] = {
-    { 0, 0, "Hah!\0I've expanded the patrol now that\0\x83\xA9 server is open.\0" },
+    { 0, 0, "Hah!\0Are all the server problems a\0warning?\0" },
+};
+
+ccEvMsgData pcMsg33_30[2] = {
+    { 0x1, 0, "Hah! I would love to arrest the\0one responsible for the server\0problems, but...\0" },
+    { 0, 0, "I was unable to gain anything\0after three days of questionings.\0It is very dissapointing.\0" },
+};
+
+ccEvMsgData pcMsg33_31[2] = {
+    { 0x1, 0, "Hah! I caught the individual that\0has been harassing others, and\0cancelled his account!\0" },
+    { 0, 0, "Sexual harassment is a serious\0crime! You should be careful too\0\0" },
 };
 
 ccEvMsgData pcMsg33_24[1] = {
-    { 0, 0, "Hah!\0I've expanded the patrol now that\0\x83\xA9 server is open.\0" },
-};
-
-ccEvMsgData pcMsg33_05[1] = {
-    { 0, 0, "Hah!\0Are all the server problems a\0warning?\0" },
-};
-
-ccEvMsgData pcMsg33_15[1] = {
-    { 0, 0, "Hah!\0Are all the server problems a\0warning?\0" },
-};
-
-ccEvMsgData pcMsg33_25[1] = {
-    { 0, 0, "Hah!\0Are all the server problems a\0warning?\0" },
-};
-
-ccEvMsgData pcMsg33_06[1] = {
     { 0, 0, "Hah!\0I can't believe hackers were\0behind this!\0" },
 };
 
-ccEvMsgData pcMsg33_16[1] = {
-    { 0, 0, "Hah!\0I can't believe hackers were\0behind this!\0" },
+ccEvMsgData pcMsg33_32[1] = {
+    { 0, 0, "Back in the day... hah! I was just\0remembering the old days when I\0was on patrol!\0" },
 };
 
-ccEvMsgData pcMsg33_26[1] = {
-    { 0, 0, "Hah!\0I can't believe hackers were\0behind this!\0" },
+ccEvMsgData pcMsg33_33[1] = {
+    { 0, 0, "Hah! Yasu needs to get his act\0together! He has a family!\0\0" },
 };
 
 ccEvMsgData pcMsg33_07[1] = {
     { 0, 0, "Hah! Strange!\0The same old town appears to be\0different for some reason.\0" },
 };
 
-ccEvMsgData pcMsg33_17[1] = {
-    { 0, 0, "Hah! Strange!\0The same old town appears to be\0different for some reason.\0" },
+ccEvMsgData pcMsg33_17[2] = {
+    { 1, 0, "Hah! How's that! I've got belts in\0karate, jyudou, and kenpo.\0\0" },
+    { 0, 0, "I'm a fighter!\0\0\0" },
 };
 
-ccEvMsgData pcMsg33_27[1] = {
-    { 0, 0, "Hah! Strange!\0The same old town appears to be\0different for some reason.\0" },
+ccEvMsgData pcMsg33_27[2] = {
+    { 1, 0, "Hah! It's rather boring when\0nothing happens.\0\0" },
+    { 0, 0, "You, do something. Then I can\0arrest you.\0\0" },
 };
 
 ccEvMsgData* pcMsg33[48] = {
@@ -5208,14 +5520,14 @@ ccEvMsgData* pcMsg33[48] = {
     pcMsg33_13,
     pcMsg33_23,
     pcMsg33_04,
+    pcMsg33_28,
+    pcMsg33_29,
     pcMsg33_14,
+    pcMsg33_30,
+    pcMsg33_31,
     pcMsg33_24,
-    pcMsg33_05,
-    pcMsg33_15,
-    pcMsg33_25,
-    pcMsg33_06,
-    pcMsg33_16,
-    pcMsg33_26,
+    pcMsg33_32,
+    pcMsg33_33,
     pcMsg33_07,
     pcMsg33_17,
     pcMsg33_27,
@@ -5251,7 +5563,7 @@ ccEvMsgData pcMsg34_00[1] = {
 
 ccEvMsgData pcMsg34_10[2] = {
     { 0x1, 0, "Hey, if I keep talking to you, my\0fans are gonna get rowdy, see.\0The rule is: 3 minutes per person.\0" },
-    { 0, 0, "I'll make sure you'll have some\0time to talk to me in the future.\0Make an appt. with my secretary.\0" },
+    { 0, 0, "I'm sure I'll have some free time\0in the future. Make an appt. with\0my secretary.\0" },
 };
 
 ccEvMsgData pcMsg34_20[1] = {
@@ -5287,7 +5599,7 @@ ccEvMsgData pcMsg34_03[1] = {
 };
 
 ccEvMsgData pcMsg34_13[1] = {
-    { 0, 0, "Last week, there was an event called,\0\"Surround Alue\". I'm so popular, see?\0\0" },
+    { 0, 0, "Last week, there was an event called,\0\"Surround Alue.\" I'm so popular, see?\0\0" },
 };
 
 ccEvMsgData pcMsg34_23[1] = {
@@ -5298,12 +5610,14 @@ ccEvMsgData pcMsg34_04[1] = {
     { 0, 0, "Yo, \x83\xA9 server is open!\0I'm gonna explore all day long!\0\0" },
 };
 
-ccEvMsgData pcMsg34_14[1] = {
-    { 0, 0, "Yo, \x83\xA9 server is open!\0I'm gonna explore all day long!\0\0" },
+ccEvMsgData pcMsg34_14[2] = {
+    { 1, 0, "Alue is popular, so he doesn't\0have to do anything since his fans\0will bring money and items.\0" },
+    { 0, 0, "But I only talk, so my level is\0still very low.\0\0" },
 };
 
-ccEvMsgData pcMsg34_24[1] = {
-    { 0, 0, "Yo, \x83\xA9 server is open!\0I'm gonna explore all day long!\0\0" },
+ccEvMsgData pcMsg34_24[2] = {
+    { 1, 0, "I'm sure some fans are trying to\0listen in on the conversation.\0\0" },
+    { 0, 0, "Say anything negative and they'll\0come hunt you down in real life,\0so watch what you say.\0" },
 };
 
 ccEvMsgData pcMsg34_05[1] = {
@@ -5311,11 +5625,11 @@ ccEvMsgData pcMsg34_05[1] = {
 };
 
 ccEvMsgData pcMsg34_15[1] = {
-    { 0, 0, "Yo, there's too many server\0problems.\0Think I'm gonna stay low...\0" },
+    { 0, 0, "Everyone wants to come with me, so\0it's not really fun going anywhere.\0\0" },
 };
 
 ccEvMsgData pcMsg34_25[1] = {
-    { 0, 0, "Yo, there's too many server\0problems.\0Think I'm gonna stay low...\0" },
+    { 0, 0, "There's some fanfics of me out\0there. They're good, except for\0the slashers. Don't like those.\0" },
 };
 
 ccEvMsgData pcMsg34_06[1] = {
@@ -5323,23 +5637,26 @@ ccEvMsgData pcMsg34_06[1] = {
 };
 
 ccEvMsgData pcMsg34_16[1] = {
-    { 0, 0, "Yo, I just hate hackers!!\0\0\0" },
+    { 0, 0, "The hackers are jealous of me, so\0that's why they're doing this!\0\0" },
 };
 
-ccEvMsgData pcMsg34_26[1] = {
-    { 0, 0, "Yo, I just hate hackers!!\0\0\0" },
+ccEvMsgData pcMsg34_26[2] = {
+    { 1, 0, "Game 2 asked me to write a column\0for them. Being popular is okay I\0guess.\0" },
+    { 0, 0, "But Alue is the one that's popular\0and not the real me. Isn't that\0depressing?\0" },
 };
 
 ccEvMsgData pcMsg34_07[1] = {
     { 0, 0, "Yo, I get excited when I come\0to \"The World!\"\0\0" },
 };
 
-ccEvMsgData pcMsg34_17[1] = {
-    { 0, 0, "Yo, I get excited when I come\0to \"The World!\"\0\0" },
+ccEvMsgData pcMsg34_17[2] = {
+    { 1, 0, "I had a concert at Carmina\0Gadelica the other day.\0\0" },
+    { 0, 0, "Ever since, my fans stopped\0gathering. I wonder why?\0\0" },
 };
 
-ccEvMsgData pcMsg34_27[1] = {
-    { 0, 0, "Yo, I get excited when I come\0to \"The World!\"\0\0" },
+ccEvMsgData pcMsg34_27[2] = {
+    { 1, 0, "I'm starting to act like Alue in\0real life.\0\0" },
+    { 0, 0, "It's so embarassing. I don't think\0I can go back to that store again.\0\0" },
 };
 
 ccEvMsgData* pcMsg34[48] = {
@@ -5448,48 +5765,56 @@ ccEvMsgData pcMsg35_04[1] = {
     { 0, 0, "Bravo! Bravissimo!\0\x83\xA9 server is open for business!\0My passion is burning new!\0" },
 };
 
-ccEvMsgData pcMsg35_14[1] = {
-    { 0, 0, "Bravo! Bravissimo!\0\x83\xA9 server is open for business!\0My passion is burning new!\0" },
+ccEvMsgData pcMsg35_14[2] = {
+    { 1, 0, "Oh yeah! How's my lambada? Oh...\0it's a game, so you can't see it.\0\0" },
+    { 0, 0, "I'm moving my hips since \x83\xA9 is\0open, amigo! It's tres bien!\0\0" },
 };
 
-ccEvMsgData pcMsg35_24[1] = {
-    { 0, 0, "Bravo! Bravissimo!\0\x83\xA9 server is open for business!\0My passion is burning new!\0" },
+ccEvMsgData pcMsg35_24[2] = {
+    { 1, 0, "I had an epiphany! Sushi needs\0doubles and triples like ice cream,\0non?\0" },
+    { 0, 0, "Avocado and eel on top of tuna!\0Very good!\0\0" },
 };
 
 ccEvMsgData pcMsg35_05[1] = {
     { 0, 0, "Lately, I am worried.\0I wonder if we can return to the\0good old days of \"The World\"...\0" },
 };
 
+ccEvMsgData pcMsg35_28[2] = {
+    { 0x1, 0, "I was lambadaing and Cossak Leader\0told me to stop. Very sad.\0\0" },
+    { 0, 0, "He also asked me if I had visa! Do\0you need visa in a game?\0\0" },
+};
+
+ccEvMsgData pcMsg35_29[2] = {
+    { 0x1, 0, "Mama mia! I put sushi in pasta!\0It was tres bien, amigo!\0\0" },
+    { 0, 0, "Cultural diversity! You should try\0it, friend!\0\0" },
+};
+
 ccEvMsgData pcMsg35_15[1] = {
     { 0, 0, "Lately, I am worried.\0I wonder if we can return to the\0good old days of \"The World\"...\0" },
 };
 
-ccEvMsgData pcMsg35_25[1] = {
-    { 0, 0, "Lately, I am worried.\0I wonder if we can return to the\0good old days of \"The World\"...\0" },
+ccEvMsgData pcMsg35_30[2] = {
+    { 0x1, 0, "Me, I'm getting good at slangs!\0Listen, listen!\0\0" },
+    { 0, 0, "You talkin' to me? Yeah you. You\0talkin' to me?\0\0" },
 };
 
-ccEvMsgData pcMsg35_06[1] = {
-    { 0, 0, "Lately, I am worried.\0I wonder if we can return to the\0good old days of \"The World\"...\0" },
-};
-
-ccEvMsgData pcMsg35_16[1] = {
-    { 0, 0, "Lately, I am worried.\0I wonder if we can return to the\0good old days of \"The World\"...\0" },
-};
-
-ccEvMsgData pcMsg35_26[1] = {
-    { 0, 0, "Lately, I am worried.\0I wonder if we can return to the\0good old days of \"The World\"...\0" },
+ccEvMsgData pcMsg35_31[2] = {
+    { 0x1, 0, "Japanese really like tuna ne! Eat\0tuna with a heart of a koi!\0\0" },
+    { 0, 0, "Which do you want to eat, tuna or\0koi? Japanese, very fish!\0\0" },
 };
 
 ccEvMsgData pcMsg35_07[1] = {
     { 0, 0, "Grazie to you!\0Grazie to ALL of you!\0\0" },
 };
 
-ccEvMsgData pcMsg35_17[1] = {
-    { 0, 0, "Grazie to you!\0Grazie to ALL of you!\0\0" },
+ccEvMsgData pcMsg35_17[2] = {
+    { 1, 0, "Person called Alue was singing in\0Carmina Gadelica!\0\0" },
+    { 0, 0, "He was bad. Very bad.\0\0\0" },
 };
 
-ccEvMsgData pcMsg35_27[1] = {
-    { 0, 0, "Grazie to you!\0Grazie to ALL of you!\0\0" },
+ccEvMsgData pcMsg35_27[2] = {
+    { 1, 0, "Me country, Italy is great! Eat\0tomato, throw tomato, and dances\0with tomato!\0" },
+    { 0, 0, "Yeah right! So, how was that?\0\0\0" },
 };
 
 ccEvMsgData* pcMsg35[48] = {
@@ -5509,11 +5834,11 @@ ccEvMsgData* pcMsg35[48] = {
     pcMsg35_14,
     pcMsg35_24,
     pcMsg35_05,
+    pcMsg35_28,
+    pcMsg35_29,
     pcMsg35_15,
-    pcMsg35_25,
-    pcMsg35_06,
-    pcMsg35_16,
-    pcMsg35_26,
+    pcMsg35_30,
+    pcMsg35_31,
     pcMsg35_07,
     pcMsg35_17,
     pcMsg35_27,
@@ -5822,7 +6147,7 @@ ccEvMsgData* spcMsg9[16] = {
 
 ccEvMsgData spcMsg10_01[2] = {
     { 0x100, 0, "Yes, what is it?\0\0\0" },
-    { 0, 0, "I wonder if Mia is having fun?\0\0\0" },
+    { 0, 0, "Aromatic Grass... have you found any?\0\0\0" },
 };
 
 ccEvMsgData* spcMsg10[16] = {
@@ -6012,7 +6337,79 @@ ccEvMsgData* spcMsg17[16] = {
     spcMsg17_01,
 };
 
-ccEvMsgData** spcMsgTbl[18] = {
+ccEvMsgData spcMsg18_01[2] = {
+    { 0x100, 0, "What do you want?\0\0\0" },
+    { 0, 0, "There's nothing to talk about...\0\0\0" },
+};
+
+ccEvMsgData* spcMsg18[16] = {
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+    spcMsg18_01,
+};
+
+ccEvMsgData spcMsg19_01[2] = {
+    { 0x100, 0, "What is it?\0\0\0" },
+    { 0, 0, "There is a path in the direction\0you desire - I'm sure.\0\0" },
+};
+
+ccEvMsgData* spcMsg19[16] = {
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+    spcMsg19_01,
+};
+
+ccEvMsgData spcMsg20_01[2] = {
+    { 0x100, 0, "You'll gain from me.\0\0\0" },
+    { 0, 0, "Let's go to the dungeon~\0\0\0" },
+};
+
+ccEvMsgData* spcMsg20[16] = {
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+    spcMsg20_01,
+};
+
+ccEvMsgData** spcMsgTbl[21] = {
     0,
     spcMsg1,
     spcMsg2,
@@ -6031,11 +6428,14 @@ ccEvMsgData** spcMsgTbl[18] = {
     spcMsg15,
     spcMsg16,
     spcMsg17,
+    spcMsg18,
+    spcMsg19,
+    spcMsg20,
 };
 
 ccEvMsgData spcMsgPartyIn10_1 = { 0x100, 0, "Right, let's go.\0\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_2 = { 0x100, 0, "Yo!\0Hang on, I'll be right there!\0\0" };
+ccEvMsgData spcMsgPartyIn10_2 = { 0x100, 0, "OK!\0\0\0" };
 
 ccEvMsgData spcMsgPartyIn10_3 = { 0x100, 0, "Oh all right... \0Keep your pants on!\0\0" };
 
@@ -6043,7 +6443,7 @@ ccEvMsgData spcMsgPartyIn10_4 = { 0x100, 0, "Oh, it's you.\0Wait just a minute.\
 
 ccEvMsgData spcMsgPartyIn10_5 = { 0x100, 0, "You want to play with me, huh?\0Great! I'll be right there!\0\0" };
 
-ccEvMsgData spcMsgPartyIn10_6 = { 0x100, 0, "Leave it to me.\0\0\0" };
+ccEvMsgData spcMsgPartyIn10_6 = { 0x100, 0, "I'll handle it!\0\0\0" };
 
 ccEvMsgData spcMsgPartyIn10_7 = { 0x100, 0, "...I'm coming.\0\0\0" };
 
@@ -6067,7 +6467,13 @@ ccEvMsgData spcMsgPartyIn10_16 = { 0x100, 0, "All righty, I'm coming!\0\0\0" };
 
 ccEvMsgData spcMsgPartyIn10_17 = { 0x100, 0, "Let's have some fun.\0\0\0" };
 
-ccEvMsgData* spcMsgPartyIn10[18] = {
+ccEvMsgData spcMsgPartyIn10_18 = { 0x100, 0, "...Yeah, I can go today... I\0think...\0\0" };
+
+ccEvMsgData spcMsgPartyIn10_19 = { 0x100, 0, "Let's see... is there something\0I may help you with...?\0\0" };
+
+ccEvMsgData spcMsgPartyIn10_20 = { 0x100, 0, "Hey! I'll be right there. Let's\0play.\0\0" };
+
+ccEvMsgData* spcMsgPartyIn10[21] = {
     0,
     &spcMsgPartyIn10_1,
     &spcMsgPartyIn10_2,
@@ -6086,11 +6492,14 @@ ccEvMsgData* spcMsgPartyIn10[18] = {
     &spcMsgPartyIn10_15,
     &spcMsgPartyIn10_16,
     &spcMsgPartyIn10_17,
+    &spcMsgPartyIn10_18,
+    &spcMsgPartyIn10_19,
+    &spcMsgPartyIn10_20,
 };
 
 ccEvMsgData spcMsgPartyIn11_1 = { 0x100, 0, "Light, rhet Z goh.\0\0\0" };
 
-ccEvMsgData* spcMsgPartyIn11[18] = {
+ccEvMsgData* spcMsgPartyIn11[21] = {
     0,
     &spcMsgPartyIn11_1,
     &spcMsgPartyIn10_2,
@@ -6109,6 +6518,9 @@ ccEvMsgData* spcMsgPartyIn11[18] = {
     &spcMsgPartyIn10_15,
     &spcMsgPartyIn10_16,
     &spcMsgPartyIn10_17,
+    &spcMsgPartyIn10_18,
+    &spcMsgPartyIn10_19,
+    &spcMsgPartyIn10_20,
 };
 
 ccEvMsgData spcMsgPartyIn20_1 = { 0x100, 0, "Oh?\0Changed your mind?\0\0" };
@@ -6145,7 +6557,13 @@ ccEvMsgData spcMsgPartyIn20_16 = { 0x100, 0, "Hm? Another adventure?\0Oh good. I
 
 ccEvMsgData spcMsgPartyIn20_17 = { 0x100, 0, "Oh?\0You still need me?\0\0" };
 
-ccEvMsgData* spcMsgPartyIn20[18] = {
+ccEvMsgData spcMsgPartyIn20_18 = { 0x100, 0, "You're a pest.\0\0\0" };
+
+ccEvMsgData spcMsgPartyIn20_19 = { 0x100, 0, "So we are going? Understood.\0\0\0" };
+
+ccEvMsgData spcMsgPartyIn20_20 = { 0x100, 0, "You ain't gonna live long if\0you're indecisive.\0\0" };
+
+ccEvMsgData* spcMsgPartyIn20[21] = {
     0,
     &spcMsgPartyIn20_1,
     &spcMsgPartyIn20_2,
@@ -6164,11 +6582,14 @@ ccEvMsgData* spcMsgPartyIn20[18] = {
     &spcMsgPartyIn20_15,
     &spcMsgPartyIn20_16,
     &spcMsgPartyIn20_17,
+    &spcMsgPartyIn20_18,
+    &spcMsgPartyIn20_19,
+    &spcMsgPartyIn20_20,
 };
 
-ccEvMsgData spcMsgPartyIn21_1 = { 0x100, 0, "O?\0Chain ged Ure maind?\0" "0" };
+ccEvMsgData spcMsgPartyIn21_1 = { 0x100, 0, "O?\0Chain ged Ure maind?\0" };
 
-ccEvMsgData* spcMsgPartyIn21[18] = {
+ccEvMsgData* spcMsgPartyIn21[21] = {
     0,
     &spcMsgPartyIn21_1,
     &spcMsgPartyIn20_2,
@@ -6187,6 +6608,9 @@ ccEvMsgData* spcMsgPartyIn21[18] = {
     &spcMsgPartyIn20_15,
     &spcMsgPartyIn20_16,
     &spcMsgPartyIn20_17,
+    &spcMsgPartyIn20_18,
+    &spcMsgPartyIn20_19,
+    &spcMsgPartyIn20_20,
 };
 
 ccEvMsgData spcMsgPartyOut10_1 = { 0x100, 0, "Today's been fun.\0Until next time... perhaps.\0\0" };
@@ -6223,7 +6647,13 @@ ccEvMsgData spcMsgPartyOut10_16 = { 0x100, 0, "Bye now. :)\0Today was lots of fu
 
 ccEvMsgData spcMsgPartyOut10_17 = { 0x100, 0, "Well, see you soon.\0\0\0" };
 
-ccEvMsgData* spcMsgPartyOut10[18] = {
+ccEvMsgData spcMsgPartyOut10_18 = { 0x100, 0, "Can I go now?\0\0\0" };
+
+ccEvMsgData spcMsgPartyOut10_19 = { 0x100, 0, "It was a very fulfilling journey.\0Let's meet again.\0\0" };
+
+ccEvMsgData spcMsgPartyOut10_20 = { 0x100, 0, "Wait for the next call. OK,\0bye-bye.\0\0" };
+
+ccEvMsgData* spcMsgPartyOut10[21] = {
     0,
     &spcMsgPartyOut10_1,
     &spcMsgPartyOut10_2,
@@ -6242,11 +6672,14 @@ ccEvMsgData* spcMsgPartyOut10[18] = {
     &spcMsgPartyOut10_15,
     &spcMsgPartyOut10_16,
     &spcMsgPartyOut10_17,
+    &spcMsgPartyOut10_18,
+    &spcMsgPartyOut10_19,
+    &spcMsgPartyOut10_20,
 };
 
 ccEvMsgData spcMsgPartyOut11_1 = { 0x100, 0, "2 dates bee nn phun.\0An till next thyme... perhaps.\0\0" };
 
-ccEvMsgData* spcMsgPartyOut11[18] = {
+ccEvMsgData* spcMsgPartyOut11[21] = {
     0,
     &spcMsgPartyOut11_1,
     &spcMsgPartyOut10_2,
@@ -6265,6 +6698,9 @@ ccEvMsgData* spcMsgPartyOut11[18] = {
     &spcMsgPartyOut10_15,
     &spcMsgPartyOut10_16,
     &spcMsgPartyOut10_17,
+    &spcMsgPartyOut10_18,
+    &spcMsgPartyOut10_19,
+    &spcMsgPartyOut10_20,
 };
 
 ccEvMsgData spcMsgPresent10_1[5] = {
@@ -6403,7 +6839,31 @@ ccEvMsgData spcMsgPresent10_17[5] = {
     { 0x100, 0, "Are you expecting something in\0return for this precious item?\0I wonder...\0" },
 };
 
-ccEvMsgData* spcMsgPresent10[18] = {
+ccEvMsgData spcMsgPresent10_18[5] = {
+    { 0x100, 0, "I don't want it.\0\0\0" },
+    { 0x100, 0, "It doesn't matter...\0\0\0" },
+    { 0x100, 0, "Hmm... thanks.\0\0\0" },
+    { 0x100, 0, "Can I... really use this...?\0\0\0" },
+    { 0x100, 0, "Um... I am grateful for you.\0\0\0" },
+};
+
+ccEvMsgData spcMsgPresent10_19[5] = {
+    { 0x100, 0, "Do not worry about me.\0\0\0" },
+    { 0x100, 0, "I understand. I will use it.\0\0\0" },
+    { 0x100, 0, "Thank you very much. I will\0cherish it.\0\0" },
+    { 0x100, 0, "A magnificent item like this... I\0will not forget this day.\0\0" },
+    { 0x100, 0, "I'm sorry... I don't know how to\0convey my feelings of gratitude.\0\0" },
+};
+
+ccEvMsgData spcMsgPresent10_20[5] = {
+    { 0x100, 0, "Cheap.\0\0\0" },
+    { 0x100, 0, "OK, I'll use it.\0\0\0" },
+    { 0x100, 0, "That's pretty good.\0\0\0" },
+    { 0x100, 0, "I don't hate that.\0\0\0" },
+    { 0x100, 0, "Wow! ...You're really generous.\0\0\0" },
+};
+
+ccEvMsgData* spcMsgPresent10[21] = {
     0,
     spcMsgPresent10_1,
     spcMsgPresent10_2,
@@ -6422,6 +6882,9 @@ ccEvMsgData* spcMsgPresent10[18] = {
     spcMsgPresent10_15,
     spcMsgPresent10_16,
     spcMsgPresent10_17,
+    spcMsgPresent10_18,
+    spcMsgPresent10_19,
+    spcMsgPresent10_20,
 };
 
 ccEvMsgData spcMsgPresent11_1[5] = {
@@ -6432,7 +6895,7 @@ ccEvMsgData spcMsgPresent11_1[5] = {
     { 0x100, 0, "Tank U...\0Eye field thor tzoff em bra sedd\0tank ink u like this.\0" },
 };
 
-ccEvMsgData* spcMsgPresent11[18] = {
+ccEvMsgData* spcMsgPresent11[21] = {
     0,
     spcMsgPresent11_1,
     spcMsgPresent10_2,
@@ -6451,6 +6914,9 @@ ccEvMsgData* spcMsgPresent11[18] = {
     spcMsgPresent10_15,
     spcMsgPresent10_16,
     spcMsgPresent10_17,
+    spcMsgPresent10_18,
+    spcMsgPresent10_19,
+    spcMsgPresent10_20,
 };
 
 ccEvMsgData inuMsg0[8] = {
@@ -6495,11 +6961,11 @@ ccEvMsgData inuMsg3[7] = {
 };
 
 ccEvMsgData chibiMsg[35] = {
-    { 0x100, 0, "Daddy! I'm hungry oink!\0\0\0" },
+    { 0x100, 0, "Daddy! I'm hungry, oink!\0\0\0" },
     { 0, 0, "I'm so hungry I'll eat anything!\0\0\0" },
-    { 0, 0, "I'm hungry oink!\0Gimme something to eat, oink!\0\0" },
+    { 0, 0, "I'm hungry, oink!\0Gimme something to eat, oink!\0\0" },
     { 0x1, 0, "I wanna eat something minty,\0oink!\0\0" },
-    { 0, 0, "They grow by a really hot\0square face oink!\0\0" },
+    { 0, 0, "They grow by a really hot\0square face, oink!\0\0" },
     { 0x1, 0, "I wanna eat something\0raw and spicy, oink!\0\0" },
     { 0, 0, "They grow by a really old weird\0weapon, oink!\0\0" },
     { 0x1, 0, "I wanna eat something juicy, oink!\0\0\0" },
@@ -6540,7 +7006,7 @@ ccEvMsgData chibiMsgB[35] = {
     { 0, 0, "They grow near a very hot\0square face, oink!\0\0" },
     { 0x1, 0, "I wanna eat Twilight Onions, oink!\0\0\0" },
     { 0, 0, "They grow near a very old,\0strange weapon, oink!\0\0" },
-    { 0x1, 0, "I wanna eat Snaky Cactus,\0oink!\0\0" },
+    { 0x1, 0, "I wanna eat Snakey Cactus,\0oink!\0\0" },
     { 0, 0, "They grow near some ribs that\0were once an ocean, oink!\0\0" },
     { 0x1, 0, "I wanna eat Oh No Melon, oink!\0\0\0" },
     { 0, 0, "They grow near barnacles, oink!\0\0\0" },
@@ -6577,10 +7043,10 @@ ccEvMsgData pgEvoMsg[2] = {
 
 ccEvMsgData kusoKizokuMsg[16] = {
     { 0x100, 0, "Oh, mon ami?\0Do you need me?\0\0" },
-    { 0x1, 0, "Oh, mon ami! Thank you!\0I've become a fine gentleman,\0because of you.\0" },
+    { 0x1, 0, "Oh, mon ami! Thank you!\0I've become a fine gentleman\0because of you.\0" },
     { 0x1, 0, "To thank you for all your loving\0care, I want you to have this,\0mon ami!\0" },
     { 0x1, 0, "Use this in the field to call\0me, mon ami!\0\0" },
-    { 0, 0, "I'll repay my debt to you,\0mon ami!\0\0" },
+    { 0, 0, "I will repay my debt to you,\0mon ami!\0\0" },
     { 0x1, 0, "Although I am now a gentleman...\0There is no need for two Noble\0Grunties in this town.\0" },
     { 0, 0, "Adieu!\0Thank you, mon ami!\0\0" },
     { 0x1, 0, "Oh, mon ami!\0Would you like to trade for my\0treasure?\0" },
@@ -6590,8 +7056,8 @@ ccEvMsgData kusoKizokuMsg[16] = {
     { 0, 0, "...I was thinking of Felzen...\0Anyway, who are you?\0\0" },
     { 0x1, 0, "Compared to Marie Antionette,\0you're nothing. You'll be serving\0her for all eternity.\0" },
     { 0, 0, "And me as well! AHAHAHAHAHA!\0\0\0" },
-    { 0x1, 0, "Oh, mon ami! Thank you so much!\0Because of you, I've become a\0fine gentleman.\0" },
-    { 0, 0, "I must repay my debt to you,\0mon ami!\0\0" },
+    { 0x1, 0, "Oh, mon ami! Thank you! I've\0become a fine gentleman because\0of you!\0" },
+    { 0, 0, "I will repay my debt to you,\0mon ami!\0\0" },
 };
 
 ccEvMsgData kusoIronMsg[13] = {
@@ -6618,13 +7084,13 @@ ccEvMsgData poisonGusoMsg[15] = {
     { 0, 0, "I must repay my debt to you,\0ribbit!\0\0" },
     { 0, 0, "Although I've become an adult,\0there is no need for two Poison\0Grunties in this town, ribbit!\0" },
     { 0, 0, "Goodbye, ribbit!\0Thank you, ribbit!\0\0" },
-    { 0, 0, "Master?\0You're extra red today,ribbit!\0Shall we trade, ribbit?\0" },
+    { 0, 0, "Master?\0You're extra red today, ribbit!\0Shall we trade, ribbit?\0" },
     { 0x1, 0, "I'm all alone, ribbit...\0No one will be my friend,\0ribbit.\0" },
     { 0, 0, "How am I different from\0everyone else, ribbit?\0\0" },
     { 0x1, 0, "In spite of myself, I can see\0many many things, ribbit!\0\0" },
     { 0, 0, "I'm always watching you, \0master, ribbit!\0\0" },
     { 0, 0, "I want you to speak to me\0more, ribbit... Master,\0do you dislike me, ribbit?\0" },
-    { 0x1, 0, "Ohh, master! Thank you, ribbit!\0Thanks to you, I'm now an\0adult, ribbit!\0" },
+    { 0x1, 0, "Ohh, master! Thank you, ribbit!\0Thanks to you, I've become an\0adult, ribbit!\0" },
     { 0, 0, "I must repay my debt to you,\0ribbit!\0\0" },
 };
 
@@ -6634,10 +7100,10 @@ ccEvMsgData kusoBoneMsg[17] = {
     { 0x1, 0, "To thank you for raising me,\0I give you this, rattle!\0\0" },
     { 0x1, 0, "Use that in the field to call\0me, rattle!\0\0" },
     { 0, 0, "I must repay my debt to you,\0rattle!\0\0" },
-    { 0x1, 0, "Although I'm grown up now, rattle.\0There's no need for two Boney\0Grunties in this town, rattle.\0" },
+    { 0x1, 0, "Although I'm grown up now, rattle.\0There's no need for two Bony\0Grunties in this town, rattle.\0" },
     { 0, 0, "Goodbye, rattle.\0Thank you, rattle.\0\0" },
     { 0, 0, "I'll trade you a rich and smooth\0item for a thick yummy one,\0rattle!\0" },
-    { 0, 0, "My bony body is filled with\0dreams, rattle!\0Rattle?\0" },
+    { 0, 0, "My bony body is filled with\0dreams, rattle!\0\0" },
     { 0, 0, "Even if only my bones remain,\0they will come true, rattle!\0rattle?\0" },
     { 0, 0, "No matter what, I'll always have\0my bones, rattle!\0\0" },
     { 0, 0, "Master! Thank you, rattle!\0Thanks to you, I've grown up,\0rattle!\0" },
@@ -6651,7 +7117,7 @@ ccEvMsgData kusoBoneMsg[17] = {
 ccEvMsgData suneGusoMsg[18] = {
     { 0x100, 0, "Chief?\0What is it, hisss!\0\0" },
     { 0x1, 0, "Chief! Thank you, hisss!\0Thanks to you, I'm full grown,\0hisss!\0" },
-    { 0, 0, "To thank you for raising me,\0I give you this, hisss!\0\0" },
+    { 1, 0, "To thank you for raising me,\0I give you this, hisss!\0\0" },
     { 0, 0, "Use that in the field to call\0me, hisss!\0\0" },
     { 0, 0, "I do very good work for you,\0hisss!\0\0" },
     { 0x1, 0, "Although I'm fully grown, there\0isn't a need for two Snakey\0Grunties in this town, hisss!\0" },
@@ -6662,7 +7128,7 @@ ccEvMsgData suneGusoMsg[18] = {
     { 0x1, 0, "Hisss...\0\0\0" },
     { 0, 0, "Too noisy, hisss?\0This is the only way that\0I talk, hisss!\0" },
     { 0x1, 0, "Chief!! Thank you, hisss!\0Thanks to you, I'm full grown,\0hisss!\0" },
-    { 0, 0, "I do good work for you, hisss!\0\0\0" },
+    { 0, 0, "I do very good work for you,\0hisss!\0\0" },
     { 0, 0, "Would you like to trade,\0hisss?\0\0" },
     { 0, 0, "Is that okay, hisss?\0OK hisss!\0\0" },
     { 0, 0, "Want to trade again, hisss?\0\0\0" },
@@ -6756,6 +7222,545 @@ ccEvMsgData kusoWoodMsg[22] = {
     { 0, 0, "Next time, then!!\0\0\0" },
 };
 
-ccEvMsgData kiteSelfTalk[1] = {
+ccEvMsgData kiteSelfTalk[2] = {
     { 0x100, "#0", "(No sense being here...)\0\0\0" },
+    { 0x100, "#0", "(I have a bad feeling... Let's\0not do it for now.)\0\0" },
+};
+
+ccEvMsgData bearMsg_00[1] = {
+    { 0x100, 0, "Hmm? Do you want something from\0this old guy?\0\0" },
+};
+
+ccEvMsgData bearMsg_01[1] = {
+    { 0, 0, "Oh sorry. It's the ramblings of\0an old guy. Just ignore it. Well,\0later.\0" },
+};
+
+ccEvMsgData bearMsg_02[1] = {
+    { 0, 0, "\0\0\0" },
+};
+
+ccEvMsgData bearMsg_03[2] = {
+    { 0x1, 0, "Now that we can't PK, this world\0has gotten much more peaceful...\0\0" },
+    { 0, 0, "You could PK before... It was\0worst when the Crimson Knights\0disbanded...\0" },
+};
+
+ccEvMsgData bearMsg_04[2] = {
+    { 0x1, 0, "If you're stuck, I'll help you.\0No... I guess this old guy is the\0one that's stuck...\0" },
+    { 0, 0, "Sorry, it's about the real world.\0My deadline is close... hmmm...\0\0" },
+};
+
+ccEvMsgData bearMsg_05[2] = {
+    { 0x1, 0, "I wonder what Tsukasa is doing\0now...?\0\0" },
+    { 0, 0, "Oh... it's a player that I know.\0There was a lot of things that\0happened...\0" },
+};
+
+ccEvMsgData bearMsg_06[2] = {
+    { 0x1, 0, "Since you're here, why don't you\0trade with me?\0\0" },
+    { 0, 0, "I've been here a while, so I've\0got some good stuff.\0\0" },
+};
+
+ccEvMsgData bearMsg_07[2] = {
+    { 0x1, 0, "In this world I am not a geeky\0business man... but a swordsman.\0\0" },
+    { 0, 0, "Well, it might just be an escape\0from reality, but that is why I\0like this world.\0" },
+};
+
+ccEvMsgData bearMsg_08[2] = {
+    { 0x1, 0, "I think about what happened...\0We may have been swallowed in some\0huge wave...\0" },
+    { 0, 0, "Oh, it's just the old guy talking\0to himself. Don't mind me.\0\0" },
+};
+
+ccEvMsgData* bearMsg[48] = {
+    bearMsg_00,
+    bearMsg_01,
+    bearMsg_02,
+    bearMsg_00,
+    bearMsg_01,
+    bearMsg_02,
+    bearMsg_00,
+    bearMsg_01,
+    bearMsg_02,
+    bearMsg_00,
+    bearMsg_01,
+    bearMsg_02,
+    bearMsg_00,
+    bearMsg_01,
+    bearMsg_02,
+    bearMsg_00,
+    bearMsg_01,
+    bearMsg_02,
+    bearMsg_03,
+    bearMsg_04,
+    bearMsg_05,
+    bearMsg_06,
+    bearMsg_07,
+    bearMsg_08,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+    bearMsg_00,
+};
+
+ccEvMsgData mimiruMsg_00[1] = {
+    { 0x100, 0, "Hi! It's Mimiru!\0\0\0" },
+};
+
+ccEvMsgData mimiruMsg_01[2] = {
+    { 0x1, 0, "Oh, sorry. I got a mail so I'll\0talk to you later!\0\0" },
+    { 0, 0, "What...? We're changing the\0meeting place again?!\0\0" },
+};
+
+ccEvMsgData mimiruMsg_02[1] = {
+    { 0, 0, "\0\0\0" },
+};
+
+ccEvMsgData mimiruMsg_03[1] = {
+    { 0, 0, "Your friend looks like me. Maybe I\0should have chosen vivid colors\0when I created this character...\0" },
+};
+
+ccEvMsgData mimiruMsg_04[2] = {
+    { 0x1, 0, "Yeah. A-20 just keeps going with\0that insane plan of hers. Why\0doesn't she think about me?!\0" },
+    { 0, 0, "Don't you agree?\0\0\0" },
+};
+
+ccEvMsgData mimiruMsg_05[2] = {
+    { 0x1, 0, "I guess it's not all right since\0the town is totally messed up...\0Oh, but is this...\0" },
+    { 0, 0, "...caused by...? Oh, sorry. Don't\0mind me.\0\0" },
+};
+
+ccEvMsgData mimiruMsg_06[1] = {
+    { 0, 0, "I heard rumors that a monster\0shaped like a barbell was around...\0It can't be... right...?\0" },
+};
+
+ccEvMsgData mimiruMsg_07[1] = {
+    { 0, 0, "I've been playing this game for a\0while. I know I don't look it. I\0was just waiting around...\0" },
+};
+
+ccEvMsgData mimiruMsg_08[1] = {
+    { 0, 0, "If you keep playing games you may\0not be able to log out!\0\0" },
+};
+
+ccEvMsgData* mimiruMsg[48] = {
+    mimiruMsg_00,
+    mimiruMsg_01,
+    mimiruMsg_02,
+    mimiruMsg_00,
+    mimiruMsg_01,
+    mimiruMsg_02,
+    mimiruMsg_00,
+    mimiruMsg_01,
+    mimiruMsg_02,
+    mimiruMsg_00,
+    mimiruMsg_01,
+    mimiruMsg_02,
+    mimiruMsg_00,
+    mimiruMsg_01,
+    mimiruMsg_02,
+    mimiruMsg_00,
+    mimiruMsg_01,
+    mimiruMsg_02,
+    mimiruMsg_03,
+    mimiruMsg_04,
+    mimiruMsg_05,
+    mimiruMsg_06,
+    mimiruMsg_07,
+    mimiruMsg_08,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+    mimiruMsg_00,
+};
+
+ccEvMsgData crimMsg_00[1] = {
+    { 0x100, 0, "What's up! I'm Crim, the Red\0Thunder. Did you want something?\0\0" },
+};
+
+ccEvMsgData crimMsg_01[1] = {
+    { 0, 0, "OK! Well, are we done? I'm kinda\0busy these days...\0\0" },
+};
+
+ccEvMsgData crimMsg_02[1] = {
+    { 0, 0, "\0\0\0" },
+};
+
+ccEvMsgData crimMsg_03[1] = {
+    { 0, 0, "I hate what you call fads. You\0got a hot soul?\0\0" },
+};
+
+ccEvMsgData crimMsg_04[2] = {
+    { 0x1, 0, "People live with numerous anxiety\0problems... but did you know that\0the answer lies in the heart?\0" },
+    { 0, 0, "Listen to yourself... listen to\0your heart and soul and find the\0answer there!\0" },
+};
+
+ccEvMsgData crimMsg_05[2] = {
+    { 0x1, 0, "\"Nashan. If you desire to know the\0truth then you must know that you\0also need the courage to accept it.\"\0" },
+    { 0, 0, "...It's like my own personal spell.\0I can see something great in\0your eyes!\0" },
+};
+
+ccEvMsgData crimMsg_06[1] = {
+    { 0, 0, "Do you know Rocker Grunty? He's\0got a hot soul just like me!\0\0" },
+};
+
+ccEvMsgData crimMsg_07[2] = {
+    { 0x1, 0, "I guess you guys are the ones\0that we handed off to...\0\0" },
+    { 0, 0, "I guess it's all over... Now we\0can enjoy this game as is!\0\0" },
+};
+
+ccEvMsgData crimMsg_08[1] = {
+    { 0, 0, "\"The World\" is a game! If it's\0a game, you gotta enjoy it!\0\0" },
+};
+
+ccEvMsgData* crimMsg[48] = {
+    crimMsg_00,
+    crimMsg_01,
+    crimMsg_02,
+    crimMsg_00,
+    crimMsg_01,
+    crimMsg_02,
+    crimMsg_00,
+    crimMsg_01,
+    crimMsg_02,
+    crimMsg_00,
+    crimMsg_01,
+    crimMsg_02,
+    crimMsg_00,
+    crimMsg_01,
+    crimMsg_02,
+    crimMsg_00,
+    crimMsg_01,
+    crimMsg_02,
+    crimMsg_03,
+    crimMsg_04,
+    crimMsg_05,
+    crimMsg_06,
+    crimMsg_07,
+    crimMsg_08,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+    crimMsg_00,
+};
+
+ccEvMsgData a20Msg_00[1] = {
+    { 0x100, 0, "Heh heh...\0\0\0" },
+};
+
+ccEvMsgData a20Msg_01[1] = {
+    { 0, 0, "Well I hve to meet someone so I'm\0going. Hopefully I won't die this\0time...\0" },
+};
+
+ccEvMsgData a20Msg_02[1] = {
+    { 0, 0, "\0\0\0" },
+};
+
+ccEvMsgData a20Msg_03[2] = {
+    { 0x1, 0, "I keep running away so my level\0doesn't increase...\0\0" },
+    { 0, 0, "But I've been to all the places\0with lower levels, so it's boring.\0\0" },
+};
+
+ccEvMsgData a20Msg_04[1] = {
+    { 0, 0, "I'm looking for people to go with\0me, but when they find out where\0I want to go, they won't come.\0" },
+};
+
+ccEvMsgData a20Msg_05[1] = {
+    { 0, 0, "A-3 is still looking for the\0Golden Grunty. Probably upset\0that I got one...\0" },
+};
+
+ccEvMsgData a20Msg_06[1] = {
+    { 0, 0, "I think I got taller, but maybe\0it's my imagination.\0\0" },
+};
+
+ccEvMsgData a20Msg_07[1] = {
+    { 0, 0, "Do you want to trade with me?\0Oh, but I won't trade the Golden\0Grunty!\0" },
+};
+
+ccEvMsgData a20Msg_08[1] = {
+    { 0, 0, "The people in the class started\0to play with me, although my\0level hasn't changed >_<\0" },
+};
+
+ccEvMsgData* a20Msg[48] = {
+    a20Msg_00,
+    a20Msg_01,
+    a20Msg_02,
+    a20Msg_00,
+    a20Msg_01,
+    a20Msg_02,
+    a20Msg_00,
+    a20Msg_01,
+    a20Msg_02,
+    a20Msg_00,
+    a20Msg_01,
+    a20Msg_02,
+    a20Msg_00,
+    a20Msg_01,
+    a20Msg_02,
+    a20Msg_00,
+    a20Msg_01,
+    a20Msg_02,
+    a20Msg_03,
+    a20Msg_04,
+    a20Msg_05,
+    a20Msg_06,
+    a20Msg_07,
+    a20Msg_08,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+    a20Msg_00,
+};
+
+ccEvMsgData kazMsg_00[1] = {
+    { 0x100, 0, "Oh, you're sis's friend... um...\0uh... hello.\0\0" },
+};
+
+ccEvMsgData kazMsg_01[1] = {
+    { 0, 0, "Oh, don't tell sis about what I\0said! She is impossible when she\0gets pissed off~! :)\0" },
+};
+
+ccEvMsgData kazMsg_02[1] = {
+    { 0, 0, "\0\0\0" },
+};
+
+ccEvMsgData kazMsg_03[2] = {
+    { 0x1, 0, "Sis took away my terminal, so I'm\0accessing from the internet cafe\0now...\0" },
+    { 0, 0, "She gets furious and says, \"Look\0what happened last time!\" ...But\0it's OK for her to play...\0" },
+};
+
+ccEvMsgData kazMsg_04[2] = {
+    { 0x1, 0, "All sis talks about these days is\0you. Like you guys went to blah\0blah blah and stuff...\0" },
+    { 0, 0, "............\0............\0Look after sis for me... :)\0" },
+};
+
+ccEvMsgData kazMsg_05[2] = {
+    { 0x1, 0, "But how can you stand sis...?\0\0\0" },
+    { 0, 0, "If she wasn't my sister, I\0wouldn't even bother dealing with\0her... :)\0" },
+};
+
+ccEvMsgData* kazMsg[48] = {
+    kazMsg_00,
+    kazMsg_01,
+    kazMsg_02,
+    kazMsg_00,
+    kazMsg_01,
+    kazMsg_02,
+    kazMsg_00,
+    kazMsg_01,
+    kazMsg_02,
+    kazMsg_00,
+    kazMsg_01,
+    kazMsg_02,
+    kazMsg_00,
+    kazMsg_01,
+    kazMsg_02,
+    kazMsg_00,
+    kazMsg_01,
+    kazMsg_02,
+    kazMsg_00,
+    kazMsg_01,
+    kazMsg_02,
+    kazMsg_03,
+    kazMsg_04,
+    kazMsg_05,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+    kazMsg_00,
+};
+
+ccEvMsgData siegMsg_00[1] = {
+    { 0x100, 0, "Oh it's you. Thanks a lot!\0\0\0" },
+};
+
+ccEvMsgData siegMsg_01[1] = {
+    { 0, 0, "I'm sure Balmung is leveling up\0as we speak! Can I go now...?\0\0" },
+};
+
+ccEvMsgData siegMsg_02[1] = {
+    { 0, 0, "\0\0\0" },
+};
+
+ccEvMsgData siegMsg_03[2] = {
+    { 0x1, 0, "Balmung got stronger while I was\0asleep...\0\0" },
+    { 0, 0, "But I'm sure I'll catch up! It\0sucks if the sword is better than\0you! :^)\0" },
+};
+
+ccEvMsgData siegMsg_04[2] = {
+    { 0x1, 0, "I guess I should apologize to\0Mai... She had a violin competition\0and she couldn't practice for it.\0" },
+    { 0, 0, "But I'm sure she's fine! After\0she's done with it, we're going\0to play the game together!\0" },
+};
+
+ccEvMsgData siegMsg_05[2] = {
+    { 0x1, 0, "I told Edajima I'll introduce my\0my girlfriend so I better see him\0the next time I login with Mai...\0" },
+    { 0, 0, "Acutally, he helped me on stuff\0before I asked her out...\0\0" },
+};
+
+ccEvMsgData* siegMsg[48] = {
+    siegMsg_00,
+    siegMsg_01,
+    siegMsg_02,
+    siegMsg_00,
+    siegMsg_01,
+    siegMsg_02,
+    siegMsg_00,
+    siegMsg_01,
+    siegMsg_02,
+    siegMsg_00,
+    siegMsg_01,
+    siegMsg_02,
+    siegMsg_00,
+    siegMsg_01,
+    siegMsg_02,
+    siegMsg_00,
+    siegMsg_01,
+    siegMsg_02,
+    siegMsg_00,
+    siegMsg_01,
+    siegMsg_02,
+    siegMsg_03,
+    siegMsg_04,
+    siegMsg_05,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+    siegMsg_00,
+};
+
+ccEvMsgData registMsg_00[4] = {
+    { 0x100, 0, "Do you want to enter the Item\0Completion Challenge?\0\0" },
+    { 0x1, 0, "You can register for the Item\0Completion here.\0\0" },
+    { 0x1, 0, "When you open your Item List, all\0items you have, or stored will be\0automatically logged in.\0" },
+    { 0, 0, "You can register at any of the\0towns.\0\0" },
+};
+
+ccEvMsgData* registMsg[5] = {
+    registMsg_00,
+    registMsg_00,
+    registMsg_00,
+    registMsg_00,
+    registMsg_00,
+};
+
+ccEvMsgData registCompleteMsg[3] = {
+    { 0x1, 0, "Congratulations! You have\0completed the Item Completion\0Challenge!!\0" },
+    { 0x1, 0, "It was a long... and difficult\0path. Thank you for your effort.\0\0" },
+    { 0, 0, "CC Corp would like to give you\0this special item as a show of\0thanks.\0" },
 };

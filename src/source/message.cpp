@@ -209,7 +209,12 @@ void ccMessage::Disp()
                             ofs = 14;
                         }
 
-                        kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
+                        if (!(msg.emode & 0x1000)) {
+                            kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
+                        }
+                        else {
+                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
+                        }
 
                         if (cursol == 4 && select + 2 == i) {
                             kanji[i]->SetColor(22);

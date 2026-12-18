@@ -364,6 +364,10 @@ void ccPad::Read()
     if (connect != 0) {
         if (connect != 0x50) {
             p0 = 0;
+            dircR = 0.0f;
+            dircL = 0.0f;
+            powR = 0;
+            powL = 0;
             pf = 0;
 
             status = scePadGetState(port, slot);

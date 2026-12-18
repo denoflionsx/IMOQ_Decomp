@@ -53,6 +53,22 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+static inline void HideCommandTarget(ccBoss* bs)
+{
+    bs->EraseCmndTarget();
+    if (ccMenu) {
+        ccMenu->cursolOff = 1;
+    }
+}
+
+static inline void ShowCommandTarget(ccBoss* bs)
+{
+    bs->EntryCmndTarget();
+    if (ccMenu) {
+        ccMenu->cursolOff = 0;
+    }
+}
+
 inline void CopyPosOf(float* d, ccChar* c)
 {
     sceVu0CopyVector(d, c->pos);
@@ -438,6 +454,7 @@ void ccBoss02::Action()
         case 0:
 
             LockPlayer(0);
+            SetForbid(1, ccMenu);
 
             slv = (ccBoss02Slave*)slaveCtrl[0];
             slv->EnemyAttackStream(MonsterID);
@@ -509,8 +526,9 @@ void ccBoss02::Action()
                 }
 
                 ChangeAction(0, 1, 4);
-
-                return;
+                if (_g_bossEffManager) {
+                    _g_bossEffManager->OffCinemaMode();
+                }
             }
         }
         break;
@@ -660,6 +678,24 @@ void ccBoss02::Main()
     centerDist = ccGetDist(posP, centerPosP);
     centerDirc = ccGetDirc(posP, centerPosP);
 
+    if (stop) {
+        stopCount++;
+        if (stopCount > 60) {
+            stopCount = 0;
+            stop = 0;
+        }
+        moveSpd = 0.0f;
+    }
+    else {
+        stopCount = 0;
+    }
+
+    Think();
+
+    Action();
+
+    Move();
+
     if (lockPlayer) {
         for (i = 0; i < 3; i++) {
             ch = ccPartyManager.GetMemberChar(i);
@@ -684,24 +720,6 @@ void ccBoss02::Main()
         bReserveForbidMenu = 0;
         bReserveForbidChatExcept = 0;
     }
-
-    if (stop) {
-        stopCount++;
-        if (stopCount > 60) {
-            stopCount = 0;
-            stop = 0;
-        }
-        moveSpd = 0.0f;
-    }
-    else {
-        stopCount = 0;
-    }
-
-    Think();
-
-    Action();
-
-    Move();
 
     if (bossCam && bossCamSW) {
         bossCam->CamMain();
@@ -951,7 +969,7 @@ void ccBoss02::ResetData()
     if (!lockPlayer) {
         if (m_bEraseTarget) {
             OnBodyHit();
-            EntryCmndTarget();
+            ShowCommandTarget(this);
             EntryFlg = 0;
         }
     }
@@ -1438,7 +1456,7 @@ void ccBoss02::Pattern03(int time)
     cou++;
     if (m_bEraseTarget) {
         OnBodyHit();
-        EntryCmndTarget();
+        ShowCommandTarget(this);
         EntryFlg = 0;
     }
 
@@ -1475,6 +1493,7 @@ void ccBoss02::Pattern05(int dist)
         }
     }
 
+#pragma stale_hascall(0, 1)
     SpdUp(200.0f, 30.0f);
 
     if (CheckRange(pos) == 1) {
@@ -1662,12 +1681,12 @@ void ccBoss02::Pattern10()
         if (ExSpinBackFlg == 0) {
             OnBodyHit();
 
-            EntryCmndTarget();
+            ShowCommandTarget(this);
             cou = 0;
         }
         else {
             cou = WaitCount;
-            EraseCmndTarget();
+            HideCommandTarget(this);
         }
         break;
     case 1:
@@ -1740,7 +1759,7 @@ void ccBoss02::Pattern10()
             EscapeActCou = 4;
             cou = WaitCount - 10;
             OnBodyHit();
-            EntryCmndTarget();
+            ShowCommandTarget(this);
         }
         break;
     case 4:
@@ -1827,6 +1846,7 @@ void ccBoss02::Pattern11(int dist)
         moveSpd = 0.0f;
         return;
     }
+#pragma stale_hascall(0, 1)
     SpdUp(250.0f, 5.0f);
 }
 
@@ -1840,17 +1860,19 @@ void ccBoss02::SkillAttack()
     if (ccCheckTarget(targetChar) == 0) {
         UnlockPlayer();
         ResetData();
-        EntryCmndTarget();
+        ShowCommandTarget(this);
         return;
     }
     if (cou++ == 90) {
+        if (_g_bossEffManager) {
+            _g_bossEffManager->OffCinemaMode();
+        }
         bossBlur->m_abgr = DefaultARGB;
         bossCam->SetMode(6, 0.0f, 0, 0);
         bossCam->Xrot = 0.0f;
         UnlockPlayer();
         ResetData();
-        EntryCmndTarget();
-        return;
+        ShowCommandTarget(this);
     }
     else if (cou == 60) {
         ccItemSkillRequest(this, targetChar, SkillID, 0);
@@ -1868,10 +1890,13 @@ void ccBoss02::SkillAttack()
         startParticleGenerator(gp);
         ccSeOn3D(225, targetPos);
         ccSeOn3D(225, targetPos);
-        ccSeOn3D(235, targetPos);
+        ccSeOn3D(257, targetPos);
     }
     else if (cou == 1) {
         LockPlayer(0);
+        if (_g_bossEffManager) {
+            _g_bossEffManager->OnCinemaMode(70);
+        }
 
         ClearVector(ZoomVec);
         ClearVector(ZoomView);
@@ -1893,7 +1918,7 @@ void ccBoss02::SkillAttack()
         sceVu0AddVector(tempPos, targetPos, tempPos);
         bossCam->SetFreeCamPosView(tempPos, tempView);
 
-        EraseCmndTarget();
+        HideCommandTarget(this);
 
         switch (EPITAPH_FLG) {
         case 0:
@@ -2188,8 +2213,25 @@ void ccBoss02::MagicSquare()
 
         if (EnyFlg == 0) {
             bossBlur->m_abgr = DefaultARGB;
-            EraseCmndTarget();
+            HideCommandTarget(this);
             Enyint = abs(ccRand() % 3);
+            switch (Enyint) {
+            case 0:
+                if (_g_bossEffManager) {
+                    _g_bossEffManager->OnCinemaMode(5);
+                }
+                break;
+            case 1:
+                if (_g_bossEffManager) {
+                    _g_bossEffManager->OnCinemaMode(6);
+                }
+                break;
+            case 2:
+                if (_g_bossEffManager) {
+                    _g_bossEffManager->OnCinemaMode(7);
+                }
+                break;
+            }
 
             ccBossEffMagicSquareCreate(pos, Enyint);
             THIS = this;
@@ -2285,6 +2327,9 @@ int ccBoss02::MagicDamage(float*, int mode)
     }
 
     if (THIS->Enyint == 60) {
+        if (_g_bossEffManager) {
+            _g_bossEffManager->OffCinemaMode();
+        }
         THIS->ChangeAction(0, 1, 4);
         THIS->UnlockPlayer();
         THIS->bossCam->SetMode(6, 0.0f, 0, 0);
@@ -2311,6 +2356,9 @@ void ccBoss02::EnemyAttack()
         flg = 0;
     }
 
+    if (_g_bossEffManager) {
+        _g_bossEffManager->OnCinemaMode(8);
+    }
     ChangeAction(5, 3, 4);
 }
 
@@ -2400,7 +2448,7 @@ void ccBoss02::AllAttack()
             QuakeVector[1] = 5.0f;
             QuakeVector[2] = 5.0f;
             OnBodyHit();
-            EntryCmndTarget();
+            ShowCommandTarget(this);
             if (EPITAPH_FLG == 0) {
                 ChangeAction(0, 0, 4);
             }

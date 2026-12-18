@@ -35,7 +35,7 @@ public:
 }; /* size 0x18 */
 typedef char check_size_GROWTH_PARAM[sizeof(GROWTH_PARAM) == 0x18 ? 1 : -1];
 
-// Vol.2+: Grunty race records; unused in Vol.1
+// A best time of a Grunty race course
 class ccGusoRaceRank {
 public:
     /* 0x0 */ signed short time; // Frames at 30 Hz. Zero selects the course default.
@@ -138,15 +138,9 @@ public:
     /* 0x842D */ char mapMode[3];
     /* 0x8430 */ char strWinMode;
     /* 0x8431 */ char cameraMode;
-    // Vol.2+: Grunty race records; unused in Vol.1 (union keeps MWCC bitwise copy)
-    union {
-        struct {
-            /* 0x8432 */ ccGusoRaceRank raceRank[4][3];
-            /* 0x8462 */ char raceRankFlag[4][3]; // Prize claims per course and place, up to three.
-            /* 0x846E */ char reserved[190];
-        };
-        /* 0x8432 */ char reservedRaw[250];
-    };
+    /* 0x8432 */ ccGusoRaceRank raceRank[4][3];
+    /* 0x8462 */ char raceRankFlag[4][3]; // Prize claims per course and place, up to three.
+    /* 0x846E */ char reserved[190];
 
     void SetDefaultWord();
     void InitTradeItem();
@@ -231,15 +225,14 @@ public:
         return partyMemberFlag & (1 << n);
     }
 
-    ccItemList* GetItemList(int n)
-    {
-        return itemList[n];
-    }
+    // Out of line; ids from 18 index a second table
+    ccItemList* GetItemList(int n);
 
-    ccSpcParam* GetSpcParam(int n)
-    {
-        return &spcParam[n];
-    }
+    // Out of line; ids from 18 index a second table
+    short* GetSkillList(int n);
+
+    // Out of line; ids from 18 index a second table
+    ccSpcParam* GetSpcParam(int n);
 
     int GetDrainEvolution()
     {
@@ -281,10 +274,8 @@ public:
         return impItemList;
     }
 
-    ccItemList* GetSpcTradeList(int n)
-    {
-        return spcTradeList[n];
-    }
+    // Out of line; ids from 18 index a second table
+    ccItemList* GetSpcTradeList(int n);
 
     int GetCircleCount()
     {
@@ -316,10 +307,14 @@ public:
         return mapMode[n];
     }
 
-    int GetTalkNum(int id)
-    {
-        return talkNum[id];
-    }
+    // Out of line; ids from 18 index a second table
+    int GetTalkNum(int id);
+
+    // Out of line; ids from 18 index a second table
+    int GetPartyTime(int id);
+
+    // Evmng's party-time update moved here; ids from 18 index a second table
+    void UpdatePartyTime(int id);
 
     int GetTactics()
     {
@@ -331,10 +326,13 @@ public:
         return webnewsList[id];
     }
 
-    ccItemList* GetNpcTradeList(int n)
-    {
-        return npcTradeList[n];
-    }
+    // Out of line, by character id; GetNpcTradeIndex picks the row, rows from 48 in a second table
+    ccItemList* GetNpcTradeList(int id);
+
+    int GetNpcTradeIndex(int id);
+
+    // Presents by character id; ids from 18 index a second table
+    int GetSpcPresent(int id);
 
     int GetInuCount(int n)
     {
@@ -350,6 +348,14 @@ public:
     {
         return pucciFoodCount[n];
     }
+
+    // Party members 18 to 20 and six new NPCs live in ccSaveDataEx
+    void SetTradeCount(int charType, int id, int n);
+    int SetGusoRaceRecord(int course, short time, short no);
+    void SetTalkNum(int id, int n);
+    void SetPartyTime(int id, int t);
+    void SetSpcPresent(int id, int n);
+    void AddSpcPresent(int id, int n);
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
@@ -360,12 +366,85 @@ inline void SetWordFlag(ccSaveData* data, int id)
 
 extern ccSaveData* saveData;
 
+// What ccSaveData holds for party members 0 to 17, for members 18 to 20
+class ccSaveDataEx {
+public:
+    /* 0x000 */ ccItemList itemList[3][40];
+    /* 0x1E0 */ ccItemList spcTradeList[3][16];
+    /* 0x2A0 */ ccItemList npcTradeList[6][16];
+    /* 0x420 */ signed short skillList[3][20];
+    /* 0x498 */ char talkNum[3];
+    /* 0x49C */ int partyTime[3];
+    /* 0x4A8 */ int spcPresent[3];
+    /* 0x4B4 */ ccSpcParam spcParam[3];
+    // Members 18 to 20, then the six new NPCs
+    /* 0x748 */ char pcTradeCount[9];
+    /* 0x754 */ int flag[16][4];
+
+    ccItemList* GetItemList(int n)
+    {
+        return itemList[n];
+    }
+
+    ccItemList* GetSpcTradeList(int n)
+    {
+        return spcTradeList[n];
+    }
+
+    ccItemList* GetNpcTradeList(int n)
+    {
+        return npcTradeList[n];
+    }
+
+    short* GetSkillList(int n)
+    {
+        return skillList[n];
+    }
+
+    ccSpcParam* GetSpcParam(int n)
+    {
+        return &spcParam[n];
+    }
+
+    void UpdatePartyTime(int n);
+
+    void AddTradeCount(int n)
+    {
+        pcTradeCount[n]++;
+        if (pcTradeCount[n] > 99) {
+            pcTradeCount[n] = 99;
+        }
+    }
+
+    void AddSpcPresent(int n, int add)
+    {
+        spcPresent[n] += add;
+        if (spcPresent[n] > 9999999) {
+            spcPresent[n] = 9999999;
+        }
+    }
+
+    ccSaveDataEx();
+    int GetFlagIndex(int id);
+    void ClearFlag();
+    void SetFlag(int id, int n);
+    int CheckFlag(int id, int n);
+}; /* size 0x854 */
+typedef char check_size_ccSaveDataEx[sizeof(ccSaveDataEx) == 0x854 ? 1 : -1];
+
+// A slot stores both blocks consecutively, with no trailing struct alignment.
+enum { SAVE_SLOT_BYTES = sizeof(ccSaveData) + sizeof(ccSaveDataEx) };
+
+extern ccSaveDataEx* saveDataEx;
+
 extern ccItemList tpcTradeList[][3][4];
 
 extern ccTradeList npcDefTradeList[][16];
 extern signed short npcTradeRateTbl[][14];
 extern ccTradeList spcDefTradeList[][16];
 extern signed short spcTradeRateTbl[][14];
+extern signed short spcTradeRateTbl2[][14];
+extern ccItemList spcTradeLimitList[][16];
 
 inline ccSaveData* SaveOf()
 {
@@ -425,7 +504,7 @@ inline void BreakProtect(ccSaveData* s, int code)
 
 inline short* SkillListOf(ccSaveData* s, int id)
 {
-    return s->skillList[id];
+    return s->GetSkillList(id);
 }
 
 #endif

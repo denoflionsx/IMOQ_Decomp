@@ -9,8 +9,8 @@
 ccChar* inviteSpc(int spcID);
 void disbandSpc(int spcID);
 void ccSpcMessageOpenTrapBox();
-void ccSpcSleep();
-void ccSpcWakeup();
+void ccSpcSleep(int playerOnly);
+void ccSpcWakeup(int playerOnly);
 ccChar* ccSpcGetCharPtr(int i);
 
 class STPOS {

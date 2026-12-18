@@ -3,9 +3,10 @@
 #include "source/desktop_media.h"
 #include "source/wavetbl.h"
 
+int MAX_WAVE_LIST_NUM = 52;
 int MAX_WAVE_NUM = 50;
 
-WaveData Wave[52] = {
+WaveData Wave[53] = {
     { "BGM 01", 3, 10, 0, "Field\0Grassland Noon", 0 },
     { "BGM 02", 4, -1, 0, "Dungeon\0Stone Wall", 1 },
     { "BGM 03", 2, -1, 0, "\x83\xA2 Server\0Mac Anu", 2 },
@@ -27,10 +28,10 @@ WaveData Wave[52] = {
     { "BGM 19", 2, -1, 1, "\x83\xA6 Server\0Dun Loireag", 18 },
     { "BGM 20", 3, 4, 2, "Field\0Forest Battle", 19 },
     { "BGM 21", 2, -1, 2, "\x83\xA9 Server\0Carmina Gadelica", 20 },
-    { "BGM 22", 5, -1, 13, "\0Net Slum", 21 },
-    { "BGM 23", 5, -1, 2, "Eight Phases\0Phase 2 Inis", 22 },
+    { "BGM 22", 5, -1, 13, "Net Slum\0", 21 },
+    { "BGM 23", 5, -1, 2, "Eight Phases\0Phase 2 Innis", 22 },
     { "BGM 24", 5, -1, 3, "Eight Phases\0Phase 3 Magus", 23 },
-    { "BGM 25", 1, -1, 2, "Bonus Track\0TEMPEST", 24 },
+    { "BGM 25", 1, -1, 2, "Bonus Track\0Tempest", 24 },
     { "BGM 26", 5, -1, 66, "Reversed Capital\0", 25 },
     { "BGM 27", 2, -1, 7, "\x83\xA9 Server Breach\0Carmina Gadelica", 26 },
     { "BGM 28", 2, -1, 1, "Grunty Ranch\0", 27 },
@@ -39,7 +40,7 @@ WaveData Wave[52] = {
     { "BGM 31", 2, -1, 3, "\x83\xB0 Server\0Fort Ouph", 30 },
     { "BGM 32", 3, 8, 0, "Field\0Earth Noon", 31 },
     { "BGM 33", 3, 7, 4, "Field\0Wasteland Rain", 32 },
-    { "BGM 34", 5, -1, 4, "Eight Phases\0Phase 4 Fidhell", 33 },
+    { "BGM 34", 5, -1, 4, "Eight Phases\0Phase 4 Fidchell", 33 },
     { "BGM 35", 2, -1, 8, "\x83\xB0 Server Breach\0Fort Ouph", 34 },
     { "BGM 36", 5, -1, 5, "Eight Phases\0Phase 5 Gorre", 35 },
     { "BGM 37", 1, -1, 3, "Bonus Track\0Cyan", 36 },
@@ -57,5 +58,6 @@ WaveData Wave[52] = {
     { "BGM 49", 1, -1, 4, "Bonus Track\0Cat Tank", 48 },
     { "BGM 50", 1, -1, 5, "Bonus Track\0.hack", 49 },
     { "Original 01", 1, -1, 0, "Desktop\0ALTIMIT Default", 50 },
+    { "BGM 51", -1, -1, -1, "Radio\0uchikon", 51 },
     { DESKTOP_MEDIA_END, -1, -1, -1, "\0", 0 },
 };

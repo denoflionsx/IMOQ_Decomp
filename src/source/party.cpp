@@ -114,6 +114,36 @@ unsigned char checkPartyAnnihilation()
     return ccPartyManager.CheckAnnihilation();
 }
 
+// The party size less the members CheckAnnihilation counts as dead.
+inline int ccParty::GetAliveNum()
+{
+    int i;
+    int dead;
+    int n;
+
+    n = num;
+    i = 0;
+    dead = 0;
+    for (; i < 3; i++) {
+        ccChar* c = memberChar[i];
+
+        if (c) {
+            int d = c->condition.dead;
+
+            if (d != 0 && d != 5) {
+                dead++;
+            }
+        }
+    }
+
+    return n - dead;
+}
+
+int getPartyAliveNum()
+{
+    return ccPartyManager.GetAliveNum();
+}
+
 int checkPartyMenberNum(int n)
 {
     return ccPartyManager.CheckMemberID(n);

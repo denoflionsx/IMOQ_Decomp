@@ -286,7 +286,7 @@ void ccEnemyC::moveEC()
         }
         break;
     case 2:
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
@@ -356,7 +356,7 @@ void ccEnemyC::moveECS()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-#pragma stale_hascall(0, 1, 0, 1)
+#pragma stale_hascall(0, 1, 1, 1)
         actSlide(targetDirc, 0.03f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:

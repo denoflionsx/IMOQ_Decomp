@@ -9,7 +9,7 @@
 #include "mwUtils_PS2.h"
 
 // Not gp-relative in retail
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 1;
+int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 2;
 
 #include "source/camera.h"
 #include "source/ccSaveData.h"
@@ -204,8 +204,6 @@ void ccGame::InitScene()
 
 void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
 {
-    int town2server[8] = { 0, 1, 2, 3, 4, 0, 1, 2 };
-
     townPrev = town;
     if (t >= -1) {
         town = t;
@@ -213,9 +211,7 @@ void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
     }
 
     serverPrev = server;
-    if (town >= 0) {
-        server = town2server[town];
-    }
+    server = town;
 
     fieldPrev = field;
     if (fd >= -1) {
@@ -458,7 +454,7 @@ restart:
     saveData->Init(1);
     eventMng->Init();
 
-    ccStartEvent(1, 0);
+    ccStartEvent(2, 0);
     game->ChangeRequest(2, 7);
     while (1) {
         switch (PopRequest(game)) {
@@ -516,7 +512,7 @@ restart:
                             font->SetType(0);
                             if (PadConnected(&ccSys->pad[0])) {
                                 font->SetLocate(18.0f, 16.0f);
-                                font->MakePacketStr((char*)"START button: Retun to game", 0);
+                                font->MakePacketStr((char*)"START button: Return to game", 0);
                                 font->SetColor(7);
                                 if (ccSys->pad[0].push & SCE_PADstart) {
                                     break;
@@ -895,7 +891,7 @@ static void ccSetupGameCtrl()
 
     if (game->setupMode) {
         tscb = ccStartThread(ccThExecuteStream, 0x41, 0x1000);
-        tscb->param[0] = 0x6B;
+        tscb->param[0] = 0x71;
         ccBreathThread(1);
         while (!strPtr) {
             ccBreathThread(1);
@@ -972,7 +968,7 @@ static void ccSetupGameCtrl()
 void ccThExecuteStream(ccTscb* tscb)
 {
     tscb->name = "EXECUTE STREAM";
-    if (tscb->param[0] == 0x6B) {
+    if (tscb->param[0] == 0x71) {
         ccRequestLoadStreamGateHack(tscb->param[0], game->town, game->GetField());
     }
     else {

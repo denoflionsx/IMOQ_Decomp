@@ -38,6 +38,12 @@ inline void SetNewsState(ccSaveData* s, int no, int state)
     s->webnewsList[no] = state;
 }
 
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
+
 int Web_control::MainWebNews()
 {
     switch (Webmode) {

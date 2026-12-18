@@ -59,14 +59,17 @@ void ccThFellow04Delete(void*)
     int num;
     int del;
     int pf;
-    num = fw->SpcListNum;
+    int recall;
 
+    num = fw->SpcListNum;
+    del = fw->exitFlag; // FAKEMATCH: forces byte 0xE1 load before partyFlag
     pf = fw->partyFlag;
+    recall = fw->recallFlag;
 
     delete fw;
     fw = 0;
 
-    if ((del = pf) != 1) {
+    if ((del = pf) != 1 && !recall) {
         ccSpcManager.DelSpc(num);
     }
 }

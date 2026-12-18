@@ -121,7 +121,7 @@ ccDog::ccDog(ccEntry* ent)
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 65.0f;
     bodyHit.height = 120.0f;
-    bodyHit.type = 2;
+    bodyHit.type = 0x10;
     bodyHit.mask2 = 0x40000001;
     bodyHit.HitEnable();
 

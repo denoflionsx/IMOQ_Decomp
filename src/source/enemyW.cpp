@@ -251,6 +251,7 @@ void ccEnemyW::action()
             anmNum = 7;
         }
 
+#pragma stale_hascall(1, 1, 0, 1)
         actFollow(baseDirc, 0.06f, 0.8f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
@@ -279,7 +280,7 @@ void ccEnemyW::action()
             case 0:
             case 1:
                 if (atkNum == 0) {
-#pragma stale_hascall(1, 1, 0, 1, 0, 0, 0, 1)
+#pragma stale_hascall(1, 1, 1, 1, 0, 0, 0, 1)
                     actFollow(targetDirc, 0.08f, 1.2f * maxSpd, 0.2f, 1.0f);
                 }
                 else {
@@ -330,7 +331,6 @@ void ccEnemyW::action()
             break;
         case 8:
         case 9:
-#pragma stale_hascall(0, 1)
 
             ccSetDist(&zoffs, 0.0f, 0.1f);
             break;

@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\kyviaCore.cpp"
+
 #include "source/kyviaCore.h"
 #include "source/kyviaGomora.h"
 #include "source/calc.h"
@@ -24,6 +25,26 @@ static char* kyviaCoreAnmTbl[18] = {
     "ANM_ex0cnut0", "ANM_ex0cdmg0", "ANM_ex0cdmg0", "ANM_ex0cmag0", "ANM_ex0cmag0", 0, 0, 0, 0, 0, 0, 0, "ANM_ex0cnut0", 0, "ANM_ex0cdwn0", 0,
     "ANM_ex0cnut0", "ANM_ex0cnut0",
 };
+
+static void ccThkyviaCoreDelete(void* bs)
+{
+    delete (kyviaCore*)bs;
+}
+
+// Unlinked; retail's records name only its delete callback.
+void ccThkyviaCore(ccTscb* tscb)
+{
+    kyviaCore* bs;
+
+    bs = new kyviaCore;
+    tscb->func = ccThkyviaCoreDelete;
+    tscb->tmng = bs;
+    tscb->param[1] = (spointer)bs;
+    do {
+        tscb->Breath(1);
+        bs->Main();
+    } while (!bs->CheckExit());
+}
 
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
@@ -57,7 +78,7 @@ void kyviaCore::InitData()
     NowDmgtime = 0;
     DmgCount = 0;
     DmgWait = 1000;
-    Dmgtime = 5400;
+    Dmgtime = 3000;
 
     AtkMeter = 30;
     ThinkLock = 0;
@@ -455,7 +476,12 @@ void kyviaCore::Action()
 
             KillFlg = KillGomora();
             if (GetGomoraState(3)) {
-                actProccess++;
+                if (KyviaLV == 5 && DeadCount == 3) {
+                    actProccess = 10;
+                }
+                else {
+                    actProccess++;
+                }
             }
             break;
         case 2:
@@ -475,7 +501,9 @@ void kyviaCore::Action()
         case 3:
 
             Alpha -= 0.02f;
-            CoreVoice(1);
+            if (!KyviaExFlg) {
+                CoreVoice(1);
+            }
             cameraGetRot(DeadRot, camID);
 
             if (actCount++ == 30) {
@@ -499,6 +527,15 @@ void kyviaCore::Action()
 
                 ChangeAction(0, 1, 4);
             }
+            break;
+        case 10:
+            Alpha = 0.0f;
+            DeadCount++;
+            DeadFlg = 1;
+            OnExit();
+            ResetData();
+            ZERO_VECTOR(DeadPos);
+            ChangeAction(0, 1, 4);
             break;
         }
         break;
@@ -656,8 +693,7 @@ void kyviaCore::Affect()
             affectType = 0;
             break;
         case 21:
-            HP = mhp / 10;
-            maxHP = mhp / 10;
+            maxHP = HP = mhp / 10;
             ((ccBossParam*)personality)->SetPP(-1);
             ((ccBossParam*)personality)->PPcount = 0;
             break;
@@ -824,7 +860,13 @@ void kyviaCore::ActionStart_K()
         }
         break;
     case 5:
-        DmgWait = 900;
+        DmgCount = maxHP;
+        if (DeadCount == 3) {
+            DmgWait = 0.3f * maxHP;
+        }
+        else if (DeadCount == 4) {
+            DmgWait = 900;
+        }
         break;
     }
 }
@@ -1298,6 +1340,7 @@ void kyviaCore::CheckCountGomora()
 {
     kyviaGomora* slv;
     int i;
+
     if (CoreState == 4 || Alpha < 1.0f) {
         return;
     }
@@ -1310,7 +1353,6 @@ void kyviaCore::CheckCountGomora()
             GomoraMeter++;
             Gomorahold = 1;
         }
-
         else if (GomoraMeter >= 5) {
             Gomorahold = 2;
         }
@@ -1319,18 +1361,14 @@ void kyviaCore::CheckCountGomora()
         GomoraCount++;
     }
 
-    if (Gomorahold == 2 && GomoraMeter) {
-        if (GetGomoraState(1)) {
-            GomoraMeter = 0;
-            GomoraCount = 0;
-
-            NowDmgtime += 1200;
-
-            slv = (kyviaGomora*)slaveCtrl[0];
-            for (i = 0; i < 5; i++) {
-                slv->NextGList();
-                slv++;
-            }
+    if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
+        GomoraMeter = 0;
+        GomoraCount = 0;
+        NowDmgtime += 1800;
+        slv = (kyviaGomora*)slaveCtrl[0];
+        for (i = 0; i < 5; i++) {
+            slv->NextGList();
+            slv++;
         }
     }
 }
@@ -1400,6 +1438,7 @@ void kyviaCore::CheckCountGomoraEX()
 {
     kyviaGomora* slv;
     int i;
+
     if (CoreState == 4 || Alpha < 1.0f) {
         return;
     }
@@ -1412,7 +1451,6 @@ void kyviaCore::CheckCountGomoraEX()
             GomoraMeter++;
             Gomorahold = 1;
         }
-
         else if (GomoraMeter >= 5) {
             Gomorahold = 2;
         }
@@ -1421,18 +1459,14 @@ void kyviaCore::CheckCountGomoraEX()
         GomoraCount++;
     }
 
-    if (Gomorahold == 2 && GomoraMeter) {
-        if (GetGomoraState(1)) {
-            GomoraMeter = 0;
-            GomoraCount = 0;
-
-            NowDmgtime += 1200;
-
-            slv = (kyviaGomora*)slaveCtrl[0];
-            for (i = 0; i < 5; i++) {
-                slv->NextGList();
-                slv++;
-            }
+    if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
+        GomoraMeter = 0;
+        GomoraCount = 0;
+        NowDmgtime += 1200;
+        slv = (kyviaGomora*)slaveCtrl[0];
+        for (i = 0; i < 5; i++) {
+            slv->NextGList();
+            slv++;
         }
     }
 }
