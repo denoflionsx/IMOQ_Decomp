@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include <algorithm>
 #include <iterator>
 #include "source/constants.h"
@@ -431,6 +434,11 @@ void ccSaveSys::MainProccess()
     ccSaveDataInfo infoTemp[12];
     ccSaveDataInfo* info;
     int vol;
+#ifdef IMOQ_WALKTHROUGH
+    if (ccTestRunBootLoad()) {
+        return; // the test hook's boot load, run here so card commands never interleave
+    }
+#endif
     if (proccess == 0) {
         return;
     }

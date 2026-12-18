@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include "source/itemtbl.h"
 #include "source/savext.h"
 #include "source/evmng.h"
@@ -3352,7 +3355,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 int i = 0;
                 while (i < 150) {
+#ifdef IMOQ_WALKTHROUGH
+                    if (ccTestBootActive()) { // test boots answer the camera prompts, as they do messages
+                        i++;
+                    }
+                    else if (camCtrlType) {
+#else
                     if (camCtrlType) {
+#endif
                         if (ccSys->pad[0].direct & 12) {
                             i++;
                         }
@@ -3401,7 +3411,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 int i = 0;
                 while (i < 150) {
+#ifdef IMOQ_WALKTHROUGH
+                    if (ccTestBootActive()) {
+                        i++;
+                    }
+                    else if (camCtrlType) {
+#else
                     if (camCtrlType) {
+#endif
                         if (ccSys->pad[0].powR >= 32) {
                             i++;
                         }
@@ -3450,7 +3467,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     else {
                         i = 4;
                     }
+#ifdef IMOQ_WALKTHROUGH
+                    if ((ccSys->pad[0].push & i) || ccTestBootActive()) {
+#else
                     if (ccSys->pad[0].push & i) {
+#endif
                         cam.cpCtrl = 7;
                         if (!camTscb) {
                             camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
@@ -6073,7 +6094,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x9c: {
+#ifdef IMOQ_WALKTHROUGH
+            if (lv > 1 && !ccTestBootNewGame()) {
+#else
             if (lv > 1) {
+#endif
                 NameEntry_Control* nameEntry = new NameEntry_Control;
                 int flg = 0;
 

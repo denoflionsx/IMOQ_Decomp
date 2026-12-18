@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include <algorithm>
 #include <iterator>
 #include "source/stream.h"
@@ -108,7 +111,12 @@ void ccStreamLoadPlay::WaitEnd()
         }
         else {
             if (decodeNum < ccsTbl.size() && !(ccsTbl[decodeNum].flag & 0x80) && frameStart == 1) {
+#ifdef IMOQ_WALKTHROUGH
+                // Test boots skip every skippable stream
+                if (ccTestSkipStreams() || ((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel))
+#else
                 if (((~ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & saveData->assignPADcancel))
+#endif
                     || ((ccsTbl[decodeNum].flag & 0x40) && (ccSys->pad[0].push & SCE_PADstart))) {
                     goto cancel;
                 }

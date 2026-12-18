@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include "source/toppage.h"
 
 #include "source/bbs.h"
@@ -174,6 +177,11 @@ void ccThToppageCtrl::Main()
     anm = m_anmCamera;
     SetActiveView(*anm->cam);
 
+#ifdef IMOQ_WALKTHROUGH
+    ccTestHook.toppageMode = m_mode + 1;
+    ccTestHook.toppageCursor = _GetCommand();
+    ccTestHook.bbsReady = m_mode == 3 && m_bc && m_bc->m_initialized ? m_bc->m_iDrawState + 1 : 0;
+#endif
     switch (m_mode) {
     case 0:
         _Enter();

@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include "source/player.h"
 
 #include "source/calc.h"
@@ -1450,6 +1453,12 @@ static void Influence(ccChar* p)
 void ccPlayer::CollisionTest()
 {
     posP[2] = pos[2] = ccLandHitCheck(pos, 0x20000001);
+#ifdef IMOQ_WALKTHROUGH
+    if (ccTestTakeDoorEnter()) {
+        worldman->Enter(pos); // the test hook stood the player on a door
+        return;
+    }
+#endif
     if (!dneFlag && hitResultNum) {
         if (hitResultNearest.face.attlibute & 0x80000) {
             worldman->Enter(pos);

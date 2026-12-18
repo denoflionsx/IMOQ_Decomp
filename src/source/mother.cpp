@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include "source/itemtbl.h"
 #include "source/savext.h"
 #include <iterator>
@@ -479,7 +482,15 @@ restart:
     ccStartEvent(volumeNum, 0);
     game->ChangeRequest(2, 7);
     while (1) {
+#ifdef IMOQ_WALKTHROUGH
+        const int req = PopRequest(game);
+        if (req) {
+            ccTestOnScene(req);
+        }
+        switch (req) {
+#else
         switch (PopRequest(game)) {
+#endif
         case 1:
             goto restart;
         case 2:
@@ -552,6 +563,9 @@ restart:
             break;
         }
 
+#ifdef IMOQ_WALKTHROUGH
+        ccTestOnFrame();
+#endif
         tsm->Breath(1);
     }
 }
@@ -562,6 +576,9 @@ int ccLoadOverlay(int num, const char* fn)
 {
     ccTscb* tsm;
     int ret;
+#ifdef IMOQ_WALKTHROUGH
+    ccTestWorld = nullptr; // the in-world test commands go with the overlay
+#endif
     if (ccOverlayRelease) {
         ccOverlayRelease();
         ccOverlayRelease = nullptr;

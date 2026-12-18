@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include "libpad.h"
 #include "math.h"
 #include "system/system.h"
@@ -481,6 +484,11 @@ void ccPad::Read()
                 }
             }
 
+#ifdef IMOQ_WALKTHROUGH
+            if (port == 0) {
+                p0 |= ccTestTakePadTap();
+            }
+#endif
             push = ~direct & p0;
             unpush = direct & ~p0;
             if (p0 && p0 == direct) {
