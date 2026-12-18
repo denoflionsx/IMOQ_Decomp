@@ -1,4 +1,3 @@
-#include "source/testhook.h"
 #include "libvu0.h"
 #include "string.h"
 #include "source/ccSaveData.h"
@@ -598,8 +597,7 @@ int ccMessage::Check(int chk)
     }
 
     if (!waitCnt && !waitCloseCnt) {
-        // Test boots advance every message as if OK were pressed
-        if ((ccSys->pad[0].push & saveData->assignPADok) || ccTestBootActive()) {
+        if (ccSys->pad[0].push & saveData->assignPADok) {
             if (cursol == 0) {
                 ccEvVoiceStop();
                 strClm[0] = -1;

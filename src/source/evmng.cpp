@@ -1,6 +1,5 @@
 #include "source/itemtbl.h"
 #include "source/savext.h"
-#include "source/testhook.h"
 #include "source/evmng.h"
 #include "cchalt.h"
 #include "source/common.h"
@@ -3353,10 +3352,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 int i = 0;
                 while (i < 150) {
-                    if (ccTestBootActive()) { // test boots answer the camera prompts, as they do messages
-                        i++;
-                    }
-                    else if (camCtrlType) {
+                    if (camCtrlType) {
                         if (ccSys->pad[0].direct & 12) {
                             i++;
                         }
@@ -3405,10 +3401,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                 int i = 0;
                 while (i < 150) {
-                    if (ccTestBootActive()) {
-                        i++;
-                    }
-                    else if (camCtrlType) {
+                    if (camCtrlType) {
                         if (ccSys->pad[0].powR >= 32) {
                             i++;
                         }
@@ -3457,7 +3450,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     else {
                         i = 4;
                     }
-                    if ((ccSys->pad[0].push & i) || ccTestBootActive()) {
+                    if (ccSys->pad[0].push & i) {
                         cam.cpCtrl = 7;
                         if (!camTscb) {
                             camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
@@ -6087,7 +6080,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 0x9c: {
-            if (lv > 1 && !ccTestBootNewGame()) {
+            if (lv > 1) {
                 NameEntry_Control* nameEntry = new NameEntry_Control;
                 int flg = 0;
 

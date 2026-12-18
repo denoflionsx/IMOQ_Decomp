@@ -287,7 +287,7 @@ def quote_cmd(path: Path) -> str:
     return f'"{s}"' if ' ' in s else s
 
 
-# configure.py --debug-mode: a cheat build for testing (see docs/build.md)
+# Optional debug mode enabled by `configure.py --debug-mode`
 DEBUG_MODE_FLAGS = '-DIMOQ_DEBUG_MODE'
 
 

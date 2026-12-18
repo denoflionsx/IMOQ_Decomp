@@ -28,7 +28,6 @@ int volumeNum = 1;
 #include "source/party.h"
 #include "source/pgbreed.h"
 #include "source/sdmng.h"
-#include "source/testhook.h"
 #include "system/sysmem.h"
 #include "source/skill.h"
 #include "source/sndlib.h"
@@ -480,11 +479,7 @@ restart:
     ccStartEvent(volumeNum, 0);
     game->ChangeRequest(2, 7);
     while (1) {
-        const int req = PopRequest(game);
-        if (req) {
-            ccTestOnScene(req);
-        }
-        switch (req) {
+        switch (PopRequest(game)) {
         case 1:
             goto restart;
         case 2:
@@ -557,7 +552,6 @@ restart:
             break;
         }
 
-        ccTestOnFrame();
         tsm->Breath(1);
     }
 }
@@ -568,13 +562,9 @@ int ccLoadOverlay(int num, const char* fn)
 {
     ccTscb* tsm;
     int ret;
-    ccTestWorld = nullptr; // the in-world test commands go with the overlay
     if (ccOverlayRelease) {
-        const unsigned int before = ccHeap::useSize;
         ccOverlayRelease();
         ccOverlayRelease = nullptr;
-        ccTestHook.overlayReleases = ccTestHook.overlayReleases + 1;
-        ccTestHook.overlayFreed = before - ccHeap::useSize;
     }
     tsm = ccStartThread(ccThLoadOverlay, 0x11, 0xC00);
     tsm->param[0] = num;

@@ -85,7 +85,7 @@ public:
         ZrotControlFlg = f;
     }
 
-    // Inferred setter; it evaluates the camera before the range.
+    // Evaluates the camera before the range.
     void SetMaxRenge(float r)
     {
         MaxRenge = r;

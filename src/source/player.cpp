@@ -1,5 +1,4 @@
 #include "source/player.h"
-#include "source/testhook.h"
 
 #include "source/calc.h"
 #include "source/camera.h"
@@ -34,8 +33,7 @@
 #include "string.h"
 #include "imoq/text.h"
 
-// Debug mode (IMOQ_DEBUG_MODE): Kite's normal attack reaches its target from any distance, so a
-// test runner can fight without walking up to enemies
+// Debug mode (IMOQ_DEBUG_MODE): Kite's normal attack reaches its target from any distance.
 #ifdef IMOQ_DEBUG_MODE
 static constexpr bool kDebugMeleeAnyRange = true;
 #else
@@ -1452,10 +1450,6 @@ static void Influence(ccChar* p)
 void ccPlayer::CollisionTest()
 {
     posP[2] = pos[2] = ccLandHitCheck(pos, 0x20000001);
-    if (ccTestTakeDoorEnter()) {
-        worldman->Enter(pos); // the test hook stood the player on a door
-        return;
-    }
     if (!dneFlag && hitResultNum) {
         if (hitResultNearest.face.attlibute & 0x80000) {
             worldman->Enter(pos);

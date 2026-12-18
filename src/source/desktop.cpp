@@ -1,4 +1,3 @@
-#include "source/testhook.h"
 #include "source/desktop.h"
 #include "source/namemsg.h"
 #include "source/filelib.h"
@@ -24,7 +23,6 @@ void ccThDesktopDelete(void* data)
 {
     delete (Desktop_control*)data;
     DESKTOP_FLG = 0;
-    ccTestHook.desktopIdle = 0;
 }
 
 static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
@@ -61,12 +59,6 @@ void ccThDesktop(void* data)
     desk->AddAllList();
     for (;;) {
         tsm->Breath(1);
-        ccTestHook.desktopIdle = desk->check == 1 && desk->App == -1 && desk->StartFlg;
-        if (ccTestHook.desktopIdle && ccTestHook.desktopLaunch > 0) {
-            desk->App = ccTestHook.desktopLaunch - 1; // as confirming that icon does
-            ccTestHook.desktopLaunch = 0;
-            ccTestHook.desktopIdle = 0;
-        }
 
         desk->SelectMode();
 

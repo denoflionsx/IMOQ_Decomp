@@ -10,7 +10,6 @@ class ExtCutInData;
 class ccMenuWindow;
 class ccFacePanel;
 
-// The typedef name is ours
 typedef char NameBuf[20];
 
 class NameEntry_Control {

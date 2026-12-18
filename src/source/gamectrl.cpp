@@ -1,4 +1,3 @@
-#include "source/testhook.h"
 #include "imoq/vector.h"
 #include <algorithm>
 #include "source/gamectrl.h"
@@ -177,7 +176,6 @@ void ccThGameCtrl(ccTscb* tsm)
     pl = (ccPlayer*)cmnd;
     for (;;) {
         tsm->Breath(1);
-        ccTestHook.playerReady = 0;
 
         if (checkPartyAnnihilation() || compulsionGameOver) {
             compulsionGameOver = 1;
@@ -319,7 +317,6 @@ void ccThGameCtrl(ccTscb* tsm)
             menuClrWait--;
             continue;
         }
-        ccTestHook.playerReady = !ccMenu->forbid && !((ccSpcChar*)plw.pw)->CheckControlMode();
         int an;
 
         if (ccSys->pad[0].push & saveData->assignPADmap) {

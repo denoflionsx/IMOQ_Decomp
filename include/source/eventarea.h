@@ -52,7 +52,6 @@ public:
     virtual void DrawFloor()
     {
     }
-    // 0x1C0 vtable pointer
-}; // size 0x1C4
+};
 
 #endif
