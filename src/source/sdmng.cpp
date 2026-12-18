@@ -1448,6 +1448,14 @@ void ccSaveData::LoadGame()
         return;
     }
 
+    // Older saves put the last four Test Version replies in the Epitaph thread.
+    for (int post = 11; post <= 14; post++) {
+        if (!bbsList[4][post]) {
+            bbsList[4][post] = bbsList[13][post];
+        }
+        bbsList[13][post] = 0;
+    }
+
     ccSpcParamData* volCharTbl = ccGetCharTbl(volumeNum);
     for (i = 0; i < 21; i++) {
         base = &GetSpcParam(i)->base;
