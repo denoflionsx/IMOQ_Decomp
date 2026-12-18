@@ -14,7 +14,6 @@ class ccClump;
 class ccIBossEff;
 class ccScFade;
 
-// The typedef name is ours
 typedef void (*ccBossBlurFunc)(float*, float*, unsigned int*);
 
 class ccBossBlur {
@@ -150,7 +149,6 @@ public:
 }; /* size 0x50 */
 static_assert(sizeof(ENTRYAFTERIMAGE_T) == 0x50);
 
-// The typedef name is ours
 typedef void (*ccPreDrawCB)(ccAnm*);
 
 class ccBossAfterImageEx : public ccCoord {
@@ -453,8 +451,6 @@ ccSkillParam* ccGetBossSkillParam(int skillID);
 void ccSetFileListBoss(int id);
 
 ccTscb* ccBossEntryStart(int bn);
-// Cubia's last form (kyvia04.cpp): the floor glyph the player must stand on next, if one is lit
-bool ccKyvia04LitGlyph(float* pos);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam);
 
 void ccThBoss01(ccTscb* tscb);

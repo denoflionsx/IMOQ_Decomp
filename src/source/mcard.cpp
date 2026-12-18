@@ -1,4 +1,3 @@
-#include "source/testhook.h"
 #include <iterator>
 #include "source/constants.h"
 #include "source/mcard.h"
@@ -24,14 +23,6 @@ static const char* mcDirName[4] = {
     "/BASLUS-20563DOTHACK",
     "/BASLUS-20564DOTHACK",
 };
-
-// Test runs that write saves use their own directory, so they never touch the player's saves
-static constexpr char kTestSaveDir[] = "/BASLUS-20564IMOQTEST";
-
-static const char* SaveDir(int index)
-{
-    return index == kUnifiedSaveDirIndex && ccTestSaveDirActive() ? kTestSaveDir : mcDirName[index];
-}
 
 // ".hack IMOQ" in full-width Shift-JIS for the unified save directory
 static const char* const kUnifiedTitleName = "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x68\x82\x6C\x82\x6E\x82\x70";
@@ -96,7 +87,7 @@ ccMcard::ccMcard()
     port[0].type = port[0].free = port[0].format = port[0].result = 0;
     port[1].type = port[1].free = port[1].format = port[1].result = 0;
 
-    imoq::CopyText(dirName, SaveDir(kUnifiedSaveDirIndex));
+    imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
 }
 
 int ccMcard::getInfo(int portNum, int slot)
@@ -172,7 +163,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     int dataSiz;
     ccSaveData* dummyData;
 
-    imoq::CopyText(dirName, SaveDir(kUnifiedSaveDirIndex));
+    imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
     imoq::CopyText(fname, dirName);
     ret = sceMcMkdir(portNum, 0, fname);
     while (sceMcSync(1, 0, &result) == 0) {
@@ -235,7 +226,7 @@ int ccMcard::MakeDir(int portNum, int slot)
         size = (dataSiz + 0x7FF) / 0x800;
         buf = (int*)ccMallocB((dataSiz + 0x7FF) & ~0x7FF);
         ccCd->Read2(lsn, size, buf);
-        imoq::CopyText(dirName, SaveDir(kUnifiedSaveDirIndex));
+        imoq::CopyText(dirName, mcDirName[kUnifiedSaveDirIndex]);
         imoq::CopyText(writeFile, dirName);
         imoq::AppendText(writeFile, "/");
         imoq::AppendText(writeFile, iconName[i + kUnifiedSaveDirIndex * 3]);
@@ -364,7 +355,7 @@ static bool McWriteFile(int portNum, const char* path, const void* buf, int size
 
 static void SlotFileName(char (&path)[64], int fileNum, int file, int vol)
 {
-    imoq::FormatText(path, file == ccMcard::kSlotExt ? "%s/dhext%02d" : "%s/dhdata%02d", SaveDir(vol - 1), fileNum + 1);
+    imoq::FormatText(path, file == ccMcard::kSlotExt ? "%s/dhext%02d" : "%s/dhdata%02d", mcDirName[vol - 1], fileNum + 1);
 }
 
 static bool ValidSlotFile(int fileNum, int file, int vol)
@@ -411,8 +402,8 @@ int ccMcard::SlotDelete(int portNum, int fileNum, int file)
 int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
 {
     char path[64];
-    imoq::CopyText(path, SaveDir(kUnifiedSaveDirIndex));
-    imoq::AppendText(path, SaveDir(kUnifiedSaveDirIndex));
+    imoq::CopyText(path, mcDirName[kUnifiedSaveDirIndex]);
+    imoq::AppendText(path, mcDirName[kUnifiedSaveDirIndex]);
     return McWriteFile(portNum, path, buf, size) ? -0x309 : 6;
 }
 
@@ -423,8 +414,8 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
         return 5;
     }
     char path[64];
-    imoq::CopyText(path, SaveDir(vol - 1));
-    imoq::AppendText(path, SaveDir(vol - 1));
+    imoq::CopyText(path, mcDirName[vol - 1]);
+    imoq::AppendText(path, mcDirName[vol - 1]);
     return McReadFile(portNum, path, buf, size) == size ? -0x309 : 5;
 }
 
@@ -487,14 +478,14 @@ int ccMcard::CheckPort(int portNum, int slot)
     dirNum = McGetDirSync(portNum, slot, "/BASLUS-?????DOTHACK", 0, 8, dirTbl);
 
     if (dirNum > 0) {
-        entryName = (char*)SaveDir(kUnifiedSaveDirIndex);
+        entryName = (char*)mcDirName[kUnifiedSaveDirIndex];
 
         for (i = 0; i < dirNum; i++) {
             sceMcTblGetDir* d = &dirTbl[i];
             if (strcmp((char*)d->EntryName, entryName + 1) == 0) {
                 totalA = 0;
 
-                imoq::CopyText(openname, SaveDir(kUnifiedSaveDirIndex));
+                imoq::CopyText(openname, mcDirName[kUnifiedSaveDirIndex]);
             chdir:
                 ret = sceMcChdir(portNum, slot, openname, 0);
                 if (ret == 0) {

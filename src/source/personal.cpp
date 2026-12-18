@@ -7056,7 +7056,6 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
         return -1;
     }
 
-    // the sender-slot output is inferred.
     if (!FindMessageSender(this, sid, i)) {
         m->name = -1;
         m->state = 0;

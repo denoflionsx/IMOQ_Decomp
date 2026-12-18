@@ -2,7 +2,6 @@
 #ifndef NAMECODETBL_H
 #define NAMECODETBL_H
 
-// The typedef names are ours
 typedef char NameBlock[14];
 typedef char NameBlockL[38];
 

@@ -1,4 +1,3 @@
-#include "source/testhook.h"
 #include <algorithm>
 #include <iterator>
 #include "source/constants.h"
@@ -438,9 +437,6 @@ void ccSaveSys::MainProccess()
     ccSaveDataInfo infoTemp[12];
     ccSaveDataInfo* info;
     int vol;
-    if (ccTestRunBootLoad()) {
-        return; // the test hook's boot load, run here so card commands never interleave
-    }
     if (proccess == 0) {
         return;
     }

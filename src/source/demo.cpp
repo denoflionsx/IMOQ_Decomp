@@ -1,4 +1,3 @@
-#include "source/testhook.h"
 #include "source/namemsg.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
@@ -74,8 +73,7 @@ void ccThDemo(void* data)
     SetDeleteFunc(tsm, ccThDemoDelete, open);
     open->SetMaxCur(saveSys->CheckClearData());
     while (1) {
-        // An armed test hook can ask for a new game at any point before the title menu
-        while (!flg && !ccTestBootActive()) {
+        while (!flg) {
             flg = open->LogoMain();
             tsm->Breath(1);
             if (flg) {
@@ -83,40 +81,22 @@ void ccThDemo(void* data)
             }
         }
 
-        if (ccTestBootNewGame()) {
-            dtMenu->SetDispFlag(1);
-            flg = 2;
-        }
-        else if (ccTestBootLoadSlot()) {
-            dtMenu->SetDispFlag(1);
-            flg = 3;
-        }
-        else {
-            open->PlayOpeningStream();
-            flg = 0;
-        }
+        open->PlayOpeningStream();
+        flg = 0;
 
         while (!flg) {
             tsm->Breath(1);
             flg = cnt = open->Main();
-            if (!flg && ccTestBootNewGame()) {
-                flg = 2;
-            }
-            else if (!flg && ccTestBootLoadSlot()) {
-                flg = 3;
-            }
         }
 
         switch (flg) {
         case 2:
             saveData->NewGame(0);
-            ccTestApplyBootOptions();
             ExitFlg = 1;
             break;
 
         case 3:
             saveData->LoadGame();
-            ccTestApplyBootOptions();
             ExitFlg = 1;
             break;
 

@@ -1,7 +1,7 @@
 #ifndef DEBUGMODE_H
 #define DEBUGMODE_H
 
-// Debug mode (configure.py --debug-mode, IMOQ_DEBUG_MODE): see docs/build.md
+// Optional debug mode enabled by `configure.py --debug-mode` (IMOQ_DEBUG_MODE)
 #ifdef IMOQ_DEBUG_MODE
 
 class ccSaveData;

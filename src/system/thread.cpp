@@ -1,4 +1,3 @@
-#include "source/testhook.h"
 #include "eekernel.h"
 #include "string.h"
 #include "system/system.h"
@@ -303,7 +302,6 @@ void ccThControl(void*)
     ccTscb* prev;
     for (;;) {
         SleepThread();
-        ccTestTick();
 
         prev = tscbCtrl;
         tscb = prev;

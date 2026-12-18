@@ -1,4 +1,3 @@
-#include "source/testhook.h"
 #include <algorithm>
 #include "source/ccSaveData.h"
 #include "source/sndlib.h"
@@ -319,9 +318,8 @@ static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
     int isStarted = 0;
 
     while (writerest > 4 && videoDecGetState(vd) != 3) {
-        // Test boots skip movies as if the player pressed start
-        if ((ccSys->pad[0].push || ccTestBootActive()) && vd->mpeg.frameCount > 10) {
-            if (ccTestBootActive() || (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | SCE_PADstart))) {
+        if (ccSys->pad[0].push && vd->mpeg.frameCount > 10) {
+            if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | SCE_PADstart)) {
                 videoDecAbort(videoDec);
                 retFlag = -1;
             }

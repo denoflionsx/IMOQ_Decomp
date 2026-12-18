@@ -11,7 +11,6 @@ class ccMask;
 class ccSkill;
 class ENERGY_T;
 
-// The callback typedef names are ours
 typedef int (*ccBossEffMissileCB)(float*, int);
 typedef int (*ccBossEffMeteoriteCB)(float*);
 typedef int (*ccBossEffMeteoCB)(float*);

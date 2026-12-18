@@ -365,49 +365,34 @@ int ccMemReduce(void* adrs, unsigned int newsize)
     return 1;
 }
 
-void (*ccAllocObserver)(void* adrs, unsigned int size, void* caller) = nullptr;
-void (*ccFreeObserver)(void* adrs) = nullptr;
-
-void* ccAllocateFrom(unsigned int align, unsigned int size, int flag, void* caller)
-{
-    void* adrs = _ccMalloc(align, size, 0, flag);
-    if (ccAllocObserver && adrs) {
-        ccAllocObserver(adrs, size, caller);
-    }
-    return adrs;
-}
-
 void* ccMalloc(unsigned int size)
 {
-    return ccAllocateFrom(0, size, 0, __builtin_return_address(0));
+    return _ccMalloc(0, size, 0, 0);
 }
 
 void* ccMallocB(unsigned int size)
 {
-    return ccAllocateFrom(0, size, 2, __builtin_return_address(0));
+    return _ccMalloc(0, size, 0, 2);
 }
 
 void* ccMemalign(unsigned int align, unsigned int size)
 {
-    return ccAllocateFrom(align, size, 0, __builtin_return_address(0));
+    return _ccMalloc(align, size, 0, 0);
 }
 
 void* ccMemalignB(unsigned int align, unsigned int size)
 {
-    return ccAllocateFrom(align, size, 2, __builtin_return_address(0));
+    return _ccMalloc(align, size, 0, 2);
 }
 
 void ccFree(void* adrs)
 {
-    if (ccFreeObserver && adrs) {
-        ccFreeObserver(adrs);
-    }
     _ccFree(adrs);
 }
 
 void* operator new(usize size)
 {
-    return ccAllocateFrom(0, size, 0, __builtin_return_address(0));
+    return ccMalloc(size);
 }
 
 void operator delete(void* adrs)

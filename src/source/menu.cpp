@@ -1,4 +1,3 @@
-#include "source/testhook.h"
 #include "source/menu.h"
 #include "source/debugmode.h"
 extern "C" const unsigned char menuSlashStr[8];
@@ -4385,12 +4384,6 @@ void ccThMenu(void* data)
     } while (!pl);
     for (;;) {
         tsmMenu->Breath(1);
-        ccTestMenuFrame();
-        ccTestHook.menuId = ccMenu->menu;
-        if (ccMenu->menu >= 0 && ccMenu->menu < std::ssize(menuList)) {
-            ccTestHook.menuSelect = menuList[ccMenu->menu].select;
-            ccTestHook.menuPage = menuList[ccMenu->menu].page;
-        }
 
         n = ccMenu->openReqNum;
         if (n >= 0) {
@@ -22801,21 +22794,6 @@ void ccHackMenu::Draw()
 }
 
 // Returns the pressed button; confirm needs every count to match
-// Test hook (TestCommand::FillGateHack): fill each core slot to what the area needs, as the player
-// does with the D-pad, when the player holds enough of every core
-static void FillGateHack(ccHackMenu* hm)
-{
-    const EVENTAREA_INFO* info = worldman->GetEventAreaInfo();
-    for (int i = 0; i < std::ssize(hm->setNum); i++) {
-        if (saveData->GetItemNum(0, 15, info->protect[i * 2]) < info->protect[i * 2 + 1]) {
-            return;
-        }
-    }
-    for (int i = 0; i < std::ssize(hm->setNum); i++) {
-        hm->setNum[i] = info->protect[i * 2 + 1];
-    }
-}
-
 int ccHackMenu::Select()
 {
     int ret;
@@ -23006,9 +22984,6 @@ void ccMenuCtrl::GtHackMenu()
         menuStatus = 1;
         exceptionDisp = 1;
         for (;;) {
-            if (ccTestTakeGateHackFill()) {
-                FillGateHack(hm);
-            }
             d = hm->Select();
             if (d) {
                 break;
