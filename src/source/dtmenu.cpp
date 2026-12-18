@@ -2196,7 +2196,6 @@ void ccDtMenu::SaveMenuDisp()
     int h;
     int m;
     int sec;
-    ccSaveSys* ss;
     int col;
     char buf[192];
 
@@ -2234,7 +2233,7 @@ void ccDtMenu::SaveMenuDisp()
 
         // Eight file names per settingKanji
         k = 0;
-        for (i = 0; i < std::ssize(ss->info); i++) {
+        for (i = 0; i < std::ssize(saveSys->info); i++) {
             col = i % 8;
             if (col == 0) {
                 buf[0] = 0;
@@ -2245,8 +2244,7 @@ void ccDtMenu::SaveMenuDisp()
                 menuWindow->DispSelectCursol(x, i * 20 + 96, ml->x, ml->page, alpha, 3);
             }
 
-            ss = saveSys;
-            info = &ss->info[i];
+            info = &saveSys->info[i];
             if (info->clearFlag > 0) {
                 settingKanji[k]->SetColor(6);
                 font->SetColor(6);
