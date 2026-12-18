@@ -300,9 +300,10 @@ void ccSaveSys::LoadInfoReq(int pn)
     }
 }
 
-void ccSaveSys::LoadInfoPrevReq(int pn)
+void ccSaveSys::LoadInfoPrevReq(int pn, int volume)
 {
     InitInfo();
+    ImportVolume = volume;
 
     proccess = 4;
     result = 4;
@@ -582,10 +583,7 @@ void ccSaveSys::MainProccess()
         proccess = 1;
 
         info = infoTemp;
-        vol = volumeNum - 1;
-        if (vol <= 0 || vol > 3) {
-            vol = 1;
-        }
+        vol = ImportVolume;
 
         if ((ret = ccMc->ReadSys(port, 0, info, sizeof(infoTemp), vol)) == 5) {
             if (operate == 1 || operate == 2) {
@@ -677,11 +675,7 @@ void ccSaveSys::MainProccess()
             result = 0x10014;
         }
 
-        vol = volumeNum - 1;
-        if (vol <= 0 || vol > 3) {
-            vol = 1;
-        }
-        result = ReadSlot(vol);
+        result = ReadSlot(ImportVolume);
 
         if (game) {
             game->gameCntStop = 0;
@@ -813,7 +807,7 @@ int ccSaveSys::ReadSlot(int vol)
         unsigned short sum0;
         SlotChecksum(sum0, sd, size);
         ret = 0x203F;
-        if ((unified ? GetInfo(fileNum) : GetInfoPrev(fileNum))->sum == sum0) {
+        if ((unified ? GetInfo(fileNum) : GetInfoPrev(fileNum))->sum == sum0 && (unified || sd->clearFlag == vol)) {
             if (!unified) {
                 saveData->Init(1); // fields earlier volumes did not save
             }
