@@ -1709,19 +1709,25 @@ void ccSaveData::InitSpcParam()
     int i;
     int j;
     ccItemList* il1;
-    ccSpcParam* spc;
     ccItemList* il;
+
+    // Equipment skills vary by volume. Data Drain is learned through the story.
+    for (int index = 0; index < imoq::kTotalCharacterCount; index++) {
+        for (short& skill : GetSkillList(index)) {
+            if (skill != 2) {
+                skill = -1;
+            }
+        }
+        ChangeEquipment(index, ccGetJobWeaponCategory(GetSpcParam(index)->job), -1);
+        for (int category = 6; category <= 9; category++) {
+            ChangeEquipment(index, category, -1);
+        }
+    }
+
     if (newGameFlag == 0 || newGameFlag == 2) {
         for (i = 1; i < 21; i++) {
             if (newGameFlag == 0 || !(partyMemberFlag & (1 << i)) || i == 2) {
-                ChangeEquipment(i, ccGetJobWeaponCategory(GetSpcParam(i)->job), -1);
-                ChangeEquipment(i, 6, -1);
-                ChangeEquipment(i, 7, -1);
-                ChangeEquipment(i, 8, -1);
-                ChangeEquipment(i, 9, -1);
-
                 il1 = ccGetSpcDefaultItemList(volumeNum, i);
-                spc = GetSpcParam(i); // unused
                 for (j = 0; j < 10; j++) {
                     if (il1->category >= 0) {
                         AddItem(i, il1->category, il1->id, il1->num);
@@ -1733,14 +1739,6 @@ void ccSaveData::InitSpcParam()
     }
 
     if (newGameFlag == 0) {
-        spc = GetSpcParam(0);
-
-        ChangeEquipment(0, ccGetJobWeaponCategory(spc->job), -1);
-        ChangeEquipment(0, 6, -1);
-        ChangeEquipment(0, 7, -1);
-        ChangeEquipment(0, 8, -1);
-        ChangeEquipment(0, 9, -1);
-
         il = ccGetPlayerDefaultItemList(volumeNum);
 
         for (i = 0; i < 24; i++) {
