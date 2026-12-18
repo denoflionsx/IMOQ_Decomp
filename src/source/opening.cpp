@@ -131,14 +131,6 @@ int ccOpening_Control::Main()
 
 int ccOpening_Control::LogoMain()
 {
-    static const char* const kOpeningFiles[4] = {
-        "opening.pss",
-        "opening2.pss",
-        "opening3.pss",
-        "opening4.pss",
-    };
-    const int volIdx = (m_NowVol >= 1 && m_NowVol <= 4) ? (m_NowVol - 1) : 0;
-    const char* openingFile = kOpeningFiles[volIdx];
     int br;
     switch (m_LogoAct) {
     case 0:
@@ -168,13 +160,8 @@ int ccOpening_Control::LogoMain()
         }
         break;
     case 3:
-
-        if (ccDecodeMpeg((char*)openingFile, 1) == 0) {
-            m_LogoAct = 4;
-        }
-        else {
-            m_LogoAct = 4;
-        }
+        Play_Volume_Opening(m_NowVol);
+        m_LogoAct = 4;
         break;
     case 4:
 

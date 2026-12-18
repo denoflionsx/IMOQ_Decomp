@@ -186,7 +186,7 @@ public:
     void SetSpcItemTown();
     void SetTradeItemTown();
     void NewGame(int f);
-    void LoadGame();
+    bool LoadGame();
     void ConvGame();
 
     void CheckWriteBbs(int& th, int& msg);

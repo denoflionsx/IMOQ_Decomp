@@ -1,5 +1,6 @@
 #include <algorithm>
 #include "source/ccSaveData.h"
+#include "source/mpeg.h"
 #include "source/sndlib.h"
 
 #include "system/cdvd.h"
@@ -254,6 +255,13 @@ static inline void WaitVblankMode(ccSystem* s)
     }
 
     s->vblankMode = 1;
+}
+
+void Play_Volume_Opening(int volume)
+{
+    static constexpr const char* files[] = { "opening.pss", "opening2.pss", "opening3.pss", "opening4.pss" };
+    const int index = volume >= 1 && volume <= std::ssize(files) ? volume - 1 : 0;
+    ccDecodeMpeg(files[index], 1);
 }
 
 int ccDecodeMpeg(const char* name, unsigned int flag)
