@@ -67,27 +67,20 @@ static const char* saveSysMsgMKDIR2 = "Creating save data.\0Do not remove memory
 static const char* saveSysMsgMKDIREND = "Save data created.\0\0\0\0";
 static const char* saveSysMsgMKDIRERR = "Data creation failed.\0\0\0\0";
 static const char* saveSysMsgClrDataOVERWRITE_10 =
-    "Data about to be overwritten is\0#R.hack//INFECTION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
+    "Data about to be overwritten is\0#R.hack//INFECTION Clear Data#W.\0\0\0";
 static const char* saveSysMsgClrDataOVERWRITE_11 = "Saving will result in loss of\0#R.hack//INFECTION Clear Data#W.\0Overwrite data?\0\0";
-static const char* saveSysMsgClrDataOVERWRITE_20 = "Data about to be overwritten is\0#R.hack//MUTATION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
+static const char* saveSysMsgClrDataOVERWRITE_20 = "Data about to be overwritten is\0#R.hack//MUTATION Clear Data#W.\0\0\0";
 static const char* saveSysMsgClrDataOVERWRITE_21 = "Saving will result in loss of\0#R.hack//MUTATION Clear Data#W.\0Overwrite data?\0\0";
-static const char* saveSysMsgClrDataOVERWRITE_30 = "Data about to be overwritten is\0#R.hack//OUTBREAK Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
+static const char* saveSysMsgClrDataOVERWRITE_30 = "Data about to be overwritten is\0#R.hack//OUTBREAK Clear Data#W.\0\0\0";
 static const char* saveSysMsgClrDataOVERWRITE_31 = "Saving will result in loss of\0#R.hack//OUTBREAK Clear Data#W.\0Overwrite data?\0\0";
 static const char* saveSysMsgClrDataOVERWRITE_40 = "Data about to be overwritten is\0#R.hack//QUARANTINE Clear Data#W.\0\0\0";
 static const char* saveSysMsgClrDataOVERWRITE_41 = "Saving will result in loss of\0#R.hack//QUARANTINE Clear Data#W.\0Overwrite data?\0\0";
 static const char* saveSysMsgNODIR = "There is no saved data for this\0game. Create new save data?\0\0\0";
-static const char* saveSysMsgNODIR_10 = "There is no saved data for\0.hack//INFECTION (each volume\0requires its own saved data).\0\0";
-static const char* saveSysMsgNODIR_11 = "Create new save data for\0.hack//INFECTION?\0\0\0";
-static const char* saveSysMsgNODIR_20 = "There is no saved data for\0.hack//MUTATION (each volume\0requires its own saved data).\0\0";
-static const char* saveSysMsgNODIR_21 = "Create new save data for\0.hack//MUTATION?\0\0\0";
-static const char* saveSysMsgNODIR_30 = "There is no saved data for\0.hack//OUTBREAK. (each volume\0requires its own saved data).\0\0";
-static const char* saveSysMsgNODIR_31 = "Create new save data for\0.hack//OUTBREAK?\0\0\0";
-static const char* saveSysMsgNODIR_40 = "There is no saved data for\0.hack//QUARANTINE (each volume\0requires its own saved data).\0\0";
-static const char* saveSysMsgNODIR_41 = "Create new save data for\0.hack//QUARANTINE?\0\0\0";
+static const char* saveSysMsgMissing = "No IMOQ save data was found.\0All four volumes share the same\0save data.\0\0";
+static const char* saveSysMsgCreate = "Create new IMOQ save data?\0\0\0\0";
 static const char* saveSysMsgNODIR_10_LD = "There is no .hack//INFECTION\0saved data.\0\0\0";
 static const char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved data.\0\0\0";
 static const char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
-static const char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
 static const char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
 static const char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 701KB is needed to\0save this game.\0Start the game anyway?\0";
 static const char* saveSysMsgMEMFULL_Boot =
@@ -145,19 +138,19 @@ static const char* saveSysMsg[64] = {
     saveSysMsgClrDataOVERWRITE_31,
     saveSysMsgClrDataOVERWRITE_40,
     saveSysMsgClrDataOVERWRITE_41,
-    saveSysMsgNODIR_10,
-    saveSysMsgNODIR_11,
-    saveSysMsgNODIR_20,
-    saveSysMsgNODIR_21,
-    saveSysMsgNODIR_30,
-    saveSysMsgNODIR_31,
-    saveSysMsgNODIR_40,
-    saveSysMsgNODIR_41,
+    saveSysMsgMissing,
+    saveSysMsgCreate,
+    saveSysMsgMissing,
+    saveSysMsgCreate,
+    saveSysMsgMissing,
+    saveSysMsgCreate,
+    saveSysMsgMissing,
+    saveSysMsgCreate,
     saveSysMsgNOFORMAT,
     saveSysMsgNODIR_10_LD,
     saveSysMsgNODIR_20_LD,
     saveSysMsgNODIR_30_LD,
-    saveSysMsgNODIR_40_LD,
+    saveSysMsgMissing,
     saveSysMsgDATA_BRK,
 };
 
@@ -515,39 +508,7 @@ void ccSaveSys::MainProccess()
                     if (operate == 2) {
                         break;
                     }
-                    if (operate == 1) {
-                        switch (volumeNum) {
-                        default:
-                            result = 0x103B;
-                            break;
-                        case 2:
-                            result = 0x103C;
-                            break;
-                        case 3:
-                            result = 0x103D;
-                            break;
-                        case 4:
-                            result = 0x103E;
-                            break;
-                        }
-                        proccess = 1;
-                        return;
-                    }
-
-                    switch (volumeNum) {
-                    default:
-                        result = 0x1032;
-                        break;
-                    case 2:
-                        result = 0x1034;
-                        break;
-                    case 3:
-                        result = 0x1036;
-                        break;
-                    case 4:
-                        result = 0x1038;
-                        break;
-                    }
+                    result = operate == 1 ? 0x103E : 0x1032;
                     proccess = 1;
                     return;
                 }
