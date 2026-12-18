@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\voicetbl.h"
-// Original header name unknown
 #ifndef VOICETBL_H
 #define VOICETBL_H
 

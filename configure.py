@@ -78,14 +78,6 @@ for _unit in LIBGCC_INTEGER_UNITS:
 
 GAS_VERSION = '2.9-dtls13010'
 AS_FLAGS = '-EL -march=r5900 -mabi=o64 -G0 -no-pad-sections -mno-pdr -mno-branch-relocs -Iinclude'
-MODERN_FLAGS = ('-EL -march=r5900 -mabi=eabi -mgp64 -mlong32 -mhard-float -msingle-float -mno-abicalls -fno-pic -G0 -O2 '
-                '-ffreestanding -fno-strict-aliasing -fno-delete-null-pointer-checks -fwrapv -nostdinc -Iinclude -Isrc')
-MODERN_COMPILERS = {
-    '.c': 'mips-linux-gnu-gcc -std=gnu89',
-    '.cpp': 'mips-linux-gnu-g++ -std=gnu++98 -fno-exceptions -fno-rtti -fpermissive -nostdinc++ -Wno-write-strings -Wno-multichar',
-}
-MODERN_ASSEMBLER = 'mips-linux-gnu-as -EL -march=r5900 -mabi=eabi -mgp64 -G0 -Iinclude'
-MODERN_LINKER = 'mips-linux-gnu-ld -EL --no-warn-mismatch -nostdlib'
 
 
 def unit_settings(table, unit, defaults=()):
@@ -126,111 +118,11 @@ def flat_name(path):
     return name
 
 
-def current_gcc_flags(unit, source, settings):
-    if settings.get('libgcc_layout') == 'integer':
-        return ['-DIN_LIBGCC2', '-D__GCC_FLOAT_NOT_NEEDED', '-Dinhibit_libc', '-DNO_ASM',
-                '-DL_' + unit.rsplit('/', 1)[1][2:], '-I' + str(source.parent),
-                '-include', str(source.with_name('ee-libgcc-target.h'))]
+def unit_defines(settings):
     return [flag for flag in shlex.split(settings.get('flags', '')) if flag.startswith('-D')]
 
 
-def modern_layout(layout, by_target):
-    shared = [f'{name} = 0x{value:X};' for name, value in sorted(layout['symbols'].items())]
-    text = '.text .text.*'
-    data = '.rodata .rodata.* .data .data.* .sdata .sdata.* .vutext .vudata'
-    bss = '.sbss .sbss.* .bss .bss.* COMMON'
-    init = '.init_array .init_array.* .ctors .ctors.*'
-    iostream = 'build/modern/src/msl/iostream.cpp.o'
-    gc_objects = {iostream, 'build/modern/src/mw/MWRTTI.cpp.o', 'build/modern/src/mw/NMWException.cpp.o',
-                  'build/modern/src/source/mwUtils_PS2.c.o'}
-
-    def place(objects, sections):
-        out = []
-        for obj in objects:
-            if obj == iostream and sections == init:
-                continue
-            entry = f'"{obj}"({sections})'
-            out.append(entry if obj in gc_objects and sections != init else f'KEEP({entry})')
-        return out
-
-    overlays = [t for t in layout['targets'] if t != 'main']
-    main = by_target['main']
-    body = place(main, text) + place(main, data)
-    body += ['. = ALIGN(0x10);', '__static_init = .;', *place(main, init), '__static_init_end = .;', '. = ALIGN(0x10);',
-             '_gp = . + 0x8000;', '__exception_table_start__ = .;', '__exception_table_end__ = .;',
-             '_overlay_group_addresses = .;', 'LONG(ADDR(.main));', f'LONG(ADDR(.{overlays[0]}));', '__data_end = .;',
-             '. = ALIGN(0x80);', '_fbss = .;', *place(main, bss), '. = ALIGN(_align_segment);']
-    lines = ['ENTRY(ENTRYPOINT)', *shared, f'_align_segment = {SEGMENT_ALIGNMENT:#x};', 'SECTIONS', '{',
-             f'\t. = 0x{layout["game"]["origin"]:X};', '\t.main :', '\t{', *(f'\t\t{l}' for l in body), '\t}', '\tOVERLAY :', '\t{']
-    for number, target in enumerate(overlays, 1):
-        objects = by_target.get(target, [])
-        region = ' '.join(f'BYTE(0x{v:02X});' for v in f'{target}.prg'.encode('ascii').ljust(32, b'\0'))
-        header = [f'LONG(0x336F574D); LONG({number}); LONG(ADDR(.{target}));',
-                  *(f'LONG(_{target}_{n});' for n in ('text_size', 'data_size', 'bss_size', 'init_start', 'init_end')), region]
-        obody = [*header, f'_{target}_text_start = .;', *place(objects, text), '. = ALIGN(0x80);', f'_{target}_data_start = .;',
-                 *place(objects, data), '. = ALIGN(0x10);', f'_{target}_init_start = .;', *place(objects, init),
-                 f'_{target}_init_end = .;', '. = ALIGN(0x80);', f'_{target}_bss_start = .;', *place(objects, bss),
-                 '. = ALIGN(_align_segment);',
-                 f'_{target}_text_size = ABSOLUTE(_{target}_data_start - _{target}_text_start);',
-                 f'_{target}_data_size = ABSOLUTE(_{target}_bss_start - _{target}_data_start);',
-                 f'_{target}_bss_size = ABSOLUTE(. - _{target}_bss_start);']
-        lines += [f'\t\t.{target}', '\t\t{', *(f'\t\t\t{l}' for l in obody), '\t\t}']
-    lines += ['\t}', '\tend = .;', '\t_end = .;', f'\t/DISCARD/ : {{ "{iostream}"({init}) *(.comment) *(.pdr) *(.mdebug*) '
-              '*(.gnu.attributes) *(.MIPS.abiflags) *(.reginfo) *(.note*) *(.eh_frame) *(.gcc_except_table*) }', '}']
-    return '\n'.join(lines) + '\n'
-
-
-def build_modern(ninja, layout, manifest_objects):
-    ninja.variable('modern_flags', MODERN_FLAGS)
-    ninja.rule('modern_cc', '$compiler $modern_flags -MD -MF $out.d -c $in -o $out', description='MODERN $in', depfile='$out.d', deps='gcc')
-    ninja.rule('modern_as', f'{MODERN_ASSEMBLER} -o $out $in', description='MODERN AS $in')
-    ninja.rule('modern_vu', '$python -m tools.buildtools.modern_vu $in $out', description='MODERN VU OBJECT $in')
-    ninja.rule('modern_mwas_object', 'llvm-objcopy -R .debug -R .line $in $out', description='MODERN MW AS OBJECT $in')
-    ninja.rule('modern_cpp_as', '$compiler $modern_flags -x assembler-with-cpp -c $in -o $out', description='MODERN AS $in')
-    ninja.rule('modern_ld', f'{MODERN_LINKER} --gc-sections -T $script -Map $map -o $out $in', description='MODERN LD $out')
-    by_target = {}
-    for entry in manifest_objects:
-        unit, target = entry['unit'], entry['target']
-        src = source_path(unit)
-        if src and src.suffix.lower() in ('.c', '.cpp'):
-            obj = f'build/modern/src/{unit}{src.suffix}.o'
-            gcc = unit_settings(GCC_UNITS, unit)
-            prefix = (src.suffix.lower() == '.cpp' and not gcc and unit_settings(MWCC_UNITS, unit, MWCC_DEFAULT)['prefix'])
-            exceptions = unit.startswith('msl/') or unit == 'mw/MWRTTI'
-            extra = ' -fexceptions' if exceptions else ''
-            if gcc.get('libgcc_layout'):
-                extra += ' ' + shlex.join(current_gcc_flags(unit, src, gcc))
-            if exceptions or unit in ('mw/NMWException', 'source/mwUtils_PS2'):
-                extra += ' -ffunction-sections -fdata-sections'
-            ninja.build(obj, 'modern_cc', str(src), implicit=['include/gte_macros.inc'],
-                        variables={'compiler': MODERN_COMPILERS[src.suffix.lower()] + extra + (f' -include {prefix}' if prefix else '')})
-        elif unit == 'source/crt0':
-            obj = 'build/modern/src/source/crt0.s.o'
-            ninja.build(obj, 'modern_mwas_object', entry['path'])
-        elif src and src.suffix == '.dsm':
-            obj = f'build/modern/src/{unit}.dsm.o'
-            ninja.build(obj, 'modern_vu', entry['path'], implicit=['tools/buildtools/modern_vu.py'])
-        elif src and src.suffix == '.S':
-            obj = f'build/modern/src/{unit}.S.o'
-            ninja.build(obj, 'modern_cpp_as', str(src), variables={'compiler': MODERN_COMPILERS['.c']})
-        else:
-            asm_src = str(src) if src else f'build/{unit}.s'
-            obj = f'build/modern/{unit}.s.o'
-            ninja.build(obj, 'modern_as', asm_src, implicit=['include/macro.inc', 'include/gte_macros.inc'])
-        by_target.setdefault(target, []).append(obj)
-    runtime = 'build/modern/src/modern/runtime.c.o'
-    ninja.build(runtime, 'modern_cc', 'src/modern/runtime.c', variables={'compiler': MODERN_COMPILERS['.c']})
-    by_target['main'].append(runtime)
-    write_file('build/modern/link.ld', modern_layout(layout, by_target))
-    objects = [o for target in layout['targets'] for o in by_target.get(target, [])]
-    elf = 'build/modern/IMOQ.elf'
-    ninja.build(elf, 'modern_ld', objects, implicit=['build/modern/link.ld'],
-                implicit_outputs=['build/modern/IMOQ.map'], variables={'script': 'build/modern/link.ld', 'map': 'build/modern/IMOQ.map'})
-    ninja.build('modern', 'phony', elf)
-    print('Run `ninja modern` for the modern GCC build.')
-
-
-def configure(clean, modern, linker_profile=None):
+def configure(clean, linker_profile=None):
     layout = tomllib.loads(Path('config/layout.toml').read_text())
     game = layout['game']
     if linker_profile is None:
@@ -321,7 +213,7 @@ def configure(clean, modern, linker_profile=None):
                         if not is_gas:
                             commands.append({'directory': str(Path.cwd()), 'file': str(src),
                                              'arguments': ['clang' if is_c else 'clang++', '-m32', '-std=gnu89' if is_c else '-std=c++98',
-                                                           '-Iinclude', '-Isrc', *current_gcc_flags(unit, src, gcc), '-fsyntax-only', str(src)]})
+                                                           '-Iinclude', '-Isrc', *unit_defines(gcc), '-fsyntax-only', str(src)]})
                         patch_args = []
                         deps = list(base_deps)
                         if unit in orders:
@@ -378,8 +270,6 @@ def configure(clean, modern, linker_profile=None):
                     implicit_outputs=['build/link.lcf', f'build/{main_basename}.xMAP', *rom_outputs, *map_outputs])
         ninja.build('build/iso.ok', 'sha1sum', 'config/iso.sha1', implicit=[f'iso/{info["basename"]}' for info in targets_meta.values()])
         ninja.build('build/rom.ok', 'sha1sum', 'config/rom.sha1', implicit=rom_outputs)
-        if modern:
-            build_modern(ninja, layout, manifest_objects)
         ninja.default(['build/iso.ok', 'build/rom.ok'])
     write_file('compile_commands.json', json.dumps(commands, indent=2) + '\n')
     print(f'Configured {len(targets_meta)} images ({len(manifest_objects)} objects).')
@@ -387,11 +277,8 @@ def configure(clean, modern, linker_profile=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    cleanup = parser.add_mutually_exclusive_group()
-    cleanup.add_argument('--clean', action='store_true', help='remove previous build and extracted assets')
-    cleanup.add_argument('-noc', '--noclean', action='store_true', help=argparse.SUPPRESS)
-    parser.add_argument('-modern', '--modern', action='store_true', help='add the `modern` target with current GCC')
+    parser.add_argument('--clean', action='store_true', help='remove previous build and extracted assets')
     parser.add_argument('--linker-profile', choices=('january', 'december'),
                         help='select MWLD (default: January 2002 when installed, otherwise December 2000)')
     args = parser.parse_args()
-    configure(args.clean, args.modern, args.linker_profile)
+    configure(args.clean, args.linker_profile)

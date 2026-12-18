@@ -216,7 +216,6 @@ public:
     /* 0xC0 */ ccBufferSamplingBox box[4];
 }; /* size 0x140 */
 
-// The typedef name is ours
 typedef ulong ccGifTag[2];
 
 class ccLayer_g0 {

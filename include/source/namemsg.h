@@ -1,5 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\namemsg.h"
-// Each TU gets its own copies; original header name unknown
+// Each TU gets its own copies
 #ifndef NAMEMSG_H
 #define NAMEMSG_H
 

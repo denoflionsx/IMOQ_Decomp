@@ -15,7 +15,6 @@ class ccClump;
 class ccIBossEff;
 class ccScFade;
 
-// The typedef name is ours
 typedef void (*ccBossBlurFunc)(float*, float*, unsigned int*);
 
 class ccBossBlur {
@@ -151,7 +150,6 @@ public:
 }; /* size 0x50 */
 typedef char check_size_ENTRYAFTERIMAGE_T[sizeof(ENTRYAFTERIMAGE_T) == 0x50 ? 1 : -1];
 
-// The typedef name is ours
 typedef void (*ccPreDrawCB)(ccAnm*);
 
 class ccBossAfterImageEx : public ccCoord {

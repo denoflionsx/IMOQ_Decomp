@@ -8,7 +8,6 @@
 extern "C" {
 #endif
 
-// The typedef name is ours
 typedef void (*StaticInitializer)(void);
 
 // Linker symbols for the main program

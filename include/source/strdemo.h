@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\strdemo.h"
-// Original header name unknown
 #ifndef STRDEMO_H
 #define STRDEMO_H
 

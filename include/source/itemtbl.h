@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\itemtbl.h"
-// Original header name unknown
 #ifndef ITEMTBL_H
 #define ITEMTBL_H
 

@@ -6407,7 +6407,7 @@ int ccAISystem::SendMessage(ccAISysMsg* m)
         return -1;
     }
 
-    // FAKEMATCH: the sender-slot output is inferred.
+    // FAKEMATCH
     if (!FindMessageSender(this, i, i)) {
         m->name = -1;
         m->state = 0;

@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\useitem.h"
-// Original header name unknown
 #ifndef USEITEM_H
 #define USEITEM_H
 

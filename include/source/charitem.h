@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\charitem.h"
-// Original header name unknown
 #ifndef CHARITEM_H
 #define CHARITEM_H
 

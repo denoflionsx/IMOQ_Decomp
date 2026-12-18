@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\spcchat.h"
-// Original header name unknown
 #ifndef SPCCHAT_H
 #define SPCCHAT_H
 

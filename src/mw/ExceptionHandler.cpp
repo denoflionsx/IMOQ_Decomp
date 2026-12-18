@@ -729,7 +729,6 @@ extern "C" void __unexpected(CatchInfo* previous)
 
     std::terminate();
 #else
-    // The modern runtime halts on throws and provides no MW catch-frame intrinsic.
     std::terminate();
 #endif
 }

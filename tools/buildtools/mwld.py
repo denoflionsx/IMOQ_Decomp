@@ -412,7 +412,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--linker', required=True)
     parser.add_argument('--wibo', required=True)
-    parser.add_argument('--lcf', type=Path, help='use an existing linker command file instead of generating one')
     parser.add_argument('manifest', type=Path)
     args = parser.parse_args()
     if file_matches(Path(args.linker), JANUARY_LINKER_HASH):
@@ -429,11 +428,8 @@ def main():
         shutil.rmtree(directory)
     directory.mkdir(parents=True)
     fixed, sections_by_obj = stage(manifest, directory, scoped_overlays)
-    if args.lcf:
-        layout = args.lcf.read_text()
-    else:
-        layout = generate_lcf(manifest, sections_by_obj)
-        (out / 'link.lcf').write_text(layout)
+    layout = generate_lcf(manifest, sections_by_obj)
+    (out / 'link.lcf').write_text(layout)
     derived = set(re.findall(r'^\t\t(\w+) = ', layout, re.M))
     assignments = ''.join(f'\t{name} = 0x{value:X};\n' for name, value in sorted(fixed.items()) if name not in derived)
     (directory / 'link.lcf').write_text(layout.replace('SECTIONS\n{\n', 'SECTIONS\n{\n' + assignments, 1))

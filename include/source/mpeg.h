@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\mpeg.h"
-// Original header name unknown
 #ifndef MPEG_H
 #define MPEG_H
 
