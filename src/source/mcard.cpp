@@ -439,7 +439,7 @@ static inline int McGetDirSync(int portNum, int slot, const char* name, unsigned
     return r;
 }
 
-int ccMcard::CheckPort(int portNum, int slot)
+int ccMcard::CheckPort(int portNum, int slot, bool check_space)
 {
     MC_INFO* info;
     int dirNum;
@@ -483,6 +483,9 @@ int ccMcard::CheckPort(int portNum, int slot)
         for (i = 0; i < dirNum; i++) {
             sceMcTblGetDir* d = &dirTbl[i];
             if (strcmp((char*)d->EntryName, entryName + 1) == 0) {
+                if (!check_space) {
+                    return -1;
+                }
                 totalA = 0;
 
                 imoq::CopyText(openname, mcDirName[kUnifiedSaveDirIndex]);
@@ -543,7 +546,7 @@ int ccMcard::CheckPort(int portNum, int slot)
             }
         }
 
-        if (info->free < imoq::kSaveRequiredKb) {
+        if (check_space && info->free < imoq::kSaveRequiredKb) {
             return 3;
         }
 
@@ -556,7 +559,7 @@ int ccMcard::CheckPort(int portNum, int slot)
     if (dirNum == -2) {
         return 2;
     }
-    if (info->free < imoq::kSaveRequiredKb) {
+    if (check_space && info->free < imoq::kSaveRequiredKb) {
         return 3;
     }
 
