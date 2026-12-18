@@ -9,7 +9,7 @@
 #include "mwUtils_PS2.h"
 
 // Not gp-relative in retail
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 2;
+int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 3;
 
 #include "source/camera.h"
 #include "source/ccSaveData.h"
@@ -265,8 +265,7 @@ void ccGame::ChangeArea(int a, int n)
 
 static inline void FadeScreen(int& fn, int t, int c0, int c1)
 {
-#pragma stale_hascall(0, 1, 1, 1)
-    fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
+    fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
 }
 
 int ccGame::CheckSceneReplace()
@@ -454,7 +453,7 @@ restart:
     saveData->Init(1);
     eventMng->Init();
 
-    ccStartEvent(2, 0);
+    ccStartEvent(3, 0);
     game->ChangeRequest(2, 7);
     while (1) {
         switch (PopRequest(game)) {
@@ -493,13 +492,12 @@ restart:
         default:
 
             if (eventMng->enablePhase >= 4) {
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1, 1, 1)
                 if (!game->pauseFlag) {
                     if (PadConnected(&ccSys->pad[0]) == 0) {
                         FlipOff(game);
                         evTscb->mask &= ~2;
                         ccSleepThread(evTscb);
-                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);
+                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
                         while (1) {
                             game->fade->SendPacket();
                             fb = font;

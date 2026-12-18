@@ -124,6 +124,7 @@ public:
     ccEntryObj* entryNpc(ccEntryParam* ep);
     void restoreEntry();
     ccEntryObj* entryMagicCircle(ccEntryParam* param);
+    void routineAllObject();
     void deleteAllObject();
     void deleteEnemy(ccEntryObj* obj);
     void routineEnemy();
@@ -144,7 +145,7 @@ extern ccEntryCtrl* g_entCtrl;
 
 void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src);
 void ccEntryParamClear(ccEntryParam* p);
-void ccRegisterNpc(int lid);
+int ccRegisterNpc(int lid);
 void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump);
 
 class ccEnemyList {

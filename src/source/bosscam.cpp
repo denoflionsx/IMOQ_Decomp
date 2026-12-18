@@ -395,7 +395,7 @@ void ccBossCam::SetTransfer()
 
         HiLen = MoveTransfer[1] - transfer[1];
 
-        MoveTransfer[1] -= (MoveTransfer[1] - transfer[1]) / 4.0f;
+        MoveTransfer[1] -= HiLen / 4.0f;
 
         if (HiLen < 8.0f) {
             MoveTransfer[1] = transfer[1];
@@ -407,7 +407,7 @@ void ccBossCam::SetTransfer()
 
         HiLen = transfer[1] + MaxRenge - MoveTransfer[1];
 
-        MoveTransfer[1] += (transfer[1] + MaxRenge - MoveTransfer[1]) / 4.0f;
+        MoveTransfer[1] += HiLen / 4.0f;
 
         if (HiLen < 8.0f) {
             MoveTransfer[1] = transfer[1] + MaxRenge;
@@ -445,7 +445,7 @@ void ccBossCam::SetTransfer()
 
         else if (MoveTransfer[1] > Range) {
             Len = MoveTransfer[1] - Range;
-            MoveTransfer[1] -= (MoveTransfer[1] - Range) / 4.0f;
+            MoveTransfer[1] -= Len / 4.0f;
 
             if (Len < 8.0f) {
                 MoveTransfer[1] = Range;
@@ -456,7 +456,7 @@ void ccBossCam::SetTransfer()
         else {
             Len = Range - MoveTransfer[1];
 
-            MoveTransfer[1] += (Range - MoveTransfer[1]) / 4.0f;
+            MoveTransfer[1] += Len / 4.0f;
 
             if (Len < 8.0f) {
                 MoveTransfer[1] = Range;

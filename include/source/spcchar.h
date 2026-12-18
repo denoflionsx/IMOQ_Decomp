@@ -136,7 +136,9 @@ public:
     void Initialise();
     int CheckSpc(int spcID);
     int EntrySpc(int spcID);
+    int LoadSpc(int spcID);
     void DelSpc(int listNum);
+    ccStream* LoadBodyCcs(int spcID);
     void DelBodyCcs(int spcID);
     void DelWeaponCcs(int listNum, int weaponID);
     void ChangeEquip(int category, int listNum, int newEquipID);

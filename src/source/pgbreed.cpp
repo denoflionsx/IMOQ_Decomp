@@ -31,6 +31,10 @@ static void dogActionAdult(ccChar* p);
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
+inline void SetNoteFunc(ccNoteFunc f, ccAnm* a)
+{
+    a->funcNoteProcess = f;
+}
 inline ccNoteFunc& NoteFunc(ccAnm* a)
 {
     return a->funcNoteProcess;
@@ -215,7 +219,6 @@ void ccRegisterInu()
     case 0:
         break;
     case 1:
-
         ccRegisterNpc(0x8D);
         ccRegisterNpc(0x8E);
         ccRegisterNpc(0x8F);
@@ -258,7 +261,6 @@ void ccRegisterInu()
         ccRegisterNpc(0xA);
         break;
     case 2:
-
         for (i = 0; i < 3; i++) {
             if (gp->type[i]) {
                 switch (i) {
@@ -296,7 +298,6 @@ void ccRegisterInu()
         ccRegisterNpc(0x10);
         break;
     case 3:
-
         for (i = 0; i < 3; i++) {
             if (gp->type[i]) {
                 switch (i) {
@@ -334,7 +335,6 @@ void ccRegisterInu()
         ccRegisterNpc(0x16);
         break;
     case 4:
-
         for (i = 0; i < 3; i++) {
             if (gp->type[i]) {
                 switch (i) {
@@ -374,8 +374,14 @@ void ccRegisterInu()
     }
 
     ccInitGusoRace();
-    if (gp->type[0] && gp->type[1] && gp->type[2] && game->town) {
-        ccRegisterGimmick(0x2D);
+    if (gp->type[0] && gp->type[1] && gp->type[2]) {
+        switch (game->town) {
+        case 0:
+            break;
+        default:
+            ccRegisterGimmick(0x2D);
+            break;
+        }
     }
 }
 
@@ -388,6 +394,8 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
 }
 
 // Adults (0x91-0x99) start idle; chicks wander between markers
+extern "C" const char pgTrallClumpName[] = "CMP_trall";
+
 ccPGuso::ccPGuso(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -429,10 +437,10 @@ ccPGuso::ccPGuso(ccEntry* ent)
     }
 
     ccsc = ent->ccsc;
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 
     ccscB = ccStream::GetCCSAdrs("cdogbodb");
-    clumpB = new ccClump((ccClumpChunk*)ccscB->GetChunkAdrsF("CMP_trall", 0));
+    clumpB = new ccClump((ccClumpChunk*)GetChunk(ccscB, "CMP_trall"));
 
     anmNum = 0;
 
@@ -440,9 +448,9 @@ ccPGuso::ccPGuso(ccEntry* ent)
     anmB = new ccAnm;
 
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[anmNum], 0), 0);
-    NoteFunc(anm) = inuCheckNote;
+    SetNoteFunc(inuCheckNote, anm);
     anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(pgAnmTblB[anmNum], 0), 0);
-    NoteFunc(anmB) = inuCheckNote;
+    SetNoteFunc(inuCheckNote, anmB);
 
     actChange = -1;
     actProcess = 0;
@@ -768,8 +776,8 @@ void ccPGuso::adultMain()
     ccDummyPosRotChunk* dmy;
     float ds;
     float deg;
-    float d0;
     float d1;
+    float d0;
     unsigned short deg0;
     unsigned short deg1;
     sceVu0FVECTOR tp;
@@ -972,11 +980,11 @@ static inline void JudgeGrowthTrait(short difference, short& result)
 
 void ccPGuso::JudgeGrowth(GROWTH_PARAM* gp, short (&judge)[6])
 {
-    short pure;
-    short iq;
-    short cruel;
-    short crooked;
     short smell;
+    short crooked;
+    short cruel;
+    short iq;
+    short pure;
 
     smell = gp->smell - grow.smell;
     crooked = gp->crooked - grow.crooked;
@@ -1679,6 +1687,11 @@ void ccPGuso::evoActAdult()
             if (anmNow->frameNow == 50) {
                 effEvolvePG(this);
             }
+            // FAKEMATCH: prevent MWCC 3.0b38 from jump-threading bne past the case 2 break
+            {
+                int x = evonum ? 1 : 2;
+                (void)x;
+            }
         }
         break;
     case 3:
@@ -1902,11 +1915,11 @@ void ccPGuso::adultSetup()
     }
     ccsname = ccsTblPG[localID];
     ccscC = ccStream::GetCCSAdrs(ccsname);
-    clumpC = new ccClump((ccClumpChunk*)ccscC->GetChunkAdrsF("CMP_trall", 0));
+    clumpC = new ccClump((ccClumpChunk*)GetChunk(ccscC, "CMP_trall"));
     anmC = new ccAnm;
     anmTbl = pgAnmPtrAdult[localID];
     anmC->SetAnm((ccAnmChunk*)ccscC->GetChunkAdrsF(anmTbl[0], 0), 0);
-    NoteFunc(anmC) = inuCheckNote;
+    SetNoteFunc(inuCheckNote, anmC);
 
     delFlag = 1;
 
@@ -1966,14 +1979,16 @@ static void setDog(int id)
     gp = saveData->GetGrowth(townNum);
 
     if (id > 0x99) {
-        markPos = markPosTbl[(townNum - 1) * 2];
+        int idx = townNum - 1;
+        markPos = markPosTbl[idx * 2];
         dmy = (ccDummyPosRotChunk*)GetMarker(markPos[0]);
         sceVu0CopyVector(ep.pos, dmy->pos);
 
         sceVu0CopyVector(ep.dirc, deg);
     }
     else {
-        markPos = markPosTbl[(townNum - 1) * 2 + 1];
+        int idx = townNum - 1;
+        markPos = markPosTbl[idx * 2 + 1];
         if (id > 0x91) {
             inuID = id - 0x92;
             if (inuID % 2 == 0) {
@@ -1996,8 +2011,9 @@ void ccSetChibiGuso()
 {
     GROWTH_PARAM* gp;
     int i;
+    int area = game->GetArea();
 
-    if (game->area) {
+    if (area) {
         return;
     }
 
@@ -2082,7 +2098,6 @@ void ccSetChibiGuso()
     }
 }
 
-// Chick commands; ignored during action 8 (evolving)
 static inline void SetDiscPos(ccPGuso* inu)
 {
     float deg;
@@ -2512,7 +2527,6 @@ void ccPGuso::effect()
     }
 }
 
-#pragma stale_hascall(0, 0, 1)
 void ccPGuso::moveCam()
 {
     switch (grow.level) {

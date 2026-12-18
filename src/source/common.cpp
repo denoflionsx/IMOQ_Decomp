@@ -359,11 +359,11 @@ void ccChar::SetBaseParam(ccBossParamData* d, ccBossParam* b)
 void ccChar::CalcReal(int flag)
 {
     if (base->type & 7) {
-        ccSpcParam* b;
         ccEquipmentParam* eq;
         ccCharParamElement* elm;
         ccCharParamElement* real;
         ccCharParamElement* tune;
+        ccSpcParam* b;
 
         b = (ccSpcParam*)GetPersonality();
         elm = &b->elm;
@@ -929,13 +929,14 @@ void ccRestoreSpcCondition(ccChar* ch)
     }
 }
 
+#pragma opt_propagation off
 void ccClearSpcCondition()
 {
     int i;
     int id;
+    int df;
     ccSpcChar* ch;
     ccCondition* con;
-    int df;
     ccSpcConditionEffectOFF();
 
     for (i = 0; i < 21; i++) {
@@ -959,6 +960,7 @@ void ccClearSpcCondition()
         }
     }
 }
+#pragma opt_propagation on
 
 int ccChar::CheckLevelUp()
 {
@@ -1132,14 +1134,14 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     }
 
     dmg = -1;
-    hit = h;
-    if (hit < 0) {
+    if (h < 0) {
         hit = rand() % 101;
     }
-    else if (!hit) {
+    else if (!h) {
         hit = 100;
     }
     else {
+        hit = h;
         h = -1;
     }
 
@@ -2998,10 +3000,10 @@ inline void ReduceErosion(ccSaveData* data, int erosion)
     }
 }
 
-inline void AddExperience(ccCharBaseParam* base, int exp)
+inline void AddExperience(ccChar* c, int exp)
 {
-    exp += base->exp;
-    base->exp = exp;
+    exp += c->base->exp;
+    c->base->exp = exp;
 }
 
 void ccExpDistributor(short lv)
@@ -3030,7 +3032,7 @@ void ccExpDistributor(short lv)
                 }
 
                 exp = expCalcTbl[10 + dlv];
-                AddExperience(pc->base, exp);
+                AddExperience(pc, exp);
                 sceVu0CopyVector(pos, pc->pos);
                 ccEntryFlyFontNewExp(19, exp, pos, pc);
             }
@@ -3039,7 +3041,7 @@ void ccExpDistributor(short lv)
             sp = saveData->GetSpcParam(i);
             if (sp->base.level < 99) {
                 int dlv;
-                int exp;
+                short exp;
 
                 dlv = lv - sp->base.level;
                 if (dlv < -10) {

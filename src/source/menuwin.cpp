@@ -662,6 +662,7 @@ void ccMenuWindow::DispSquareSB(int w, int h, int n0, int n1, int, char* str)
     DispScrollBar(w + 1, h, n0, n1);
 }
 
+#pragma opt_arithtransformation off
 void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
 {
     float x = dx + (w + 1) * su;
@@ -730,7 +731,8 @@ void ccMenuWindow::DispSlideBar(int w, int now, int m)
     SetScale(su, sv);
     MakePacket(13, 1);
 
-    SetPos((x = 6.0f + x) - 5.0f + now * (su * w + 18) / m, 6.0f + y);
+    x = 6.0f + x;
+    SetPos(x - 5.0f + now * (su * w + 18) / m, 6.0f + y);
     MakePacket(29, 1);
 
     SetColor(22);
@@ -746,9 +748,11 @@ void ccMenuWindow::DispSlideBar(int w, int now, int m)
 
 void ccMenuWindow::DispLineH(int h)
 {
-    float x = dx;
-    float y = dy;
+    float y;
     float len;
+    float x;
+    x = dx;
+    y = dy;
     SetType(1);
 
     len = 14.0f * h;
@@ -767,9 +771,11 @@ void ccMenuWindow::DispLineH(int h)
 
 void ccMenuWindow::DispLineV(int v)
 {
-    float x = dx;
-    float y = dy;
+    float x;
     float len;
+    float y;
+    x = dx;
+    y = dy;
     SetType(1);
 
     len = v * 20;
@@ -786,6 +792,7 @@ void ccMenuWindow::DispLineV(int v)
     MakePacket(DividerBottom, 1);
 }
 
+#pragma opt_arithtransformation reset
 void ccMenuWindow::DispButton(int bn)
 {
     float spd;
@@ -1377,16 +1384,14 @@ void ccFacePanel::Draw(float x, float y, int a)
 
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 38.0f + y);
 
-    name = "---/---";
-    font->MakePacketStr(name, 0);
+    font->MakePacketStr("---/---", 0);
 
     font->SetColor(22);
     font->SetAlpha(a);
 
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 66.0f + y);
 
-    name = "---/---";
-    font->MakePacketStr(name, 0);
+    font->MakePacketStr("---/---", 0);
 
     face->SetColor(7);
     face->SetAlpha(a);

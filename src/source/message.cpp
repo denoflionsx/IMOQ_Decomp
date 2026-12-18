@@ -301,10 +301,13 @@ void ccMessage::CloseInstant()
     windowStatus = 0;
 }
 
+// FAKEMATCH: opt_lifetimes splits sp's loop web above IRO CSE temp i*4 (flips $s2/$s3)
+#pragma opt_lifetimes on
 void ccMessage::SetMsg(ccMsgData* m, char* n)
 {
     signed short clm;
     int i;
+    char** sp;
     strCnt = 0;
     if (m->emode & 0x100) {
         clm = -1;
@@ -323,14 +326,16 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     data = m;
     msg.emode = m->emode;
     msg.chain = m->chain;
-    name = n;
+    sp = &name;
+    *sp = n;
     for (i = 0; i < 4; i++) {
         if (m->str[i]) {
+            sp = &m->str[i];
             sf[i] = ccKanjiStrlen(m->str[i]);
             strClm[i] = clm;
 
             if (sf[i] < 73) {
-                CopyMessageString(this, i, m->str[i]);
+                CopyMessageString(this, i, *sp);
             }
             else {
                 sf[i] = 0;
@@ -358,6 +363,7 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
 
     cursol = 0;
 }
+#pragma opt_lifetimes reset
 
 void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
 {
@@ -813,6 +819,11 @@ ccChatMsg::~ccChatMsg()
     delete window;
 }
 
+template <class T> static inline ccCharBaseParam* BaseOf(T* c)
+{
+    return c->base;
+}
+
 void ccChatMsg::Disp(int t)
 {
     sceVu0IVECTOR hv;
@@ -831,7 +842,7 @@ void ccChatMsg::Disp(int t)
         }
         if (cf[i] > 0) {
             if (ccCheckTarget(chatChar[i])) {
-                pos[2] = 0.9f * chatChar[i]->base->height;
+                pos[2] = 0.9f * BaseOf(chatChar[i])->height;
                 if (ccCalcTagPosChar(chatChar[i], hv, pos, 0)) {
                     scope[i][0] = hv[0] - cn[i] / 3;
                     scope[i][1] = hv[1] - 16;
@@ -850,9 +861,11 @@ void ccChatMsg::Disp(int t)
 
     for (int i = 0, col, a; i < 4; i++) {
         if (df & (1 << i)) {
-            col = 1;
             if (chatChar[i] == ccPartyManager.GetMemberChar(0)) {
                 col = 0x12;
+            }
+            else {
+                col = 1;
             }
 
             a = 72;

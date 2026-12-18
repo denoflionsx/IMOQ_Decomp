@@ -163,20 +163,19 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
-inline float* ccGetWorldPos(ccCoord* c)
-{
-    c->UpdateLWMatrix();
-    return c->lwMatrix[3];
-}
-
 inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
 {
     a->funcNoteProcess = func;
 }
 
+static inline char* CharName(ccChar* p)
+{
+    return p->base->name;
+}
+
 inline int FadeScreen(int t, int c0, int c1)
 {
-    return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
+    return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
 }
 
 static inline void FadeScreen(int& fd, int t, int c0, int c1)
@@ -185,8 +184,7 @@ static inline void FadeScreen(int& fd, int t, int c0, int c1)
     float y;
 
     y = x = 0.0f;
-#pragma stale_hascall(1, 1)
-    fd = scFadeDef->EntryFade(t, c0, c1, x, y, 512.0f, 384.0f);
+    fd = scFadeDef->EntryFade(t, c0, c1, x, y, SCREEN_W, SCREEN_H);
 }
 
 static void ccThPucciguso(ccTscb* tsm)
@@ -368,7 +366,7 @@ static void ccPuccigusoExit()
                     if (sp->base->id) {
                         sceVu0CopyVector(sp->dirc, d);
 
-                        *(u_long128*)t = 0;
+                        ZeroVector(t);
                         angle = DEG2RAD(RAD2DEG(d[2]) + puccigusoAngleTbl[i]);
                         t[0] += 150.0f * sinf(angle);
                         t[1] -= 150.0f * cosf(angle);
@@ -668,6 +666,20 @@ int ccPucciguso::ControlMove()
     float sx;
     float sy;
 
+    // The search starts as soon as the button is pressed
+    if (game->area == 1 && searchFlag == 0 && (ccSys->pad[0].push & 0x10)) {
+        if (Search(puccigusoSearchTbl[id])) {
+            searchFlag = 1;
+            guideMode = 40;
+            searchWait = 0;
+            guideWait = 20;
+            SetChatMsg(pgSearchMessages[id], targetName);
+            return 0;
+        }
+
+        SetChatMsg(pgNothingLeftMessages[id], 0);
+    }
+
     xx = yy = 0;
     dd = PI;
     deg = RAD2DEG(dd + dirc[2]) - 0x8000;
@@ -899,7 +911,7 @@ int ccPucciguso::GuideMove()
     sp = speed * speedRate;
     ccTransPosW2P(tp, targetPos);
     sceVu0SubVector(tp, tp, posP);
-    deg = DEG2RAD((unsigned short)RAD2DEG(atan2f(tp[1], tp[0])) + 0x4000);
+    deg = DEG2RAD((unsigned short)((unsigned short)RAD2DEG(atan2f(tp[1], tp[0])) + 0x4000));
     dirc[2] = deg;
     tp[2] = 0.0f;
     if (sqrtf(sceVu0InnerProduct(tp, tp)) <= searchRange) {
@@ -1261,7 +1273,8 @@ void ccPucciguso::PawSmoke(float d, int mask)
     sceVu0RotMatrixZ(m, m, d);
     if (mask & 1) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
-        sceVu0CopyVector(p, ccGetWorldPos(op));
+        op->UpdateLWMatrix();
+        sceVu0CopyVector(p, op->lwMatrix[3]);
         p[3] = 1.0f;
         ZERO_VECTOR(s);
         s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
@@ -1272,7 +1285,8 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     if (mask & 2) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 fr leg2", 0, 0);
-        sceVu0CopyVector(p, ccGetWorldPos(op));
+        op->UpdateLWMatrix();
+        sceVu0CopyVector(p, op->lwMatrix[3]);
         p[3] = 1.0f;
         ZERO_VECTOR(s);
         s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
@@ -1283,7 +1297,8 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     if (mask & 4) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 rl leg2", 0, 0);
-        sceVu0CopyVector(p, ccGetWorldPos(op));
+        op->UpdateLWMatrix();
+        sceVu0CopyVector(p, op->lwMatrix[3]);
         p[3] = 1.0f;
         ZERO_VECTOR(s);
         s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
@@ -1294,7 +1309,8 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     if (mask & 8) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 rr leg2", 0, 0);
-        sceVu0CopyVector(p, ccGetWorldPos(op));
+        op->UpdateLWMatrix();
+        sceVu0CopyVector(p, op->lwMatrix[3]);
         p[3] = 1.0f;
         ZERO_VECTOR(s);
         s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
@@ -1363,7 +1379,6 @@ void ccPucciguso::DrawPG()
 
     if (transDist != 0) {
         if (game->area == 0) {
-#pragma stale_hascall(0, 1)
             rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
         }
         else {
@@ -1437,7 +1452,7 @@ void ccPucciguso::SetChatMsg(char* str, char* name)
                     strcpy(dst, name);
                 }
                 else {
-                    strcpy(dst, getPartyMenberChar(0)->base->name);
+                    strcpy(dst, CharName(getPartyMenberChar(0)));
                 }
 
                 while (*dst) {

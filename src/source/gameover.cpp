@@ -157,7 +157,7 @@ void ccGameOverNoise::NOISE()
     case 3:
         ccSys->SetClearColor(0);
 
-        if (game->area == 2) {
+        if (game->GetArea() == 2) {
             if (worldman->dungeon[game->GetDungeon()]) {
                 worldman->dungeon[game->GetDungeon()]->fog = 0;
             }
@@ -262,11 +262,6 @@ void ccGameOverNoise::Noise4()
     noizSW = 1;
 }
 
-inline ccLayer*& FadeLayer(ccScFade* f)
-{
-    return f->layer;
-}
-
 void ccGameOverNoise::StretchTV_Y()
 {
     int Ay2;
@@ -287,13 +282,12 @@ void ccGameOverNoise::StretchTV_Y()
     as2 = 0.85714287f * as;
 
     if (FlashSW && 0.5 > as) {
-        FadeLayer(SF1) = &sysLayer;
+        SF1->layer = &sysLayer;
         SF1->EntryFlash(6, 0x80FFFFFF);
         FlashSW = 0;
     }
 
     SF1->SendPacket();
-#pragma stale_hascall(0, 0, 0, 0, 1)
     view->SetFrame(0.0f, Cy, 512.0f, Ay, 256.0f, Ay / 2.0f, 1.0f, as);
 }
 

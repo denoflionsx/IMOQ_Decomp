@@ -24,6 +24,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 #include "system/sysview.h"
+#include "system/fade.h"
 
 #include "libvu0.h"
 #include "math.h"
@@ -64,6 +65,8 @@ static AIRSHIP* town03Ship;
 // Town map window origin on screen
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
+static const float iconW = 54.0f;
+static const float iconH = 59.0f;
 
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
@@ -338,30 +341,15 @@ LIGHT_INFO town03Light[12] = {
     { 1, "LGT_omni06" },  { 1, "LGT_omni07" }, { 1, "LGT_omni08" }, { 1, "LGT_omni09" }, { 1, "LGT_omni10" }, { 1, "LGT_omni11" },
 };
 
-// A world coordinate in map steps
-static inline int MapStep(float v, float step)
-{
-    int t = v / 100.0f;
-    return t * step;
-}
-
-// Whether a map y lies below the top edge of the map window
-static inline unsigned char InMapY(float y)
-{
-    return y > mapY;
-}
-
 inline void SetMapFrame(ccLayer* l)
 {
-#pragma stale_hascall(0, 1, 0, 1, 0, 1, 0, 1)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 // The enlarged map covers the whole screen.
 inline void SetFullMapFrame(ccLayer* l)
 {
-#pragma stale_hascall(1, 0, 0, 0, 0, 0, 1, 1)
-    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    l->view->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
 }
 
 // Describes the null texture the water surfaces draw through
@@ -438,19 +426,19 @@ ROOTTOWN03::ROOTTOWN03()
         modelArray[i] = new STATICMODEL(ccs, &RT_MODELTABLE03[i]);
     }
 
-    bg2[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3bac1", 0));
-    bg2[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3bac2", 0));
-    bg2[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3mou1", 0));
-    bg2[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3mou2", 0));
+    bg2[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3bac1"));
+    bg2[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3bac2"));
+    bg2[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3mou1"));
+    bg2[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3mou2"));
     bg2[0]->SetFogSw(0);
     bg2[1]->SetFogSw(0);
     bg2[2]->SetFogSw(0);
     bg2[3]->SetFogSw(0);
 
     if (saveData->crisis) {
-        cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3dat1_1", 0));
-        cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3dat1_2", 0));
-        cbg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr3dat1_3", 0));
+        cbg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3dat1_1"));
+        cbg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3dat1_2"));
+        cbg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr3dat1_3"));
         cbg[0]->SetFogSw(0);
         cbg[1]->SetFogSw(0);
         cbg[2]->SetFogSw(0);
@@ -693,7 +681,7 @@ void ROOTTOWN03::DrawMap()
     int alpha;
     int coveralpha;
     int fx;
-    int fy;
+    float fy;
     float fz;
     int fa;
     addy = 0;
@@ -762,16 +750,15 @@ void ROOTTOWN03::DrawMap()
         for (i = 0; i < 3; i++) {
             if (raceFlag[i]) {
                 sceVu0CopyVector(fpos, raceFlag[i]->pos);
-                fx = MapStep(fpos[0], stepw) + 16;
-                fy = MapStep((int)(-1.0f * fpos[1]), steph) + 46;
-                if (InMapY(24.0f + (80.0f + (mapY + fy) - cy - addy))) {
-                    // FAKEMATCH: the redundant cast keeps this out of CSE with the InMapY test.
-                    fz = 24.0f + (80.0f + (mapY + (int)fy) - cy - addy);
+                fx = (int)((int)(fpos[0] / 100.0f) * stepw);
+                fy = (int)((int)((int)(-1.0f * fpos[1]) / 100.0f) * steph) + 46;
+                if (24.0f + (80.0f + (mapY + fy) - cy - addy) > mapY) {
+                    fz = 24.0f + (80.0f + (mapY + fy) - cy - addy);
                     if (fz < 196.0f) {
                         map[3]->SetTexPos(0xE8, i * 24 + 0x90, 1);
                         map[3]->SetDrawSize(24.0f, 24.0f);
                         map[3]->SetTexelSize(24, 24);
-                        map[3]->SetPos(12.0f + (mapX + 80.0f + fx - 24.0f), fz - 12.0f);
+                        map[3]->SetPos(12.0f + (mapX + 80.0f + (fx + 16) - 24.0f), fz - 12.0f);
                         map[3]->SetAlpha((int)(128.0f * raceFlag[i]->GetAlpha()));
 
                         fa = (int)(fz - mapY);
@@ -824,14 +811,14 @@ void ROOTTOWN03::DrawMap()
             }
 
             if (RT03ICONPOS[i].x > mapw / 2) {
-                map[1]->SetPos(mapX + RT03ICONPOS[i].x, mapY + RT03ICONPOS[i].y - cy - addy - 59.0f);
+                map[1]->SetPos(mapX + RT03ICONPOS[i].x, mapY + RT03ICONPOS[i].y - cy - addy - iconH);
                 RT03ICONPOS[i].tmpx = (int)(mapX + RT03ICONPOS[i].x);
-                RT03ICONPOS[i].tmpy = (int)(mapY + RT03ICONPOS[i].y - cy - addy - 59.0f);
+                RT03ICONPOS[i].tmpy = (int)(mapY + RT03ICONPOS[i].y - cy - addy - iconH);
             }
             else {
-                map[1]->SetPos(6.0f + (mapX + RT03ICONPOS[i].x) - 54.0f, mapY + RT03ICONPOS[i].y - cy - addy - 59.0f);
-                RT03ICONPOS[i].tmpx = (int)(6.0f + (mapX + RT03ICONPOS[i].x) - 54.0f);
-                RT03ICONPOS[i].tmpy = (int)(mapY + RT03ICONPOS[i].y - cy - addy - 59.0f);
+                map[1]->SetPos(6.0f + (mapX + RT03ICONPOS[i].x) - iconW, mapY + RT03ICONPOS[i].y - cy - addy - iconH);
+                RT03ICONPOS[i].tmpx = (int)(6.0f + (mapX + RT03ICONPOS[i].x) - iconW);
+                RT03ICONPOS[i].tmpy = (int)(mapY + RT03ICONPOS[i].y - cy - addy - iconH);
                 if (!ccCheckGusoRace()) {
                     map[1]->ctrl |= 0x20;
                 }
@@ -850,19 +837,19 @@ void ROOTTOWN03::DrawMap()
                 map[1]->ctrl &= ~0x40;
             }
             if (RT03ICONPOS[i].x > mapw / 2) {
-                map[1]->SetPos(15.0f + (mapX + RT03ICONPOS[i].x), 14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - 59.0f));
+                map[1]->SetPos(15.0f + (mapX + RT03ICONPOS[i].x), 14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - iconH));
                 RT03ICONPOS[i].tmpx2 = (int)(15.0f + (mapX + RT03ICONPOS[i].x));
-                RT03ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - 59.0f));
+                RT03ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - iconH));
             }
             else {
                 if (i == 3) {
-                    map[1]->SetPos(6.0f + (15.0f + (mapX + RT03ICONPOS[i].x) - 54.0f), 6.0f + (14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - 59.0f)));
+                    map[1]->SetPos(6.0f + (15.0f + (mapX + RT03ICONPOS[i].x) - iconW), 6.0f + (14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - iconH)));
                 }
                 else {
-                    map[1]->SetPos(6.0f + (15.0f + (mapX + RT03ICONPOS[i].x) - 54.0f), 14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - 59.0f));
+                    map[1]->SetPos(6.0f + (15.0f + (mapX + RT03ICONPOS[i].x) - iconW), 14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - iconH));
                 }
-                RT03ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (mapX + RT03ICONPOS[i].x) - 54.0f));
-                RT03ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - 59.0f));
+                RT03ICONPOS[i].tmpx2 = (int)(6.0f + (15.0f + (mapX + RT03ICONPOS[i].x) - iconW));
+                RT03ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT03ICONPOS[i].y - cy - addy - iconH));
             }
             if (!ccCheckGusoRace()) {
                 map[1]->SetAlpha(RT03ICONPOS[i].alpha);
@@ -945,14 +932,6 @@ void ROOTTOWN03::DrawMap()
     map[3]->SendPacketS();
     map[0]->SendPacketS();
     map[1]->SendPacketS();
-}
-
-inline void SetUVOf(ccAnm* a, float u, float v, int n)
-{
-    unsigned short iu = Ftoi12(u);
-    unsigned short iv = Ftoi12(v);
-
-    a->SetUV(iu, iv, 0, n);
 }
 
 void ROOTTOWN03::Draw()

@@ -564,7 +564,7 @@ static void ccFileListLoad(void* data)
             do {
                 index = cmp;
                 chgFlag = 0;
-                while (category = sceneFileList[index].category == sceneFileList[index + 1].category) {
+                while ((category = sceneFileList[index].category) == sceneFileList[index + 1].category) {
                     fdcmp1 = searchFname(&sceneFileList[index]);
                     fdcmp2 = searchFname(&sceneFileList[index + 1]);
                     if (fdcmp1->ofs > fdcmp2->ofs) {

@@ -651,7 +651,7 @@ VOICE_DATA fountainVoiceTblE[29] = {
     { 0x007A2800, 0x000641AC },
 };
 
-VOICE_DATA partyInOutVoiceTblE[54] = {
+VOICE_DATA partyInOutVoiceTblE[63] = {
     UNVOICED_LINE,
     UNVOICED_LINE,
     UNVOICED_LINE,
@@ -706,9 +706,18 @@ VOICE_DATA partyInOutVoiceTblE[54] = {
     { 0x00DF9800, 0x0005C532 },
     { 0x00E56000, 0x0004FD66 },
     { 0x00EA6000, 0x0002FFA4 },
+    { 0x00ED6000, 0x00040CDE },
+    { 0x00F17000, 0x0002BE3E },
+    { 0x00F43000, 0x0002933C },
+    { 0x00F6C800, 0x000677E6 },
+    { 0x00FD4000, 0x0003C000 },
+    { 0x01010000, 0x00056480 },
+    { 0x01066800, 0x00046150 },
+    { 0x010AD000, 0x0005408E },
+    { 0x01101800, 0x00050FCE },
 };
 
-VOICE_DATA spcTalkVoiceTblE[36] = {
+VOICE_DATA spcTalkVoiceTblE[42] = {
     UNVOICED_LINE,
     UNVOICED_LINE,
     { 0x00000000, 0x000342C4 },
@@ -745,9 +754,15 @@ VOICE_DATA spcTalkVoiceTblE[36] = {
     { 0x006FA800, 0x0002FF32 },
     { 0x0072A800, 0x0001C0C2 },
     { 0x00747000, 0x0005AC56 },
+    { 0x007A2000, 0x00021984 },
+    { 0x007C4000, 0x00026A1A },
+    { 0x007EB000, 0x0001F890 },
+    { 0x0080B000, 0x0005E87C },
+    { 0x0086A000, 0x00036F06 },
+    { 0x008A1000, 0x00039662 },
 };
 
-VOICE_DATA presentVoiceTblE[90] = {
+VOICE_DATA presentVoiceTblE[105] = {
     UNVOICED_LINE,
     UNVOICED_LINE,
     UNVOICED_LINE,
@@ -838,6 +853,21 @@ VOICE_DATA presentVoiceTblE[90] = {
     { 0x01D08800, 0x000384F4 },
     { 0x01D41000, 0x0007CB38 },
     { 0x01DBE000, 0x000CE098 },
+    { 0x01E8C800, 0x00020800 },
+    { 0x01EAD000, 0x00024400 },
+    { 0x01ED1800, 0x00040000 },
+    { 0x01F11800, 0x0003B800 },
+    { 0x01F4D000, 0x00041C72 },
+    { 0x01F8F000, 0x00032B5E },
+    { 0x01FC2000, 0x0002B640 },
+    { 0x01FED800, 0x00048738 },
+    { 0x02036000, 0x0005C3CE },
+    { 0x02092800, 0x00083604 },
+    { 0x02116000, 0x0001BD56 },
+    { 0x02132000, 0x0001F8BA },
+    { 0x02152000, 0x00026E26 },
+    { 0x02179000, 0x0002E400 },
+    { 0x021A7800, 0x0003EF4A },
 };
 
 VOICE_DATA inu0VoiceTblE[8] = {
@@ -861,10 +891,10 @@ VOICE_DATA inu3VoiceTblE[7] = {
 };
 
 VOICE_DATA fidhellVoiceTblE[4] = {
-    { 0x00000000, 0x000AF1F4 },
-    { 0x000AF800, 0x000BB080 },
-    { 0x0016B000, 0x000B2E6C },
-    { 0x0021E000, 0x000AC66E },
+    { 0x00000000, 0x0009D400 },
+    { 0x0009D800, 0x000AB200 },
+    { 0x00149000, 0x0009E000 },
+    { 0x001E7000, 0x000B2400 },
 };
 
 // English lines in bank file 0x14 that replace party lines 3-5, talk lines 2-3 and

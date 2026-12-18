@@ -29,12 +29,12 @@ short f_limitTbl[20] = {
 };
 
 // NUL-separated lines
-static char* saveSysMsgNOCARD1 = "memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
-static char* saveSysMsgNOCARD2 = "memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
+static char* saveSysMsgNOCARD1 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
+static char* saveSysMsgNOCARD2 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
 static char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
 static char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
 static char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
-                                  "706KB is needed.\0\0\0";
+                                  "682KB is needed.\0\0\0";
 static char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
 static char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
 static char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
@@ -82,9 +82,9 @@ static char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved data.\0
 static char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
 static char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
 static char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
-static char* saveSysMsgNOCARD_Boot = "memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 706KB is needed to\0save this game.\0Start the game anyway?\0";
+static char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 682KB is needed to\0save this game.\0Start the game anyway?\0";
 static char* saveSysMsgMEMFULL_Boot =
-    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 706KB\0is needed to save this game.\0Start the game anyway?\0";
+    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 682KB\0is needed to save this game.\0Start the game anyway?\0";
 
 // Indexed by message number
 static char* saveSysMsg[64] = {
@@ -252,16 +252,19 @@ void ccSaveSys::EndReq()
         ccDeleteThread(tscb);
         tscb = 0;
     }
+    game->pauseFlag = 0;
 }
 
 void ccSaveSys::SlotSelectReq()
 {
+    game->pauseFlag = 0;
     proccess = 2;
     result = 13;
 }
 
 void ccSaveSys::LoadInfoReq(int pn)
 {
+    game->pauseFlag = 1;
     InitInfo();
 
     proccess = 3;
@@ -441,9 +444,7 @@ void ccSaveSys::MainProccess()
     if ((result & 0xFFF) == 1) {
         return;
     }
-    SetPauseFlag(1, game);
     chk = ccMc->CheckPort(port, 0);
-    SetPauseFlag(0, game);
     if (chk == 0) {
         if (port == 0) {
             result = 0x2005;
@@ -558,7 +559,6 @@ void ccSaveSys::MainProccess()
         }
     }
 
-    SetPauseFlag(1, game);
     memset(infoTemp, -1, sizeof(infoTemp));
 
     switch (proccess) {
@@ -731,21 +731,22 @@ void ccSaveSys::MainProccess()
             result = 0x10014;
         }
 
-        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
+        sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
         vol = volumeNum - 1;
         if (vol <= 0 || vol > 3) {
             vol = 1;
         }
 
-        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData), vol)) == 5) {
+        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, vol)) == 5) {
             result = 0x2018;
         }
         else {
             info = saveSys->GetInfoPrev(fileNum);
-            SlotChecksum(sum0, sd, sizeof(ccSaveData));
+            SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
             unsigned short sum1 = info->sum;
             if (sum1 == sum0) {
                 *saveData = *sd;
+                *saveDataEx = *(ccSaveDataEx*)(sd + 1);
                 result = 0x2017;
             }
             else {
@@ -856,18 +857,10 @@ void ccSaveSys::MainProccess()
             result = 0x2027;
             break;
         }
-        InitInfo();
-        info = saveSys->GetInfo(0);
-        if (ccMc->SaveSys(port, 0, info, sizeof(infoTemp)) == 5) {
-            result = 0x2027;
-        }
-        else {
-            result = 0x1026;
-        }
+        result = 0x1026;
         break;
     }
     }
-    SetPauseFlag(0, game);
 }
 
 void ccSaveSys::NextProccess(int sel)
@@ -1002,9 +995,6 @@ void ccSaveSys::NextProccess(int sel)
     case 0x28:
     case 0x29:
         if (sel == 0) {
-            // FAKEMATCH
-            sel = 0;
-
             return;
         }
         result = 1;
@@ -1387,9 +1377,17 @@ void ccSaveData::NewGame(int f)
 
     InitTradeItem();
 
-    // A new game starts with one important item 5
     if (!f) {
         AddItem(0, 15, 5, 1);
+    }
+    if (!f) {
+        AddItem(0, 15, 0x46, 1);
+        for (i = 0; i <= 5; i++) {
+            AddItem(0, 15, i, 2);
+        }
+        for (i = 0x1A; i <= 0x29; i++) {
+            AddItem(0, 15, i, 5);
+        }
     }
 
     setCameraCtrlType(camType);
@@ -3071,9 +3069,9 @@ void ccSaveData::ReadNewMail(int num)
 int ccSaveData::SetGusoRaceRecord(int course, short time, short no)
 {
     int ret;
+    int t;
     int d;
     ccGusoRaceRank* rank;
-    int t;
     ccGusoRaceRecord* def;
     int i;
     int j;
@@ -3113,20 +3111,12 @@ int ccSaveData::SetGusoRaceRecord(int course, short time, short no)
 
 ccItemList* ccSaveData::GetItemList(int n)
 {
-    if (n >= 18) {
-        return saveDataEx->GetItemList(n - 18);
-    }
-
-    return itemList[n];
+    return (n >= 18) ? saveDataEx->GetItemList(n - 18) : itemList[n];
 }
 
 ccItemList* ccSaveData::GetSpcTradeList(int n)
 {
-    if (n + 1 >= 18) {
-        return saveDataEx->GetSpcTradeList(n - 17);
-    }
-
-    return spcTradeList[n];
+    return (n + 1 >= 18) ? saveDataEx->GetSpcTradeList(n - 17) : spcTradeList[n];
 }
 
 // Mutation's new NPCs follow the 48 of Infection
@@ -3163,20 +3153,12 @@ int ccSaveData::GetNpcTradeIndex(int n)
 ccItemList* ccSaveData::GetNpcTradeList(int n)
 {
     n = GetNpcTradeIndex(n);
-    if (n >= 48) {
-        return saveDataEx->GetNpcTradeList(n - 48);
-    }
-
-    return npcTradeList[n];
+    return (n >= 48) ? saveDataEx->GetNpcTradeList(n - 48) : npcTradeList[n];
 }
 
 short* ccSaveData::GetSkillList(int n)
 {
-    if (n >= 18) {
-        return saveDataEx->GetSkillList(n - 18);
-    }
-
-    return skillList[n];
+    return (n >= 18) ? saveDataEx->GetSkillList(n - 18) : skillList[n];
 }
 
 int ccSaveData::GetTalkNum(int id)
@@ -3198,13 +3180,14 @@ void ccSaveData::SetTalkNum(int id, int n)
     }
 }
 
+static inline int GetPartyTimeEx(ccSaveDataEx* ex, int n)
+{
+    return ex->partyTime[n];
+}
+
 int ccSaveData::GetPartyTime(int id)
 {
-    if (id >= 18) {
-        return saveDataEx->partyTime[id - 18];
-    }
-
-    return partyTime[id - 1];
+    return (id >= 18) ? GetPartyTimeEx(saveDataEx, id - 18) : partyTime[id - 1];
 }
 
 void ccSaveData::SetPartyTime(int id, int t)
@@ -3239,13 +3222,14 @@ void ccSaveData::UpdatePartyTime(int id)
     }
 }
 
+static inline int GetSpcPresentEx(ccSaveDataEx* ex, int n)
+{
+    return ex->spcPresent[n];
+}
+
 int ccSaveData::GetSpcPresent(int id)
 {
-    if (id >= 18) {
-        return saveDataEx->spcPresent[id - 18];
-    }
-
-    return spcPresent[id - 1];
+    return (id >= 18) ? GetSpcPresentEx(saveDataEx, id - 18) : spcPresent[id - 1];
 }
 
 void ccSaveData::SetSpcPresent(int id, int n)
@@ -3273,11 +3257,7 @@ void ccSaveData::AddSpcPresent(int id, int n)
 
 ccSpcParam* ccSaveData::GetSpcParam(int n)
 {
-    if (n >= 18) {
-        return saveDataEx->GetSpcParam(n - 18);
-    }
-
-    return &spcParam[n];
+    return (n >= 18) ? saveDataEx->GetSpcParam(n - 18) : &spcParam[n];
 }
 
 ccSaveDataEx::ccSaveDataEx()

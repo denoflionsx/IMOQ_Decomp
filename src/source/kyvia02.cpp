@@ -219,7 +219,7 @@ ccBossKyvia02::ccBossKyvia02(int kLv)
 
     InitBossCamera(450.0f, 1050.0f);
     CamRotX = 0.26f;
-    bossCam->Xrot = CamRotX;
+    bossCam->SetXrot(CamRotX);
     bossCam->SetRotXLimit(0.6f);
     bossCam->SetZrotControlFlag(1);
 
@@ -382,7 +382,6 @@ void ccBossKyvia02::Action()
 
         affectColorCnt = -10;
         if (anmStatus) {
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
             affectColorFix = 0;
             affectColor = 0;
             affectColorRate = 0;
@@ -401,11 +400,9 @@ void ccBossKyvia02::Action()
     case 4:
 
         LightAtk();
-#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 5:
-#pragma stale_hascall(0, 1)
 
         MegidFlame();
         SpdDown(0.0f, 5.0f);
@@ -643,6 +640,24 @@ void ccBossKyvia02::Main()
         centerDist = ccGetDist(posP, centerPosP);
         centerDirc = ccGetDirc(posP, centerPosP);
 
+        if (stop) {
+            stopCount++;
+            if (stopCount > 60) {
+                stopCount = 0;
+                stop = 0;
+            }
+            moveSpd = 0.0f;
+        }
+        else {
+            stopCount = 0;
+        }
+
+        Think();
+
+        Action();
+
+        Move();
+
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
@@ -673,24 +688,6 @@ void ccBossKyvia02::Main()
                 CinemaFlg = 0;
             }
         }
-
-        if (stop) {
-            stopCount++;
-            if (stopCount > 60) {
-                stopCount = 0;
-                stop = 0;
-            }
-            moveSpd = 0.0f;
-        }
-        else {
-            stopCount = 0;
-        }
-
-        Think();
-
-        Action();
-
-        Move();
 
         if (bossCam && bossCamSW) {
             bossCam->CamMain();
@@ -1545,32 +1542,33 @@ void ccBossKyvia02::MegidFlame()
         }
         break;
     case 3:
+        if (ccMenu->CheckMenuType() == -1 && !checkPartyAnnihilation() && !compulsionGameOver) {
+            ccMenu->RequestStreamMenu(0x49, 0);
+            if (bossCam) {
+                bossCam->SetMode(5, 0.0f, 0, 0);
 
-        ccMenu->RequestStreamMenu(0x49, 0);
-        if (bossCam) {
-            bossCam->SetMode(5, 0.0f, 0, 0);
+                sceVu0CopyVector(LOffset, pos);
+                LOffset[1] -= 550.0f;
+                LOffset[2] += 1100.0f;
 
-            sceVu0CopyVector(LOffset, pos);
-            LOffset[1] -= 550.0f;
-            LOffset[2] += 1100.0f;
+                ClearVector(Atk_vec);
+                sceVu0UnitMatrix(Atk_mat);
 
-            ClearVector(Atk_vec);
-            sceVu0UnitMatrix(Atk_mat);
+                Atk_vec[1] = -2800.0f;
 
-            Atk_vec[1] = -2800.0f;
+                sceVu0RotMatrixZ(Atk_mat, Atk_mat, ccRandF(0.4f));
+                sceVu0RotMatrixX(Atk_mat, Atk_mat, 0.2f);
 
-            sceVu0RotMatrixZ(Atk_mat, Atk_mat, ccRandF(0.4f));
-            sceVu0RotMatrixX(Atk_mat, Atk_mat, 0.2f);
+                sceVu0ApplyMatrix(vec, Atk_mat, Atk_vec);
 
-            sceVu0ApplyMatrix(vec, Atk_mat, Atk_vec);
+                sceVu0AddVector(vec, vec, LOffset);
 
-            sceVu0AddVector(vec, vec, LOffset);
+                vec[3] = 1.0f;
 
-            vec[3] = 1.0f;
-
-            bossCam->SetFreeCamPosView(vec, LOffset);
+                bossCam->SetFreeCamPosView(vec, LOffset);
+            }
+            actProccess++;
         }
-        actProccess++;
         break;
     case 4:
 

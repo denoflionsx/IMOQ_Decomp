@@ -835,7 +835,7 @@ void ccBoss05::OnThinkDead()
 
         d = centerDirc;
 
-        d = d + 1.5707964f;
+        d = (float)(d + 1.5707964f); // FAKEMATCH: the cast puts the constant first in add.s
         if (d > 3.1415927f) {
             d -= 6.2831855f;
         }
@@ -945,7 +945,6 @@ void ccBoss05::OnThinkEscape()
         break;
     }
 }
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
 
 void ccBoss05::OnThinkDmg()
 {
@@ -1642,6 +1641,7 @@ void ccBoss05::OnThinkChase()
             m_brotherP->EntryCmndTarget();
             ShowCommandTarget(m_brotherM);
             ExecPattern(6, 500, 0, 0);
+            return;
         }
         break;
     }

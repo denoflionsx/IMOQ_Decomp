@@ -167,7 +167,6 @@ void ccEnemyT::action()
             break;
         }
 
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -185,7 +184,6 @@ void ccEnemyT::action()
             }
             break;
         case 1:
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1)
 
             if (actCnt == 0) {
                 if (anmNumOld != 7) {
@@ -214,7 +212,6 @@ void ccEnemyT::action()
             }
             break;
         case 1:
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1, 1)
 
             if (actCnt == 0) {
                 if (anmNumOld != 7) {

@@ -524,7 +524,7 @@ void ccBoss::Affect()
     case 3:
 
         if (!checkPartyAnnihilation() && !compulsionGameOver) {
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
 
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
@@ -1429,7 +1429,7 @@ int ccBoss::BeginStageEffect(int rgba, int t0, int t1, int t2)
 {
     if (useStageEff) {
         bStageEffFlag = 1;
-        return scStageFade->EntryFlash3(t0, t1, t2, rgba, 0.0f, 0.0f, 512.0f, 384.0f);
+        return scStageFade->EntryFlash3(t0, t1, t2, rgba);
     }
     return -1;
 }
@@ -1456,10 +1456,9 @@ void ccBoss::EndStageEffect(int& id, int rgba, int t)
     }
 }
 
-inline void SetStageFrame(ccLayer* l)
+inline void SetStageFrame(ccLayer* l, float w, float h)
 {
-#pragma stale_hascall(0, 1, 0, 1, 0, 1, 0, 1)
-    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    l->view->SetFrame(0.0f, 0.0f, w, h, w / 2, h / 2, 1.0f, 1.0f);
 }
 
 void ccBoss::InitStageEffect()
@@ -1468,7 +1467,7 @@ void ccBoss::InitStageEffect()
     scStageFade = new ccScFade;
 
     stageLayer->Init(2, sysLayer.view);
-    SetStageFrame(stageLayer);
+    SetStageFrame(stageLayer, SCREEN_W, SCREEN_H);
     scStageFade->Init();
     scStageFade->SetDrawLayer(stageLayer);
     useStageEff = 1;

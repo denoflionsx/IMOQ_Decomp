@@ -469,8 +469,8 @@ void ccBoss08::Affect()
     signed short hp;
     signed short mhp;
     signed short p0;
-    int i;
     ccBoss08Seed* s;
+    int i;
     if (actForbid != 2) {
         if (!lockPlayer) {
             hp = HP;
@@ -482,7 +482,7 @@ void ccBoss08::Affect()
             case 3:
 
                 if (!checkPartyAnnihilation() && !compulsionGameOver) {
-                    ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+                    ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
 
                     if (p0 >= 0) {
                         ccSeOn3D(195, pos);
@@ -1094,6 +1094,7 @@ void ccBoss08::OnThinkSeed()
 
         if (actProccess >= 3 && anmStatus) {
             ChangeNextPattern();
+            return;
         }
     }
 }
@@ -1551,7 +1552,7 @@ void ccBoss08Seed::Affect()
     case 1:
     case 3:
 
-        ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+        ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
 
         if (p0 >= 0) {
             ccHitMarkDisp(this, GetAffectPerson());
@@ -1903,7 +1904,6 @@ void ccBoss08Seed::OnThinkCountDown()
         }
     }
 }
-#pragma stale_hascall(0, 0, 1)
 
 void ccBoss08Seed::OnThinkFire()
 {
@@ -1920,7 +1920,6 @@ void ccBoss08Seed::OnThinkFire()
 
         if (!m_effFlush->m_bEnabled) {
             m_effFlush = 0;
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
 
             eff = effExplode3(pos, moveVector, 1.0f, 0);
             ccSeOn3DNote(35, pos, 53);

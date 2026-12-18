@@ -201,9 +201,9 @@ public:
 
     void Draw()
     {
+        int i;
         int n;
         ccBossAfterImageEx* ai;
-        int i;
 
         if (bInitialized) {
             n = maxAfterImgs;

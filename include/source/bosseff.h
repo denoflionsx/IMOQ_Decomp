@@ -245,7 +245,7 @@ public:
     /* 0x30 */ ccAnm* anm;
     /* 0x34 */ float scale;
 
-    ccBossEffWaveShock(float* p, float s);
+    ccBossEffWaveShock(float* p, float* d, float s);
     virtual ~ccBossEffWaveShock();
     virtual void Draw();
 }; /* size 0x40 */
@@ -806,8 +806,8 @@ public:
     /* 0x58 */ int m_maxLife;
 
     ccBossEffBrightMagicSquare(float* sp, float* dirc, float velocity, float genR, float outR, int num, int life, int type);
-    virtual void Draw();
     virtual ~ccBossEffBrightMagicSquare();
+    virtual void Draw();
 }; /* size 0x60 */
 typedef char check_size_ccBossEffBrightMagicSquare[sizeof(ccBossEffBrightMagicSquare) == 0x60 ? 1 : -1];
 

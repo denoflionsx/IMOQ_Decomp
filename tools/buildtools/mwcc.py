@@ -1,5 +1,6 @@
 """Run MWCC with the same guest path lengths in every checkout."""
 import argparse
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path, PureWindowsPath
@@ -16,6 +17,10 @@ def run(arguments, depfile):
             (Path(temporary) / name).symlink_to(Path(name).resolve(), target_is_directory=True)
         environment = {'MWCIncludes': 'include'}
         subprocess.run(arguments, cwd=temporary, env=environment, check=True)
+        beside = Path(temporary) / Path(arguments[-1]).with_suffix('.d')
+        if not (Path(temporary) / depfile).exists() and beside.exists():
+            # MWCC 3.0b38 writes the depfile beside the source.
+            shutil.move(beside, Path(temporary) / depfile)
         # MWCC writes the input on the first line and one absolute guest path per header.
         guest = PureWindowsPath('Z:' + temporary)
         headers = [PureWindowsPath(line.strip().removesuffix(' \\')) for line in (Path(temporary) / depfile).read_text().splitlines()[1:]]

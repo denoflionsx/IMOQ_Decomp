@@ -371,7 +371,6 @@ void kyviaCore::Action()
         if (anmStatus) {
             ChangeAction(0, 0, 4);
         }
-#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 3:
@@ -391,7 +390,6 @@ void kyviaCore::Action()
             if (Gcheck) {
                 ChangeAction(0, 1, 4);
             }
-#pragma stale_hascall(0, 1)
             SpdDown(0.0f, 5.0f);
             break;
         }
@@ -642,7 +640,7 @@ void kyviaCore::Affect()
         switch (affectType) {
         case 1:
         case 3:
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
@@ -1172,9 +1170,8 @@ unsigned char kyviaCore::FadeCheck()
 
     slv = (kyviaGomora*)slaveCtrl[0];
     for (i = 0; i < slaveNum[0]; i++) {
-        flg = slv->FadeFlg;
-
         if (slv->state != 2 && slv->state != 3) {
+            flg = slv->FadeFlg;
             if (!flg) {
                 return 0;
             }
@@ -1199,8 +1196,7 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
         int i;
 
         for (i = 0; i < slaveNum[0]; i++) {
-            GomoraActNum = slv->actNum;
-            if (GomoraActNum == 0 || GomoraActNum == 14) {
+            if (slv->actNum == 0 || slv->actNum == 14) {
                 Gomorastate = 1;
             }
             else {

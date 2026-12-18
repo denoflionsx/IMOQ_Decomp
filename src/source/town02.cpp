@@ -22,6 +22,7 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
+#include "system/fade.h"
 
 #include "libvu0.h"
 #include "math.h"
@@ -43,12 +44,6 @@ static inline int MapStep(float v, float step)
     return t * step;
 }
 
-// Whether a map y lies below the top edge of the map window
-static inline unsigned char InMapY(float y)
-{
-    return y > mapY;
-}
-
 // Player marker x, in screen pixels
 static inline void IconX(int& px, float x)
 {
@@ -57,15 +52,13 @@ static inline void IconX(int& px, float x)
 
 inline void SetMapFrame(ccLayer* l)
 {
-#pragma stale_hascall(1, 0, 0, 0, 0, 0, 0, 1)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 // The enlarged map covers the whole screen.
 inline void SetFullMapFrame(ccLayer* l)
 {
-#pragma stale_hascall(1, 1, 0, 1, 0, 1, 1, 1)
-    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    l->view->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
 }
 
 STATIC_MODEL_INFO RT_MODELTABLE02[20] = {
@@ -143,7 +136,6 @@ ROOTTOWN02::ROOTTOWN02()
     r = 0x80;
     g = 0xC0;
     b = 0xF0;
-#pragma stale_hascall(0, 0, 0, 0, 1, 1)
 
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
@@ -168,19 +160,19 @@ ROOTTOWN02::ROOTTOWN02()
     cbg[1] = 0;
     cbg[2] = 0;
 
-    bg2[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2bac1", 0));
-    bg2[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2clo_1_1", 0));
-    bg2[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2clo_1_2", 0));
-    bg2[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2sun1", 0));
+    bg2[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr2bac1"));
+    bg2[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr2clo_1_1"));
+    bg2[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr2clo_1_2"));
+    bg2[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr2sun1"));
     bg2[0]->SetFogSw(0);
     bg2[1]->SetFogSw(0);
     bg2[2]->SetFogSw(0);
     bg2[3]->SetFogSw(0);
 
     if (saveData->crisis) {
-        cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2dat1_1", 0));
-        cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2dat1_2", 0));
-        cbg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr2dat1_3", 0));
+        cbg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr2dat1_1"));
+        cbg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr2dat1_2"));
+        cbg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr2dat1_3"));
         cbg[0]->SetFogSw(0);
         cbg[1]->SetFogSw(0);
         cbg[2]->SetFogSw(0);
@@ -356,6 +348,9 @@ void ROOTTOWN02::DrawBG()
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
+    pos[0] = 0.0f;
+    pos[1] = 0.0f;
+    pos[2] = 0.0f;
 
     ccLayer::active = worldman->bgLayer[0];
     bg2[0]->SetMatrix_PosRotZYX(pos, rot);
@@ -470,8 +465,8 @@ void ROOTTOWN02::DrawMap()
     int i;
     int addy;
     int cy;
-    float y;
     float x;
+    float y;
     int bx1;
     int bx2;
     int by1;
@@ -562,30 +557,31 @@ void ROOTTOWN02::DrawMap()
         for (i = 0; i < 3; i++) {
             if (raceFlag[i]) {
                 sceVu0CopyVector(fpos, raceFlag[i]->pos);
-                fx = MapStep(fpos[0], stepw);
+                fx = (int)((int)(fpos[0] / 100.0f) * stepw);
                 fy = MapStep((int)(-1.0f * fpos[1]), steph);
-                fz = 24.0f + (80.0f + (mapY + fy) - cy - addy);
+                if (24.0f + (80.0f + (mapY + fy) - cy - addy) > mapY) {
+                    fz = 24.0f + (80.0f + (mapY + fy) - cy - addy);
+                    if (fz < 196.0f) {
+                        map[3]->SetTexPos(0xE8, i * 24 + 0x90, 1);
+                        map[3]->SetDrawSize(24.0f, 24.0f);
+                        map[3]->SetTexelSize(24, 24);
+                        map[3]->SetPos(12.0f + (mapX + 80.0f + fx - 24.0f), fz - 12.0f);
+                        map[3]->SetAlpha((int)(128.0f * raceFlag[i]->GetAlpha()));
 
-                if (InMapY(fz) && fz < 196.0f) {
-                    map[3]->SetTexPos(0xE8, i * 24 + 0x90, 1);
-                    map[3]->SetDrawSize(24.0f, 24.0f);
-                    map[3]->SetTexelSize(24, 24);
-                    map[3]->SetPos(12.0f + (mapX + 80.0f + fx - 24.0f), fz - 12.0f);
-                    map[3]->SetAlpha((int)(128.0f * raceFlag[i]->GetAlpha()));
-
-                    fa = (int)(fz - mapY);
-                    if (fa < 11) {
-                        map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                        fa = (int)(fz - mapY);
+                        if (fa < 11) {
+                            map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                        }
+                        fa = (int)(172.0f - fz);
+                        if (fa < 0) {
+                            fa = 0;
+                        }
+                        if (fa < 11) {
+                            map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                        }
+                        map[3]->MakePacket(0, 1);
+                        map[3]->ctrl &= ~0x20;
                     }
-                    fa = (int)(172.0f - fz);
-                    if (fa < 0) {
-                        fa = 0;
-                    }
-                    if (fa < 11) {
-                        map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
-                    }
-                    map[3]->MakePacket(0, 1);
-                    map[3]->ctrl &= ~0x20;
                 }
             }
         }

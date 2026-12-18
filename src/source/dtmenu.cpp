@@ -452,9 +452,10 @@ void ccDtMenu::SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx
 }
 
 // Switches pages once the old one has closed
-static inline void ChangeMenu(ccDtMenu* m)
+static inline void ChangeMenu()
 {
-    if (m->CheckMenuType() == 12) {
+    if (dtMenu->CheckMenuType() == 12) {
+        ccDtMenu* m = dtMenu;
         if (m->menuStatus == 0) {
             m->menu = m->menuNext;
             if (m->menu != -1) {
@@ -481,7 +482,7 @@ void ccThDtMenu(void* data)
             dtMenu->OpenMenu(dtMenu->GetOpenReqNum());
         }
 
-        ChangeMenu(dtMenu);
+        ChangeMenu();
         switch (dtMenu->CheckMenuType()) {
         case -1:
             if (game->enableReset && game->GetStatus() != 1 && (ccSys->pad[0].push & SCE_PADstart) && !dtMenu->forbid && eventMng->CheckOperate(11, 0)
@@ -538,11 +539,11 @@ void ccThDtMenu(void* data)
 void ccDtMenu::SystemMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
-    int key;
-    int i;
-    short n;
     char* str;
     short* data;
+    short n;
+    int i;
+    int key;
 
     switch (proccess) {
     case 0:
@@ -559,7 +560,7 @@ void ccDtMenu::SystemMenu()
         ccSys->spadAdrs = (upointer)str;
         if (game->GetStatus() != 1) {
             if (fade == -1) {
-                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
             }
         }
         else {
@@ -1292,12 +1293,10 @@ void ccDtMenu::ScreenMenuDisp()
     font->ctrl |= 0x10;
     font->SetAlpha(alpha);
     font->SetPos(216.0f, 204.0f);
-    str = "X :";
-    font->MakePacketStr(str, 0);
+    font->MakePacketStr("X :", 0);
     font->MakeSignedNum(3, ml->sx / 3 - 16);
     font->SetPos(216.0f, 224.0f);
-    str = "Y :";
-    font->MakePacketStr(str, 0);
+    font->MakePacketStr("Y :", 0);
     font->MakeSignedNum(3, ml->sy - 16);
     font = fontDef;
     menuWindowA->SetColor(10);
@@ -1701,7 +1700,7 @@ void ccDtMenu::FadeMenu()
     switch (proccess) {
     case 0:
         if (fade == -1) {
-            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
         }
 
         menuStatus = 0;
@@ -2004,24 +2003,25 @@ void ccDtMenu::SaveMenu()
 
     if (proccess < 100) {
         int result;
+        int status;
         int code;
         int ask;
 
         result = saveSys->result;
-        code = result & 0xFFF;
-        if (code == 0 && proccess != 1) {
+        status = result & 0xFFF;
+        if (status == 0 && proccess != 1) {
             saveSys->NextProccess(0);
             menuStatus = 3;
             waitCount = 10;
             proccess = 1;
         }
 
-        if (code == 2) {
+        if (status == 2) {
             saveSys->LoadInfoReq(ml->index);
         }
 
         // Last result kept in ml->sx; each error sounds once
-        if (code == 0x1C) {
+        if (status == 0x1C) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -2030,7 +2030,7 @@ void ccDtMenu::SaveMenu()
                 }
             }
         }
-        else if (code == 0x26) {
+        else if (status == 0x26) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -2039,7 +2039,7 @@ void ccDtMenu::SaveMenu()
                 }
             }
         }
-        else if (code == 0x22) {
+        else if (status == 0x22) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -2187,13 +2187,13 @@ void ccDtMenu::SaveMenuDisp()
     int i;
     int k;
     ccSaveDataInfo* info;
-    int col;
     int x;
     int t;
     int h;
     int m;
     int sec;
     ccSaveSys* ss;
+    int col;
     char buf[192];
 
     switch (exceptionDisp) {
@@ -2401,7 +2401,6 @@ void ccDtMenu::VoiceMenuDisp()
     int w = ml->x;
     int i;
 
-#pragma stale_hascall(1)
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);
@@ -2524,7 +2523,6 @@ void ccDtMenu::StrwinMenuDisp()
     int w = ml->x;
     int i;
 
-#pragma stale_hascall(1)
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
     menuKanji->SetClm(16, 0, 0, 1);

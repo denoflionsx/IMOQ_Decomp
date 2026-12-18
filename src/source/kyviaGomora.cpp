@@ -458,7 +458,7 @@ void kyviaGomora::Affect()
         switch (affectType) {
         case 1:
         case 3:
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
@@ -523,7 +523,6 @@ void kyviaGomora::Affect()
 static inline void ChangeActionAndSlow(ccBoss* boss, int action, int forbid, int anm)
 {
     boss->ChangeAction(action, forbid, anm);
-#pragma stale_hascall(0, 1)
     boss->SpdDown(0.0f, 5.0f);
 }
 
@@ -550,7 +549,6 @@ void kyviaGomora::Action()
             ChangeAction(0, 0, 4);
         }
 
-#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 2:
@@ -1128,6 +1126,8 @@ void kyviaGomora::CheckCountAtkTime()
     AuraPos[2] += 230.0f;
     if (LifeFlg) {
         switch (actNum) {
+        default:
+            return;
         case 0:
         case 1:
             TimeAuraCount();

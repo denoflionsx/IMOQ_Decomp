@@ -66,7 +66,7 @@ static char* mcFname[14] = {
 // Unused
 static unsigned char rwbuff[1024];
 
-static sceMcTblGetDir dirTbl[24];
+sceMcTblGetDir dirTbl[24];
 
 ccMcard* ccMc;
 
@@ -308,6 +308,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     }
 
     ccFree(dummyData);
+    saveSys->InitInfo();
     ret = SaveSys(portNum, slot, saveSys->info, sizeof(saveSys->info));
     if (ret == 6) {
         return ret;
@@ -544,7 +545,7 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
             while (sceMcSync(1, 0, &result) == 0) {
                 ccBreathThread(1);
             }
-            if (result < 0) {
+            if (result < size) {
                 errorCheck(0, result);
                 errCode = -1;
             }
@@ -643,7 +644,10 @@ int ccMcard::CheckPort(int portNum, int slot)
         entryName = (char*)mcDirName[volumeNum - 1];
 
         for (i = 0; i < dirNum; i++) {
-            if (strcmp((char*)dirTbl[i].EntryName, entryName + 1) == 0) {
+            sceMcTblGetDir* d = &dirTbl[i];
+            char* p = entryName + 1;
+            // FAKEMATCH: keeps MWCC from scheduling a0 (d->EntryName) ahead of a1 (entryName + 1)
+            if (strcmp((char*)d->EntryName, p ? p : p) == 0) {
                 totalA = 0;
 
                 strcpy(openname, mcDirName[volumeNum - 1]);
@@ -685,11 +689,11 @@ int ccMcard::CheckPort(int portNum, int slot)
                         totalB = (totalC - 1) / 2;
 
                         total = totalA + totalB + 2;
-                        if (total == 0x2C2) {
+                        if (total == 0x2AA) {
                             return -1;
                         }
 
-                        if (info->free < 0x2C2 - total) {
+                        if (info->free < 0x2AA - total) {
                             return 3;
                         }
                         return -1;
@@ -712,7 +716,7 @@ int ccMcard::CheckPort(int portNum, int slot)
             }
         }
 
-        if (info->free < 0x2C2) {
+        if (info->free < 0x2AA) {
             return 3;
         }
 
@@ -725,7 +729,7 @@ int ccMcard::CheckPort(int portNum, int slot)
     if (dirNum == -2) {
         return 2;
     }
-    if (info->free < 0x2C2) {
+    if (info->free < 0x2AA) {
         return 3;
     }
 

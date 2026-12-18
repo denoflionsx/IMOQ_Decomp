@@ -785,8 +785,7 @@ void ccBoss08_c::OnThinkDie()
     case 4:
         actCount++;
         if (actCount == 20) {
-#pragma stale_hascall(0, 0, 0, 0, 1, 1, 1)
-            scFadeDef->EntryFade(45, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFade(45, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
         }
         else if (actCount == 140) {
             m_unkA4F40 = 0;
@@ -1159,8 +1158,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             ccTransPosP2W(p, p);
 
             ZERO_VECTOR(s);
-            s[1] = 5.0f;
-            s[0] = 5.0f;
+            s[0] = s[1] = 5.0f;
             s[2] = 1.5f;
             ZERO_VECTOR(d);
             m_bossEff = ccBossEffTeraLaserCreate(p, d, s, targetPos, TeraLaserDamageCB);
@@ -1486,11 +1484,10 @@ void ccBoss08_c::OnThinkLaser()
 
         break;
     }
-#pragma stale_hascall(0, 0, 0, 0, 1, 0, 1)
     case 3:
         if (count == 60) {
             m_genEnergy->ParticleKill();
-            scFadeDef->EntryFlash(10, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(10, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
             OffDraw();
 
             actProccess++;

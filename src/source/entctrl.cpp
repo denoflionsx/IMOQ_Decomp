@@ -412,6 +412,7 @@ void ccRegisterEnemyOne(int lid)
     ccRegisterDrain(did);
 }
 
+#pragma dont_inline on
 void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
@@ -435,6 +436,7 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     }
 }
 
+#pragma dont_inline reset
 int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
@@ -506,7 +508,7 @@ void ccRegisterGimmick(int lid)
     ccRegisterGimmickNum++;
 }
 
-int ccRegisterNpcTbl[16];
+int ccRegisterNpcTbl[24];
 int ccRegisterNpcNum = -1;
 
 void ccInitRegisterNpc()
@@ -519,28 +521,32 @@ void ccInitRegisterNpc()
         ent->exist = 0;
     }
 
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < 24; i++) {
         ccRegisterNpcTbl[i] = -1;
     }
     ccRegisterNpcNum = 0;
 }
 
-void ccRegisterNpc(int lid)
+int ccRegisterNpc(int lid)
 {
     ccEntry* ent;
     int i;
 
+    if (ccRegisterNpcNum > 23) {
+        return 1;
+    }
     ent = &npcTbl[lid].entry;
     ent->exist = 1;
 
     for (i = 0; i < ccRegisterNpcNum; i++) {
         if (lid == ccRegisterNpcTbl[i]) {
-            return;
+            return 1;
         }
     }
 
     ccRegisterNpcTbl[ccRegisterNpcNum] = lid;
     ccRegisterNpcNum++;
+    return 0;
 }
 
 class ccEntryClutName {
@@ -1202,6 +1208,16 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
     return entryObject(ep, objNum);
 }
 
+#pragma dont_inline on
+void ccEntryCtrl::routineAllObject()
+{
+    routineEnemy();
+    routineMagicCircle();
+    routineGimmick();
+    routineNpc();
+}
+
+#pragma dont_inline reset
 void ccEntryCtrl::deleteAllObject()
 {
     deleteAllEnemy();
@@ -1769,10 +1785,7 @@ void ccThEntryCtrl(void* data)
     ccEntryEventMng();
     while (1) {
         tsm->Breath(1);
-        entc->routineEnemy();
-        entc->routineMagicCircle();
-        entc->routineGimmick();
-        entc->routineNpc();
+        entc->routineAllObject();
     }
 }
 
@@ -1906,7 +1919,7 @@ void ccThDrainEnemy(void* data)
 
     entd = &enemyTbl[did].entry;
     ccsd = entd->ccsc;
-    wk->cmp1 = new ccClump((ccClumpChunk*)ccs1->GetChunkAdrsF("CMP_trall", 0));
+    wk->cmp1 = new ccClump((ccClumpChunk*)GetChunk(ccs1, "CMP_trall"));
     ccEntryChangeCLUT(ent1, wk->cmp1);
     wk->anm1 = new ccAnm;
     wk->anm1->ApplyClump(wk->cmp1, ccs1);
@@ -1915,7 +1928,7 @@ void ccThDrainEnemy(void* data)
     wk->anm1->SetShadowSw(0);
     if (wk->eflag) {
         ccGetNameBossAnm(ene->anmTbl[6], cname);
-        wk->cmp2 = new ccClump((ccClumpChunk*)ccs2->GetChunkAdrsF("CMP_trall", 0));
+        wk->cmp2 = new ccClump((ccClumpChunk*)GetChunk(ccs2, "CMP_trall"));
         wk->anm2 = new ccAnm;
         wk->anm2->ApplyClump(wk->cmp2, ccs2);
         wk->anm2->SetAnm((ccAnmChunk*)ccs2->GetChunkAdrsF(cname, 0), 0);
@@ -1923,7 +1936,7 @@ void ccThDrainEnemy(void* data)
         wk->anm2->SetShadowSw(0);
     }
 
-    wk->cmpd = new ccClump((ccClumpChunk*)ccsd->GetChunkAdrsF("CMP_trall", 0));
+    wk->cmpd = new ccClump((ccClumpChunk*)GetChunk(ccsd, "CMP_trall"));
     ccEntryChangeCLUT(entd, wk->cmpd);
     wk->anmd = new ccAnm;
     wk->anmd->ApplyClump(wk->cmpd, ccsd);

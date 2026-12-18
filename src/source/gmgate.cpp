@@ -43,9 +43,9 @@ void ccSetChaosGate()
     ep.id = 0x10;
     ep.type = 1;
     ep.area = 0;
-    ep.areaNum = game->town;
-    ep.floor = game->floor;
-    ep.block = game->block;
+    ep.areaNum = game->GetTown();
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
     ep.entRoot = -1;
 
     g_entCtrl->entryObject(&ep);
@@ -92,7 +92,7 @@ ccChgate::ccChgate(ccEntry* ent)
 
     ccsc = ent->ccsc;
 
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmgtwav0", 0));
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_xmgtwav0"));
 
     anm = new ccAnm;
 
@@ -101,7 +101,7 @@ ccChgate::ccChgate(ccEntry* ent)
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmgtcir1", 0), 0);
     anm->SetFogSw(0);
 
-    clump1 = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmgtcir0", 0));
+    clump1 = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_xmgtcir0"));
 
     anm1 = new ccAnm;
 

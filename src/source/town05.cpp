@@ -17,6 +17,7 @@
 #include "system/syshelper.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
+#include "system/fade.h"
 #include "system/system.h"
 
 #include "source/town05.h"
@@ -50,12 +51,6 @@ static inline int MapStep(float v, float step)
     return t * step;
 }
 
-// Whether a map y lies below the top edge of the map window
-static inline unsigned char InMapY(float y)
-{
-    return y > mapY;
-}
-
 // Mirrors a facility icon left of the map center, except during a
 // Grunty race
 static inline void FlipIcon(ccMask*& icon)
@@ -73,15 +68,13 @@ static inline void IconX(int& px, float x)
 
 inline void SetMapFrame(ccLayer* l)
 {
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 // The enlarged map covers the whole screen.
 inline void SetFullMapFrame(ccLayer* l)
 {
-#pragma stale_hascall(1, 1, 0, 1, 0, 1, 1, 1)
-    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    l->view->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
 }
 
 ROOTTOWN05::ROOTTOWN05()
@@ -123,7 +116,6 @@ ROOTTOWN05::ROOTTOWN05()
     r = 0x80;
     g = 0xC0;
     b = 0xF0;
-#pragma stale_hascall(0, 0, 0, 0, 1, 1)
 
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
@@ -145,7 +137,7 @@ ROOTTOWN05::ROOTTOWN05()
     cbg[1] = 0;
     cbg[2] = 0;
 
-    bg2[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr5bac1", 0));
+    bg2[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr5bac1"));
     bg2[0]->SetFogSw(0);
     bg2[1] = 0;
     bg2[2] = 0;
@@ -216,7 +208,7 @@ ROOTTOWN05::ROOTTOWN05()
     // Each omni light point flickers on its own timer.
     for (i = 0; i < 19; i++) {
         omniEff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
-        omniEff[i]->prim = (unsigned int)omniEff[i]->prim & ~0x20;
+        omniEff[i]->prim = omniEff[i]->GetPrim() & ~(ulong)0x20;
         omniFrame[i] = fieldrand(omniEff[i]->patNum);
         omniWait[i] = fieldrand(100) + 30;
         omniCnt[i] = fieldrand(15) + 1;
@@ -339,12 +331,12 @@ void ROOTTOWN05::DrawFloor()
 
 void ROOTTOWN05::DrawMap()
 {
+    int px;
+    int py;
     int bx1;
     int bx2;
     int by1;
     int by2;
-    int px;
-    int py;
     int alpha2;
     sceVu0FVECTOR direc;
     sceVu0FVECTOR pos;
@@ -360,7 +352,6 @@ void ROOTTOWN05::DrawMap()
     int fy;
     float fz;
     int fa;
-    int fb;
     addy = 0;
     cy = (maph - 160) / 2;
 
@@ -437,30 +428,31 @@ void ROOTTOWN05::DrawMap()
         for (i = 0; i < 3; i++) {
             if (raceFlag[i]) {
                 sceVu0CopyVector(fpos, raceFlag[i]->pos);
-                fx = MapStep(fpos[0], stepw);
+                fx = (int)((int)(fpos[0] / 100.0f) * stepw);
                 fy = MapStep((int)(-1.0f * fpos[1]), steph);
-                fz = 24.0f + (80.0f + (mapY + fy) - cy - addy);
+                if (24.0f + (80.0f + (mapY + fy) - cy - addy) > mapY) {
+                    fz = 24.0f + (80.0f + (mapY + fy) - cy - addy);
+                    if (fz < 196.0f) {
+                        map[3]->SetTexPos(0xE8, i * 24 + 0x90, 1);
+                        map[3]->SetDrawSize(24.0f, 24.0f);
+                        map[3]->SetTexelSize(24, 24);
+                        map[3]->SetPos(24.0f + (mapX + 80.0f + fx - 24.0f), fz);
+                        map[3]->SetAlpha((int)(128.0f * raceFlag[i]->GetAlpha()));
 
-                if (InMapY(fz) && fz < 196.0f) {
-                    map[3]->SetTexPos(0xE8, i * 24 + 0x90, 1);
-                    map[3]->SetDrawSize(24.0f, 24.0f);
-                    map[3]->SetTexelSize(24, 24);
-                    map[3]->SetPos(24.0f + (mapX + 80.0f + fx - 24.0f), fz);
-                    map[3]->SetAlpha((int)(128.0f * raceFlag[i]->GetAlpha()));
-
-                    fa = (int)(fz - mapY);
-                    if (fa < 11) {
-                        map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                        fa = (int)(fz - mapY);
+                        if (fa < 11) {
+                            map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                        }
+                        fa = (int)(172.0f - fz);
+                        if (fa < 0) {
+                            fa = 0;
+                        }
+                        if (fa < 11) {
+                            map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                        }
+                        map[3]->MakePacket(0, 1);
+                        map[3]->ctrl &= ~0x20;
                     }
-                    fb = (int)(172.0f - fz);
-                    if (fb < 0) {
-                        fb = 0;
-                    }
-                    if (fb < 11) {
-                        map[3]->SetAlpha((int)((fb * 12) * raceFlag[i]->GetAlpha()));
-                    }
-                    map[3]->MakePacket(0, 1);
-                    map[3]->ctrl &= ~0x20;
                 }
             }
         }

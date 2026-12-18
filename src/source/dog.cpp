@@ -78,13 +78,6 @@ static ccDog* inuPtr;
 static void dogAction(ccChar* p);
 static void inuCheckNote(ccAnmNote* note);
 
-typedef void (*ccNoteFunc)(ccAnmNote*);
-
-inline ccNoteFunc& NoteFunc(ccAnm* a)
-{
-    return a->funcNoteProcess;
-}
-
 inline ccDummyPosChunk* GetMarker(char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
@@ -128,12 +121,12 @@ ccDog::ccDog(ccEntry* ent)
     anmTbl = inuAnmTbl;
 
     ccsc = ent->ccsc;
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 
     anm = new ccAnm;
 
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
-    NoteFunc(anm) = inuCheckNote;
+    anm->funcNoteProcess = inuCheckNote;
 
     actNum = actNumOld = 3;
     actChange = -1;
@@ -363,9 +356,9 @@ inline void EntryDog(int id)
     ep.type = 2;
     ep.id = id;
     ep.area = 0;
-    ep.areaNum = game->town;
-    ep.floor = game->floor;
-    ep.block = game->block;
+    ep.areaNum = game->GetTown();
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
     ep.entRoot = -1;
     ep.param[0] = ccDog::inuNum;
     sceVu0CopyVector(ep.pos, GetMarker(markPosTbl[ccDog::inuNum][0])->pos);
@@ -374,8 +367,8 @@ inline void EntryDog(int id)
 
 void ccSetDog()
 {
-    if (game->area == 0) {
-        switch (game->town) {
+    if (game->GetArea() == 0) {
+        switch (game->GetTown()) {
         case 1:
             ccDog::inuNum = 0;
             EntryDog(0x8D);

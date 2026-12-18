@@ -33,6 +33,14 @@
 #include "stdlib.h"
 #include "string.h"
 
+static const short curseTime = 90.0f * 60;
+static const short sleepTime = 7.5f * 60;
+static const short confusionTime = 5.0f * 60;
+static const short charmTime = 5.0f * 60;
+static const short poisonTime = 90.0f * 60;
+static const short paralysisTime = 7.5f * 60;
+static const short speedDownTime = 15.0f * 60;
+
 PLWORK plw;
 // Unused
 sceVu0FVECTOR scp;
@@ -198,7 +206,7 @@ ccPlayer::ccPlayer(int listNum)
     skillID = 0;
     skillStatus = 0;
 
-    *(u_long128*)diskOffset = 0;
+    ZeroVector(diskOffset);
 
     sceVu0CopyVector(posP, FZeroPosition);
     sceVu0CopyVector(pos, StartPosOf(SpcListNum));
@@ -1411,15 +1419,15 @@ static void Influence(ccChar* p)
             effAfterDrain(p, 0);
             effDrainCtrl(p->GetAffectPerson(), p, 0, 5, 3);
             effDrainCtrl(p->GetAffectPerson(), p, 1, 5, 3);
-            cd->poison = 5400;
-            cd->paralysis = 450;
+            cd->poison = poisonTime;
+            cd->paralysis = paralysisTime;
             p->conditionNum = 1;
-            cd->sleep = 450;
-            cd->confusion = 300;
-            cd->charm = 300;
-            cd->speed = 900;
+            cd->sleep = sleepTime;
+            cd->confusion = confusionTime;
+            cd->charm = charmTime;
+            cd->speed = speedDownTime;
             cd->speedValue = 0.5f;
-            cd->curse = 5400;
+            cd->curse = curseTime;
             if (hp > p->GetMaxHP() / 2) {
                 hp = p->GetMaxHP() / 2;
             }
@@ -1432,11 +1440,11 @@ static void Influence(ccChar* p)
     }
 
     if (pw->noDeathFlag) {
-        if (p->HP < hp) {
+        if (hp > p->HP) {
             p->HP = hp;
         }
 
-        if (p->SP < sp) {
+        if (sp > p->SP) {
             p->SP = sp;
         }
     }
@@ -1679,6 +1687,8 @@ void ccPlayer::CameraPosSet()
 
 void ccPlayer::GateHackingOut()
 {
+    ccCoord* p;
+
     switch (progCtrlFlag) {
     case 0: {
         char tempName[20];
@@ -1704,15 +1714,18 @@ void ccPlayer::GateHackingOut()
 
         ghoCam->AnimateForward();
 
-        sceVu0ApplyMatrix(tt, ghoCamPosC->parent->matrix, ghoCamPosC->matrix[3]);
+        p = ghoCamPosC->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosC->matrix[3]);
         cameraSetPos(tt, camID);
         sceVu0CopyVector(posCam, tt);
 
-        sceVu0ApplyMatrix(tt, ghoCamPosV->parent->matrix, ghoCamPosV->matrix[3]);
+        p = ghoCamPosV->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosV->matrix[3]);
         cameraSetView(tt, camID);
         sceVu0CopyVector(posView, tt);
 
-        sceVu0ApplyMatrix(tt, ghoCamPosM->parent->matrix, ghoCamPosM->matrix[3]);
+        p = ghoCamPosM->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosM->matrix[3]);
         sceVu0CopyVector(pos, tt);
 
         cameraParamChange(posCam, posView);
@@ -1742,15 +1755,18 @@ void ccPlayer::GateHackingOut()
             objHandR->dispSW = 3;
         }
 
-        sceVu0ApplyMatrix(tt, ghoCamPosC->parent->matrix, ghoCamPosC->matrix[3]);
+        p = ghoCamPosC->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosC->matrix[3]);
         cameraSetPos(tt, camID);
         sceVu0CopyVector(posCam, tt);
 
-        sceVu0ApplyMatrix(tt, ghoCamPosV->parent->matrix, ghoCamPosV->matrix[3]);
+        p = ghoCamPosV->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosV->matrix[3]);
         cameraSetView(tt, camID);
         sceVu0CopyVector(posView, tt);
 
-        sceVu0ApplyMatrix(tt, ghoCamPosM->parent->matrix, ghoCamPosM->matrix[3]);
+        p = ghoCamPosM->parent;
+        sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosM->matrix[3]);
         sceVu0CopyVector(pos, tt);
 
         cameraParamChange(posCam, posView);
@@ -1767,7 +1783,6 @@ void ccPlayer::GateHackingOut()
         }
         break;
     case 3:
-
         if (cnt > 110) {
             progCtrlFlag++;
         }
@@ -1776,7 +1791,6 @@ void ccPlayer::GateHackingOut()
         }
         break;
     case 4:
-
         if (speedRate == 1.0f) {
             progCtrlFlag++;
             cnt = 0;
@@ -1789,7 +1803,6 @@ void ccPlayer::GateHackingOut()
         }
         break;
     case 5:
-
         if (camOfsZ == 120.0f) {
             progCtrlFlag++;
             cnt = 0;
@@ -1802,12 +1815,10 @@ void ccPlayer::GateHackingOut()
         }
         break;
     case 6:
-
         progCtrlFlag++;
         cnt = 0;
         break;
     case 7:
-
         if (actNum == 23 && ghoCamArmsT >= 1.0f) {
             progCtrlFlag++;
             cnt = 0;
@@ -1821,7 +1832,6 @@ void ccPlayer::GateHackingOut()
         }
         break;
     case 8:
-
         changeCamera(1);
         cameraSetPos(posCam, camID);
         cameraSetView(posView, camID);

@@ -107,11 +107,6 @@ void ccRegisterMerchant()
     }
 }
 
-inline int GameArea()
-{
-    return game->area;
-}
-
 static ccEntryObj* setMerchant(int npcId)
 {
     ccEntryParam ep;
@@ -122,20 +117,20 @@ static ccEntryObj* setMerchant(int npcId)
 
     ep.type = 2;
     ep.id = npcId;
-    ep.area = GameArea();
-    switch (game->area) {
+    ep.area = game->GetArea();
+    switch (game->GetArea()) {
     case 0:
-        ep.areaNum = game->town;
+        ep.areaNum = game->GetTown();
         break;
     case 1:
-        ep.areaNum = game->field;
+        ep.areaNum = game->GetField();
         break;
     case 2:
-        ep.areaNum = game->dungeon;
+        ep.areaNum = game->GetDungeon();
         break;
     }
-    ep.floor = game->floor;
-    ep.block = game->block;
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
     ep.entRoot = -1;
 
     for (i = 0; i < 3; i++) {
@@ -217,8 +212,8 @@ ccEntryObj* ccSetMerchant(int flag)
 {
     ccEntryObj* e;
     e = 0;
-    if (game->area == 0 && flag == 0) {
-        switch (game->town) {
+    if (game->GetArea() == 0 && flag == 0) {
+        switch (game->GetTown()) {
         case 0:
             setMerchant(0);
             setMerchant(1);
@@ -261,7 +256,7 @@ ccEntryObj* ccSetMerchant(int flag)
         }
 
         if (saveData->eventStatus[52]) {
-            switch (game->town) {
+            switch (game->GetTown()) {
             case 0:
                 e = setMerchant(0xAF);
                 break;
@@ -324,7 +319,7 @@ ccMerchan::ccMerchan(ccEntry* ent)
     bodyHit.type = 0x10;
 
     ccsc = ent->ccsc;
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 
     switch (npcNum) {
     case 0x1D:

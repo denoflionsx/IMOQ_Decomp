@@ -64,15 +64,15 @@ ROOTTOWN06::ROOTTOWN06()
     cbg[2] = 0;
     worldman->mapLayer = 0;
 
-    bg = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr6met1", 0));
+    bg = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr6met1"));
     bg->SetFogSw(0);
-    bg2[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr6bac1", 0));
+    bg2[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr6bac1"));
     bg2[0]->SetFogSw(0);
-    bg2[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr6cro1", 0));
+    bg2[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr6cro1"));
     bg2[1]->SetFogSw(0);
-    bg2[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr6cro2", 0));
+    bg2[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr6cro2"));
     bg2[2]->SetFogSw(0);
-    bg2[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr6cro3", 0));
+    bg2[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr6cro3"));
     bg2[3]->SetFogSw(0);
 
     map[0] = 0;

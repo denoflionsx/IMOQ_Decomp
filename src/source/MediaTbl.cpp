@@ -104,7 +104,7 @@ StrData Stream[103] = {
     { "Movie 98", "In the Dungeon\0Ryoko & BlackRose", 134 },
     { "Movie 99", "In the Dungeon\0Arrival of Macha", 135 },
     { "Movie 100", "In the Dungeon\0Invitation", 136 },
-    { "Movie 101", "Daybreak Wanderer\0Transformation", 137 },
+    { "Movie 101", "Dawn Wanderer\0Transformation", 137 },
     { "Movie 102", "Temptress Lover\0Rebirth of Mia", 138 },
     { DESKTOP_MEDIA_END, "NULL", -1 },
 };

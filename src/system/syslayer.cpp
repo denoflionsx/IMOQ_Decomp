@@ -143,6 +143,22 @@ inline void LinkTag(sceDmaTag* t, sceDmaTag* next)
     t->next = next;
 }
 
+inline void AddPacketFrontTail(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
+{
+    _sceDmaTag* t = tail;
+    if (c->useGrp->dtag0) {
+        if ((1 << (t->id >> 4)) & 0x39) {
+            t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
+        }
+        t->next = c->useGrp->dtag0;
+        c->useGrp->dtag0 = head;
+    }
+    else {
+        c->useGrp->dtag0 = head;
+        c->useGrp->dtag1 = t;
+    }
+}
+
 inline void AddLayerPacketFront(ccLayer* layer, sceDmaTag* head, sceDmaTag* tail)
 {
     if (layer->packetCtrl.useGrp->dtag0) {
@@ -414,23 +430,18 @@ inline ccView::ccView()
     ClearVector(bboxClipMin);
     ClearVector(bboxClipMax);
     bboxClipMax[0] = bboxClipMax[1] = 4095.0f;
-    bboxClipMin[3] = 32.0f;
-    clipMin[3] = 32.0f;
-    bboxClipMax[3] = 1048576.0f;
-    clipMax[3] = 1048576.0f;
+    clipMin[3] = bboxClipMin[3] = 32.0f;
+    clipMax[3] = bboxClipMax[3] = 1048576.0f;
     divZ = 1000.0f;
-    bboxClipMin[3] = 8.0f;
-    clipMin[3] = 8.0f;
-    bboxClipMax[3] = 1048576.0f;
-    clipMax[3] = 1048576.0f;
+    clipMin[3] = bboxClipMin[3] = 8.0f;
+    clipMax[3] = bboxClipMax[3] = 1048576.0f;
     divZ = 1000.0f;
     frot = 0.0f;
     fcx = 0.0f;
     fcy = 0.0f;
     zmin = 1.0f;
     zmax = 268435456.0f;
-#pragma stale_hascall(0, 0, 1)
-    SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
+    SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
     next = root;
     root = this;
 }
@@ -506,15 +517,14 @@ inline short FBuffAdrs(ccSystem* sys, int n)
 
 static void iFuncBuffSampling0(bsPacket0* pk0)
 {
-    *(ulong*)&pk0->bs0.tex0 = (slong)FBuffAdrs(ccSys, *(int*)&pk0->bs0.texflush + 1) | (0x64020000 | ((slong)2 << 32));
+    int page = *(slong*)&pk0->bs0.texflush + 1;
+    *(ulong*)&pk0->bs0.tex0 = (slong)FBuffAdrs(ccSys, page) | 0x264020000UL;
 }
 
 static void iFuncBuffSampling1(bsPacket1* pk1)
 {
-    ulong tbp;
-
-    tbp = FBuffAdrs(ccSys, *(int*)&pk1->bs1.texflush + 1);
-    *(ulong*)&pk1->bs1.tex0 = tbp | (0x64020000 | ((slong)2 << 32));
+    ulong tbp = FBuffAdrs(ccSys, *(slong*)&pk1->bs1.texflush + 1);
+    *(ulong*)&pk1->bs1.tex0 = tbp | 0x264020000UL;
     *(ulong*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
 }
 
@@ -730,7 +740,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
 
             SetDmaCallback(&pk1->df, reinterpret_cast<void (*)(void*)>(iFuncBuffSampling1), pk1);
 
-            AddLayerPacketFront(layer, &pk1->df.dmaTag, &pk1->df.dmaTag2);
+            AddPacketFrontTail(&layer->packetCtrl, &pk1->df.dmaTag, &pk1->df.dmaTag2);
         }
     }
     else {
@@ -864,7 +874,7 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
 
             SetDmaCallback(&pk0->df, reinterpret_cast<void (*)(void*)>(iFuncBuffSampling0), pk0);
 
-            AddLayerPacketFront(layer, &pk0->df.dmaTag, &pk0->df.dmaTag2);
+            AddPacketFrontTail(&layer->packetCtrl, &pk0->df.dmaTag, &pk0->df.dmaTag2);
         }
     }
 }
@@ -1102,9 +1112,9 @@ void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned in
 
         AddPacketFront(&layer->packetCtrl, &pk->d0.nextTag, &pk->d0.nextTag);
 
+        sceDmaTag* tag2 = &pk->df.dmaTag2;
         SetDmaCallback(&pk->df, reinterpret_cast<void (*)(void*)>(iFuncDrawBuffTrans), pk);
-
-        AddPacketFront(&layer->packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
+        AddPacketFrontTail(&layer->packetCtrl, &pk->df.dmaTag, tag2);
 
         pk->d0.nextTag.p[0] = 0;
         pk->d0.nextTag.p[1] = 0;
@@ -1191,7 +1201,7 @@ void ccLayer::MakePacketDrawBuffTrans(ccTexChunk* texChunk)
 
         SetDmaCallback(&pk->df, reinterpret_cast<void (*)(void*)>(iFuncDrawBuffTrans), pk);
 
-        AddPacketFront(&packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
+        AddPacketFrontTail(&packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
 
         pk->d0.nextTag.p[0] = 0;
         pk->d0.nextTag.p[1] = 0;

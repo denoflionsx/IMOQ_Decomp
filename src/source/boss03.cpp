@@ -690,7 +690,7 @@ void ccBoss03::CalcCamera()
                 cameraSetView(vecView, 3);
                 m_camCount = 0;
 
-                m_laserFlash = scFadeDef->EntryFlash3(80, 80, 20, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                m_laserFlash = scFadeDef->EntryFlash3(80, 80, 20, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
             }
 
             int r = ccRand();
@@ -913,7 +913,7 @@ void ccBoss03::Affect()
             break;
         }
 
-        ccEntryFlyFontNew(2, (int)p0, pos, this);
+        ccEntryFlyFontNew(2, p0, pos, this);
 
         if (p0 >= 0) {
             ccHitMarkDisp(this, GetAffectPerson());
@@ -1123,7 +1123,6 @@ int ccBoss03::ExecPatternIndex(int* tbl, int _index)
     case 10:
 
         if (action == 9 || action == 10) {
-#pragma stale_hascall(1)
             targetChar = SelectTarget(patTbl[index++], 999999.0f);
         }
 
@@ -1280,7 +1279,6 @@ int ccBoss03::_GetLeafIndex(ccSubstSearchTbl* tbl)
         index = ((ccMaterial*)tbl->adrs)->chunk->index;
         break;
     case 0xB00:
-        name = 0; // FAKEMATCH
         break;
     case 0xE00:
         index = ((ccEffObj*)tbl->adrs)->index;
@@ -1615,7 +1613,6 @@ void ccBoss03::OnThinkDataDrain()
 
 inline void FadeOutOf(ccAnimateObject* a, float s)
 {
-#pragma stale_hascall(0, 1)
     a->SetFade(s, 0.5f, 15.0f);
 }
 
@@ -2190,7 +2187,6 @@ void ccBoss03::OnThinkWave()
     SpdDown(0.0f, 5.0f);
 }
 
-#pragma stale_hascall(0, 1)
 // A stuck or strayed leaf drop dashes back toward the center
 void ccBoss03::OnThinkDashCenter()
 {
@@ -2451,7 +2447,8 @@ void ccBoss03::OnThinkLaser()
             ccBoss03LaserShock* shock;
             sceVu0FVECTOR laserP;
             int i;
-            ach = (ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0);
+            const char* anmName = actAnmTbl[actNum];
+            ach = (ccAnmChunk*)ccsc->GetChunkAdrsF(anmName, 0);
 
             anm->SetAnm(ach, 0);
             anm->AnimateForward();
@@ -2580,7 +2577,7 @@ void ccBoss03::OnThinkRise()
 
         actCount++;
         if (actProccess == 2 && actCount >= 5) {
-            scFadeDef->EntryFlash2(60, 60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash2(60, 60, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
 
             // The leaves are counted and the blast lands at once; the count never
             // advances past the first leaf
@@ -2871,7 +2868,7 @@ void ccBoss03Leaf::Affect()
         case 1:
         case 3:
 
-            ccEntryFlyFontNew(2, (int)p0, pos, this);
+            ccEntryFlyFontNew(2, p0, pos, this);
 
             if (p0 >= 0) {
                 if (cheatHP) {
@@ -3376,6 +3373,8 @@ inline void ccBoss03Leaf::SetBlinkTime(unsigned int t)
     m_blinkBaseTime = t;
 }
 
+// FAKEMATCH: preserve s0/s1 register allocation in MWCC 3.0b38
+#pragma opt_propagation off
 ccBoss03LeafExplode::ccBoss03LeafExplode()
 {
     ccStream* ccs = ccStream::GetCCSAdrs("xeffect");
@@ -3384,6 +3383,7 @@ ccBoss03LeafExplode::ccBoss03LeafExplode()
     m_exp = new ccObj((ccObjChunk*)ccs->GetChunkAdrsF("OBJ_ex31exp1", 0), 0, 0);
 }
 
+#pragma opt_propagation reset
 ccBoss03LeafExplode::~ccBoss03LeafExplode()
 {
     delete m_eff;
@@ -3460,6 +3460,8 @@ void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
     sceVu0CopyVector(dirc, _rot);
 }
 
+// FAKEMATCH: preserve s0/s1 register allocation in MWCC 3.0b38
+#pragma opt_propagation off
 ccBoss03LaserShock::ccBoss03LaserShock()
 {
     m_ccs = ccStream::GetCCSAdrs("xeffect");
@@ -3471,6 +3473,7 @@ ccBoss03LaserShock::ccBoss03LaserShock()
     eff = new ccEffObj((ccEffChunk*)m_ccs->GetChunkAdrsF("EFF_ex31les2", 0));
 }
 
+#pragma opt_propagation reset
 ccBoss03LaserShock::~ccBoss03LaserShock()
 {
     delete eff;

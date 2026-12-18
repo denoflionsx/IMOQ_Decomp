@@ -322,7 +322,6 @@ void ccBoss01::Action()
             ccDeleteCmnd(this);
 
             m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
-#pragma stale_hascall(0, 1)
 
             m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
 
@@ -368,7 +367,7 @@ void ccBoss01::Action()
     case 10:
     case 19:
     default:
-        ccHalt();
+        CC_HALT();
         ChangeAction(0, 0, 4);
         break;
     }
@@ -545,7 +544,6 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
     case 10:
 
         if (action == 9 || action == 10) {
-#pragma stale_hascall(1)
             targetChar = SelectTarget(*(&patTbl[index++]), 999999.0f);
         }
 
@@ -727,7 +725,6 @@ void ccBoss01::OnThinkEpitaphWave()
 
 inline void FadeOutOf(ccAnimateObject* a, float s)
 {
-#pragma stale_hascall(0, 1)
     a->SetFade(s, 0.5f, 15.0f);
 }
 
@@ -860,6 +857,7 @@ void ccBoss01::OnThinkEscape()
         ChangeNextPattern();
 
         ShowCommandTarget(this);
+        return;
     }
 }
 
@@ -985,7 +983,6 @@ void ccBoss01::OnThinkRandDrive()
                 actCount = 0;
             }
             else {
-#pragma stale_hascall(0, 1)
                 SpdDown(0.0f, 5.0f);
                 ChangeAction(5, 3, 4);
                 actCount = 0;
@@ -1024,6 +1021,7 @@ void ccBoss01::OnThinkReturn()
             ShowCommandTarget(this);
 
             ChangeNextPattern();
+            return;
         }
         break;
     }
@@ -1197,7 +1195,6 @@ void ccBoss01::OnWaveAtk()
         }
         break;
     }
-#pragma stale_hascall(0, 1)
     SpdDown(0.0f, 5.0f);
 }
 
@@ -1394,7 +1391,7 @@ void ccBoss01::OnMagicAtk()
             }
 
             ccLayer* revLayer = new ccLayer(1, sysLayer.view);
-            revLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+            revLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
             m_revLayer = revLayer;
 
             m_br = new ccBufferReverce;

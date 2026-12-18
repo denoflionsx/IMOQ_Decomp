@@ -54,9 +54,13 @@ public:
     {
     }
 
+#ifdef LIBCC3D_IMPL
+    virtual void Modify(ccDrawModelParam* param);
+#else
     virtual void Modify(ccDrawModelParam* param)
     {
     }
+#endif
 }; /* size 0x10 */
 
 class ccCoord {
@@ -618,7 +622,7 @@ public:
         Init(chunk, boneObjTbl, boneObjNum);
     }
 
-    ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
+    ccObj(ccObjChunk* chunk, ccCoordChunk* coord, ccCoord** boneObjTbl, unsigned int boneObjNum);
     ccObj(ccObj& orig);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Duplicate(unsigned int dup);

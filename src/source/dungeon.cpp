@@ -135,35 +135,7 @@ static inline void AddLight(ccLight* l)
 
 static inline void OffPrim(ccEff* e, ulong f)
 {
-    e->prim = e->prim & ~f;
-}
-
-static inline void SetupRoomLight(ROOMLIGHT* roomlight, ccStream* stream, ccCoord* coord, char* name, float x, float y, float z, unsigned int color)
-{
-    sceVu0FVECTOR ofs;
-    sceVu0FVECTOR p;
-
-    ofs[0] = x;
-    ofs[1] = y;
-    ofs[2] = z;
-    ofs[3] = 0.0f;
-    roomlight->eff = new ccEff((ccEffChunk*)stream->GetChunkAdrsF(name, 0), 1);
-    OffPrim(roomlight->eff, 0x20);
-    coord->UpdateLWMatrix();
-    sceVu0CopyVector(p, coord->lwMatrix[3]);
-    sceVu0ApplyMatrix(roomlight->effPos, coord->lwMatrix, ofs);
-    sceVu0AddVector(roomlight->effPos, roomlight->effPos, p);
-    roomlight->patNum = fieldrand(roomlight->eff->patNum);
-    roomlight->use = 1;
-    roomlight->light = new ccOmniLight;
-    ccSetColor(roomlight->light->color, color, 1.0f);
-    SetFarDownStart(roomlight->light, 100.0f);
-    SetFarDown(roomlight->light, 250.0f);
-
-    // Retail reuses coord for the light
-    coord = static_cast<ccCoord*>(roomlight->light);
-    coord->SetTransMatrix(p);
-    AddLight(roomlight->light);
+    e->prim = e->GetPrim() & ~f;
 }
 
 static inline void SetupRoomLightSecondary(ROOMLIGHT* roomlight, ccStream* stream, ccCoord* coord, char* name, float x, float y, float z)
@@ -305,25 +277,6 @@ static inline int ToDigit(int n)
     return n + '0';
 }
 
-// Flag: type in the high half, number in the low byte
-static inline int ItemCodeFromGimmickFlag(int flag)
-{
-    int c0;
-    int c1;
-    int type;
-    int num;
-
-    type = flag >> 16;
-    num = flag & 0xFF;
-    c0 = num - num % 100;
-    c0 = c0 / 100 + '0';
-    c1 = num - num % 10;
-    c1 = c1 / 10 + '0';
-    num %= 10;
-    num = ToDigit(num);
-    return ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | num);
-}
-
 // Edit ID: type in the high half, number below; num receives the number
 static inline int ItemCodeFromEditID(int id, int& num)
 {
@@ -334,11 +287,14 @@ static inline int ItemCodeFromEditID(int id, int& num)
 
     type = id >> 16;
     num = id - (type << 16);
+    int rem = num % 100;
     c0 = num / 100 + '0';
-    num %= 100;
+    int code = (type << 24) | (c0 << 16);
+    num = rem;
     c1 = num / 10 + '0';
+    int code2 = (c1 << 8) | code;
     c2 = num % 10 + '0';
-    return ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | c2);
+    return ccGetItemEditCode(c2 | code2);
 }
 
 static inline void ChangeDungeonClut(DUNGEON* dungeon, ccClump* clump)
@@ -4055,7 +4011,6 @@ DUNGEON::DUNGEON(int c)
     SetBgColor(ccSys, fog);
     cc3d->SetAmbient(amb);
     worldman->mapLayer = new ccLayer(50, 0);
-#pragma stale_hascall(1, 1, 0, 1, 0, 1)
     worldman->mapLayer->SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
     map1 = new ccMask(50, 5);
     map1->SetDrawLayer(worldman->mapLayer);
@@ -4115,7 +4070,9 @@ DUNGEON::DUNGEON(int c)
         roomdata[i].floor = maxFloor;
     }
 
-    edit = FindEditDungeon(worldman->eventAreaNumber, code);
+    // FAKEMATCH: reuse `c` (already in $s2) so `eventAreaNumber` takes $s1
+    c = code;
+    edit = FindEditDungeon(worldman->eventAreaNumber, c);
     if (edit) {
         for (i = 0; i < edit->roomnum; ++i) {
             memcpy(&roomdata[i], &edit->roomname[i], sizeof(ROOMDATA));
@@ -4164,32 +4121,33 @@ DUNGEON::DUNGEON(int c)
         firefly[i] = 0;
     }
 
+    // FAKEMATCH: bind GetChunkAdrsF result through `i` (already in $s1) so `operator new` takes $s2
     if (type == 8) {
         effccs = ccStream::GetCCSAdrs("field_eff");
         switch (worldman->GetBG()) {
         case 0:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l0_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m0_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l0_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m0_", 0), i));
             break;
         case 1:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l1_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m1_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l1_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m1_", 0), i));
             break;
         case 2:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l2_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m2_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l2_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m2_", 0), i));
             break;
         case 3:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_l3_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_clo_m3_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_l3_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_clo_m3_", 0), i));
             break;
         }
 
@@ -4203,32 +4161,32 @@ DUNGEON::DUNGEON(int c)
         effccs = ccStream::GetCCSAdrs("field_eff");
         switch (worldman->GetBG()) {
         case 0:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l0_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m0_", 0));
-            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s0_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l0_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m0_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l0_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m0_", 0), i));
+            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s0_", 0), i));
             break;
         case 1:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l1_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m1_", 0));
-            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s1_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l1_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m1_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l1_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m1_", 0), i));
+            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s1_", 0), i));
             break;
         case 2:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l2_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m2_", 0));
-            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s2_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l2_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m2_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l2_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m2_", 0), i));
+            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s2_", 0), i));
             break;
         case 3:
-            BG[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0));
-            BG[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0));
-            BG[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_l3_", 0));
-            BG[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_m3_", 0));
-            BG[4] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_o_ero_s3_", 0));
+            BG[0] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_l3_", 0), i));
+            BG[1] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_bac_m3_", 0), i));
+            BG[2] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_l3_", 0), i));
+            BG[3] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_m3_", 0), i));
+            BG[4] = new ccClump((ccClumpChunk*)(i = (int)ccs->GetChunkAdrsF("CMP_o_ero_s3_", 0), i));
             break;
         }
 
@@ -5067,11 +5025,7 @@ void DUNGEON::MakeRealMap()
                     realmap[level][j + roomdata[i].x][k + roomdata[i].y].here = roomdata[i].index;
                 }
             }
-            // FAKEMATCH
-            k = roomdata[i].dirc;
-            k = roomdata[i].dirc;
-
-            if (k & 1) {
+            if (roomdata[i].dirc & 1) {
                 realmap[level][roomdata[i].x + door][roomdata[i].y].d = 1;
                 realmap[level][roomdata[i].x + door + 1][roomdata[i].y].d = 1;
                 realmap[level][roomdata[i].x + door][roomdata[i].y].next = roomdata[i].next0;
@@ -5292,7 +5246,21 @@ void DUNGEON::SetItemBox()
                 }
 
                 if (edit->gimname[i].flag) {
-                    param.param[1] = ItemCodeFromGimmickFlag(edit->gimname[i].flag);
+                    int c0;
+                    int c1;
+                    int c2;
+                    int type;
+
+                    c0 = edit->gimname[i].flag & 0xFF;
+                    c0 -= c0 % 100;
+                    c0 = c0 / 100 + '0';
+                    c1 = edit->gimname[i].flag & 0xFF;
+                    c1 -= c1 % 10;
+                    c1 = c1 / 10 + '0';
+                    c2 = edit->gimname[i].flag & 0xFF;
+                    c2 = ToDigit(c2 % 10);
+                    type = edit->gimname[i].flag >> 16;
+                    param.param[1] = ccGetItemEditCode((type << 24) | (c0 << 16) | (c1 << 8) | c2);
                 }
 
                 param.param[0] = gimIdx;
@@ -5635,8 +5603,8 @@ void DUNGEON::MakeFloor()
             }
         }
 
-        j = edit->roomnum;
-        for (i = 0; i < j; i++) {
+        int rn = edit->roomnum;
+        for (i = 0; i < rn; i++) {
             switch (type) {
             case 0:
             case 4:
@@ -5727,8 +5695,9 @@ retry:
         cnt++;
         if (floorRoomNum * 2 < cnt) {
             for (i = 0; i < 15; i++) {
-                if (foot[i]) {
-                    delete foot[i];
+                FOOT* f = foot[i];
+                if (f) {
+                    delete f;
                 }
             }
 
@@ -5775,8 +5744,9 @@ generated:
 
     if (cnt < 2) {
         for (i = 0; i < 15; i++) {
-            if (foot[i]) {
-                delete foot[i];
+            FOOT* f = foot[i];
+            if (f) {
+                delete f;
             }
         }
 
@@ -5944,8 +5914,9 @@ generated:
     }
 
     for (i = 0; i < 15; i++) {
-        if (foot[i]) {
-            delete foot[i];
+        FOOT* f = foot[i];
+        if (f) {
+            delete f;
         }
     }
 }
@@ -6086,8 +6057,10 @@ void DUNGEON::SetClutList(char* add)
         strcpy(clutname, clutlist);
         strcat(clutname, add);
         if (num < 64) {
-            clut0[i] = (ccClutChunk*)ccs->GetChunkAdrsF(clutlist, 0);
-            clut1[i] = (ccClutChunk*)ccs->GetChunkAdrsF(clutname, 0);
+            ccClutChunk* c0 = (ccClutChunk*)ccs->GetChunkAdrsF(clutlist, 0);
+            clut0[i] = c0;
+            ccClutChunk* c1 = (ccClutChunk*)ccs->GetChunkAdrsF(clutname, 0);
+            clut1[i] = c1;
         }
         clutlist++;
     }
@@ -6240,7 +6213,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
         cc3d->SetAmbient(amb);
 
         if (symFlag == 1) {
-            room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(symroom[type], 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF(symroom[type], 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
             ChangeDungeonClut(this, room[lvl][idx]);
             if (worldman->clutType == 3) {
                 ChangeDungeonAnmClut(this, room[lvl][idx]);
@@ -6250,7 +6226,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
             }
         }
         else {
-            room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(symroom[type], 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF(symroom[type], 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
             ChangeDungeonClut(this, room[lvl][idx]);
             if (worldman->clutType == 3) {
                 ChangeDungeonAnmClut(this, room[lvl][idx]);
@@ -6272,12 +6251,18 @@ void DUNGEON::SetRoom(int lvl, int idx)
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
 
             if (worldman->eventAreaNumber == 23) {
-                room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_3_1a", 0), 0);
+                {
+                    ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_3_1a", 0);
+                    room[lvl][idx]->SetAnm(anm, 0);
+                }
                 room[lvl][idx]->AnimateForward();
                 directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se1_3lig1", false);
             }
             else if (worldman->eventAreaNumber == 25) {
-                room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0), 0);
+                {
+                    ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0);
+                    room[lvl][idx]->SetAnm(anm, 0);
+                }
                 room[lvl][idx]->AnimateForward();
                 directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se1_3lig1", false);
             }
@@ -6285,7 +6270,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
-#pragma stale_hascall(0, 0, 0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
             rotate[lvl][idx] = 0.0f;
@@ -6297,7 +6281,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 4) * blocksize;
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
-            room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se1_3lig1", false);
             directLight->SetMatrix_PosRotZYX(rpos, rot);
@@ -6310,7 +6297,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
 
             break;
         case 26:
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 8) * blocksize;
             rpos[1] = (roomdata->y + 8) * blocksize;
@@ -6320,7 +6306,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
 
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
 
-            room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
             room[lvl][idx]->AnimateForward();
             room[lvl][idx]->GetAmbient(ambient);
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
@@ -6335,14 +6324,16 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
 
-            room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se2_2lig1", false);
             directLight->SetMatrix_PosRotZYX(rpos, rot);
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
-#pragma stale_hascall(0, 1, 0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
             rotate[lvl][idx] = 0.0f;
@@ -6356,7 +6347,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
 
-            room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_1_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_1_1a", 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se3_1lig1", false);
 
@@ -6364,14 +6358,12 @@ void DUNGEON::SetRoom(int lvl, int idx)
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
-#pragma stale_hascall(0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
             rotate[lvl][idx] = 0.0f;
 
             break;
         case 31:
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
 
             roomdata = FindEditRoom(edit, lvl, idx);
             rpos[0] = (roomdata->x + 4) * blocksize;
@@ -6379,7 +6371,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
 
-            room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se3_3lig1", false);
 
@@ -6400,7 +6395,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
 
-            room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2_1a", 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
             room[lvl][idx]->AnimateForward();
             room[lvl][idx]->GetAmbient(ambient);
             cc3d->SetAmbient(ambient);
@@ -6429,7 +6427,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
 
-            room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_6_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_6_1a", 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
             room[lvl][idx]->AnimateForward();
             directLight = (ccDirectLight*)room[lvl][idx]->GetSubstAdrsF("LGT_se4_6lig1", false);
 
@@ -6437,7 +6438,6 @@ void DUNGEON::SetRoom(int lvl, int idx)
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
-#pragma stale_hascall(0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
             rotate[lvl][idx] = 0.0f;
@@ -6450,10 +6450,12 @@ void DUNGEON::SetRoom(int lvl, int idx)
             rpos[1] = (roomdata->y + 4) * blocksize;
             rpos[2] = 0.0f;
             room[lvl][idx]->SetLightEnv(LIGHT_ENV_GLOBAL);
-            room[lvl][idx]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_5_2a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_5_2a", 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
             room[lvl][idx]->AnimateForward();
             room[lvl][idx]->GetAmbient(ambient);
-#pragma stale_hascall(0, 1)
             cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
 
             rotate[lvl][idx] = 0.0f;
@@ -6467,7 +6469,10 @@ void DUNGEON::SetRoom(int lvl, int idx)
             cc3d->SetFog(fogParam[fogIndex * 9 + 3], fogParam[fogIndex * 9 + 4], 0.0f, fogParam[fogIndex * 9 + 5], fog);
             cc3d->SetAmbient(amb);
 
-            room[lvl][idx]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF(animIdx[lvl][idx].info[animIdx[lvl][idx].k].roomobj[animIdx[lvl][idx].r], 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF(animIdx[lvl][idx].info[animIdx[lvl][idx].k].roomobj[animIdx[lvl][idx].r], 0);
+                room[lvl][idx]->SetAnm(anm, 0);
+            }
 
             ChangeDungeonClut(this, room[lvl][idx]);
 
@@ -6690,16 +6695,43 @@ ROOMLIGHT::~ROOMLIGHT()
 }
 
 // Retail: j and coord are set but never read
+
+static void SetupRoomLight(ROOMLIGHT* roomlight, ccStream* stream, unsigned int color, ccCoord* coord, char* name, float x, float y, float z)
+{
+    sceVu0FVECTOR ofs;
+    sceVu0FVECTOR p;
+
+    ofs[0] = x;
+    ofs[1] = y;
+    ofs[2] = z;
+    ofs[3] = 0.0f;
+    roomlight->eff = new ccEff((ccEffChunk*)stream->GetChunkAdrsF(name, 0), 1);
+    OffPrim(roomlight->eff, 0x20);
+    coord->UpdateLWMatrix();
+    sceVu0CopyVector(p, coord->lwMatrix[3]);
+    sceVu0ApplyMatrix(roomlight->effPos, coord->lwMatrix, ofs);
+    sceVu0AddVector(roomlight->effPos, roomlight->effPos, p);
+    roomlight->patNum = fieldrand(roomlight->eff->patNum);
+    roomlight->use = 1;
+    roomlight->light = new ccOmniLight;
+    ccSetColor(roomlight->light->color, color, 1.0f);
+    SetFarDownStart(roomlight->light, 100.0f);
+    SetFarDown(roomlight->light, 250.0f);
+
+    roomlight->light->SetTransMatrix(p);
+    AddLight(roomlight->light);
+}
+
 void DUNGEON::SetLight(int lvl, int idx)
 {
-    int i = 0;
+    int i;
     int j = 0;
     int cnt = 0;
     unsigned int color;
     ccSubstSearchResult result;
     ccCoord* coord;
 
-    for (; i < 32; i++) {
+    for (i = 0; i < 32; i++) {
         if (roomlight[i]) {
             delete roomlight[i];
         }
@@ -6723,7 +6755,7 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight[cnt] = new ROOMLIGHT;
             color = 0xE6FAFA;
 
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -2.35f, 310.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -2.35f, 310.0f);
             cnt++;
             break;
         case 1:
@@ -6732,7 +6764,7 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight[cnt] = new ROOMLIGHT;
             color = 0xE6FAFA;
 
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -0.35f, 310.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lel0_", 0.0f, -0.35f, 310.0f);
             cnt++;
             break;
         case 2:
@@ -6741,7 +6773,7 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
 
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 175.0f, 215.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 175.0f, 215.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 0.0f, 175.0f, 215.0f);
             cnt++;
             break;
@@ -6751,7 +6783,7 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x6EC3E1;
 
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 64.0f, 416.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 64.0f, 416.0f);
             cnt++;
             break;
         }
@@ -6771,7 +6803,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0let0_", 0.0f, 0.0f, 90.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0let0_", 0.0f, 0.0f, 90.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0let1_", 0.0f, 0.0f, 90.0f);
             cnt++;
             break;
@@ -6780,7 +6812,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 45.0f, 0.0f, 205.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 45.0f, 0.0f, 205.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 45.0f, 0.0f, 205.0f);
             cnt++;
             if (cnt >= 32) {
@@ -6789,7 +6821,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -45.0f, 0.0f, 205.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -45.0f, 0.0f, 205.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", -45.0f, 0.0f, 205.0f);
             cnt++;
             break;
@@ -6798,7 +6830,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 10.0f, 215.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 0.0f, 10.0f, 215.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 0.0f, 10.0f, 215.0f);
             cnt++;
             break;
@@ -6807,7 +6839,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0xE6FAFA;
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 0.0f, 400.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 0.0f, 0.0f, 400.0f);
             cnt++;
             if (cnt >= 32) {
                 return;
@@ -6815,7 +6847,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0xE6FAFA;
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 100.0f, 0.0f, 275.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", 100.0f, 0.0f, 275.0f);
             cnt++;
             if (cnt >= 32) {
                 return;
@@ -6823,7 +6855,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0xE6FAFA;
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", -100.0f, 0.0f, 200.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0leb0_", -100.0f, 0.0f, 200.0f);
             cnt++;
             break;
         }
@@ -6843,7 +6875,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 200.0f, 310.0f, 215.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", 200.0f, 310.0f, 215.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", 200.0f, 310.0f, 215.0f);
             cnt++;
             if (cnt >= 32) {
@@ -6852,7 +6884,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight[cnt] = new ROOMLIGHT;
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -200.0f, 310.0f, 215.0f, color);
+            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.tbl[i].adrs, "EFF_0lec0_", -200.0f, 310.0f, 215.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.tbl[i].adrs, "EFF_0lec1_", -200.0f, 310.0f, 215.0f);
             cnt++;
             break;
@@ -7091,38 +7123,51 @@ void DUNGEON::SetDoor(int lvl, int idx)
         door[i] = new ccAnm;
 
         switch (type) {
-        case 0:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0), 0);
-            break;
-        case 1:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0), 0);
-            break;
-        case 2:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0), 0);
-            break;
-        case 3:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0), 0);
-            break;
+        case 0: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 1: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 2: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 3: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
 
-        case 4:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0), 0);
-            break;
+        case 4: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
         case 5:
 
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0), 0);
-            break;
+        {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
         case 6:
 
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0), 0);
-            break;
+        {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
         case 7:
 
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0), 0);
-            break;
+        {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
         case 8:
 
-        case 9:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd4ae0_a", 0), 0);
+        case 9: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd4ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        }
             ChangeDungeonClut(this, door[i]);
             break;
         }
@@ -7288,35 +7333,45 @@ void DUNGEON::OpenDoor(int lvl, int idx)
         door[i] = new ccAnm;
 
         switch (type) {
-        case 0:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0), 0);
-            break;
-        case 1:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0), 0);
-            break;
-        case 2:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0), 0);
-            break;
-        case 3:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0), 0);
-            break;
+        case 0: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 1: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 2: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 3: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
 
-        case 4:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0), 0);
-            break;
-        case 5:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0), 0);
-            break;
-        case 6:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0), 0);
-            break;
-        case 7:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0), 0);
-            break;
+        case 4: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 5: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 6: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 7: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
         case 8:
 
-        case 9:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd4ae0_a", 0), 0);
+        case 9: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd4ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        }
             ChangeDungeonClut(this, door[i]);
             break;
         }
@@ -7384,38 +7439,51 @@ void DUNGEON::CloseDoor(int lvl, int idx)
         door[i] = new ccAnm;
 
         switch (type) {
-        case 0:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0), 0);
-            break;
-        case 1:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0), 0);
-            break;
-        case 2:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0), 0);
-            break;
-        case 3:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0), 0);
-            break;
+        case 0: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 1: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 2: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
+        case 3: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
 
-        case 4:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0), 0);
-            break;
+        case 4: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd1ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
         case 5:
 
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0), 0);
-            break;
+        {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd2ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
         case 6:
 
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0), 0);
-            break;
+        {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd3ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
         case 7:
 
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0), 0);
-            break;
+        {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd5ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        } break;
         case 8:
 
-        case 9:
-            door[i]->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd4ae0_a", 0), 0);
+        case 9: {
+            ccAnmChunk* anm = (ccAnmChunk*)ccs->GetChunkAdrsF("ANM_sd4ae0_a", 0);
+            door[i]->SetAnm(anm, 0);
+        }
             ChangeDungeonClut(this, door[i]);
             break;
         }
@@ -7663,7 +7731,10 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
 
             room[level][next] = new ccAnm;
-            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_3_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_3_1a", 0);
+                room[level][next]->SetAnm(anm, 0);
+            }
             room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
@@ -7692,7 +7763,10 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
 
             room[level][next] = new ccAnm;
-            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_4_1a", 0);
+                room[level][next]->SetAnm(anm, 0);
+            }
             room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
@@ -7720,7 +7794,10 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
 
             room[level][next] = new ccAnm;
-            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se2_2_1a", 0);
+                room[level][next]->SetAnm(anm, 0);
+            }
             room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
@@ -7747,7 +7824,10 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
 
             room[level][next] = new ccAnm;
-            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_1_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_1_1a", 0);
+                room[level][next]->SetAnm(anm, 0);
+            }
             room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
@@ -7774,7 +7854,10 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
 
             room[level][next] = new ccAnm;
-            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_3_1a", 0);
+                room[level][next]->SetAnm(anm, 0);
+            }
             room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
@@ -7801,7 +7884,10 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
 
             room[level][next] = new ccAnm;
-            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2_1a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se4_2_1a", 0);
+                room[level][next]->SetAnm(anm, 0);
+            }
             room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
             {
@@ -7836,7 +7922,10 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
 
             room[level][next] = new ccAnm;
-            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se1_7sh2a", 0);
+                room[level][next]->SetAnm(anm, 0);
+            }
             room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
 
@@ -7859,7 +7948,10 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             p[1] = pos[level][next][1];
 
             room[level][next] = new ccAnm;
-            room[level][next]->SetAnm((ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_5_2a", 0), 0);
+            {
+                ccAnmChunk* anm = (ccAnmChunk*)spccs->GetChunkAdrsF("ANM_se3_5_2a", 0);
+                room[level][next]->SetAnm(anm, 0);
+            }
             room[level][next]->SetTransMatrix(p);
             room[level][next]->AnimateForward();
 
@@ -7974,17 +8066,21 @@ enter:
     SetRoom(level, next);
     roomEnterFlag = 1;
 
-    return next;
+    return next & 0xFF;
 }
 
-static inline unsigned char* TextureDataOf(ccTexChunk* tex)
-{
-    if (tex->bltData) {
-        return (unsigned char*)tex->bltData->dataAdrs;
+// FAKEMATCH: align the null-branch and join labels to 8 bytes in MWCC 3.0b38
+#define SET_TEXTURE_DATA(dst, tex)                                                                                                                                       \
+    if ((tex)->bltData) {                                                                                                                                                \
+        (dst) = (unsigned char*)(tex)->bltData->dataAdrs;                                                                                                                \
+    }                                                                                                                                                                    \
+    else {                                                                                                                                                               \
+        (dst) = 0;                                                                                                                                                       \
+        {                                                                                                                                                                \
+            int _align = level ? 1 : 2;                                                                                                                                  \
+            (void)_align;                                                                                                                                                \
+        }                                                                                                                                                                \
     }
-
-    return 0;
-}
 
 void DUNGEON::DrawMap()
 {
@@ -8010,7 +8106,7 @@ void DUNGEON::DrawMap()
     if (worldman->dungeonMapMode != 1 && worldman->specialRoom == -1) {
         if (mapHideFlag != 0) {
             tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-            texp = TextureDataOf(tex);
+            SET_TEXTURE_DATA(texp, tex)
             for (j = 0; j < 200; j++) {
                 for (k = 199, i = 0; i < 200; k--, i++) {
                     switch (smallmap[level][i][j]) {
@@ -8608,7 +8704,7 @@ void DUNGEON::Draw()
     ret = MakeMiniMap(here);
     if (ret) {
         tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-        texp = TextureDataOf(tex);
+        SET_TEXTURE_DATA(texp, tex)
         for (j = 0; j < 200; j++) {
             for (k = 199, i = 0; i < 200; k--, i++) {
                 switch (smallmap[level][i][j]) {
@@ -8739,11 +8835,6 @@ static inline void MapBlock(float y, float x)
     j = (int)(y / 750.0f);
 }
 
-static inline int ToBlock(float v)
-{
-    return (int)(v / 750.0f);
-}
-
 int DUNGEON::ShowMap()
 {
     int now;
@@ -8761,11 +8852,10 @@ int DUNGEON::ShowMap()
 
     sceVu0CopyVector(p, plw.pw->pos);
     MapBlock(30000.0f + -1.0f * p[1], 30000.0f + p[0]);
-    now = (int)(p[0] / 750.0f);
-    here = realmap[level][now][ToBlock(p[1])].here;
+    here = realmap[level][(int)(p[0] / 750.0f)][(int)(p[1] / 750.0f)].here;
     DeleteRoom(level, here);
     tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-    texp = TextureDataOf(tex);
+    SET_TEXTURE_DATA(texp, tex)
     for (now = 0; now < 15; now++) {
         if (animIdx[level][now].info && !minimap[level][now].flag) {
             SetRoom(level, now);

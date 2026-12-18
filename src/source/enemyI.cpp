@@ -131,7 +131,6 @@ void ccEnemyI::action()
         }
         break;
     case 2:
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
         if (actCnt == 0) {
             anmNum = 7;
         }
@@ -197,7 +196,6 @@ void ccEnemyI::action()
                 }
 
                 if (atkCnt < 24 && targetDist > 250.0f) {
-#pragma stale_hascall(0, 0, 0, 1, 0, 0, 0, 1)
                     actFollow(targetDirc, 0.16f, 40.0f, 0.1f, 0.0f);
                 }
                 else {

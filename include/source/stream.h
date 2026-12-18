@@ -125,23 +125,8 @@ public:
         return readNum == ccsNum && decodeNum == ccsNum ? 1 : 0;
     }
 
-    void AddStream(STREAMDATA* d)
-    {
-        ccsTbl[ccsNum].adrs = 0;
-        ccsTbl[ccsNum].name = d->name;
-        ccsTbl[ccsNum].type = d->type;
-        ccsTbl[ccsNum].flag = d->flag;
-        ccsTbl[ccsNum].gzip = d->gzip;
-        ccsTbl[ccsNum].ofs = d->ofs;
-        ccsTbl[ccsNum].size = d->size;
-        ccsNum++;
-        ccsTbl[ccsNum].name = 0;
-        ccsTbl[ccsNum].type = 0;
-        ccsTbl[ccsNum].flag = 0;
-        ccsTbl[ccsNum].gzip = 0;
-        ccsTbl[ccsNum].ofs = 0;
-        ccsTbl[ccsNum].size = 0;
-    }
+    void AddStream(STREAMDATA* d);
+    void ClearStream();
 
     static void SetName(ccTscb* t, char* n)
     {

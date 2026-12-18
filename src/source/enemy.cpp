@@ -179,7 +179,7 @@ unsigned char ccEnemy::main()
     if (drainFlag) {
         saveData->AddEnemyKill(eneId);
 
-        saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
+        saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
 
         clearConditionEnemy();
 
@@ -211,13 +211,6 @@ unsigned char ccEnemy::main()
     return 0;
 }
 
-typedef void (*ccNoteFunc)(ccAnmNote*);
-
-inline ccNoteFunc& NoteFunc(ccAnm* a)
-{
-    return a->funcNoteProcess;
-}
-
 void ccEnemy::initEnemyCCS(ccEntry* ent)
 {
     int bid;
@@ -226,7 +219,7 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anmTbl = ent->anm;
 
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 
     ccEntryChangeCLUT(ent, clump);
 
@@ -236,13 +229,13 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, ent->anm[6]), 0);
 
-    NoteFunc(anm) = ccEnemyCheckNote;
+    anm->funcNoteProcess = ccEnemyCheckNote;
 
     bid = ccCheckMiddleBoss(eneId);
     if (bid >= 0) {
         ccsc2 = ent->ccsc2;
 
-        clump2 = new ccClump((ccClumpChunk*)ccsc2->GetChunkAdrsF("CMP_trall", 0));
+        clump2 = new ccClump((ccClumpChunk*)GetChunk(ccsc2, "CMP_trall"));
 
         anm2 = new ccAnm;
         anm2->ApplyClump(clump2, ccsc2);
@@ -430,6 +423,8 @@ inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 }
 
 // Updates base and target direction and distance
+// FAKEMATCH: preserve lbp load order in MWCC 3.0b38
+#pragma opt_propagation off
 void ccEnemy::checkEnemy()
 {
     sceVu0FVECTOR mp;
@@ -490,6 +485,7 @@ void ccEnemy::checkEnemy()
     }
 }
 
+#pragma opt_propagation reset
 void ccEnemy::routineEnemy()
 {
     float lhp;
@@ -757,7 +753,7 @@ void ccEnemy::moveEnemy()
         lf = ccHitCheckLM2(ap, bp, 0x40000002);
 
         if (-1.0f != lf) {
-            *(u_long128*)mvec = 0;
+            ZeroVector(mvec);
         }
         else {
             sceVu0SubVector(mvec, hp1, lpos);
@@ -836,7 +832,6 @@ void ccEnemy::moveEnemy()
 
         if (retry) {
             for (i = 0; i < retry; i++) {
-#pragma stale_hascall(0, 0, 0, 1)
                 ccSetDist(&hitSpd, 0.8f, 0.06f);
             }
         }
@@ -985,7 +980,6 @@ void ccEnemy::dispEnemy()
     ccSys->spadAdrs = (upointer)s;
 
     if (ccs2Flag) {
-#pragma stale_hascall(0, 1)
         ltrans = ccGetCameraTransparency(pos, bParam->width, bParam->height, 7000.0f, 600.0f);
 
         ltrans *= setTransparency;
@@ -1359,7 +1353,7 @@ void ccEnemy::interruptThink()
 
             saveData->AddEnemyKill(eneId);
 
-            saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
+            saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
         }
 
         break;
@@ -1915,12 +1909,10 @@ unsigned char ccEnemy::selectAttack()
     lper = 0.5f + ccRandF(0.5f);
 
     lpt = 0.0f;
-    for (lsi = 0; lsi < skillNum; lsi++) {
-        if (lsp[lsi]) {
-            lpt += lsp[lsi];
+    for (i = 0; i < skillNum; i++) {
+        if (lsp[i]) {
+            lpt += lsp[i];
             if (lper < lpt) {
-                i = lsi;
-
                 goto found;
             }
         }
@@ -2313,7 +2305,6 @@ void ccEnemy::actEscape(int escType, float escReduce)
     switch (escType) {
     case 0:
     default:
-#pragma stale_hascall(0, 1)
         actMove(crisisDirc, crisisRate / 5.0f * escReduce, crisisDirc, 0.1f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
 
         break;
@@ -2343,7 +2334,6 @@ void ccEnemy::actEscapeX()
         if (selectAttack()) {
             setAct(6);
 
-#pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -2353,7 +2343,6 @@ void ccEnemy::actEscapeX()
         return;
     }
 
-#pragma stale_hascall(0, 1)
     escapeParam = 1.1f + ccRandF(0.2f);
 
     crisisParam = 10.0f * crisisRate;
@@ -2384,6 +2373,5 @@ void ccEnemy::actEscapeX()
 
     crisisRaise = 0.2f;
 
-#pragma stale_hascall(0, 1)
     actMove(crisisDirc, crisisRaise, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
 }

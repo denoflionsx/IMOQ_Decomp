@@ -74,7 +74,6 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 
     Layer = TempLay;
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 1.0f, Layer);
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
 
     infoLayer = new ccLayer(0x81, 0);
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f, infoLayer);
@@ -468,7 +467,6 @@ void SaveData_control::DispButton(int dx, int dy)
     int bn;
     float sp0;
     float sp1;
-    int cc;
     float x;
     float y;
     if (ccSys->GetFrameRate() == 2) {
@@ -487,8 +485,7 @@ void SaveData_control::DispButton(int dx, int dy)
     }
     spd = 16.0f + 112.0f * spd / sp0;
     bn = spd;
-    cc = bn;
-    spd = 128.0f - cc;
+    spd = 128.0f - bn;
     spd /= 600.0f;
     spd += 0.9f;
 
@@ -960,12 +957,11 @@ void SaveData_control::ResWindow()
     int X;
     int Y;
     int na;
-    X = 0;
 
     info->SetSize(8, 8);
     Y = 0;
 
-    for (; X < Windowsize.wid; X += 8) {
+    for (X = 0; X < Windowsize.wid; X += 8) {
         if (X > 7) {
             info->SetTexPos(8, 31, 1);
         }

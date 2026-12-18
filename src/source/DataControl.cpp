@@ -414,7 +414,6 @@ void Data_Control::DispButton(int dx, int dy)
     int bn;
     float sp0;
     float sp1;
-    int cc;
     float x;
     float y;
     if (ccSys->GetFrameRate() == 2) {
@@ -433,8 +432,7 @@ void Data_Control::DispButton(int dx, int dy)
     }
     spd = 16.0f + 112.0f * spd / sp0;
     bn = spd;
-    cc = bn;
-    spd = 128.0f - cc;
+    spd = 128.0f - bn;
     spd /= 600.0f;
     spd += 0.9f;
 
@@ -1070,7 +1068,6 @@ void BootMem_Control::Init()
     m_SlotProc = 0;
 
     m_KanjiLayer = new ccLayer(0x82, 0);
-#pragma stale_hascall(0, 1, 0, 0, 0, 0, 1)
     SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f, m_KanjiLayer);
 
     m_Cur = new ccMask(10, 0);

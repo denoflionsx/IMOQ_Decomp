@@ -35,11 +35,11 @@ inline void SetWallpaper(ccSaveData* s, int no)
 }
 
 // FAKEMATCH
-inline void Idle()
+inline void Idle(int mode)
 {
-    int x;
+    int x = mode ? 1 : 2;
 
-    x = 0;
+    (void)x;
 }
 
 typedef char check_size_Acces_control[sizeof(Acces_control) == 0xe0 ? 1 : -1];
@@ -64,7 +64,7 @@ int Acces_control::MainAcces_control()
         WallList();
 
     case 2:
-        Idle();
+        Idle(Accesmode);
         break;
 
     case 3:
@@ -464,28 +464,27 @@ void Acces_control::SetLength()
     float y;
     float moveY;
     float Len;
-    moveY = (float)(WallNumber << 4);
-    T = (float)(Numremit << 4) / moveY;
+    T = (float)(Numremit << 4) / (float)(WallNumber << 4);
 
-    h = scrsize.hi;
-    Len = scrsize.hi * T;
-    if (Len > scrsize.hi) {
-        Len = scrsize.hi;
+    h = scrsize.hi * T;
+    Temp = h;
+    if (h > scrsize.hi) {
+        Temp = scrsize.hi;
     }
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);
-    scrmask->SetDrawSize(scrsize.wid, Len);
+    scrmask->SetDrawSize(scrsize.wid, Temp);
 
     x = laysize.wid - scrsize.wid;
 
-    moveY = (float)(WallNumber - Numremit);
-    Temp = (scrsize.hi - Len) / moveY;
+    h = scrsize.hi - Temp;
+    Len = h / (float)(WallNumber - Numremit);
     if (MinMax == WallNumber - Numremit) {
-        y = scrsize.y + (scrsize.hi - Len);
+        y = scrsize.y + (scrsize.hi - Temp);
     }
     else {
-        y = scrsize.y + Temp * MinMax;
+        y = scrsize.y + Len * MinMax;
     }
 
     scrmask->SetPos(x, y);
@@ -508,7 +507,7 @@ void Acces_control::WriteList()
     char colortitle[34] = "";
     char colorfrom[20] = "";
     int csr;
-    WallData** theIterator;
+    std::vector<WallData*>::iterator theIterator;
     csr = 0;
 
     strcpy(colortitle, "#G");

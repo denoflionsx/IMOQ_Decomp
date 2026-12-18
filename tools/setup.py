@@ -4,8 +4,6 @@ import hashlib
 import io
 import os
 import shutil
-import subprocess
-import sys
 import tarfile
 from pathlib import Path
 from urllib.request import urlopen
@@ -17,18 +15,20 @@ GCC_296_FRONTENDS = (
     'sce/ee/gcc/lib/gcc-lib/ee/2.96-ee-001003/'
 )
 MWCC_TOOLCHAINS = {
-    '3.0.1': {
-        'compiler': 'tools/toolchain/mwcps2-3.0.1-020123/mwccps2.exe',
-        'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0.1-020123.tar.gz',
-        'archive_hash': '72d823d85943c92ca13378e93d56ac1870298ccbfda0ef8a2efb9650692e968c',
-        'compiler_hash': '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8',
-        'recomp': 'tools/toolchain/mwcps2-3.0.1-020123/recomp/mwccps2.exe',
-    },
-    '3.0': {
-        'compiler': 'tools/toolchain/mwcps2-3.0-011126/mwccps2.exe',
-        'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0-011126.tar.gz',
-        'archive_hash': 'b83fef398fd765aaeb48576dae0fa0751bf9c1496036d0d878e7a2a0e71c2a7f',
-        'compiler_hash': '0e16a5d6205101f840f85c02664f21cd63b39a0dec2dff417b3a61b4477f0e00',
+    '3.0b38': {
+        'compiler': 'tools/toolchain/mwcps2-3.0b38-030307/mwccps2.exe',
+        'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b38-030307.tar.gz',
+        'archive_hash': 'db3d0606c77d4335d2ad884a1285a4bc3b9e68cdd6161dd46d6e2a2cd3313276',
+        'compiler_hash': 'acf1088553362dddef7eee2d269848b03208e29fd26caa441848e57b6299786a',
+        # Restore the 020926 64-bit constant loader on 3.0b38.
+        'patched': 'tools/toolchain/mwcps2-3.0b38-030307/patched/mwccps2.exe',
+        'patched_hash': 'd530144fc609c2e6924675ffcc1575bdb346c76b8d2db148831788688d4655ce',
+        'patches': [
+            (0xA068E, '7440', '9090'),
+            (0xA06DE, '7447', '9090'),
+            (0xA07B1, '85ed752b83', 'e990000000'),
+            (0xA088A, '751a', 'eb39'),
+        ],
     },
 }
 GCC_TOOLCHAINS = {
@@ -77,12 +77,8 @@ GCC_TOOLCHAINS = {
         'archive_hash': '99cb5db603cd985b50fc6851157020ad69489f2227309ccf825bd43ac7bc19dd',
     },
 }
-MW_ASSEMBLER = str(Path(MWCC_TOOLCHAINS['3.0.1']['compiler']).with_name('asm_r5900_elf.exe'))
+MW_ASSEMBLER = str(Path(MWCC_TOOLCHAINS['3.0b38']['compiler']).with_name('asm_r5900_elf.exe'))
 MW_ASSEMBLER_HASH = '0553857c9391ba6f550c846869d1b7491c5c13c72e12812d75d59fe54d4316fb'
-RECOMP_URL = 'https://github.com/denoflionsx/mwccps2-recomp.git'
-RECOMP_COMMIT = '59ab403e3bb18fcb63f47d577abcb7e068e66cb7'
-RECOMP_ROOT = 'tools/toolchain/mwccps2-recomp'
-RECOMP_ENVIRONMENT = 'MWRECOMP_EXT=line_path,stale_hascall,name_counter\nMWRECOMP_HASCALL=off\n'
 LINKER = 'tools/toolchain/mwldps2-2.4-001213/mwldps2.exe'
 LINKER_URL = 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-2.4-001213.tar.gz'
 LINKER_ARCHIVE_HASH = '0ebe09436b4163c3a109b0431517281501d2de1bd5a0b049d33057710a943e3e'
@@ -107,42 +103,34 @@ def file_matches(path, expected):
 
 
 def compiler_path(profile):
-    return profile.get('recomp') or profile.get('patched') or profile['compiler']
+    return profile.get('patched') or profile['compiler']
 
 
 def compiler_matches(path, profile):
     if str(path) == profile.get('patched'):
         return file_matches(path, profile['patched_hash'])
-    if str(path) != profile.get('recomp'):
-        return file_matches(path, profile['compiler_hash'])
-    stamp = path.with_suffix('.stamp')
-    settings = path.parent / 'mwrecomp.env'
-    return (stamp.is_file() and path.is_file() and stamp.read_text().split()[1:] == [hashlib.sha256(path.read_bytes()).hexdigest()]
-            and settings.is_file() and settings.read_text() == RECOMP_ENVIRONMENT)
+    return file_matches(path, profile['compiler_hash'])
 
 
-def build_recomp(profile):
-    exe = Path(profile['recomp'])
-    stamp = exe.with_suffix('.stamp')
-    source = os.environ.get('MWCCPS2_RECOMP')
-    wanted = 'local' if source else RECOMP_COMMIT
-    if not source and compiler_matches(exe, profile) and stamp.read_text().split()[0] == wanted:
+def build_patched(profile):
+    """Copy the compiler's directory and apply the profile's byte patches to the copy."""
+    exe = Path(profile['patched'])
+    if file_matches(exe, profile['patched_hash']):
         return
-    if not source:
-        source = RECOMP_ROOT
-        url = os.environ.get('MWCCPS2_RECOMP_URL', RECOMP_URL)
-        if not Path(source, '.git').is_dir():
-            print('Cloning mwccps2-recomp...')
-            subprocess.run(['git', 'clone', '--quiet', '--no-checkout', url, source], check=True)
-        if subprocess.run(['git', '-C', source, 'cat-file', '-e', RECOMP_COMMIT + '^{commit}'], capture_output=True).returncode:
-            subprocess.run(['git', '-C', source, 'fetch', '--quiet', url, '+refs/heads/*:refs/remotes/origin/*'], check=True)
-        subprocess.run(['git', '-C', source, 'checkout', '--quiet', '--detach', RECOMP_COMMIT], check=True)
-    print('Building MWCC 3.0.1 with the recomp extensions...')
-    environment = dict(os.environ, MWCC_ORIG=str(Path(profile['compiler']).parent.resolve()))
-    subprocess.run([sys.executable, str(Path(source, 'tools/build.py')), '--ports', 'none', '-q', '--out', str(exe.parent.resolve())],
-                   env=environment, check=True)
-    (exe.parent / 'mwrecomp.env').write_text(RECOMP_ENVIRONMENT)
-    stamp.write_text(f'{wanted} {hashlib.sha256(exe.read_bytes()).hexdigest()}\n')
+    original = Path(profile['compiler'])
+    exe.parent.mkdir(parents=True, exist_ok=True)
+    for path in original.parent.iterdir():
+        if path.is_file():
+            shutil.copyfile(path, exe.parent / path.name)
+    data = bytearray(original.read_bytes())
+    for offset, old, new in profile['patches']:
+        old, new = bytes.fromhex(old), bytes.fromhex(new)
+        if data[offset:offset + len(old)] != old:
+            raise ValueError(f'{original}: unexpected bytes at {offset:#x}')
+        data[offset:offset + len(new)] = new
+    exe.write_bytes(data)
+    if not file_matches(exe, profile['patched_hash']):
+        raise ValueError(f'{exe}: patched checksum mismatch')
 
 
 def download(url, expected):
@@ -184,7 +172,7 @@ def main():
             shutil.copyfile(january, destination)
     packages = [(profile['compiler'], profile['url'], profile['archive_hash'], profile['compiler_hash'], f'MWCC {version}')
                 for version, profile in MWCC_TOOLCHAINS.items()]
-    package = MWCC_TOOLCHAINS['3.0.1']
+    package = MWCC_TOOLCHAINS['3.0b38']
     packages.append((MW_ASSEMBLER, package['url'], package['archive_hash'], MW_ASSEMBLER_HASH, 'MW R5900 assembler'))
     packages.append((LINKER, LINKER_URL, LINKER_ARCHIVE_HASH, LINKER_HASH, 'MWLD 2.4'))
     for executable, url, package_hash, expected, label in packages:
@@ -198,8 +186,8 @@ def main():
             if not file_matches(path, expected):
                 raise ValueError(f'{label} executable checksum mismatch')
     for profile in MWCC_TOOLCHAINS.values():
-        if 'recomp' in profile:
-            build_recomp(profile)
+        if 'patched' in profile:
+            build_patched(profile)
     for version, profile in GCC_TOOLCHAINS.items():
         if 'frontend_url' in profile:
             for tool in ('compiler', 'cpp'):

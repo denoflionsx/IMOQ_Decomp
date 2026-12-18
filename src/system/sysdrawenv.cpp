@@ -189,11 +189,16 @@ inline void AddLight(SetLightMatrixWork* s, ccLight* light, float* checkPos)
         s->lightInfo.normal[3] = 1.0f;
         s->lightInfo.color[3] = 0.0f;
         sceVu0CopyVector((*s->lightNormalPtr)[num], s->lightInfo.normal);
-        sceVu0CopyVector((*s->lightColorPtr)[num], s->lightInfo.color);
+        sceVu0CopyVector((*s->lightColorPtr)[(unsigned int)num], s->lightInfo.color); // FAKEMATCH: prevent CSE of num << 4 across call
     }
 }
 
 #pragma global_optimizer off
+// FAKEMATCH: disable global opt sub-passes matching Mutation's #pragma global_optimizer off under -O4
+#pragma opt_propagation off
+#pragma opt_loop_invariants off
+#pragma opt_lifetimes off
+#pragma opt_rotateloops off
 void ccDrawEnv::SetLightMatrix(sceVu0FMATRIX lightNormal, sceVu0FMATRIX lightColor, float* checkPos)
 {
     ccLight* light;
@@ -229,4 +234,8 @@ void ccDrawEnv::SetLightMatrix(sceVu0FMATRIX lightNormal, sceVu0FMATRIX lightCol
     sceVu0NormalLightMatrix(lightNormal, lightNormal[0], lightNormal[1], lightNormal[2]);
     ccSys->spadAdrs = (upointer)s;
 }
+#pragma opt_propagation on
+#pragma opt_loop_invariants on
+#pragma opt_lifetimes on
+#pragma opt_rotateloops on
 #pragma global_optimizer reset

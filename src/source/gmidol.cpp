@@ -212,7 +212,6 @@ unsigned char ccGimIdol::main()
 
                 effsw = 0;
             }
-#pragma stale_hascall(0, 0, 0, 1)
             if (actCnt > 100) {
                 if (!(actCnt & 1)) {
                     IdolDust(this, 4.0f, 100.0f);
