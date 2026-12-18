@@ -147,12 +147,6 @@ void ccEntryParamClear(ccEntryParam* p);
 int ccRegisterNpc(int lid);
 void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump);
 
-class ccEnemyList {
-public:
-    /* 0x00 */ int* list;
-    /* 0x04 */ int num;
-}; /* size 0x8 */
-
 int ccCheckActiveEnemy();
 unsigned char ccCheckFountain();
 int ccCheckObjectSize(ccChar* tptr);
@@ -164,8 +158,8 @@ void ccClearConditionAllEnemy();
 void ccGetNameBossAnm(char* sp, char* dp);
 void ccInitRegisterAll();
 void ccRegisterEnemyOne(int lid);
-void ccRegisterEnemyList(int lsv, int ltp, int lrk);
-int ccAnalyzeEnemyList(int lsv, int ltp, int lrk);
+void ccRegisterEnemyList(int server, int category, int rank);
+int ccAnalyzeEnemyList(int server, int category, int rank);
 void ccRegisterGimmick(int lid);
 void ccThDrainEnemy(void* data);
 
