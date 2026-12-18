@@ -5,8 +5,6 @@ enum {
     ShopStockSlots = 24
 };
 
-extern int* itemShopItemList[];
-extern int* equipShopItemList[];
-extern int* magicShopItemList[];
+const int* ccGetShopStock(int volume, int server, int shop);
 
 #endif

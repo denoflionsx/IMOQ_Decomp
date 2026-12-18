@@ -18630,19 +18630,11 @@ void ccMenuCtrl::BuyMenu()
     ccMenuList* ml;
     ccMenuList* mlPrev;
     ccMsgData m;
-    int* il;
+    const int* il;
 
     ml = &menuList[menu];
     mlPrev = &menuList[ml->prev];
-    if (mlPrev->index & 0x100) {
-        il = equipShopItemList[game->server];
-    }
-    else if (mlPrev->index & 0x800) {
-        il = magicShopItemList[game->server];
-    }
-    else {
-        il = itemShopItemList[game->server];
-    }
+    il = ccGetShopStock(volumeNum, game->server, mlPrev->index);
 
     switch (proccess) {
     case 0:
@@ -18982,7 +18974,7 @@ void ccMenuCtrl::BuyMenuDisp()
         }
     }
 
-    int* il;
+    const int* il;
     char str[177];
     int y;
     const char* strI;
@@ -18991,15 +18983,7 @@ void ccMenuCtrl::BuyMenuDisp()
     int x;
     int df;
 
-    if (mlPrev->index & 0x100) {
-        il = equipShopItemList[game->server];
-    }
-    else if (mlPrev->index & 0x800) {
-        il = magicShopItemList[game->server];
-    }
-    else {
-        il = itemShopItemList[game->server];
-    }
+    il = ccGetShopStock(volumeNum, game->server, mlPrev->index);
 
     str[0] = 0;
     y = 0;
