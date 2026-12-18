@@ -233,11 +233,6 @@ static inline int IsNpcOnline(int id)
     return 0;
 }
 
-static ccItemList* GetTpcTradeList(int i)
-{
-    return tpcTradeList[i][0];
-}
-
 // 20 party characters, 36 NPCs, 14 traders and six more NPCs
 static void SetCharInfo(CHARINFO* charinfo)
 {
@@ -350,7 +345,7 @@ static void SetCharInfo(CHARINFO* charinfo)
         iln = 0;
         for (j = 0; j < std::ssize(saveData->tpcTradeListSW[0]); j++) {
             if (saveData->tpcTradeListSW[i][j]) {
-                memcpy(&charinfo->item[iln], &GetTpcTradeList(i)[j * 4], sizeof(ccItemList));
+                charinfo->item[iln] = tpcTradeList[volumeNum - 1][i][j][0];
                 iln++;
             }
         }

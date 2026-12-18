@@ -17,8 +17,8 @@ using ccSkillList = std::span<short>;
 
 class ccTradeList {
 public:
-    /* 0x00 */ ccItemList lst;
-    /* 0x04 */ int sw;
+    /* 0x00 */ ccItemList lst { -1, -1, 0 };
+    /* 0x04 */ int sw = 0;
 }; /* size 0x8 */
 static_assert(sizeof(ccTradeList) == 0x8);
 
@@ -484,11 +484,11 @@ enum { SAVE_SLOT_BYTES = sizeof(ccSaveData) + sizeof(ccSaveDataEx) };
 
 extern ccSaveDataEx* saveDataEx;
 
-extern ccItemList tpcTradeList[][3][4];
+extern ccItemList tpcTradeList[imoq::kVolumeCount][24][3][4];
 
-extern ccTradeList npcDefTradeList[][16];
+extern const ccTradeList npcDefTradeList[imoq::kVolumeCount][54][16];
 extern signed short npcTradeRateTbl[][14];
-extern ccTradeList spcDefTradeList[][16];
+extern const ccTradeList spcDefTradeList[imoq::kVolumeCount][imoq::kPartyMemberCount][16];
 extern signed short spcTradeRateTbl[][14];
 extern signed short spcTradeRateTbl2[][14];
 extern ccItemList spcTradeLimitList[][16];
