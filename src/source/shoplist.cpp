@@ -36,10 +36,6 @@ static int* const itemShopItemList[imoq::kServerCount] = {
     itemShopItemList_01, itemShopItemList_02, itemShopItemList_03, itemShopItemList_04, itemShopItemList_05,
 };
 
-static int equipShopItemList_01BeforeQuarantine[ShopStockSlots] = {
-    0x00000002, 0x00000003, 0x00010003, 0x00020001, 0x00020002, 0x00030003, 0x00040002, 0x00050001, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-};
-
 static int equipShopItemList_01[ShopStockSlots] = {
     0x00000000, 0x00000002, 0x00000003, 0x00010000, 0x00010003, 0x00020000, 0x00020001, 0x00020002, 0x00030000, 0x00030003, 0x00040000, 0x00040002,
     0x00050000, 0x00050001, 0x00060000, 0x00070000, 0x00080000, 0x00090000, -1,         -1,         -1,         -1,         -1,         -1,
@@ -78,8 +74,8 @@ static int magicShopItemList_02[ShopStockSlots] = {
 };
 
 static int magicShopItemList_03BeforeOutbreak[ShopStockSlots] = {
-    0x000B0038, 0x000B003A, 0x000B0025, 0x000B0027, 0x000B0002, 0x000B0003, 0x000B0008, 0x000B0009, 0x000B000E, 0x000B000F, 0x000B0014, 0x000B0015,
-    0x000B001A, 0x000B001B, 0x000B0020, 0x000B0021, -1,         -1,         -1,         -1,         -1,         -1,         -1,         -1,
+    0x000B0038, 0x000B003A, 0x000B0025, 0x000B0027, SHOP_BANE_SCROLLS, 0x000B0002, 0x000B0003, 0x000B0008,
+    0x000B0009, 0x000B000E, 0x000B000F, 0x000B0014, 0x000B0015,        0x000B001A, 0x000B001B, 0x000B0020, 0x000B0021, -1, -1,
 };
 
 static int magicShopItemList_03[ShopStockSlots] = {
@@ -104,7 +100,7 @@ static int* const magicShopItemList[imoq::kServerCount] = {
 const int* ccGetShopStock(int volume, int server, int shop)
 {
     if (shop & 0x100) {
-        return volume < 4 && server == 0 ? equipShopItemList_01BeforeQuarantine : equipShopItemList[server];
+        return equipShopItemList[server];
     }
     if (shop & 0x800) {
         return volume < 3 && server == 2 ? magicShopItemList_03BeforeOutbreak : magicShopItemList[server];
