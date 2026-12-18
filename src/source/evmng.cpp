@@ -7400,7 +7400,7 @@ void ccStartThEvent()
 
     ccClearGtHack();
 
-    for (grp = 0; grp < 450; grp++) {
+    for (grp = 0; grp < std::ssize(eventTbl) * imoq::kEventBankSize; grp++) {
         if (ccEventWordValue(grp) & 0x8000000000000000L) {
             ccEventWord(grp) |= 0x4000000000000000L;
         }
