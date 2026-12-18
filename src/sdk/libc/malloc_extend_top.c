@@ -109,7 +109,6 @@ extern void* _sbrk_r(struct _reent* ptr, int increment);
 #define MALLOC_ALIGNMENT 16
 #define MALLOC_ALIGN_MASK (MALLOC_ALIGNMENT - 1)
 #define malloc_getpagesize 4096
-#define POINTER_UINT ulong
 #define Void_t void
 #define chunk2mem(p) ((void*)((char*)(p) + 2 * SIZE_SZ))
 #define initial_top ((mchunkptr)bin_at(0))
@@ -189,7 +188,7 @@ static void malloc_extend_top(struct _reent* ptr, INTERNAL_SIZE_T nb)
             sbrked_mem += brk - (char*)old_end;
         }
 
-        front_misalign = (POINTER_UINT)chunk2mem(brk) & MALLOC_ALIGN_MASK;
+        front_misalign = (upointer)chunk2mem(brk) & MALLOC_ALIGN_MASK;
         if (front_misalign > 0) {
             correction = MALLOC_ALIGNMENT - front_misalign;
             brk += correction;
@@ -198,7 +197,7 @@ static void malloc_extend_top(struct _reent* ptr, INTERNAL_SIZE_T nb)
             correction = 0;
         }
 
-        correction += pagesz - ((POINTER_UINT)(brk + sbrk_size) & (pagesz - 1));
+        correction += pagesz - ((upointer)(brk + sbrk_size) & (pagesz - 1));
 
         new_brk = (char*)(MORECORE(correction));
         if (new_brk == (char*)(MORECORE_FAILURE)) {
