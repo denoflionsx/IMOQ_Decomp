@@ -410,10 +410,10 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     int i;
     int lid;
     int* registerTable;
-    ccEnemyList* eneList;
+    const ccEnemyList* eneList;
     int* eneListP;
 
-    eneList = &ccEnemyListInfo[lsv][ltp];
+    eneList = &Get_Enemy_List(volumeNum, lsv, ltp);
     eneListP = eneList->list;
     // The window is clamped to the list instead of repeating its last entry
     if (lrk + ccRegisterEnemyRange > eneList->num) {
@@ -433,13 +433,13 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
     int i;
     int lid;
     int* registerTable;
-    ccEnemyList* eneList;
+    const ccEnemyList* eneList;
     int* eneListP;
     int eneLevel[3];
     int ret;
     ccCharBaseParam* bParam;
 
-    eneList = &ccEnemyListInfo[lsv][ltp];
+    eneList = &Get_Enemy_List(volumeNum, lsv, ltp);
     eneListP = eneList->list;
     // Clamped like ccRegisterEnemyList
     if (lrk + ccRegisterEnemyRange > eneList->num) {
