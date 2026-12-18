@@ -1392,6 +1392,30 @@ void ccSaveData::NewGame(int f)
 #endif
 }
 
+// Older IMOQ saves used Quarantine offers in every volume. Preserve completed trades.
+static void Restore_Trade_Stock(ccItemList* saved, const ccTradeList* previous, const ccTradeList* current, int count)
+{
+    bool outdated = false;
+    for (int index = 0; index < count; index++) {
+        if (saved[index].id < 0) {
+            continue;
+        }
+        if (memcmp(&saved[index], &previous[index].lst, sizeof(ccItemList)) != 0) {
+            return;
+        }
+        if (memcmp(&saved[index], &current[index].lst, sizeof(ccItemList)) != 0) {
+            outdated = true;
+        }
+    }
+    if (outdated) {
+        for (int index = 0; index < count; index++) {
+            if (saved[index].id >= 0 || previous[index].lst.id < 0) {
+                saved[index] = current[index].lst;
+            }
+        }
+    }
+}
+
 void ccSaveData::LoadGame()
 {
     int i;
@@ -1407,6 +1431,17 @@ void ccSaveData::LoadGame()
         ccStartEventConvert();
         ConvGame();
         return;
+    }
+
+    if (volumeNum < kMaxVolume) {
+        for (int index = 0; index < std::ssize(spcDefTradeList[0]); index++) {
+            Restore_Trade_Stock(GetSpcTradeList(index), spcDefTradeList[kMaxVolume - 1][index], spcDefTradeList[volumeNum - 1][index], 16);
+        }
+        for (int index = 0; index < std::ssize(npcDefTradeList[0]); index++) {
+            ccItemList* items = index < 48 ? npcTradeList[index] : saveDataEx->GetNpcTradeList(index - 48);
+            // The last NPC offer is generated in town.
+            Restore_Trade_Stock(items, npcDefTradeList[kMaxVolume - 1][index], npcDefTradeList[volumeNum - 1][index], 15);
+        }
     }
 
     // Older saves put the last four Test Version replies in the Epitaph thread.
