@@ -1,6 +1,6 @@
-# .hack//Outbreak
+# .hack//Quarantine
 
-Matching decompilation of the US PlayStation 2 release (`SLUS_205.63`). Builds the main program image and all four overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) and verifies all five outputs against `config/rom.sha1`.
+Matching decompilation of the US PlayStation 2 release (`SLUS_205.64`). Builds the main program image and all four overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) and verifies all five outputs against `config/rom.sha1`.
 
 ## Build
 
@@ -8,18 +8,18 @@ Use x86-64 Linux or a WSL2 Linux filesystem, Python 3.11+, and your US disc.
 
 ```sh
 sudo apt install git python3-venv p7zip-full libc6-i386
-git clone -b outbreak https://github.com/denoflionsx/IMOQ_Decomp.git
+git clone -b quarantine https://github.com/denoflionsx/IMOQ_Decomp.git
 cd IMOQ_Decomp
 python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 python tools/setup.py
-7z e '/path/to/Outbreak.iso' -oiso SLUS_205.63 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
+7z e '/path/to/Quarantine.iso' -oiso SLUS_205.64 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
 python configure.py
 ninja
 ```
 
-`python configure.py` checks `config/iso.sha1`, extracts font assets from `iso/SLUS_205.63`, and writes `build.ninja` (pass `--clean` for a fresh build).
+`python configure.py` checks `config/iso.sha1`, extracts font assets from `iso/SLUS_205.64`, and writes `build.ninja` (pass `--clean` for a fresh build).
 
 ## Toolchain Notes
 

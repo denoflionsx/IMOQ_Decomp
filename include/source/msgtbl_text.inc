@@ -3316,7 +3316,7 @@ ccEvMsgData pcMsg19_31[2] = {
 };
 
 ccEvMsgData pcMsg19_32[2] = {
-    { 0x1, 0, "\"The World\" is a fake online\0game where everyone besides you is\0an NPC" },
+    { 0x1, 0, "\"The World\" is a fake online\0game where everyone besides you is\0an NPC." },
     { 0, 0, "For instance, I only say the same\0thing over and over again, right?\0Heh heh heh." },
 };
 
@@ -3953,7 +3953,7 @@ ccEvMsgData pcMsg23_17[2] = {
 };
 
 ccEvMsgData pcMsg23_27[2] = {
-    { 0x1, 0, "Henamon get! Henapi (Level 5 bil.)\0Attacks: Hena Vibe, Hena Hold" },
+    { 0x1, 0, "Henamon get! Henapi (Level 5 bil.)\0Attacks: Hena Vibe, Hena Hold." },
     { 0, 0, "I'll attack you with Hena Vibe and\0get you with Hena Hold!" },
 };
 
@@ -6386,8 +6386,8 @@ ccEvMsgData* spcMsg19[16] = {
 };
 
 ccEvMsgData spcMsg20_01[2] = {
-    { 0x100, 0, "You'll gain from me." },
-    { 0, 0, "Let's go to the dungeon~" },
+    { 0x100, 0, "y0u'11 94in fR0M M3." },
+    { 0, 0, "137'5 90 70 7h3 dun930n~" },
 };
 
 ccEvMsgData* spcMsg20[16] = {
@@ -6553,7 +6553,7 @@ ccEvMsgData spcMsgPartyIn20_14 = { 0x100, 0, "Once again then?\0It would be my p
 
 ccEvMsgData spcMsgPartyIn20_15 = { 0x100, 0, "What?\0Scared to go without me, huh?" };
 
-ccEvMsgData spcMsgPartyIn20_16 = { 0x100, 0, "Hm? Another adventure?\0Oh good. I wanted to play more." };
+ccEvMsgData spcMsgPartyIn20_16 = { 0x100, 0, "Hm? Another adventure? Oh good!\0I wanted to play more!" };
 
 ccEvMsgData spcMsgPartyIn20_17 = { 0x100, 0, "Oh?\0You still need me?\0\0" };
 
@@ -6631,7 +6631,7 @@ ccEvMsgData spcMsgPartyOut10_8 = { 0x100, 0, "A splendid adventure! Farewell, he
 
 ccEvMsgData spcMsgPartyOut10_9 = { 0x100, 0, "Quite a worthwhile adventure. Do\0invite me again." };
 
-ccEvMsgData spcMsgPartyOut10_10 = { 0x100, 0, "Thanks for today.\0Okay then, bye..." };
+ccEvMsgData spcMsgPartyOut10_10 = { 0x100, 0, "Thanks for today. Okay then, bye..." };
 
 ccEvMsgData spcMsgPartyOut10_11 = { 0x100, 0, "Thank you very much! Please invite\0me again!" };
 
@@ -6643,7 +6643,7 @@ ccEvMsgData spcMsgPartyOut10_14 = { 0x100, 0, "Thank you for today. Take care.\0
 
 ccEvMsgData spcMsgPartyOut10_15 = { 0x100, 0, "So long! Call me ASAP when you go\0again!" };
 
-ccEvMsgData spcMsgPartyOut10_16 = { 0x100, 0, "Bye now. :)\0Today was lots of fun." };
+ccEvMsgData spcMsgPartyOut10_16 = { 0x100, 0, "Bye now. Today was lots of fun. :)" };
 
 ccEvMsgData spcMsgPartyOut10_17 = { 0x100, 0, "Well, see you soon.\0\0\0\0\0" };
 
@@ -6736,7 +6736,7 @@ ccEvMsgData spcMsgPresent10_4[5] = {
 };
 
 ccEvMsgData spcMsgPresent10_5[5] = {
-    { 0x100, 0, "Hey, wait a sec! What am I gonna\0used this for?\0" },
+    { 0x100, 0, "Hey, wait a sec! What am I gonna\0use this for?\0\0" },
     { 0x100, 0, "OK! I'll take it!" },
     { 0x100, 0, "Hey thanks. These come in pretty\0handy." },
     { 0x100, 0, "Awesome! This isn't cheap you know!\0Thanks a lot!" },

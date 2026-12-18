@@ -587,7 +587,7 @@ void SaveData_control::SlotStateData()
             ccSeOn(0x4A);
             tempPN = 0;
         }
-        if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
+        if (ccSys->pad[0].push & saveData->assignPADok) {
             ccSeOn(4);
             saveSys->NextProccess(0);
             alpha = 0;

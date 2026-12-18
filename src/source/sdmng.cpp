@@ -34,7 +34,7 @@ static char* saveSysMsgNOCARD2 = "Memory card (8MB) (for\0PlayStation%E2) is not
 static char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
 static char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
 static char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
-                                  "682KB is needed.\0\0\0";
+                                  "683KB is needed.\0\0\0";
 static char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
 static char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
 static char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
@@ -82,9 +82,9 @@ static char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved data.\0
 static char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
 static char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
 static char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
-static char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 682KB is needed to\0save this game.\0Start the game anyway?\0";
+static char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 683KB is needed to\0save this game.\0Start the game anyway?\0";
 static char* saveSysMsgMEMFULL_Boot =
-    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 682KB\0is needed to save this game.\0Start the game anyway?\0";
+    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 683KB\0is needed to save this game.\0Start the game anyway?\0";
 
 // Indexed by message number
 static char* saveSysMsg[64] = {
@@ -705,7 +705,7 @@ void ccSaveSys::MainProccess()
             if (sum1 == sum0) {
                 *saveData = *sd;
                 *saveDataEx = *(ccSaveDataEx*)(sd + 1);
-                result = 0x2017;
+                result = 0x1017;
             }
             else {
                 result = 0x203F;
@@ -747,7 +747,7 @@ void ccSaveSys::MainProccess()
             if (sum1 == sum0) {
                 *saveData = *sd;
                 *saveDataEx = *(ccSaveDataEx*)(sd + 1);
-                result = 0x2017;
+                result = 0x1017;
             }
             else {
                 result = 0x203F;
@@ -1383,6 +1383,26 @@ void ccSaveData::NewGame(int f)
     if (!f) {
         AddItem(0, 15, 0x46, 1);
         for (i = 0; i <= 5; i++) {
+            AddItem(0, 15, i, 2);
+        }
+        for (i = 0x1A; i <= 0x29; i++) {
+            AddItem(0, 15, i, 5);
+        }
+    }
+    if (!f) {
+        AddItem(0, 15, 0x11D, 1);
+        webnewsList[19] = 3;
+        webnewsList[20] = 3;
+        webnewsList[21] = 3;
+        webnewsList[22] = 3;
+        mailList[57] = 0;
+        mailList[56] = 0;
+        mailList[58] = 0;
+        mailList[59] = 0;
+        mailList[60] = 0;
+        mailList[62] = 0;
+        mailList[63] = 0;
+        for (i = 0; i <= 8; i++) {
             AddItem(0, 15, i, 2);
         }
         for (i = 0x1A; i <= 0x29; i++) {

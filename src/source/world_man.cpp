@@ -251,7 +251,7 @@ WORDPARAM word_a4[] = {
 WORDPARAM word_b4[] = {
     { "Snowflake's", 98, 400, 6, 0, 4, 0xFF, 1, 0xFF, 5, 0xFF, 0xFF },
     { "Wind Sand's", 99, 400, 2, 0, 3, 0xFF, 2, 0xFF, 6, 0xFF, 0xFF },
-    { "Vengeful", 100, 400, 0, 0, 0, 0xFF, 1, 0xFF, 7, 0xFF, 0xFF },
+    { "Vindictive", 100, 400, 0, 0, 0, 0xFF, 1, 0xFF, 7, 0xFF, 0xFF },
     { "Emerald", 101, 400, 4, 0, 2, 0xFF, 2, 0xFF, 8, 0xFF, 0xFF },
     { "Moonlit", 102, 400, 7, 0, 2, 0xFF, 0, 0xFF, 8, 0xFF, 0xFF },
     { "Starving", 103, 400, 3, 0, 0, 0xFF, 2, 0xFF, 8, 0xFF, 0xFF },
@@ -406,7 +406,7 @@ EVENTAREA_INFO eventAreaInfo[] = {
     { 123, "Generous", "Bemused", "Virgin", 3, 1, 83, 65, 0, 2, 5, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 100, "Bigoted", "Snowflake's", "Capsule", 4, 1, 0, 0, 0, 3, 6, 0, 1, { 0, 0, 4, 3, 7, 2, 8, 2 } },
     { 101, "Screaming", "Wind Sand's", "Fate Castle", 3, 1, 130, 110, 0, 3, 2, 1, 1, { 12, 1, 6, 3, 7, 2, 9, 2 } },
-    { 102, "Cruel", "Vengeful", "Scars", 4, 1, 16, 16, 0, 3, 0, 3, 1, { 12, 1, 6, 2, 7, 2, 9, 2 } },
+    { 102, "Cruel", "Vindictive", "Scars", 4, 1, 16, 16, 0, 3, 0, 3, 1, { 12, 1, 6, 2, 7, 2, 9, 2 } },
     { 103, "Splendid", "Emerald", "Nobleman", 4, 1, 48, 48, 0, 3, 4, 0, 1, { 0, 2, 4, 3, 8, 3, 10, 3 } },
     { 104, "Dreaming", "Moonlit", "Gravestone", 4, 1, 64, 65, 0, 3, 7, 2, 1, { 1, 2, 5, 3, 9, 3, 10, 3 } },
     { 105, "Muted", "Starving", "Dry Sea", 4, 1, 72, 72, 0, 3, 3, 0, 1, { 2, 2, 6, 3, 9, 3, 11, 3 } },

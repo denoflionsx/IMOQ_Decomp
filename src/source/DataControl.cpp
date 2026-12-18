@@ -67,9 +67,6 @@ void Data_Control::Main()
 
         else if (CurRepeat(saveData->assignPADcancel)) {
             m_SW = -1;
-            if (!(m_Mask & 4)) {
-                ccSeOn(7);
-            }
         }
     }
 
@@ -199,7 +196,7 @@ int Data_Control::SlotStateData()
             m_tempPN = 0;
         }
 
-        if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
+        if (ccSys->pad[0].push & saveData->assignPADok) {
             saveSys->NextProccess(0);
             m_tempPN = 1;
         }
@@ -209,6 +206,9 @@ int Data_Control::SlotStateData()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (!(m_Mask & 4)) {
+                ccSeOn(7);
+            }
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
         }
@@ -279,6 +279,9 @@ int Data_Control::Data_Select()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (!(m_Mask & 4)) {
+                ccSeOn(7);
+            }
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
         }
@@ -302,6 +305,9 @@ int Data_Control::Data_Select()
         }
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (!(m_Mask & 4)) {
+                ccSeOn(7);
+            }
             m_dialog = 0;
             m_CurNo = saveSys->GetPort();
             m_SlotProc = 0;
@@ -373,7 +379,7 @@ void Data_Control::LoadData()
             m_tempPN = 0;
         }
 
-        if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
+        if (ccSys->pad[0].push & saveData->assignPADok) {
             if ((pn & 0xFFF) == 0x17) {
                 m_LoadFlg = 1;
             }
@@ -389,6 +395,9 @@ void Data_Control::LoadData()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (!(m_Mask & 4)) {
+                ccSeOn(7);
+            }
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
         }
@@ -1034,6 +1043,9 @@ void BootMem_Control::BootCheck()
 
         if (!(m_Mask & 1)) {
             if (ccSys->pad[0].push & saveData->assignPADcancel) {
+                if (!(m_Mask & 4)) {
+                    ccSeOn(7);
+                }
                 m_dialog = 0;
                 saveSys->NextProccess(m_dialog);
             }

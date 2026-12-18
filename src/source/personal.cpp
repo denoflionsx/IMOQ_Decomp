@@ -42,7 +42,7 @@ float PARTY_RANGE;
 char* naviPointNameTable[8] = {
     0, "DMY_gate", "DMY_merchant1", "DMY_merchant2", "DMY_merchant3", "DMY_merchant4", "DMY_merchant5", "DMY_merchant6",
 };
-ccAIParam spcAIParam[18] = {
+ccAIParam spcAIParam[21] = {
     { 0, 2000.0f, 1500.0f, 180.0f, 150.0f, 30.0f, 100.0f, 50, 1, 0, 0 },    { 1, 2000.0f, 1400.0f, 200.0f, 100.0f, 80.0f, 100.0f, 40, 0, 0, 0 },
     { 1, 2000.0f, 1400.0f, 250.0f, 100.0f, 80.0f, 100.0f, 50, 0, 0, 0 },    { 1, 2000.0f, 1400.0f, 200.0f, 100.0f, 80.0f, 100.0f, 40, 1, 0, 0 },
     { 2, 2000.0f, 1400.0f, 300.0f, 150.0f, 120.0f, 100.0f, 40, 1, 0, 0 },   { 4, 2000.0f, 1800.0f, 300.0f, 150.0f, 120.0f, 100.0f, 40, 0, 0, 0 },
@@ -52,6 +52,8 @@ ccAIParam spcAIParam[18] = {
     { 1, 2000.0f, 1400.0f, 200.0f, 100.0f, 80.0f, 100.0f, 20, 1, 0, 0 },    { 4, 2000.0f, 1800.0f, 300.0f, 160.0f, 120.0f, 100.0f, 40, 1, 0, 0 },
     { 3, 2000.0f, 1400.0f, 300.0f, 150.0f, 120.0f, 100.0f, 40, 0, 0, 0 },   { 2, 2000.0f, 1900.0f, 250.0f, 120.0f, 100.0f, 100.0f, 40, 0, 0, 0 },
     { 5, 2000.0f, 1800.0f, 150.0f, 1900.0f, 1800.0f, 100.0f, 60, 1, 0, 0 }, { 5, 2000.0f, 1900.0f, 150.0f, 1900.0f, 1800.0f, 100.0f, 60, 0, 0, 0 },
+    { 5, 2000.0f, 1800.0f, 150.0f, 1900.0f, 1800.0f, 100.0f, 60, 0, 0, 0 }, { 3, 2000.0f, 1200.0f, 300.0f, 150.0f, 120.0f, 100.0f, 40, 1, 0, 0 },
+    { 0, 2000.0f, 1900.0f, 180.0f, 60.0f, 30.0f, 100.0f, 40, 0, 0, 0 },
 };
 short spcDebuffPriorityType[3][9] = {
     { -1, -2, 156, 162, 160, 157, 158, 159, 161 },
@@ -1880,6 +1882,9 @@ int ccAI::ActInTown()
                 int n = (rand() >> 3) % 6 + 5;
 
                 if (bodyPtr->base->id == 1 && n == 7) {
+                    actTime = 1;
+                }
+                else if (CharacterIDOf(bodyPtr) >= 18 && n == 7) {
                     actTime = 1;
                 }
                 else if (actTypeOld == n) {
@@ -7871,7 +7876,7 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
             }
 
             if (CountTargetInArea(0xE0, 1000.0f) > 5) {
-                if (n == 3 || (unsigned int)(n - 9) <= 3 || n == 15) {
+                if (n == 3 || (unsigned int)(n - 9) <= 3 || n == 15 || (unsigned int)(n - 18) <= 1 || n == 20) {
                     ChatMessageALotOfEnemy();
                     result = 5;
                     return result;
@@ -7879,7 +7884,7 @@ int ccAI::ChatMessageAttackTarget(ccChar* tp)
             }
             else {
                 if (CountSkillType(tp, 0x20000)) {
-                    if (n == 2 || (unsigned int)(n - 5) <= 1 || n == 9 || (unsigned int)(n - 13) <= 1 || n == 17) {
+                    if (n == 2 || (unsigned int)(n - 5) <= 1 || n == 9 || (unsigned int)(n - 13) <= 1 || (unsigned int)(n - 17) <= 2 || n == 20) {
                         ChatMessageConditionModifyEnemy();
                         result = 6;
                         return result;
@@ -7933,7 +7938,7 @@ int ccAI::MessageIndex()
     result = bodyPtr->base->id;
 
     if (result == 1 && saveData->GetTalkNum(1)) {
-        result = 18;
+        result = 21;
     }
 
     return result;
@@ -9552,7 +9557,7 @@ int ccAI::SelectAttackSkill(ccChar* tp)
     sp->agItem = -1;
 
     // The chance (j) of a random pick falls as the target's level lead (i) grows
-    i = tp->base->level - bodyPtr->base->level;
+    i = LevelOf(tp) - LevelOf(bodyPtr);
     if (i < -3) {
         j = 42;
     }
@@ -9585,7 +9590,13 @@ int ccAI::SelectAttackSkill(ccChar* tp)
         }
     }
 
-    if ((rand() >> 3) % 100 < j) {
+    if (bodyPtr->base->id == 18) {
+        rFlag = (rand() >> 3) % 5;
+    }
+    else if (bodyPtr->base->id == 19 || bodyPtr->base->id == 20) {
+        rFlag = -1;
+    }
+    else if ((rand() >> 3) % 100 < j) {
         rFlag = (rand() >> 3) % 4 + 1;
     }
 
@@ -9593,7 +9604,7 @@ int ccAI::SelectAttackSkill(ccChar* tp)
         beFlag = 1;
     }
 
-    if (beFlag && rFlag == 4) {
+    if (beFlag && rFlag == 4 && bodyPtr->base->id != 18) {
         rFlag = 1;
     }
 
@@ -9663,6 +9674,9 @@ int ccAI::SelectAttackSkill(ccChar* tp)
                         int dmm;
                         int spm;
 
+                        if (bodyPtr->base->id == 18 || bodyPtr->base->id == 20) {
+                            goto insertMagic;
+                        }
                         dmm = sp->cDmg / sp->sDmg[j];
                         spm = sp->cSP / sp->sSP[j];
                         if (dmm >= spm) {
@@ -9717,6 +9731,9 @@ int ccAI::SelectAttackSkill(ccChar* tp)
                         int dmm;
                         int spm;
 
+                        if (bodyPtr->base->id == 18 || bodyPtr->base->id == 20) {
+                            goto insertPhysical;
+                        }
                         dmm = sp->cDmg / sp->sDmg[j];
                         spm = sp->cSP / sp->sSP[j];
                         if (dmm >= spm) {

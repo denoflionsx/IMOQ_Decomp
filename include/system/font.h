@@ -83,6 +83,8 @@ int sjis2dec(char* sj);
 
 extern ccLayer* fontLayer;
 extern ccSprite* fontTex;
+extern void* edFontData;
+extern void* edFontAlphaData;
 
 inline void SetKanjiType(ccKanji* k, int t)
 {

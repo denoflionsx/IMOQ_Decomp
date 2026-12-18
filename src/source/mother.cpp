@@ -9,7 +9,7 @@
 #include "mwUtils_PS2.h"
 
 // Not gp-relative in retail
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 3;
+int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 4;
 
 #include "source/camera.h"
 #include "source/ccSaveData.h"
@@ -453,7 +453,7 @@ restart:
     saveData->Init(1);
     eventMng->Init();
 
-    ccStartEvent(3, 0);
+    ccStartEvent(4, 0);
     game->ChangeRequest(2, 7);
     while (1) {
         switch (PopRequest(game)) {

@@ -131,7 +131,7 @@ int ccOpening_Control::Main()
 
 int ccOpening_Control::LogoMain()
 {
-    static const char openingFile[13] = "opening3.pss";
+    static const char openingFile[13] = "opening4.pss";
     int br;
     switch (m_LogoAct) {
     case 0:

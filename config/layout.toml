@@ -1,5 +1,5 @@
 [game]
-main = "SLUS_205.63"
+main = "SLUS_205.64"
 origin = 0x100000
 gp_mode = "outbreak"
 
@@ -10,12 +10,8 @@ _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
 [fonts]
-kf14x16 = { offset = 0xeba80, size = 0x5e100 }
-kf20x20 = { offset = 0x149b80, size = 0xa7f80 }
-kfa20x20 = { offset = 0x1f1b00, size = 0x8980 }
-kfa14x16 = { offset = 0x1fa480, size = 0x4d00 }
-ef12x20 = { offset = 0x1ff180, size = 0x3480 }
-ef8x16 = { offset = 0x202600, size = 0x1c00 }
+ef12x20 = { offset = 0xf3100, size = 0x3480 }
+ef8x16 = { offset = 0xf6580, size = 0x1c00 }
 
 [align.text]
 "sdk/libc/memchr" = 8
@@ -45,12 +41,6 @@ ef8x16 = { offset = 0x202600, size = 0x1c00 }
     "__ct__9ccBltDataFv",
     "AddBltGrp__10ccTexChunkFP12ccChunkIndex",
 ]
-
-[[pads]]
-target = "gcmn"
-section = ".data"
-after = "source/charitem"
-size = 0x80
 
 [[pads]]
 target = "toppage"
@@ -296,10 +286,6 @@ main = [
     "source/menuwin",
     "source/particle",
     "source/effect",
-    "vu/kf14x16",
-    "vu/kf20x20",
-    "vu/kfa20x20",
-    "vu/kfa14x16",
     "source/ptcltbl",
     "source/evWav2",
     "source/tradelst",
@@ -307,8 +293,8 @@ main = [
     "vu/ef12x20",
     "vu/ef8x16",
     "source/evWav3",
-    "source/chartbl",
     "source/evWav4",
+    "source/chartbl",
     "sdk/libc/errno",
 ]
 gcmn = [
@@ -454,6 +440,11 @@ gcmn = [
     "source/trapitemlist",
     "source/town06",
     "source/pgrace",
+    "source/fellow20",
+    "source/fellow18",
+    "source/fellow19",
+    "source/stfroll4",
+    "source/srdata4",
 ]
 demo = [
     "source/demo",
@@ -475,8 +466,6 @@ desktop = [
     "source/mailtblp",
     "source/walltbl",
     "source/wavetbl",
-    "source/stfroll",
-    "source/srdata",
     "source/NameEntry",
     "source/NameCodeTbl",
 ]
