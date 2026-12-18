@@ -175,57 +175,81 @@ ccSaveExtension::ReadResult ccSaveExtension::Read(const unsigned char* in, int s
     for (unsigned int i = 0; ok && i < count; i++) {
         unsigned int bits;
         ok = r.U32(bits);
-        keywordBits.push_back(bits);
+        if (ok) {
+            keywordBits.push_back(bits);
+        }
     }
     ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
         unsigned int grp, words;
         ok = r.U32(grp) && r.U32(words);
+        if (!ok) {
+            break;
+        }
         EventSteps e { static_cast<int>(grp), {} };
         for (unsigned int k = 0; ok && k < words; k++) {
             unsigned int bits;
             ok = r.U32(bits);
-            e.bits.push_back(bits);
+            if (ok) {
+                e.bits.push_back(bits);
+            }
         }
-        eventSteps.push_back(e);
+        if (ok) {
+            eventSteps.push_back(e);
+        }
     }
     ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
         unsigned int packed;
         ok = r.U32(packed);
-        ccItemList item;
-        memcpy(&item, &packed, sizeof(item));
-        storage.push_back(item);
+        if (ok) {
+            ccItemList item;
+            memcpy(&item, &packed, sizeof(item));
+            storage.push_back(item);
+        }
     }
     ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
         unsigned int kills, a01, a23;
         ok = r.U32(kills) && r.U32(a01) && r.U32(a23);
-        enemies.push_back({ static_cast<int>(kills), { static_cast<short>(a01), static_cast<short>(a01 >> 16), static_cast<short>(a23), static_cast<short>(a23 >> 16) } });
+        if (ok) {
+            enemies.push_back({
+                static_cast<int>(kills),
+                { static_cast<short>(a01), static_cast<short>(a01 >> 16), static_cast<short>(a23), static_cast<short>(a23 >> 16) }
+            });
+        }
     }
     ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
         unsigned int grp, lo, hi;
         ok = r.U32(grp) && r.U32(lo) && r.U32(hi);
-        eventWords.push_back({ static_cast<int>(grp), static_cast<slong>(static_cast<unsigned long long>(hi) << 32 | lo) });
+        if (ok) {
+            eventWords.push_back({ static_cast<int>(grp), static_cast<slong>(static_cast<unsigned long long>(hi) << 32 | lo) });
+        }
     }
     ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
         unsigned int v;
         ok = r.U32(v);
-        eventStatus.push_back(static_cast<signed char>(v));
+        if (ok) {
+            eventStatus.push_back(static_cast<signed char>(v));
+        }
     }
     ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
         unsigned int table, id, sub, value;
         ok = r.U32(table) && r.U32(id) && r.U32(sub) && r.U32(value);
-        tableValues.push_back({ static_cast<int>(table), static_cast<int>(id), static_cast<int>(sub), static_cast<int>(value) });
+        if (ok) {
+            tableValues.push_back({ static_cast<int>(table), static_cast<int>(id), static_cast<int>(sub), static_cast<int>(value) });
+        }
     }
     ok = ok && r.U32(count);
     for (unsigned int i = 0; ok && i < count; i++) {
         unsigned int n;
         ok = r.U32(n);
-        keyItems.push_back(static_cast<signed char>(n));
+        if (ok) {
+            keyItems.push_back(static_cast<signed char>(n));
+        }
     }
     if (!ok) {
         Clear();
