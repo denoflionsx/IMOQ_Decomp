@@ -585,38 +585,7 @@ void ccSaveSys::MainProccess()
         info = infoTemp;
 
         if ((ret = ccMc->ReadSys(port, 0, info, sizeof(infoTemp), imoq::kUnifiedSaveVolume)) == 5) {
-            if (operate == 1 || operate == 2) {
-                switch (volumeNum) {
-                default:
-                    result = 0x103B;
-                    break;
-                case 2:
-                    result = 0x103C;
-                    break;
-                case 3:
-                    result = 0x103D;
-                    break;
-                case 4:
-                    result = 0x103E;
-                    break;
-                }
-            }
-            else {
-                switch (volumeNum) {
-                default:
-                    result = 0x1032;
-                    break;
-                case 2:
-                    result = 0x1034;
-                    break;
-                case 3:
-                    result = 0x1036;
-                    break;
-                case 4:
-                    result = 0x1038;
-                    break;
-                }
-            }
+            result = 0x2018;
         }
         else if (saveSys->CheckRightInfo(info)) {
             info = saveSys->GetInfo(0);
@@ -626,7 +595,7 @@ void ccSaveSys::MainProccess()
             result = 1;
         }
         else {
-            result = 1;
+            result = 0x203F;
         }
         break;
     case 4:
@@ -681,7 +650,7 @@ void ccSaveSys::MainProccess()
             result = 1;
         }
         else {
-            result = 1;
+            result = 0x203F;
         }
         break;
     case 6:
@@ -926,7 +895,7 @@ bool ccSaveSys::ReadInfo(int vol)
 {
     InitInfo();
     ccSaveDataInfo* table = vol == imoq::kUnifiedSaveVolume ? info : infoPrev;
-    return ccMc->ReadSys(port, 0, table, sizeof(info), vol) != 5;
+    return ccMc->ReadSys(port, 0, table, sizeof(info), vol) != 5 && CheckRightInfo(table);
 }
 
 void ccSaveSys::NextProccess(int sel)
