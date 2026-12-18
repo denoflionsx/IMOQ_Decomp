@@ -1416,7 +1416,7 @@ static void Restore_Trade_Stock(ccItemList* saved, const ccTradeList* previous, 
     }
 }
 
-void ccSaveData::LoadGame()
+bool ccSaveData::LoadGame()
 {
     int i;
     ccCharBaseParam* base;
@@ -1424,16 +1424,13 @@ void ccSaveData::LoadGame()
     char* nl;
     int j;
 
-    // Synchronize active volume with loaded save progress; if loading a Vol 1-3
-    // Clear Save whose next volume has not been started yet, auto-convert into it.
     volumeNum = ccGetVolumeFromClearFlag(clearFlag);
-    if (clearFlag >= 1 && clearFlag < kMaxVolume && !(eventFlag[clearFlag * 100] & 0x4000000000000000L)) {
+    const bool start_volume = clearFlag >= 1 && clearFlag < kMaxVolume && !(eventFlag[clearFlag * 100] & 0x4000000000000000L);
+    if (start_volume) {
         ccStartEventConvert();
         ConvGame();
-        return;
     }
-
-    if (volumeNum < kMaxVolume) {
+    else if (volumeNum < kMaxVolume) {
         for (int index = 0; index < std::ssize(spcDefTradeList[0]); index++) {
             Restore_Trade_Stock(GetSpcTradeList(index), spcDefTradeList[kMaxVolume - 1][index], spcDefTradeList[volumeNum - 1][index], 16);
         }
@@ -1489,6 +1486,7 @@ void ccSaveData::LoadGame()
     ccSys->SetDisplayOffset(screenX, screenY);
 
     SetSoundEnv();
+    return start_volume;
 }
 
 void ccSaveData::ConvGame()
@@ -1525,8 +1523,7 @@ void ccSaveData::ConvGame()
             }
         }
     }
-    LoadGame();
-    saveData->InitTradeItem();
+    InitTradeItem();
     newGameFlag = 2;
 }
 

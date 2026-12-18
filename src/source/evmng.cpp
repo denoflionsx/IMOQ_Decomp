@@ -5960,18 +5960,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
 
                 if (!saveData->parodyFlag && volumeNum < kMaxVolume) {
-                    static const char* const kVolOpeningMpeg[4] = {
-                        "opening.pss",
-                        "opening2.pss",
-                        "opening3.pss",
-                        "opening4.pss",
-                    };
-                    volumeNum++;
-                    ccStartEventConvert();
-                    saveData->ConvGame();
-                    ccAllSoundOff();
-                    ccDecodeMpeg(const_cast<char*>(kVolOpeningMpeg[volumeNum - 1]), 1);
-                    ccBreathThread(1);
+                    if (saveData->LoadGame()) {
+                        ccAllSoundOff();
+                        Play_Volume_Opening(volumeNum);
+                        ccBreathThread(1);
+                    }
                     ccWakeAllThread();
                     SetDtForbid(dtMenu, 0);
                     game->ChangeRequest(3, 7);
