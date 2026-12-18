@@ -3323,169 +3323,53 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             }
             break;
         }
-        case 0x25: {
-            if (lv > 1) {
-                ccEvMsgData* sm;
-                ccMsgData m;
-
-                sm = EventMessages(grp);
-                if (camCtrlType) {
-                    sm += 55;
-                }
-                else {
-                    sm += 7;
-                }
-
-                m.emode = sm->emode;
-                m.str[0] = 0;
-                m.str[1] = ccKanjiStrSeparate(sm->str, 0);
-                m.str[2] = ccKanjiStrSeparate(sm->str, 1);
-                m.str[3] = ccKanjiStrSeparate(sm->str, 2);
-                if (camCtrlType) {
-                    ccMsg->Open(&m, sm->GetName(), 3, 55);
-                }
-                else {
-                    ccMsg->Open(&m, sm->GetName(), 3, 7);
-                }
-
-                cam.cpCtrl = 5;
-                if (!camTscb) {
-                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
-                }
-
-                int i = 0;
-                while (i < 150) {
-#ifdef IMOQ_WALKTHROUGH
-                    if (ccTestBootActive()) { // test boots answer the camera prompts, as they do messages
-                        i++;
-                    }
-                    else if (camCtrlType) {
-#else
-                    if (camCtrlType) {
-#endif
-                        if (ccSys->pad[0].direct & 12) {
-                            i++;
-                        }
-                    }
-                    else if (ccSys->pad[0].powR >= 32) {
-                        i++;
-                    }
-
-                    ccBreathThread(1);
-                }
-
-                ccEvVoiceStop();
-                ccMsg->Close();
-            }
-            break;
-        }
-        case 0x26: {
-            if (lv > 1) {
-                ccEvMsgData* sm;
-                ccMsgData m;
-
-                sm = EventMessages(grp);
-                if (camCtrlType) {
-                    sm += 56;
-                }
-                else {
-                    sm += 9;
-                }
-
-                m.emode = sm->emode;
-                m.str[0] = 0;
-                m.str[1] = ccKanjiStrSeparate(sm->str, 0);
-                m.str[2] = ccKanjiStrSeparate(sm->str, 1);
-                m.str[3] = ccKanjiStrSeparate(sm->str, 2);
-                if (camCtrlType) {
-                    ccMsg->Open(&m, sm->GetName(), 3, 56);
-                }
-                else {
-                    ccMsg->Open(&m, sm->GetName(), 3, 9);
-                }
-
-                cam.cpCtrl = 6;
-                if (!camTscb) {
-                    camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
-                }
-
-                int i = 0;
-                while (i < 150) {
-#ifdef IMOQ_WALKTHROUGH
-                    if (ccTestBootActive()) {
-                        i++;
-                    }
-                    else if (camCtrlType) {
-#else
-                    if (camCtrlType) {
-#endif
-                        if (ccSys->pad[0].powR >= 32) {
-                            i++;
-                        }
-                    }
-                    else if (ccSys->pad[0].direct & 10) {
-                        i++;
-                    }
-
-                    ccBreathThread(1);
-                }
-
-                ccEvVoiceStop();
-                ccMsg->Close();
-            }
-            break;
-        }
+        case 0x25:
+        case 0x26:
         case 0x27: {
-            if (lv > 1) {
-                ccEvMsgData* sm;
-                ccMsgData m;
+            if (lv <= 1) {
+                break;
+            }
+            static constexpr int prompts[][3] = { { 7, 9, 11 }, { 55, 56, 57 } };
+            const int step = tag - 0x25;
+            const int prompt = prompts[camCtrlType != 0][step];
+            ccEvMsgData* message = EventMessages(grp) + prompt;
+            ccMsgData text;
+            text.emode = message->emode;
+            text.str[0] = 0;
+            for (int index = 0; index < 3; index++) {
+                text.str[index + 1] = ccKanjiStrSeparate(message->str, index);
+            }
+            ccMsg->Open(&text, message->GetName(), 3, prompt);
 
-                sm = EventMessages(grp);
-                if (camCtrlType) {
-                    sm += 57;
-                }
-                else {
-                    sm += 11;
-                }
-
-                m.emode = sm->emode;
-                m.str[0] = 0;
-                m.str[1] = ccKanjiStrSeparate(sm->str, 0);
-                m.str[2] = ccKanjiStrSeparate(sm->str, 1);
-                m.str[3] = ccKanjiStrSeparate(sm->str, 2);
-                if (camCtrlType) {
-                    ccMsg->Open(&m, sm->GetName(), 3, 57);
-                }
-                else {
-                    ccMsg->Open(&m, sm->GetName(), 3, 11);
-                }
-
-                for (;;) {
-                    if (camCtrlType) {
-                        i = 2;
-                    }
-                    else {
-                        i = 4;
-                    }
 #ifdef IMOQ_WALKTHROUGH
-                    if ((ccSys->pad[0].push & i) || ccTestBootActive()) {
+            const bool automatic = ccTestBootActive();
 #else
-                    if (ccSys->pad[0].push & i) {
+            constexpr bool automatic = false;
 #endif
-                        cam.cpCtrl = 7;
-                        if (!camTscb) {
-                            camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
-                        }
-                        break;
-                    }
-
+            if (step == 2) {
+                while (!automatic && !(ccSys->pad[0].push & (camCtrlType ? 2 : 4))) {
                     ccBreathThread(1);
                 }
-
-                ccBreathThread(45);
-                ccEvVoiceStop();
-                ccMsg->Close();
             }
+            cam.cpCtrl = 5 + step;
+            if (!camTscb) {
+                camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
+            }
+            if (step == 2) {
+                ccBreathThread(45);
+            }
+            else {
+                for (int frames = 0; frames < 150;) {
+                    const bool use_buttons = camCtrlType ? step == 0 : step == 1;
+                    const bool moving = use_buttons ? (ccSys->pad[0].direct & (step == 0 ? 12 : 10)) != 0 : ccSys->pad[0].powR >= 32;
+                    if (automatic || moving) {
+                        frames++;
+                    }
+                    ccBreathThread(1);
+                }
+            }
+            ccEvVoiceStop();
+            ccMsg->Close();
             break;
         }
         case 0x30: {
@@ -7418,16 +7302,15 @@ static void ccThEvHold(ccTscb* tscb)
 
 void ccStartThEvent()
 {
-    int grp;
     eventMng->registNpcNum = 0;
 
     eventMng->Init();
 
     ccClearGtHack();
 
-    for (grp = 0; grp < std::ssize(eventTbl) * imoq::kEventBankSize; grp++) {
-        if (ccEventWordValue(grp) & 0x8000000000000000L) {
-            ccEventWord(grp) |= 0x4000000000000000L;
+    for (int group = 0; group < std::ssize(eventTbl) * imoq::kEventBankSize; group++) {
+        if (ccEventWordValue(group) & imoq::kEventLockedBit) {
+            ccEventWord(group) |= imoq::kEventCompleteBit;
         }
     }
 }
@@ -7516,28 +7399,6 @@ void ccStartEvent(int vol, int sf)
         }
         grp = 300;
     }
-    ccEventWord(grp) |= 0x4000000000000000L;
-}
-
-void ccStartEventConvert()
-{
-    int grp;
-
-    switch (volumeNum) {
-    default:
-        grp = 0;
-        break;
-    case 2:
-        grp = 100;
-        break;
-    case 3:
-        grp = 200;
-        break;
-    case 4:
-        grp = 300;
-        break;
-    }
-
     ccEventWord(grp) |= 0x4000000000000000L;
 }
 
@@ -7666,21 +7527,16 @@ void ccThEvent(ccTscb* tscb)
             }
         }
 
-        if (!saveData->parodyFlag) {
-            int m = 1;
-            if ((saveData->eventFlag[100] & 0x4000000000000000L) && !(saveData->eventFlag[101] & 0x4000000000000000L)) {
-                m = 0;
-            }
-            else if ((saveData->eventFlag[200] & 0x4000000000000000L) && !(saveData->eventFlag[203] & 0x4000000000000000L)) {
-                m = 0;
-            }
-            if ((saveData->eventFlag[203] & 0x4000000000000000L) && !(saveData->eventFlag[308] & 0x4000000000000000L)) {
-                m = 2;
-            }
-            if (m) {
-                for (int grp = 400; grp < 500 && eventMng->enablePhase >= 0; grp++) {
-                    if (grp < 407 || grp >= 411 || m != 2) {
-                        eventSub(grp);
+        if (!saveData->parodyFlag && eventMng->enablePhase >= 0) {
+            const auto complete = [](int group) {
+                return (saveData->eventFlag[group] & imoq::kEventCompleteBit) != 0;
+            };
+            const bool opening = (complete(100) && !complete(101)) || (complete(200) && !complete(203));
+            const bool mistral_away = complete(203) && !complete(308);
+            if (!opening || mistral_away) {
+                for (int group = imoq::kMailBankStart; group < imoq::kMailBankEnd && eventMng->enablePhase >= 0; group++) {
+                    if (!mistral_away || group < 407 || group >= 411) {
+                        eventSub(group);
                     }
                 }
             }
@@ -7718,10 +7574,7 @@ static void eventSub(int grp)
     ccEvTbl* tbl;
     signed short* eot;
     int ev;
-    if (ccEventWordValue(grp) & 0x4000000000000000L) {
-        return;
-    }
-    if (ccEventWordValue(grp) & 0x8000000000000000L) {
+    if (ccEventWordValue(grp) & (imoq::kEventCompleteBit | imoq::kEventLockedBit)) {
         return;
     }
     tbl = FindEvent(grp);
@@ -7765,10 +7618,7 @@ void ccEventFlagSet(int grp)
     ccEvTbl* tbl;
     signed short* eot;
     int ev;
-    if (ccEventWordValue(grp) & 0x4000000000000000L) {
-        return;
-    }
-    if (ccEventWordValue(grp) & 0x8000000000000000L) {
+    if (ccEventWordValue(grp) & (imoq::kEventCompleteBit | imoq::kEventLockedBit)) {
         return;
     }
     tbl = FindEvent(grp);
