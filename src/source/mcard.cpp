@@ -21,7 +21,11 @@ static const char* mcDirName[4] = {
     "/BASLUS-20267DOTHACK",
     "/BASLUS-20562DOTHACK",
     "/BASLUS-20563DOTHACK",
+#ifdef IMOQ_WALKTHROUGH
+    "/BASLUS-20564IMOQTEST",
+#else
     "/BASLUS-20564DOTHACK",
+#endif
 };
 
 // ".hack IMOQ" in full-width Shift-JIS for the unified save directory

@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include "eekernel.h"
 #include "string.h"
 #include "system/system.h"
@@ -302,6 +305,9 @@ void ccThControl(void*)
     ccTscb* prev;
     for (;;) {
         SleepThread();
+#ifdef IMOQ_WALKTHROUGH
+        ccTestTick();
+#endif
 
         prev = tscbCtrl;
         tscb = prev;

@@ -291,7 +291,7 @@ def quote_cmd(path: Path) -> str:
 DEBUG_MODE_FLAGS = '-DIMOQ_DEBUG_MODE'
 
 
-def configure(clean=False, debug_mode=False):
+def configure(clean=False, debug_mode=False, walkthrough=False):
     cc = toolchain_exe('mips64r5900el-ps2-elf-gcc')
     cxx = toolchain_exe('mips64r5900el-ps2-elf-g++')
     gas = toolchain_exe('mips64r5900el-ps2-elf-as')
@@ -305,6 +305,10 @@ def configure(clean=False, debug_mode=False):
     cxx_flags = f'{CXX_FLAGS} {DEBUG_MODE_FLAGS}' if debug_mode else CXX_FLAGS
 
     layout = tomllib.loads(Path('config/layout.toml').read_text(encoding='utf-8'))
+    if walkthrough:
+        cxx_flags += ' -DIMOQ_WALKTHROUGH'
+        layout['targets']['main'].append('source/testhook')
+        layout['targets']['gcmn'].append('source/testworld')
     if clean:
         for name in ('build', 'assets'):
             p = Path(name).resolve()
@@ -502,5 +506,6 @@ if __name__ == '__main__':
     parser.add_argument('--debug-mode', action='store_true',
                         help='build the debug mode: the party deals 9999 damage and takes none, Kite carries every Virus Core, '
                              'and breakable enemies stay protect broken')
+    parser.add_argument('--walkthrough', action='store_true', help='build the PCSX2 story test with debug combat')
     args = parser.parse_args()
-    configure(args.clean, args.debug_mode)
+    configure(args.clean, args.debug_mode or args.walkthrough, args.walkthrough)

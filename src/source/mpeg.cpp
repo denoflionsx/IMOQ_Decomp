@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include <algorithm>
 #include "source/ccSaveData.h"
 #include "source/mpeg.h"
@@ -326,8 +329,14 @@ static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
     int isStarted = 0;
 
     while (writerest > 4 && videoDecGetState(vd) != 3) {
+#ifdef IMOQ_WALKTHROUGH
+        // Test boots skip movies as if the player pressed start
+        if ((ccSys->pad[0].push || ccTestSkipStreams()) && vd->mpeg.frameCount > 10) {
+            if (ccTestSkipStreams() || (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | SCE_PADstart))) {
+#else
         if (ccSys->pad[0].push && vd->mpeg.frameCount > 10) {
             if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel | SCE_PADstart)) {
+#endif
                 videoDecAbort(videoDec);
                 retFlag = -1;
             }

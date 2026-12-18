@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include "imoq/vector.h"
 #include <algorithm>
 #include "source/gamectrl.h"
@@ -176,6 +179,9 @@ void ccThGameCtrl(ccTscb* tsm)
     pl = (ccPlayer*)cmnd;
     for (;;) {
         tsm->Breath(1);
+#ifdef IMOQ_WALKTHROUGH
+        ccTestHook.playerReady = 0;
+#endif
 
         if (checkPartyAnnihilation() || compulsionGameOver) {
             compulsionGameOver = 1;
@@ -317,6 +323,9 @@ void ccThGameCtrl(ccTscb* tsm)
             menuClrWait--;
             continue;
         }
+#ifdef IMOQ_WALKTHROUGH
+        ccTestHook.playerReady = !ccMenu->forbid && !((ccSpcChar*)plw.pw)->CheckControlMode();
+#endif
         int an;
 
         if (ccSys->pad[0].push & saveData->assignPADmap) {

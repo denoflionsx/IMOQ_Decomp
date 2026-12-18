@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include "source/namemsg.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
@@ -38,7 +41,9 @@ inline void ccDtMenu::SetDispFlag(short f)
 
 void ccThDemo(void* data)
 {
+#ifndef IMOQ_WALKTHROUGH
     int cnt;
+#endif
     ccTscb* tsm;
     int flg = 0, ExitFlg = 0;
     bool start_volume = false;
@@ -74,6 +79,13 @@ void ccThDemo(void* data)
     SetDeleteFunc(tsm, ccThDemoDelete, open);
     open->SetMaxCur(saveSys->CheckClearData());
     while (1) {
+#ifdef IMOQ_WALKTHROUGH
+        while (!ccTestBootActive() || (!ccTestBootNewGame() && !ccTestBootLoadSlot())) {
+            tsm->Breath(1);
+        }
+        dtMenu->SetDispFlag(1);
+        flg = ccTestBootNewGame() ? 2 : 3;
+#else
         while (!flg) {
             flg = open->LogoMain();
             tsm->Breath(1);
@@ -90,6 +102,7 @@ void ccThDemo(void* data)
             flg = cnt = open->Main();
         }
 
+#endif
         switch (flg) {
         case 2:
             saveData->NewGame(0);

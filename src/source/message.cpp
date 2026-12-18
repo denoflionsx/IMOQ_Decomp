@@ -1,3 +1,6 @@
+#ifdef IMOQ_WALKTHROUGH
+#include "source/testhook.h"
+#endif
 #include "libvu0.h"
 #include "string.h"
 #include "source/ccSaveData.h"
@@ -597,7 +600,12 @@ int ccMessage::Check(int chk)
     }
 
     if (!waitCnt && !waitCloseCnt) {
+#ifdef IMOQ_WALKTHROUGH
+        // Test boots advance every message as if OK were pressed
+        if ((ccSys->pad[0].push & saveData->assignPADok) || ccTestBootActive()) {
+#else
         if (ccSys->pad[0].push & saveData->assignPADok) {
+#endif
             if (cursol == 0) {
                 ccEvVoiceStop();
                 strClm[0] = -1;
