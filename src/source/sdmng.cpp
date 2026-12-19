@@ -1100,13 +1100,13 @@ void ccSaveData::Init(int flag)
     partyMemberSave = 0;
     townMoveFlag = 1;
     lastTown = 0;
-    assignPADaction = 0x40;
+    assignPADaction = 0x20;
     assignPADpersonal = 0x10;
     assignPADchat = 0x80;
     assignPADoption = 0x800;
     assignPADmap = 0x100;
-    assignPADok = 0x40;
-    assignPADcancel = 0x20;
+    assignPADok = 0x20;
+    assignPADcancel = 0x40;
     assignPADcamIn = 8;
     assignPADcamOut = 2;
     assignPADcamReset = 4;
@@ -1371,6 +1371,23 @@ void ccSaveData::NewGame(int f)
     // A new game starts with one important item 5
     if (!f) {
         AddItem(0, 15, 5, 1);
+    }
+    if (!f) {
+        AddItem(0, 15, 0x46, 1);
+    }
+    if (!f) {
+        AddItem(0, 15, 0x11D, 1);
+        webnewsList[19] = 3;
+        webnewsList[20] = 3;
+        webnewsList[21] = 3;
+        webnewsList[22] = 3;
+        mailList[57] = 0;
+        mailList[56] = 0;
+        mailList[58] = 0;
+        mailList[59] = 0;
+        mailList[60] = 0;
+        mailList[62] = 0;
+        mailList[63] = 0;
     }
 
     setCameraCtrlType(camType);

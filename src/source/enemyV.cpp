@@ -333,6 +333,7 @@ void ccEnemyV::action()
             actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
         }
         else {
+#pragma stale_hascall(0, 1)
             ccSetDist(&speed, 0.0f, 0.2f);
         }
         break;

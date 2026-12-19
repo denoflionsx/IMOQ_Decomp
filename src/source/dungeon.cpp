@@ -8216,7 +8216,7 @@ void DUNGEON::DrawMap()
         map->SendPacket();
         worldman->SetActiveLayer(1);
         if (type != 8 && type != 9) {
-            kanji[0]->SetPos(350.0f, 34.0f);
+            kanji[0]->SetPos(378.0f, 12.0f);
             kanji[0]->SetColor(7);
             kanji[0]->Disp(levelstr[level], -1, 1.0f, 1.0f);
         }

@@ -476,7 +476,7 @@ int MailList_control::AddMailList()
 
     parodyFlag = saveData->parodyFlag;
 
-    for (no = 0; no < 375; no++) {
+    for (no = 0; no < 374; no++) {
         mn = saveData->GetMailOrder(no);
 
         if (mn < 0) {

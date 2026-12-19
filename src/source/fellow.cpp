@@ -605,6 +605,10 @@ int ccFellow::Influence()
         if (sp > this->GetMaxSP() / 2) {
             sp = this->GetMaxSP() / 2;
         }
+
+        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
+            ai->AffectMessages(affectType, affectPerson, Param1Of(this));
+        }
         break;
     case 0:
         ai->EndOfTalk();

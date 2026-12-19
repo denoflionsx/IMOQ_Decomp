@@ -17,7 +17,7 @@ static const char* mcDirName[4] = {
     "/BISLPS-25121DOTHACK",
     "/BISLPS-25143DOTHACK",
     "/BISLPS-25158DOTHACK",
-    "/BISLPS-00003DOTHACK",
+    "/BISLPS-25202DOTHACK",
 };
 
 // "Dot hack Vol.1 ~infection~" etc. in Shift-JIS

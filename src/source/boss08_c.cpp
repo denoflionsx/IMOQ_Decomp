@@ -786,6 +786,7 @@ void ccBoss08_c::OnThinkDie()
         actCount++;
         if (actCount == 20) {
 #pragma stale_hascall(0, 0, 0, 0, 1, 1, 1)
+#pragma stale_hascall(0, 0, 0, 1, 0)
             scFadeDef->EntryFade(45, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
         }
         else if (actCount == 140) {
