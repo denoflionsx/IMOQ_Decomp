@@ -135,6 +135,7 @@ public:
     void SearchPoint();
     void InitCurXY(CUR_XY& xypos);
     void ChangeACT();
+    void SetReserveACT(int mode);
     unsigned char CurRepeat(unsigned int key);
     void SetNameOne();
     void PlayNameOne();
@@ -152,12 +153,13 @@ public:
     void PlayHira();
     void SetEigo();
     void PlayEigo();
+    void SetLatin();
+    void PlayLatin();
     void SetKanji();
     void PlayKanji();
     void SubSetKanji(int mode);
     void SetKigou();
     void PlayKigou();
-    void SetReserveACT();
 }; /* size 0x268 */
 typedef char check_size_NameEntry_Control[sizeof(NameEntry_Control) == 0x268 ? 1 : -1];
 

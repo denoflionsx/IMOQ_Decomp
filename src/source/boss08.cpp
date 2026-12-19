@@ -406,7 +406,7 @@ ccBoss08::ccBoss08()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
 
     anm = new ccAnm;
 
@@ -633,7 +633,7 @@ void ccBoss08::PreDrawAnm()
         }
 
         if (change) {
-            m_blinkInterval = 30.0f * m_blinkCount / m_blinkTime;
+            m_blinkInterval = 1.2f * 30.0f * m_blinkCount / m_blinkTime;
         }
         blink = --m_blinkCount;
         if (blink < 0) {
@@ -1468,8 +1468,8 @@ void ccBoss08::_BeginBlink(int time, unsigned int color)
     m_blinkTime = time;
     m_baseBlend = 0.0f;
     m_blendColor = color;
-    m_blendSpd = 2.6666667f;
-    m_blinkInterval = 30.0f;
+    m_blendSpd = 2.6666667f * 5.0f / 6.0f;
+    m_blinkInterval = 1.2f * 30.0f;
     m_blinkStatus = 1;
     m_blend = 0.0f;
 }
@@ -1493,7 +1493,7 @@ ccBoss08Seed::ccBoss08Seed()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
     anm = new ccAnm;
 
     ChangeAction(0, 3, 4);
@@ -1503,9 +1503,9 @@ ccBoss08Seed::ccBoss08Seed()
 
     InitAfterImage(anm, 256);
 
-    m_expCount = 150;
+    m_expCount = 150 * 5 / 6;
 
-    m_blinkTime = 30;
+    m_blinkTime = 30 * 5 / 6;
 
     m_rangeOutFlag = 0;
 
@@ -1729,7 +1729,7 @@ void ccBoss08Seed::Order(int order)
         sceVu0CopyVector(pos, p->pos);
         pos[2] += 500.0f;
 
-        v = 60.0f;
+        v = 60.0f * 5.0f / 6.0f;
 
         ZERO_VECTOR(r);
         r[1] = 1.2566371f - ccRandF(0.31415927f);
@@ -1751,9 +1751,9 @@ void ccBoss08Seed::Order(int order)
 
         ccEntryCmnd(this);
 
-        m_expCount = 150;
+        m_expCount = 150 * 5 / 6;
 
-        m_blinkTime = 30;
+        m_blinkTime = 30 * 5 / 6;
 
         ff = g_energyChargeForceField;
         m_gpCharge = new ccParticleGenerator(g_energyChargeGenerator, &ff[1], &ff[4], 0, 0);
@@ -1845,7 +1845,7 @@ void ccBoss08Seed::OnThinkFly()
         SetTransparencyOf(this, t);
     }
 
-    moveVector[2] -= 4.0f;
+    moveVector[2] -= 4.0f / 1.2f;
     dirc[0] = DEG2RAD(m_rotSpeed[0] + RAD2DEG(dirc[0]));
     dirc[2] = DEG2RAD(m_rotSpeed[2] + RAD2DEG(dirc[2]));
 }
@@ -1879,7 +1879,7 @@ void ccBoss08Seed::OnThinkCountDown()
         font->SetColor(7);
         font->SetPos(fp[0], fp[1]);
         font->ctrl |= 0x10;
-        font->MakeSignedNum(2, (slong)((m_expCount + 29) / 30.0f));
+        font->MakeSignedNum(2, (slong)((m_expCount + 29) / 25.0f));
     }
 
     if (!boss->m_pauseCntDownFlag) {
@@ -1895,7 +1895,7 @@ void ccBoss08Seed::OnThinkCountDown()
             p[2] += 50.0f;
             EntryAfterImageAnm(anm, p, dirc, &m_eai);
 
-            blinkInterval = m_expCount * 30 / 150;
+            blinkInterval = m_expCount * 25 / 125;
 
             if (blinkInterval < 10) {
                 blinkInterval = 10;

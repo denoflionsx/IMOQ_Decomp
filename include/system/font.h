@@ -84,14 +84,19 @@ int sjis2dec(char* sj);
 extern ccLayer* fontLayer;
 extern ccSprite* fontTex;
 
+extern slong buttonIconFlag;
+extern slong buttonIconKt;
+
 inline void SetKanjiType(ccKanji* k, int t)
 {
     k->kt = t;
+    buttonIconKt = 0;
 }
 
 inline void SetKanjiKt(ccKanji* k, short kt)
 {
     k->kt = kt;
+    buttonIconKt = 0;
 }
 
 #endif

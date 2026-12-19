@@ -19,7 +19,7 @@ static ccEvMsgData evMsgS101[5] = {
 
 static ccEvMsgData evMsgS102[5] = {
     { 0, "#0", "Oh yeah, I have to go alone.\0\0\0" },
-    { 0, "Jonue", "Try me, \"Jonue the Gobbler,\" one\0of the Four Gob Kings!!\0\0" },
+    { 0, "Jonue", "Try me, \"Jonue the Gobbler\", one\0of the Four Gob Kings!!\0\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
     { 0x2, "Jonue", "Ungh, beating Stehoney wasn't\0exactly a fluke...\0\0" },
     { 0, "Jonue", "I can't believe I lost. I can\0down a pizza in twenty seconds.\0How about you?\0" },
@@ -65,7 +65,7 @@ static ccEvMsgData evMsgS109[10] = {
 
 static ccEvMsgData evMsgS110[33] = {
     { 0, "Heril", "You look pretty tough. Please give\0this to Miss Gardenia.\0\0" },
-    { 0, 0, "#0 is forced to take\0the #GLove Letter to Gardenia#W.\0It is added in Key Items.\0" },
+    { 0, 0, "#0 is forced to take\0the #GLove Letter to Gardenia#W.\0It is added in #YKey Items#W.\0" },
     { 0, "#0", "No... I don't want it.\0\0\0" },
     { 0, "Heril", "It's not for you! Please be careful\0with it! And don't you dare throw\0it away!\0" },
     { 0, "#0", ".......\0\0\0" },
@@ -135,7 +135,7 @@ static ccEvMsgData evMsgS112[13] = {
 static ccEvMsgData evMsgS113[3] = {
     { 0, "#0", "This is the cause of the accident.\0\0\0" },
     { 0, "#0", "This monster turned the airship\0into a living creature.\0\0" },
-    { 0, 0, "You now have #GVirus Core T#W!\0It is added to Key Items.\0\0" },
+    { 0, 0, "You now have #GVirus Core T#W!\0It is added to #YKey Items#W.\0\0" },
 };
 
 static ccEvMsgData evMsgS114[1] = {
@@ -321,11 +321,11 @@ static ccEvMsgData evMsgS208[42] = {
     { 0, "Rachel", "Well, it always seems to work out.\0But it's sooooo draining. I'm so\0tired!\0" },
     { 0, "Rachel", "Without you, I don't know what\0would've happened. So how about\0teaming up with me, huh?\0" },
     { 0, "Rachel", "Catch you later.\0\0\0" },
-    { 0, "Rachel", "If everyone ain't satisfied, you\0can't consider yourself \"pro.\"\0\0" },
+    { 0, "Rachel", "If everyone ain't satisfied, you\0can't consider yourself \"pro\".\0\0" },
     { 0, "Rachel", "There should be a #GLove Archery#W\0somewhere in this dungeon. Could\0you go find it for me?\0" },
     { 0, "Moonstone", "......\0\0\0" },
     { 0, "#0", "This must be it. I'll take it to\0B1.\0\0" },
-    { 0, "Rachel", "Oooh! That's it! The Love Archery!\0\0\0" },
+    { 0, "Rachel", "Oooh! That's it! The #GLove Archery#W!\0\0\0" },
     { 0, "Rachel", "But wait. Who should I give this\0to in order to make everyone\0happy? I wonder... \0" },
     { 0, "Rachel", "Could you hand this out so that\0everyone will be satisfied?\0\0" },
     { 0, "#0", "Uh... okay.\0\0\0" },
@@ -377,13 +377,13 @@ static ccEvMsgData evMsgS212[8] = {
     { 0, "#0", "Yeah.\0\0\0" },
     { 0, "Natsume", "I don't know what I'd do without\0your advice.\0\0" },
     { 0, "Natsume", "I'll become stronger, I promise!\0\0\0" },
-    { 0, "Natsume", "You know what? I've realized that\0the harder you work, the bigger\0the reward. \0" },
+    { 0, "Natsume", "You know what? I've realised that\0the harder you work, the bigger\0the reward. \0" },
     { 0, "#0", "!! I've gotta help!\0\0\0" },
 };
 
 static ccEvMsgData evMsgS213[8] = {
     { 0, "#0", "Moonstone? Oh, is he the guy I've\0met several times in the dungeon?\0\0" },
-    { 0, "Moonstone", "It's... #B\x83\xa9 Bottomless Guffawing\0#BRaw One#W.\0\0" },
+    { 0, "Moonstone", "It's... #B\x83\xa9 Bottomless Guffawing#W\0#BRaw Ore#W.\0\0" },
     { 0, "#0", "I said I'll go with Moonstone.\0\0\0" },
     { 0, "Moonstone", "Annihilate all monsters in the\0dungeon.\0\0" },
     { 0, "Moonstone", "Not bad. Later...\0\0\0" },
@@ -403,7 +403,7 @@ static ccEvMsgData evMsgS215[27] = {
     { 0, "Mimiru", "Greetings, I'm Mimiru.\0\0\0" },
     { 0, "Mimiru", "Something wrong?\0\0\0" },
     { 0, "#0", "......\0\0\0" },
-    { 0, "Mimiru", "Hmmm... I've never seen a\0character in that color before.\0Red's pretty rare.\0" },
+    { 0, "Mimiru", "Hmmm... I've never seen a\0character in that colour before.\0Red's pretty rare.\0" },
     { 0, "Mimiru", "And... you're pretty powerful.\0\0\0" },
     { 0, "#0", "Um... uh... \0\0\0" },
     { 0, "Mimiru", "Oh... I'm just meeting up with my\0friend here.\0\0" },
@@ -541,7 +541,7 @@ static ccEvMsgData evMsgM304[15] = {
     { 0, "Balmung", "No... it's too quick... I can't\0get away!\0\0" },
     { 0, 0, "#RThe whole cannot be changed.\0#RWe have already lost that chance.\0\0" },
     { 0, 0, "#RBecause the time left to us was short,\0#RWe were mistaken in our path.\0\0" },
-    { 0, 0, "#RBut now do we realize,\0#RWe should change not the whole,\0#RBut the parts.#W\0" },
+    { 0, 0, "#RBut now do we realise,\0#RWe should change not the whole,\0#RBut the parts.#W\0" },
     { 0, "#0", "BlackRose...\0\0\0" },
     { 0x2, 0, "You can now go to #Y\x83\xb0 Server#W.\0\0\0" },
     { 0, 0, "Select #YOther Servers#W from the\0Chaos Gate Menu.\0\0" },
@@ -662,7 +662,7 @@ static ccEvMsgData evMsgM311[31] = {
     { 0, "Piros", "Yes! This is it! It must be here!\0\0\0" },
     { 0, "Piros", "SRI JAYEWARDENEPURA KOTTE,\0SRI JAYEWARDENEPURA KOTTE,\0SRI JAYEWARDENEPURA KOTTE!!\0" },
     { 0, "#0", "???\0\0\0" },
-    { 0, 0, "#0 received #GSticky#W\0#GHelm#W, #GSmelly Armor#W, #GRotting Hands#W,\0#GDog Hat#W, #GUsed Disposable Contacts#W.\0" },
+    { 0, 0, "#0 received #GSticky#W\0#GHelm#W, #GSmelly Armour#W, #GRotting Hands#W,\0#GDog Hat#W, #GUsed Disposable Contacts#W.\0" },
     { 0, "Piros", "Give me those items. I was the one\0who gave you the information, so I\0believe that this is fair.\0" },
     { 0, "#0", "Sure, but what are you...\0\0\0" },
     { 0, "Piros", "I really want them! Friend! Please\0understand!\0\0" },
@@ -715,7 +715,7 @@ static ccEvMsgData evMsgM312[50] = {
     { 0, "#0", "...Lios.\0\0\0" },
     { 0, "BlackRose", "Lios?!\0\0\0" },
     { 0, "#0", "Yeah, I'm thinking, if Lios lends\0us a hand -\0\0" },
-    { 0, "BlackRose", "You do realize it's Lios, right?!\0Are you insane?\0\0" },
+    { 0, "BlackRose", "You do realise it's Lios, right?!\0Are you insane?\0\0" },
     { 0x2, "#0", "Lios wants to restore this world\0as well.\0\0" },
     { 0, "#0", "I'm sure he'll lend us a hand.\0\0\0" },
     { 0, "Balmung", "I agree with you.\0\0\0" },
@@ -803,7 +803,7 @@ static ccEvMsgData evMsgM314[57] = {
 };
 
 static ccEvMsgData evMsgM315[1] = {
-    { 0, "#0", "Was the rumor on the Board false?\0I'd better go back.\0\0" },
+    { 0, "#0", "Was the rumour on the Board false?\0I'd better go back.\0\0" },
 };
 
 static ccEvMsgData evMsgM316[3] = {
@@ -818,7 +818,7 @@ static ccEvMsgData evMsgM317[11] = {
     { 0x2, "Wiseman", "The general idea is as written on\0the mail.\0\0" },
     { 0, "Wiseman", "If there are no questions... Helba,\0please tell us about our assigned\0roles.\0" },
     { 0, "Helba", "Lios will search for the \"Cursed\0Wave\" along with a monitor of\0CC Corp. employees.\0" },
-    { 0, "Helba", "Wiseman, I would like for you to\0analyze that information.\0\0" },
+    { 0, "Helba", "Wiseman, I would like for you to\0analyse that information.\0\0" },
     { 0, "Helba", "You will form a party to fight the\0\"Cursed Wave\" itself during the\0operation.\0" },
     { 0, "Helba", "The remaining will quarantine the\0operation area from other areas.\0That is all.\0" },
     { 0x2, "Wiseman", "We have yet to specify the\0location. We will commence the\0operation as soon as we know.\0" },
@@ -1199,7 +1199,7 @@ static ccEvMsgData evMsgM3p14[57] = {
     { 0x2, "#0", "\x88\xa4\x82\xb5\x82\xbd\x82\xa2\x81""A\x88\xa4\x82\xb5\x82\xc4\x82\xe9\x81""A\x88\xa4\x82\xb5\x82\xbd\x81\\\x81\\\0\x82\xc7\x82\xa4\x82\xc9\x82\xe0\x82\xc8\x82\xe7\x82\xcb\x82\xa5\x82\xc1\x81I\0\x82\xb1\x82\xcc\x82\xdc\x82\xdc\x82\xb6\x82\xe1\x81\\\x81\\\0" },
     { 0, "#0", "\x82\xb1\x82\xcc\x82\xdc\x82\xdc\x82\xb6\x82\xe1\x81""A\x83W\x83\x8a\x95n\x82\xc8\x82\xf1\x82\xbe\x82\xe6\x82\xc1\x81I\0\0\0" },
     { 0x2, "\x83w\x83\x8b\x83o", "\x82\xbb\x82\xb5\x82\xc4\x88\xd3\x8e\xaf\x82\xcd\x8f\xad\x82\xb5\x82\xb8\x82\xc2\0\x89\xf5\x8a\xb4\x82\xcc\x97]\x89""C\x82\xcc\x82\xa4\x82\xbf\x82\xc9\x8ao\x90\xc1\x82\xb7\x82\xe9\0\0" },
-    { 0x2, "\x83w\x83\x8b\x83o", "\x94k\x82\xb3\x82\xf1\x82\xcc\x83V\x83\x8f\0\0\0" },
+    { 0x2, "\x83w\x83\x8b\x83o", "\x94k\x82\xb3\x82\xf1\x82\xcc\x83V\x83\xe9\0\0\0" },
     { 0, "\x83w\x83\x8b\x83o", "\x82\xbb\x82\xcc\x82\xd0\x82\xbe\x82\xd0\x82\xbe\x82\xc9\x90\xf5\x82\xdd\x82\xb1\x82\xf1\x82\xbe\0\x82\xa0\x82\xdc\x82\xbd\x82\xcc\x93\xf5\x82\xa2\x81@\x8bz\x82\xa4\x81@\x90[\x82\xad\0\0" },
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xad\x82\xb3\x82\xa2\0\0\0" },
     { 0, "#0", "\x8d\xb7\x95\xca\x82\xbe\x81I\0\x8e\xe1\x82\xad\x82\xc4\x82\xe0\x8fL\x82\xa2\x82\xcc\x82\xcd\x8fL\x82\xa2\x82\xc1\x81I\0\0" },
@@ -1483,25 +1483,25 @@ static ccEvMsgData evMsgS311[24] = {
     { 0x2, "NPC", "The answers are related to the\0exit. If you are correct, you will\0go on, but if you are wrong...\0" },
     { 0, "NPC", "...you will return to the first\0room. Well, good luck on getting\0the #GTonosama Sword#W at the bottom.\0" },
     { 0x2, "NPC", "Complete the following sentence:\0\0\0" },
-    { 0x2, "NPC", "\"A BLANK earned is a BLANK saved.\"\0\0\0" },
+    { 0x2, "NPC", "\"A _____ earned is a _____ saved.\"\0\0\0" },
     { 0, "NPC", "North: \"money\"\0West: \"lover\"\0East: \"penny\"\0" },
     { 0x2, "NPC", "Complete the following sentence:\0\0\0" },
-    { 0x2, "NPC", "\"Patience is a BLANK.\"\0\0\0" },
+    { 0x2, "NPC", "\"Patience is a _____.\"\0\0\0" },
     { 0, "NPC", "North: \"virtue\"\0West: \"crime\"\0East: \"tragedy\"\0" },
     { 0x2, "NPC", "Complete the following sentence:\0\0\0" },
-    { 0x2, "NPC", "\"A BLANK in need is a BLANK\0indeed.\"\0\0" },
+    { 0x2, "NPC", "\"A _____ in need is a _____\0indeed.\"\0\0" },
     { 0, "NPC", "North: \"man\"\0West: \"friend\"\0East: \"lawyer\"\0" },
     { 0x2, "NPC", "Complete the following sentence:\0\0\0" },
-    { 0x2, "NPC", "\"Two heads are better than BLANK.\"\0\0\0" },
+    { 0x2, "NPC", "\"Two heads are better than _____.\"\0\0\0" },
     { 0, "NPC", "North: \"nothing\"\0West: \"one\"\0East: \"you\"\0" },
     { 0x2, "NPC", "Complete the following sentence:\0\0\0" },
-    { 0x2, "NPC", "\"One man's junk is another man's\0BLANK.\"\0\0" },
+    { 0x2, "NPC", "\"One man's junk is another man's\0_____.\"\0\0" },
     { 0, "NPC", "North: \"treasure\"\0West: \"junk\"\0East: \"keep\"\0" },
     { 0, "Sanjuro", "So this is it... give it to me!!\0\0\0" },
     { 0, "#0", "Don't worry, I know.\0\0\0" },
     { 0, 0, "#0 gave #GTonosama Sword#W\0to #YSanjuro#W.\0\0" },
     { 0, "Sanjuro", "Thanks for helping me again. Here,\0take this in return.\0\0" },
-    { 0, 0, "\0\0\0" },
+    { 0, 0, "#0 received\0#GSecret: Reason#W.\0\0" },
 };
 
 static ccEvMsgData evMsgS312[13] = {
@@ -1513,7 +1513,7 @@ static ccEvMsgData evMsgS312[13] = {
     { 0, "Moonstone", "Are you sure?\0\0\0" },
     { 0, "#0", "Of course!\0\0\0" },
     { 0, 0, "#0 gave #GMoon Knife#W.\0\0\0" },
-    { 0, "Moonstone", "Thanks... For you:\0\0\0" },
+    { 0, "Moonstone", "Thanks... For you.\0\0\0" },
     { 0, "#0", "Thanks!\0\0\0" },
     { 0, "Moonstone", "......\0\0\0" },
     { 0, "#0", "OK, let's go back.\0\0\0" },
@@ -1562,11 +1562,11 @@ static ccEvMsgData evMsgS318[8] = {
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "She vanished...\0\0\0" },
     { 0, "Mimiru", "Is it possible for someone to be\0unable to log out?\0\0" },
-    { 0, "Mimiru", "Who do you think you are!\0The net is the same as the real world!\0\0" },
+    { 0, "Mimiru", "Who do you think you are?\0The net is the same as the real world!\0\0" },
     { 0, "Mimiru", "I wonder... I just hope Tsukasa's\0not in some kind of trouble.\0\0" },
     { 0, "Mimiru", "I'm just going to forget about it.\0I'm tired of being twisted around his\0little finger. It's a waste of time.\0" },
     { 0, "Mimiru", "Why did I ever have to meet him?\0\0\0" },
-    { 0, "Mimiru", "It's fine with me if I know a guy\0is irritating.  That way, it's easy\0to just hate his guts and walk away.\0" },
+    { 0, "Mimiru", "It's fine with me if I know a guy\0is irritating. That way, it's easy\0to just hate his guts and walk away.\0" },
 };
 
 static ccEvMsgData evMsgS319[8] = {
@@ -1574,7 +1574,7 @@ static ccEvMsgData evMsgS319[8] = {
     { 0, "#0", "She vanished...\0\0\0" },
     { 0, "BT", "Do you think our much-talked about\0Wavemaster got his hands on the\0Key of the Twilight?\0" },
     { 0, "BT", "What if he's found that hidden item\0that is said to override the very \0foundation of \"The World?\"\0" },
-    { 0, "BT", "You act and I analyze.\0If we combine our skills, we can gather\0information more quickly than the others.\0" },
+    { 0, "BT", "You act and I analyse.\0If we combine our skills, we can gather\0information more quickly than the others.\0" },
     { 0, "BT", "The bell has rung.\0Now... let the curtain rise.\0\0" },
     { 0, "BT", "Mister Bear is good at using\0people.\0\0" },
     { 0, "BT", "There is no need to deny the existence\0of something just because you could not\0find it.\0" },
@@ -1599,7 +1599,7 @@ static ccEvMsgData evMsgS321[9] = {
     { 0, "Sora", "I love it!  I want to be his friend!\0\0\0" },
     { 0, "Sora", "But that's how I get what I want.\0Wanna die again?\0\0" },
     { 0, "Sora", "That's a rude thing to say,\0considering you invited me.\0\0" },
-    { 0, "Sora", "Oh, so, you don't listen to what\0other people say. That's not nice.\0\0" },
+    { 0, "Sora", "Oh, so you don't listen to what\0other people say? That's not nice.\0\0" },
     { 0, "Sora", "......\0Very interesting proposition. What\0are you planning now?\0" },
     { 0, "Sora", "Just kidding. I'd get scolded if I\0stayed up any later.\0\0" },
 };
@@ -1635,7 +1635,7 @@ static ccEvMsgData evMsgS324[11] = {
     { 0, "A-20", "It doesn't matter. You're strong.\0Don't worry, we'll be fine.\0\0" },
     { 0, "A-20", "Oh well then, I'm just gonna quit\0playing. This game is boring.\0\0" },
     { 0, "A-20", "Because I want to try... Isn't\0that reason enough?\0\0" },
-    { 0, "A-20", "Why are you using that tone of\0voice, Miss... High and Mighty?!\0\0" },
+    { 0, "A-20", "Why are you using that tone of\0voice, Miss High and Mighty?!\0\0" },
     { 0, "A-20", "Maybe I just wanted self-confidence\0all this time...\0\0" },
     { 0, "A-20", "I hope you'll be able to find your\0irritating guy.\0\0" },
     { 0x2, "A-20", "You see how I look...\0\0\0" },
@@ -1647,12 +1647,12 @@ static ccEvMsgData evMsgS325[11] = {
     { 0, "#0", "She vanished...\0\0\0" },
     { 0, "Subaru", "And please... try to refrain from\0going off on your own. This is not\0a time for heroes.\0" },
     { 0, "Subaru", "We are players here as well. We\0are merely playing these roles and\0nothing more.\0" },
-    { 0, "Subaru", "Something is about to happen in\0this game, \"The World.\"\0\0" },
+    { 0, "Subaru", "Something is about to happen in\0this game, \"The World\".\0\0" },
     { 0, "Subaru", "This may no longer be a problem that\0we can handle on our own from inside.\0It is my fear that this is the case.\0" },
     { 0, "Subaru", "If Crim were here with us right\0now, I wonder what he would do...\0\0" },
     { 0, "Subaru", "The boy... Tsukasa... was already\0living in a prison... Even before\0we bound him up and captured him.\0" },
     { 0, "Subaru", "Everything that happens around\0him is impossible. Haven't you\0noticed that?\0" },
-    { 0, "Subaru", "I apologize for being rude. Because I don't have\0nearly enough power, I made you go through a\0terrible ordeal, and I'm very sorry.\0" },
+    { 0, "Subaru", "I apologise for being rude. Because I don't have\0nearly enough power, I made you go through a\0terrible ordeal, and I'm very sorry.\0" },
     { 0, "Subaru", "No... that's... difficult.\0\0\0" },
 };
 
@@ -1794,7 +1794,7 @@ static ccEvMsgData evMsgS406[25] = {
     { 0, "Aquamarine", "Wow, thanks! You remembered that I\0wanted #GMarine Spear#W!\0\0" },
     { 0, "Moonstone", "Well... I... just got it... by\0chance, so...\0\0" },
     { 0, "Aquamarine", "Thank you!\0\0\0" },
-    { 0, 0, "#YMoonstone#W received #YAquamarine's#W\0Member Address.\0\0" },
+    { 0, 0, "#YMoonstone#W received #YAquamarine's#W\0member address.\0\0" },
     { 0, "Moonstone", "No problem.\0\0\0" },
     { 0, "Aquamarine", "Well, I'm going to go save. Later!\0\0\0" },
     { 0, "#0", "I see. That's what you meant by\0\"another objective.\" :-)\0\0" },
@@ -1817,7 +1817,7 @@ static ccEvMsgData evMsgS408[33] = {
     { 0, "#0", "Rachel invited me to this area...\0\0\0" },
     { 0, "Rachel", "The name of the client is #YTaro#W, I\0believe. Let's go look for #YTaro#W!\0\0" },
     { 0, "Rachel", "Hello, it's the Rachel Rescue\0Service.\0\0" },
-    { 0, "Taro", "Good timing! My friend, Jiro, is stcuk\0on the lowest level.\0\0" },
+    { 0, "Taro", "Good timing! My friend, Jiro, is stuck\0on the lowest level.\0\0" },
     { 0, "Rachel", "He's being attacked by monsters,\0correct? All right, we'll go rescue\0him right -\0" },
     { 0, "Taro", "No, he defeated the monster but he\0ran out of #GResurrect#W. Can you\0deliver this to him?\0" },
     { 0, 0, "#YRachel#W received #GResurrect#W.\0\0\0" },
@@ -1844,7 +1844,7 @@ static ccEvMsgData evMsgS408[33] = {
     { 0, "Rachel", "Ha ha. That's right! No matter what\0the job is, if there are clients\0that are happy, then it's fine!\0" },
     { 0, "#0", "Yeah. That's it. :-)\0\0\0" },
     { 0, "Rachel", "Let's go back.\0\0\0" },
-    { 0, "Taro", "Give #GRessurect#W to #YJiro#W who is\0at the lowest level of the\0dungeon. Thanks.\0" },
+    { 0, "Taro", "Give #GResurect#W to #YJiro#W who is\0at the lowest level of the\0dungeon. Thanks.\0" },
     { 0, "Hanako", "I got a message from a friend to\0get items... Where are they?\0\0" },
     { 0, 0, "Rachel received #G5000 GP#W.\0\0\0" },
 };
@@ -1910,13 +1910,13 @@ static ccEvMsgData evMsgS411[9] = {
     { 0, "#0", "Yeah! Let's go.\0\0\0" },
     { 0, "#0", "I need to take Elk here.\0\0\0" },
     { 0, "#0", "!!\0\0\0" },
-    { 0, "#0", "This is...?\0\0\0" },
+    { 0, "#0", "This is?\0\0\0" },
     { 0, "Elk", "Mia!\0\0\0" },
     { 0, "#0", "Elk?!\0\0\0" },
 };
 
 static ccEvMsgData evMsgS412[1] = {
-    { 0, "Sora", "I'm out! I'm going to betray you!\0\0\0" },
+    { 0, "Sora", "I'M 0u7! I'M 90in9 2 837R4Y u!\0\0\0" },
 };
 
 ccEvMsgData* evMsgTblS4[50] = {

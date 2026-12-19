@@ -436,7 +436,7 @@ ccBoss03::ccBoss03()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x31");
+    ccsc = ccStream::GetCCSAdrs("x31" LANGUAGE_SUFFIX);
 
     clump = 0;
 
@@ -807,7 +807,7 @@ void ccBoss03::Move()
     ccTransPosW2P(posP, pos);
 
     if (moveSpd != 0.0f) {
-        spd = moveSpd;
+        spd = 1.2f * moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }
@@ -2437,7 +2437,7 @@ void ccBoss03::OnThinkLaser()
             moveVector[2] = 0.0f;
         }
         else {
-            moveVector[2] = 50.0f;
+            moveVector[2] = 1.2f * 50.0f;
         }
         break;
     case 1:
@@ -2554,14 +2554,14 @@ void ccBoss03::OnThinkRise()
 
             ccSeOnNote(0x3D, 0x24);
         }
-        moveVector[2] = 250.0f;
+        moveVector[2] = 1.2f * 250.0f;
         if (pos[2] >= 5000.0f) {
             moveVector[2] = 0.0f;
             actProccess++;
             actCount = 0;
         }
         else if (pos[2] >= 2000.0f) {
-            moveVector[2] = 10.0f + (5000.0f - pos[2]) / 6.0f;
+            moveVector[2] = 1.2f * (10.0f + (5000.0f - pos[2]) / 6.0f);
         }
         break;
     case 1:
@@ -2630,7 +2630,7 @@ void ccBoss03::OnThinkFall()
 {
     switch (actProccess) {
     case 0:
-        moveVector[2] = -50.0f;
+        moveVector[2] = 1.2f * -50.0f;
 
         if (pos[2] <= 0.0f) {
             moveVector[2] = 0.0f;
@@ -2699,7 +2699,7 @@ ccBoss03Leaf::ccBoss03Leaf()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x31");
+    ccsc = ccStream::GetCCSAdrs("x31" LANGUAGE_SUFFIX);
 
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_ex31leaf", 0));
 
@@ -2754,7 +2754,7 @@ void ccBoss03Leaf::Move()
     ccTransPosW2P(posP, pos);
 
     if (moveSpd != 0.0f) {
-        spd = moveSpd;
+        spd = 1.2f * moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }
@@ -3208,7 +3208,7 @@ void ccBoss03Leaf::OnThinkCountDown()
         font->SetColor(7);
         font->SetPos(fp[0], fp[1]);
         font->ctrl |= 0x10;
-        font->MakeSignedNum(2, (slong)((m_expCntr + 29) / 30.0f));
+        font->MakeSignedNum(2, (slong)((m_expCntr + 29) / 25.0f));
     }
 
     ZERO_VECTOR(offset);
@@ -3377,7 +3377,7 @@ inline void ccBoss03Leaf::SetBlinkTime(unsigned int t)
 #pragma opt_propagation off
 ccBoss03LeafExplode::ccBoss03LeafExplode()
 {
-    ccStream* ccs = ccStream::GetCCSAdrs("xeffect");
+    ccStream* ccs = ccStream::GetCCSAdrs("xeffect" LANGUAGE_SUFFIX);
 
     m_eff = new ccEffObj((ccEffChunk*)ccs->GetChunkAdrsF("EFF_ex31exp2", 0));
     m_exp = new ccObj((ccObjChunk*)ccs->GetChunkAdrsF("OBJ_ex31exp1", 0), 0, 0);
@@ -3464,7 +3464,7 @@ void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
 #pragma opt_propagation off
 ccBoss03LaserShock::ccBoss03LaserShock()
 {
-    m_ccs = ccStream::GetCCSAdrs("xeffect");
+    m_ccs = ccStream::GetCCSAdrs("xeffect" LANGUAGE_SUFFIX);
 
     obj = 0;
     eff = 0;
@@ -3528,7 +3528,7 @@ float ccBoss03LaserShock::Draw()
 
         if (m_actCount++ == 5) {
             if (m_index % 3 == 0) {
-                float v = 45.0f;
+                float v = 1.2f * 45.0f;
 
                 ZERO_VECTOR(rot);
                 ZERO_VECTOR(spd);

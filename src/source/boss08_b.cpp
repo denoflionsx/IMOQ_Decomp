@@ -260,7 +260,7 @@ ccBoss08_b::ccBoss08_b()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
 
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall2", 0));
 
@@ -479,7 +479,7 @@ void ccBoss08_b::Affect()
                 if (m_lifeCounter < 4000 && !m_barrierWeak) {
                     ChangeAction(24, 3, 4);
                     m_barrierWeak = 1;
-                    m_barrierTimer = 3630;
+                    m_barrierTimer = 3630 * 5 / 6;
                 }
 
                 HitBarrier();
@@ -1903,7 +1903,7 @@ void ccBoss08_b::_EntryElement()
 
             ZERO_VECTOR(offset);
             sceVu0UnitMatrix(mat);
-            offset[0] = 133.33333f;
+            offset[0] = 1.2f * 133.33333f;
             sceVu0RotMatrixZ(mat, mat, ccGetDirc(sp, ep));
             sceVu0RotMatrixZ(mat, mat, -1.5707964f);
             sceVu0ApplyMatrix(v, mat, offset);
@@ -2461,7 +2461,7 @@ ccBoss08Root::ccBoss08Root()
         actAnmTbl = boss08RootAnmTblB;
     }
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
     anm = new ccAnm;
     anm->frameSpd = 0x200;
 

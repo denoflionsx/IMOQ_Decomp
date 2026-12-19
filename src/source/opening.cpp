@@ -36,14 +36,14 @@ static inline unsigned char CurRepeat(ccOpening_Control* p, unsigned int key)
         return 1;
     }
     else if (ccSys->pad[0].unpush & key) {
-        p->m_RepeatCount = 30;
+        p->m_RepeatCount = 30 * 5 / 6;
         p->m_Pushflg = 0;
         return 0;
     }
     else if (ccSys->pad[0].repeat & key) {
         p->m_Pushcnt++;
         if (p->m_Pushcnt == p->m_RepeatCount) {
-            p->m_RepeatCount = 9;
+            p->m_RepeatCount = 10 * 5 / 6;
             p->m_Pushcnt = 2;
             return 1;
         }
@@ -717,19 +717,19 @@ void ccOpening_Control::SetVolCcs()
 
     switch (m_NowVol) {
     case 1:
-        ccsc = ccStream::GetCCSAdrs("title1");
+        ccsc = ccStream::GetCCSAdrs("title1" LANGUAGE_SUFFIX);
         break;
 
     case 2:
-        ccsc = ccStream::GetCCSAdrs("title2");
+        ccsc = ccStream::GetCCSAdrs("title2" LANGUAGE_SUFFIX);
         break;
 
     case 3:
-        ccsc = ccStream::GetCCSAdrs("title3");
+        ccsc = ccStream::GetCCSAdrs("title3" LANGUAGE_SUFFIX);
         break;
 
     case 4:
-        ccsc = ccStream::GetCCSAdrs("title4");
+        ccsc = ccStream::GetCCSAdrs("title4" LANGUAGE_SUFFIX);
         break;
     }
 
@@ -747,7 +747,7 @@ void ccOpening_Control::Init()
     m_Transparency = 1.0f;
     m_Transparency_ico = 1.0f;
     m_Transparency_win = 1.0f;
-    m_RepeatCount = 30;
+    m_RepeatCount = 30 * 5 / 6;
     m_MainAct = 2;
     m_NutAct = 0;
     m_DatAct = 0;
@@ -792,16 +792,16 @@ void ccOpening_Control::Init()
 
     switch (m_NowVol) {
     case 1:
-        m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title1" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 2:
-        m_Cur->SetTex("title2", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title2" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 3:
-        m_Cur->SetTex("title3", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title3" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 4:
-        m_Cur->SetTex("title4", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title4" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     }
 
@@ -911,7 +911,7 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 450;
         }
         else {
-            tsmStrm->param[0] = 0;
+            tsmStrm->param[0] = LOCALIZED(0, 140, 141, 142, 143);
             MaxFlame = 410;
         }
 
@@ -923,7 +923,7 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 490;
         }
         else {
-            tsmStrm->param[0] = 21;
+            tsmStrm->param[0] = LOCALIZED(21, 144, 145, 146, 147);
             MaxFlame = 450;
         }
 
@@ -935,7 +935,7 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 490;
         }
         else {
-            tsmStrm->param[0] = 50;
+            tsmStrm->param[0] = LOCALIZED(50, 148, 149, 150, 151);
             MaxFlame = 450;
         }
 
@@ -947,11 +947,13 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 490;
         }
         else {
-            tsmStrm->param[0] = 75;
+            tsmStrm->param[0] = LOCALIZED(75, 152, 153, 154, 155);
             MaxFlame = 450;
         }
         break;
     }
+
+    MaxFlame = MaxFlame * 5 / 6;
 
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
@@ -1103,6 +1105,9 @@ void ccOpening_Control::PlayDataLoad()
         m_DatAct = 3;
         m_Dat_SW = 0;
         m_LoadSW = 0;
+        if (!(m_Mask & 4)) {
+            ccSeOn(7);
+        }
         break;
 
     case 2:
@@ -1195,6 +1200,9 @@ void ccOpening_Control::PlayNextData()
         m_NextAct = 3;
         m_NextSW = 0;
         m_LoadSW = 0;
+        if (!(m_Mask & 4)) {
+            ccSeOn(7);
+        }
 
         break;
 

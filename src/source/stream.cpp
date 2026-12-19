@@ -237,18 +237,7 @@ void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
             continue;
         }
 
-        if (!saveData->parodyFlag) {
-            // Both voice settings read the English files.
-            if (!saveData->voice) {
-                lsn = ccCd->fpStreamP[sd->type].lsn + ((binOfs + 0x7FF) >> 11);
-            }
-            else {
-                lsn = ccCd->fpStreamP[sd->type].lsn + ((binOfs + 0x7FF) >> 11);
-            }
-        }
-        else {
-            lsn = ccCd->fpStreamP[sd->type].lsn + ((binOfs + 0x7FF) >> 11);
-        }
+        lsn = ccCd->fpStream[sd->type].lsn + ((binOfs + 0x7FF) >> 11);
 
         lsn += (ccsTbl[readNum].ofs + 0x7FF) / 0x800;
 
@@ -505,15 +494,7 @@ ccStreamLoadPlay* ccStreamInit(int code)
 
     ccCd->cdMode.spindlctrl = 0;
 
-    if (!saveData->parodyFlag) {
-        // A single stream table.
-        if (!saveData->voice) {
-            sdata = streamTbl[code];
-        }
-        else {
-            sdata = streamTbl[code];
-        }
-    }
+    sdata = streamTbl[code];
 
     ccSnd->strSeInit(code);
 
@@ -660,17 +641,7 @@ static void ccLoadStreamOnMemReadTh(ccTscb* tsm)
 
     blocksize = rp->GetBlockSize();
 
-    if (!saveData->parodyFlag) {
-        if (!saveData->voice) {
-            lsn = ccCd->fpStreamP[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;
-        }
-        else {
-            lsn = ccCd->fpStreamP[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;
-        }
-    }
-    else {
-        lsn = ccCd->fpStreamP[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;
-    }
+    lsn = ccCd->fpStream[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;
 
     lsn += (sdata->ofs + 0x7FF) / 0x800;
 

@@ -70,6 +70,7 @@ public:
 extern char* noname;
 extern ccTscb* tscbCtrl;
 extern int mainTid;
+extern ulong nowLoadingFlag;
 
 ccTscb* ccStartThread(void (*func)(void*), int pri, int size);
 
@@ -92,5 +93,8 @@ void ccInitThread();
 
 void ccThControl(void*);
 void ccThEndProcess(void*);
+
+void ccSetNowLoading(ulong flag);
+void ccDispNowLoading();
 
 #endif

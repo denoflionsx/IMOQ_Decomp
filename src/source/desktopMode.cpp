@@ -99,7 +99,7 @@ void Desktop_control::PlayOpening()
     ccSeOn(0);
     do {
         ccBreathThread(1);
-        if (Opening->frameNow == 60 && OpenFlg) {
+        if (Opening->frameNow >= 60 && OpenFlg) {
             ccSeOn(1);
             OpenFlg = 0;
         }
@@ -542,7 +542,7 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     }
 
     SetLayer(mask, kanjilayer);
-    mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
     mask->SetTexPos(0, 0, 1);
     mask->SetSize(12, 9);
 }

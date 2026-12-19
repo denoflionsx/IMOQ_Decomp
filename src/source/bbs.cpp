@@ -117,7 +117,7 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     int i;
     Release();
 
-    lpStrm = ccStream::GetCCSAdrs("xdttopen0");
+    lpStrm = ccStream::GetCCSAdrs("xdttopen0" LANGUAGE_SUFFIX);
 
     m_lpToppage = tc;
 
@@ -133,7 +133,7 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
 
     m_maskBbs = new ccMask(0x60, 0);
     m_maskBbs->SetDrawLayer(m_lpLayer);
-    m_maskBbs->SetTex("xdttopen0", "TEX_xdtbbsp1", 1);
+    m_maskBbs->SetTex("xdttopen0" LANGUAGE_SUFFIX, "TEX_xdtbbsp1", 1);
 
     for (i = 0; i < 18; i++) {
         m_ThreadPage.m_kanjiTbl[i] = new ccKanji;
@@ -170,7 +170,7 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     InitWritingMsgPage();
 
     m_scrollMark.m_setMask = m_maskBbs;
-    m_scrollMark.m_blinkInterval = 30;
+    m_scrollMark.m_blinkInterval = 20;
     m_scrollMark.m_count = 0;
 
     m_exit = 0;
@@ -368,6 +368,8 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     int bDrawEnd;
     int dateX;
     int dateY;
+    int dateW;
+    int right;
     int rmax;
     ccKanji* kanjiTmp;
     int maxline;
@@ -403,12 +405,25 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     }
 
     if (!start) {
-        dateX = strlen(pmsg->m_msgList->title) * 8 + 54;
+        dateX = ccKanjiStrWidth(pmsg->m_msgList->title, 1) + 54;
         dateY = 216;
+        dateW = 64;
+
+        // Keep the date inside the window
+        if (dateX > 463) {
+            dateX = 999;
+        }
+        else {
+            right = dateX + 64;
+            if (right > 463) {
+                right = 463;
+                dateW = right - dateX;
+            }
+        }
 
         m_maskBbs->SetTexPos(32, pmsg->m_msgList->dateindex << 4, 1);
-        m_maskBbs->SetTexelSize(64, 16);
-        m_maskBbs->SetDrawSize(64.0f, 16.0f);
+        m_maskBbs->SetTexelSize(dateW, 16);
+        m_maskBbs->SetDrawSize(dateW, 16.0f);
         m_maskBbs->SetDrawPos(dateX, dateY);
         m_maskBbs->MakePacket(0, 1);
     }
@@ -621,10 +636,12 @@ void ccThBBSCtrl::DrawMessagePage()
     int ty;
     int vlx;
     int vly;
-    int mx;
     int my;
     int dateX;
     int dateY;
+    int dateW;
+    int dateH;
+    int right;
     ccBBSThreadObj* pth;
     ccBBSMsgObj* pmsg;
     int sbPos;
@@ -755,12 +772,23 @@ void ccThBBSCtrl::DrawMessagePage()
         m_maskBbs->SetDrawPos(96.0f, dateY);
         m_maskBbs->MakePacket(0, 1);
 
-        dateX = strlen(pmsg->m_msgList->title) * 8 + 126;
+        dateX = ccKanjiStrWidth(pmsg->m_msgList->title, 0) + 126;
+        dateW = 64;
+        dateH = 16;
+        if (dateX > 463) {
+            dateX = 999;
+        }
+        else {
+            right = dateX + 64;
+            if (right > 463) {
+                right = 463;
+                dateW = right - dateX;
+            }
+        }
 
         m_maskBbs->SetTexPos(32, pmsg->m_msgList->dateindex << 4, 1);
-        m_maskBbs->SetTexelSize(64, 16);
-        mx = 64.0f;
-        m_maskBbs->SetDrawSize(mx, 16.0f);
+        m_maskBbs->SetTexelSize(dateW, dateH);
+        m_maskBbs->SetDrawSize(dateW, dateH);
         m_maskBbs->SetDrawPos(dateX, dateY);
         m_maskBbs->MakePacket(0, 1);
     }
@@ -848,6 +876,9 @@ void ccThBBSCtrl::ShowMessage()
     int lastLine;
     int msgLine;
     int my;
+    int dateX;
+    int dateW;
+    int right;
     ccKanji* kanjiTmp;
     pth = m_ThreadTbl[m_ThreadPage.index];
 
@@ -883,11 +914,24 @@ void ccThBBSCtrl::ShowMessage()
     }
 
     if (!m_MsgPage.msgStart) {
-        m_maskBbs->SetTexPos(32, pmsg->m_msgList->dateindex << 4, 1);
-        m_maskBbs->SetTexelSize(64, 16);
-        m_maskBbs->SetDrawSize(64.0f, 16.0f);
+        dateX = ccKanjiStrWidth(pmsg->m_msgList->title, 0) + 54;
+        dateW = 64;
+        if (dateX > 463) {
+            dateX = 999;
+        }
+        else {
+            right = dateX + 64;
+            if (right > 463) {
+                right = 463;
+                dateW = right - dateX;
+            }
+        }
 
-        m_maskBbs->SetDrawPos(strlen(pmsg->m_msgList->title) * 8 + 54, 216.0f);
+        m_maskBbs->SetTexPos(32, pmsg->m_msgList->dateindex << 4, 1);
+        m_maskBbs->SetTexelSize(dateW, 16);
+        m_maskBbs->SetDrawSize(dateW, 16.0f);
+
+        m_maskBbs->SetDrawPos(dateX, 216.0f);
 
         m_maskBbs->MakePacket(0, 1);
     }
@@ -1036,9 +1080,9 @@ void ccBBSMsgObj::Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, in
         m_MaxMsgTbl = 10;
     }
 
-    buffsize = strlen(m_msgList->transname) + strlen("Author: ") + 1;
+    buffsize = strlen(m_msgList->transname) + strlen(LOCALIZED("Author: ", "Auteur : ", "Autor: ", "Autore: ", "Autor: ")) + 1;
     m_lpTransName = new char[buffsize];
-    strcpy(m_lpTransName, "Author: ");
+    strcpy(m_lpTransName, LOCALIZED("Author: ", "Auteur : ", "Autor: ", "Autore: ", "Autor: "));
     strcat(m_lpTransName, m_msgList->transname);
 
     for (i = 0; i < 128; i++) {
@@ -1072,8 +1116,8 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
         memset(m_timeRankTime[rank], 0, 61);
         memset(m_timeRankName[rank], 0, 61);
 
-        strcpy(m_timeRankTime[rank], "Time:   ");
-        strcpy(m_timeRankName[rank], "Player: ");
+        strcpy(m_timeRankTime[rank], LOCALIZED("Time:   ", "Temps : ", "Zeit: ", "Tempo: ", "Tiempo: "));
+        strcpy(m_timeRankName[rank], LOCALIZED("Player: ", "Joueur : ", "Spieler: ", "Giocatore: ", "Jugador: "));
 
         strcat(m_timeRankTime[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][1]);
         strcat(m_timeRankName[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][0]);
@@ -1136,6 +1180,11 @@ char* ccBBSMsgObj::GetLineText(int line)
         if (*tmp == 0) {
             i++;
             start = ++tmp;
+        }
+        else if (*tmp == '\\' && tmp[1] == '0') {
+            i++;
+            start = tmp + 2;
+            tmp += 2;
         }
         else {
             tmp++;

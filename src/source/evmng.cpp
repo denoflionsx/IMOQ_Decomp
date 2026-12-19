@@ -2061,11 +2061,6 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 }
 
 // FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 #pragma inline_depth(1)
 int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 {
@@ -3214,7 +3209,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.cpCtrl = 3;
-                cam.cpRate = DEG2RAD(eos->rate);
+                cam.cpRate = DEG2RAD(1.0f * eos->rate);
                 cam.rotTarget[0] = eos->rot[0];
                 cam.rotTarget[1] = eos->rot[1];
                 cam.distTarget = 10.0f * eos->dist;
@@ -4849,9 +4844,21 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     char str0[64];
 
                     strcpy(str0, "#Y");
+#if LANGUAGE == LANGUAGE_SPANISH
+                    char* str1 = (char*)"Ahora tienes ";
+#else
                     char* str1 = ccKanjiStrSeparate(getItemMenuStr, 0);
+#endif
+#if LANGUAGE == LANGUAGE_ENGLISH
                     strcat(str0, saveData->GetSpcParam(eos->code)->base.name);
                     strcat(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
+#else
+                    strcat(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
+                    strcat(str0, saveData->GetSpcParam(eos->code)->base.name);
+#endif
+#if LANGUAGE == LANGUAGE_SPANISH
+                    strcat(str0, "!");
+#endif
                     DispInfo(str1, str0, 0);
                 }
 
@@ -5212,16 +5219,32 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 switch (eos->num) {
                 case 0:
-                    ccLoadOverlay(1, "cdrom0:\\DATA\\DEMO.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\DEMO.PRG"));
                     break;
                 case 1:
-                    ccLoadOverlay(1, "cdrom0:\\DATA\\DESKTOP.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\DESKTOP.PRG"));
                     break;
                 case 2:
-                    ccLoadOverlay(1, "cdrom0:\\DATA\\TOPPAGE.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\TOPPAGE.PRG"));
                     break;
                 case 3:
-                    ccLoadOverlay(1, "cdrom0:\\DATA\\GCMN.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\GCMN.PRG"));
                     break;
                 }
             }
@@ -5816,6 +5839,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x93: {
             if (lv > 1) {
+                volumeClearFlag = 1;
                 SetPauseFlag(1, game);
                 SetDtForbid(dtMenu, 1);
                 ccSleepAllThread();
@@ -7310,7 +7334,7 @@ void ccStartThEvent()
     ccClearGtHack();
 
     for (grp = 0; grp < 450; grp++) {
-        if (saveData->eventFlag[grp] & 0x8000000000000000L) {
+        if (saveData->eventFlag[grp] & ((slong)1 << 63)) {
             saveData->eventFlag[grp] |= 0x4000000000000000L;
         }
     }
@@ -7350,6 +7374,8 @@ void ccStartEvent(int vol, int sf)
 {
     int i;
     int grp;
+
+    bootCheckEndFlag = 0;
 
     // Counts on from the clears already recorded
     for (i = SaveOf()->clearFlag + 1; i < vol; i++) {
@@ -7425,6 +7451,38 @@ void ccStartEventConvert()
     saveData->eventFlag[grp] |= 0x4000000000000000L;
 }
 
+static slong strMsgNum;
+static slong strMsgCnt;
+
+// Subtitle cues that the 25 fps streams 16 and 30 miss
+static slong StreamMsgTiming(slong msg)
+{
+    strMsgCnt++;
+    if (msg == -1) {
+        if (strMsgNum == 16 && strMsgCnt == 682) {
+            msg = 5;
+        }
+        else if (strMsgNum == 16 && strMsgCnt == 711) {
+            msg = -2;
+        }
+    }
+    if (strMsgNum == 16 && strMsgCnt == 739) {
+        msg = -1;
+    }
+    if (strMsgNum == 30) {
+        if (strMsgCnt == 680) {
+            msg = -1;
+        }
+        else if (strMsgCnt == 682) {
+            msg = 4;
+        }
+        else if (strMsgCnt == 731) {
+            msg = -2;
+        }
+    }
+    return msg;
+}
+
 void ccEventStream(int num, int mf)
 {
     unsigned int bgcol;
@@ -7449,12 +7507,7 @@ void ccEventStream(int num, int mf)
 
     sm = 0;
     if (mf) {
-        if (saveData->parodyFlag) {
-            sm = evStrMsgTblp[num];
-        }
-        else {
-            sm = evStrMsgTbl[num];
-        }
+        sm = evStrMsgTbl[num];
     }
 
     if (sm) {
@@ -7464,6 +7517,9 @@ void ccEventStream(int num, int mf)
         ccMsg = new ccMessage;
         ccMsg->layer = msgLayer;
     }
+
+    strMsgNum = num;
+    strMsgCnt = 0;
 
     for (;;) {
         if (tsmStrm->param[0] == -1) {
@@ -7475,6 +7531,7 @@ void ccEventStream(int num, int mf)
 
         if (sm) {
             int msg = ccGetStreamDemoMsg();
+            msg = StreamMsgTiming(msg);
             if (msg == -1) {
                 ccMsg->Close();
             }
@@ -7483,6 +7540,9 @@ void ccEventStream(int num, int mf)
 
                 if (saveData->strWinMode || (smn->emode & 0x800)) {
                     m.emode = 512;
+                    if (smn->emode & 0x2000) {
+                        m.emode |= 0x2000;
+                    }
                     m.str[0] = 0;
                     m.str[1] = ccKanjiStrSeparate(smn->str, 0);
                     m.str[2] = ccKanjiStrSeparate(smn->str, 1);
@@ -7634,7 +7694,7 @@ static void eventSub(int grp)
     if (saveData->eventFlag[grp] & 0x4000000000000000L) {
         return;
     }
-    if (saveData->eventFlag[grp] & 0x8000000000000000L) {
+    if (saveData->eventFlag[grp] & ((slong)1 << 63)) {
         return;
     }
     tbl = eventTbl[grp / 50];
@@ -7681,7 +7741,7 @@ void ccEventFlagSet(int grp)
     if (saveData->eventFlag[grp] & 0x4000000000000000L) {
         return;
     }
-    if (saveData->eventFlag[grp] & 0x8000000000000000L) {
+    if (saveData->eventFlag[grp] & ((slong)1 << 63)) {
         return;
     }
     tbl = eventTbl[grp / 50];

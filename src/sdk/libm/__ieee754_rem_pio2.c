@@ -24,9 +24,9 @@ static const int npio2_hw[] = {
     0x4032D97C, 0x40346B9C, 0x4035FDBB, 0x40378FDB, 0x403921FB, 0x403AB41B, 0x403C463A, 0x403DD85A, 0x403F6A7A, 0x40407E4C, 0x4041475C,
     0x4042106C, 0x4042D97C, 0x4043A28C, 0x40446B9C, 0x404534AC, 0x4045FDBB, 0x4046C6CB, 0x40478FDB, 0x404858EB, 0x404921FB,
 };
-static const double zero = 0x0.0p+0, half = 0x1.0000000000000p-1, two24 = 0x1.0000000000000p+24, invpio2 = 0x1.45f306dc9c883p-1, pio2_1 = 0x1.921fb54400000p+0,
-                    pio2_1t = 0x1.0b4611a626331p-34, pio2_2 = 0x1.0b4611a600000p-34, pio2_2t = 0x1.3198a2e037073p-69, pio2_3 = 0x1.3198a2e000000p-69,
-                    pio2_3t = 0x1.b839a252049c1p-104;
+static const double zero = 0.0, half = 0.5, two24 = 1.67772160000000000000e+07, invpio2 = 6.36619772367581382433e-01, pio2_1 = 1.57079632673412561417e+00,
+                    pio2_1t = 6.07710050650619224932e-11, pio2_2 = 6.07710050630396597660e-11, pio2_2t = 2.02226624879595063154e-21, pio2_3 = 2.02226624871116645580e-21,
+                    pio2_3t = 8.47842766036889956997e-32;
 int __ieee754_rem_pio2(double x, double* y)
 {
     double z, w, t, r, fn;

@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\menuwin.cpp"
+#include "string.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
 #include "source/menuwin.h"
@@ -256,35 +257,55 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
         SetPos(x, y);
         SetType(1);
         break;
-    case 5:
+    case 5: {
+        int sx = dx;
+        int sy = dy;
+
+        SetPos(x, -2.0f + (y + sv));
+        SetTexPos(176, 92, 4);
+        SetTexelSize(14, 8);
+
+        SetScale(su, sv - 1L);
+        MakePacket(4, 1);
+
+        SetScale(su * (spointer)str, sv - 1L);
+        MakePacket(5, 1);
+
+        SetScale(su, sv - 1L);
+        MakePacket(6, 1);
+
+        SetPos(sx, sy);
+        SetTexelSize(14, 16);
+        SetTexPos(176, 84, 4);
 
         SetTexelSize(14, 16);
         SetTexPos(176, 84, 4);
 
-        SetScale(su, sv);
+        SetScale(su, sv - 2L);
         MakePacket(1, 1);
 
-        SetScale(su * (spointer)str, sv);
+        SetScale(su * (spointer)str, sv - 2L);
         MakePacket(2, 1);
 
-        SetScale(su, sv);
+        SetScale(su, sv - 2L);
         MakePacket(3, 1);
 
-        SetPos(x, dy + sv);
+        SetPos(x, 3.0f + (dy + sv));
 
-        SetScale(su, sv);
+        SetScale(su, sv - 2L);
         MakePacket(4, 1);
 
-        SetScale(su * (spointer)str, sv);
+        SetScale(su * (spointer)str, sv - 2L);
         MakePacket(5, 1);
 
-        SetScale(su, sv);
+        SetScale(su, sv - 2L);
         MakePacket(6, 1);
 
-        SetPos(x, dy + sv);
+        SetPos(x, 3.0f + (dy + sv));
 
         SetType(1);
         break;
+    }
     case 6:
         for (;;) {
             code = *str++;
@@ -470,7 +491,7 @@ void ccMenuWindow::DispSquareName(spointer w, int h)
     dy += 20.0f;
     if (h > 0) {
         char mc[] = { 8, 1, w, 9, -1 };
-        DrawFrameSides(this, h + 1, mc);
+        DispLine(3, h + 1, mc);
     }
 
     {
@@ -610,6 +631,103 @@ void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
 
     {
         // Stretch tile 7 between the two lower corners.
+        char bc[] = { 4, 7, w, 5, -1 };
+        DispLine(2, 0, bc);
+    }
+}
+
+// All m tabs are sn cells wide; tab n is selected
+void ccMenuWindow::DispSquareTagW(int w, int h, int n, int m, int sn)
+{
+    SetType(1);
+    char uc1[32];
+    char uc2[32];
+    int id1, id2, id3;
+    int i;
+
+    uc1[0] = 0;
+    uc1[1] = 1;
+    id1 = 2;
+    uc2[0] = 2;
+    id2 = 1;
+    id3 = 1;
+
+    for (i = 0; i < m; i++) {
+        if (i == n) {
+            uc1[id1] = 0x64;
+            id1++;
+            uc2[id2] = 0x6F;
+            id2++;
+            id3++;
+            if (sn > 1) {
+                uc1[id1] = 0x66;
+                id1++;
+                uc1[id1] = sn - 1;
+                id1++;
+                uc2[id2] = 0x70;
+                id2++;
+                uc2[id2] = sn - 1;
+                id2++;
+                id3 += sn - 1;
+            }
+            uc1[id1] = 0x68;
+            id1++;
+            uc2[id2] = 0x71;
+            id2++;
+            id3++;
+        }
+        else {
+            uc1[id1] = 0x64;
+            id1++;
+            uc2[id2] = 6;
+            id2++;
+            uc2[id2] = 1;
+            id2++;
+            id3++;
+            if (sn > 1) {
+                uc1[id1] = 0x66;
+                id1++;
+                uc1[id1] = sn - 1;
+                id1++;
+                uc2[id2] = 6;
+                id2++;
+                uc2[id2] = sn - 1;
+                id2++;
+                id3 += sn - 1;
+            }
+            uc1[id1] = 0x68;
+            id1++;
+            uc2[id2] = 6;
+            id2++;
+            uc2[id2] = 1;
+            id2++;
+            id3++;
+        }
+    }
+
+    uc1[id1] = -1;
+    uc2[id2] = 6;
+    id2++;
+    uc2[id2] = w + 1 - id3;
+    id2++;
+    uc2[id2] = 3;
+    id2++;
+    uc2[id2] = -1;
+
+    dy -= 20.0f;
+
+    DispLine(6, 0, uc1);
+
+    DispLine(6, 0, uc2);
+
+    SetDrawSize(14.0f, 16.0f);
+
+    if (h > 0) {
+        char mc[] = { 8, 1, w, 9, -1 };
+        DispLine(3, h, mc);
+    }
+
+    {
         char bc[] = { 4, 7, w, 5, -1 };
         DispLine(2, 0, bc);
     }
@@ -824,6 +942,14 @@ void ccMenuWindow::DispButton(int bn)
     x = dx;
     y = dy;
 
+    // The PAL release swaps the circle and cross icons
+    if (bn == 1) {
+        bn = 0;
+    }
+    else if (bn == 0) {
+        bn = 1;
+    }
+
     switch (bn) {
     case 4:
         SetPos(x, y);
@@ -953,7 +1079,9 @@ void ccMenuWindow::DispButton(int bn)
     SetCenter(0.0f, 0.0f);
 }
 
-void ccMenuWindow::DispTarget(int sn, int df)
+static float targetWidthOfs = -12.0f;
+
+void ccMenuWindow::DispTarget(float sw, int df)
 {
     float mx;
 
@@ -965,12 +1093,12 @@ void ccMenuWindow::DispTarget(int sn, int df)
         MakePacket(0, 1);
         mx = 130.0f;
 
-        if (sn) {
+        if (sw) {
             float ssx;
             SetDrawSize(16.0f, 24.0f);
             MakePacket(3, 1);
 
-            ssx = 8.0f * (sn - 1) - 10.0f;
+            ssx = sw + targetWidthOfs;
 
             if (ssx > 0.0f) {
                 SetDrawSize(ssx, 24.0f);
@@ -1008,9 +1136,9 @@ void ccMenuWindow::DispTarget(int sn, int df)
         SetPos(90.0f + x - 40.0f, y);
         mx = 100.0f;
 
-        if (sn) {
+        if (sw) {
             float ssx;
-            ssx = 8.0f * (sn - 1) - 4.0f;
+            ssx = sw + targetWidthOfs;
             if (ssx > 0.0f) {
                 SetDrawSize(ssx, 24.0f);
                 MakePacket(4, 1);
@@ -1039,19 +1167,19 @@ void ccMenuWindow::DispPageCursol(int f)
     pageCursolAlpha += pageCursolAlphaCnt;
     if (pageCursolAlpha <= 0) {
         if (ccSys->GetFrameRate() == 2) {
-            pageCursolAlphaCnt = 16;
+            pageCursolAlphaCnt = 20;
         }
         else {
-            pageCursolAlphaCnt = 8;
+            pageCursolAlphaCnt = 10;
         }
         pageCursolAlpha = 0;
     }
     else if (pageCursolAlpha >= 128) {
         if (ccSys->GetFrameRate() == 2) {
-            pageCursolAlphaCnt = -8;
+            pageCursolAlphaCnt = -10;
         }
         else {
-            pageCursolAlphaCnt = -4;
+            pageCursolAlphaCnt = -5;
         }
         pageCursolAlpha = 128;
     }
@@ -1079,53 +1207,35 @@ void ccMenuWindow::DispPageCursol(int f)
         x = dx;
         y = dy;
 
+        char* str = LOCALIZED("WAIT", "ATTENDS", "WARTE", "ATTENDI", "ESPERA");
+        slong len = strlen(str);
+        float ofs = -(len / 2) * 9;
+
         SetPos(x, y);
-        SetCenter(-27.0f, -8.0f);
+        SetCenter(ofs, -8.0f);
         SetDrawSize(9.0f, 16.0f);
         sx *= xspd;
         sy *= yspd;
         cx *= xspd;
         cy *= yspd;
         MakePacket(26, 1);
+        ofs += 9.0f;
+
+        while (*str) {
+            SetPos(x, y);
+            SetCenter(ofs, -8.0f);
+            SetDrawSize(9.0f, 16.0f);
+            sx *= xspd;
+            sy *= yspd;
+            cx *= xspd;
+            cy *= yspd;
+            MakePacket(*str - 'A', 1);
+            str++;
+            ofs += 9.0f;
+        }
 
         SetPos(x, y);
-        SetCenter(-18.0f, -8.0f);
-        SetDrawSize(9.0f, 16.0f);
-        sx *= xspd;
-        sy *= yspd;
-        cx *= xspd;
-        cy *= yspd;
-        MakePacket(22, 1);
-
-        SetPos(x, y);
-        SetCenter(-9.0f, -8.0f);
-        SetDrawSize(9.0f, 16.0f);
-        sx *= xspd;
-        sy *= yspd;
-        cx *= xspd;
-        cy *= yspd;
-        MakePacket(0, 1);
-
-        SetPos(x, y);
-        SetCenter(0.0f, -8.0f);
-        SetDrawSize(9.0f, 16.0f);
-        sx *= xspd;
-        sy *= yspd;
-        cx *= xspd;
-        cy *= yspd;
-        MakePacket(8, 1);
-
-        SetPos(x, y);
-        SetCenter(9.0f, -8.0f);
-        SetDrawSize(9.0f, 16.0f);
-        sx *= xspd;
-        sy *= yspd;
-        cx *= xspd;
-        cy *= yspd;
-        MakePacket(19, 1);
-
-        SetPos(x, y);
-        SetCenter(18.0f, -8.0f);
+        SetCenter(ofs, -8.0f);
         SetDrawSize(9.0f, 16.0f);
         sx *= xspd;
         sy *= yspd;
@@ -1141,7 +1251,7 @@ void ccInitMenuWindow(ccLayer* layer)
 {
     menuWin = new ccSprite;
     if (game->status != 1) {
-        menuWin->SetTex("xwindow", "TEX_xwindo00", 1);
+        menuWin->SetTex("xwindow" LANGUAGE_SUFFIX, "TEX_xwindo00", 1);
     }
     else {
         menuWin->SetTex("xwindo10", "TEX_xwindo10", 1);

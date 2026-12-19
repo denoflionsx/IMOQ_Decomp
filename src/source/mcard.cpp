@@ -14,18 +14,18 @@
 #include "string.h"
 
 static const char* mcDirName[4] = {
-    "/BASLUS-20267DOTHACK",
-    "/BASLUS-20562DOTHACK",
-    "/BASLUS-20563DOTHACK",
-    "/BASLUS-20564DOTHACK",
+    "/BESLES-52237DOTHACK",
+    "/BESLES-52467DOTHACK",
+    "/BESLES-52469DOTHACK",
+    "/BESLES-52468DOTHACK",
 };
 
-// ".hack INFECTION" etc. in full-width Shift-JIS
+// ".hack//INFECTION" etc. in full-width Shift-JIS
 static char* mcTitleName[4] = {
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x68\x82\x6D\x82\x65\x82\x64\x82\x62\x82\x73\x82\x68\x82\x6E\x82\x6D",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x6C\x82\x74\x82\x73\x82\x60\x82\x73\x82\x68\x82\x6E\x82\x6D",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x6E\x82\x74\x82\x73\x82\x61\x82\x71\x82\x64\x82\x60\x82\x6A",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x70\x82\x74\x82\x60\x82\x71\x82\x60\x82\x6D\x82\x73\x82\x68\x82\x6D\x82\x64",
+    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x81\x5E\x81\x5E\x82\x68\x82\x6D\x82\x65\x82\x64\x82\x62\x82\x73\x82\x68\x82\x6E\x82\x6D",
+    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x81\x5E\x81\x5E\x82\x6C\x82\x74\x82\x73\x82\x60\x82\x73\x82\x68\x82\x6E\x82\x6D",
+    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x81\x5E\x81\x5E\x82\x6E\x82\x74\x82\x73\x82\x61\x82\x71\x82\x64\x82\x60\x82\x6A",
+    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x81\x5E\x81\x5E\x82\x70\x82\x74\x82\x60\x82\x71\x82\x60\x82\x6D\x82\x73\x82\x68\x82\x6D\x82\x64",
 };
 
 static int iconBinTbl[12][2] = {
@@ -69,6 +69,7 @@ static unsigned char rwbuff[1024];
 sceMcTblGetDir dirTbl[24];
 
 ccMcard* ccMc;
+int mcDataBroken; // the last DataRead found the file corrupt
 
 void ccMcardInit()
 {
@@ -388,22 +389,101 @@ int ccMcard::DataWrite(int portNum, int slot, int fileNum, void* buf, int size)
     return -0x309;
 }
 
+static inline bool McDelete(int portNum, int slot, const char* name)
+{
+    int result = -1;
+
+    if (sceMcDelete(portNum, slot, name) == 0) {
+        while (sceMcSync(1, 0, &result) == 0) {
+            ccBreathThread(1);
+        }
+    }
+    if (result >= 0) {
+        return true;
+    }
+    return false;
+}
+
+static inline bool McRename(int portNum, int slot, const char* name, const char* newName)
+{
+    int result = -1;
+
+    if (sceMcRename(portNum, slot, name, newName) == 0) {
+        while (sceMcSync(1, 0, &result) == 0) {
+            ccBreathThread(1);
+        }
+    }
+    if (result >= 0) {
+        return true;
+    }
+    return false;
+}
+
+#pragma dont_inline on
+static int McFileExist(int portNum, int slot, const char* name)
+{
+    int fd = -1;
+    int result = -1;
+
+    if (sceMcOpen(portNum, slot, name, 1) == 0) {
+        while (sceMcSync(1, 0, &fd) == 0) {
+            ccBreathThread(1);
+        }
+    }
+    if (fd < 0) {
+        return 0;
+    }
+
+    if (sceMcClose(fd) == 0) {
+        while (sceMcSync(1, 0, &result) == 0) {
+            ccBreathThread(1);
+        }
+    }
+    if (result >= 0) {
+        return 1;
+    }
+    return 0;
+}
+#pragma dont_inline reset
+
+// The system file is written as "tempsys" and takes the old one's place only when it is whole;
+// the old one stays as "oldsys" until then
 int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
 {
     int ret;
     int fd;
     int result;
     int errCode;
-    char openFile[64];
+    char tempFile[64];
+    char sysFile[64];
+    char oldFile[64];
     errCode = 0;
 
-    strcpy(openFile, mcDirName[volumeNum - 1]);
-    strcat(openFile, mcDirName[volumeNum - 1]);
+    strcpy(tempFile, mcDirName[volumeNum - 1]);
+    strcat(tempFile, "/tempsys");
+    strcpy(sysFile, mcDirName[volumeNum - 1]);
+    strcat(sysFile, mcDirName[volumeNum - 1]);
+    strcpy(oldFile, mcDirName[volumeNum - 1]);
+    strcat(oldFile, "/oldsys");
 
-    ret = sceMcOpen(portNum, slot, openFile, 0x203);
+    ret = sceMcOpen(portNum, slot, tempFile, 0x203);
     if (ret == 0) {
         while (sceMcSync(1, 0, &fd) == 0) {
             ccBreathThread(1);
+        }
+        if (fd < -10) {
+            ret = sceMcDelete(portNum, slot, tempFile);
+            if (ret == 0) {
+                while (sceMcSync(1, 0, &result) == 0) {
+                    ccBreathThread(1);
+                }
+            }
+            ret = sceMcOpen(portNum, slot, tempFile, 0x203);
+            if (ret == 0) {
+                while (sceMcSync(1, 0, &fd) == 0) {
+                    ccBreathThread(1);
+                }
+            }
         }
         if (fd >= 0) {
             sceMcWrite(fd, buf, size);
@@ -447,6 +527,20 @@ int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
         errCode = -1;
     }
 
+    if (errCode == 0) {
+        McDelete(portNum, slot, oldFile);
+        McRename(portNum, slot, sysFile, "oldsys");
+        McDelete(portNum, slot, sysFile);
+
+        char newName[64];
+        strcpy(newName, mcDirName[volumeNum - 1] + 1);
+        McRename(portNum, slot, tempFile, newName);
+        McDelete(portNum, slot, oldFile);
+    }
+    else {
+        McDelete(portNum, slot, tempFile);
+    }
+
     if (errCode == -1) {
         return 6;
     }
@@ -461,6 +555,7 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
     int errCode;
     char openFile[64];
     errCode = 0;
+    mcDataBroken = 0;
 
     if (fileNum > 12) {
         return -1;
@@ -482,6 +577,9 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
                 ccBreathThread(1);
             }
             if (result < 0) {
+                if (result == -12) {
+                    mcDataBroken = 1;
+                }
                 errorCheck(0, result);
                 errCode = -1;
             }
@@ -503,6 +601,9 @@ int ccMcard::DataRead(int portNum, int slot, int fileNum, void* buf, int size, i
             }
         }
         else {
+            if (fd == -12) {
+                mcDataBroken = 1;
+            }
             errorCheck(3, fd);
             errCode = -1;
         }
@@ -528,13 +629,32 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
     int fd;
     int result;
     int errCode;
-    char openFile[64];
+    char sysFile[64];
+    char tempFile[64];
+    char oldFile[64];
     errCode = 0;
 
-    strcpy(openFile, mcDirName[vol - 1]);
-    strcat(openFile, mcDirName[vol - 1]);
+    strcpy(sysFile, mcDirName[vol - 1]);
+    strcat(sysFile, mcDirName[vol - 1]);
+    strcpy(tempFile, mcDirName[vol - 1]);
+    strcat(tempFile, "/tempsys");
+    strcpy(oldFile, mcDirName[vol - 1]);
+    strcat(oldFile, "/oldsys");
 
-    ret = sceMcOpen(portNum, slot, openFile, 1);
+    // A save was cut short: bring the newest whole file back
+    unsigned char exist = McFileExist(portNum, slot, sysFile);
+    if (!exist) {
+        char newName[64];
+        strcpy(newName, mcDirName[vol - 1] + 1);
+        if (McFileExist(portNum, slot, tempFile)) {
+            McRename(portNum, slot, tempFile, newName);
+        }
+        else if (McFileExist(portNum, slot, oldFile)) {
+            McRename(portNum, slot, oldFile, newName);
+        }
+    }
+
+    ret = sceMcOpen(portNum, slot, sysFile, 1);
     if (ret == 0) {
         while (sceMcSync(1, 0, &fd) == 0) {
             ccBreathThread(1);
@@ -576,30 +696,43 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
         errCode = -1;
     }
 
+    if (errCode == 0) {
+        McDelete(portNum, slot, tempFile);
+        McDelete(portNum, slot, oldFile);
+    }
+
     if (errCode == -1) {
         return 5;
     }
     return -0x309;
 }
 
-static inline int McGetDirSync(int portNum, int slot, const char* name, unsigned int mode, int maxent, sceMcTblGetDir* table)
+// Is there a formatted card without any room?
+int ccMcard::CheckFull(int portNum, int slot)
 {
-    int r;
+    MC_INFO* info;
 
-    for (;;) {
-        if (sceMcGetDir(portNum, slot, name, mode, maxent, table) == 0) {
-            while (sceMcSync(1, 0, &r) == 0) {
-                ccBreathThread(1);
-            }
-            break;
-        }
+    if (getInfo(portNum, slot) < -10) {
+        return 0;
+    }
+    info = &port[portNum];
 
-        while (sceMcSync(1, 0, &r) == 0) {
-            ccBreathThread(1);
-        }
+    switch (info->type) {
+    case 0:
+        return 0;
+    default:
+        return 0;
+    case 2:
+        break;
+    }
+    switch (info->format) {
+    case 0:
+        return 0;
+    case 1:
+        break;
     }
 
-    return r;
+    return info->free == 0;
 }
 
 int ccMcard::CheckPort(int portNum, int slot)
@@ -609,12 +742,18 @@ int ccMcard::CheckPort(int portNum, int slot)
     int i;
     char* entryName;
     int result;
+    int dirResult;
     char openname[128];
+    ccSaveDataInfo sysInfo[12];
     int ret;
     int total;
     int totalA;
     int totalB;
     int totalC;
+    int retry;
+
+    retry = 0;
+start:
     result = getInfo(portNum, slot);
 
     if (result < -10) {
@@ -638,16 +777,27 @@ int ccMcard::CheckPort(int portNum, int slot)
         break;
     }
 
-    dirNum = McGetDirSync(portNum, slot, "/BASLUS-?????DOTHACK", 0, 8, dirTbl);
+    for (;;) {
+        ret = sceMcGetDir(portNum, slot, mcDirName[volumeNum - 1], 0, 8, dirTbl);
+        if (ret == 0) {
+            while (sceMcSync(1, 0, &dirResult) == 0) {
+                ccBreathThread(1);
+            }
+            break;
+        }
+
+        while (sceMcSync(1, 0, &dirResult) == 0) {
+            ccBreathThread(1);
+        }
+    }
+    dirNum = dirResult;
 
     if (dirNum > 0) {
         entryName = (char*)mcDirName[volumeNum - 1];
 
         for (i = 0; i < dirNum; i++) {
             sceMcTblGetDir* d = &dirTbl[i];
-            char* p = entryName + 1;
-            // FAKEMATCH: keeps MWCC from scheduling a0 (d->EntryName) ahead of a1 (entryName + 1)
-            if (strcmp((char*)d->EntryName, p ? p : p) == 0) {
+            if (strcmp((char*)d->EntryName, entryName + 1) == 0) {
                 totalA = 0;
 
                 strcpy(openname, mcDirName[volumeNum - 1]);
@@ -694,7 +844,13 @@ int ccMcard::CheckPort(int portNum, int slot)
                         }
 
                         if (info->free < 0x2AA - total) {
-                            return 3;
+                            // An interrupted save may have left a file behind; ReadSys clears it away
+                            if (retry == 0) {
+                                ReadSys(portNum, slot, sysInfo, sizeof(sysInfo), volumeNum);
+                                retry = 1;
+                                goto start;
+                            }
+                            return -1;
                         }
                         return -1;
                     }

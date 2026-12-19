@@ -1,10 +1,10 @@
-# .hack//Outbreak
+# .hack//Outbreak (PAL)
 
-Matching decompilation of the US PlayStation 2 release (`SLUS_205.63`). Builds the main program image and all four overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) and verifies all five outputs against `config/rom.sha1`.
+Matching decompilation of the European PlayStation 2 release (SLES_524.69), English programs (`HACK.03E` and the overlays in `PRG_PR`). Files listed under `[source]` in `config/layout.toml` are built from source; the rest are cut from the retail programs by `config/split.tsv`. Each build makes the main program image and all four overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) and verifies all five outputs against `config/rom.sha1`.
 
 ## Build
 
-Use x86-64 Linux or a WSL2 Linux filesystem, Python 3.11+, and your US disc.
+Use x86-64 Linux or a WSL2 Linux filesystem, Python 3.11+, and your European disc.
 
 ```sh
 sudo apt install git python3-venv p7zip-full libc6-i386
@@ -14,12 +14,14 @@ python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 python tools/setup.py
-7z e '/path/to/Outbreak.iso' -oiso SLUS_205.63 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
+7z e '/path/to/Outbreak.iso' -oiso HACK.03E PRG_PR/GCMN.PRG PRG_PR/DEMO.PRG PRG_PR/DESKTOP.PRG PRG_PR/TOPPAGE.PRG
 python configure.py
 ninja
 ```
 
-`python configure.py` checks `config/iso.sha1`, extracts font assets from `iso/SLUS_205.63`, and writes `build.ninja` (pass `--clean` for a fresh build).
+## Configuration
+
+`python configure.py` checks `config/iso.sha1`, extracts font assets from `iso/HACK.03E`, and writes `build.ninja` (pass `--clean` for a fresh build).
 
 ## Toolchain Notes
 

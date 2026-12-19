@@ -209,7 +209,7 @@ ccBoss01::ccBoss01()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x11");
+    ccsc = ccStream::GetCCSAdrs("x11" LANGUAGE_SUFFIX);
 
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
 
@@ -1312,7 +1312,7 @@ void ccBoss01::OnMagicAtk()
             ClearVector(d);
             d[0] = 1.5707964f;
             d[3] = 1.0f;
-            v = 10.0f;
+            v = 1.2f * 10.0f;
             genR = 200.0f;
             outR = 200.0f;
             num = 8;

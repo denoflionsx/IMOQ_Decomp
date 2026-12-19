@@ -443,6 +443,7 @@ unsigned char ccMerchan::main()
     }
 
     if (l < 4600.0f && camFlag) {
+        anm->frameSpd = 307;
         anm->AnimateForward();
         anm->SetMatrix_PosRotZYX(pos, dirc);
 

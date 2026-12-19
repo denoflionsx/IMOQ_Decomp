@@ -140,10 +140,74 @@ static sceVu0FVECTOR playerPos[4] = {
     { 1008.81f, -2881.62f, 0.0f, 1.0f },
 };
 static char* pgChatTbl[16] = {
-    "I wanna eat some Grunt Mints oink!", "I wanna eat Twilight Onions oink!", "I wanna eat Snakey Cactus oink!",   "I wanna eat Oh No Melon oink!",
-    "I wanna eat Cordyceps oink!",        "I wanna eat White Cherries oink!",  "I wanna eat Root Vegetables oink!", "I wanna eat La Pumpkins oink!",
-    "I wanna eat Mushrooms oink!",        "I wanna eat Mandragoras oink!",     "I wanna eat Piney Apples oink!",    "I wanna eat Immature Eggs oink!",
-    "I wanna eat Bear Cat Eggs oink!",    "I wanna eat Invisible Eggs oink!",  "I wanna eat Bloody Eggs oink!",     "I wanna eat Golden Eggs oink!",
+    LOCALIZED("I wanna eat some Grunt Mints oink!",
+              "Je veux manger des Dragées grunt.",
+              "Ich will ein paar Gruntbonbons,",
+              "Voglio delle mentine per Grunty.",
+              "¡Quiero comer mentolados, oink!"), LOCALIZED("I wanna eat Twilight Onions oink!",
+                                                    "Je veux manger des Oignons déclin.",
+                                                    "Ich will Nachtzwiebeln, oink!",
+                                                    "Voglio Cipolle del tramonto, oink!",
+                                                    "¡Quiero Cebolla ocaso!"), LOCALIZED("I wanna eat Snakey Cactus oink!",
+                                                                                         "J'veux du cactus perfide, grouik !",
+                                                                                         "Ich will Schlangenkaktus, oink!",
+                                                                                         "Dammi un Cactus serpente, oink!",
+                                                                                         "¡Quiero Cactus Serpenteante, oink!"),   LOCALIZED("I wanna eat Oh No Melon oink!",
+                                                                                                                              "Je veux du melon oh non.",
+                                                                                                                              "Ich will Oh No Melone, oink!",
+                                                                                                                              "Voglio dei Meloni Oh no!, oink!",
+                                                                                                                              "¡Quiero comer Melón Oh No, oink!"),
+    LOCALIZED("I wanna eat Cordyceps oink!",
+              "Je veux des Cordyceps.",
+              "Ich will Cordyceps, oink!",
+              "Voglio Funghi Cordyceps, oink!",
+              "¡Quiero comer Cordyceps, oink!"),        LOCALIZED("I wanna eat White Cherries oink!",
+                                                    "Je veux des Cerises blanches !",
+                                                    "Ich will Weiße Kirschen, oink!",
+                                                    "Voglio Ciliege albine, oink!",
+                                                    "¡Quiero Cerezas Blancas, oink!"),  LOCALIZED("I wanna eat Root Vegetables oink!",
+                                                                                         "Je veux des Légumineuses.",
+                                                                                         "Ich will Wurzelgemüse, oink!",
+                                                                                         "Voglio Radici vegetali, oink!",
+                                                                                         "¡Quiero comer Tubérculos, oink!"), LOCALIZED("I wanna eat La Pumpkins oink!",
+                                                                                                                              "Je veux de La Citrouille.",
+                                                                                                                              "Ich will La Kürbisse, oink!",
+                                                                                                                              "Voglio delle Zucche, oink!",
+                                                                                                                              "¡Quiero comer Calabazas La, oink!"),
+    LOCALIZED("I wanna eat Mushrooms oink!",
+              "Je veux des Champignons, grouik !",
+              "Ich will Pilze, oink!",
+              "Voglio dei Funghi, oink!",
+              "¡Quiero comer champiñones, oink!"),        LOCALIZED("I wanna eat Mandragoras oink!",
+                                                    "Je veux de la Mandragore !",
+                                                    "Ich will Mandragoras, oink!",
+                                                    "Voglio delle Mandragole, oink!",
+                                                    "¡Quiero comer Mandrágoras, oink!"),     LOCALIZED("I wanna eat Piney Apples oink!",
+                                                                                         "Je veux des Pommes de Pin !",
+                                                                                         "Ich will Ananas, oink!",
+                                                                                         "Voglio delle Mele sporche, oink!",
+                                                                                         "¡Quiero comer Piñas de Pino, oink!"),    LOCALIZED("I wanna eat Immature Eggs oink!",
+                                                                                                                              "Je veux des œufs verts.",
+                                                                                                                              "Ich will Junge Eier, oink!",
+                                                                                                                              "Voglio Uova non mature, oink!",
+                                                                                                                              "¡Quiero comer Huevos Inmaduros!"),
+    LOCALIZED("I wanna eat Bear Cat Eggs oink!",
+              "Je veux des œufs ours-chat.",
+              "Ich will Bärkatzeneier, oink!",
+              "Voglio Uova di orso-gatto, oink!",
+              "¡Quiero Huevos de Binturong, oink!"),    LOCALIZED("I wanna eat Invisible Eggs oink!",
+                                                    "Je veux des œufs invisibles.",
+                                                    "Ich will Unsichtbare Eier, oink!",
+                                                    "Voglio Uova invisibili, oink!",
+                                                    "¡Quiero Huevos Invisibles, oink!"),  LOCALIZED("I wanna eat Bloody Eggs oink!",
+                                                                                         "Je veux des œufs sang, grouik !",
+                                                                                         "Ich will Blutige Eier, oink!",
+                                                                                         "Voglio Uova insanguinate, oink!",
+                                                                                         "¡Quiero Huevos Sangrientos, oink!"),     LOCALIZED("I wanna eat Golden Eggs oink!",
+                                                                                                                              "Je veux des œufs or, grouik !",
+                                                                                                                              "Ich will Goldene Eier, oink!",
+                                                                                                                              "Voglio delle Uova d'oro, oink!",
+                                                                                                                              "¡Quiero Huevos Dorados, oink!"),
 };
 
 static ccPGuso* pgPtr;
@@ -158,8 +222,8 @@ static ccFileList chibiFileList[4] = {
 // The guso race's flag, text and cup
 static ccFileList raceFileList[4] = {
     { 15, "xp_flag.ccs" },
-    { 15, "xp_text.ccs" },
-    { 15, "xp_cup.ccs" },
+    { 15, "xp_text" LANGUAGE_SUFFIX ".ccs" },
+    { 15, "xp_cup" LANGUAGE_SUFFIX ".ccs" },
     { -1, 0 },
 };
 
@@ -394,8 +458,6 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
 }
 
 // Adults (0x91-0x99) start idle; chicks wander between markers
-extern "C" const char pgTrallClumpName[] = "CMP_trall";
-
 ccPGuso::ccPGuso(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -828,8 +890,8 @@ void ccPGuso::adultMain()
                 deg1 = RAD2DEG(deg);
                 deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
                 dirc[2] = DEG2RAD(deg0);
-                pos[0] += 12.0f * sinf(deg);
-                pos[1] -= 12.0f * cosf(deg);
+                pos[0] += 1.2f * (12.0f * sinf(deg));
+                pos[1] -= 1.2f * (12.0f * cosf(deg));
                 sceVu0CopyVector(tp, pos);
                 tp[2] += 100.0f;
                 cameraSetView(tp, camID);
@@ -914,12 +976,12 @@ void ccPGuso::move()
                 }
             }
             if (actNum == 3) {
-                pos[0] += 1.5f * sinf(deg);
-                pos[1] -= 1.5f * cosf(deg);
+                pos[0] += 1.2f * (1.5f * sinf(deg));
+                pos[1] -= 1.2f * (1.5f * cosf(deg));
             }
             else {
-                pos[0] += 12.0f * sinf(deg);
-                pos[1] -= 12.0f * cosf(deg);
+                pos[0] += 1.2f * (12.0f * sinf(deg));
+                pos[1] -= 1.2f * (12.0f * cosf(deg));
             }
         }
         else {
@@ -1850,11 +1912,11 @@ void ccPGuso::runAway()
     deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
     dirc[2] = DEG2RAD(deg0);
 
-    pos[0] += 12.0f * sinf(deg);
-    pos[1] -= 12.0f * cosf(deg);
+    pos[0] += 1.2f * (12.0f * sinf(deg));
+    pos[1] -= 1.2f * (12.0f * cosf(deg));
 
     deg3 = DEG2RAD(spdeg);
-    pos[2] += 20.0f * sinf(deg3);
+    pos[2] += 1.2f * (20.0f * sinf(deg3));
     spdeg += 0x40;
     if (spdeg > 0x8000) {
         spdeg = 0x8000;

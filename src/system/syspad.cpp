@@ -325,7 +325,7 @@ void ccPad::SetActuater(int act0, int act1, int time)
     int j;
 
     if (actuaterSw) {
-        time = (time * 3 + 25) / 50;
+        time = (time + 10) / 20;
 
         if (connect == 0x40 && actFlag) {
             num = actCtrlNum;

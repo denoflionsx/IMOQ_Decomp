@@ -38,6 +38,7 @@ static double DroppedDouble(double a, double b)
 #include "system/system.h"
 #include "system/sysframe.h"
 #include "system/sysview.h"
+#include "source/mother.h"
 
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 
@@ -312,6 +313,11 @@ void ccSystem::Ctrl()
     do {
         ccShadowPacket::SetShadowPacketAll();
 
+        if (nowLoadingFlag) {
+            ccDispNowLoading();
+        }
+        ccResetPadLostCount();
+
         if (stillFlag != 1) {
             cpuPcount = *T0_COUNT;
         }
@@ -419,7 +425,7 @@ void ccSystem::Init()
     gsDisplayDx = 0;
     gsDisplayDy = 0;
 
-    SetScreenMode(512, 448, 0);
+    SetScreenMode(512, 512, 0);
 
     SetScreenModeMain();
 
@@ -609,13 +615,13 @@ void ccSystem::SetScreenModeMain()
     SetFreeTop(&frameBuffer, buffer.adrs);
 
     if (changeScreen_h <= 256) {
-        sceGsResetGraph(0, interMode = 0, 2, 1);
+        sceGsResetGraph(0, interMode = 0, 3, 1);
     }
     else if (!hf) {
-        sceGsResetGraph(0, interMode = 1, 2, 0);
+        sceGsResetGraph(0, interMode = 1, 3, 0);
     }
     else {
-        sceGsResetGraph(0, interMode = 1, 2, 1);
+        sceGsResetGraph(0, interMode = 1, 3, 1);
     }
 
     sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw == 0 ? 0 : 3, zbuffType, 1);

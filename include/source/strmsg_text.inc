@@ -1,8 +1,339 @@
 #line 2 "include/source/strmsg_text.inc"
+ccEvMsgData strMsg0090[3] = {
+    { 0, "Orca", "What the...!\0Did you just see that?\0\0" },
+    { 0, "#0", "Yeah. Was that thing chasing\0her?\0\0" },
+    { 0, "Orca", "Yeah, but... something like\0that on this level?\0\0" },
+};
+
+ccEvMsgData strMsg0110[9] = {
+    { 0, "Orca", "Or... was the rumour true?\0\0\0" },
+    { 0, "Girl", "Take this...\0\0\0" },
+    { 0, "Orca", "Huh?\0\0\0" },
+    { 0, "Girl", "Please, take this.\0There's no time!\0Please!\0" },
+    { 0, "Orca", "What's this?\0\0\0" },
+    { 0, "Girl", "A great force...\0\0\0" },
+    { 0, "Girl", "The power it holds can bring forth\0either salvation or destruction\0at the whim of the user.\0" },
+    { 0, "Orca", "You're...\0\0\0" },
+    { 0, "Girl", "It's coming!\0\0\0" },
+};
+
+ccEvMsgData strMsg0120[6] = {
+    { 0, "Orca", "Run! It'll kill you!\0\0\0" },
+    { 0, "Orca", "What the hell...?\0What is this...\0\0" },
+    { 0, "Orca", "There's something wrong...\0Nothing works!\0\0" },
+    { 0, "Orca", "No...\0I...\0It...\0" },
+    { 0, "Orca", "It wasn't supposed to be this way.\0I'm... sorry...\0\0" },
+    { 0, "Orca", "Get out of here!\0\0\0" },
+};
+
+ccEvMsgData strMsg0150[12] = {
+    { 0, "BlackRose", "What? What is it?\0\0\0" },
+    { 0, "BlackRose", "You got something to say?\0\0\0" },
+    { 0, "#0", "No...\0\0\0" },
+    { 0, "BlackRose", "Oh I get it now. You are a newbie,\0aren't you? I might've guessed.\0Well are you or not?\0" },
+    { 0, "BlackRose", "C'mon now, don't be shy, you\0can tell me.\0\0" },
+    { 0, "BlackRose", "Listen, in case you're not aware\0of it, you're being very rude.\0\0" },
+    { 0, "BlackRose", "It's impolite to stare at someone\0like that.\0\0" },
+    { 0, "BlackRose", "You have to understand that it's\0the same as the real world.\0Don't you get it?\0" },
+    { 0, "#0", ".........\0\0\0" },
+    { 0, "BlackRose", "Last chance... What is up with\0you anyway, huh?\0\0" },
+    { 0, "#0", ".........\0\0\0" },
+    { 0, "BlackRose", "Come on! Will you say something\0already!\0\0" },
+};
+
+ccEvMsgData strMsg0240[7] = {
+    { 0, "BlackRose", "What is that thing?\0\0\0" },
+    { 0, "BlackRose", "Stay back!\0\0" },
+    { 0, "BlackRose", "Oh no!\0\0\0" },
+    { 0, "BlackRose", "So that's it? Pretty weak, huh?\0\0\0" },
+    { 0, "BlackRose", "What do you know. You didn't\0even need my help at all, did\0you?\0" },
+    { 0, "BlackRose", "That statue...\0\0\0" },
+    { 0, "BlackRose", "It looks so - so sad.\0\0\0" },
+};
+
+ccEvMsgData strMsg0250[24] = {
+    { 0, "#0", "Skeith, Innis, Magus...\0I can't read anything else.\0The inscription is faded.\0" },
+    { 0, "BlackRose", "By the way, uh...\0\0\0" },
+    { 0, "#0", "Hmm?\0\0\0" },
+    { 0, "BlackRose", "I guess you can tell that I'm\0a newbie, too?\0\0" },
+    { 0, "#0", "Mmm... yeah.\0\0\0" },
+    { 0, "BlackRose", "It must be pretty obvious by\0the way I acted back there.\0\0" },
+    { 0, "BlackRose", "But you still hung out with me.\0You know what? You're nicer\0than I thought.\0" },
+    { 0, "BlackRose", "You see I'm - I'm trying to\0find...\0\0" },
+    { 0, "Balmung", "Hey! What are you doing?!\0\0\0" },
+    { 0, "BlackRose", "What?! What about you, huh?\0\0\0" },
+    { 0, "Balmung", "No time to explain. It's too\0dangerous here.\0\0" },
+    { 0, "BlackRose", "What...?\0\0\0" },
+    { 0, "Balmung", "I'm telling you to get out!\0\0\0" },
+    { 0, "Balmung", "Leave here at once!\0\0\0" },
+    { 0, "Balmung", "This one as well...\0\0\0" },
+    { 0, "BlackRose", "But how? Tell me what's going on\0here! That thing should've been -\0it should've been dead!!\0" },
+    { 0, "BlackRose", "Why is it glowing like that?\0It's so freaky!\0Is this for real?!\0" },
+    { 0, "Balmung", "It's a bug from a computer virus.\0The virus is rewriting the data.\0\0" },
+    { 0, "Balmung", "It has a HP that is - infinite.\0\0\0" },
+    { 0, "BlackRose", "This is the one!\0\0\0" },
+    { 0, "Balmung", "You must escape while I buy some \0time.\0\0" },
+    { 0, "BlackRose", "Because of this thing...\0\0\0" },
+    { 0, "BlackRose", "I'll kill you!\0\0\0" },
+    { 0, "Balmung", "No! You can't kill it!\0Leave it be or you'll be killed!\0\0" },
+};
+
+ccEvMsgData strMsg0300[1] = {
+    { 0, "#0", "!\0\0\0" },
+};
+
+ccEvMsgData strMsg0301[22] = {
+    { 2048, 0, "\0    You now have #YVirus Core M#W.\0\0" },
+    { 0, "#0", "That was like the - like the\0time when Orca...\0\0" },
+    { 0, "BlackRose", "......\0\0\0" },
+    { 0, "Balmung", "That skill... Now I understand.\0\0\0" },
+    { 0, "Balmung", "You are the same as the virus.\0To think that I was saved by\0someone like you!\0" },
+    { 0, "#0", "No! That's not - I don't even\0know what's...\0\0" },
+    { 0, "Balmung", "Do not lie to me!\0\0\0" },
+    { 0, "Balmung", "Recently, many places within \0\"The World\" have been damaged\0by a virus.\0" },
+    { 0, "Balmung", "Those who willfully spread the\0virus and destroy this world for\0their own amusement, they -\0" },
+    { 0, "Balmung", "They shall receive no mercy!\0\0\0" },
+    { 0, "#0", "No! That's not me! I...\0\0\0" },
+    { 0, "Balmung", "I did not expect to find the one\0responsible so soon...\0\0" },
+    { 0, "Balmung", "Draw! Draw your sword. Now!\0\0\0" },
+    { 0, "#0", "I won't! There's no reason to do\0that!\0\0" },
+    { 0, "Balmung", "There is for me.\0\0\0" },
+    { 0, "#0", "No! I don't want to fight!\0I just... I...\0\0" },
+    { 0, "BlackRose", "What is the matter with you!\0\0\0" },
+    { 0, "BlackRose", "That's hardly the way to talk to\0someone who just saved your life!\0\0" },
+    { 0, "Balmung", "Mm! \0Hmm...\0\0" },
+    { 0, "Balmung", "I still do not trust you. I just\0require the time to think this\0through.\0" },
+    { 0, "Balmung", "But if I find out you are\0indeed in with them...\0\0" },
+    { 0, "Balmung", "I will kill you.\0\0\0" },
+};
+
+ccEvMsgData strMsg0305[5] = {
+    { 0, "Helba", "That was rather childish for\0Balmung of the Azure Sky, the\0Descendent of Fianna...\0" },
+    { 0, "Balmung", "I do not speak with hackers!\0\0\0" },
+    { 0, "Helba", "......\0\0\0" },
+    { 0, "Helba", "That boy... He's a friend of\0your partner.\0\0" },
+    { 0, "Balmung", "Orca?\0\0\0" },
+};
+
+ccEvMsgData strMsg0350[19] = {
+    { 0, "Elk", "Hey.\0\0\0" },
+    { 0, "Elk", "I found a great area that's full\0of Aromatic Grass. Wanna go?\0\0" },
+    { 0, "Mia", "Yeah, sure!\0\0\0" },
+    { 0, "Elk", "OK. Let's get ready then.\0\0\0" },
+    { 0, "Elk", "Ah, Mia?\0\0\0" },
+    { 0, "Mia", "Excuse me.\0\0\0" },
+    { 0, "Mia", "You. Yes, you!\0\0\0" },
+    { 0, "Mia", "That's a unique bracelet!\0\0\0" },
+    { 0, "#0", ".........\0\0\0" },
+    { 0, "Mia", "Can I take a look?\0\0\0" },
+    { 0, "#0", "Can you see it?\0\0\0" },
+    { 0, "Mia", "Yes, of course! Do you mean\0to say you can't see this\0nice bracelet?\0" },
+    { 0, "Mia", "Even if you can't see it, as long\0as you know it's there, it's the\0same thing as seeing it right?\0" },
+    { 0, "Elk", "Bracelet? Hey, what are you\0talking about? I can't see any\0bracelet, Mia.\0" },
+    { 0, "Mia", "Well, thanks a lot for letting me\0look at your bracelet.\0\0" },
+    { 0, "Mia", "I have a feeling that we're going\0to meet again.\0\0" },
+    { 0, "Mia", "Somehow...\0\0\0" },
+    { 0, "Mia", "Well, see you around.\0\0\0" },
+    { 0, "Elk", "Wait, Mia! What about the\0Aromatic Grass?\0\0" },
+};
+
+ccEvMsgData strMsg0570[6] = {
+    { 0, "#0", "Aura?\0\0\0" },
+    { 0, "Girl", "I see you received the mail I\0sent to you... yet...\0\0" },
+    { 0, "Girl", "However, it's too late.\0\0\0" },
+    { 0, "#0", "Wait! There's something I have\0to ask you.\0\0" },
+    { 0, "#0", "!?\0\0\0" },
+    { 0, "#0", "Nooooooo!!\0\0\0" },
+};
+
+ccEvMsgData strMsg0580[2] = {
+    { 0, "Helba", "Cubia...\0\0\0" },
+    { 0, "Helba", "The Hidden One...\0\0\0" },
+};
+
+ccEvMsgData strMsg0610[28] = {
+    { 0, "Balmung", "We meet again. Well, it appears\0that you know Orca.\0\0" },
+    { 0, "#0", "Kn - know him? He's the one who\0invited me to come here and play\0this game.\0" },
+    { 0, "Balmung", "Then I must ask. I have not been\0able to contact him since that\0event.\0" },
+    { 0, "Balmung", "What has become of him?\0\0\0" },
+    { 0, "#0", "Do you trust me?\0\0\0" },
+    { 0, "Balmung", "What you say will determine.\0\0\0" },
+    { 2048, 0, "#0 recounted how Orca\0was data drained.\0\0" },
+    { 0, "Balmung", "I see. How much of that is true,\0I do not know.\0\0" },
+    { 0, "Balmung", "But do not dare to forget...\0\0\0" },
+    { 0, "Balmung", "That bracelet's power is the same\0as the one... that placed Orca\0into a coma!\0" },
+    { 0, "#0", "Yeah, I know. I don't have to be\0reminded of it.\0\0" },
+    { 0, "Helba", "You don't have time to get\0depressed.\0\0" },
+    { 0, "#0", "Who are you?\0\0\0" },
+    { 0, "Helba", "A friend, or perhaps a foe?\0\0\0" },
+    { 0, "Helba", "A meddler with a warning.\0\0\0" },
+    { 0, "#0", "You sent that e-mail?\0Helba?\0\0" },
+    { 0, "Helba", "That aside, I must warn you.\0Beware of Lios.\0\0" },
+    { 0, "#0", "Lios?\0\0\0" },
+    { 0, "Helba", "Lios is on the side of the\0System. With that bracelet,\0you'll be treated as a virus.\0" },
+    { 0, "Helba", "Also, you'll need this.\0\0\0" },
+    { 2048, 0, "\0     You now have #YVirus Core O#W.\0\0" },
+    { 0, "Helba", "You're thinking, \"How does she\0know?\" Right?\0\0" },
+    { 0, "Helba", "It's not that hard to imagine.\0Like I said.\0\0" },
+    { 0, "Helba", "Someone is always watching you.\0\0\0" },
+    { 0, "#0", "Hold on. Why are you helping me?\0\0\0" },
+    { 0, "Helba", "Helping you?\0\0\0" },
+    { 0, "Helba", "Who knows. You might be the one\0helping me. Take care - \0\0" },
+    { 0, "Helba", "- Little boy.\0\0\0" },
+};
+
+// Nothing refers to this table, so the link drops it; strMsg0695 below shares its text.
+ccEvMsgData strMsg0695Unused[4] = {
+    { 0, 0, "...and \"Gate Hacking\", which\0allows him to gain entrance into\0Protected Areas.\0" },
+    { 0, 0, "And it was these very same powers\0that put Orca into a coma.\0\0" },
+    { 0, 0, "I want to help Orca.\0\0\0" },
+    { 0, 0, "With the help of the bracelet, he\0and his party succeded in\0destroying Skeith. However...\0" },
+};
+
+ccEvMsgData strMsg0770[10] = {
+    { 0, "#0", "Hey...\0\0\0" },
+    { 0, "BlackRose", "What?!\0\0\0" },
+    { 0, "#0", "Aren't you afraid...?\0\0\0" },
+    { 0, "BlackRose", "Who me? I'm not afraid! No way!\0\0\0" },
+    { 0, "BlackRose", "Well, all right, I am.\0\0\0" },
+    { 0, "BlackRose", "I'm scared enough for the both of\0of us. My controller is soaked\0with sweat.\0" },
+    { 0, "BlackRose", "So, what about you, huh?\0\0\0" },
+    { 0, "#0", "Yeah. To be honest... I'm\0terrified. But I...\0\0" },
+    { 0, "#0", "can't let that... stop me now.\0\0\0" },
+    { 0, "BlackRose", "You're right.\0\0\0" },
+};
+
+ccEvMsgData strMsg0780[30] = {
+    { 0, "#0", "Ah!\0\0\0" },
+    { 0, "BlackRose", "What?! What?!\0\0\0" },
+    { 0, "#0", "......\0\0\0" },
+    { 0, "BlackRose", "Hey, what did I tell you?!\0\0\0" },
+    { 0, "BlackRose", "That is rude! Really, really rude!\0\0\0" },
+    { 0, "#0", "Sorry.\0\0\0" },
+    { 0, "#0", "But that... graphic on the wall,\0it...\0\0" },
+    { 0, "BlackRose", "Where, where?!\0\0\0" },
+    { 0, "#0", "It's my imagination. But it's just\0that... for a moment, it seemed to\0transform.\0" },
+    { 0, "BlackRose", "Don't ever scare me that way again!\0\0\0" },
+    { 0, "#0", ":-)\0\0\0" },
+    { 0, "BlackRose", "It's not funny! Don't you dare :-)\0at me!\0\0" },
+    { 0, "#0", "Excuse me, but didn't something\0like this happen once before?\0\0" },
+    { 0, "BlackRose", "Ah... Yeah. Oh, okay, I confess,\0I'm just a newbie that's trying to\0act big and tough, that's all.\0" },
+    { 0, "BlackRose", "Go on, laugh at me if you want!\0\0\0" },
+    { 0, "#0", ":-)\0\0\0" },
+    { 0, "#0", "I want... to ask you something.\0\0\0" },
+    { 0, "BlackRose", "Now what?! You're pissing me off!!\0\0\0" },
+    { 0, "#0", "The reason I'm here... is because\0I want to help Orca. Why are...\0you here?\0" },
+    { 0, "BlackRose", "Because...\0\0\0" },
+    { 0, "BlackRose", "What, what, what?!\0\0\0" },
+    { 0, "Balmung", "I come here to discover the cause,\0and I find you again. Explain!\0\0" },
+    { 0, "BlackRose", "Explain my ass! You don't know\0anything!\0\0" },
+    { 0, "#0", "I already told him the other day.\0\0\0" },
+    { 0, "BlackRose", "Huh? You did??\0\0\0" },
+    { 0, "BlackRose", "Now that you know, what's the\0problem?! Don't you understand\0what we're doing?!\0" },
+    { 0, "Balmung", "I do understand. But you need to\0face facts.\0\0" },
+    { 0, "Balmung", "With you two involved, things get\0worse. That's how I see it. Am I\0wrong?\0" },
+    { 0, "BlackRose", "Man, I hate him!\0\0\0" },
+    { 0, "#0", "Maybe... maybe he's... just got\0his own reason, one that's\0different from ours.\0" },
+};
+
+ccEvMsgData strMsg0820[69] = {
+    { 0, "BlackRose", "Hey!\0\0\0" },
+    { 0, "BlackRose", "Hey you, I got a suspicious e-mail\0instructing me to come here. You\0get one too?\0" },
+    { 0, "#0", "\"There's a clue to curing... those\0who went into comas...\" That?\0\0" },
+    { 0, "BlackRose", "Yeah. Hold on a sec.\0\0\0" },
+    { 0, "BlackRose", "That's weird... Look, I can't Gate\0Out.\0\0" },
+    { 0, "BlackRose", "What was that sound?!\0\0\0" },
+    { 0, "Lios", "Welcome... I am Lios.\0\0\0" },
+    { 0, "Lios", "The System Administrator of \"The\0World\".\0\0" },
+    { 0, "Lios", "You have ignored our warnings...\0\0\0" },
+    { 0, "Lios", "...and have gone too far.\0\0\0" },
+    { 0, "Lios", "If you two hadn't interfered...\0then the situation would not have\0deteriorated.\0" },
+    { 0, "#0", "You not only did nothing about the\0coma victims, but -\0\0" },
+    { 0, "#0", "- you also tried to cover up that\0fact. What about your actions?\0\0" },
+    { 0, "Lios", "Viruses that were spread by hackers\0caused the series of problems. If you\0want to blame someone, blame them.\0" },
+    { 0, "BlackRose", "Are you saying... that if I blame\0someone, those who are in comas\0will awake and return to normal?!\0" },
+    { 0, "BlackRose", "Then... okay! Sure! I'll accuse\0them all you want! \0\0" },
+    { 0, "BlackRose", "Kazu's still in the hospital!\0\0\0" },
+    { 0, "BlackRose", "Bring him back! Bring him back to\0normal!\0\0" },
+    { 0, "BlackRose", "Bring him back!\0\0\0" },
+    { 0, "Lios", "We are currently investigating the\0relationship between \"The World\"\0and those who fell comatose.\0" },
+    { 0, "Lios", "We are not twiddling our thumbs, I\0assure you. We're working on\0countermeasures.\0" },
+    { 0, "Lios", "But aside from that - to take\0immediate action to prevent the\0situation from worsening - \0" },
+    { 0, "Lios", "it requires that you delete your\0character.\0\0" },
+    { 0, "#0", "Delete it?! Why?!\0\0\0" },
+    { 0, "Lios", "You should know that your\0character violates the software\0usage agreement.\0" },
+    { 0, "Lios", "Installation of an illegal effect.\0You do know what I'm referring to?\0\0" },
+    { 0, "Lios", "I will delete you now.\0\0\0" },
+    { 0, "Helba", "Wait a moment.\0\0\0" },
+    { 0, "Lios", "Helba?!\0\0\0" },
+    { 0, "Helba", "Lios. Do you want to be one of the\0lost ones as well?\0\0" },
+    { 0, "Lios", "What?!\0\0\0" },
+    { 0, "Helba", "I wonder what would happen if the\0boy performed Data Drain. Right\0here and now.\0" },
+    { 0, "#0", "No way, I wouldn't do that!\0\0\0" },
+    { 0, "Helba", "I know. Since you aren't stupid.\0The stupid one is this pig-headed\0man.\0" },
+    { 0, "Helba", "You don't even understand how it\0works. Yet, you'll delete it\0before finding that out?\0" },
+    { 0, "Lios", "......\0\0\0" },
+    { 0, "Helba", "The boy's character data is so\0well protected, the System\0Administrator can't even crack it.\0" },
+    { 0, "Helba", "In spite of the fact that you\0developed a vaccine and disguised\0it as a rare item...\0" },
+    { 0, "Helba", "Deleting those you cannot control\0is something that a pig-head would\0do.\0" },
+    { 0, "#0", "Um... can I say something?\0\0\0" },
+    { 0, "#0", "I... really don't care what\0happens to this character data.\0\0" },
+    { 0, "BlackRose", "Hold on! Wait, what do you mean\0that you don't?!\0\0" },
+    { 0, "#0", "It's true.\0\0\0" },
+    { 0, "#0", "Like I've said before... I simply\0want to help my friend. And that's\0all I want to do.\0" },
+    { 0, "#0", "Helba... System Administrator... I\0need your advice. What should I\0do?\0" },
+    { 0, "Helba", "I'm sorry, little boy... But I\0don't have the answer to your\0question.\0" },
+    { 0, "Helba", "Although...\0\0\0" },
+    { 0, "BlackRose", "Although?\0\0\0" },
+    { 0, "Helba", "If the design of this world was\0based upon writings in the\0\"Epitaph of Twilight\"...\0" },
+    { 0, "Lios", "Forget it!\0\0\0" },
+    { 0, "Helba", "Lios.\0\0\0" },
+    { 0, "Lios", "Yeah, what?\0\0\0" },
+    { 0, "Helba", "The code name given to a System\0Administrator -\0\0" },
+    { 0, "Helba", "Were you remotely aware that it's\0the name of the \"King of Light\"\0that appears in the Epitaph?\0" },
+    { 0, "Lios", "It is...?\0\0\0" },
+    { 0, "Helba", "Silencing is not the only means of\0control. Why don't you observe\0them for a little while longer?\0" },
+    { 0, "Lios", "I won't take orders from you!\0\0\0" },
+    { 0, "Helba", "Orders? No, I'm only offering it\0as... a suggestion.\0\0" },
+    { 0, "Helba", "The net is spread throughout the\0world. If the problems escalate,\0can you accept responsibility?\0" },
+    { 0, "Helba", "It's your decision.\0\0\0" },
+    { 0, "Lios", "The decision is put on hold.\0Later, I'll tell you the outcome.\0\0" },
+    { 0, "Helba", "Later, eh? 'Til then.\0\0\0" },
+    { 0, "#0", "\"Epitaph of Twilight\"...\0\0\0" },
+    { 0, "BlackRose", "We haven't got enough to go on so\0far.\0\0" },
+    { 0, "BlackRose", "Um... about the thing earlier...\0\0\0" },
+    { 0, "BlackRose", "No. Forget it. Well... so long for\0today.\0\0" },
+    { 0, "Helba", "Or, do you even possess the ability\0to delete it in the first place?\0\0" },
+    { 0, "Helba", "And I'm positive that pig-head\0there doesn't either.\0\0" },
+    { 0, "Helba", "It should provide you a clue.\0\0\0" },
+};
+
+ccEvMsgData strMsg0880[3] = {
+    { 0, "BlackRose", "Oh no! What now...?!\0\0\0" },
+    { 0, "#0", "That's it? That thing is the\0cause?!\0\0" },
+    { 0, "#0", "It... ran.\0\0\0" },
+};
+
+ccEvMsgData strMsg0885[3] = {
+    { 0, "BlackRose", "Are you a shadow?! Or the real\0thing?! Will you just make up your\0mind!\0" },
+    { 0, "BlackRose", "It's as if... the thing's playing\0tag with us. And now we're \"it\".\0\0" },
+    { 0, "#0", "Playing or not... I'll chase it!\0\0\0" },
+};
+
+ccEvMsgData strMsg0932[7] = {
+    { 0, "#0", "!!0\0\0\0" },
+    { 0, "Mistral", "Whoahh... That story you told me\0was true, wasn't it?\0\0" },
+    { 0, "#0", "Yes it was.\0\0\0" },
+    { 0, "Mistral", "At any rate, this girl... she's\0beautiful. But - \0\0" },
+    { 0, "Mistral", "I don't know how to say this, but\0she's... not alive.\0\0" },
+    { 0, "Mistral", "Whoa-oahh! Hey, what is this?!\0\0\0" },
+    { 0, "#0", "That's the...\0\0\0" },
+};
+
 ccEvMsgData strMsg_31D010[29] = {
     { 0, "Tartarga", "Are you looking for Helba?\0\0\0" },
     { 0, "#0", "Yes.\0\0\0" },
-    { 0, "Tartarga", "It so happnes I briefly heard from\0her recently. The \"Epitaph of\0Twilight.\"\0" },
+    { 0, "Tartarga", "It so happens I briefly heard from\0her recently. The \"Epitaph of\0Twilight\".\0" },
     { 0, "Tartarga", "To sum it up in a nutshell... it\0is a tale.\0\0" },
     { 0, "#0", "The tale... of an end?\0\0\0" },
     { 0, "Tartarga", "Indeed.\0\0\0" },
@@ -10,7 +341,7 @@ ccEvMsgData strMsg_31D010[29] = {
     { 0, "Tartarga", "Yes. It'll be a very tricky\0business.\0\0" },
     { 0, "BlackRose", "Say, uh... There's something\0that's been bothering me.\0\0" },
     { 0, "BlackRose", "The people around here. They all\0look so different from anybody\0I've seen anywhere else.\0" },
-    { 0, "Tartarga", "This placed was once where all of\0the unsuccessful non-player\0characters drifted.\0" },
+    { 0, "Tartarga", "This place was once where all of\0the unsuccessful non-player\0characters drifted.\0" },
     { 0, "Tartarga", "Then players who considered them\0amusing came up with their own\0variations of failed characters.\0" },
     { 0, "Tartarga", "Some of them simply don't know\0which category they fall in to.\0\0" },
     { 0, "Tartarga", "Only their character data remains\0intact and active as they wander\0the network.\0" },
@@ -31,37 +362,53 @@ ccEvMsgData strMsg_31D010[29] = {
     { 0, "Tartarga", "Mere memories. Faded reminders of\0the individuals they once were.\0\0" },
 };
 
-ccEvMsgData strMsg_31D170[27] = {
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x83n\x83@\x83""C\x81""A\x83x\x83""C\x83x\x81[\x81I\0\0\0" },
-    { 0, "#0", "\x8fo\x82\xbd\x82\xc8\x81""A\x97""d\x89\xf6\x81""c\x81""c\0\0\0" },
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x97z\x8b""C\x82\xc8\x97""d\x89\xf6\x81""A\x89\xbd\x82\xa9\x97p\x82\xa9\x82\xa2\x81H\0\x82\xd3\x82\xf1\x81\\\x81\\\x83_\x83W\x83\x83\x83\x8c\x82\xcd\x8d""D\x82\xa9\x82\xf1\x81""B\0\0" },
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x82\xc6\x82\xb1\x82\xeb\x82\xc5\x81""A\x83t\x83@\x83\x93\x83L\x81[\x82\xc5\x83|\x83""b\x83v\x82\xc8\0\x82\xa8\x82\xcb\x82\xa6\x82\xbf\x82\xe1\x82\xf1\x81""B\0\x82\xc8\x82\xc9\x82\xa9\x81""A\x82\xa8\x92T\x82\xb5\x82\xa9\x81H\x81@\x83`\x83""F\x83L\x81I\0" },
-    { 0, "#0", "\x82\xbb\x82\xa4\x82\xbe\x81""B\x82\xa8\x82\xea\x82\xbd\x82\xbf\x82\xcd\x81\\\x81\\\0\0\0" },
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x83I\x81[\x81""A\x83{\x81[\x83""C\x81""B\x82\xa8\x82\xdc\x82\xa6\x82\xcd\x96\xd9\x82\xea\x81""B\0\x83V\x83\x83\x83\x89\x83""b\x83v\x81I\0\0" },
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x83X\x83\x8c\x83\x93\x83_\x81[\x82\xc5\x83""c\x83""C\x83M\x81[\x82\xc8\x81""A\x83\x86\x81[\x81I\0\x89\x93\x97\xb6\x82\xc8\x82\xad\x8c\xbe\x82\xc1\x82\xc4\x82\xdd\x81""B\x83m\x81[\x83v\x83\x8d\x83u\x83\x8c\x83\x93\x81I\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x89\xba\x8d\x8e\x8f\xe3\x82\xcc\x97\x90\x90\xa2\x82\xc9\x82\xa0\x82\xc1\x82\xc4\x81""A\0\x8b`\x82\xf0\x8a\xd1\x82\xa2\x82\xbd\x83J\x81[\x83\x8b\x81""E\x83Z\x81[\x83K\x83\x93\x81""B\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbe\x82\xaa\x81""A\x95\xf2\x93V\x82\xc5\x82\xcc\x81\\\x81\\\x81\\\x81\\\x90l\x81\\\x81\\\x8e\x96\x8c\x8f\x82\xcd\0\x82\xc2\x82\xa2\x82\xc9\x95\xbd\x89\xc6\x82\xcc\x83""A\x83\x8b\x83v\x83X\x89z\x82\xa6\x82\xf0\x8c\x88\x88\xd3\x82\xb3\x82\xb9\x82\xbd\0\0" },
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x83\x8a\x83""A\x83\x8a\x83""B\x81H\x81H\0\x82\xa2\x82\xc2\x82\xbe\x82\xc1\x82\xc4\x81""A\x83G\x83j\x81[\x83^\x83""C\x83\x80\x81I\x81@\x83w\x83""C\x81I\0\0" },
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x82\xab\x82\xc1\x82\xa9\x82\xaf\x82\xcd\x81""A\x82\xb3\x82\xb3\x82\xa2\x82\xc8\x82\xb1\x82\xc6\x82\xc8\x82\xcc\x82\xb3\x81""B\0\x83I\x81[\x81@\x83\x84\x83@\x81I\0\0" },
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x93\xae\x82\xab\x8fo\x82\xb5\x82\xbd\x82\xe7\x8e~\x82\xdc\x82\xe7\x82\xc8\x82\xa2\x81""B\x83\x8d\x83""b\x83N\x82\xbe\x81I\0\x82\xb1\x82\xb1\x82\xc5\x8bN\x82\xb1\x82\xc1\x82\xc4\x82\xe9\x82\xb1\x82\xc6\x82\xe0\x81""A\x83Z\x83""C\x83\x80\x81""B\0\x82\xa8\x82\xf1\x82\xc8\x82\xb6\x82\xcb\x81""B\0" },
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x83\x86\x81[\x83m\x81[\x81H\x81@\x83}\x83""C\x81@\x83\x8a\x83\x8b\x81@\x83K\x81[\x83\x8b\x81""c\x81""c\0\0\0" },
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x89Q\x82\xc9\x8a\xaa\x82\xab\x82\xb1\x82\xdc\x82\xea\x82\xbd\x82\xe7\x81""A\0\x82\xbb\x82\xcc\x89Q\x82\xc9\x81""A\x90g\x82\xf0\x82\xdc\x82\xa9\x82\xb9\x82\xe9\x82\xcc\x82\xe0\x81""c\x81""c\0\x83n\x83""b\x83n\x83""b\x83n\x81""B\x83h\x83\x93\x81@\x83}\x83""C\x83\x93\x81I\0" },
-    { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x83o\x83""b\x83g\x81\\\x81\\\0\x83n\x83\x8d\x83\x8b\x83h\x82\xaa\x81""c\x81""c\0\0" },
-    { 0, "#0", "\x92N\x82\xbe\x81""A\x82\xbb\x82\xea\x82\xcd\x81H\x81@\x93G\x82\xa9\x82\xc1\x81I\x81H\0\0\0" },
-    { 0, 0, "\x82\xa8\x82\xa9\x82\xa0\x82\xb3\x82\xf1\x81""c\x81""c\0\x82\xc6\x82\xa4\x82\xc6\x82\xa4\x81""A\x82\xa0\x82\xc8\x82\xbd\x82\xc9\x88\xa7\x82\xa6\x82\xc8\x82\xa9\x82\xc1\x82\xbd\x81""B\0\0" },
-    { 0, 0, "\x82\xbb\x82\xea\x82\xc5\x82\xe0\x81""A\x82\xda\x82\xad\x82\xcd\x81""A\x91\xb6\x8d\xdd\x82\xb5\x82\xc4\x82\xa2\x82\xdc\x82\xb7\x81""B\0\x82\xb1\x82\xb1\x82\xc9\x81""A\x82\xb1\x82\xa4\x82\xb5\x82\xc4\x81I\0\0" },
-    { 0, 0, "\x82\xa8\x82\xa9\x82\xa0\x82\xb3\x82\xf1\x81""c\x81""c\0\x82\xda\x82\xad\x82\xcd\x81""A\x82\xa0\x82\xc8\x82\xbd\x82\xf0\x88\xa4\x82\xb5\x82\xc4\x82\xa2\x82\xdc\x82\xb7\x81""B\0\0" },
-    { 0, 0, "\x90S\x82\xa9\x82\xe7\x81H\x81\\\x81\\\0\0\0" },
-    { 0, "#0", "\x82\xa0\x82\xc1\x81I\x81@\x82\xa6\x82\xa6\x93\xfb\x82\xb5\x82\xbd\x90l\x81I\0\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x82\xa8\x82\xdc\x82\xa6\x82\xcd\x81""A\x93\xfb\x82\xc9\x82\xb5\x82\xa9\x8b\xbb\x96\xa1\x82\xaa\x82\xc8\x82\xa2\x82\xcc\x82\xa9\x81H\0\x83n\x83\x8d\x83\x8b\x83h\x82\xcc\x8c\xbe\x97t\x81""A\x95\xb7\x82\xa2\x82\xbd\x82\xa9\x81H\0\0" },
-    { 0, 0, "\0\x81@\x81@\x81@#G\x83n\x83\x8d\x83\x8b\x83h\x82\xcc\x8e\xe8\x8bL\x82Q#W\x82\xf0\x8e\xe8\x82\xc9\x93\xfc\x82\xea\x82\xbd\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x82\xb1\x82\xf1\x82\xc8\x93\xfb\x81""B\x82""b\x82""f\x82\xc9\x98""f\x82\xed\x82\xb3\x82\xe9\x90\xc2\x82\xa2\x8bG\x90\xdf\0\0\0" },
+ccEvMsgData strMsg1041[23] = {
+    { 0, "Helba", "\"Epitaph of Twilight\"... Both of\0you have succeeded in reaching it\0as well, I see.\0" },
+    { 0, "Helba", "Oh, look. We have an unusual and\0unexpected guest. As a representative\0of Net Slum, I greet you.\0" },
+    { 0, "#0", "Huh?\0\0\0" },
+    { 0, "#0", "Balmung.\0\0\0" },
+    { 0, "Helba", "You sided with Lios, I see.\0\0\0" },
+    { 0, "Helba", "You cracked easily for someone who\0was so sure of himself.\0\0" },
+    { 0, "Balmung", "Don't judge! I'm not like you!\0\0\0" },
+    { 0, "Helba", "Stalking the boy is shameful\0behaviour.\0\0" },
+    { 0, "Helba", "You've disgraced the name of the\0Descendent of Fianna.\0\0" },
+    { 0, "#0", "What? Balmung... you used us?\0\0\0" },
+    { 0, "Balmung", "It was necessary to restore order.\0\0\0" },
+    { 0, "Helba", "Order?\0\0\0" },
+    { 0, "Helba", "There's an order that the world\0desires, and then there's the\0order that you desire.\0" },
+    { 0, "Helba", "Which form should it take,\0Balmung?\0\0" },
+    { 0, "Lios", "The order that I desire, of\0course.\0\0" },
+    { 0, "Helba", "Our featured performer. Now, all\0of the actors have assembled.\0\0" },
+    { 0, "Lios", "Quit your yapping, woman! You are\0entities that unquestionably pose\0a grave threat to this world.\0" },
+    { 0, "Lios", "I'll delete you all!\0\0\0" },
+    { 0, "Lios", "What did you do?!\0\0\0" },
+    { 0, "Helba", "I haven't done anything. This is\0her doing. It would appear that\0she doesn't care for us very much.\0" },
+    { 0, "#0", "Her?!\0\0\0" },
+    { 0, "Helba", "Yes. In other words... this world\0itself.\0\0" },
+    { 0, "Helba", "Welcome to Paradise!\0\0\0" },
+};
+
+ccEvMsgData strMsg1050[1] = {
+    { 0, "BlackRose", "A leaf...?!\0\0\0" },
+};
+
+ccEvMsgData strMsg1070[2] = {
+    { 0, "BlackRose", "It's... it's falling apart!\0\0\0" },
+    { 0, "#0", "Let's go. We'll head back to town.\0\0\0" },
+};
+
+ccEvMsgData strMsg1090[2] = {
+    { 0, "BlackRose", "What the hell happened?!\0\0\0" },
+    { 0, "BlackRose", "You're kidding me... right...?\0\0\0" },
+};
+
+ccEvMsgData strMsg_31D760[3] = {
     { 2, 0, "Maybe this was a turning point.\0\0\0" },
-    { 2, 0, "The relationship between me and\0the game, \"The World,\" has gone\0beyond pure amusement.\0" },
+    { 2, 0, "The relationship between me and\0the game, \"The World\", has gone\0beyond pure amusement.\0" },
     { 0, 0, "And it was spreading beyond the\0network...\0\0" },
 };
 
-ccEvMsgData strMsg_31D2C0[11] = {
+ccEvMsgData strMsg1210[11] = {
     { 0, "Mia", "Oh... it's you...\0\0\0" },
     { 0, "Mia", "There aren't many people here\0today...\0\0" },
     { 0, "Mia", "I get it now! It's because there's\0a festival!\0\0" },
@@ -75,7 +422,7 @@ ccEvMsgData strMsg_31D2C0[11] = {
     { 0, "Mia", "Isn't that wonderful?\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D350[16] = {
+ccEvMsgData strMsg1250[16] = {
     { 0, "BlackRose", "Hey, I just sent an e-mail to you.\0Did you get it?\0\0" },
     { 0, "#0", "No, not yet.\0\0\0" },
     { 0, "BlackRose", "Oh, OK. Well... it wasn't really\0anything important.\0\0" },
@@ -94,13 +441,13 @@ ccEvMsgData strMsg_31D350[16] = {
     { 0, "BlackRose", "Whining over the situation isn't\0going to help!\0\0" },
 };
 
-ccEvMsgData strMsg_31D410[3] = {
+ccEvMsgData strMsg1270[3] = {
     { 0, "#0", "Run! Balmung!\0\0\0" },
     { 0, "Balmung", "No... it's faster...\0\0\0" },
     { 0, "Balmung", "I can't outrun it!\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D440[34] = {
+ccEvMsgData strMsg1280[34] = {
     { 0, "#0", "Are you nuts, fighting it alone?!\0\0\0" },
     { 0, "Balmung", "I couldn't very well ignore the\0thing.\0\0" },
     { 0, "Balmung", "So, why did you help me?\0\0\0" },
@@ -114,7 +461,7 @@ ccEvMsgData strMsg_31D440[34] = {
     { 0, "Balmung", "What's that?\0\0\0" },
     { 0, "#0", "The girl Aura... that's what she\0said when she gave me the bracelet.\0\0" },
     { 0, "Balmung", "I see... You are indeed the one\0who should wear the bracelet.\0\0" },
-    { 0, "Balmung", "I'm sorry for what I've said and\0done. I apologize.\0\0" },
+    { 0, "Balmung", "I'm sorry for what I've said and\0done. I apologise.\0\0" },
     { 0, "#0", "Balmung...\0\0\0" },
     { 0, "Balmung", "I want to restore this world.\0\0\0" },
     { 0, "Balmung", "And like you, I want to help Orca\0as well.\0\0" },
@@ -126,9 +473,9 @@ ccEvMsgData strMsg_31D440[34] = {
     { 0, "#0", "But... it's really not something I\0can accomplish alone. Could you lend\0me a hand?\0" },
     { 0, "Balmung", "You're... Of course!\0\0\0" },
     { 2048, 0, "You now have #YBalmung's\0#YMember Address#W.\0\0" },
-    { 0, "Balmung", "The reason Orca and I were\0investigating the rumor...\0\0" },
+    { 0, "Balmung", "The reason Orca and I were\0investigating the rumour...\0\0" },
     { 0, "Balmung", "...was not because we wanted to\0find the source...\0\0" },
-    { 0, "Balmung", "...but to prove that the rumor was\0indeed only that - a rumor.\0\0" },
+    { 0, "Balmung", "...but to prove that the rumour was\0indeed only that - a rumour.\0\0" },
     { 0, "Balmung", "However... one day we discovered a\0strange room.\0\0" },
     { 0, "Balmung", "It was obviously an unusual and a\0bizarre, alien place. Then Orca\0said...\0" },
     { 0, "Balmung", "Morganna Mode Gone.\0\0\0" },
@@ -137,7 +484,7 @@ ccEvMsgData strMsg_31D440[34] = {
     { 0, "#0", "......\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D5E0[32] = {
+ccEvMsgData strMsg1310[32] = {
     { 0, "BlackRose", "Do you want to know something? My\0brother fell unconscious here.\0\0" },
     { 0, "#0", "Oh!\0\0\0" },
     { 0, "BlackRose", "I didn't tell you because... I\0couldn't find the right time.\0Sorry.\0" },
@@ -172,7 +519,7 @@ ccEvMsgData strMsg_31D5E0[32] = {
     { 0, "#0", "...who's trying to do something \0about Orca and the disaster.\0\0" },
 };
 
-ccEvMsgData strMsg_31D760[8] = {
+ccEvMsgData strMsg1420[8] = {
     { 0, "BlackRose", "Whaaah! What the hell? It's a\0mask this time!\0\0" },
     { 0, "Helba", "Launching program. Audio and\0visual communication from this end\0will now cease functioning.\0" },
     { 0, "Helba", "White noise on the screen will\0signal the start of battle. Good\0luck!\0" },
@@ -183,13 +530,13 @@ ccEvMsgData strMsg_31D760[8] = {
     { 0, 0, "Those who are mourned will never return.\0The hands of time cannot be turned back.\0\0" },
 };
 
-ccEvMsgData strMsg_31D7C0[3] = {
+ccEvMsgData strMsg1430[3] = {
     { 0, "#0", "Oh man, what was that? What does\0it mean?\0\0" },
     { 0, "BlackRose", "Sorry, I don't have a clue... but I\0think this is bad.\0\0" },
     { 0, 0, "\0You now have #GAura's Segment 2#W.\0\0" },
 };
 
-ccEvMsgData strMsg_31D7F0[20] = {
+ccEvMsgData strMsg1460[20] = {
     { 0, "Elk", "I brought you some Aromatic Grass.\0\0\0" },
     { 0, "Mia", "Wow! Thanks! So much? This must've\0taken a long time.\0\0" },
     { 0, "Elk", "It isn't that much. And by the\0way...\0\0" },
@@ -212,7 +559,7 @@ ccEvMsgData strMsg_31D7F0[20] = {
     { 0, "Elk", "Bye bye.\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D8E0[8] = {
+ccEvMsgData strMsg1492[8] = {
     { 0, "Lios", "Damaged data?\0\0\0" },
     { 0, "#0", "!!\0\0\0" },
     { 0, "Balmung", "What's this?\0\0\0" },
@@ -223,7 +570,7 @@ ccEvMsgData strMsg_31D8E0[8] = {
     { 0, "#0", "It's... growing!\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D940[37] = {
+ccEvMsgData strMsg1500[37] = {
     { 0, "Lios", "Are you two planning to contact\0Helba?\0\0" },
     { 0, "Lios", "Well, I don't know what you're both\0up to, but I'm afraid I deleted\0that post. It's no more.\0" },
     { 0, "BlackRose", "Oh yeah?!\0\0\0" },
@@ -263,258 +610,274 @@ ccEvMsgData strMsg_31D940[37] = {
     { 0, "Helba", "Did you actually think I would\0pass up something that juicy?\0\0" },
 };
 
-ccEvMsgData strMsg_31DB00[3] = {
+ccEvMsgData strMsg1610[3] = {
     { 0, "Helba", "The area #B\x83\xb0 Chatting Snaring Twins#W\0is now quarantined. Communication\0will be offline.\0" },
     { 0, "All", "Ready!\0\0\0" },
     { 0, "BlackRose", "Just who designs these freaky\0things anyway?!\0\0" },
 };
 
-ccEvMsgData strMsg_31DB30[9] = {
+ccEvMsgData strMsg1620[9] = {
     { 0, "Lios", "All appears to have gone well. An\0investigation will still be needed,\0but...\0" },
     { 0, "Lios", "...I guess you've succeeded, for\0now.\0\0" },
     { 0, "Balmung", "Let us rejoice at our triumph.\0\0\0" },
     { 0, "BlackRose", "Kazu... Hold on, we're nearly\0there.\0\0" },
-    { 0, "Helba", "\x83\xa6 Server. Detecting fluctuation of\0massive data.\0\0" },
+    { 0, "Helba", "#Y\x83\xa6 Server#W. Detecting fluctuation of\0massive data.\0\0" },
     { 0, "Helba", "The immensity... There's a possibility\0that it's the \"Cursed Wave\" itself.\0It's moving...\0" },
     { 0, "Wiseman", "It's running... This marks the\0beginning of the counterattack.\0\0" },
     { 0, "#0", "Counterattack? No!\0\0\0" },
-    { 0, "#0", "We have just realized the true\0rule of the game Harald created.\0\0" },
+    { 0, "#0", "We have just realised the true\0rule of the game Harald created.\0\0" },
 };
 
-ccEvMsgData strMsg_31DBA0[3] = {
-    { 2, 0, "\x82\xa8\x82\xea\x82\xaa\x83q\x81[\x83\x8d\x81[\x82\xc8\x82\xcc\x82\xc9\x81""c\x81""c\0\x82\xc8\x82\xf1\x82\xa9\x81""A\x89""e\x94\x96\x82\xa2\x82\xe6\x82\xa4\x82\xc8\x8b""C\x82\xaa\x82\xb7\x82\xe9\x81""B\0\0" },
-    { 2, 0, "\x82\xb1\x82\xea\x82\xcd\x81""A\x82\xe0\x82\xb5\x82\xa9\x82\xb7\x82\xe9\x82\xc6\x81""A\0\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y\x82\xcc\x95\xa8\x8c\xea\x82\xc8\x82\xcc\x82\xa9\x82\xe0\x82\xb5\x82\xea\x82\xc8\x82\xa2\x81""B\0\0" },
-    { 0, 0, "\x82\xbb\x82\xea\x82\xc9\x82\xb5\x82\xc4\x82\xe0\x81\\\x81\\\0\x82\xdc\x81""A\x82\xa2\x82\xa2\x82\xa9\0\0" },
+ccEvMsgData strMsg_2112D0[2] = {
+    { 0, "Wiseman", "This marks the beginning of the\0counterattack.\0\0" },
+    { 0, "#0", "Counterattack? No!\0\0\0" },
 };
 
-ccEvMsgData strMsg_31DBD0[10] = {
-    { 0, "\x83~\x83""A", "\x83\x86\x81[\x83J\x83\x8a\x82\xcc\x96\xd8\x82\xaa\x8c\xa9\x82\xa6\x82\xe9\x82\xa9\x82\xa2\x81H\0\0\0" },
-    { 0, "\x83~\x83""A", "\x82\xc6\x82\xd1\x82\xbe\x82\xb9\x81@\x82\xc6\x82\xd1\x82\xbe\x82\xb9\x81@\x82\xc6\x82\xd1\x83K\x83G\x83\x8b\0\0\0" },
-    { 0, "\x83~\x83""A", "\x8e\xd4\x82\xc9\x82\xd0\x82\xa9\x82\xea\x82\xc4\x81@\x82\xd8\x82\xc1\x82\xbf\x82\xe1\x82\xf1\x82\xb1\0\0\0" },
-    { 0, "#0", "\x82\xe0\x82\xc1\x82\xbd\x82\xa2\x82\xc8\x82\xa2\x81""c\x81""c\0\0\0" },
-    { 0, "\x83~\x83""A", "\x82\xa0\x82\xa0\x81""A\x82\xa4\x82\xe9\x82\xb3\x82\xa2\x81I\0\x82\xcb\x82\xa5\x81""A\x92N\x82\xa9\x81@\x82\xb1\x82\xcc\x90\xba\x82\xf0\x82\xc6\x82\xdf\x82\xc4\x82\xe6\x81""B\0\x93{\x82\xe7\x82\xea\x83J\x83{\x83X\x82\xaa\x81""A\x8e\xa8\x8c\xb3\x82\xc5\x82\xb5\x82\xc2\x82\xb1\x82\xad\x82\xc4\0" },
-    { 0, "#0", "\x82\xb6\x82\xe1\x82\xa0\x81""A\x83R\x83\x93\x83r\x83j\x82\xbe\x82\xc8\0\0\0" },
-    { 0, "\x83~\x83""A", "\x82\xa8\x82\xdc\x82\xa6\x82\xa9\x82\xc1\x81I\0\0\0" },
-    { 0, "#0", "\x82\xd6\x81H\0\0\0" },
-    { 0, "\x83~\x83""A", "\x83J\x83{\x83X\x82\xf0\x82\xb5\x82\xda\x82\xe8\x82\xe2\x82\xaa\x82\xc1\x82\xbd\x82\xcc\x82\xcd\x81""A\0\x82\xa8\x82\xa7\x82\xdc\x82\x9f\x82\x9f\x82\xa6\x82\xa5\x82\xa5\x82\xa5\x82\xa9\x82\x9f\x82\x9f\x82\x9f\x82\x9f\x82\xc1\x81I\0\x93{\x82\xe7\x82\xea\x83J\x83{\x83X\x82\xcd\x81""A\x82\xe0\x82\xa4\x82\xb5\x82\xed\x82\xb5\x82\xed\x82\xb6\x82\xe1\x82\xa0\0" },
-    { 0, "#0", "\x82\xa8\x81""A\x82\xa8\x82\xea\x82\xb6\x82\xe1\x82\xcb\x82\xa5\x81I\0\x82\xa8\x82\xea\x82\xb6\x82\xe1\x82\xcb\x82\xa5\x82\xe6\x81I\x81@\x90M\x82\xb6\x82\xc4\x82\xad\x82\xea\x82\xc1\x81I\0\0" },
+ccEvMsgData strMsg_211300[14] = {
+    { 0, "Mia", "Elk... who am I?\0\0\0" },
+    { 0, "Elk", "You're Mia, of course!\0\0\0" },
+    { 0, "Mia", "I have no memory.\0\0\0" },
+    { 0, "Elk", "......\0\0\0" },
+    { 0, "Mia", "It's true... I only exist in \"The\0World\".\0\0" },
+    { 0, "Mia", "The only memory I have is when I\0am in \"The World\".\0\0" },
+    { 0, "Mia", "No! Stop it!\0\0\0" },
+    { 0, "Elk", "Mia!\0\0\0" },
+    { 0, "Mia", "I... I want to stay as me!\0\0\0" },
+    { 0, "Mia", "Stay back!\0\0\0" },
+    { 0, "Mia", "Don't! Don't look at me!\0\0\0" },
+    { 0, "#0", "Mia!\0\0\0" },
+    { 0, "Mia", "Elk... I'm sorry.\0\0\0" },
+    { 0, "Elk", "Mia!\0\0\0" },
 };
 
-ccEvMsgData strMsg_31DC50[16] = {
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xcc\x81""c\x81""c\x82\xcb\x82\xa5\x81""c\x81""c\x82\xf1\x82\xc6\x81""c\x81""c\0\x83\x81\x81[\x83\x8b\x81""c\x81""c\x8c\xa9\x82\xc4\x82\xad\x82\xea\x82\xbd\x81H\0\0" },
-    { 0, "#0", "\x88\xab\x82\xa2\x82\xc8\x81""B\x82\xbb\x82\xf1\x82\xc8\x8b""C\x95\xaa\x82\xb6\x82\xe1\x82\xc8\x82\xa2\x82\xf1\x82\xbe\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbb\x82\xc1\x82\xa9\x81""c\x81""c\x82\xbb\x82\xa4\x82\xc8\x82\xf1\x82\xbe\x81""c\x81""c\0\x82\xa0\x82\xcd\x82\xcd\x81""B\x82\xbb\x82\xa9\x82\xbb\x82\xa9\x81""B\x8b""C\x95\xaa\x82\xb6\x82\xe1\x82\xc8\x82\xa2\x82\xa9\x81""c\x81""c\0\0" },
-    { 0, "#0", "\x82\xa8\x82\xea\x82\xcd\x81""c\x81""c\x82\xa8\x82\xea\x82\xcd\x82\xc8\x81""c\x81""c\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x81\x99\x9c""c\x81@\x82\xc9\x82\xe3\x82\xab\x82\xe3\x81`\x82\xf1\x81I\x81@\x81\x99\x9c""c\0\0\0" },
-    { 0, "#0", "\x82\xc8\x81""A\x82\xc8\x82\xf1\x82\xbe\x82\xe6\x81H\x81@\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y\x81I\x81H\0\x81w\x82\xc9\x82\xe3\x82\xab\x82\xe3\x81`\x82\xf1\x81x\x81\\\x81\\\x82\xc1\x82\xc4\x82\xc7\x82\xa4\x82\xa2\x82\xa4\x88\xd3\x96\xa1\x81H\0\x81""c\x81""c\x82\xba\x82\xf1\x82\xba\x82\xf1\x81""A\x8e\x97\x8d\x87\x82\xc1\x82\xc4\x82\xcb\x82\xa5\x82\xb5\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xed\x82\xa9\x82\xc1\x82\xc4\x82\xe9\x82\xe6\x81""A\x82\xbb\x82\xf1\x82\xc8\x82\xb1\x82\xc6\x81\\\x81\\\0\x96\xb3\x97\x9d\x82\xcd\x8f\xb3\x92m\x82\xc5\x82\xe2\x82\xc1\x82\xc4\x82\xe9\x82\xe0\x82\xf1\0\0" },
-    { 0, "#0", "\x96\xb3\x97\x9d\x82\xcd\x81""c\x81""c\x8f\xb3\x92m\x81H\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xc8\x82\xbd\x82\xaa\x97\x8e\x82\xbf\x8d\x9e\x82\xf1\x82\xc5\x82\xe9\x82\xa9\x82\xe7\x81""A\0\x8c\xb3\x8b""C\x8fo\x82\xb5\x82\xc4\x82\xe0\x82\xe7\x82\xa8\x82\xa4\x82\xc6\x8ev\x82\xc1\x82\xc4\x81""c\x81""c\0\0" },
-    { 0, "#0", "\x82\xc8\x82\xf1\x82\xc5\x81w\x82\xc9\x82\xe3\x82\xab\x82\xe3\x81`\x82\xf1\x81x\x82\xc5\x8c\xb3\x8b""C\x82\xc5\x82\xf1\x82\xcc\x82\xa9\0\x82\xb3\x82\xc1\x82\xcf\x82\xe8\x82\xed\x82\xa9\x82\xf1\x82\xcb\x82\xa5\x82\xe6\x82\xc1\x81I\0\0" },
-    { 0, "#0", "\x82\xbb\x82\xf1\x82\xc8\x82\xb1\x82\xc6\x8c\xbe\x82\xa4\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y\x82\xc1\x82\xc4\x81""c\x81""c\0\x8c\xbe\x82\xc1\x82\xbf\x82\xe1\x82\xc8\x82\xf1\x82\xbe\x82\xaf\x82\xc7\x81""A\x8b""C\x8e\x9d\x82\xbf\x88\xab\x82\xa2\x82\xba\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xe2\x82\xc1\x82\xcf\x82\xe8\x81""A\x82\xed\x82\xbd\x82\xb5\x82\xaa\x83o\x83J\x82\xbe\x82\xc1\x82\xbd\x82\xcb\x81""B\0\x82\xb2\x82\xdf\x82\xf1\x82\xcb\x81""B\x82\xc5\x82\xe0\x81\\\x81\\\x82\xd0\x82\xc7\x82\xa2\x82\xe6\x82\xc1\x81I\0\0" },
-    { 0, "#0", "\x82\xd0\x82\xc7\x82\xa2\x81H\x81@\x81""c\x81""c\x82\xa8\x82\xea\x82\xaa\x82\xc1\x81H\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x97\x8e\x82\xbf\x8d\x9e\x82\xf1\x82\xc5\x82\xe9\x82\xcc\x92m\x82\xc1\x82\xc4\x82\xbd\x82\xa9\x82\xe7\x81""c\x81""c\x81I\0\x82\xed\x82\xbd\x82\xb5\x82\xc8\x82\xe8\x82\xc9\x8dl\x82\xa6\x82\xc4\x81""c\x81""c\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbf\x82\xe5\x82\xc1\x82\xc6\x82\xbe\x82\xaf\x81\\\x81\\\x82\xd9\x82\xf1\x82\xc6\x81""A\x82\xbf\x82\xe5\x82\xc1\x82\xc6\0\x8e\xe1\x82\xd4\x82\xc1\x82\xc4\x82\xdd\x82\xbd\x82\xbe\x82\xaf\x82\xc8\x82\xcc\x82\xc9\x81""c\x81""c\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xb7\x82\xb2\x82\xad\x97""E\x8b""C\x82\xa2\x82\xc1\x82\xbd\x82\xf1\x82\xbe\x82\xa9\x82\xe7\x81I\0\x82\xb7\x82\xb2\x82\xad\x92p\x82\xb8\x82\xa9\x82\xb5\x82\xa9\x82\xc1\x82\xbd\x82\xf1\x82\xbe\x82\xa9\x82\xe7\x82\xc1\x81I\0\0" },
+ccEvMsgData strMsg_2113B0[14] = {
+    { 0, "Mia", "Elk... who am I?\0\0\0" },
+    { 0, "Elk", "You're Mia, of course!\0\0\0" },
+    { 0, "Mia", "I have no memory.\0\0\0" },
+    { 0, "Elk", "......\0\0\0" },
+    { 0, "Mia", "It's true... I only exist in \"The\0World\".\0\0" },
+    { 0, "Mia", "The only memory I have is in when\0I am in \"The World\".\0\0" },
+    { 0, "Mia", "No! Stop it!\0\0\0" },
+    { 0, "Elk", "Mia!\0\0\0" },
+    { 0, "Mia", "I... I want to stay as me!\0\0\0" },
+    { 0, "Mia", "Stay back!\0\0\0" },
+    { 0, "Mia", "Don't! Don't look at me!\0\0\0" },
+    { 0, "#0", "Mia!\0\0\0" },
+    { 0, "Mia", "Elk... I'm sorry.\0\0\0" },
+    { 0, "Elk", "Mia!\0\0\0" },
 };
 
-ccEvMsgData strMsg_31DD10[3] = {
-    { 0, "#0", "\x83o\x83\x8b\x83\x80\x83\x93\x83N\x81\\\x81\\\x82\xa8\x82\xdc\x82\xa6\x83o\x83J\x82\xa9\x81H\0\x8f\x9f\x82\xc4\x82\xe9\x91\x8a\x8e\xe8\x82\xb6\x82\xe1\x82\xcb\x82\xa5\x82\xbe\x82\xeb\x82\xa4\x82\xaa\x82\xc1\x81I\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x8f\xb3\x92m\x82\xbe\x82\xc1\x81I\0\x82\xbe\x82\xaa\x81""A\x8e\x84\x82\xcd\x8e\x8e\x82\xb5\x82\xc4\x82\xdd\x82\xbd\x82\xa9\x82\xc1\x82\xbd\x82\xcc\x82\xbe\x81I\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x89\xc8\x8aw\x82\xcc\x97\xcd\x82\xf0\x82\xc1\x81I\x81I\0\0\0" },
+ccEvMsgData strMsg_211460[6] = {
+    { 0, "#0", "Mia...\0\0\0" },
+    { 0, "Elk", "Mia... What have you done to Mia?!\0\0\0" },
+    { 0, "Mia", "Oh Elk... thank you.\0\0\0" },
+    { 0, "Lios", "The data that vanished has returned.\0We're resuming the operation! Go\0back to #B\x83\xb6 Cruel Vindictive Scars#W!\0" },
+    { 0, "#0", "Elk... Mia is...\0\0\0" },
+    { 0, "Elk", "Just leave me alone!\0\0\0" },
 };
 
-ccEvMsgData strMsg_31DD40[34] = {
-    { 0, "#0", "\x82\xc8\x82\xf1\x82\xbe\x82\xe6\x82\xbb\x82\xea\x81H\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x90l\x82\xcd\x89\xc8\x8aw\x82\xaa\x82\xb1\x82\xcc\x90\xaf\x82\xf0\x83_\x83\x81\x82\xc9\x82\xb5\x82\xbd\x82\xc6\x82\xa2\x82\xa4\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xbe\x82\xaa\x81\\\x81\\\0\x83_\x83\x81\x82\xc9\x82\xc8\x82\xc1\x82\xbd\x90\xaf\x82\xf0\x8b~\x82\xa6\x82\xe9\x82\xcc\x82\xe0\x81""A\0\x82\xdc\x82\xbd\x81""A\x89\xc8\x8aw\x82\xc5\x82\xcd\x82\xc8\x82\xa2\x82\xcc\x82\xa9\x81H\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xa8\x82\xea\x82\xcd\x81""A\x82\xdc\x82\xbf\x82\xaa\x82\xc1\x82\xc4\x82\xa2\x82\xe9\x82\xbe\x82\xeb\x82\xa4\x82\xa9\x81H\0\0\0" },
-    { 0, "#0", "\x82\xa8\x82\xdc\x82\xa6\x81""A\x89\xbd\x82\xdc\x82\xc6\x82\xe0\x82\xc8\x82\xb1\x82\xc6\x8c\xbe\x82\xc1\x82\xc4\x82\xf1\x82\xbe\x81H\0\x8b""C\x8e\x9d\x82\xbf\x82\xed\x82\xe8\x81[\x82\xbc\x82\xc1\x81I\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x83h\x83R\x83T\x83w\x83L\x83T\x83G\x83\x93\x8e_\x82\xaa\0\x89\xdf\x96O\x98""a\x82\xc5\x82\xa2\x82\xa2\x82\xa0\x82\xf1\x82\xce\x82\xa2\x82\xc8\x82\xcc\x82\xbe\x82\xe6\x81""B\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xb1\x82\xcc\x90\xa2\x82\xc9\x89\xc8\x8aw\x82\xc5\x8bL\x8fq\x95s\x94\\\x82\xc8\x82\xb1\x82\xc6\x82\xcd\x82\xc8\x82\xa2\x81""B\0\x89\xc8\x8aw\x82\xc6\x82\xcd\x8ev\x91z\x82\xc8\x82\xcc\x82\xbe\x81""B\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x89\xc8\x8aw\x8bZ\x8fp\x82\xcd\x81""A\x8ev\x91z\x82\xcc\x95\x9b\x8eY\x95\xa8\x82\xc9\x82\xb7\x82\xac\x82\xc8\x82\xa2\x81""B\0\x82\xbb\x82\xb1\x82\xcc\x82\xc6\x82\xb1\x82\xeb\x82\xf0\x97\x9d\x89\xf0\x82\xc5\x82\xab\x82\xc8\x82\xa2\x83o\x83J\x82\xaa\x81""A\0\x91\xbd\x82\xb7\x82\xac\x82\xe9\x82\xc1\x81I\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x83o\x83J\x82\xce\x82\xc1\x82\xa9\x82\xe8\x82\xbe\x82\xc1\x81I\x81I\0\0\0" },
-    { 0, "#0", "\x82\xa0\x82\xf1\x82\xbd\x82\xbe\x82\xc1\x82\xc4\x81\\\x81\\\0\x82\xa2\x82\xa2\x82\xa9\x82\xb0\x82\xf1\x83o\x83J\x82\xbe\x82\xc6\x8ev\x82\xa4\x82\xaa\x82\xc8\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xd3\x82\xf1\x81""B\x8c\xbe\x82\xa4\x82\xb6\x82\xe1\x82\xc8\x82\xa2\x82\xa9\0\0\0" },
-    { 0, "#0", "\x90\xa2\x8a""E\x82\xf0\x95\xcf\x82\xa6\x82\xe9\x82\xcc\x82\xcd\x83o\x83J\x83p\x83\x8f\x81[\x82\xbe\x82\xc1\x82\xc4\x81""A\0\x82\xa2\x82\xc8\x82\xad\x82\xc8\x82\xc1\x82\xbd\x95\x83\x82\xbf\x82\xe1\x82\xf1\x82\xaa\x81""A\x8c\xbe\x82\xc1\x82\xc4\x82\xbd\x82\xba\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xbb\x82\xea\x82\xc6\x82\xb1\x82\xea\x82\xc6\x82\xcd\x83o\x83J\x82\xaa\x82\xbf\x82\xaa\x82\xa4\x82\xc1\x81I\0\x82\xb5\x82\xa9\x82\xb5\x81\\\x81\\\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xdc\x82\x9f\x81""A\x82\xa2\x82\xa2\x81""B\x8e\x84\x82\xcd\x83p\x83W\x83\x83\x83}\x82\xcc\x89\xba\x82\xc9\0\x83p\x83\x93\x83""c\x82\xf0\x82\xcd\x82\xa9\x82\xc8\x82\xa2\x8e\xe5\x8b`\x82\xbe\0\0" },
-    { 0, "#0", "\x83p\x83W\x83\x83\x83}\x81""B\x8fL\x82\xad\x82\xc8\x82\xe7\x82\xf1\x82\xa9\x81""c\x81""c\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x93\xf1\x93\xfa\x82\xc5\x90\xf4\x91\xf3\x82\xb5\x82\xc6\x82\xe9\x82\xed\x81I\0\x82\xbb\x82\xe0\x82\xbb\x82\xe0\x81""A\x8e\x84\x82\xcc\x83\x80\x83X\x83R\x82\xcd\x8fL\x82\xad\x82\xc8\x82\xa2\x82\xc1\x81I\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x83{\x83""C\x83\x8b\x82\xcc\x96@\x91\xa5\x82\xc6\x83V\x83\x83\x81[\x83\x8b\x82\xcc\x96@\x91\xa5\x82\xaa\x81""A\0\x83\x86\x83r\x83L\x83^\x83X\x82\xc5\x82\xa0\x82\xe9\x82\xaa\x82\xe4\x82\xa6\x82\xc9\x81""A\0\x83}\x81[\x83J\x83\x89\x83""C\x83g\x83t\x83@\x81[\x83v\x82\xcd\x82\xa2\x82\xa2\x92m\x82\xe7\x82\xb9\x82\xbe\x81""B\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xa2\x82\xe2\x81""A\x82\xa2\x82\xa2\x81""c\x81""c\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xa8\x82\xdc\x82\xa6\x82\xc9\x82\xcd\x89\xbd\x82\xe0\x8a\xfa\x91\xd2\x82\xb5\x82\xc6\x82\xe7\x82\xf1\x81""B\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x8d\xa1\x93\xfa\x82\xcc\x8e\x84\x82\xcd\x81""A\x82\xc7\x82\xa4\x82\xa9\x82\xb5\x82\xc4\x82\xa2\x82\xe9\x81""c\x81""c\0\0\0" },
-    { 0, "#0", "\x82\xa8\x82\xea\x82\xc9\x82\xcd\x90\xb3\x92\xbc\x82\xc9\x8c\xbe\x82\xc1\x82\xc4\x82\xad\x82\xea\x82\xe6\x82\xc8\x81""B\0\x89""B\x82\xb7\x95K\x97v\x82\xc8\x82\xf1\x82\xa9\x82\xc8\x82\xa2\x82\xf1\x82\xbe\x82\xba\x81""B\0\0" },
-    { 0, "#0", "\x83^\x83J\x83\x89\x83""d\x83J\x82\xdd\x82\xbd\x82\xa2\x82\xc8\x83J\x83""b\x83R\x82\xb5\x82\xc4\x82\xbd\x82\xc1\x82\xc4\0\x92j\x82\xc8\x82\xe7\x81\\\x81\\\x82\xa0\x82\xf1\x82\xbd\x82\xad\x82\xe7\x82\xa2\x94M\x82\xa2\x92j\x82\xc8\x82\xe7\0\x83""C\x83\x93\x83L\x83\x93\x82\xae\x82\xe7\x82\xa2\x82\xa0\x82\xc1\x82\xc4\x93\x96\x91R\x82\xc1\x81I\0" },
-    { 0, "#0", "\x8b""C\x82\xc9\x82\xb7\x82\xe9\x82\xc8\x82\xe6\x81""B\x83o\x83\x8b\x83\x80\x83\x93\x83N\x81""c\x81""c\0\x92N\x82\xc9\x82\xe0\x8c\xbe\x82\xed\x82\xcb\x82\xa5\x82\xa9\x82\xe7\x82\xb3\x81""B\0\x82\xc8\x81""A\x82\xc8\x81""A\x82\xc8\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x92N\x82\xaa\x83""C\x83\x93\x83L\x83\x93\x82\xa9\x82\xc1\x81I\0\x82\xb1\x82\xcc\x91\xe5\x94n\x8e\xad\x8e\xd2\x82\xaa\x82\xc1\x81I\x81I\0\0" },
-    { 0, 0, "\0\x81@\x81@\x81@\x82\xd9\x82\xb5\x82\xad\x82\xe0\x82\xc8\x82\xa2#Y\x83\x81\x83\x93\x83o\x81[\x83""A\x83h\x83\x8c\x83X\0\x81@\x81@\x81@\x81@\x81@\x81@\x81@\x82\xf0\x8e\xe8\x82\xc9\x93\xfc\x82\xea\x82\xbd\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x8e\x84\x82\xaa\x91\xab\x8fL\x82\xa2\x82\xc6\x95]\x94\xbb\x82\xcc\x83I\x83\x8b\x83J\x82\xc6\0\x8ds\x93\xae\x82\xf0\x8b\xa4\x82\xc9\x82\xb5\x82\xbd\x82\xcc\x82\xcd\x81\\\x81\\\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x94\xde\x82\xc6\x82\xa2\x82\xe9\x82\xc6\x8ay\x82\xbe\x82\xc1\x82\xbd\x82\xa9\x82\xe7\x82\xbe\x82\xc6\x82\xe0\x8c\xbe\x82\xa6\x82\xe9\x81""B\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xc8\x82\xc9\x82\xb5\x82\xeb\x94\xde\x82\xcd\x81""A\x82\xc7\x82\xf1\x82\xc8\x98""b\x91\xe8\x82\xc9\x82\xe0\x81""A\0\x82\xbb\x81[\x82\xa9\x82\xa2\x82\xbb\x81[\x82\xa9\x82\xa2\x82\xc6\x82\xc2\x82\xa2\x82\xc4\x82\xab\x82\xbd\x82\xa9\x82\xe7\x82\xc8\x81""B\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xaa\x81""A\x82\xa0\x82\xe9\x8e\x9e\x81""A\x8a\xef\x96\xad\x82\xc8\x95\x94\x89\xae\x82\xf0\x8c\xa9\x82\xc2\x82\xaf\x82\xbd\x81""B\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82R\x93x\x82j\x82\xcc\x8d\x95\x91\xcc\xe7t\x8e\xcb\x82\xcc\x82\xb2\x82\xc6\x82\xab\x8b\x95\x82\xeb\x81""c\x81""c\0\x82\xbb\x82\xb1\x82\xc5\x81""A\x83\x84\x83""c\x82\xcd\x8c\xbe\x82\xc1\x82\xbd\x81\\\x81\\\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x95\xea\x82\xbf\x82\xe1\x82\xf1\x81""A\x82\xa8\x82\xea\x82\xcd\x83J\x83{\x83X\x82\xb6\x82\xe1\x82\xc8\x82\xa2\x81""c\x81""c\0\0\0" },
-    { 0, "#0", "\x83J\x83{\x83X\x81""c\x81""c\x82\xd9\x82\xf1\x82\xc6\x82\xc9\x82\xbb\x82\xa4\x8c\xbe\x82\xc1\x82\xbd\x82\xcc\x82\xa9\x81H\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x8e\x84\x82\xcd\x95\xb6\x8aw\x93I\x82\xc8\x82\xbd\x82\xc6\x82\xa6\x82\xaa\x8b\xea\x8e\xe8\x82\xbe\x81""B\x82\xaa\x81\\\x81\\\0\x82\xa0\x82\xcc\x8e\x9e\x82\xcc\x83\x84\x83""c\x82\xcc\x82\xbb\x82\xd4\x82\xe8\x81""c\x81""c\x88\xd9\x8f\xed\x82\xbe\x82\xc1\x82\xbd\0\0" },
-    { 0, "#0", "\x8e\x95\x8cs\x82\xa9\x82\xe7\x8c\x8c\x82\xaa\x8fo\x82\xbb\x82\xa4\x82\xc8\x98""b\x82\xbe\x82\xc8\x81""c\x81""c\0\0\0" },
+ccEvMsgData strMsg_2114B0[2] = {
+    { 0, "Lios", "What? What is going on?! The\0momentum of the Wave... stopped!\0We can do it!\0" },
+    { 0, "Aura", "No! You must run! You can't fight\0Cubia...\0\0" },
 };
 
-ccEvMsgData strMsg_31DEE0[31] = {
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xb2\x82\xdf\x82\xf1\x82\xcb\x81""c\x81""c\0\x82\xa0\x82\xbd\x82\xb5\x81""A\x82\xe0\x82\xa4\x81""A\x82\xb1\x82\xea\x88\xc8\x8f\xe3\x81\\\x81\\\0\0" },
-    { 0, "#0", "\x96\xb3\x97\x9d\x8b\xad\x82\xa2\x82\xcd\x82\xb5\x82\xcb\x82\xa5\x82\xe6\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xb5\x82\xc4\x82\xb5\x82\xc4\x81""B\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x81""B\0\x8e\x9f\x89\xf1\x81w\x8d\x95\x83o\x83\x89\x82\xcd\x8b\xc5\x82\xc9\x8eU\x82\xc1\x82\xbd\x81I\x81x\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xb6\x82\xe1\x82\xc8\x82\xad\x82\xc4\x81""A\x82\xa0\x82\xbd\x82\xb5\x82\xcb\x81\\\x81\\\0\x8bL\x89\xaf\x82\xaa\x81""A\x96\xdf\x82\xe8\x82\xa9\x82\xaf\x82\xc4\x82\xe9\x82\xdd\x82\xbd\x82\xa2\x82\xc8\x82\xcc\0\0" },
-    { 0, "#0", "\x82\xe6\x82\xa9\x82\xc1\x82\xbd\x82\xb6\x82\xe1\x82\xf1\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xc5\x82\xe0\x82\xb3\x81""c\x81""c\x92m\x82\xe7\x82\xc8\x82\xa2\x95\xfb\x82\xaa\x8dK\x82\xb9\x81\\\x81\\\0\x82\xc1\x82\xc4\x82\xb1\x82\xc6\x81""A\x82\xa0\x82\xe9\x82\xe6\x82\xcb\x81""B\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xbd\x82\xb5\x81""c\x81""c\x82\xb1\x82\xed\x82\xa2\x82\xcc\x81""B\x82\xa0\x82\xc8\x82\xbd\x82\xc6\x81""A\0\x8d\xa1\x82\xdc\x82\xc5\x82\xdd\x82\xbd\x82\xa2\x82\xc9\x98""b\x82\xb9\x82\xc8\x82\xad\x82\xc8\x82\xe9\x82\xc6\x82\xb5\x82\xbd\x82\xe7\x81""c\x81""c\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbb\x82\xa4\x8ev\x82\xa4\x82\xc6\x81""A\x82\xb7\x82\xb2\x82\xad\x81""A\x82\xb1\x82\xed\x82\xa2\x81""B\0\x82\xa4\x82\xa4\x82\xf1\x81\\\x81\\\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xc8\x82\xbd\x82\xcd\x82\xcb\x81""A\x82\xbb\x82\xf1\x82\xc8\x82\xb1\x82\xc6\x82\xc8\x82\xa2\x82\xc1\x82\xc4\x81""A\0\x8f\xce\x82\xa2\x82\xc6\x82\xce\x82\xb7\x82\xa9\x82\xe0\x82\xb5\x82\xea\x82\xc8\x82\xa2\x81""B\x82\xc5\x82\xe0\x82\xcb\x81\\\x81\\\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbf\x82\xaa\x82\xa4\x82\xf1\x82\xbe\x81""c\x81""c\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbe\x82\xc1\x82\xc4\x81""A\x82\xa0\x82\xbd\x82\xb5\x81\\\x81\\\0\x82\xa0\x82\xbd\x82\xb5\x81""A\x82\xe0\x82\xb5\x82\xa9\x82\xb5\x82\xbd\x82\xe7\x81\\\x81\\\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xc8\x82\xbd\x82\xcc\x81""A\0\x95\xea\x90""e\x82\xa9\x82\xe0\x82\xb5\x82\xea\x82\xc8\x82\xa2\x81""c\x81""c\0\x82\xbe\x82\xc1\x82\xbd\x82\xe7\x81""A\x82\xc7\x82\xa4\x82\xb7\x82\xe9\x81H\0" },
-    { 0, "#0", "\x82\xd1\x82\xc1\x82\xad\x82\xe8\x82\xb7\x82\xe9\x81""B\0\x82\xa4\x82\xed\x82\x9f\x82\xc1\x81""c\x81""c\x82\xc6\x82\xa9\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x8f\xe7\x92k\x82\xbe\x82\xc6\x8ev\x82\xc1\x82\xc4\x82\xe9\x82\xf1\x82\xbe\x81H\0\x82\xbe\x82\xc1\x82\xbd\x82\xe7\x81""A\x82\xc7\x82\xf1\x82\xc8\x82\xc9\x82\xa2\x82\xa2\x82\xa9\x81""c\x81""c\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xbd\x82\xb5\x81""A\x82\xb1\x82\xf1\x82\xc8\x82\xc9\x82\xaa\x82\xf1\x82\xce\x82\xc1\x82\xc4\x82\xe9\x82\xcc\x82\xc9\x81""A\0\x82\xc8\x82\xf1\x82\xc5\x97\xdc\x82\xaa\x8fo\x82\xbf\x82\xe1\x82\xa4\x82\xa9\x82\xc8\x82\x9f\x81""c\x81i\x8f\xce\x81j\0\0" },
-    { 0, "#0", "\x92m\x82\xe7\x82\xf1\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xc8\x82\xbd\x82\xcd\x81""A\0\x83N\x81[\x83\x8b\x82\xbe\x82\xcb\0\0" },
-    { 0, "#0", "\x82\xdc\x82\x9f\x81""A\x8e\xe5\x90l\x8c\xf6\x93I\x82\xc9\x82\xcd\x81""A\0\x82\xb1\x82\xf1\x82\xc8\x82\xe0\x82\xf1\x82\xbe\x82\xeb\x82\xa4\x81""B\0\0" },
-    { 0, "#0", "\x82\xa0\x82\xf1\x82\xbd\x81\\\x81\\\0\x82\xa8\x82\xea\x82\xcc\x95\xea\x82\xbf\x82\xe1\x82\xf1\x82\xa9\x82\xe0\x82\xb5\x82\xea\x82\xc8\x82\xa2\x81""A\x82\xc1\x82\xc4\x81H\0\0" },
-    { 0, "#0", "\x82\xbb\x82\xe8\x82\xe1\x81""A\x82\xb7\x82\xb2\x82\xa2\x81""B\0\x82\xe0\x82\xb5\x81""A\x82\xbb\x82\xea\x82\xaa\x83z\x83\x93\x83g\x81[\x82\xc8\x82\xe7\x81""A\0\0" },
-    { 0, "#0", "\x82\xb1\x82\xcc\x82\xa8\x82\xea\x82\xcd\x81""A\x82\xd0\x82\xe5\x82\xc1\x82\xc6\x82\xb7\x82\xe9\x82\xc6\x81""A\0\x82\xa0\x82\xf1\x82\xbd\x82\xcc\x83\x80\x83X\x83R\x82\xa9\x82\xe0\x82\xb5\x82\xea\x82\xcb\x82\xa5\x82\xed\x82\xaf\x82\xbe\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x97\xa7\x94h\x82\xc8\x82\xde\x82\xb7\x82\xb1\x81""c\x81""c\x90H\x82\xd7\x82\xbf\x82\xe1\x82\xa2\x82\xbd\x82\xa2\0\0\0" },
-    { 0, "#0", "\x82\xe2\x81""A\x82\xe2\x82\xdf\x82\xc4\x82\xe6\x81""B\x82\xa8\x82\xea\x81""c\x81""c\0\x95\x97\x98""C\x93\xfc\x82\xc1\x82\xc4\x82\xc8\x82\xa2\x82\xa9\x82\xe7\x81""c\x82\xb5\x82\xe5\x82\xc1\x82\xcf\x82\xa2\x81""B\0\0" },
-    { 0, "#0", "\x82\xa2\x82\xe2\x81""A\x82\xa0\x82\xcc\x81""A\x82\xc6\x82\xc9\x82\xa9\x82\xad\x81\\\x81\\\0\x82\xaa\x82\xf1\x82\xce\x82\xeb\x82\xa4\x82\xba\x82\xc1\x81I\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xaa\x82\xf1\x82\xce\x82\xea\x82\xce\x81""A\x82\xc7\x82\xa4\x82\xc9\x82\xa9\x82\xc8\x82\xe9\x81H\0\x82\xbb\x82\xea\x82\xc5\x81""A\x82\xc7\x82\xa4\x82\xc9\x82\xa9\x82\xc8\x82\xe9\x82\xf1\x82\xc8\x82\xe7\x81\\\x81\\\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xbd\x82\xb5\x81""A\x93|\x82\xea\x82\xe9\x82\xdc\x82\xc5\x82\xaa\x82\xf1\x82\xce\x82\xe9\x82\xe6\x81""B\0\x8e\x9f\x89\xf1\x81w\x97\x92\x82\xcc\x8c\xe3\x81""E\x95\x97\x8eq\x82\xb3\x82\xdc\x82\xcc\x8b""A\x8a\xd2\x81x\0\0" },
-    { 0, "#0", "\x82\xbb\x82\xc1\x82\xa9\x81""A\x8b""A\x82\xc1\x82\xc4\x82\xad\x82\xe9\x82\xf1\x82\xbe\x81""c\x81""c\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xbd\x82\xb5\x82\xe0\x81""A\x8b""A\x82\xc1\x82\xc4\x82\xb1\x82\xea\x82\xe9\x82\xc6\x82\xa2\x82\xa2\x82\xc8\x82\x9f\0\0\0" },
-    { 0, "#0", "\x91\xd2\x82\xc1\x82\xc4\x82\xe9\x82\xe6\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x81""c\x81""c\x8c\xb3\x8b""C\x82\xc5\x82\xcb\0\0\0" },
-    { 0, "#0", "\x82\xd6\x82\xf1\x82\xc8\x82\xcc\0\0\0" },
+ccEvMsgData strMsg_2114D0[20] = {
+    { 0, "#0", "This... This is Harald?\0\0\0" },
+    { 0, "BlackRose", "What?! Hey, you're nothing but a\0piece of rock!\0\0" },
+    { 0, "BlackRose", "You're responsible for the \"Cursed\0Wave\", aren't you?! All right\0then - fix this thing!\0" },
+    { 0, "BlackRose", "What? What are you saying?!\0\0\0" },
+    { 0, "#0", "Aura!\0\0\0" },
+    { 0, "BlackRose", "It's no use. This guy is totally \0gone.\0\0" },
+    { 0, "#0", "Aura, I have something I want to\0ask you. You said that I shouldn't\0fight Cubia. But why?\0" },
+    { 0, "Aura", "Cubia is the shadow. When there is\0light burning in the darkness, a\0shadow is born.\0" },
+    { 0, "Aura", "When the bracelet appeared in this\0world, Cubia was born as well.\0\0" },
+    { 0, "Aura", "The bracelet and Cubia are the\0opposite sides of the same coin.\0\0" },
+    { 0, "Aura", "Therefore... if you defeat Cubia\0the bracelet will be destroyed.\0\0" },
+    { 0, "#0", "Cubia must have already known that,\0and that's why it kept running\0away...\0" },
+    { 0, "Aura", "Cubia will no longer run away.\0Because... Because I have finally\0been released.\0" },
+    { 0, "BlackRose", "What do you mean?\0\0\0" },
+    { 0, "Lios", "Massive data believed to be the\0Wave is heading in your direction!\0\0" },
+    { 0, "Lios", "That's the last one! Destroy it!\0\0\0" },
+    { 0, "Aura", "Run away. It is not too late!\0\0\0" },
+    { 0, "#0", "We'll defeat it, and end this!\0\0\0" },
+    { 0, "Aura", "No. It's not... That is -\0\0\0" },
+    { 0, "#0", "Cubia....\0\0\0" },
 };
 
-ccEvMsgData strMsg_31E060[7] = {
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\0\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x82\xad\x82\xc2\x82\xad\x82\xc2\x82\xc6\x8e\xcf\x82\xa6\x82\xe9\x93\xf7\x82\xcc\x82\xb2\x82\xc6\0\x94M\x82\xad\x8f_\x82\xe7\x82\xa9\x82\xad\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x89\xfa\x82\xdf\x82\xcc\x95R\x82\xf0\x82\xa9\x82\xaf\x82\xe7\x82\xea\x81""A\x97n\x82\xaf\x82\xe6\0\x83`\x83\x83\x81[\x83V\x83\x85\x81[\x81@\x83i\x83x\x82\xcc\x92\x86\0\0" },
-    { 0, "\x88\xea\x93\xaf", "\x82\xe6\x82\xc1\x82\xb5\x82\xe1\x81I\0\0\0" },
-    { 0, 0, "\x82""d\x81`\x81`\x81`\x81`\x82\xc1\x81I\0\x82\xed\x82\xbd\x82\xb5\x82\xaa\x88\xab\x82\xa3\x82\xb2\x82\xb6\x82\xe1\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x82\x9f\x82\x9f\x82\x9f\x81""B\0\0" },
-    { 0, 0, "\x93\xa6\x82\xb0\x82\xc4\x82\xa2\x82\xbd\x82\xb1\x82\xc6\x82\xf0\x94""F\x82\xdf\x82\xdc\x82\xb7\x82\xe9\x82\xa3\x82\xa3\x81""B\0\x92\xed\x8eq\x82\xc9\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb9\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x81""B\0\0" },
-    { 0, 0, "\x82\xa4\x82\xc1\x82\xbb\x81@\x82\xaf\x82\xc1\x82\xaf\x82\xc1\x82\xaf\x81""B\0\x83o\x83""C\x83o\x83""C\x82\xbe\x82\xc9\x82\xa1\x81`\0\0" },
+ccEvMsgData strMsg_211650[20] = {
+    { 0, "#0", "This... This is Harald?\0\0\0" },
+    { 0, "BlackRose", "What?! Hey, you're nothing but a\0piece of rock!\0\0" },
+    { 0, "BlackRose", "You're responsible for the \"Cursed\0Wave\", aren't you?! All right\0then - fix this thing!\0" },
+    { 0, "BlackRose", "What? What are you saying?!\0\0\0" },
+    { 0, "#0", "Aura!\0\0\0" },
+    { 0, "BlackRose", "It's no use. The guy is totally \0gone.\0\0" },
+    { 0, "#0", "Aura, I have something I want to\0ask you. You said that I shouldn't\0fight Cubia. But why?\0" },
+    { 0, "Aura", "Cubia is the shadow. When there is\0light burning in the darkness, a\0shadow is born.\0" },
+    { 0, "Aura", "When the bracelet appeared in this\0world, Cubia was born as well.\0\0" },
+    { 0, "Aura", "The bracelet and Cubia are the\0opposite sides of the same coin.\0\0" },
+    { 0, "Aura", "Therefore... if you defeat Cubia\0the bracelet will be destroyed.\0\0" },
+    { 0, "#0", "Cubia must have already known that,\0and that's why it kept running\0away...\0" },
+    { 0, "Aura", "Cubia will no longer run. Because...\0Because I have finally been\0released.\0" },
+    { 0, "BlackRose", "What do you mean?\0\0\0" },
+    { 0, "Lios", "Massive data believed to be the\0Wave is heading in your\0direction!\0" },
+    { 0, "Lios", "That's the last one! Destroy it!\0\0\0" },
+    { 0, "Aura", "Run away. It is not too late!\0\0\0" },
+    { 0, "#0", "We'll defeat it, and end this!\0\0\0" },
+    { 0, "Aura", "No. It's not... That is -\0\0\0" },
+    { 0, "#0", "Cubia....\0\0\0" },
 };
 
-ccEvMsgData strMsg_31E0C0[3] = {
-    { 0, "#0", "\x82\xcd\x82\x9f\x82\xa2\x81""B\x82\xdc\x82\x9f\x82\xbd\x82\xcc\x82\xa7\x81`\x81`\x81""B\0\x83n\x82\x9f\x83i\x83~\x83Y\x82\xa3\x81@\x82\xbd\x82\x9f\x82\xe8\x82\xbd\x82\xe8\x82\xa1\x82\xa1\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xa0\x81""A\x82\xbb\x82\xf1\x82\xc8\x81""c\x81""c\x82\xc8\x82\xf1\x82\xc4\x82\xb1\x82\xc6\0\x82\xa8\x82\xbb\x82\xeb\x82\xb5\x82\xa2\x81""c\x81""c\0\0" },
-    { 0, 0, "\0\x81@\x81@#G\x83""A\x83""E\x83\x89\x82\xcc\x83Z\x83O\x83\x81\x83\x93\x83g\x82Q#W\x82\xf0\x8e\xe8\x82\xc9\x93\xfc\x82\xea\x82\xbd\0\0" },
+ccEvMsgData strMsg_211740[3] = {
+    { 0, "BlackRose", "I guess it's not running away.\0\0\0" },
+    { 0, "#0", "Fine. Then let's settle this.\0\0\0" },
+    { 0, "BlackRose", "For just once, I'll stick with you\0'til the end.\0\0" },
 };
 
-ccEvMsgData strMsg_31E0F0[19] = {
-    { 0, "\x83G\x83\x8b\x83N", "\x82\xd2\x81[\x82\xd2\x82\xd2\x81@\x8e\xf3\x90M\x82\xc5\x82\xab\x82\xc4\x82\xdc\x82\xb7\x82\xa9\x81H\x81@\x82\xd2\0\0\0" },
-    { 0, "\x83~\x83""A", "\x93{\x82\xe7\x82\xea\x83J\x83{\x83X\x82\xaa\x81""A\x8c\xa9\x82\xa6\x82\xc8\x82\xa2\x81""c\x81""c\0\x82\xc8\x82\xba\x81H\x81@\x82\xda\x82\xad\x81""A\x8e\x80\x82\xca\x82\xcc\x81H\0\0" },
-    { 0, "\x83G\x83\x8b\x83N", "\x83~\x83""A\x82\xdd\x82\xe5\x82\xf1\x81""c\x81""c\x88\xab\x82\xa2\x81""B\x88\xab\x82\xa2\x82\xe6\x81""B\x88\xab\x82\xb7\x82\xac\x81""B\0\x97\xc7\x82\xad\x82\xc8\x82\xa2\x93""d\x94g\x81""A\x82\xce\x82\xe8\x82\xce\x82\xe8\x81""B\x82\xa2\x82\xc1\x82\xcf\x82\xa2\x81""B\0\0" },
-    { 0, "\x83G\x83\x8b\x83N", "\x82\xda\x82\xab\x82\xe3\x81""A\x90S\x94z\x82\xbe\x82\xc1\x82\xd2\x82\xa1\x81""B\0\x82\xe0\x82\xc7\x82\xc1\x82\xc4\x82\xa8\x82\xa2\x82\xc5\x82\xe6\x82\xa7\x82\xf1\x81@\x82\xd5\0\0" },
-    { 0, "\x83~\x83""A", "\x93\xae\x95\xa8\x97\xec\x82\xcc\x83L\x83\x93\x83^\x83}\x81[\x83j\x82\xc9\0\x97""D\x82\xb5\x82\xad\x82\xb5\x82\xbd\x82\xcc\x82\xaa\x83}\x83Y\x82\xa9\x82\xc1\x82\xbd\x82\xa9\x82\xc8\x82\xa3\0\0" },
-    { 0, "\x83G\x83\x8b\x83N", "\x83""A\x83\x8b\x83^\x83""C\x83\x8b\x90\xaf\x82\xcc\x83W\x83\x87\x83{\x83W\x83\x87\x83r\x82\xb3\x82\xf1\x82\xc9\0\x91\x8a\x92k\x82\xb5\x82\xc4\x82\xdd\x82\xe6\x82\xa4\x82\xa9\x81""c\x81""c\x81H\0\0" },
-    { 0, "\x83G\x83\x8b\x83N", "\x82W\x82P\x81""D\x82R\x82l\x82g\x82\x9a\x82\xc5\x82\xa8\x91\x97\x82\xe8\x82\xb5\x82\xc4\x82\xdc\x82\xb7\x82\xc1\x82\xd5\0\0\0" },
-    { 0, "#0", "\x82\xa0\x82\xa2\x82\xa9\x82\xed\x82\xe7\x82\xb8\x82\xc5\x82\xf1\x82\xc8\x82\x9f\x81i\x8f\xce\x81j\0\0\0" },
-    { 0, "\x83~\x83""A", "\x82\xe6\x82\xe9\x82\xc8\x82\xc1\x81I\x81@\x92\xe1\x8b\x89\x97\xec\x82\xcc\x8eq\x82\xdf\x82\xc1\x81I\0\0\0" },
-    { 0, "#0", "\x82\xa8\x82\xea\x82\xcc\x95\xea\x82\xbf\x82\xe1\x82\xf1\x82\xcd\x92\xe1\x8b\x89\x97\xec\x82\xc8\x82\xcc\x82\xa9\x82\xc1\x81H\0\0\0" },
-    { 0, "\x83~\x83""A", "\x82\xcd\x82\xc1\x81""c\x81""c\x82\xda\x82\xad\x82\xcd\x81""c\x81""c\0\x82\xc8\x82\xc9\x82\xa7\x82\xc1\x81I\x81@\x8f\x9f\x82\xc2\x82\xe0\x82\xf1\x82\xa9\x82\xc1\x81I\0\0" },
-    { 0, "\x83G\x83\x8b\x83N", "\x95\x89\x82\xaf\x82\xe9\x82\xcc\x81H\x81@\x82\xde\x82\xc9\x82\xe5\x81[\x82\xf1\0\0\0" },
-    { 0, "\x83~\x83""A", "\x8b`\x8f\x95\x82\xb3\x82\xf1\x81""c\x81""c\0\0\0" },
-    { 0, "\x83G\x83\x8b\x83N", "\x83~\x83""A\x82\xdd\x82\xe5\x82\xf1\x81""A\x82\xe0\x82\xb5\x82\xa9\x82\xb5\x82\xc4\x82\xd8\x82\xdb\x81""c\x81""c\0\x89\xbd\x82\xa9\x82\xc9\x81""A\x8e\xe6\x82\xe8\x82\xc2\x82\xa9\x82\xea\x82\xbd\x82\xcc\x82\xa9\x82\xe0\x82\xd2\x82\xa1\0\0" },
-    { 0, "#0", "\x92\xe1\x8b\x89\x97\xec\x81H\0\0\0" },
-    { 0, "\x83G\x83\x8b\x83N", "\x8b\xe0\x90\xaf\x90l\x82\xb3\x82\xf1\x82\xcc\x82\xd3\x82\xe8\x82\xb5\x82\xbd\x81""A\0\x83w\x83\x93\x82\xc8\x83\x84\x83""c\x82\xaa\x91\xbd\x82\xa2\x82\xc1\x82\xd2\x81""B\0\0" },
-    { 0, "\x83G\x83\x8b\x83N", "\x82\xd2\x82\xe5\x82\xd2\x82\xe5\x82\xd2\x82\xe5\x81""B\x92\xb9\x82\xaa\x82\xa4\x82\xe9\x82\xb3\x82\xa2\x82\xc1\x82\xd5\x82\xa3\0\0\0" },
-    { 0, "#0", "\x81""c\x81""c\x82\xb5\x82\xc1\x82\xa9\x82\xe8\x82\xb5\x82\xeb\x81I\0\0\0" },
-    { 0, "\x83G\x83\x8b\x83N", "\x96{\x93\xfa\x82\xcc\x95\xfa\x91\x97\x82\xcd\x8fI\x97\xb9\x82\xb5\x82\xdc\x82\xb5\x82\xbd\0\0\0" },
+ccEvMsgData strMsg_211770[10] = {
+    { 0, "BlackRose", "Do you think we can really defeat\0it?\0\0" },
+    { 0, "#0", "......\0\0\0" },
+    { 0, "#0", "BlackRose - strike my bracelet!\0\0\0" },
+    { 0, "BlackRose", "You want me to do what?! Hey, what\0that hell are you saying?!\0\0" },
+    { 0, "#0", "If they're two sides of the same\0coin, then this would settle it!\0\0" },
+    { 0, "BlackRose", "But the bracelet, it's...\0\0\0" },
+    { 0, "#0", "Forget about the bracelet! We're\0in danger!\0\0" },
+    { 0, "BlackRose", "......\0\0\0" },
+    { 0, "#0", "If you can't do it -\0\0\0" },
+    { 0, "BlackRose", "Oh, all right! Fine, I'll do it!\0I'll do it, so shut up!\0\0" },
 };
 
-ccEvMsgData strMsg_31E1E0[8] = {
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xbd\x82\xdf\x82\xb1\x81""c\x81""c\x82\xc8\x82\xba\x81""A\x82\xb1\x82\xb1\x82\xc9\x81H\0\0\0" },
-    { 0, "#0", "\x82\xa0\x82\xd3\x82\xea\x82\xbb\x82\xa4\x82\xbe\x82\xba\x82\xc1\x81""c\x81""c\x81I\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xa2\x82\xa2\x93\xf5\x82\xa2\x82\xbe\x81""c\x81""c\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x98""e\x96\xd1\x82\xcd\x8f\x88\x97\x9d\x82\xb5\x82\xc8\x82\xa2\x95\xfb\x82\xaa\x8d""D\x82\xab\x82\xc5\x82\xb7\x82\xa9\x81H\0\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xa8\x81""A\x89\xb4\x82\xcd\x82\xe6\x82\xa7\x81""A\0\x92\xca\x82\xe8\x82\xb7\x82\xaa\x82\xe8\x82\xcc\x97\xac\x82\xea\x8e\xd2\x82\xc5\x82\xb2\x82\xb4\x82\xf1\x82\xb7\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xb7\x82\xb2\x82\xa2\x81""c\x81""c\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x8c\xa9\x82\xa9\x82\xaf\x82\xc9\x98""f\x82\xed\x82\xb3\x82\xea\x82\xe9\x82\xc8\x81I\0\x96\xe2\x91\xe8\x82\xcd\x83""A\x83\x8b\x83S\x83\x8a\x83Y\x83\x80\x82\xc6\x83p\x83\x89\x83\x81\x81[\x83^\x82\xbe\x81I\0\0" },
-    { 0, "#0", "\x88\xd9\x8b\xb3\x93k\x82\xcc\x8dl\x82\xa6\x82\xe9\x82\xb1\x82\xc6\x82\xcd\x82\xed\x82\xa9\x82\xf1\x82\xcb\x82\xa5\x82\xc1\x81I\0\0\0" },
+ccEvMsgData strMsg_2117F0[10] = {
+    { 0, "Balmung", "No. It's impossible.\0\0\0" },
+    { 0, "BlackRose", "No! We'll lose if we give up!\0\0\0" },
+    { 0, "#0", "Give Orca back!\0\0\0" },
+    { 0, "Aura", "Everyone is here. We are all\0fighting.\0\0" },
+    { 0, "Orca", "I can't just let you guys handle\0it alone!\0\0" },
+    { 0, "Kazu", "Sis! You're BlackRose, right?\0\0\0" },
+    { 0, "Sieg", "Balmung of the Azure Sky, Orca of\0the Azure Sea - I do not want to\0lose to you!\0" },
+    { 0, "CC Corp. Employees", "Go Chief!\0\0\0" },
+    { 0, "Lios", "I'm section chief now!\0\0\0" },
+    { 0, "#0", "Damn you!\0\0\0" },
 };
 
-ccEvMsgData strMsg_31E240[35] = {
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x89\xb4\x82\xc9\x8f\xac\x8d\xd7\x8dH\x82\xaa\x92\xca\x97p\x82\xb7\x82\xe9\x82\xc6\x8ev\x82\xc1\x82\xbd\x82\xe7\x81""A\0\x91\xe5\x8a\xd4\x88\xe1\x82\xa2\x82\xbe\x82\xba\x81""B\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x89\xb4\x82\xcd\x81""A\x93\xc1\x82\xc9\x81""A\x83J\x83\x93\x82\xaa\x89s\x82\xad\x82\xc4\x82\xc8\x81""c\x81""c\0\x82\xa8\x82\xdc\x82\xa6\x82\xcd\x81""A\x82\xab\x82\xc1\x82\xc6\x81""A\x83""A\x83\x93\x83j\x83\x87\x83\x93\x83n\x83Z\x83\x88\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbb\x82\xa4\x82\xa2\x82\xa4\x82\xa0\x82\xc8\x82\xbd\x82\xcd\x83""A\x83\x93\x83|\x83\x93\x83^\x83\x93\0\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xd6\x82\xd6\x81""B\x89\xb4\x82\xcd\x82\xe6\x81""A\x8d\x91\x92\x86\x82\xf0\x93n\x82\xe8\x95\xe0\x82\xa2\x82\xc4\x81""A\0\x82X\x82X\x94\xad\x82\xcc\x92""e\x82\xf0\x82\xd4\x82\xc1\x82\xcf\x82\xc8\x82\xb5\x82\xc4\x82\xab\x82\xbd\x81""B\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xc8\x82\xf1\x82\xc8\x82\xe7\x81""A\x82P\x82O\x82O\x94\xad\x96\xda\x81""A\x82\xa8\x82\xdc\x82\xa6\x82\xc9\x81\\\x81\\\0\x83u\x83`\x82\xb1\x82\xf1\x82\xc5\x82\xe2\x82\xc1\x82\xc4\x82\xe0\x82\xa2\x82\xa2\x82\xf1\x82\xbe\x82\xba\x81I\0\0" },
-    { 0, "#0", "\x82\xa0\x82\xf1\x82\xbd\x82\xcc\x83R\x83\x93\x83Z\x83v\x83g\x82\xaa\x81""A\0\x82\xe6\x82\xad\x81""A\x82\xed\x82\xa9\x82\xe7\x82\xcb\x82\xa5\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x83R\x83\x93\x83Z\x83v\x83g\x82\xcc\x88\xd3\x96\xa1\x81""A\x92m\x82\xc1\x82\xc4\x82\xe9\x82\xcc\x82\xa9\x81H\0\0\0" },
-    { 0, "#0", "\x82\xdc\x82\x9f\x82\xc8\x81""B\0\x82\xbb\x82\xea\x82\xcd\x81""A\x82\xc6\x82\xe0\x82\xa9\x82\xad\x81""c\x81""c\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x92\x83\x94\xd4\x82\xcd\x81""A\x8fI\x82\xed\x82\xe8\x82\xbe\x82\xc1\x81I\0\x8f\xce\x82\xa4\x82\xbc\x82\xc1\x81I\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x95\xa0\x82\xaa\x8f\xce\x82\xa4\x81""A\x88\xdd\x82\xaa\x8f\xce\x82\xa4\x81""A\x92\xb0\x82\xe0\x8f\xce\x82\xa4\x81I\0\x83P\x83""c\x82\xdf\x82\xc7\x82\xdc\x82\xc5\x8f\xce\x82\xa4\x82\xed\x82\xc1\x81I\0\0" },
-    { 0, "#0", "\x82\xa8\x82\xea\x82\xcc\x83\x80\x83X\x83R\x82\xe0\x8f\xce\x82\xa4\x82\xba\x81""B\x82\xc8\x82\xba\x82\xc1\x82\xc4\x81\\\x81\\\0\x82\xbf\x82\xe5\x82\xa2\x82\xc6\x8a\xe1\x82\xf0\x95`\x82\xa2\x82\xc4\x82\xe2\x82\xe8\x82\xe1\x81""A\x82\xd9\x82\xe7\x81""B\0\0" },
-    { 0, "#0", "\x83N\x83""b\x83L\x81[\x83\x82\x83\x93\x83X\x83^\x81[\x82\xdd\x82\xbd\x82\xa2\x82\xbe\x82\xeb\x81H\0\x82\xe2\x82\xde\x82\xe2\x82\xde\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xa8\x82\xdc\x82\xa6\x81""c\x81""c\x82\xe2\x82\xe9\x82\xc8\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x81""B\0\x8e\x9f\x89\xf1\x81w\x91\x96\x82\xe9\x91\xf2\x88\xc1\x98""a\x8f\xae\x81""A\x96k\x82\xd6\x81I\x81x\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x82\xa8\x82\xa8\x81""A\x82\xaf\x82\xeb\x82\xaf\x82\xeb\x82\xc8\x94\xaf\x82\xc6\x8d\x9c\0\x82\xa9\x82\xb6\x82\xa9\x82\xf1\x82\xc5\x81@\x8aP\x82\xab\x8d\x9e\x82\xde\x82\xcd\x81@\x8b\xb6\x8b""C\x82\xcc\x8c\x8e\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x89\xf0\x8e\xdf\x82\xcd\x81H\0\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x95s\x97v\x81""B\0\x94\xbb\x82\xeb\x82\xa4\x82\xc6\x82\xb7\x82\xe9\x82\xc8\x81""B\x8a\xb4\x82\xb6\x82\xe9\x82\xcc\x82\xbe\x81""B\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x8b\xea\x82\xa2\x89\xca\x93\xf7\x82\xcc\x8f`\x82\xc6\0\x8e\xe1\x82\xa2\x93\xf7\x82\xcc\x8f`\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x82\xe2\x82\xb9\x82\xbd\x8c\xbe\x97t\x82\xbe\x82\xaf\x82\xaa\x8e""c\x8b\xbf\x82\xb7\x82\xe9\x92\xeb\0\x82\xa8\x8f\xb5\x82\xab\x82\xc9\x82\xa0\x82\xb8\x82\xa9\x82\xc1\x82\xbd\x81@\x82\xed\x82\xbd\x82\xb5\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x96\xf0\x8e\xd2\x82\xaa\x82\xbb\x82\xeb\x82\xc1\x82\xbd\x82\xc6\x82\xa2\x82\xa4\x82\xed\x82\xaf\x82\xbe\x81""B\0\x82P\x8b\xc8\x81""A\x89\xcc\x82\xa4\x82\xa9\0\0" },
-    { 0, "#0", "\x82\xc6\x82\xdf\x82\xcb\x82\xa5\x82\xaf\x82\xc7\x82\xe6\x82\xa7\x81""B\0\x82\xbb\x82\xeb\x82\xbb\x82\xeb\x8aj\x90S\x82\xc9\x93\xfc\x82\xeb\x82\xa4\x82\xba\x82\xa5\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x93\xfc\x82\xea\x82\xc4\x82\xa2\x82\xa2\x82\xf1\x82\xbe\x82\xc8\x81H\0\0\0" },
-    { 0, "#0", "\x82\xe2\x82\xc8\x82\xb1\x82\xc1\x82\xbd\x81""B\0\x82\xbb\x82\xea\x82\xe6\x82\xa9\x81""A\x82\xa8\x82\xea\x82\xaa\x8c\xbe\x82\xa2\x82\xbd\x82\xa2\x82\xcc\x82\xcd\x81\\\x81\\\0\x82\xb1\x82\xcc\x90\xe6\x81""A\x82\xc7\x82\xa4\x82\xb7\x82\xf1\x82\xbe\x82\xe6\x81\\\x81\\\x82\xc1\x82\xc4\x82\xb1\x82\xc6\x82\xb3\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x8e\xe5\x90l\x8c\xf6\x82\xcd\x82\xc1\x82\xc4\x82\xad\x8e\xa9\x90M\x82\xaa\x82\xc8\x82\xad\x82\xc8\x82\xc1\x82\xbd\x82\xa9\x81""B\0\x82\xc8\x82\xe7\x81""A\x82\xa2\x82\xc2\x82\xc5\x82\xe0\x81""A\x91\xe3\x82\xed\x82\xe9\x82\xba\x81""B\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x81\\\x81\\\x82\xc4\x81""A\x82\xe4\x81[\x82\xa9\x81""B\0\x82\xa8\x82\xdc\x82\xa6\x82\xb3\x81""A\x82\xbf\x82\xe5\x82\xc1\x82\xc6\x81""A\0#B\x83\xb0\x97\xdc\x82\xb7\x82\xe9\x81@\x8f\xc5\x94M\x82\xcc\x81@\x93\xac\x8bZ\x8f\xea#W\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x8ds\x82\xc1\x82\xc4\x97\x88\x82\xa2\x82\xe2\x81""B\0\x82\xd9\x82\xf1\x82\xc5\x81""A\x82\xc8\x82\xf1\x82\xa9\x8e\xe6\x82\xc1\x82\xc4\x82\xb1\x82\xa2\x81""B\0\x82\xc5\x82\xc8\x82\xab\x82\xe1\x81""A\x82\xa8\x82\xdc\x82\xa6\x8e\xe5\x90l\x8c\xf6\x81""A\x83N\x83r\x82\xc8\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x83N\x83r\x82\xc8\x82\xf1\x82\xc4\x81""A\x82\xed\x82\xbd\x82\xb5\x82\xaa\x82\xb3\x82\xb9\x82\xc8\x82\xa2\x82\xc1\x81I\0\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xbe\x82\xaa\x81""A\x95K\x8e""E\x8bZ\x82\xcd\x95\x95\x82\xb6\x82\xe9\x81I\0\x89\x9c\x8b`\x88\xc3\x8d\x95\x8bz\x8d\xb0\x97\xd6\x8f\xb6\x94j\x82\xcd\x8eg\x82\xa4\x82\xc8\x81""B\0\x8e\xe5\x90l\x8c\xf6\x82\xc9\x97^\x82\xa6\x82\xe7\x82\xea\x82\xbd\x8e\x8e\x97\xfb\x82\xc1\x82\xc4\x82\xed\x82\xaf\x82\xbe\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbb\x82\xf1\x82\xc8\x81""c\x81""c\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x81""B\0\x8e\x9f\x89\xf1\x81w\x83J\x83""c\x83I\x81@\x90\xe2\x91\xcc\x90\xe2\x96\xbd\x81I\x81x\0\0" },
-    { 0, "#0", "\x8f\xc4\x82\xab\x93\xf7\x82\xc8\x82\xe7\x82S\x90l\x91O\x82\xcd\x82\xa2\x82\xaf\x82\xe9\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x92\x86\x93r\x94\xbc\x92[\x82\xc8\x90\x94\x82\xbe\x82\xcb\x81""c\x81""c\0\x90S\x94z\x82\xbe\x82\x9f\x81""B\x82\xb7\x82\xb2\x82\xad\x81""A\x90S\x94z\x81""B\0\x8a\xeb\x8c\xaf\x82\xaa\x82\xa0\x82\xd4\x82\xc8\x82\xa2\x82\xc8\x82\x9f\0" },
-    { 0, "#0", "\x82\xbb\x82\xea\x82\xc5\x92\xe2\x91\xd8\x82\xb5\x82\xbd\x95\xa8\x8c\xea\x82\xaa\x91O\x90i\x82\xb7\x82\xe9\x82\xc8\x82\xe7\x81""A\0\x82\xa8\x82\xea\x82\xcd\x81""A\x82\xc8\x82\xf1\x82\xbe\x82\xc1\x82\xc4\x82\xe2\x82\xc1\x82\xc4\x82\xe2\x82\xe9\x82\xb3\x81I\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xb6\x82\xe1\x82\xa0\x82\xa8\x82\xdc\x82\xa6\x81""A\x83\x8c\x83Y\x82\xc9\x82\xc8\x82\xea\x82\xe9\x82\xa9\x82\xe6\x81H\0\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x91\xe5\x8a""C\x8c\xb4\x82\xf0\x8a\x8a\x8b\xf3\x82\xb7\x82\xe9\x89\xeb\x82\xc8\x90\xb8\x97\xec\x82\xe6\0\x82\xb3\x82\xf1\x82\xb4\x82\xdf\x82\xad\x92\xaa\x91\x9b\x82\xc6\x89\xa9\x8b\xe0\x82\xcc\x91\xbe\x97z\x8bP\x82\xaf\x82\xe9\0\x8eq\x82\xe7\x82\xe6\x81@\x82\xc8\x82\xa6\x82\xbd\x90g\x91\xcc\x82\xf0\x81@\x8e\xcc\x82\xc4\x82\xe6\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xc7\x82\xa4\x82\xb5\x82\xe6\x82\xa4\x81""c\x81""c\0\x8e\x9f\x89\xf1\x81w\x93y\x8d\xb6\x89q\x96\xe5\x82\xcd\x82Q\x93x\x8e\x80\x82\xca\x81I\x81x\0\0" },
+ccEvMsgData strMsg_211870[7] = {
+    { 0, "Helba", "The server!\0\0\0" },
+    { 0, "Lios", "What?!\0\0\0" },
+    { 0, "Helba", "It's crashing! No! It can't\0sustain...\0\0" },
+    { 0, "#0", "We're almost there! Helba!\0\0\0" },
+    { 0, "Balmung", "It recovered?!\0\0\0" },
+    { 0, "Helba", "Who knows... but one thing's for\0certain. My server is dead.\0\0" },
+    { 0, "#0", "It doesn't matter. Now is the time\0to end this!\0\0" },
 };
 
-ccEvMsgData strMsg_31E3F0[3] = {
-    { 0, "\x83w\x83\x8b\x83o", "\x82\xb3\x82\xcb\x82\xe0\x82\xb1\x82\xb5\x81@\x82\xb7\x82\xab\x82\xbd\x82\xd7\x82\xeb\0\x82\xa6\x82\xaf\x82\xa6\x82\xaf\x82\xe2\x82\x9f\x82\xf1\x82\xc1\x81I\0\0" },
-    { 0, "\x88\xea\x93\xaf", "\x82\xc8\x82\xf1\x82\xb6\x82\xe1\x81""A\x82\xbb\x82\xe8\x82\xe1\x81`\x82\xc1\x81I\x81H\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x91o\x8eq\x82\xcc\x96\xba\x81\\\x81\\\x82\xbb\x81""A\x82\xbb\x82\xf1\x82\xc8\x81""B\x82\xa0\x82\xa0\x82\xa0\x82\xa0\0\0\0" },
+ccEvMsgData strMsg_2118C8[1] = {
+    { 0, "#0", "We did it.\0\0\0" },
 };
 
-ccEvMsgData strMsg_31E420[9] = {
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x91\x8b\x82\xf0\x8aJ\x82\xaf\x82\xea\x82\xce\x81\\\x81\\\0\x93\xf1\x90l\x82\xc5\x81@\x94G\x82\xea\x82\xbd\x81@\x83x\x83""C\x83u\x83\x8a\x83""b\x83W\x81""B\0\0" },
-    { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xa0\x82\xce\x82\xe6\x81""B\x8dK\x82\xb9\x82\xc9\x82\xc8\x82\xe9\x82\xf1\x82\xbe\x82\xba\0\0\0" },
-    { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82R\x82W\x82O\x82O\x83K\x83""E\x83X\x82\xcc\x8e\xa5\x97\xcd\x82\xaa\x8c\xf8\x82\xa2\x82\xbd\x82\xa9\0\0\0" },
-    { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xed\x82\xbd\x82\xb5\x81""c\x81""c\x82\xa2\x82\xaf\x82\xbb\x82\xa4\x82\xc1\x81I\0\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x82\xde\x82\xb9\x82\xa9\x82\xa6\x82\xe9\x81@\x96\xe9\x82\xcc\x93""f\x91\xa7\0\x90\xb8\xe3k\x82\xc8\x8e\xa9\x93\xae\x90H\x8a\xed\x90\xf4\x82\xa2\x82\xaa\x8c\xea\x82\xe9\0\0" },
-    { 0, "\x83w\x83\x8b\x83o", "\x96\xd1\x8c\x8a\x82\xc9\x82\xb5\x82\xdd\x82\xed\x82\xbd\x82\xe9\x81@\x88\xc0\x82\xa2\x8c\xbe\x97t\0\x8f\x9f\x97\x98\x82\xbe\0\x95\xbd\x93\xfa\x82\xcd\x81""c\x81""c\0" },
-    { 0, "\x83\x8f\x83""C\x83Y\x83}\x83\x93", "\x82\xda\x82\xad\x82\xcc\x90S\x91\x9f\x82\xe0\x81""A\x93\xae\x82\xa2\x82\xc4\x82\xa2\x82\xe9\x81""B\0\x82\xb1\x82\xea\x82\xcd\x81""A\x89\xe4\x81X\x82\xaa\x8e\xa9\x97\xa7\x82\xb7\x82\xe9\x82\xbd\x82\xdf\x82\xcc\x90\xed\x82\xa2\x82\xbe\0\0" },
-    { 0, "#0", "\x93G\x82\xaa\x83n\x83""b\x83L\x83\x8a\x82\xb5\x82\xbd\x82\xe6\x82\xa4\x82\xbe\x82\xc8\x82\xc1\x81I\0\x8ev\x82\xa2\x82\xc7\x82\xa8\x82\xe8\x82\xc9\x82\xb3\x82\xb9\x82\xe9\x82\xa9\x82\xe6\x82\xc1\x81I\x81I\0\0" },
-    { 0, "#0", "\x82\xb1\x82\xf1\x82\xc8\x82\xd3\x82\xb4\x82\xaf\x82\xbd\x98""b\x81\\\x81\\\0\x82\xdf\x82\xbf\x82\xe1\x82\xad\x82\xbf\x82\xe1\x82\xc9\x82\xb5\x82\xc4\x82\xe2\x82\xe9\x82\xba\x82\xc1\x81I\x81I\0\0" },
+ccEvMsgData strMsg_2118E0[9] = {
+    { 0, "#0", "It's Drain Heart!\0\0\0" },
+    { 0, "Balmung", "This is it.\0\0\0" },
+    { 0, "#0", "Balmung!\0\0\0" },
+    { 0, "BlackRose", "Aaah!\0\0\0" },
+    { 0, "#0", "BlackRose!\0\0\0" },
+    { 0, "Elk", "Ahhhhh!!\0\0\0" },
+    { 0, "#0", "Elk?!\0\0\0" },
+    { 0, "Elk", "I'm sorry. I... I was only thinking\0about myself.\0\0" },
+    { 0, "#0", "......\0\0\0" },
 };
 
-ccEvMsgData strMsg_31E490[4] = {
+ccEvMsgData strMsg_211950[4] = {
+    { 0, "#0", "I won't. I'm not giving up!\0\0\0" },
+    { 0, "#0", "Aura...?\0\0\0" },
+    { 0, "Aura", "Mother...\0\0\0" },
+    { 0, "#0", "Aura!!\0\0\0" },
+};
+
+ccEvMsgData strMsg_211980[3] = {
+    { 0, "#0", "Aura...?\0\0\0" },
+    { 0, "Aura", "Mother...\0\0\0" },
+    { 0, "#0", "Aura!!\0\0\0" },
+};
+
+ccEvMsgData strMsg_2119B0[10] = {
+    { 0, "Helba", "Data stabilized. You did it.\0\0\0" },
+    { 0, "#0", "I heard... I heard Aura's voice.\0Except she...\0\0" },
+    { 0, "Balmung", "She was born. Both her and\0Morganna...\0\0" },
+    { 0, "Balmung", "To be born... To be born, they may\0have had to die first.\0\0" },
+    { 0, "Wiseman", "Apoptosis - it is one of the\0patterns of life and death.\0\0" },
+    { 0, "BlackRose", "The world's always being changed\0by everyone's hearts.\0\0" },
+    { 0, "Mistral", "Oh, I got kicked by my baby! :D\0\0\0" },
+    { 0, "Lios", "Is it finally over now? Is it...?\0\0\0" },
+    { 0, "#0", "No.\0\0\0" },
+    { 0, "#0", "It's just begun.\0\0\0" },
+};
+
+ccEvMsgData strMsg_211A30[5] = {
+    { 0, "Balmung", "It's not working!\0\0\0" },
+    { 0, "BlackRose", "What is going on?!\0\0\0" },
+    { 0, "Balmung", "Can we do it?!\0\0\0" },
+    { 0, "#0", "We have to. We can't give up here!\0\0\0" },
+    { 0, "#0", "Let's go!\0\0\0" },
+};
+
+ccEvMsgData strMsg3010[8] = {
+    { 0, "Tsukasa", "I'm afraid I can't tell you how my\0guardian came to me.\0\0" },
+    { 0, "Mimiru", "Hmm... Well, I was wondering about that, \0too, but... um... by any chance, would \0you happen to be a girl? \0" },
+    { 0, "Mimiru", "You know what I mean, right? Are you, \0the player, a girl?\0\0" },
+    { 0, "Tsukasa", "Not that it's any of your business... \0I'm a guy. Why are you asking that?\0You're weird. \0" },
+    { 0, "Tsukasa", "Just what are you up to? Why do you \0think that I'm a girl... and why would\0that really matter?\0" },
+    { 0, "Mimiru", "Because we wanted to know if you were \0okay in real life...\0\0" },
+    { 0, "Tsukasa", "So you just went and snooped around?\0\0\0" },
+    { 0, "Bear", "I'm sorry, but we did just that.\0\0\0" },
+};
+
+ccEvMsgData strMsg3020[8] = {
+    { 0, "Sora", "Your member address, if you please.\0\0\0" },
+    { 0, "Sora", "Tell me, what do you think of my style? \0I could be a powerful ally for you... But \0you'll have to trust \0" },
+    { 0, "BT", "Huh, You're a fool.\0\0\0" },
+    { 0, "Sora", "Hmm. Boring and smart, or interesting \0and foolish, what's your preference?\0\0" },
+    { 0, "BT", "But, the worst of all is a boring fool... \0like you are.\0\0" },
+    { 0, "Sora", "I like that... A sharp tongue... \0Your member address, please, last \0chance.\0" },
+    { 0, "BT", "Not a chance.\0\0\0" },
+    { 0, "Sota", "That's truly a shame.\0\0\0" },
+};
+
+ccEvMsgData strMsg3030[13] = {
+    { 0, "Silver Knight", "If it could be done, I would have done \0it by now. \0\0" },
+    { 0, "Silver Knight", "It is much easier for us to contact \0the person directly... rather than just \0blindly chasing him around the net.\0" },
+    { 0, "Subaru", "Silver Knight.\0\0\0" },
+    { 0, "BT", "So, you're the knight the Wavemaster \0defeated.\0\0" },
+    { 0, "Silver Knight", "It wasn't him. It was a strange monster \0I've never seen before.\0\0" },
+    { 0, "BT", "Hmm. That's too bad.\0\0\0" },
+    { 0, "Mimiru", "Well, wait a minute. \0He doesn't mean to do anything wrong. \0\0" },
+    { 0, "Mimiru", "Well, he's doing... he's doing something. \0wrong... but it's not really, he doesn't \0really mean, I... \0" },
+    { 0, "BT", "Just spit it out!\0\0\0" },
+    { 0, "Bear", "She means it's possible that he is also \0a victim, as much as we all are.\0\0" },
+    { 0, "Silver Knight", "This conversation is over.\0\0\0" },
+    { 0, "Bear", "No, friend. I agree with most of her \0assumptions.\0\0" },
+    { 0, "Subaru", "Please explain yourself.\0\0\0" },
+};
+
+ccEvMsgData strMsg3040[4] = {
+    { 0, "Crim", "Whoa!  If you both don't stop right \0there, then I won't be responsible for \0what happens next!\0" },
+    { 0, "Sora", "You go on ahead!\0\0\0" },
+    { 0, "Crim", "We meet again.\0\0\0" },
+    { 0, "Crim", "Stand still!\0\0\0" },
+};
+
+ccEvMsgData strMsg_212240[4] = {
     { 0, "#0", "That's...\0\0\0" },
     { 0, "#0", "Skeith's... wand?!\0\0\0" },
     { 0, "#0", "?\0\0\0" },
     { 0, "#0", "\"Thank you\"?\0\0\0" },
 };
 
-ccEvMsgData strMsg_31E4C0[3] = {
+ccEvMsgData strMsg_212270[3] = {
     { 0, "#0", "Elk?\0\0\0" },
     { 0, "#0", "What are you doing here?\0\0\0" },
     { 0, "Elk", "Um, I... was looking for Mia,\0but...\0\0" },
 };
 
-ccEvMsgData strMsg_31E4F0[10] = {
+ccEvMsgData strMsg_2122A0[10] = {
     { 0, "Bear", "Great job. That was a nice fight.\0\0\0" },
     { 0, "#0", "Hm? Orca?!\0\0\0" },
     { 0, "Bear", "No, no, this old man isn't that\0famous. I'm Bear. Nice to meet\0you.\0" },
@@ -527,7 +890,7 @@ ccEvMsgData strMsg_31E4F0[10] = {
     { 0, "Elk", "I wasn't able to find Mia here\0either. I'll go look elsewhere.\0\0" },
 };
 
-ccEvMsgData strMsg_31E570[13] = {
+ccEvMsgData strMsg_212320[13] = {
     { 0, "Terajima Ryoko", "An enemy! Let's get him!\0\0\0" },
     { 0, "#0", "No, wait! Don't rush in so\0recklessly!\0\0" },
     { 0, "Terajima Ryoko", "Take that!\0\0\0" },
@@ -536,9 +899,121 @@ ccEvMsgData strMsg_31E570[13] = {
     { 0, "#0", "Are you all right?\0\0\0" },
     { 0, "Terajima Ryoko", "I'm sorry. I was out of line and\0I... I... I attacked carelessly.\0\0" },
     { 0, "Terajima Ryoko", "I'm completely... useless. I mess\0things up every single time,\0without fail.\0" },
-    { 0, "Terajima Ryoko", "I can't apologize enough. Please,\0forgive me.\0\0" },
+    { 0, "Terajima Ryoko", "I can't apologise enough. Please,\0forgive me.\0\0" },
     { 0, "#0", "Hmm, if that's truly how you feel,\0then all you have to do is change.\0I'm sure you can do it.\0" },
     { 0, "#0", "Everybody, including me, likes you\0a lot.\0\0" },
     { 0, "Terajima Ryoko", "Thank you so very much!\0\0\0" },
     { 0, "Terajima Ryoko", "Even in a game, I cause trouble\0for other people.\0\0" },
+};
+
+ccEvMsgData strMsg_2123C0[23] = {
+    { 0, "BlackRose", "This time we're going right.\0\0\0" },
+    { 0, "Terajima Ryoko", "No. We should go left.\0\0\0" },
+    { 0, "BlackRose", "Hey you! Cut that out! Right is\0the way to go!\0\0" },
+    { 0, "Terajima Ryoko", "What?! I won't take this anymore.\0\0\0" },
+    { 0, "Terajima Ryoko", "Tell me why - why are you coming\0with us to this dungeon in the\0first place?\0" },
+    { 0, "BlackRose", "Because I'me the one who invited\0him!\0\0" },
+    { 0, "Terajima Ryoko", "Oh, is that true?\0\0\0" },
+    { 0, "#0", "Uh...\0\0\0" },
+    { 0, "BlackRose", "So?\0\0\0" },
+    { 0, "#0", "I was invited by both of you.\0\0\0" },
+    { 0, "Terajima Ryoko & BlackRose", "!\0\0\0" },
+    { 0, "BlackRose", "Oh, I see...\0\0\0" },
+    { 0, "Terajima Ryoko", "That's what it was...\0\0\0" },
+    { 0, "#0", "Sorry. Do you think that I should\0have just chosen one?\0\0" },
+    { 0, "BlackRose", "Who knows.\0\0\0" },
+    { 0, "BlackRose", "I think that you are the only one\0who can answer that question for\0yourself.\0" },
+    { 0, "Terajima Ryoko", "How true. I agree. I think that\0BlackRose has it exactly right in\0my opinion!\0" },
+    { 0, "#0", "Uh...\0\0\0" },
+    { 0, "BlackRose", "Whatever... I really don't care\0about it anymore.\0\0" },
+    { 0, "Terajima Ryoko", "Maybe we should just go back.\0\0\0" },
+    { 0, "BlackRose", "Well, I'm going to the right.\0\0\0" },
+    { 0, "Terajima Ryoko", "And I'm going to the left.\0\0\0" },
+    { 0, "#0", "Hey...\0\0\0" },
+};
+
+ccEvMsgData strMsg_2124E0[6] = {
+    { 0, "#0", "...?!\0\0\0" },
+    { 0, "Elk", "A cat?!\0\0\0" },
+    { 0, "Elk", "Are you...\0\0\0" },
+    { 0, "Elk", "No wait! Don't go!\0\0\0" },
+    { 0, "Elk", "It's Mia. Did you see that? That\0was Mia!\0\0" },
+    { 0, "#0", "Let's keep going.\0\0\0" },
+};
+
+ccEvMsgData strMsg_212530[4] = {
+    { 0, "#0", "...?!\0\0\0" },
+    { 0, "Elk", "Mia?\0\0\0" },
+    { 0, "Elk", "Tell me... are you Mia?\0\0\0" },
+    { 0, "#0", "Macha?\0\0\0" },
+};
+
+ccEvMsgData strMsg_212560[1] = {
+    { 0, "#0", "It's ressurected!\0\0\0" },
+};
+
+ccEvMsgData strMsg_212570[22] = {
+    { 0, "Elk", "Mia!\0\0\0" },
+    { 0, "#0", "......\0\0\0" },
+    { 0, "Elk", "I'm so happy that you came back!\0\0\0" },
+    { 0, "Mia", "Hi Elk.\0\0\0" },
+    { 0, "Mia", "That's a unique bracelet.\0\0\0" },
+    { 0, "#0", "...?!\0\0\0" },
+    { 0, "Mia", "Can I take a look?\0\0\0" },
+    { 0, "Elk", "Mia... Your memories they're...\0\0\0" },
+    { 0, "#0", "Can you see it?\0\0\0" },
+    { 0, "Mia", "Yes, of course! Do you mean to say\0you can't see this nice bracelet?\0\0" },
+    { 0, "Mia", "Even if you can't see it, as long\0as you know it's there, it's the\0same thing as seeing it, right?\0" },
+    { 0, "#0", "Yes, it is.\0\0\0" },
+    { 0, "Elk", "Mia's memories...\0\0\0" },
+    { 0, "#0", "It's all right. Because... Because\0you'll be with her.\0\0" },
+    { 0, "Elk", "Me? Okay! I am always going to be\0with Mia. And I am going to help\0you remember things!\0" },
+    { 0, "Elk", "Hey! Call me again when you're\0gonna play in \"The World!\" Don't\0forget us!\0" },
+    { 0, "Elk", "Mia and I... We'll be waiting!\0\0\0" },
+    { 0, "#0", ":-)\0\0\0" },
+    { 0, "Elk", "So long!\0\0\0" },
+    { 0, "Mia", "I'll see you around.\0\0\0" },
+    { 0, 0, "Congratulations\0All episodes of \".hack\" have been\0completed.\0" },
+    { 0, 0, "Final Ending Last Epilogue.\0\"Resurrection\" \0The end \"And... to the new future.\"\0" },
+};
+
+ccEvMsgData strMsg0695[9] = {
+    { 0, 0, "The day that he first played \0\"The World...\"\0\0" },
+    { 0, 0, "His friend, Orca, fell into a deep\0coma as a result of Skeith's\0\"Data Drain.\"\0" },
+    { 0, 0, "\"The World\" isn't just an online game.\0Something with another purpose is\0lurking within it.\0" },
+    { 8192, 0, "The \"Book of Twilight\", handed to him by\0the girl Aura... transformed into a bracelet, \0giving him two extraordinary powers...\0" },
+    { 0, 0, "\"Data Drain\", the power to alter \0Monster data...\0\0" },
+    { 0, 0, "...and \"Gate Hacking\", which\0allows him to gain entrance into\0Protected Areas.\0" },
+    { 0, 0, "And it was these very same powers\0that put Orca into a coma.\0\0" },
+    { 0, 0, "I want to help Orca.\0\0\0" },
+    { 0, 0, "With the help of the bracelet, he\0and his party succeded in\0destroying Skeith. However...\0" },
+};
+
+ccEvMsgData strMsg1195[11] = {
+    { 0, 0, "The day that he first played \0\"The World...\"\0\0" },
+    { 0, 0, "His friend, Orca, fell into a deep\0coma as a result of Skeith's\0\"Data Drain.\"\0" },
+    { 0, 0, "\"The World\" isn't just an online game.\0Something with another purpose is\0lurking within it.\0" },
+    { 8192, 0, "The \"Book of Twilight\", handed to him by\0the girl Aura... transformed into a bracelet, \0giving him two extraordinary powers...\0" },
+    { 0, 0, "\"Data Drain\", the power to alter \0Monster data...\0\0" },
+    { 0, 0, "...and \"Gate Hacking\", which\0allows him to gain entrance into\0Protected Areas.\0" },
+    { 0, 0, "And it was these very same powers\0that put Orca into a coma.\0\0" },
+    { 0, 0, "After heeding the information offered by\0the mysterious woman Helba,\0\0" },
+    { 0, 0, "that the key to saving Orca is in the\0release of Aura through the power of\0the bracelet...\0" },
+    { 0, 0, "...he and his party defeated Skeith...\0Inis... and Magus.\0\0" },
+    { 0, 0, "Yet, in spite of their triumph...  \0...the situation only worsens.\0\0" },
+};
+
+ccEvMsgData strMsg1795[12] = {
+    { 0, 0, "The day that he first played \0\"The World...\"\0\0" },
+    { 0, 0, "His friend, Orca, fell into a deep\0coma as a result of Skeith's\0\"Data Drain.\"\0" },
+    { 0, 0, "\"The World\" isn't just an online game.\0Something with another purpose is\0lurking within it.\0" },
+    { 8192, 0, "The \"Book of Twilight\", handed to him by\0the girl Aura... transformed into a bracelet, \0giving him two extraordinary powers...\0" },
+    { 0, 0, "\"Data Drain\", the power to alter \0Monster data...\0\0" },
+    { 0, 0, "...and \"Gate Hacking\", which\0allows him to gain entrance into\0Protected Areas.\0" },
+    { 0, 0, "And it was these very same powers\0that put Orca into a coma.\0\0" },
+    { 0, 0, "However, contrary to hope, the situation \0continues to worsen.\0\0" },
+    { 0, 0, "Casualties are no longer contained \0in the game and the damages extend \0to the real world.\0" },
+    { 0, 0, "What is the intention of the game \0designer, Harald?\0\0" },
+    { 0, 0, "What is the Epitaph of Twilight that\0supposedly is the key to this mystery?\0\0" },
+    { 0, 0, "Nonetheless, they have finally found \0a clue to counterattack.\0\0" },
 };

@@ -110,6 +110,20 @@ public:
 }; /* size 0x1a0 */
 typedef char check_size_ccChatMsg[sizeof(ccChatMsg) == 0x1a0 ? 1 : -1];
 
+// Button icon met in a message string; ccMessage::Disp draws it once its text has been shown
+class ccButtonIcon {
+public:
+    /* 0x00 */ int button;
+    /* 0x04 */ int x;
+    /* 0x08 */ int y;
+    /* 0x0C */ void* str;
+    /* 0x10 */ int index;
+    /* 0x18 */ slong disp;
+}; /* size 0x20 */
+
+void ccSetButtonIcon(int button, int x, int y, void* str, int index);
+void ccDispButtonIcon(void* str, int index);
+
 extern ccMessage* ccMsg;
 extern ccChatMsg* ccChat;
 

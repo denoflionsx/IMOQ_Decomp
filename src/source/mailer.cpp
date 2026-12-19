@@ -19,6 +19,9 @@
 
 #include "source/namemsg.h"
 
+// Width in pixels of the title column of the mail list
+static int MailTitleWidth = 170;
+
 static inline float GetTransparency(ccCoord* c)
 {
     if (c->flag & 1) {
@@ -122,7 +125,7 @@ MailList_control::MailList_control()
     IconSFlg = 1;
     NewMailNum = 0;
     reskanji = 0;
-    RepeatCount = 30;
+    RepeatCount = 30 * 5 / 6;
     tmp_ResSen = 0;
     tmp_ResSentence = 0;
     Resetmail();
@@ -155,7 +158,7 @@ MailList_control::MailList_control()
 
     resmask = new ccMask(300, 0);
     resmask->layer = resLayer;
-    resmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    resmask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
 
     InfoKanji = new ccKanji[1];
 
@@ -337,7 +340,7 @@ unsigned char MailList_control::CurRepeat(unsigned int key)
         return 1;
     }
     if ((ccSys->pad[0].unpush & key) && dtMenu->CheckMenuType() == -1) {
-        RepeatCount = 30;
+        RepeatCount = 30 * 5 / 6;
         pushflg = 0;
         return 0;
     }
@@ -345,7 +348,7 @@ unsigned char MailList_control::CurRepeat(unsigned int key)
     if ((ccSys->pad[0].repeat & key) && dtMenu->CheckMenuType() == -1) {
         pushcnt++;
         if (pushcnt == RepeatCount) {
-            RepeatCount = 9;
+            RepeatCount = 10 * 5 / 6;
             pushcnt = 2;
             return 1;
         }
@@ -565,7 +568,13 @@ void MailList_control::SetMailData(ccMailData* mail)
 
     for (n = 0; n < mail->line; n++) {
         sentence[n] = token;
-        token = strchr(token, 0);
+        while (*token) {
+            if (*token == '\\' && token[1] == '0') {
+                token++;
+                break;
+            }
+            token++;
+        }
         token++;
         kMail[n].SetDrawLayer(kanjiLayer);
         kMail[n].SetColor(7);
@@ -646,22 +655,22 @@ void MailList_control::WriteMail(int pos, ccMailData* mail)
         }
     }
 
-    kMail[mail->line].SetPos(140.0f, 24.0f);
+    kMail[mail->line].SetPos(140.0f, 22.0f);
     kMail[mail->line].Disp(mail->title);
 
-    (kMail + mail->line)[1].SetPos(22.0f, 24.0f);
+    (kMail + mail->line)[1].SetPos(22.0f, 22.0f);
     (kMail + mail->line)[1].Disp(mail->from);
 
     if (mail->mailFlg == 0) {
         mask->SetTexPos(0, 13, 1);
         mask->SetSize(13, 10);
-        mask->SetPos(0.0f, 27.0f);
+        mask->SetPos(0.0f, 26.0f);
         mask->MakePacket(0, 1);
     }
     else {
         mask->SetTexPos(12, 13, 1);
         mask->SetSize(13, 10);
-        mask->SetPos(0.0f, 27.0f);
+        mask->SetPos(0.0f, 26.0f);
         mask->MakePacket(0, 1);
     }
 }
@@ -672,6 +681,9 @@ void MailList_control::WriteTitle(int breakRemit)
     int n = 0;
     char colortitle[34] = "";
     char colorfrom[20] = "";
+    char title[34];
+    int width;
+    char* last;
     int csr;
     std::vector<ccMailData*>::iterator theIterator;
     csr = 0;
@@ -697,8 +709,18 @@ void MailList_control::WriteTitle(int breakRemit)
         for (theIterator = maillist.begin() + breakRemit; theIterator != maillist.end(); theIterator++) {
             mail = *theIterator;
 
+            strcpy(title, mail->title);
+            width = ccKanjiStrWidth(title, 0);
+            if (width > MailTitleWidth) {
+                last = title + strlen(title) - 1;
+                while (last > title && width > MailTitleWidth) {
+                    *last-- = 0;
+                    width = ccKanjiStrWidth(title, 0);
+                }
+            }
+
             if (mailNO == counter + breakRemit) {
-                strcat(colortitle, mail->title);
+                strcat(colortitle, title);
                 kanji[n].SetPos(139.0f, counter * 17 + 48);
                 kanji[n].Disp(colortitle);
 
@@ -710,7 +732,7 @@ void MailList_control::WriteTitle(int breakRemit)
             }
             else {
                 kanji[n].SetPos(139.0f, counter * 17 + 48);
-                kanji[n].Disp(mail->title);
+                kanji[n].Disp(title);
 
                 (kanji + n)[1].SetPos(20.0f, counter * 17 + 48);
                 (kanji + n)[1].Disp(mail->from);
@@ -722,7 +744,7 @@ void MailList_control::WriteTitle(int breakRemit)
 
                 mask->SetCenter(-6.0f, -17.0f);
                 mask->Scale(IconScale);
-                mask->SetPos(8.0f, 48.0f + 9.0f * (IconScale - 1.0f) + (counter + 1) * 17);
+                mask->SetPos(8.0f, 52.0f + 9.0f * (IconScale - 1.0f) + (counter + 1) * 17);
 
                 mask->MakePacket(0, 1);
 
@@ -731,7 +753,7 @@ void MailList_control::WriteTitle(int breakRemit)
             else {
                 mask->SetTexPos(12, 13, 1);
                 mask->SetSize(13, 10);
-                mask->SetPos(0.0f, counter * 17 + 48);
+                mask->SetPos(0.0f, counter * 17 + 52);
                 mask->MakePacket(0, 1);
             }
             counter++;
@@ -1652,7 +1674,7 @@ int MailList_control::InfoWindow()
 {
     SetViewFrame(resLayer, 160.0f, 50.0f, ressize.wid, ressize.hi, 0.85714287f);
 
-    InfoKanji->SetPos(48.0f, 28.0f);
+    InfoKanji->SetPos(LOCALIZED(48.0f, 48.0f, 67.0f, 72.0f, 48.0f), 28.0f);
 
     InfoKanji->Disp(STR_NEWMAIL, -1, 1.0f, 1.0f);
     ResWindow(0, 0);
@@ -1665,7 +1687,7 @@ void MailList_control::InfoWindowEnd()
 {
     SetViewFrame(resLayer, 200.0f, 150.0f, ressize.wid, ressize.hi, 0.85714287f);
 
-    InfoKanji->SetPos(72.0f, 30.0f);
+    InfoKanji->SetPos(LOCALIZED(72.0f, 52.0f, 52.0f, 55.0f, 46.0f), 30.0f);
 
     InfoKanji->Disp(STR_SEND_COMP, -1, 1.0f, 1.0f);
     ResWindow(0, 0);

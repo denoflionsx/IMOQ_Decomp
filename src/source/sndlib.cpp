@@ -1504,11 +1504,11 @@ static VOICE_DATA* voiceData[21] = {
 };
 
 static char* spcVoiceData[21] = {
-    "cdrom0:\\VOICE2\\SPC00.BIN", "cdrom0:\\VOICE2\\SPC01.BIN", "cdrom0:\\VOICE2\\SPC02.BIN", "cdrom0:\\VOICE2\\SPC03.BIN", "cdrom0:\\VOICE2\\SPC04.BIN",
-    "cdrom0:\\VOICE2\\SPC05.BIN", "cdrom0:\\VOICE2\\SPC06.BIN", "cdrom0:\\VOICE2\\SPC07.BIN", "cdrom0:\\VOICE2\\SPC08.BIN", "cdrom0:\\VOICE2\\SPC09.BIN",
-    "cdrom0:\\VOICE2\\SPC10.BIN", "cdrom0:\\VOICE2\\SPC11.BIN", "cdrom0:\\VOICE2\\SPC12.BIN", "cdrom0:\\VOICE2\\SPC13.BIN", "cdrom0:\\VOICE2\\SPC14.BIN",
-    "cdrom0:\\VOICE2\\SPC15.BIN", "cdrom0:\\VOICE2\\SPC16.BIN", "cdrom0:\\VOICE2\\SPC17.BIN", "cdrom0:\\VOICE2\\SPC18.BIN", "cdrom0:\\VOICE2\\SPC19.BIN",
-    "cdrom0:\\VOICE2\\SPC20.BIN",
+    "cdrom0:\\VOICE2J\\SPC00.BIN", "cdrom0:\\VOICE2J\\SPC01.BIN", "cdrom0:\\VOICE2J\\SPC02.BIN", "cdrom0:\\VOICE2J\\SPC03.BIN", "cdrom0:\\VOICE2J\\SPC04.BIN",
+    "cdrom0:\\VOICE2J\\SPC05.BIN", "cdrom0:\\VOICE2J\\SPC06.BIN", "cdrom0:\\VOICE2J\\SPC07.BIN", "cdrom0:\\VOICE2J\\SPC08.BIN", "cdrom0:\\VOICE2J\\SPC09.BIN",
+    "cdrom0:\\VOICE2J\\SPC10.BIN", "cdrom0:\\VOICE2J\\SPC11.BIN", "cdrom0:\\VOICE2J\\SPC12.BIN", "cdrom0:\\VOICE2J\\SPC13.BIN", "cdrom0:\\VOICE2J\\SPC14.BIN",
+    "cdrom0:\\VOICE2J\\SPC15.BIN", "cdrom0:\\VOICE2J\\SPC16.BIN", "cdrom0:\\VOICE2J\\SPC17.BIN", "cdrom0:\\VOICE2J\\SPC18.BIN", "cdrom0:\\VOICE2J\\SPC19.BIN",
+    "cdrom0:\\VOICE2J\\SPC20.BIN",
 };
 
 extern VOICE_DATA voiceSpc18TblE[];
@@ -1522,12 +1522,12 @@ static VOICE_DATA* voiceDataE[21] = {
 };
 
 static char* spcVoiceDataE[21] = {
-    "cdrom0:\\VOICE2_E\\SPC00_E.BIN", "cdrom0:\\VOICE2_E\\SPC01_E.BIN", "cdrom0:\\VOICE2_E\\SPC02_E.BIN", "cdrom0:\\VOICE2_E\\SPC03_E.BIN",
-    "cdrom0:\\VOICE2_E\\SPC04_E.BIN", "cdrom0:\\VOICE2_E\\SPC05_E.BIN", "cdrom0:\\VOICE2_E\\SPC06_E.BIN", "cdrom0:\\VOICE2_E\\SPC07_E.BIN",
-    "cdrom0:\\VOICE2_E\\SPC08_E.BIN", "cdrom0:\\VOICE2_E\\SPC09_E.BIN", "cdrom0:\\VOICE2_E\\SPC10_E.BIN", "cdrom0:\\VOICE2_E\\SPC11_E.BIN",
-    "cdrom0:\\VOICE2_E\\SPC12_E.BIN", "cdrom0:\\VOICE2_E\\SPC13_E.BIN", "cdrom0:\\VOICE2_E\\SPC14_E.BIN", "cdrom0:\\VOICE2_E\\SPC15_E.BIN",
-    "cdrom0:\\VOICE2_E\\SPC16_E.BIN", "cdrom0:\\VOICE2_E\\SPC17_E.BIN", "cdrom0:\\VOICE2_E\\SPC18_E.BIN", "cdrom0:\\VOICE2_E\\SPC19_E.BIN",
-    "cdrom0:\\VOICE2_E\\SPC20_E.BIN",
+    "cdrom0:\\VOICE2E\\SPC00_E.BIN", "cdrom0:\\VOICE2E\\SPC01_E.BIN", "cdrom0:\\VOICE2E\\SPC02_E.BIN", "cdrom0:\\VOICE2E\\SPC03_E.BIN",
+    "cdrom0:\\VOICE2E\\SPC04_E.BIN", "cdrom0:\\VOICE2E\\SPC05_E.BIN", "cdrom0:\\VOICE2E\\SPC06_E.BIN", "cdrom0:\\VOICE2E\\SPC07_E.BIN",
+    "cdrom0:\\VOICE2E\\SPC08_E.BIN", "cdrom0:\\VOICE2E\\SPC09_E.BIN", "cdrom0:\\VOICE2E\\SPC10_E.BIN", "cdrom0:\\VOICE2E\\SPC11_E.BIN",
+    "cdrom0:\\VOICE2E\\SPC12_E.BIN", "cdrom0:\\VOICE2E\\SPC13_E.BIN", "cdrom0:\\VOICE2E\\SPC14_E.BIN", "cdrom0:\\VOICE2E\\SPC15_E.BIN",
+    "cdrom0:\\VOICE2E\\SPC16_E.BIN", "cdrom0:\\VOICE2E\\SPC17_E.BIN", "cdrom0:\\VOICE2E\\SPC18_E.BIN", "cdrom0:\\VOICE2E\\SPC19_E.BIN",
+    "cdrom0:\\VOICE2E\\SPC20_E.BIN",
 };
 
 void skillVoicePlay()
@@ -1711,7 +1711,7 @@ void wavPlay()
         volR = (volR * ccSnd->bgmVol) >> 8;
         vBank.vol = (volL << 16) + volR;
 
-        strcpy(vBank.fName, "cdrom0:\\VOICE\\");
+        strcpy(vBank.fName, "cdrom0:\\VOICE1E\\");
 
         strcat(vBank.fName, "BGM.BIN");
 
@@ -1879,19 +1879,19 @@ void ccMesVoicePlay()
 }
 
 static char* evVoiceFile[20] = {
-    "cdrom0:\\VOICE\\PGUSO.BIN",   "cdrom0:\\VOICE\\FOUNTAIN.BIN", "cdrom0:\\VOICE\\PARTY.BIN",   "cdrom0:\\VOICE\\SPCTALK.BIN", "cdrom0:\\VOICE\\PRESENT.BIN",
-    "cdrom0:\\VOICE\\INU.BIN",     "cdrom0:\\VOICE\\EVVOL1.BIN",   "cdrom0:\\VOICE\\EVVOL1S.BIN", "cdrom0:\\VOICE\\EVVOL1P.BIN", "cdrom0:\\VOICE\\EVVOL2.BIN",
-    "cdrom0:\\VOICE\\EVVOL2S.BIN", "cdrom0:\\VOICE\\EVVOL2P.BIN",  "cdrom0:\\VOICE\\EVVOL3.BIN",  "cdrom0:\\VOICE\\EVVOL3S.BIN", "cdrom0:\\VOICE\\EVVOL3P.BIN",
-    "cdrom0:\\VOICE\\EVVOL4.BIN",  "cdrom0:\\VOICE\\EVVOL4S.BIN",  "cdrom0:\\VOICE\\EVVOL4P.BIN", "cdrom0:\\VOICE\\FOOD.BIN",    "cdrom0:\\VOICE\\BOSSTALK.BIN",
+    "cdrom0:\\VOICE1J\\PGUSO.BIN",   "cdrom0:\\VOICE1J\\FOUNTAIN.BIN", "cdrom0:\\VOICE1J\\PARTY.BIN",   "cdrom0:\\VOICE1J\\SPCTALK.BIN", "cdrom0:\\VOICE1J\\PRESENT.BIN",
+    "cdrom0:\\VOICE1J\\INU.BIN",     "cdrom0:\\VOICE1J\\EVVOL1.BIN",   "cdrom0:\\VOICE1J\\EVVOL1S.BIN", "cdrom0:\\VOICE1J\\EVVOL1P.BIN", "cdrom0:\\VOICE1J\\EVVOL2.BIN",
+    "cdrom0:\\VOICE1J\\EVVOL2S.BIN", "cdrom0:\\VOICE1J\\EVVOL2P.BIN",  "cdrom0:\\VOICE1J\\EVVOL3.BIN",  "cdrom0:\\VOICE1J\\EVVOL3S.BIN", "cdrom0:\\VOICE1J\\EVVOL3P.BIN",
+    "cdrom0:\\VOICE1J\\EVVOL4.BIN",  "cdrom0:\\VOICE1J\\EVVOL4S.BIN",  "cdrom0:\\VOICE1J\\EVVOL4P.BIN", "cdrom0:\\VOICE1J\\FOOD.BIN",    "cdrom0:\\VOICE1J\\BOSSTALK.BIN",
 };
 
 static char* evVoiceFileE[21] = {
-    "cdrom0:\\VOICE_E\\PGUSO_E.BIN",  "cdrom0:\\VOICE_E\\FOUNT_E.BIN",  "cdrom0:\\VOICE_E\\PARTY_E.BIN",  "cdrom0:\\VOICE_E\\SPCTALKE.BIN",
-    "cdrom0:\\VOICE_E\\PRESENTE.BIN", "cdrom0:\\VOICE_E\\INU_E.BIN",    "cdrom0:\\VOICE_E\\EVVOL1_E.BIN", "cdrom0:\\VOICE_E\\EVVOL1SE.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL1P.BIN",  "cdrom0:\\VOICE_E\\EVVOL2_E.BIN", "cdrom0:\\VOICE_E\\EVVOL2SE.BIN", "cdrom0:\\VOICE_E\\EVVOL2P.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL3_E.BIN", "cdrom0:\\VOICE_E\\EVVOL3SE.BIN", "cdrom0:\\VOICE_E\\EVVOL3P.BIN",  "cdrom0:\\VOICE_E\\EVVOL4_E.BIN",
-    "cdrom0:\\VOICE_E\\EVVOL4SE.BIN", "cdrom0:\\VOICE_E\\EVVOL4P.BIN",  "cdrom0:\\VOICE_E\\FOOD_E.BIN",   "cdrom0:\\VOICE_E\\BSTALK_E.BIN",
-    "cdrom0:\\VOICE_E\\MIAE.BIN",
+    "cdrom0:\\VOICE1E\\PGUSO_E.BIN",  "cdrom0:\\VOICE1E\\FOUNT_E.BIN",  "cdrom0:\\VOICE1E\\PARTY_E.BIN",  "cdrom0:\\VOICE1E\\SPCTALKE.BIN",
+    "cdrom0:\\VOICE1E\\PRESENTE.BIN", "cdrom0:\\VOICE1E\\INU_E.BIN",    "cdrom0:\\VOICE1E\\EVVOL1_E.BIN", "cdrom0:\\VOICE1E\\EVVOL1SE.BIN",
+    "cdrom0:\\VOICE1E\\EVVOL1P.BIN",  "cdrom0:\\VOICE1E\\EVVOL2_E.BIN", "cdrom0:\\VOICE1E\\EVVOL2SE.BIN", "cdrom0:\\VOICE1E\\EVVOL2P.BIN",
+    "cdrom0:\\VOICE1E\\EVVOL3_E.BIN", "cdrom0:\\VOICE1E\\EVVOL3SE.BIN", "cdrom0:\\VOICE1E\\EVVOL3P.BIN",  "cdrom0:\\VOICE1E\\EVVOL4_E.BIN",
+    "cdrom0:\\VOICE1E\\EVVOL4SE.BIN", "cdrom0:\\VOICE1E\\EVVOL4P.BIN",  "cdrom0:\\VOICE1E\\FOOD_E.BIN",   "cdrom0:\\VOICE1E\\BSTALK_E.BIN",
+    "cdrom0:\\VOICE1E\\MIAE.BIN",
 };
 
 void evVoicePlay()
@@ -2459,13 +2459,9 @@ void ccSndWavInterlude(int playNum)
     while (wait--) {
         ccBreathThread(1);
     }
-    wait = 0x31EC;
-    while (wait--) {
+    do {
         ccBreathThread(1);
-        if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            break;
-        }
-    }
+    } while (!(ccSys->pad[0].push & saveData->assignPADcancel));
     ccBgmStop();
     switch (playNum) {
     case 7:

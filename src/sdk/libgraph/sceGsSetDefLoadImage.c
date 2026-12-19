@@ -1,5 +1,5 @@
 #include "libgraph_c.h"
-#include "stdio.h"
+#include "eekernel.h"
 
 int sceGsSetDefLoadImage(sceGsLoadImage* lp, short dbp, short dbw, short dpsm, short x, short y, short w, short h)
 {
@@ -32,7 +32,7 @@ int sceGsSetDefLoadImage(sceGsLoadImage* lp, short dbp, short dbw, short dpsm, s
     }
 
     if (qwc > 0x7FFF) {
-        printf("sceGsSetDefLoadImage: too big size\r\n");
+        scePrintf("sceGsSetDefLoadImage: too big size\r\n");
         return 0;
     }
 

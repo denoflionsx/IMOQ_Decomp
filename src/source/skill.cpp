@@ -45,27 +45,27 @@ ccFileList skillTempFileList;
 
 // Condition durations in frames. The float initializers keep each one an object
 // in .rodata, which is where retail loads them from.
-const short regeneSPTime = 90.0f * 60;
-const short regeneHPTime = 90.0f * 60;
-const short speedUpTime = 150.0f * 60;
-const short abilityUpTime = 150.0f * 60;
-const short attributeUpTime = 150.0f * 60;
-const short curseTime = 90.0f * 60;
-const short sleepTime = 7.5f * 60;
-const short confusionTime = 5.0f * 60;
-const short charmTime = 5.0f * 60;
-const short poisonTime = 90.0f * 60;
-const short paralysisTime = 7.5f * 60;
-const short speedDownTime = 15.0f * 60;
-const short attributeDownTime = 15.0f * 60;
-const short abilityDownTime = 15.0f * 60;
-const short enemySleepTime = 15.0f * 60;
-const short enemyConfusionTime = 10.0f * 60;
-const short enemyCharmTime = 10.0f * 60;
-const short enemyParalysisTime = 15.0f * 60;
-const short enemySpeedDownTime = 30.0f * 60;
-const short enemyAttributeDownTime = 30.0f * 60;
-const short enemyAbilityDownTime = 30.0f * 60;
+const short regeneSPTime = 90.0f * 60 / 1.2f;
+const short regeneHPTime = 90.0f * 60 / 1.2f;
+const short speedUpTime = 150.0f * 60 / 1.2f;
+const short abilityUpTime = 150.0f * 60 / 1.2f;
+const short attributeUpTime = 150.0f * 60 / 1.2f;
+const short curseTime = 90.0f * 60 / 1.2f;
+const short sleepTime = 7.5f * 60 / 1.2f;
+const short confusionTime = 5.0f * 60 / 1.2f;
+const short charmTime = 5.0f * 60 / 1.2f;
+const short poisonTime = 90.0f * 60 / 1.2f;
+const short paralysisTime = 7.5f * 60 / 1.2f;
+const short speedDownTime = 15.0f * 60 / 1.2f;
+const short attributeDownTime = 15.0f * 60 / 1.2f;
+const short abilityDownTime = 15.0f * 60 / 1.2f;
+const short enemySleepTime = 15.0f * 60 / 1.2f;
+const short enemyConfusionTime = 10.0f * 60 / 1.2f;
+const short enemyCharmTime = 10.0f * 60 / 1.2f;
+const short enemyParalysisTime = 15.0f * 60 / 1.2f;
+const short enemySpeedDownTime = 30.0f * 60 / 1.2f;
+const short enemyAttributeDownTime = 30.0f * 60 / 1.2f;
+const short enemyAbilityDownTime = 30.0f * 60 / 1.2f;
 
 void ccThSkill(void* data)
 {
@@ -2008,7 +2008,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             else {
                 cp->speed = speedDownTime;
             }
-            cp->speedValue = 0.5f;
+            cp->speedValue = 0.5f * 1.2f;
             target->conditionNum = 2;
 
             target->EntryAffect(creator, 0x12, 0, ID, 0);
@@ -2016,7 +2016,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xB1:
 
             cp->speed = speedUpTime;
-            cp->speedValue = 1.75f;
+            cp->speedValue = 1.75f * 1.2f;
 
             target->conditionNum = 0x16;
 
@@ -2496,9 +2496,9 @@ void ccSkill::RecoverySystem()
                         affect += 1;
                     }
 
-                    if (cp->speedValue < 1.0f) {
+                    if (cp->speedValue < 1.2f) {
                         cp->speed = 0;
-                        cp->speedValue = 1.0f;
+                        cp->speedValue = 1.2f;
                         affect += 1;
                     }
 
@@ -3007,26 +3007,26 @@ void ccSkill::ConvergenceSystem()
                     tp[2] += 0.5f * target->base->height;
                     ZeroVector(sp);
                     sp[0] = DEG2RAD(-0x4000);
-                    effRadiateSomething(tp, sp, 30.0f, param->type & 0xFC, maxFragmentTbl[level - 1]);
+                    effRadiateSomething(tp, sp, 30.0f * 1.2f, param->type & 0xFC, maxFragmentTbl[level - 1]);
                     switch (param->type & 0xFC) {
                     case 8:
-                        effSmokeIce(tp, sp, 30.0f, 0.5f, maxSmokeObjTbl[level - 1]);
+                        effSmokeIce(tp, sp, 30.0f * 1.2f, 0.5f, maxSmokeObjTbl[level - 1]);
                         break;
 
                     case 16:
-                        effSmokeSparks(tp, sp, 30.0f, 2.0f, maxSmokeObjTbl[level - 1]);
+                        effSmokeSparks(tp, sp, 30.0f * 1.2f, 2.0f, maxSmokeObjTbl[level - 1]);
                         break;
 
                     case 32:
-                        effSmokeLeaf(tp, sp, 30.0f, 1.0f, maxSmokeObjTbl[level - 1]);
+                        effSmokeLeaf(tp, sp, 30.0f * 1.2f, 1.0f, maxSmokeObjTbl[level - 1]);
                         break;
 
                     case 64:
-                        effSmokeElectric(tp, sp, 30.0f, 1.0f, maxSmokeObjTbl[level - 1]);
+                        effSmokeElectric(tp, sp, 30.0f * 1.2f, 1.0f, maxSmokeObjTbl[level - 1]);
                         break;
 
                     case 128:
-                        effSmokeSmoke(tp, sp, 30.0f, 2.0f, maxSmokeObjTbl[level - 1]);
+                        effSmokeSmoke(tp, sp, 30.0f * 1.2f, 2.0f, maxSmokeObjTbl[level - 1]);
                         break;
                     }
 
@@ -3183,7 +3183,7 @@ void ccSkill::UpheavalSystem()
 
         eff = ccNewEffect(p);
         if (eff) {
-            eff->lifeTime = 80;
+            eff->lifeTime = 80 * 5 / 6;
             if (s < 5) {
                 r = 150.0f;
             }

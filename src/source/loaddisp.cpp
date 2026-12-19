@@ -199,6 +199,7 @@ void ccLoadDisp::townSetup()
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
+        buttonIconKt = 0;
     }
     towntype = worldman->GetTownType() * 3;
     strcpy(dest1, townNameTbl[towntype]);
@@ -220,10 +221,11 @@ void ccLoadDisp::serverSetup()
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
+        buttonIconKt = 0;
     }
     strcpy(svname1, serverNameTbl[game->server]);
 
-    strcpy(svname2, "Server");
+    strcpy(svname2, LOCALIZED("server", "serveur", "server", "server", "servidor"));
     sx = 364.0f;
     sy = 40.0f;
 }
@@ -241,6 +243,7 @@ void ccLoadDisp::fieldSetup()
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
+        buttonIconKt = 0;
     }
     paramA = worldman->GetWordParamPtr(worldman->A);
     strA = paramA->word;
@@ -363,10 +366,18 @@ void ccLoadDisp::serverDisp()
         break;
     }
     kanji[3]->SetAlpha(alpha);
+#if LANGUAGE == LANGUAGE_ENGLISH || LANGUAGE == LANGUAGE_GERMAN
     kanji[3]->SetPos(sx, sy);
+#else // the word for "server" comes first
+    kanji[3]->SetPos(LOCALIZED(0.0f, 84.0f, 0.0f, 72.0f, 84.0f) + sx, sy);
+#endif
     kanji[3]->Disp(svname1, -1, 1.0f, 1.0f);
     kanji[4]->SetAlpha(alpha);
+#if LANGUAGE == LANGUAGE_ENGLISH || LANGUAGE == LANGUAGE_GERMAN
     kanji[4]->SetPos(24.0f + sx, sy);
+#else
+    kanji[4]->SetPos(sx, sy);
+#endif
     kanji[4]->Disp(svname2, -1, 1.0f, 1.0f);
 }
 

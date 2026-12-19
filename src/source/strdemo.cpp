@@ -985,11 +985,8 @@ ccLayer* strEffLayer;
 extern const float strViewHeight;
 extern const float strViewWidth;
 extern ccEvMsgData strMsg_31D010[];
-extern ccEvMsgData strMsg_31D170[];
-extern ccEvMsgData strMsg_31D170[];
-extern ccEvMsgData strMsg_31DBA0[];
 extern ccEvMsgData strMsg_31D760[];
-extern ccEvMsgData strMsg_31E060[];
+extern ccEvMsgData strMsg1420[];
 static sceVu0FVECTOR vecWork[8];
 static int vecWorkCnt;
 
@@ -1079,15 +1076,9 @@ public:
     // Centers each line on x; a line of n bytes is n / 2 characters
     void CenterX(int x)
     {
-        int i = 0;
+        int i;
 
-        // FAKEMATCH: the extra entry keeps the str0710 captions in their retail spill slots.
-        if (i < 0) {
-            goto centerLine;
-        }
-
-        for (; i < lineNum; i++) {
-        centerLine:
+        for (i = 0; i < lineNum; i++) {
             ml[i].xpos = x - fontDx * ml[i].mesNum / 2 / 2;
         }
     }
@@ -1424,8 +1415,8 @@ static void DroppedPartCalls(ccStrPart* part, ccPartCreate* create)
 
 extern const BossSkillNameTbl bossSkillNameTbl[7];
 const BossSkillNameTbl bossSkillNameTbl[7] = {
-    { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 }, { "x03", "TEX_kbi_skl", 2 },
-    { "x04", "TEX_kbi_skl", 2 },       { "x51", "TEX_gol_skl", 1 }, { "x71", "TEX_tal_skl", 1 },
+    { "xeffect" LANGUAGE_SUFFIX, "TEX_detadrain", 0 }, { "x01" LANGUAGE_SUFFIX, "TEX_kbi_skl", 2 }, { "x02" LANGUAGE_SUFFIX, "TEX_kbi_skl", 2 }, { "x03" LANGUAGE_SUFFIX, "TEX_kbi_skl", 2 },
+    { "x04" LANGUAGE_SUFFIX, "TEX_kbi_skl", 2 },       { "x51" LANGUAGE_SUFFIX, "TEX_gol_skl", 1 }, { "x71" LANGUAGE_SUFFIX, "TEX_tal_skl", 1 },
 };
 
 // Both are out of line, after the part classes.
@@ -1936,6 +1927,7 @@ static void Func_str9203(ccTscb* tscb)
 static void Func_str7100(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    int num = ccs->ccsName[4] - '0'; // 0 to 4: str7000 to str7400
     ccStrEffectCtrl* ectrl = new ccStrEffectCtrl(ccs);
     ccRasterNoizeSDM_sc* rn = ectrl->rn;
     ccScFade_sc* fd = ectrl->fd;
@@ -1951,7 +1943,12 @@ static void Func_str7100(ccTscb* tscb)
             default:
                 switch (eventExNoteParam % 10) {
                 case 5:
-                    bs->Enable(1.015f, 0.0f, 0x50808080);
+                    if (num == 2) {
+                        bs->Enable(1.015f, 0.0f, 0x50808080);
+                    }
+                    else {
+                        bs->Enable(1.015f, 0.0f, 0x50808080);
+                    }
                     break;
                 case 6:
                     bs->flag = 0;
@@ -2361,10 +2358,10 @@ static void Func_str0570(ccTscb* tscb)
     unsigned int eventExNoteParam;
     unsigned int tim;
     while (!GetParam(tscb, 1) && (ccs->state & 0x40)) {
-        if (ccs->frameNow == 1455) {
+        if (ccs->frameNow == 1455 * 5 / 6) {
             fd->Entry(10, 0x80FFFFFF, 0xFFFFFF);
         }
-        if (ccs->frameNow == 1470) {
+        if (ccs->frameNow == 1470 * 5 / 6) {
             fd->Clear();
         }
 
@@ -2757,29 +2754,29 @@ static void Func_str0580(ccTscb* tscb)
     unsigned int eventExNoteParam;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         switch (ccs->frameNow) {
-        case 1500:
-        case 1575:
-        case 1630:
-        case 1664:
-        case 1682:
-        case 1694:
-        case 1706:
-        case 1718:
-        case 1730:
-        case 1741:
+        case 1500 * 5 / 6:
+        case 1575 * 5 / 6:
+        case 1630 * 5 / 6:
+        case 1664 * 5 / 6:
+        case 1682 * 5 / 6:
+        case 1694 * 5 / 6:
+        case 1706 * 5 / 6:
+        case 1718 * 5 / 6:
+        case 1730 * 5 / 6:
+        case 1741 * 5 / 6:
             bs->Enable(1.0f, 0.0f, 0x4C808080);
             bs->oy = 0.16f;
             break;
-        case 1565:
-        case 1592:
-        case 1640:
-        case 1670:
-        case 1685:
-        case 1697:
-        case 1709:
-        case 1721:
-        case 1733:
-        case 1744:
+        case 1565 * 5 / 6:
+        case 1592 * 5 / 6:
+        case 1640 * 5 / 6:
+        case 1670 * 5 / 6:
+        case 1685 * 5 / 6:
+        case 1697 * 5 / 6:
+        case 1709 * 5 / 6:
+        case 1721 * 5 / 6:
+        case 1733 * 5 / 6:
+        case 1744 * 5 / 6:
             bs->flag = 2;
             break;
         }
@@ -2913,10 +2910,10 @@ static void Func_str0581(ccTscb* tscb)
     while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
         ccs->drawEnv->SetFog(str0581Fog[0], str0581Fog[1], 0);
         switch (ccs->frameNow) {
-        case 1050:
+        case 1050 * 5 / 6:
             bs->Enable(1.005f, 0.0f, 0x58808080);
             break;
-        case 1155:
+        case 1155 * 5 / 6:
             bs->flag = 0;
             bs->execTime = 0;
             bs->fadeTime = 0;
@@ -3486,17 +3483,24 @@ static void Func_str0610(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-// str0710's closing lines, then their parody-mode versions
+// str0710's closing lines
 extern const char str0710ClosingLine1[];
 extern const char str0710ClosingLine2[];
-extern const char str0710ClosingParody1[];
-extern const char str0710ClosingParody2[];
 extern const ccEventObjTbl evObjTbl0710[6];
-const char str0710ClosingLine1[] = "We had come so far,\nbut we knew so little...";
-const char str0710ClosingLine2[] = "And now, the true battle is\nabout to begin...";
-const char str0710ClosingParody1[] =
-    "\x82\xA8\x82\xEA\x82\xBD\x82\xBF\x82\xCD\x81\x41\x89\xBD\x82\xE0\x82\xED\x82\xA9\x82\xC1\x82\xBF\x82\xE1\x82\xA2\x82\xC8\x82\xA9\x82\xC1\x82\xBD\x81\x42";
-const char str0710ClosingParody2[] = "\x82\xDC\x82\x9F\x81\x41\x82\xBB\x82\xA4\x82\xA2\x82\xA4\x82\xB1\x82\xC6\x81\x63\x81\x63";
+const char str0710ClosingLine1[] = LOCALIZED(
+    "We had come so far,\nbut we knew so little...",
+    "Nous étions arrivés si loin,\nen sachant si peu de choses.",
+    "Wir sind schon so weit gekommen,\nund doch wissen wir so wenig.",
+    "Eravamo arrivati così lontano,\nma sapevamo così poco...",
+    "Habíamos llegado muy lejos,\npero sabíamos tan poco..."
+);
+const char str0710ClosingLine2[] = LOCALIZED(
+    "And now, the true battle is\nabout to begin...",
+    "Le vrai combat allait\npouvoir commencer.",
+    "Die wahre Schlacht\nbeginnt.",
+    "E ora, inizia\nla vera battaglia...",
+    "Y ahora la verdadera batalla\niba a comenzar."
+);
 
 // The same objects as str0581
 const ccEventObjTbl evObjTbl0710[6] = {
@@ -3547,14 +3551,14 @@ static void Func_str0710(ccTscb* tscb)
     fd->Entry(1, 0x80000000, 0x80000000);
     while (tscb->param[1] == 0 && (ccs->state & 0x40)) {
         switch (FrameNow(ccs)) {
-        case 1050:
+        case 1050 * 5 / 6:
             bs->Enable(1.005f, 0.0f, 0x58808080);
             break;
-        case 1155:
+        case 1155 * 5 / 6:
             bs->flag = 0;
             bs->execTime = 0;
             bs->fadeTime = 0;
-        case 465:
+        case 465 * 5 / 6:
             sd->flag = 0;
             break;
         }
@@ -3610,7 +3614,7 @@ static void Func_str0710(ccTscb* tscb)
                 case 700:
                     // FAKEMATCH: the single-pass block keeps the caption pointer in its retail spill slot.
                     do {
-                        msg->SetMes(saveData->parodyFlag == 0 ? (char*)str0710ClosingLine1 : (char*)str0710ClosingParody1);
+                        msg->SetMes((char*)str0710ClosingLine1);
                     } while (0);
                     msg->CenterX(256);
                     msg->CenterY(175);
@@ -3622,7 +3626,7 @@ static void Func_str0710(ccTscb* tscb)
                 case 710:
                     // FAKEMATCH: same caption handling as note 700.
                     do {
-                        msg1->SetMes(saveData->parodyFlag == 0 ? (char*)str0710ClosingLine2 : (char*)str0710ClosingParody2);
+                        msg1->SetMes((char*)str0710ClosingLine2);
                     } while (0);
                     msg1->CenterX(256);
                     msg1->CenterY(175);
@@ -3732,11 +3736,11 @@ static void Func_str0780(ccTscb* tscb)
     sd->EnableDepth(2, 8, 1000.0f, 3.0f, 64);
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
-        case 287:
-        case 2540:
+        case 287 * 5 / 6:
+        case 2540 * 5 / 6:
             sd->EnableDepth(2, 8, 310.0f, 2.0f, 64);
             break;
-        case 2469:
+        case 2469 * 5 / 6:
             sd->EnableDepth(2, 8, 800.0f, 2.0f, 64);
             break;
         }
@@ -3832,7 +3836,7 @@ static void Func_str0821(ccTscb* tscb)
     while (!tscb->param[1]) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (FrameNow(ccs)) {
-            case 2:
+            case 2 * 5 / 6:
                 fd->Entry(20, 0x80FFFFFF, 0xFFFFFF);
                 break;
             }
@@ -3950,7 +3954,7 @@ static void Func_str0932(ccTscb* tscb)
     ccs->drawEnv->SetFog(200.0f, 4000.0f, 0.0f, 60.0f, 0x19140A);
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
-        case 1700:
+        case 1700 * 5 / 6:
             ccs->drawEnv->SetFog(0.0f, 0.0f, 0.0f, 0.0f, 0);
             break;
         }
@@ -4006,41 +4010,41 @@ static void Func_str1040(ccTscb* tscb)
 
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
-        case 621:
-        case 1586:
-        case 2106:
-        case 2961:
-        case 3411:
-        case 4416:
+        case 621 * 5 / 6:
+        case 1586 * 5 / 6:
+        case 2106 * 5 / 6:
+        case 2961 * 5 / 6:
+        case 3411 * 5 / 6:
+        case 4416 * 5 / 6:
             sd->flag = 0;
             break;
-        case 340:
+        case 340 * 5 / 6:
             sd->EnableDepth(2, 8, 310.0f, 2.0f, 0);
             sd->FadeAlpha(96, 20);
             break;
-        case 1331:
+        case 1331 * 5 / 6:
             sd->EnableDepth(2, 8, 1000.0f, 1.6f, 64);
             break;
-        case 1676:
+        case 1676 * 5 / 6:
             sd->EnableDepth(2, 8, 150.0f, 2.0f, 80);
             break;
-        case 1752:
+        case 1752 * 5 / 6:
             sd->EnableDepth(2, 8, 1000.0f, 1.6f, 64);
             break;
-        case 2400:
+        case 2400 * 5 / 6:
             sd->EnableDepth(2, 8, 335.0f, 2.0f, 80);
             break;
-        case 2566:
+        case 2566 * 5 / 6:
             sd->EnableDepth(2, 8, 750.0f, 2.0f, 80);
             break;
-        case 3170:
+        case 3170 * 5 / 6:
             sd->EnableDepth(2, 8, 1500.0f, 2.0f, 64);
             break;
-        case 4146:
+        case 4146 * 5 / 6:
             sd->EnableDepth(2, 8, 1500.0f, 1.0f, 80);
             break;
-        case 4306:
-        case 4725:
+        case 4306 * 5 / 6:
+        case 4725 * 5 / 6:
             sd->EnableDepth(2, 8, 1500.0f, 1.0f, 80);
             break;
         }
@@ -4048,16 +4052,16 @@ static void Func_str1040(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 700:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg_31D010[16] : &strMsg_31D170[16], 20);
+                msg->SetMes(&strMsg_31D010[16], 20);
                 break;
             case 710:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg_31D010[17] : &strMsg_31D170[17], 20);
+                msg->SetMes(&strMsg_31D010[17], 20);
                 break;
             case 720:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg_31D010[18] : &strMsg_31D170[18], 20);
+                msg->SetMes(&strMsg_31D010[18], 20);
                 break;
             case 730:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg_31D010[19] : &strMsg_31D170[19], 20);
+                msg->SetMes(&strMsg_31D010[19], 20);
                 break;
             case 709:
             case 719:
@@ -4115,7 +4119,7 @@ static void Func_str1041(ccTscb* tscb)
     fd->Entry(1, 0x80000000, 0x80000000);
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
-        case 2:
+        case 2 * 5 / 6:
             fd->Entry(30, 0x80000000, 0);
             break;
         }
@@ -4433,37 +4437,37 @@ static void Func_str1070(ccTscb* tscb)
     grp = new ccStrPartGrp;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         switch (FrameNow(ccs)) {
-        case 260:
+        case 260 * 5 / 6:
             grp->Clear();
             ccObjPartCreate1070::Create(grp, chunk, 0, &p1070);
             ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_1);
             break;
-        case 261:
+        case 261 * 5 / 6:
             sd->EnableDepth(2, 7, 500.0f, 2.0f, 64);
             break;
-        case 411:
+        case 411 * 5 / 6:
             grp->Clear();
             ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_2);
             ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_3);
             break;
-        case 505:
+        case 505 * 5 / 6:
             sd->EnableDepth(1, 7, 3100.0f, 1.0f, 80);
             grp->Clear();
             ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_4);
             ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_5);
             break;
-        case 636:
+        case 636 * 5 / 6:
             sd->EnableDepth(2, 8, 2500.0f, 2.0f, 64);
             grp->Clear();
             ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_4);
             ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_5);
             break;
-        case 781:
+        case 781 * 5 / 6:
             sd->EnableDepth(2, 8, 8500.0f, 1.3f, 80);
             grp->Clear();
             ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_6);
             break;
-        case 932:
+        case 932 * 5 / 6:
             sd->flag = 0;
             break;
         }
@@ -4748,7 +4752,7 @@ void Func_str1200(ccTscb* tscb)
     DisableSceneFog(ccs, fogOffTown3a);
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
-    msg = new ccStrMsgEasy(saveData->parodyFlag == 0 ? &strMsg_31D170[24] : strMsg_31DBA0);
+    msg = new ccStrMsgEasy(strMsg_31D760);
     fd->Entry(1, 0, 0x40000000);
     while (!tscb->param[1]) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
@@ -4977,20 +4981,20 @@ void Func_str1310(ccTscb* tscb)
     sd->EnableDepth(1, 8, 400.0f, 1.0f, 64);
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
-        case 91:
-        case 1320:
-        case 3825:
-        case 4820:
+        case 91 * 5 / 6:
+        case 1320 * 5 / 6:
+        case 3825 * 5 / 6:
+        case 4820 * 5 / 6:
             sd->EnableDepth(2, 8, 800.0f, 1.0f, 64);
             break;
-        case 987:
+        case 987 * 5 / 6:
             sd->EnableDepth(2, 8, 1200.0f, 1.0f, 64);
             break;
-        case 3269:
+        case 3269 * 5 / 6:
             sd->flag = 0;
             break;
-        case 4726:
-        case 3494:
+        case 4726 * 5 / 6:
+        case 3494 * 5 / 6:
             sd->EnableDepth(1, 8, 800.0f, 1.0f, 64);
             break;
         }
@@ -5074,7 +5078,7 @@ void Func_str1430(ccTscb* tscb)
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
     bs = ectrl->bs;
-    msg = new ccStrMsgEasy(saveData->parodyFlag == 0 ? &strMsg_31D760[4] : &strMsg_31E060[4]);
+    msg = new ccStrMsgEasy(&strMsg1420[4]);
     while (!tscb->param[1]) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -5190,7 +5194,7 @@ void Func_str1492(ccTscb* tscb)
     sd->EnableDepth(2, 8, 8, 700.0f, 2.6f, 0x40);
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
-        case 1545:
+        case 1545 * 5 / 6:
             sd->flag = 0;
             break;
         }
@@ -5243,40 +5247,40 @@ void Func_str1500(ccTscb* tscb)
     sd->EnableDepth(2, 8, 8, 400.0f, 1.0f, 0x50);
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
-        case 200:
+        case 200 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 750.0f, 1.5f, 0x50);
             break;
-        case 900:
+        case 900 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 800.0f, 1.1f, 0x50);
             break;
-        case 1240:
+        case 1240 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 600.0f, 1.0f, 0x40);
             break;
-        case 2125:
+        case 2125 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 750.0f, 1.0f, 0x40);
             break;
-        case 3140:
+        case 3140 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 300.0f, 1.0f, 0x40);
             break;
-        case 3500:
+        case 3500 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 500.0f, 1.0f, 0x40);
             break;
-        case 3620:
+        case 3620 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 500.0f, 1.6f, 0x40);
             break;
-        case 3950:
+        case 3950 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 200.0f, 1.0f, 0x40);
             break;
-        case 3965:
+        case 3965 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 500.0f, 1.0f, 0x40);
             break;
-        case 4125:
+        case 4125 * 5 / 6:
             sd->flag = 0;
             break;
-        case 4375:
+        case 4375 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 880.0f, 1.0f, 0x40);
             break;
-        case 4865:
+        case 4865 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 500.0f, 1.5f, 0x40);
             break;
         }
@@ -5466,19 +5470,19 @@ static void Func_str9902(ccTscb* tscb)
     ectrl->bsn = new BossSkillName(&bossSkillNameTbl[ccsnum + 1]);
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
-        case 13:
+        case 13 * 5 / 6:
             bs->Enable(1.001f, 0.0f, 0x60808080);
             break;
-        case 23:
+        case 23 * 5 / 6:
             bs->FadeIn(40);
             bs->flag = 2;
             break;
-        case 45:
+        case 45 * 5 / 6:
             bs->flag = 0;
             bs->execTime = 0;
             bs->fadeTime = 0;
             break;
-        case 194:
+        case 194 * 5 / 6:
             bs->Enable(1.001f, 0.0f, 0x58808080);
             bs->FadeIn(40);
             bs->flag = 2;
@@ -5509,22 +5513,22 @@ static void Func_str9903(ccTscb* tscb)
         case 1:
             bs->Enable(1.001f, 0.0f, 0x60808080);
             break;
-        case 127:
-        case 341:
-        case 498:
+        case 127 * 5 / 6:
+        case 341 * 5 / 6:
+        case 498 * 5 / 6:
             bs->Enable(1.002f, 0.0f, 0x58808080);
             break;
-        case 187:
-        case 521:
+        case 187 * 5 / 6:
+        case 521 * 5 / 6:
             bs->Enable(1.001f, 0.0f, 0x58808080);
             break;
-        case 397:
-        case 609:
+        case 397 * 5 / 6:
+        case 609 * 5 / 6:
             bs->flag = 0;
             bs->execTime = 0;
             bs->fadeTime = 0;
             break;
-        case 670:
+        case 670 * 5 / 6:
             bs->Enable(1.01f, 0.0f, 0x70808080);
             bs->FadeIn(40);
             bs->flag = 2;
@@ -5555,10 +5559,10 @@ void Func_str9913(ccTscb* tscb)
     bs = ectrl->bs;
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
-        case 498:
+        case 498 * 5 / 6:
             bs->Enable(1.002f, 0.0f, 0x58808080);
             break;
-        case 517:
+        case 517 * 5 / 6:
             bs->Enable(1.01f, 0.0f, 0x70808080);
             bs->FadeIn(40);
             bs->flag = 2;
@@ -5712,42 +5716,42 @@ void Func_str3200(ccTscb* tscb)
     hitRotCnt = 0;
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
-        case 1078:
+        case 1078 * 5 / 6:
             bs->Enable(1.02f, 0.0f, 0x70808080);
             bs->execTime = 5;
             bs->FadeIn(30);
             break;
-        case 261:
+        case 261 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 500.0f, 1.0f, 0x40);
             break;
-        case 331:
+        case 331 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 500.0f, 2.0f, 0x40);
             break;
-        case 516:
+        case 516 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 700.0f, 1.8f, 0x40);
             break;
-        case 776:
+        case 776 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 210.0f, 1.0f, 0x40);
             break;
-        case 816:
+        case 816 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 700.0f, 2.3f, 0x40);
             break;
-        case 1521:
+        case 1521 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 600.0f, 2.0f, 0x40);
             break;
-        case 1646:
+        case 1646 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 500.0f, 2.0f, 0x40);
             break;
-        case 1731:
+        case 1731 * 5 / 6:
             sd->flag = 0;
             break;
-        case 1790:
+        case 1790 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 800.0f, 2.6f, 0x40);
             break;
-        case 2300:
+        case 2300 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 700.0f, 1.5f, 0x40);
             break;
-        case 3701:
+        case 3701 * 5 / 6:
             sd->EnableDepth(2, 8, 8, 970.0f, 2.3f, 0x40);
             break;
         }
@@ -5832,9 +5836,11 @@ void Func_str9504(ccTscb* tscb);
 void Func_str9902(ccTscb* tscb);
 void Func_str9913(ccTscb* tscb);
 
-static const demoFuncTbl StreamDemoFuncTbl[82] = {
+static const demoFuncTbl StreamDemoFuncTbl[86] = {
     { "str7100", Func_str7100 }, { "str8000", Func_str8000 },
     { "str8800", Func_str8800 }, { "str0001", Func_str0001 },
+    { "str0001f", Func_str0001 }, { "str0001g", Func_str0001 },
+    { "str0001i", Func_str0001 }, { "str0001s", Func_str0001 },
     { "str0090", Func_str0090 }, { "str0110", Func_str0110 },
     { "str0120", Func_str0120 }, { "str0130", Func_str0130 },
     { "str0150", Func_str0150 }, { "str0240", Func_str0240 },

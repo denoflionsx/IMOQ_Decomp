@@ -265,7 +265,7 @@ int ccDecodeMpeg(char* name, unsigned int flag)
 
     ccSys->zbuffSw = 0;
 
-    ccSys->SetScreenMode(640, 448, 2);
+    ccSys->SetScreenMode(640, 512, 2);
     WaitVblankMode(ccSys);
 
     sceGsSyncVCallback((int (*)(int))vblankHandler);
@@ -295,7 +295,7 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     }
 
     ccSys->zbuffSw = 1;
-    ccSys->SetScreenMode(512, 448, 0);
+    ccSys->SetScreenMode(512, 512, 0);
     return retFlag;
 }
 

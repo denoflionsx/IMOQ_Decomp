@@ -33,13 +33,13 @@
 #include "stdlib.h"
 #include "string.h"
 
-static const short curseTime = 90.0f * 60;
-static const short sleepTime = 7.5f * 60;
-static const short confusionTime = 5.0f * 60;
-static const short charmTime = 5.0f * 60;
-static const short poisonTime = 90.0f * 60;
-static const short paralysisTime = 7.5f * 60;
-static const short speedDownTime = 15.0f * 60;
+static const short curseTime = 90.0f * 60 / 1.2f;
+static const short sleepTime = 7.5f * 60 / 1.2f;
+static const short confusionTime = 5.0f * 60 / 1.2f;
+static const short charmTime = 5.0f * 60 / 1.2f;
+static const short poisonTime = 90.0f * 60 / 1.2f;
+static const short paralysisTime = 7.5f * 60 / 1.2f;
+static const short speedDownTime = 15.0f * 60 / 1.2f;
 
 PLWORK plw;
 // Unused
@@ -1120,7 +1120,7 @@ void ccPlayer::AnimCtrl()
         anm->frameSpd = (unsigned int)(256.0f * (1.1f * speedRate * condition.speedValue));
     }
     else {
-        anm->frameSpd = 256;
+        anm->frameSpd = 307;
     }
 
     anmFlag = anm->AnimateForward();
@@ -1426,7 +1426,7 @@ static void Influence(ccChar* p)
             cd->confusion = confusionTime;
             cd->charm = charmTime;
             cd->speed = speedDownTime;
-            cd->speedValue = 0.5f;
+            cd->speedValue = 0.5f * 1.2f;
             cd->curse = curseTime;
             if (hp > p->GetMaxHP() / 2) {
                 hp = p->GetMaxHP() / 2;
@@ -1705,6 +1705,7 @@ void ccPlayer::GateHackingOut()
         strcat(tempName, ccGateHackOutCcsName());
         strcat(tempName, "0");
         ghoCam->SetAnm((ccAnmChunk*)ccsp->GetChunkAdrsF(tempName, 0), 0);
+        ghoCam->frameSpd = 307;
 
         ghoCamPosC = (ccObj*)ghoCam->GetSubstAdrsF("OBJ_marker_cam1", false);
         ghoCamPosV = (ccObj*)ghoCam->GetSubstAdrsF("OBJ_marker_target0", false);
@@ -2020,7 +2021,7 @@ void ccPlayer::DamageActuate(int dmg)
             lv = 2;
         }
 
-        ccSys->pad[0].SetActuater(1, DamActuTbl[lv], 100);
+        ccSys->pad[0].SetActuater(1, (unsigned char)DamActuTbl[lv], 200);
     }
 }
 

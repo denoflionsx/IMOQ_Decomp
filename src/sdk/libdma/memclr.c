@@ -1,15 +1,11 @@
 #include "eeregs.h"
 #include "libdma.h"
-#include "stdio.h"
+#include "eekernel.h"
 
 #define BUS(d) ((volatile sceDmaChan*)(d))
 #define CHCR_WORD(d) (*(volatile unsigned int*)&(d)->chcr)
 
-extern sceDmaChan* dch[10];
-extern int sceDmaDebugMode;
-extern sceDmaEnv sceDmaCurrentEnv;
 static void memclr(void*, int);
-int sceDmaDebug(int);
 void* sceDmaPutStallAddr(void*);
 void sceDmaSendN(sceDmaChan*, void*, int);
 void sceDmaSendI(sceDmaChan*, void*, int);
@@ -21,42 +17,55 @@ int sceDmaWatch(sceDmaChan*, void*, int, int);
 unsigned int sceDmaPause(sceDmaChan*);
 int sceDmaRestart(sceDmaChan*, unsigned int);
 
+#define SYNC_TIMEOUT 0x1000000
+
+static char __ps2_libinfo__[16] __attribute__((aligned(8))) = "PsIIlibdma  2500";
 sceDmaChan* dch[10] = { (sceDmaChan*)0x10008000, (sceDmaChan*)0x10009000, (sceDmaChan*)0x1000A000, (sceDmaChan*)0x1000B000, (sceDmaChan*)0x1000B400,
                         (sceDmaChan*)0x1000C000, (sceDmaChan*)0x1000C400, (sceDmaChan*)0x1000C800, (sceDmaChan*)0x1000D000, (sceDmaChan*)0x1000D400 };
+sceDmaEnv sceDmaCurrentEnv __attribute__((section(".bss"), aligned(8)));
 
-int sceDmaDebugMode __attribute__((aligned(8))) = 0;
-static char __ps2_libinfo__[16] __attribute__((aligned(8))) = "PsIIlibdma  2400";
-static int isclr[10] __attribute__((aligned(8))) = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
-static unsigned char ststbl[10] __attribute__((aligned(8))) = { 0, 0, 0, 3, 0, 1, 0, 0, 2, 0 };
-static unsigned char stdtbl[10] __attribute__((aligned(8))) = { 0, 1, 2, 0, 0, 0, 3, 0, 0, 0 };
-static unsigned char mfdtbl[10] __attribute__((aligned(8))) = { 0, 2, 3, 0, 0, 0, 0, 0, 0, 0 };
-sceDmaEnv sceDmaCurrentEnv __attribute__((aligned(8))) = { 0 };
+#define SET_CHCR(d, m, dir) ((d)->chcr.MOD = (m), (d)->chcr.DIR = (dir), (d)->chcr.STR = 1)
 
-// Clears STR with one whole-word CHCR write
-static __inline__ void dmaTimeout(sceDmaChan* d)
+static void waitTransfer(sceDmaChan* d)
 {
-    tD_CHCR chcr = d->chcr;
-    tD_CHCR next;
+    int n = SYNC_TIMEOUT;
 
-    if (chcr.STR) {
-        do {
-            next = chcr;
-            next.STR = 0;
-            chcr = next;
-        } while (chcr.STR);
-        d->chcr = next;
+    while (CHCR_WORD(d) & 0x100) {
+        if (--n < 0) {
+            scePrintf("libdma: sync timeout\n");
+            sceDmaPause(d);
+        }
     }
 }
 
-#define DMA_WAIT(d, n)                                                                                                                                                   \
-    while (CHCR_WORD(d) & 0x100) {                                                                                                                                       \
-        if (--(n) < 0) {                                                                                                                                                 \
-            printf("libdma: sync timeout\n");                                                                                                                            \
-            dmaTimeout(d);                                                                                                                                              \
-        }                                                                                                                                                                \
+static void waitAddress(sceDmaChan* d, void* addr, int timeout)
+{
+    int n = SYNC_TIMEOUT;
+
+    if (timeout != 0) {
+        n = timeout;
     }
 
-#define SET_CHCR(d, m, dir) ((d)->chcr.MOD = (m), (d)->chcr.DIR = (dir), (d)->chcr.STR = 1)
+    while ((upointer)BUS(d)->madr < (upointer)addr) {
+        if (--n < 0) {
+            scePrintf("libdma: sync timeout\n");
+            sceDmaPause(d);
+        }
+    }
+}
+
+// The DMA controller marks a scratchpad address with its top bit
+static void* getDmaAddress(void* addr)
+{
+    upointer address = (upointer)addr;
+
+    if (address >> 28 == 7) {
+        address &= 0x0FFFFFFF;
+        address |= 0x80000000;
+    }
+
+    return (void*)address;
+}
 
 static void memclr(void* dest, int n)
 {
@@ -71,6 +80,11 @@ sceDmaChan* sceDmaGetChan(int id)
 {
     return (unsigned int)id < 10 ? dch[id] : 0;
 }
+
+static const int isclr[10] __attribute__((aligned(8))) = { 1, 1, 1, 1, 1, 0, 0, 0, 1, 1 };
+static const unsigned char ststbl[10] __attribute__((aligned(8))) = { 0, 0, 0, 3, 0, 1, 0, 0, 2, 0 };
+static const unsigned char stdtbl[10] __attribute__((aligned(8))) = { 0, 1, 2, 0, 0, 0, 3, 0, 0, 0 };
+static const unsigned char mfdtbl[10] __attribute__((aligned(8))) = { 0, 2, 3, 0, 0, 0, 0, 0, 0, 0 };
 
 int sceDmaReset(int mode)
 {
@@ -99,14 +113,6 @@ int sceDmaReset(int mode)
         *D_CTRL |= 1;
     }
 
-    return old;
-}
-
-int sceDmaDebug(int mode)
-{
-    int old = sceDmaDebugMode;
-
-    sceDmaDebugMode = mode;
     return old;
 }
 
@@ -170,18 +176,14 @@ void* sceDmaPutStallAddr(void* addr)
 {
     void* old = (void*)*D_STADR;
 
-    if (addr != (void*)-1) {
-        *D_STADR = (upointer)addr;
-    }
-
+    *D_STADR = (upointer)addr;
     return old;
 }
 
 void sceDmaSend(sceDmaChan* d, void* addr)
 {
-    int n = 0x1000000;
-
-    DMA_WAIT(d, n);
+    addr = getDmaAddress(addr);
+    waitTransfer(d);
     if (BUS(d)->tadr != (void*)-1) {
         d->tadr = (sceDmaTag*)addr;
     }
@@ -192,9 +194,8 @@ void sceDmaSend(sceDmaChan* d, void* addr)
 
 void sceDmaSendN(sceDmaChan* d, void* addr, int size)
 {
-    int n = 0x1000000;
-
-    DMA_WAIT(d, n);
+    addr = getDmaAddress(addr);
+    waitTransfer(d);
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
@@ -205,9 +206,8 @@ void sceDmaSendN(sceDmaChan* d, void* addr, int size)
 
 void sceDmaSendI(sceDmaChan* d, void* addr, int size)
 {
-    int n = 0x1000000;
-
-    DMA_WAIT(d, n);
+    addr = getDmaAddress(addr);
+    waitTransfer(d);
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
@@ -218,18 +218,15 @@ void sceDmaSendI(sceDmaChan* d, void* addr, int size)
 
 void sceDmaRecv(sceDmaChan* d)
 {
-    int n = 0x1000000;
-
-    DMA_WAIT(d, n);
+    waitTransfer(d);
     d->qwc = 0;
     SET_CHCR(d, 1, 0);
 }
 
 void sceDmaRecvN(sceDmaChan* d, void* addr, int size)
 {
-    int n = 0x1000000;
-
-    DMA_WAIT(d, n);
+    addr = getDmaAddress(addr);
+    waitTransfer(d);
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
@@ -240,9 +237,8 @@ void sceDmaRecvN(sceDmaChan* d, void* addr, int size)
 
 void sceDmaRecvI(sceDmaChan* d, void* addr, int size)
 {
-    int n = 0x1000000;
-
-    DMA_WAIT(d, n);
+    addr = getDmaAddress(addr);
+    waitTransfer(d);
     if (BUS(d)->madr != (void*)-1) {
         d->madr = addr;
     }
@@ -257,11 +253,7 @@ int sceDmaSync(sceDmaChan* d, int mode, int timeout)
         return (CHCR_WORD(d) >> 8) & 1;
     }
 
-    if (timeout == 0) {
-        timeout = 0x1000000;
-    }
-
-    DMA_WAIT(d, timeout);
+    waitTransfer(d);
     return 0;
 }
 
@@ -271,35 +263,30 @@ int sceDmaWatch(sceDmaChan* d, void* addr, int mode, int timeout)
         return (upointer)BUS(d)->madr < (upointer)addr;
     }
 
-    if (timeout == 0) {
-        timeout = 0x1000000;
-    }
-
-    while ((upointer)BUS(d)->madr < (upointer)addr) {
-        if (--timeout < 0) {
-            printf("libdma: sync timeout\n");
-            dmaTimeout(d);
-        }
-    }
-
+    waitAddress(d, addr, timeout);
     return 0;
 }
 
 unsigned int sceDmaPause(sceDmaChan* d)
 {
-    union {
-        unsigned int word;
-        tD_CHCR bits;
-    } chcr;
+    int intr = DIntr();
+    unsigned int enable = *D_ENABLER;
+    unsigned int chcr;
 
-    if (*D_ENABLER == 0) {
-        *D_ENABLEW = 0x1000;
+    if ((enable & 0x10000) == 0) {
+        *D_ENABLEW = enable | 0x10000;
     }
 
-    chcr.word = CHCR_WORD(d);
-    CHCR_WORD(d) = chcr.word & 0xFFFFFEFF;
-    *D_ENABLEW = 0;
-    return chcr.word;
+    // Reading back makes sure the controller has stopped
+    (void)*D_CTRL;
+    chcr = CHCR_WORD(d);
+    CHCR_WORD(d) = chcr & 0xFFFFFEFF;
+    *D_ENABLEW = enable;
+    if (intr) {
+        EIntr();
+    }
+
+    return chcr;
 }
 
 int sceDmaRestart(sceDmaChan* d, unsigned int value)

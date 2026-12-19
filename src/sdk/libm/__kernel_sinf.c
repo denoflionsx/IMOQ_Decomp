@@ -11,12 +11,12 @@
 
 float __kernel_sinf(float x, float y, int iy)
 {
-    const float S1 = -0x1.5555560000000p-3f;
-    const float S2 = 0x1.1111120000000p-7f;
-    const float S3 = -0x1.a01a020000000p-13f;
-    const float S4 = 0x1.71de360000000p-19f;
-    const float S5 = -0x1.ae5e680000000p-26f;
-    const float S6 = 0x1.5d93a60000000p-33f;
+    const float S1 = -1.6666667163e-01f;
+    const float S2 = 8.3333337680e-03f;
+    const float S3 = -1.9841270114e-04f;
+    const float S4 = 2.7557314297e-06f;
+    const float S5 = -2.5050759689e-08f;
+    const float S6 = 1.5896910177e-10f;
     float z, r, v;
     int ix;
 

@@ -157,7 +157,7 @@ void kyviaCore::CoreInit(signed short kLv)
 
         actAnmTbl = kyviaCoreAnmTbl;
 
-        ccsc = ccStream::GetCCSAdrs("x01");
+        ccsc = ccStream::GetCCSAdrs("x01" LANGUAGE_SUFFIX);
 
         DmgCount = maxHP;
 
@@ -169,7 +169,7 @@ void kyviaCore::CoreInit(signed short kLv)
 
         actAnmTbl = kyviaCoreAnmTbl;
 
-        ccsc = ccStream::GetCCSAdrs("x02");
+        ccsc = ccStream::GetCCSAdrs("x02" LANGUAGE_SUFFIX);
 
         DmgCount = maxHP;
 
@@ -181,7 +181,7 @@ void kyviaCore::CoreInit(signed short kLv)
 
         actAnmTbl = kyviaCoreAnmTbl;
 
-        ccsc = ccStream::GetCCSAdrs("x03");
+        ccsc = ccStream::GetCCSAdrs("x03" LANGUAGE_SUFFIX);
 
         DmgCount = maxHP;
 
@@ -193,7 +193,7 @@ void kyviaCore::CoreInit(signed short kLv)
 
         actAnmTbl = kyviaCoreAnmTbl;
 
-        ccsc = ccStream::GetCCSAdrs("x04");
+        ccsc = ccStream::GetCCSAdrs("x04" LANGUAGE_SUFFIX);
 
         DmgCount = maxHP;
 

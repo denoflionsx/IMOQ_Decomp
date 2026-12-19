@@ -50,7 +50,7 @@ static char* STR_INFO_MSG_0 = "Registration process for\0\"The World\" is finish
 static char* STR_INFO_MSG_1 = "Reconfirming your name and\0character name.\0";
 static char* STR_INFO_MSG_2 = "User registration is approved.\0\0";
 static char* STR_INFO_MSG_3 = "To start the game, select\0\"The World\" from your desktop.\0";
-static char* STR_INFO_MSG_4 = "Please enjoy \"The World.\"\0\0";
+static char* STR_INFO_MSG_4 = "Please enjoy \"The World\".\0\0";
 static char* STR_INFO_MSG_5 = "Registering your first name.\0\0";
 static char* STR_INFO_MSG_6 = "Registering character name.\0for use in the game.\0";
 

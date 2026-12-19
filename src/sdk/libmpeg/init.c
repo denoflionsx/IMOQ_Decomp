@@ -1,7 +1,6 @@
 #include "eekernel.h"
 #include "eeregs.h"
 #include "libmpeg.h"
-#include "stdio.h"
 #include "ipu_dma.h"
 
 // Partial decoder records
@@ -141,15 +140,20 @@ void _clearOnce(MpegDecoder* decoder)
 
 void _clearEach(MpegDecoder* decoder)
 {
+    int intr;
+
     decoder->isTop32dirty = 1;
     decoder->sp_dcr = 0;
-    DIntr();
+    intr = DIntr();
     *D_ENABLEW = *D_ENABLER | 0x10000;
     *D3_CHCR = 0;
     *D4_CHCR = 0;
     *D9_CHCR = 0;
     *D_ENABLEW = *D_ENABLER & 0xFFFEFFFF;
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
+
     *D3_QWC = 0;
     *D4_QWC = 0;
     *D9_QWC = 0;
@@ -159,7 +163,7 @@ void _clearEach(MpegDecoder* decoder)
 
 void _ErrMessage(char* msg)
 {
-    printf("[MPEG ERROR]%s\n", msg);
+    scePrintf("[MPEG ERROR]%s\n", msg);
 }
 
 void _Error1(MpegDecoder* decoder, char* fmt, int val)
@@ -187,6 +191,8 @@ void _Error(MpegDecoder* decoder, char* msg)
 
 void _sendDataToIPU(MpegDecoder* decoder, unsigned int data, int size)
 {
+    int intr;
+
     IpuDmaTag* first = (IpuDmaTag*)(((upointer)decoder->ipuTags + 15) >> 4 << 4);
     IpuDmaTag* tag = first;
     unsigned int p = data;
@@ -208,11 +214,13 @@ void _sendDataToIPU(MpegDecoder* decoder, unsigned int data, int size)
     }
 
     FlushCache(0);
-    DIntr();
+    intr = DIntr();
     *D4_TADR = (upointer)first & 0x0FFFFFFF;
     *D4_QWC = 0;
     *D4_CHCR = 0x105;
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
 }
 
 static int _RefImageInit(RefImage* image, int width, int height)
@@ -363,17 +371,21 @@ static void _initRefImages(
 static void _setDefaultQM(MpegDecoder* decoder, unsigned int cmd, unsigned char* qm)
 {
     sceMpegCbData buf;
+    int intr;
 
     buf.type = sceMpegCbStopDMA;
     _dispatchMpegCallback(decoder->mpeg, &buf);
     _waitIpuIdle(decoder);
     *IPU_CMD = 0;
     _waitIpuIdle(decoder);
-    DIntr();
+    intr = DIntr();
     *D4_MADR = (upointer)qm & 0x0FFFFFFF;
     *D4_QWC = 4;
     *D4_CHCR = 0x101;
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
+
     _sendIpuCommand(decoder, cmd);
     _waitIpuIdle(decoder);
     buf.type = sceMpegCbRestartDMA;

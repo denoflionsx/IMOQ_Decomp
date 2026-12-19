@@ -80,14 +80,14 @@ public:
             return 1;
         }
         else if (ccSys->pad[0].unpush & key) {
-            RepeatCount = 30;
+            RepeatCount = 30 * 5 / 6;
             pushflg = 0;
             return 0;
         }
         else if (ccSys->pad[0].repeat & key) {
             pushcnt++;
             if (pushcnt == RepeatCount) {
-                RepeatCount = 9;
+                RepeatCount = 10 * 5 / 6;
                 pushcnt = 2;
                 return 1;
             }

@@ -190,7 +190,7 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x01");
+    ccsc = ccStream::GetCCSAdrs("x01" LANGUAGE_SUFFIX);
 
     clump = 0;
 

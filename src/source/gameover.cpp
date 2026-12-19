@@ -22,7 +22,7 @@
 #include "system/thread_cleanup.h"
 
 static ccFileList GameOverFileList[2] = {
-    { 1, "OVER.CCS" },
+    { 1, "OVER" LANGUAGE_SUFFIX ".CCS" },
     { -1, 0 },
 };
 
@@ -79,18 +79,19 @@ void ccThGameOver(ccTscb* tscb)
         tscb->Breath(1);
     }
 
-    ccsc = ccStream::GetCCSAdrs("over");
+    ccsc = ccStream::GetCCSAdrs("over" LANGUAGE_SUFFIX);
 
     OverLay = new ccLayer(0x81, 0);
 
     over = new ccAnm;
-    over->SetAnm(ccsc, "ANM_xdggame0", 0);
+    over->SetAnm(ccsc, "ANM_xdgover0", 0);
     over->SetFogSw(0);
     ccLayer::active = OverLay;
 
     while (!AnmSW) {
         tscb->Breath(1);
         AnmSW = over->AnimateForward();
+        over->frameSpd = 307;
         over->Draw();
     }
 

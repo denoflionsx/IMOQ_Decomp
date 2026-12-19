@@ -148,6 +148,7 @@ void _printf(const char* fmt, char* ap)
     unsigned long long uval;
     unsigned long long d;
     float f;
+    int intr = DIntr();
 
     while (*fmt) {
         c = *fmt;
@@ -408,6 +409,10 @@ void _printf(const char* fmt, char* ap)
         }
 
         fmt = p;
+    }
+
+    if (intr) {
+        EIntr();
     }
 }
 

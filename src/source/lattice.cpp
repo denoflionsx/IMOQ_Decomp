@@ -137,8 +137,8 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     if (abs(s->v1.i32[0]) > 0x2800 || abs(s->v1.i32[1]) > 0x2400 || abs(s->v2.i32[0]) > 0x2800 || abs(s->v2.i32[1]) > 0x2400) {
         kick = 0x8000;
     }
-    if (vertex[x].cnt < 5) {
-        n = alpha * vertex[x].cnt / 5;
+    if (vertex[x].cnt < 5 * 5 / 6) {
+        n = alpha * vertex[x].cnt / (5 * 5 / 6);
     }
     else {
         n = alpha;
@@ -264,7 +264,7 @@ void ccLattice::NextVertex()
             tail = maxX - 1;
         }
     }
-    vertex[head].cnt = 6;
+    vertex[head].cnt = 6 * 5 / 6;
 
     if (!iFlag) {
         if ((n = ++iNum) >= 16) {

@@ -19,7 +19,7 @@
 #include "system/thread_cleanup.h"
 
 static ccFileList toppageFileList[2] = {
-    { 4, "XDTTOPEN0.CCS" },
+    { 4, "XDTTOPEN0" LANGUAGE_SUFFIX ".CCS" },
     { -1, 0 },
 };
 
@@ -96,7 +96,7 @@ ccThToppageCtrl::~ccThToppageCtrl()
 // After the constructor so it is not inlined there
 void ccThToppageCtrl::Init()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0");
+    ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0" LANGUAGE_SUFFIX);
 
     m_anmEnter->SetAnm(ccsc, "ANM_xdttopst", 0);
     m_anmNeutral->SetAnm(ccsc, "ANM_xdttop1a", 0);
@@ -117,9 +117,9 @@ void ccThToppageCtrl::_ChangeMode(int mode)
     m_actCount = 0;
 
     char* nameTbl[4] = { "ANM_xdttop1a", "ANM_xdttop2a", "ANM_xdttop3a", "ANM_xdttop4a" };
-    ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0");
+    ccStream* ccsc = ccStream::GetCCSAdrs("xdttopen0" LANGUAGE_SUFFIX);
 
-    m_anmNeutral->SetAnm(ccStream::GetCCSAdrs("xdttopen0"), nameTbl[volumeNum - 1], 0);
+    m_anmNeutral->SetAnm(ccStream::GetCCSAdrs("xdttopen0" LANGUAGE_SUFFIX), nameTbl[volumeNum - 1], 0);
     int cmnd = 0;
 
     if (mode == 1) {
@@ -226,6 +226,8 @@ void ccThToppageCtrl::_Normal()
     ccAnm* anm;
     anm = m_anmNeutral;
 
+    m_anmCommand->Draw();
+    m_anmCommand->AnimateForward();
     anm->AnimateForward();
     anm->Draw();
 
@@ -274,6 +276,8 @@ void ccThToppageCtrl::_Normal()
 
 void ccThToppageCtrl::_Exit()
 {
+    m_anmCommand->Draw();
+    m_anmCommand->AnimateForward();
     m_anmNeutral->AnimateForward();
     m_anmNeutral->Draw();
 
