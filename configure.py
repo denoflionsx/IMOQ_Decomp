@@ -13,6 +13,7 @@ from pathlib import Path
 
 import ninja_syntax
 from tools.buildtools.elf_patcher import CROSS, read_elf
+from tools.buildtools.split import read_split
 from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS, compiler_path
 
 SEGMENT_ALIGNMENT = 0x80
@@ -20,9 +21,9 @@ WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
 PREFIX = 'include/prefix.pch'
-MWCC_DEFAULT = dict(version='3.0b38', flags='-O2,p -inline auto,level=8', prefix=PREFIX)
+MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=PREFIX)
 MWCC_UNITS = {
-    'mw/': dict(prefix=None, flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -pragma "padloop off" -sym off'),
+    'mw/': dict(version='3.0b38', prefix=None, flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -pragma "padloop off" -sym off'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto,level=8 -lang c++'),
@@ -185,10 +186,23 @@ def configure(clean, linker_profile=None):
             ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, 'tools/buildtools/mwcc.py'],
                         variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags'] + ' -pragma "cats off"'})
 
+        split_units = {piece.unit for piece in read_split(game['split'])} if 'split' in game else set()
+        built = set(layout.get('source', {}).get('units', ())) if split_units else None
+        if split_units:
+            ninja.rule('split', f'$python -m tools.buildtools.split --split $in --stamp $out iso {main_basename}', description='SPLIT $in', restat=True)
+            ninja.build('build/split.ok', 'split', game['split'],
+                        implicit=['tools/buildtools/split.py', *(f'iso/{info["basename"]}' for info in targets_meta.values())],
+                        implicit_outputs=[f'build/split/{unit}.o' for unit in sorted(split_units)])
+
         base_deps = [CROSS + 'objcopy', 'tools/buildtools/mwcc.py', 'tools/setup.py', PATCHER]
         for target, units in layout['targets'].items():
             for unit in units:
-                if unit in vubins:
+                retail_unit = built is not None and unit not in vubins and unit not in built
+                if retail_unit:
+                    if unit not in split_units:
+                        raise ValueError(f'{unit}: neither split nor built from source')
+                    obj = f'build/split/{unit}.o'
+                elif unit in vubins:
                     asm_path, bin_path = vubins[unit]
                     obj = f'build/{unit}.s.o'
                     ninja.build(obj, 'ee_as', str(asm_path), implicit=[CROSS + 'as', str(bin_path)])
@@ -243,7 +257,7 @@ def configure(clean, linker_profile=None):
                             ninja.build(obj, 'mwcc', str(src), implicit=deps,
                                         variables={'flags': flags, 'compiler': compiler,
                                                    'patch': ' '.join(patch_args)})
-                manifest_objects.append(dict(unit=unit, path=obj, name=flat_name(obj), target=target))
+                manifest_objects.append(dict(unit=unit, path=obj, name=flat_name(obj), target=target, retail=retail_unit))
 
         if len({o['name'] for o in manifest_objects}) != len(manifest_objects):
             raise ValueError('link objects have colliding staged filenames')

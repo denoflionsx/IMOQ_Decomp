@@ -11,7 +11,7 @@ ccPcmSound sysPcmSound;
 ccPcmSound* ccPcmSound::active = &sysPcmSound;
 // Unused
 unsigned char ccPcmSound::pcmFlag;
-int ccPcmSound::sbuff[16] __attribute__((aligned(64)));
+int ccPcmSound::sbuff[16];
 
 static int pcmSetData;
 

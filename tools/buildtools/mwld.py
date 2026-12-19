@@ -69,7 +69,8 @@ def compute_dead_sections(manifest):
                 return cands[0]
         return None
 
-    roots = set()
+    retail = {obj['name'] for obj in objects if obj.get('retail')}
+    roots = {node for node in raw_sections if node[0] in retail}
     ep = resolve('main', 'ENTRYPOINT')
     if ep:
         roots.add(ep)
