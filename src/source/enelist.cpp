@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\enelist.cpp"
 #include "source/enelist.h"
 
 // Enemy codes each area level can spawn, and the list table

@@ -87,9 +87,9 @@ int getPartyMenberNum()
 
 inline int ccParty::CheckAnnihilation()
 {
+    int n;
     int i;
     int dead;
-    int n;
 
     n = num;
     i = 0;
@@ -117,9 +117,9 @@ unsigned char checkPartyAnnihilation()
 // The party size less the members CheckAnnihilation counts as dead.
 inline int ccParty::GetAliveNum()
 {
+    int n;
     int i;
     int dead;
-    int n;
 
     n = num;
     i = 0;

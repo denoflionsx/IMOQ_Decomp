@@ -119,7 +119,8 @@ public:
 
     void SetKt(short kt)
     {
-        SetKanjiKt(m_kanji, kt);
+        m_kanji->kt = kt;
+        buttonIconKt = -1;
     }
 
     unsigned char IsAllStop()
@@ -200,14 +201,14 @@ public:
 }; /* size 0x13e4 */
 typedef char check_size_ccThStaffRollCtrl[sizeof(ccThStaffRollCtrl) == 0x13e4 ? 1 : -1];
 
-static int SR_RND_FADEIN_TIME = 55;
-static int SR_RND_FADEOUT_TIME = 45;
-static int SR_BG_FIX_TIME = 110;
-static int SR_BG_FADEIN_TIME = 45;
-static int SR_BG_FADEOUT_TIME = 25;
-static int SR_ONLYBG_FADEIN_TIME = 60;
-static int SR_ONLYBG_FADEOUT_TIME = 96;
-static int SR_ONLYBG_FIX_TIME = 90;
+static int SR_RND_FADEIN_TIME = 45;
+static int SR_RND_FADEOUT_TIME = 37;
+static int SR_BG_FIX_TIME = 91;
+static int SR_BG_FADEIN_TIME = 37;
+static int SR_BG_FADEOUT_TIME = 20;
+static int SR_ONLYBG_FADEIN_TIME = 50;
+static int SR_ONLYBG_FADEOUT_TIME = 80;
+static int SR_ONLYBG_FIX_TIME = 75;
 static char* SR_CCS_NAME;
 
 static ccFileList stfRollFileList[4] = {
@@ -382,7 +383,11 @@ ccThStaffRollCtrl::~ccThStaffRollCtrl()
 
 void ccThStaffRollCtrl::Main()
 {
-    if (m_pageNum > m_pageIndex) {
+    if (ccSys->pad[0].push & 0x800) {
+        m_exit = 1;
+    }
+
+    if (m_pageIndex < m_pageNum) {
         ccLayer::active = m_layer;
 
         switch (m_status) {
@@ -501,7 +506,7 @@ void ccThStaffRollCtrl::BuildPage(int page)
             lineIndex = 18;
         }
 
-        m_lineTbl[lineIndex].SetLink(dataTbl);
+        lineTbl[lineIndex].SetLink(dataTbl);
 
         dataTbl++;
     }
@@ -871,8 +876,10 @@ void ccThStaffRollLine::SetLink(ccSRData* data)
     newElm->kanji.SetDrawLayer(Layer());
 
     newElm->kanji.kt = 3;
+    buttonIconKt = -1;
     newElm->kanjiBack.SetDrawLayer(Layer());
     newElm->kanjiBack.kt = 3;
+    buttonIconKt = -1;
 
     last = m_linkRoot;
     while (last && last->next) {
@@ -908,9 +915,9 @@ void ccThStaffRollLine::StopChar(int n)
     int exitNum;
 
     while (n--) {
+        tbl = StopFlgTbl();
         tblNum = 44;
         exitNum = tblNum;
-        tbl = StopFlgTbl();
         while (1) {
             if (exitNum--) {
                 index = abs(rand() % 44);

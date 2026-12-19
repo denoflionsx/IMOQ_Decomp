@@ -73,7 +73,6 @@ static double DroppedDouble(double a, double b)
 
 inline void SetMapFrame(ccLayer* l)
 {
-#pragma stale_hascall(1, 0, 0, 1, 0, 1, 0, 1)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
@@ -138,7 +137,7 @@ ROOTTOWN01::ROOTTOWN01()
         anmArray[i] = new STATICOBJECT(ccs, &RT_OBJTABLE00[i]);
     }
 
-    bg = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1bac1", 0));
+    bg = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1bac1"));
     bg->SetFogSw(0);
 
     cbg[0] = 0;
@@ -146,9 +145,9 @@ ROOTTOWN01::ROOTTOWN01()
     cbg[2] = 0;
 
     if (saveData->crisis) {
-        cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_1", 0));
-        cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_2", 0));
-        cbg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_3", 0));
+        cbg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_1"));
+        cbg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_2"));
+        cbg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_3"));
         cbg[0]->SetFogSw(0);
         cbg[1]->SetFogSw(0);
         cbg[2]->SetFogSw(0);
@@ -652,8 +651,8 @@ inline void ObjPos(ccObj* o, float* pos)
 
 inline int NearestWater(ccObj** obj, float* pos, float* cpos)
 {
-    int k;
     int n;
+    int k;
     float d;
     float dist;
 
@@ -674,6 +673,8 @@ inline int NearestWater(ccObj** obj, float* pos, float* cpos)
 void ROOTTOWN01::Draw()
 {
     static float u = 0.0f;
+    int k;
+    int n;
     int i;
     sceVu0FVECTOR camPos;
     clip[0] = 0;
@@ -697,7 +698,20 @@ void ROOTTOWN01::Draw()
     cpos[0] = cx;
     cpos[1] = cy;
     cpos[2] = 0.0f;
-    ObjPos(waterObj[NearestWater(waterObj, pos, cpos)], pos);
+    {
+        float d;
+        n = 0;
+        d = 600000.0f;
+        for (k = 0; k < 1; k++) {
+            ObjPos(waterObj[k], pos);
+            float dist = ccGetDist(pos, cpos);
+            if (dist < d) {
+                n = k;
+                d = dist;
+            }
+        }
+        ObjPos(waterObj[n], pos);
+    }
 
     worldman->SetActiveLayer(1);
 

@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\effect2.cpp"
+#pragma inline_bottom_up on
 #include "source/effect2.h"
 
 #include "source/particle.h"
@@ -24,17 +25,20 @@
 #include "math.h"
 #include "cchalt.h"
 
+static inline ccSkillParam* SkillParamOf(ccSkill* s)
+{
+    return s->param;
+}
+
 inline int SkillDamage(ccSkill* sk)
 {
-    int ID = sk->ID;
-
+    int ID = sk->GetID();
     return ccSkillDamage2(sk->creator, sk->target, sk->tPos, sk->tType, sk->acFlag, ID);
 }
 
 inline int SkillDamage(ccChar* attacker, ccSkill* sk)
 {
-    int ID = sk->ID;
-
+    int ID = sk->GetID();
     return ccSkillDamage(attacker, sk->tPos, sk->tType, ID);
 }
 
@@ -629,7 +633,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
             sceVu0ApplyMatrix(elements[i].elm->m_speed, mat, offset);
 
             ClearVector(offset);
-            offset[0] = 10.0f;
+            offset[0] = 10.0f * 1.2f;
             sceVu0ApplyMatrix(elements[i].elm->m_accel, mat, offset);
 
             elements[i].elm->m_dirc[1] = tan;
@@ -644,13 +648,6 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         break;
     }
     }
-}
-
-#ifdef __MWERKS__
-inline
-#endif
-    ccMoveElement::~ccMoveElement()
-{
 }
 
 ccFallElement::~ccFallElement()
@@ -941,9 +938,8 @@ void ccThunderFallElement::Main()
             creator = m_skillPtr->GetCreator();
 
             sceVu0CopyVector(tPos, m_skillPtr->tPos);
+            ID = m_skillPtr->GetID();
             tType = m_skillPtr->tType;
-            ID = m_skillPtr->ID;
-
             ccSkillDamage2(creator, m_skillPtr->target, tPos, tType, m_skillPtr->acFlag, ID);
 
             if (checkCameraShakeRange(tPos)) {
@@ -1094,7 +1090,7 @@ ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int leve
             sceVu0CopyVector(elements[i].elm->m_ep, tpos);
             sceVu0CopyVector(elements[i].elm->m_pos, sp);
             elements[i].elm->SetScale(0.7f);
-            elements[i].elm->m_transparency = 0.0f;
+            elements[i].elm->SetTransparency(0.0f);
             elements[i].interval = i / 3 * 5;
             elements[i].time = 0.0f;
             elements[i].status = 0;
@@ -1457,7 +1453,7 @@ void ccConvergenceElement::Shock3(float* _pos)
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
-    v = 45.0f;
+    v = 45.0f * 1.2f;
 
     switch (m_attr & 0xFC) {
     case 0x8:
@@ -1479,7 +1475,7 @@ void ccConvergenceElement::Shock4(float* _pos)
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
-    v = 45.0f;
+    v = 45.0f * 1.2f;
 
     switch (m_attr) {
     case 0x10: {
@@ -1672,10 +1668,12 @@ void ccSummonsSystemElement::Main()
     ccMagicCircleElement* eff = m_effCircle;
     int fadeEnd;
     int scaleEnd;
+    int st;
     if (eff) {
         fadeEnd = 0;
 
-        switch (eff->m_status[0]) {
+        st = eff->m_status[0];
+        switch (st) {
         case 1:
             if (m_count++ == 60) {
                 eff->FadeOut(0.0f, 30.0f);
@@ -1700,7 +1698,8 @@ void ccSummonsSystemElement::Main()
     }
 
     if (m_count >= 30) {
-        if (!m_effSummon->m_delFlag) {
+        st = m_effSummon->m_delFlag;
+        if (!st) {
             m_effSummon->Main();
         }
         else if (!m_effCircle) {
@@ -1874,7 +1873,7 @@ ccIceUpheavalMngrElement::~ccIceUpheavalMngrElement()
 void ccIceUpheavalMngrElement::Delete()
 {
     sceVu0FVECTOR d;
-    float v = 45.0f;
+    float v = 45.0f * 1.2f;
     ccEffect* eff;
     sceVu0FVECTOR s;
     ClearVector(s);
@@ -2058,7 +2057,7 @@ void ccIceUpheavalMngrElement::_Level4()
     case 2:
 
         if ((count & 7) == 7) {
-            if (_Entry(0x80, 0x2B) == -1) {
+            if (_Entry(0x80, 0x2A) == -1) {
                 m_count = 0;
                 m_proccess++;
             }
@@ -2469,7 +2468,7 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
     eff = new ccTreeUpheavalElement(-1);
 
     if (eff) {
-        eff->m_life = 80;
+        eff->m_life = 80 * 5 / 6;
 
         if (s < 5) {
             r = 450.0f;
@@ -2513,7 +2512,7 @@ void ccTreeUpheavalMngrElement::_SetupLevel3()
 // One big tree with roots and falling leaves
 void ccTreeUpheavalMngrElement::_SetupLevel4()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     ccAnimateObject* animate = &m_treeAnimate;
     sceVu0FVECTOR gpos;
     ccParticleGeneratorParam* gen;
@@ -2540,6 +2539,19 @@ void ccTreeUpheavalMngrElement::_SetupLevel4()
     m_gpLeaf = gp;
     startParticleGenerator(gp);
     gp->pauseFlag = 1;
+}
+
+ccSoilUpheavalMngrElement::ccSoilUpheavalMngrElement(ccSkill* skillPtr, int level)
+{
+    m_skillPtr = skillPtr;
+    m_level = level;
+    m_target = skillPtr->target;
+    sceVu0CopyVector(m_pos, skillPtr->tPos);
+    sceVu0CopyVector(m_sp, skillPtr->tPos);
+    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
+    if (level == 4) {
+        ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
+    }
 }
 
 ccSoilUpheavalMngrElement::~ccSoilUpheavalMngrElement()
@@ -2659,7 +2671,7 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
     eff = new ccSoilUpheavalElement(-1);
 
     if (eff) {
-        eff->m_life = 80;
+        eff->m_life = 80 * 5 / 6;
 
         if (s < 5) {
             r = 250.0f;
@@ -2926,7 +2938,7 @@ void ccWaterSummonsElement::Level4()
                     ClearVector(r);
                     r[0] = DEG2RAD(-0x4000);
                     r[2] = ccRandF(3.1415927f);
-                    v = 45.0f;
+                    v = 45.0f * 1.2f;
 
                     effRadiateSomething2(elements->elm.m_pos, r, v, 8, 10);
 
@@ -2961,7 +2973,7 @@ void ccWaterSummonsElement::Level4()
 
 ccThunderSummonsElement::ccThunderSummonsElement(ccSkill* skillPtr, int level)
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     int levelCount[4] = { 1, 2, 8, 16 };
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
@@ -3269,7 +3281,7 @@ void ccThunderSummonsElement::Main()
 // Level 3: 32 bats; level 4: four dark balls
 ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
     sceVu0FVECTOR pos;
@@ -3871,7 +3883,7 @@ void ccSoilSummonsElement::Main()
                         ccMenu->menuNoiz->SetNoizBs(20);
                         cameraShake(2, 2, 20, 2);
                     }
-                    effRadiateSomething(elm->m_pos, elm->m_dirc, 45.0f, 4, 4);
+                    effRadiateSomething(elm->m_pos, elm->m_dirc, 45.0f * 1.2f, 4, 4);
 
                     if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
                         SkillDamage(m_skillPtr);
@@ -3921,7 +3933,7 @@ static inline float GroundPos(float* out, float* pos, float h)
 // Tree on the ground at the target; level 4 adds 32 needles
 ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     sceVu0FVECTOR tpos;
     sceVu0FVECTOR tposP;
     sceVu0FVECTOR dirc;
@@ -4073,7 +4085,7 @@ static inline int StepFade(ccAnimateObject* o)
         }
 
         o->m_fadeSpd += o->m_fadeAccel;
-        end = 0;
+        return 0;
     }
 
     return end;
@@ -4616,7 +4628,7 @@ void ccGoblinSummonsElement::_EntryElement(int n)
 // Water (0x8) keeps the base palette
 ccMagicCircleElement::ccMagicCircleElement(int attr)
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     char* cltTbl[7] = { "CLT_x031c1", "CLT_x031c2", "CLT_x031c3", "CLT_x031c4", "CLT_x031c5", "CLT_x031c6", "CLT_x031" };
     ccClutChunk* clt;
     char* name;
@@ -4767,7 +4779,7 @@ void ccLightBallElement::Init(float* pos, short attr)
 // Fades in over six frames
 ccDarkHandElement::ccDarkHandElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
 
     SetFade(0.0f, 1.0f, 6.0f);
 
@@ -4804,11 +4816,11 @@ void ccDarkHandElement::Draw()
     }
     else if (cnt < LIFTUP) {
         m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] - 1.1f;
-        offset[2] += m_speed[0];
+        offset[2] += 1.2f * m_speed[0];
     }
     else if (cnt < STOP) {
         m_speed[0] = m_speed[1] = m_speed[2] = ElementSpeedX(this) * -0.5f;
-        offset[2] += m_speed[0];
+        offset[2] += 1.2f * m_speed[0];
     }
     else if (cnt < WAIT) {
         if (cnt == STOP) {
@@ -4817,7 +4829,7 @@ void ccDarkHandElement::Draw()
         m_speed[0] = m_speed[1] = m_speed[2] = -10.0f;
     }
     else {
-        offset[2] += m_speed[0];
+        offset[2] += 1.2f * m_speed[0];
     }
 
     hand->AnimateForward();
@@ -4852,11 +4864,11 @@ void ccDarkHandElement::Draw()
 
 ccDarkBallElement::ccDarkBallElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
     m_effDark = new ccEff((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x000", 0), 1);
-    m_effDark->SetPrim(m_effDark->GetPrim() & ~0x20);
+    m_effDark->prim = m_effDark->GetPrim() & ~(ulong)0x20;
     m_effDark->SetBlendType(2);
     m_effDark->tex.clutChunk = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x000c7", 0);
 
@@ -4908,7 +4920,7 @@ void ccDarkBallElement::Draw()
 
 ccFireElement::ccFireElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
 
     m_anmFire = new ccAnm;
     m_anmFire->SetAnm(ccsc, "ANM_x300", 0);
@@ -4971,11 +4983,12 @@ void ccFireElement::Draw()
 
 ccNeedleElement::ccNeedleElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     char* nameTbl[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
 
     m_needle = new ccClump;
-    m_needle->Init((ccClumpChunk*)ccsc->GetChunkAdrsF(nameTbl[abs(ccRand() & 3)], 0));
+    char* name = nameTbl[abs(ccRand() & 3)];
+    m_needle->Init((ccClumpChunk*)ccsc->GetChunkAdrsF(name, 0));
 }
 
 ccNeedleElement::~ccNeedleElement()
@@ -4995,11 +5008,11 @@ void ccNeedleElement::Draw()
 
 ccStarElement::ccStarElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
     m_star.Init((ccEffChunk*)ccsc->GetChunkAdrsF("EFF_x018", 0), 1);
-    m_star.SetPrim(m_star.GetPrim() & ~0x20);
+    m_star.prim = m_star.GetPrim() & ~(ulong)0x20;
 
     gen = &effElementGeneratorTbl[8];
     ff = &effElementFFTbl[16];
@@ -5040,7 +5053,7 @@ void ccStarElement::Draw()
 
 ccRockElement::ccRockElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     char* nameTbl[4] = { "CMP_x102a", "CMP_x102b", "CMP_x102c", "CMP_x102d" };
 
     m_cmpRock = new ccClump(ccsc, nameTbl[ccRand() & 3]);
@@ -5062,7 +5075,7 @@ void ccRockElement::Draw()
 
 ccDarkElement::ccDarkElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
 
     m_cmpDark = new ccClump(ccsc, "CMP_x604");
 
@@ -5094,7 +5107,7 @@ void ccDarkElement::Draw()
 
 ccThunderElement::ccThunderElement()
 {
-    ccStream* ccscPtcl = ccStream::GetCCSAdrs("particle");
+    ccStream* ccscPtcl = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
 
     // Unused
     CONNECTION_T* co = m_connection;
@@ -5221,7 +5234,7 @@ void ccThunderElement::Draw()
 
 ccIceElement::ccIceElement(int type)
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     char* nameTbl[9] = { "CMP_x201a", "CMP_x201b", "CMP_x201c", "CMP_x201d", "CMP_x202a", "CMP_x202b", "CMP_x202c", "CMP_x202d", "CMP_x203a" };
 
     if (type < 0 || type > 8) {
@@ -5492,7 +5505,7 @@ ccRingElement::ccRingElement(float* VP, float* VR, float* VS, int Mode)
 
     SetModel(Mode);
 
-    Effccsc = ccStream::GetCCSAdrs("particle");
+    Effccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     EffCmp = new ccClump(Effccsc, CMPSTR);
     EffCmp->SetFogSw(0);
 
@@ -5538,7 +5551,7 @@ void ccRingElement::Draw()
 
 ccFireBallElement::ccFireBallElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
 
     m_anmBall = new ccAnm;
     m_anmBall->SetAnm(ccsc, "ANM_x300", 0);
@@ -5567,7 +5580,7 @@ void ccFireBallElement::Draw()
 
 ccPlasmaBallElement::ccPlasmaBallElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
 
     m_anmBall = new ccAnm;
     m_anmBall->SetAnm(ccsc, "ANM_x502", 0);
@@ -5591,7 +5604,7 @@ void ccPlasmaBallElement::Draw()
 
 ccSoilUpheavalElement::ccSoilUpheavalElement(int type)
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     char* nameTbl[4] = { "CMP_x101a", "CMP_x101b", "CMP_x101c", "CMP_x101d" };
 
     m_attr = 4;
@@ -5612,11 +5625,11 @@ static inline void SoilBurst(ccSoilUpheavalElement* e)
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
-    effUpheavalFragment(e->m_pos, r, 40.0f, 2, 0);
-    effRadiateSomething2(e->m_pos, r, 45.0f, e->m_attr, 4);
+    effUpheavalFragment(e->m_pos, r, 40.0f * 1.2f, 2, 0);
+    effRadiateSomething2(e->m_pos, r, 45.0f * 1.2f, e->m_attr, 4);
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
-    effUpheavalFlash(e->m_pos, r, 40.0f, 6, 0);
+    effUpheavalFlash(e->m_pos, r, 40.0f * 1.2f, 6, 0);
     effSummonRingElement(e->m_sp, e->m_dirc, 0xCA);
 }
 
@@ -5645,17 +5658,17 @@ void ccSoilUpheavalElement::Draw()
     }
     else if (cnt < LIFTUP) {
         speed[0] += -1.1f;
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
     else if (cnt < STOP) {
         speed[0] = -0.5f * speed[0];
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
     else if (cnt < WAIT) {
         speed[0] = -10.0f;
     }
     else {
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
 
     sceVu0CopyVector(m_offset, offset);
@@ -5689,7 +5702,7 @@ void ccSoilUpheavalElement::Draw()
 
 ccTreeUpheavalElement::ccTreeUpheavalElement(int type)
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     char* nameTbl[4] = { "CMP_x401a_1", "CMP_x401b_1", "CMP_x401c_1", "CMP_x401d_1" };
 
     m_attr = 0x20;
@@ -5735,17 +5748,17 @@ void ccTreeUpheavalElement::Draw()
     }
     else if (cnt < LIFTUP) {
         speed[0] += -1.1f;
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
     else if (cnt < STOP) {
         speed[0] = -0.5f * speed[0];
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
     else if (cnt < WAIT) {
         speed[0] = -10.0f;
     }
     else {
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
 
     sceVu0CopyVector(m_offset, offset);
@@ -5761,12 +5774,12 @@ void ccTreeUpheavalElement::Draw()
             AnimateFade();
         }
         else {
-            effUpheavalFragment(m_pos, r, 40.0f, 2, 2);
-            effRadiateSomething2(m_pos, r, 45.0f, m_attr, 4);
+            effUpheavalFragment(m_pos, r, 40.0f * 1.2f, 2, 2);
+            effRadiateSomething2(m_pos, r, 45.0f * 1.2f, m_attr, 4);
 
             ClearVector(r);
             r[0] = DEG2RAD(-0x4000);
-            effUpheavalFlash(m_pos, r, 40.0f, 6, 2);
+            effUpheavalFlash(m_pos, r, 40.0f * 1.2f, 6, 2);
 
             SetFade(1.0f, 0.0f, 10.0f);
             m_proccess++;
@@ -5785,7 +5798,7 @@ void ccTreeUpheavalElement::Draw()
 
 ccBlantchElement::ccBlantchElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     char* name[4] = { "CMP_x406a", "CMP_x406b", "CMP_x406c", "CMP_x406e" };
 
     m_cmpTree = new ccClump(ccsc, name[abs(ccRand() & 3)]);
@@ -5807,7 +5820,7 @@ void ccBlantchElement::Draw()
 
 ccDarkBatElement::ccDarkBatElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
 
     m_anmBat = new ccAnm;
     m_anmBat->SetAnm(ccsc, "ANM_x603", 0);
@@ -5835,7 +5848,7 @@ void ccDarkBatElement::Draw()
 // Recolours the four parts by attribute
 ccExplodeElement::ccExplodeElement(int attr)
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     ccClutChunk* clut;
     ccObj* obj;
     char* nameTbl[4] = { "OBJ_x048", "OBJ_x049", "OBJ_x050", "OBJ_x051" };
@@ -5950,7 +5963,7 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     m_fadeOut = fp[2];
     m_fadeRnd = fp[3];
 
-    ccscPtcl = ccStream::GetCCSAdrs("particle");
+    ccscPtcl = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     eff = (ccEffChunk*)ccscPtcl->GetChunkAdrsF("EFF_x005", 0);
 
     cltStr = 0;
@@ -5965,7 +5978,7 @@ ccEnergyGrowElement::ccEnergyGrowElement(float* gp, float* vp, float* rp, float*
     }
     m_energy.Init(eff, 1);
     m_energy.tex.clutChunk = clt;
-    m_energy.SetPrim(m_energy.GetPrim() & ~0x20);
+    m_energy.prim = m_energy.GetPrim() & ~(ulong)0x20;
     m_energy.scaleX = m_energy.scaleY = 5.0f;
 }
 
@@ -6145,10 +6158,10 @@ inline void ccEnergyGrowElement::Main()
 
 ccBubbleElement::ccBubbleElement()
 {
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
 
     m_bubble = new ccEff(ccsc, "EFF_x006", 1);
-    m_bubble->SetPrim(m_bubble->GetPrim() & ~0x20);
+    m_bubble->prim = m_bubble->GetPrim() & ~(ulong)0x20;
 
     m_pat = 0;
 
@@ -6413,7 +6426,7 @@ void ccTornadeElement::_Level4()
     if (index == 3) {
         sceVu0FVECTOR p;
 
-        EntrySmoke(index, m_skillPtr->param, 3);
+        effSkillTornadeSmoke(m_tPos, m_offsets[index], SkillParamOf(m_skillPtr)->type & 0xFC, 3);
 
         sceVu0AddVector(p, tPos, m_offsets[m_index]);
         effSummonRingElement(p, m_dirc, 0xC3);
@@ -6574,19 +6587,6 @@ ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level
     return eff;
 }
 
-inline ccSoilUpheavalMngrElement::ccSoilUpheavalMngrElement(ccSkill* skillPtr, int level)
-{
-    m_skillPtr = skillPtr;
-    m_level = level;
-    m_target = skillPtr->target;
-    sceVu0CopyVector(m_pos, skillPtr->tPos);
-    sceVu0CopyVector(m_sp, skillPtr->tPos);
-    sceVu0CopyVector(m_tPos, m_skillPtr->tPos);
-    if (level == 4) {
-        ccStream::GetCCSAdrs("particle");
-    }
-}
-
 ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level)
 {
     ccEffectElement* eff = 0;
@@ -6709,7 +6709,7 @@ ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, i
 
     CmpStr = "CMP_x012";
 
-    PlaStr = "particle";
+    PlaStr = "particle" LANGUAGE_SUFFIX;
     Effccsc = ccStream::GetCCSAdrs(PlaStr);
     EffCmp = new ccClump(Effccsc, CmpStr);
     EffCmp->SetFogSw(0);
@@ -6870,6 +6870,28 @@ void ccThunderBoltElement::Draw()
     }
 }
 
+ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
+{
+    ccStream* ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
+
+    if (type < 0) {
+        type = 0;
+    }
+    else if (type > 1) {
+        type = 1;
+    }
+
+    m_anmShield = new ccAnm;
+    if (type == 0) {
+        m_anmShield->SetAnm(ccsc, "ANM_x070", 0);
+    }
+    else {
+        m_anmShield->SetAnm(ccsc, "ANM_x069", 0);
+    }
+
+    m_targetChar = ch;
+}
+
 ccResistantShieldElement::~ccResistantShieldElement()
 {
     delete m_anmShield;
@@ -6966,28 +6988,6 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
     }
 
     return eff;
-}
-
-inline ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
-{
-    ccStream* ccsc = ccStream::GetCCSAdrs("particle");
-
-    if (type < 0) {
-        type = 0;
-    }
-    else if (type > 1) {
-        type = 1;
-    }
-
-    m_anmShield = new ccAnm;
-    if (type == 0) {
-        m_anmShield->SetAnm(ccsc, "ANM_x070", 0);
-    }
-    else {
-        m_anmShield->SetAnm(ccsc, "ANM_x069", 0);
-    }
-
-    m_targetChar = ch;
 }
 
 ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)

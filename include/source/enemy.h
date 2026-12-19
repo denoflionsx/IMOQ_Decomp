@@ -119,7 +119,7 @@ public:
 
     virtual unsigned char freeze()
     {
-        return freezeFlag != 0;
+        return freezeFlag;
     }
     virtual void think()
     {

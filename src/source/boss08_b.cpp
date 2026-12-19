@@ -260,7 +260,7 @@ ccBoss08_b::ccBoss08_b()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
 
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall2", 0));
 
@@ -286,7 +286,6 @@ ccBoss08_b::ccBoss08_b()
     InitAfterImage(anm, 30);
 
     InitStageEffect();
-#pragma stale_hascall(0, 1)
     InitBossCamera(200.0f, 1000.0f);
     bossBlur->Enable();
 
@@ -418,8 +417,8 @@ void ccBoss08_b::Main()
 // Runs the roots; quake timers shake the camera
 inline void ccBoss08_b::Slave()
 {
-    int i;
     ccBoss08Root* roots;
+    int i;
     sceVu0FVECTOR v;
     roots = m_rootTbl;
     for (i = 0; i < 5; i++) {
@@ -458,10 +457,14 @@ void ccBoss08_b::Affect()
     case 3:
         // The barrier absorbs the damage it shows as zero
         if (m_bBarriar) {
-            ccEntryFlyFontNew(2, (signed short)((p0 != -1) ? 0 : p0), pos, this, 1.0f, 1.0f);
+            signed short dmg = p0;
+            if (dmg != -1) {
+                dmg = 0;
+            }
+            ccEntryFlyFontNew(2, dmg, pos, this, 1.0f, 1.0f);
         }
         else {
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
         }
 
         if (p0 >= 0) {
@@ -476,7 +479,7 @@ void ccBoss08_b::Affect()
                 if (m_lifeCounter < 4000 && !m_barrierWeak) {
                     ChangeAction(24, 3, 4);
                     m_barrierWeak = 1;
-                    m_barrierTimer = 3630;
+                    m_barrierTimer = 3630 * 5 / 6;
                 }
 
                 HitBarrier();
@@ -714,7 +717,7 @@ void ccBoss08_b::PreDrawAnm()
     unsigned char banm;
     banm = actNum == 4 && actProccess != 0;
 
-    if (!banm) {
+    if (!(banm & 0xFF)) {
         anmStatus = anm->AnimateForward();
     }
     anm->SetMatrix_PosRotZYX(pos, dirc);
@@ -1842,14 +1845,12 @@ void ccBoss08_b::OnThinkRandomDrive()
         if (rnd < 0x80) {
             ChangeAction(0, 1, 0);
         }
-#pragma stale_hascall(0, 0, 1)
         else if (rnd < 0xF0) {
             SpdDown(0.0f, 5.0f);
             ChangeAction(4, 3, 4);
             actCount = 0;
         }
         else {
-#pragma stale_hascall(0, 1)
             SpdDown(0.0f, 5.0f);
             ChangeAction(5, 3, 4);
             actCount = 0;
@@ -1902,7 +1903,7 @@ void ccBoss08_b::_EntryElement()
 
             ZERO_VECTOR(offset);
             sceVu0UnitMatrix(mat);
-            offset[0] = 133.33333f;
+            offset[0] = 1.2f * 133.33333f;
             sceVu0RotMatrixZ(mat, mat, ccGetDirc(sp, ep));
             sceVu0RotMatrixZ(mat, mat, -1.5707964f);
             sceVu0ApplyMatrix(v, mat, offset);
@@ -1944,7 +1945,7 @@ int ccBoss08_b::_DrawElement()
     sceVu0CopyVector(tpos, targetPos);
     ccTransPosW2P(tposP, tpos);
 
-    ccDrawEnv::active->shadowPacket = worldman->shadow;
+    ccDrawEnv::active->SetShadowPacket(worldman->shadow);
     ccDrawEnv::active->shadowLength = 3.0f * base->height;
     ccDrawEnv::active->shadowAlpha = 0;
 
@@ -2460,7 +2461,7 @@ ccBoss08Root::ccBoss08Root()
         actAnmTbl = boss08RootAnmTblB;
     }
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
     anm = new ccAnm;
     anm->frameSpd = 0x200;
 

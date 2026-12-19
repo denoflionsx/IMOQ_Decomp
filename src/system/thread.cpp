@@ -12,6 +12,11 @@ char* noname = "NO NAME";
 // Unused
 char* errString;
 
+ulong nowLoadingFlag;
+static int nowLoadingX = 500;
+static int nowLoadingAlpha = 64;
+static int nowLoadingStep = 2;
+
 ccTscb::ccTscb(int s)
 {
     mask = 0;
@@ -92,6 +97,7 @@ ccTscb* ccStartThread(void (*func)(void*), int pri, int size)
     return tscb;
 }
 
+#pragma optimization_level 1
 void ccDeleteThread(ccTscb* tscb)
 {
     if (!(tscb->mask & 1)) {
@@ -193,6 +199,7 @@ void ccSleepNoSleepThread(int mask, int compel)
     }
 }
 
+#pragma optimization_level reset
 void ccWakeThread(ccTscb* tscb)
 {
     if (tscb->sleep) {
@@ -291,6 +298,14 @@ static inline int AdvanceDelete(ccTscb* tscb)
     return tscb->del;
 }
 
+static inline void FixTscbEnd(ccTscb* t, ccTscb* p)
+{
+    ccTscb* e = tscbEnd;
+    if (t == e->GetLink()) {
+        e->SetLink(p);
+    }
+}
+
 void ccThControl(void*)
 {
     ccTscb* tscb;
@@ -319,9 +334,7 @@ void ccThControl(void*)
                     }
                     else if (tscb->del >= 3) {
                         prev->link = tscb->link;
-                        if (tscb == tscbEnd->link) {
-                            tscbEnd->link = prev;
-                        }
+                        FixTscbEnd(tscb, prev);
                         if (tscb->func) {
                             tscb->func(tscb->tmng);
                         }
@@ -334,7 +347,7 @@ void ccThControl(void*)
                 }
 
                 if (tscb->mask & 8) {
-                    tscb->mask &= ~8;
+                    tscb->mask = *(volatile int*)&tscb->mask & ~8;
                     ResumeThread(tscb->tid);
 
                     continue;
@@ -352,5 +365,39 @@ void ccThEndProcess(void*)
 {
     for (;;) {
         WakeupThread(mainTid);
+    }
+}
+
+void ccSetNowLoading(ulong flag)
+{
+    nowLoadingFlag = flag;
+}
+
+void ccDispNowLoading()
+{
+    font->SetLocate(22.0f, 26.0f);
+    font->SetAlpha(nowLoadingAlpha);
+
+    nowLoadingAlpha += nowLoadingStep;
+    if (nowLoadingAlpha < 40) {
+        nowLoadingAlpha = 40;
+        nowLoadingStep = -nowLoadingStep;
+    }
+    if (nowLoadingAlpha > 128) {
+        nowLoadingAlpha = 128;
+        nowLoadingStep = -nowLoadingStep;
+    }
+
+    font->SetColor(12);
+    font->MakePacketStr(LOCALIZED("N O W   L O A D I N G",
+                                  "C H A R G E M E N T . . .",
+                                  "L A D E V O R G A N G . . .",
+                                  "C A R I C A M E N T O",
+                                  "C A R G A N D O"), 0);
+    font->SetAlpha(128);
+
+    nowLoadingX--;
+    if (nowLoadingX < -50) {
+        nowLoadingX = 512;
     }
 }

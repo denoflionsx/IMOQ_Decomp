@@ -140,6 +140,12 @@ public:
         return kAtkFlg;
     }
 
+    // Kyvia04 reads the core count through a getter.
+    int GetDeadCount()
+    {
+        return DeadCount;
+    }
+
     void SetDammyBossCam(ccBossCam* c)
     {
         DammyBossCam = c;

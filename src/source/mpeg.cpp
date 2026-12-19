@@ -202,7 +202,7 @@ void startDisplay(int waitEven);
 void endDisplay();
 int videoCallback(sceMpeg*, sceMpegCbDataStr* str, void* data);
 int pcmCallback(sceMpeg*, sceMpegCbDataStr* str, void* data);
-static int defMain(void*);
+static void defMain(void*);
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file);
 static int isAudioOK();
 static void WakeThread(ccTscb*);
@@ -265,7 +265,7 @@ int ccDecodeMpeg(char* name, unsigned int flag)
 
     ccSys->zbuffSw = 0;
 
-    ccSys->SetScreenMode(640, 448, 2);
+    ccSys->SetScreenMode(640, 512, 2);
     WaitVblankMode(ccSys);
 
     sceGsSyncVCallback((int (*)(int))vblankHandler);
@@ -295,15 +295,14 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     }
 
     ccSys->zbuffSw = 1;
-    ccSys->SetScreenMode(512, 448, 0);
+    ccSys->SetScreenMode(512, 512, 0);
     return retFlag;
 }
 
-static int defMain(void*)
+static void defMain(void*)
 {
     readMpeg(videoDec, readBuf, &infile);
     SleepThread();
-    return 0;
 }
 
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
@@ -440,7 +439,7 @@ static void initAll(char* bsfilename)
     wakeTesb->name = "MPEG WAKE";
 
     defMainStack = (char*)ccMalloc(0x4000);
-    th_param.entry = (void (*)(void*))defMain;
+    th_param.entry = defMain;
     th_param.stack = defMainStack;
     th_param.stackSize = 0x4000;
     th_param.initPriority = 20;
@@ -659,14 +658,14 @@ int vblankHandler()
             if (oddeven == 0 && tag->status == 2) {
                 ccSys->SwapDoubleBuffer(0);
                 sceGsSyncPath(0, 0);
-                sceDmaSend(dmaGif_loadimage, tag->v[0]);
+                sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[0]);
                 tag->status = 1;
             }
 
             else if (oddeven == 1 && tag->status == 1) {
                 ccSys->SwapDoubleBuffer(1);
                 sceGsSyncPath(0, 0);
-                sceDmaSend(dmaGif_loadimage, tag->v[1]);
+                sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[1]);
                 tag->status = 0;
                 isFrameEnd = 1;
             }

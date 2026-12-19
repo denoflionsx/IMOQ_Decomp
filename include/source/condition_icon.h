@@ -6,7 +6,7 @@
 
 static inline int IconNo(int i, const ccCondition* const& con, const ccBattleAbility* bta, const ccAttribute* atr)
 {
-    const float normal_speed = 1.0f;
+    const float normal_speed = 1.2f;
     int n1 = -1;
 
     switch (i) {

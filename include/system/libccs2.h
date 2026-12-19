@@ -174,6 +174,7 @@ public:
     unsigned char type;
     unsigned char bitNum;
     unsigned char trackType;
+    unsigned char voice;
     unsigned int dataNum;
     unsigned int dataSize;
 }; /* size 0x10 */
@@ -181,9 +182,10 @@ public:
 class CCSTRM_FSET_PCM {
 public:
     unsigned int myID;
-    unsigned short dataNum;
+    unsigned char voice;
+    unsigned int dataNum;
     unsigned int dataSize;
-}; /* size 0xC */
+}; /* size 0x10 */
 
 class CCSTRM_EFF {
 public:

@@ -11,6 +11,10 @@ ccCdvd* ccCd;
 static int err;
 static int cdsync;
 
+char* streamFileName[] = {
+    "\\STREAM\\STRCMN.BIN;1", "\\STREAM\\STR1US.BIN;1", "\\STREAM\\STR2USJP.BIN;1", "\\STREAM\\STR3US.BIN;1", "\\STREAM\\STR4USJP.BIN;1", "\\STREAM\\STRSUB.BIN;1", "\\STREAM\\STRPAL.BIN;1",
+};
+
 void ccCdInit()
 {
     sceSifInitRpc(0);
@@ -18,7 +22,7 @@ void ccCdInit()
     sceCdInit(SCECdINIT);
 
     sceCdMmode(SCECdDVD);
-    while (!sceSifRebootIop("cdrom0:\\IOPRP243.IMG;1")) {
+    while (!sceSifRebootIop("cdrom0:\\IOPRP255.IMG;1")) {
     }
     while (!sceSifSyncIop()) {
     }
@@ -33,35 +37,26 @@ void ccCdInit()
     ccCd = new ccCdvd;
 
     ccCd->cdMode.trycount = 0;
-    ccCd->SetSpindle(SCECdSpinNom);
+    ccCd->SetSpindle(SCECdSpinMax);
     ccCd->cdMode.datapattern = SCECdSecS2048;
     while (!sceCdSearchFile(&ccCd->fpSound, "\\DATA\\SNDDATA.BIN;1")) {
     }
     while (!sceCdSearchFile(&ccCd->fpData, "\\DATA\\DATA.BIN;1")) {
     }
 
-    while (!sceCdSearchFile(&ccCd->fpStream[0], "\\STREAM\\STRCMN.BIN;1")) {
+    while (!sceCdSearchFile(&ccCd->fpStream[0], streamFileName[0])) {
     }
 
-    while (!sceCdSearchFile(&ccCd->fpStreamP[0], "\\STREAM\\STRCMNE.BIN;1")) {
+    while (!sceCdSearchFile(&ccCd->fpStream[1], streamFileName[1])) {
     }
 
-    while (!sceCdSearchFile(&ccCd->fpStream[1], "\\STREAM\\STR1.BIN;1")) {
+    while (!sceCdSearchFile(&ccCd->fpStream[2], streamFileName[2])) {
     }
 
-    while (!sceCdSearchFile(&ccCd->fpStreamP[1], "\\STREAM\\STR1E.BIN;1")) {
+    while (!sceCdSearchFile(&ccCd->fpStream[5], streamFileName[5])) {
     }
 
-    while (!sceCdSearchFile(&ccCd->fpStream[2], "\\STREAM\\STR2.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[5], "\\STREAM\\STRSUB.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[2], "\\STREAM\\STR2E.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[5], "\\STREAM\\STRSUBE.BIN;1")) {
+    while (!sceCdSearchFile(&ccCd->fpStream[6], streamFileName[6])) {
     }
 
     sceSifInitRpc(0);

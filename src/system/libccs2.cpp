@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs2.cpp"
+
 #include "cchalt.h"
 #include "math.h"
 #include "system/anmctrl.h"
@@ -53,7 +54,7 @@ public:
 
 inline ulong FogPrim(ulong prim, ulong sw)
 {
-    return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
+    return (prim & ~0x20ULL) | (sw << 5);
 }
 
 // VU1 skinned-model entry points, from ccInitDL.dsm
@@ -468,10 +469,7 @@ void ccStream::Decode_Bbox()
 }
 
 // In words, for n vertices
-static inline int ccMmatPacketSize(int n)
-{
-    return n == 0 ? 0 : n + 6 + (n + 1 + (n * 3 + 12));
-}
+#define ccMmatPacketSize(n) ((n) == 0 ? 0 : (n) + 6 + ((n) + 1 + ((n) * 3 + 12)))
 
 // A word command follows the packed halfword vertex weights.
 static inline unsigned int* ccMmatAlignWords(unsigned short* data)
@@ -547,7 +545,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
                         readBuff->ReadStruct(&s->ofs[s->tonum], sizeof(ccBoneData));
                         s->offsetNum--;
                         ofsNum++;
-                    } while (!s->ofs[s->tonum++].flag);
+                    } while (s->ofs[s->tonum++].flag == 0);
                 }
                 else {
                     for (i = 0; i < ofsNum; i++) {
@@ -980,17 +978,17 @@ void ccStream::Decode_Mmat01(ccModelChunk*, ccMmatChunk* mmat, unsigned short ty
 
 void ccStream::Decode_Model()
 {
+    ccChunkIndex* index;
     float vertexScale;
     unsigned short mtype;
-    unsigned short flag;
     unsigned short mmatNum;
+    unsigned short flag;
     short zoffs;
     ccModelChunk* chunk;
     ccMmatChunk* mmat;
     ccVertexMinMum vmm;
     ccChunkIndex* mmatIndex;
     int c;
-    ccChunkIndex* index;
 
     index = GetChunkIndex(readBuff->ReadU32());
     vertexScale = readBuff->ReadFloat();
@@ -1851,6 +1849,7 @@ void ccStream::Decode_Clut()
     int f;
     unsigned int d;
     unsigned int alpha;
+    int j;
     ccChunkIndex* index;
     ccClutChunk* chunk;
 
@@ -2050,9 +2049,8 @@ void ccStream::Decode_Texture()
     }
 
     chunk->SetBuffAdrs(s->desc.pos);
-    j = 0;
     if (!(s->desc.flag & 1)) {
-        for (; j <= chunk->mipmap; j++) {
+        for (int j = 0; j <= chunk->mipmap; j++) {
             chunk->bltData[j].LoadData();
         }
 
@@ -2071,15 +2069,19 @@ void ccStream::Decode_Pcm()
     public:
         CCSTRM_PCM setPcm;
     } s;
+    ccPcmSound* pcm;
     int i;
     int j;
-    unsigned int* adrs;
-    ccPcmSound* pcm;
 
     readBuff->ReadStruct(&s, sizeof(s));
-
     state |= 0x80;
     pcm = ccPcmSound::GetActive();
+    if (pcm && s.setPcm.voice != pcm->voice) {
+        for (int k = 0; k < s.setPcm.dataNum * s.setPcm.dataSize; k++) {
+            readBuff->ReadU32();
+        }
+        return;
+    }
 
     if (pcm) {
         pcm->NextData();
@@ -2087,8 +2089,7 @@ void ccStream::Decode_Pcm()
     }
 
     for (i = 0; i < s.setPcm.dataNum; i++) {
-        adrs = 0;
-
+        unsigned int* adrs = 0;
         if (pcm) {
             adrs = (unsigned int*)pcm->GetWriteBlock();
         }
@@ -2105,7 +2106,6 @@ void ccStream::Decode_Pcm()
         }
     }
 }
-
 void ccStream::DecodeFrameSection()
 {
     unsigned int nowf;
@@ -2115,8 +2115,7 @@ void ccStream::DecodeFrameSection()
     noteRoot->DelAll();
     noteRoot = 0;
 
-    switch (ctrl & 0x20) {
-    default: {
+    if (ctrl & 0x20) {
         ctrl &= ~0x20;
         if (frameOffsetTbl) {
             readBuff->SetReadPointer(reinterpret_cast<void*>(frameOffsetTbl[0]));
@@ -2131,8 +2130,8 @@ void ccStream::DecodeFrameSection()
 
         return;
     }
-    case 0: {
-        nowf = decf = frameNow;
+    {
+        decf = nowf = frameNow;
 
         add = 0;
         if (ctrl & 4) {
@@ -2185,7 +2184,7 @@ void ccStream::DecodeFrameSection()
             }
         }
         else {
-            if (decf < static_cast<unsigned int>(1 - add)) {
+            if (nowf < static_cast<unsigned int>(1 - add)) {
                 ctrl |= 1;
                 decf = 1;
             }
@@ -2212,8 +2211,6 @@ void ccStream::DecodeFrameSection()
                 }
             }
         }
-        break;
-    }
     }
 }
 
@@ -2334,12 +2331,19 @@ void ccStream::DecodeF_Pcm()
     } s;
     int i;
     int j;
-    unsigned int* adrs;
     ccPcmSound* pcm;
+    unsigned int* adrs;
 
     readBuff->ReadStruct(&s, sizeof(s));
 
     pcm = ccPcmSound::GetActive();
+
+    if (pcm && s.fsetPcm.voice != pcm->voice) {
+        for (i = 0; i < s.fsetPcm.dataNum * s.fsetPcm.dataSize; i++) {
+            readBuff->ReadU32();
+        }
+        return;
+    }
 
     for (i = 0; i < s.fsetPcm.dataNum; i++) {
         adrs = 0;
@@ -2388,8 +2392,8 @@ void ccStream::DecodeF_Material()
     if (mma) {
         for (i = 0; i < mma->substNum; i++) {
             material = mma->substTbl[i];
-            material->u = static_cast<short>(s.u) - material->chunk->cropU;
-            material->v = static_cast<short>(s.v) - material->chunk->cropV;
+            material->u = static_cast<unsigned short>(s.u) - material->chunk->cropU;
+            material->v = static_cast<unsigned short>(s.v) - material->chunk->cropV;
         }
     }
 }
@@ -3317,7 +3321,6 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         sceVu0CopyVector(light0->color, s0->color);
         light0->intensity = s0->inten;
         ccSys->spadAdrs = (upointer)s0;
-#pragma stale_hascall(0, 0, 1)
         break;
     }
     case 0x605: {
@@ -3343,7 +3346,6 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         light1->fallOff = s1->falof;
         light1->fallOff2 = light1->fallOff * light1->fallOff;
         ccSys->spadAdrs = (upointer)s1;
-#pragma stale_hascall(0, 1)
         break;
     }
     case 0x607: {
@@ -3920,7 +3922,7 @@ void ccAnm::SetShadowSw(int sw)
 
 static inline void SetEffectFog(ccEffObj* object, int sw)
 {
-    object->eff.SetPrim(FogPrim(object->eff.GetPrim(), sw));
+    object->eff.prim = (object->eff.prim & ~0x20ULL) | ((ulong)sw << 5);
 }
 
 void ccAnm::SetFogSw(int sw)
@@ -3966,6 +3968,20 @@ inline void ccModel::SetBlendType(int type)
     }
 }
 
+// FAKEMATCH: pass alphaBlendTbl[type] before type so MWCC 3.0b38 assigns $s2 to &alphaBlendTbl[type] and $s1 to type.
+static inline void SetModelBlendType(ccModel* m, ulong alphaVal, int type)
+{
+    *(ulong*)&m->alpha = alphaVal;
+    if (!type) {
+        m->SetRenderState(CCRS_ZWRITEENABLE, 1);
+        m->flag &= ~0x20;
+    }
+    else {
+        m->SetRenderState(CCRS_ZWRITEENABLE, 0);
+        m->flag |= 0x20;
+    }
+}
+
 void ccAnm::SetBlendType(unsigned char type)
 {
     int i;
@@ -3973,7 +3989,7 @@ void ccAnm::SetBlendType(unsigned char type)
         switch (anmIndex[i].ccstag) {
         case 0x100:
             if (((ccObj*)anmIndex[i].subst)->model) {
-                ((ccObj*)anmIndex[i].subst)->model->SetBlendType(type);
+                SetModelBlendType(((ccObj*)anmIndex[i].subst)->model, alphaBlendTbl[type], type);
             }
             break;
         case 0xE00:

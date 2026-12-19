@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
+
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
 
@@ -37,6 +38,7 @@ static double DroppedDouble(double a, double b)
 #include "system/system.h"
 #include "system/sysframe.h"
 #include "system/sysview.h"
+#include "source/mother.h"
 
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 
@@ -65,7 +67,7 @@ ccSystem* ccSys;
 unsigned char dma1trans;
 unsigned int tick;
 
-static INTCList IntcList[1] = { { 0, 0 } };
+INTCList IntcList[1] = { { 0, 0 } };
 
 inline int ccGetFramePageNum(unsigned char psm, unsigned short w, int h)
 {
@@ -297,7 +299,7 @@ void InitCCSys()
     ccDrawEnv::active = cc3d;
 }
 
-static short interMode;
+short interMode;
 
 void ccSystem::Ctrl()
 {
@@ -310,6 +312,11 @@ void ccSystem::Ctrl()
     pad[1].directSave = pad[1].direct;
     do {
         ccShadowPacket::SetShadowPacketAll();
+
+        if (nowLoadingFlag) {
+            ccDispNowLoading();
+        }
+        ccResetPadLostCount();
 
         if (stillFlag != 1) {
             cpuPcount = *T0_COUNT;
@@ -418,7 +425,7 @@ void ccSystem::Init()
     gsDisplayDx = 0;
     gsDisplayDy = 0;
 
-    SetScreenMode(512, 448, 0);
+    SetScreenMode(512, 512, 0);
 
     SetScreenModeMain();
 
@@ -608,13 +615,13 @@ void ccSystem::SetScreenModeMain()
     SetFreeTop(&frameBuffer, buffer.adrs);
 
     if (changeScreen_h <= 256) {
-        sceGsResetGraph(0, interMode = 0, 2, 1);
+        sceGsResetGraph(0, interMode = 0, 3, 1);
     }
     else if (!hf) {
-        sceGsResetGraph(0, interMode = 1, 2, 0);
+        sceGsResetGraph(0, interMode = 1, 3, 0);
     }
     else {
-        sceGsResetGraph(0, interMode = 1, 2, 1);
+        sceGsResetGraph(0, interMode = 1, 3, 1);
     }
 
     sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw == 0 ? 0 : 3, zbuffType, 1);
@@ -645,11 +652,18 @@ void ccSystem::SetScreenModeMain()
 
     tailAdrs = zbuffAdrs * 64;
 
-    for (adrs = 0; adrs < tailAdrs; adrs += 0x800) {
-        sceGsSetDefLoadImage(&gs_limage, adrs / 64, 1, 0, 0, 0, 64, 32);
-        FlushCache(0);
-        sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
-        sceGsSyncPath(0, 0);
+    int b;
+    int a = 0;
+    if (0 < tailAdrs) {
+        b = 0;
+        do {
+            sceGsSetDefLoadImage(&gs_limage, b, 1, 0, 0, 0, 64, 32);
+            FlushCache(0);
+            sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
+            sceGsSyncPath(0, 0);
+            a += 0x800;
+            b += 32;
+        } while (a < tailAdrs);
     }
 
     ccFree(clearBuff);

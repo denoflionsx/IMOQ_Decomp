@@ -47,7 +47,7 @@ void ccRingBufferTh::OpenData(void* adrs)
 {
     CloseBuffer();
 
-    blockSize = (0xFFFFFFFF - (upointer)adrs) & 0xFFFFFFBF;
+    blockSize = (unsigned int)(0xFFFFFFFF - (unsigned long)adrs) & 0xFFFFFFBF;
     blockNum = 1;
     buffSize = blockSize;
     buffMine = 0;

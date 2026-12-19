@@ -105,4 +105,6 @@ int ccGetItemIcon(ccItemList* il);
 int ccGetItemPrice(int category, int id);
 int ccGetItemPrice(ccItemList* il);
 
+extern slong mcFormatted;
+
 #endif

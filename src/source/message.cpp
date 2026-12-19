@@ -14,11 +14,8 @@
 
 ccMessage* ccMsg;
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+static ccButtonIcon buttonIcon[4];
+static slong buttonIconNum;
 
 static inline void CopyMessageString(ccMessage* message, int line, const char* source)
 {
@@ -61,6 +58,32 @@ ccMessage::~ccMessage()
     delete window;
 }
 
+void ccSetButtonIcon(int button, int x, int y, void* str, int index)
+{
+    if (buttonIconNum < 4) {
+        ccButtonIcon* icon = &buttonIcon[(int)buttonIconNum];
+
+        icon->button = button;
+        icon->x = x;
+        icon->y = y;
+        icon->str = str;
+        icon->index = index;
+        icon->disp = 0;
+        buttonIconNum++;
+    }
+}
+
+void ccDispButtonIcon(void* str, int index)
+{
+    for (slong i = 0; i < buttonIconNum; i++) {
+        ccButtonIcon* icon = &buttonIcon[(int)i];
+
+        if (icon->str == str && icon->index == index) {
+            icon->disp = 1;
+        }
+    }
+}
+
 void ccMessage::Disp()
 {
     int wf;
@@ -79,6 +102,8 @@ void ccMessage::Disp()
     y = dy;
 
     window->SetDrawLayer(layer);
+    buttonIconFlag = 1;
+    buttonIconNum = 0;
 
     switch (mode) {
     case 8:
@@ -209,11 +234,14 @@ void ccMessage::Disp()
                             ofs = 14;
                         }
 
-                        if (!(msg.emode & 0x1000)) {
-                            kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
+                        if (msg.emode & 0x1000) {
+                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
+                        }
+                        else if (msg.emode & 0x2000) {
+                            kanji[i]->SetPos(6.0f + x, ofs + (y + i * 21));
                         }
                         else {
-                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
+                            kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
                         }
 
                         if (cursol == 4 && select + 2 == i) {
@@ -282,6 +310,18 @@ void ccMessage::Disp()
         window->InitCursol(0);
     }
 
+    for (slong n = 0; n < buttonIconNum; n++) {
+        ccButtonIcon* icon = &buttonIcon[(int)n];
+
+        if (icon->disp) {
+            window->SetAlpha(kanjiAlpha);
+            window->SetDrawPos(icon->x, icon->y);
+            window->DispButton(icon->button);
+        }
+        icon->disp = 0;
+    }
+    buttonIconFlag = 0;
+
     window->SendPacket();
 }
 
@@ -326,11 +366,12 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     name = n;
     for (i = 0; i < 4; i++) {
         if (m->str[i]) {
+            char** sp = &m->str[i];
             sf[i] = ccKanjiStrlen(m->str[i]);
             strClm[i] = clm;
 
             if (sf[i] < 73) {
-                CopyMessageString(this, i, m->str[i]);
+                CopyMessageString(this, i, *sp);
             }
             else {
                 sf[i] = 0;
@@ -813,6 +854,11 @@ ccChatMsg::~ccChatMsg()
     delete window;
 }
 
+template <class T> static inline ccCharBaseParam* BaseOf(T* c)
+{
+    return c->base;
+}
+
 void ccChatMsg::Disp(int t)
 {
     sceVu0IVECTOR hv;
@@ -831,7 +877,7 @@ void ccChatMsg::Disp(int t)
         }
         if (cf[i] > 0) {
             if (ccCheckTarget(chatChar[i])) {
-                pos[2] = 0.9f * chatChar[i]->base->height;
+                pos[2] = 0.9f * BaseOf(chatChar[i])->height;
                 if (ccCalcTagPosChar(chatChar[i], hv, pos, 0)) {
                     scope[i][0] = hv[0] - cn[i] / 3;
                     scope[i][1] = hv[1] - 16;
@@ -850,9 +896,11 @@ void ccChatMsg::Disp(int t)
 
     for (int i = 0, col, a; i < 4; i++) {
         if (df & (1 << i)) {
-            col = 1;
             if (chatChar[i] == ccPartyManager.GetMemberChar(0)) {
                 col = 0x12;
+            }
+            else {
+                col = 1;
             }
 
             a = 72;

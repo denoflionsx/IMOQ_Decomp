@@ -187,7 +187,7 @@ ccBoss07::ccBoss07()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x71");
+    ccsc = ccStream::GetCCSAdrs("x71" LANGUAGE_SUFFIX);
 
     anm = new ccAnm;
 
@@ -439,6 +439,7 @@ void ccBoss07::SetDefMode(int d)
     }
     else if (d == 2) {
         SetBaseParam(ccGetBossParam(6), &param);
+        return;
     }
 }
 
@@ -1683,6 +1684,7 @@ void ccBoss07::OnThinkEpitaphWave()
 
             if (anmStatus && aws) {
                 ChangeNextPattern();
+                return;
             }
         }
         break;

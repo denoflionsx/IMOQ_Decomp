@@ -558,16 +558,21 @@ inline char* MessageLineOrNull(ccEvMsgData* msg, int n)
     return s;
 }
 
-static inline void ChangeMessage(ccMessage* message, ccMsgData* m, char* name, int grp, int msgnum)
+static inline void ChangeMessage2(char* name, int msgnum, ccMessage* message, ccMsgData* m, int grp)
 {
     message->Change(m, name, grp, msgnum);
 }
 
-static inline void ChangeInfoInstant(ccMessage* message, char* m0, char* m1, char* m2, int grp, int msgnum)
+static inline void ChangeInfoInstantImpl(ccMessage* message, char* m0, char* m1, char* m2, char* name, int grp, int msgnum)
 {
-    message->ChangeInfo(m0, m1, m2, 0, grp, msgnum);
+    message->ChangeInfo(m0, m1, m2, name, grp, msgnum);
     message->windowStatus = 0;
     message->windowAlpha = 0;
+}
+
+static inline void ChangeInfoInstant(int msgnum, ccMessage* message, char* m0, char* m1, char* m2, int grp)
+{
+    ChangeInfoInstantImpl(message, m0, m1, m2, 0, grp, msgnum);
 }
 
 static inline void ClearOperateState(ccEvent* event)
@@ -635,11 +640,6 @@ static inline void SetBossEntry(ccEvent* event, int id)
     event->bossEntry = id;
 }
 
-static inline void AddRegistNpcNum(ccEvent* event, int num)
-{
-    event->registNpcNum += num;
-}
-
 static inline void SetRegistNpc(ccEvent* event, int index, int id)
 {
     event->registNpc[index] = id;
@@ -660,9 +660,39 @@ static inline void RequestDtMenu(ccDtMenu* menu, int request)
     menu->openReqNum = request;
 }
 
-static inline void SetRotSpeed(ccAI* ai, int sp)
+static inline void SetRotSpeedImpl(ccAI* ai, short sp)
 {
     ai->gRotSp = sp;
+}
+
+static inline void SetRotSpeed(ccAI* ai, short sp)
+{
+    SetRotSpeedImpl(ai, sp);
+}
+
+static inline void SetGoalDegImpl(ccAI* ai, unsigned short d)
+{
+    ai->gDeg = d;
+}
+
+static inline void SetGoalDeg(unsigned short d, ccAI* ai)
+{
+    SetGoalDegImpl(ai, d);
+}
+
+static inline void ClearManualSWImpl(ccAI* ai)
+{
+    ai->manualSW = 0;
+}
+
+static inline void ClearManualSW(ccAI* ai)
+{
+    ClearManualSWImpl(ai);
+}
+
+static inline void SetBbs3(ccSaveData* sd, int v, int th, int msg)
+{
+    sd->bbsList[th][msg] = v;
 }
 
 static inline void SetEventFlag(ccSaveData* data, int grp, int num)
@@ -675,11 +705,16 @@ static inline void ClearEventFlag(ccSaveData* data, int grp, int num)
     data->eventFlag[grp] &= ~((slong)1 << num);
 }
 
-static inline void RequestMenu(ccMenuCtrl* menu, int request, int mode)
+static inline void RequestMenuImpl(ccMenuCtrl* menu, short request, short mode)
 {
     menu->openReqNum = request;
     menu->mode = mode;
     menu->firstTime = 1;
+}
+
+static inline void RequestMenu(int request, ccMenuCtrl* menu, int mode)
+{
+    RequestMenuImpl(menu, request, mode);
 }
 
 inline void SetTargetForbid(short f, ccMenuCtrl* m)
@@ -801,14 +836,6 @@ static const signed char OPERATE_SF_END = 29;
 static inline void SetBbsFlag(int th, int msg, int value)
 {
     SaveOf()->bbsList[th][msg] = value;
-}
-
-// Pointer form of SetBbsFlag
-static inline void MarkBbsFlag(int th, int msg, int value)
-{
-    char* flag = &saveData->bbsList[th][msg];
-
-    *flag = value;
 }
 
 #include "source/namemsg.h"
@@ -1158,6 +1185,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
     int onum0;
     int onum1;
     int tag;
+    ccEvItem* eos_p;
 
     ret = 0;
     onum0 = 0;
@@ -1378,27 +1406,27 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 12: {
-            ccEvAreaCode* eos = (ccEvAreaCode*)eot;
+            eos_p = (ccEvItem*)eot;
 
             eot += sizeof(ccEvAreaCode) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                EVENTAREA_INFO* info = worldman->GetEventAreaInfo(eos->code);
-                WORDPARAM* a = worldman->GetWordParamFromEvCode(eos->code, 0);
-                WORDPARAM* b = worldman->GetWordParamFromEvCode(eos->code, 1);
-                WORDPARAM* c = worldman->GetWordParamFromEvCode(eos->code, 2);
+                EVENTAREA_INFO* info = worldman->GetEventAreaInfo(((ccEvAreaCode*)eos_p)->code);
+                WORDPARAM* a = worldman->GetWordParamFromEvCode(((ccEvAreaCode*)eos_p)->code, 0);
+                WORDPARAM* b = worldman->GetWordParamFromEvCode(((ccEvAreaCode*)eos_p)->code, 1);
+                WORDPARAM* c = worldman->GetWordParamFromEvCode(((ccEvAreaCode*)eos_p)->code, 2);
                 if (areaCodeSet[0] >= 0 && areaCodeSet[1] >= 0 && areaCodeSet[2] >= 0) {
                     if (info->server == game->GetServer()) {
                         if (areaCodeSet[0] == a->ID && areaCodeSet[1] == b->ID && areaCodeSet[2] == c->ID) {
-                            if (!eos->except) {
+                            if (!((ccEvAreaCode*)eos_p)->except) {
                                 onum1++;
                             }
                         }
-                        else if (eos->except == 1) {
+                        else if (((ccEvAreaCode*)eos_p)->except == 1) {
                             onum1++;
                         }
                     }
-                    else if (eos->except == 1) {
+                    else if (((ccEvAreaCode*)eos_p)->except == 1) {
                         onum1++;
                     }
                 }
@@ -1406,7 +1434,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 13: {
-            ccEvTarget* eos = (ccEvTarget*)eot;
+            eos_p = (ccEvItem*)eot;
 
             eot += sizeof(ccEvTarget) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
@@ -1415,7 +1443,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     if (ccCheckTarget(operateTarget)) {
                         ccCharBaseParam* bp = operateTarget->GetBaseParam();
 
-                        if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
+                        if ((bp->type & (1 << ((ccEvTarget*)eos_p)->type)) && bp->id == ((ccEvTarget*)eos_p)->code) {
                             onum1++;
                         }
                     }
@@ -1453,7 +1481,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 15: {
-            ccEvMarker* eos = (ccEvMarker*)eot;
+            eos_p = (ccEvItem*)eot;
 
             eot += sizeof(ccEvMarker) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
@@ -1464,7 +1492,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 
                 switch (game->GetArea()) {
                 case 0: {
-                    ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
+                    ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[((ccEvMarker*)eos_p)->marker]);
 
                     sceVu0CopyVector(pos, dmy->pos);
                     break;
@@ -1474,7 +1502,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     for (int i = 0; i < 16; i++) {
                         ccEvPos* ep = this->GetEvPos(i);
 
-                        if (ep->posnum == eos->marker) {
+                        if (ep->posnum == ((ccEvMarker*)eos_p)->marker) {
                             sceVu0CopyVector(pos, ep->pos);
                             break;
                         }
@@ -1485,8 +1513,8 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 ccTransPosW2P(posP, pos);
                 sceVu0CopyVector(posPl, plw.pw->posP);
                 float dist = ccGetDist(posP, posPl);
-                float bounds = 10.0f * eos->bounds;
-                switch (eos->comp) {
+                float bounds = 10.0f * ((ccEvMarker*)eos_p)->bounds;
+                switch (((ccEvMarker*)eos_p)->comp) {
                 case 0:
                     if (bounds == dist) {
                         onum1++;
@@ -1524,7 +1552,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             eot += sizeof(ccEvBbs) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                if (BbsFlag(eos->thread, eos->msg) == 3) {
+                if (saveData->bbsList[eos->thread][eos->msg] == 3) {
                     onum1++;
                 }
             }
@@ -1705,14 +1733,14 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     break;
                 }
 
-                if (eos->GetType() != 2 && eos->GetType() != 7) {
+                if (eos->type != 2 && eos->type != 7) {
                     int en = 0;
 
                     if (num) {
                         for (i = 0; i < num; i++) {
                             ccCharBaseParam* bp = lobj->GetBaseParam();
 
-                            if ((bp->type & (1 << eos->GetType())) && bp->id == eos->code) {
+                            if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
                                 en++;
                                 break;
                             }
@@ -1736,7 +1764,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 onum0++;
                 ccEntryObj* lobj = 0;
                 int num = 0;
-                switch (eos->GetType()) {
+                switch (eos->type) {
                 case 6:
                 case 5:
                     lobj = g_entCtrl->enHead;
@@ -1757,14 +1785,14 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     break;
                 }
 
-                if (eos->GetType() != 7) {
+                if (eos->type != 7) {
                     int en = 0;
 
                     if (num) {
                         for (i = 0; i < num; i++) {
                             ccCharBaseParam* bp = lobj->GetBaseParam();
 
-                            if ((bp->type & (1 << eos->GetType())) && bp->id == eos->code) {
+                            if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
                                 en++;
                                 break;
                             }
@@ -1830,26 +1858,26 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 33: {
-            ccEvItem* eos = (ccEvItem*)eot;
+            eos_p = (ccEvItem*)eot;
 
             eot += sizeof(ccEvItem) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 ccItemList* il;
                 int ret = 0;
-                if (static_cast<int>(eos->num) == 0 && (eos->comp == 2 || eos->comp == 0)) {
-                    il = saveData->GetItemList(eos->code);
+                if (static_cast<int>(eos_p->num) == 0 && (eos_p->comp == 2 || eos_p->comp == 0)) {
+                    il = saveData->GetItemList(eos_p->code);
                     for (i = 0; i < 40; il++, i++) {
-                        if (il->category == eos->category && il->id == eos->id) {
+                        if (il->category == eos_p->category && il->id == eos_p->id) {
                             ret++;
                             break;
                         }
                     }
 
-                    if (eos->code == 0 && ret == 0) {
+                    if (eos_p->code == 0 && ret == 0) {
                         char* imp = saveData->GetImpItemList();
 
-                        if (eos->category == 15 && imp[eos->id] > 0) {
+                        if (eos_p->category == 15 && imp[eos_p->id] > 0) {
                             break;
                         }
                     }
@@ -1859,22 +1887,22 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    il = saveData->GetItemList(eos->code);
+                    il = saveData->GetItemList(eos_p->code);
                     for (i = 0; i < 40; il++, i++) {
-                        if (il->category == eos->category && il->id == eos->id) {
-                            switch (eos->comp) {
+                        if (il->category == eos_p->category && il->id == eos_p->id) {
+                            switch (eos_p->comp) {
                             case 0:
-                                if (il->num == static_cast<int>(eos->num)) {
+                                if (il->num == static_cast<int>(eos_p->num)) {
                                     ret++;
                                 }
                                 break;
                             case 1:
-                                if (il->num >= static_cast<int>(eos->num)) {
+                                if (il->num >= static_cast<int>(eos_p->num)) {
                                     ret++;
                                 }
                                 break;
                             case 2:
-                                if (il->num <= static_cast<int>(eos->num)) {
+                                if (il->num <= static_cast<int>(eos_p->num)) {
                                     ret++;
                                 }
                                 break;
@@ -1883,24 +1911,24 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                         }
                     }
 
-                    if (eos->code == 0 && ret == 0) {
+                    if (eos_p->code == 0 && ret == 0) {
                         char* imp = saveData->GetImpItemList();
 
-                        if (eos->category == 15) {
-                            if (imp[eos->id] > 0) {
-                                switch (eos->comp) {
+                        if (eos_p->category == 15) {
+                            if (imp[eos_p->id] > 0) {
+                                switch (eos_p->comp) {
                                 case 0:
-                                    if (imp[eos->id] == static_cast<int>(eos->num)) {
+                                    if (imp[eos_p->id] == static_cast<int>(eos_p->num)) {
                                         ret++;
                                     }
                                     break;
                                 case 1:
-                                    if (imp[eos->id] >= static_cast<int>(eos->num)) {
+                                    if (imp[eos_p->id] >= static_cast<int>(eos_p->num)) {
                                         ret++;
                                     }
                                     break;
                                 case 2:
-                                    if (imp[eos->id] <= static_cast<int>(eos->num)) {
+                                    if (imp[eos_p->id] <= static_cast<int>(eos_p->num)) {
                                         ret++;
                                     }
                                     break;
@@ -2033,11 +2061,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 }
 
 // FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
+#pragma inline_depth(1)
 int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 {
     int i;
@@ -2151,8 +2175,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     m.str[3] = 0;
                 }
 
-                i = eventMng->enablePhase;
-                if (i >= 4) {
+                if (eventMng->enablePhase >= 4) {
                     i = game->GetStatus();
                     if (i == 2 || i == 3) {
                         for (;;) {
@@ -2173,7 +2196,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             dtMenu->openReqNum = 7;
                         }
 
-                        ChangeMessage(ccMsg, &m, sm->name, grp, eos->msg);
+                        ChangeMessage2(sm->name, eos->msg, ccMsg, &m, grp);
                         ccBreathThread(5);
                         while (!ccMsg->Check(0)) {
                             ccBreathThread(1);
@@ -2189,7 +2212,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             ccBreathThread(1);
                         }
 
-                        ChangeMessage(ccMsg, &m, sm->GetName(), grp, eos->msg);
+                        ChangeMessage2(sm->name, eos->msg, ccMsg, &m, grp);
                         ccBreathThread(5);
                         while (!(ret = ccMsg->Check(0))) {
                             ccBreathThread(1);
@@ -2216,7 +2239,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ccMsg->layer = msgLayer;
                     }
 
-                    ChangeMessage(ccMsg, &m, sm->name, grp, eos->msg);
+                    ChangeMessage2(sm->name, eos->msg, ccMsg, &m, grp);
                     for (i = 0; i < 10; i++) {
                         ccBreathThread(1);
                         ccLayer::active = msgLayer;
@@ -2280,11 +2303,16 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     m[0] = 0;
                 }
 
-                m[1] = MessageLineOrNull(sm, 1);
-                m[2] = MessageLineOrNull(sm, 2);
+                m[1] = ccKanjiStrSeparate(sm->str, 1);
+                if (!*m[1]) {
+                    m[1] = 0;
+                }
+                m[2] = ccKanjiStrSeparate(sm->str, 2);
+                if (!*m[2]) {
+                    m[2] = 0;
+                }
 
-                i = eventMng->enablePhase;
-                if (i >= 4) {
+                if (eventMng->enablePhase >= 4) {
                     i = game->GetStatus();
                     if (i == 2 || i == 3) {
                         // The desktop menu may be gone
@@ -2393,11 +2421,16 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     m[0] = 0;
                 }
 
-                m[1] = MessageLineOrNull(sm, 1);
-                m[2] = MessageLineOrNull(sm, 2);
+                m[1] = ccKanjiStrSeparate(sm->str, 1);
+                if (!*m[1]) {
+                    m[1] = 0;
+                }
+                m[2] = ccKanjiStrSeparate(sm->str, 2);
+                if (!*m[2]) {
+                    m[2] = 0;
+                }
 
-                i = eventMng->enablePhase;
-                if (i >= 4) {
+                if (eventMng->enablePhase >= 4) {
                     i = game->GetStatus();
                     if (i == 2 || i == 3) {
                         // The desktop menu may be gone
@@ -2415,7 +2448,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             dtMenu->openReqNum = 7;
                         }
 
-                        ChangeInfoInstant(ccMsg, m[0], m[1], m[2], grp, eos->msg);
+                        ChangeInfoInstant(eos->msg, ccMsg, m[0], m[1], m[2], grp);
                         ccBreathThread(10);
                         while (!ccMsg->Check(0)) {
                             ccBreathThread(1);
@@ -2431,7 +2464,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                             ccBreathThread(1);
                         }
 
-                        ChangeInfoInstant(ccMsg, m[0], m[1], m[2], grp, eos->msg);
+                        ChangeInfoInstant(eos->msg, ccMsg, m[0], m[1], m[2], grp);
                         ccBreathThread(10);
                         while (!ccMsg->Check(0)) {
                             ccBreathThread(1);
@@ -2445,14 +2478,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 else {
                     if (sm) {
                         msgLayer = new ccLayer(242, 0);
-#pragma stale_hascall(0, 0, 0, 1, 0, 1, 0, 1, 0, 1)
                         msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
                         ccInitMenuWindow(msgLayer);
                         ccMsg = new ccMessage;
                         ccMsg->layer = msgLayer;
                     }
 
-                    ChangeInfoInstant(ccMsg, m[0], m[1], m[2], grp, eos->msg);
+                    ChangeInfoInstant(eos->msg, ccMsg, m[0], m[1], m[2], grp);
                     for (i = 0; i < 10; i++) {
                         ccBreathThread(1);
                         ccLayer::active = msgLayer;
@@ -2492,24 +2524,22 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                if (game->status == 5) {
-                    if (game->GetArea() == game->GetAreaPrev()) {
-                        switch (game->GetArea()) {
-                        case 0:
-                            ccSetFileListTownDel();
-                            break;
-                        case 1:
-                            fieldSel();
-                            ccSetFileListFieldDel();
-                            break;
-                        case 2:
-                            dungeonSel();
-                            ccSetFileListDungeonDel();
-                            break;
-                        }
-
-                        ccFileExistCheck(0);
+                if (game->GetStatus() == 5 && game->GetArea() == game->GetAreaPrev()) {
+                    switch (game->GetArea()) {
+                    case 0:
+                        ccSetFileListTownDel();
+                        break;
+                    case 1:
+                        fieldSel();
+                        ccSetFileListFieldDel();
+                        break;
+                    case 2:
+                        dungeonSel();
+                        ccSetFileListDungeonDel();
+                        break;
                     }
+
+                    ccFileExistCheck(0);
                 }
 
                 ccEventStream(eos->num, 1);
@@ -2678,7 +2708,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                if (!WallOn(saveData, eos->num)) {
+                if (WallOn(saveData, eos->num) == 0) {
                     SetWallFlag(saveData, eos->num);
                 }
             }
@@ -2689,7 +2719,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                if (!BgmOn(saveData, eos->num)) {
+                if (BgmOn(saveData, eos->num) == 0) {
                     SetBgmFlag(saveData, eos->num);
                 }
             }
@@ -2700,12 +2730,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                if (!BbsFlag(eos->thread, eos->msg)) {
-                    MarkBbsFlag(eos->thread, eos->msg, 1);
+                ccSaveData* sd = saveData;
+                if (!sd->bbsList[eos->thread][eos->msg]) {
+                    sd->bbsList[eos->thread][eos->msg] = 1;
                 }
             }
             else if (lv > 0) {
-                SetBbsFlag(eos->thread, eos->msg, 3);
+                SetBbs3(saveData, 3, eos->thread, eos->msg);
             }
             break;
         }
@@ -2714,7 +2745,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                SetBbsFlag(eos->thread, eos->msg, 0);
+                saveData->bbsList[eos->thread][eos->msg] = 0;
             }
             break;
         }
@@ -2723,12 +2754,13 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                if (!BbsFlag(eos->thread, eos->msg)) {
-                    MarkBbsFlag(eos->thread, eos->msg, 7);
+                ccSaveData* sd = saveData;
+                if (!sd->bbsList[eos->thread][eos->msg]) {
+                    sd->bbsList[eos->thread][eos->msg] = 7;
                 }
             }
             else if (lv > 0) {
-                SetBbsFlag(eos->thread, eos->msg, 3);
+                SetBbs3(saveData, 3, eos->thread, eos->msg);
             }
             break;
         }
@@ -2737,7 +2769,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                if (!saveData->GetMailStatus(eos->msg)) {
+                int msg = eos->msg;
+                if (!saveData->GetMailStatus(msg)) {
                     saveData->NewMail(eos->msg);
                 }
             }
@@ -2751,7 +2784,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                if (!saveData->GetMailStatus(eos->msg)) {
+                int msg = eos->msg;
+                if (!saveData->GetMailStatus(msg)) {
                     int vol = (grp / 50) / 2;
 
                     if (saveData->clearFlag <= vol) {
@@ -2773,7 +2807,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                if (!saveData->GetMailStatus(eos->msg) && (CheckPartyMemberSave(saveData, eos->code))) {
+                int msg = eos->msg;
+                if (!saveData->GetMailStatus(msg) && (CheckPartyMemberSave(saveData, eos->code))) {
                     saveData->NewMail(eos->msg);
                 }
             }
@@ -2796,8 +2831,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                if (!saveData->GetWebnewsList(eos->news)) {
-                    saveData->webnewsList[eos->news] = 1;
+                if (!*(eos->news + saveData->webnewsList)) {
+                    SetNewsState(saveData, eos->news, 1);
                 }
             }
             break;
@@ -3043,7 +3078,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
-                cam.vpRate = eos->rate;
+                cam.vpRate = 1.2f * eos->rate;
                 cam.vpTarget[0] = 10.0f * eos->p0;
                 cam.vpTarget[1] = 10.0f * eos->p1;
                 cam.vpTarget[2] = 10.0f * eos->p2;
@@ -3059,7 +3094,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
-                cam.vpRate = eos->rate;
+                cam.vpRate = 1.2f * eos->rate;
                 ccChar* ch;
                 int t = 1 << eos->type;
                 if (t & 4) {
@@ -3093,7 +3128,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 1;
-                cam.vpRate = eos->rate;
+                cam.vpRate = 1.2f * eos->rate;
                 cam.charType = eos->type;
                 cam.charID = eos->code;
                 cam.height = 10.0f * eos->height;
@@ -3109,7 +3144,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.vpCtrl = 0;
-                cam.vpRate = eos->rate;
+                cam.vpRate = 1.2f * eos->rate;
                 switch (game->GetArea()) {
                 case 0: {
                     ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
@@ -3158,7 +3193,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.cpCtrl = 2;
-                cam.cpRate = eos->rate;
+                cam.cpRate = 1.2f * eos->rate;
                 cam.rotTarget[0] = eos->rot[0];
                 cam.rotTarget[1] = eos->rot[1];
                 cam.distTarget = 10.0f * eos->dist;
@@ -3174,7 +3209,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
                 cam.cpCtrl = 3;
-                cam.cpRate = DEG2RAD(eos->rate);
+                cam.cpRate = DEG2RAD(1.2f * eos->rate);
                 cam.rotTarget[0] = eos->rot[0];
                 cam.rotTarget[1] = eos->rot[1];
                 cam.distTarget = 10.0f * eos->dist;
@@ -3423,7 +3458,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 lzp = &cam.zcam[0];
                 lzp->ctrlType = 8;
-                lzp->rate = eos->vpRate;
+                lzp->rate = 1.2f * eos->vpRate;
                 lzp->cnt = 0.0f;
                 lvec[0] = 10.0f * eos->v0;
                 lvec[1] = 10.0f * eos->v1;
@@ -3433,11 +3468,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sceVu0CopyVector(lzp->start, cam.vp);
                 sceVu0CopyVector(lzp->now, cam.vp);
                 cam.vpCtrl = 8;
-                cam.vpRate = eos->vpRate;
+                cam.vpRate = 1.2f * eos->vpRate;
                 sceVu0CopyVector(cam.vpTarget, lvec);
                 lzp = &cam.zcam[1];
                 lzp->ctrlType = 8;
-                lzp->rate = eos->cpRate;
+                lzp->rate = 1.2f * eos->cpRate;
                 lzp->cnt = 0.0f;
                 lvec[0] = 10.0f * eos->c0;
                 lvec[1] = 10.0f * eos->c1;
@@ -3447,7 +3482,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sceVu0CopyVector(lzp->start, cam.cp);
                 sceVu0CopyVector(lzp->now, cam.cp);
                 cam.cpCtrl = 8;
-                cam.vpRate = eos->cpRate;
+                cam.vpRate = 1.2f * eos->cpRate;
                 if (!camTscb) {
                     camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
@@ -3507,18 +3542,18 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 lzp->ctrlType = 9;
                 lzp->inpNum = eos->num;
                 lzp->inpAlpha = eos->alpha / 10.0f;
-                lzp->rate = eos->vpRate;
+                lzp->rate = 1.2f * eos->vpRate;
                 lzp->cnt = 0.0f;
                 cam.vpCtrl = 9;
-                cam.vpRate = eos->vpRate;
+                cam.vpRate = 1.2f * eos->vpRate;
                 lzp = &cam.zcam[1];
                 lzp->ctrlType = 9;
                 lzp->inpNum = eos->num;
                 lzp->inpAlpha = eos->alpha / 10.0f;
-                lzp->rate = eos->cpRate;
+                lzp->rate = 1.2f * eos->cpRate;
                 lzp->cnt = 0.0f;
                 cam.cpCtrl = 9;
-                cam.vpRate = eos->cpRate;
+                cam.vpRate = 1.2f * eos->cpRate;
                 if (!camTscb) {
                     camTscb = ccStartThread(ccThCameraExecute, 33, 0x800);
                 }
@@ -3824,14 +3859,14 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     if (ch) {
                         switch (eos->param) {
                         case 0:
-                            ch->ai->manualSW = 0;
+                            ClearManualSW(ch->ai);
                             break;
                         case 1:
                             if (ch->GetBaseParam()->id == 0) {
                                 ch->ManualModeAI(1);
                             }
                             else {
-                                ch->ai->manualSW = 0;
+                                ClearManualSW(ch->ai);
                             }
                             break;
                         case 2:
@@ -3883,12 +3918,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         if (code >= 0) {
                             for (i = 0; i < 5; i++) {
                                 if (code == ccSpcManager.registry[i].id) {
-                                    ch = ccSpcManager.registry[i].charPtr;
+                                    ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
                                     if (ch) {
                                         switch (eos->param) {
                                         case 0:
                                         case 1:
-                                            ch->ai->manualSW = 0;
+                                            ClearManualSW(ch->ai);
                                             break;
                                         case 2:
                                         case 8:
@@ -3943,12 +3978,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     if (code >= 0) {
                         for (i = 0; i < 5; i++) {
                             if (code == RegistryIDOf(&ccSpcManager, i)) {
-                                ch = ccSpcManager.registry[i].charPtr;
+                                ccSpcChar* ch = ccSpcManager.registry[i].charPtr;
                                 if (ch) {
                                     switch (eos->param) {
                                     case 0:
                                     case 1:
-                                        ch->ai->manualSW = 0;
+                                        ClearManualSW(ch->ai);
                                         break;
                                     case 2:
                                     case 8:
@@ -4587,15 +4622,16 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
 
                 if (ch) {
-                    if (eos->chg) {
-                        if (eos->chg == 1) {
+                    short chg = eos->chg;
+                    if (chg) {
+                        if (chg == 1) {
                             SetRotSpeed(ch->ai, 64);
                         }
                         else {
-                            ch->ai->gRotSp = eos->chg;
+                            SetRotSpeed(ch->ai, chg);
                         }
 
-                        ch->ai->gDeg = eos->dirc;
+                        SetGoalDeg(eos->dirc, ch->ai);
                     }
                     else {
                         ch->ai->SetDircZ(eos->dirc);
@@ -4639,15 +4675,17 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         sceVu0CopyVector(pos, ch->pos);
                         sceVu0CopyVector(post, tch->pos);
                         float dirc = ccGetDirc(pos, post);
-                        if (eos->chg) {
-                            if (eos->chg == 1) {
+                        short chg = eos->chg;
+                        if (chg) {
+                            if (chg == 1) {
                                 SetRotSpeed(ch->ai, 64);
                             }
                             else {
-                                ch->ai->gRotSp = eos->chg;
+                                SetRotSpeed(ch->ai, chg);
                             }
 
-                            ch->ai->gDeg = RAD2DEG(dirc);
+                            unsigned short deg = RAD2DEG(dirc);
+                            SetGoalDeg(deg, ch->ai);
                         }
                         else {
                             ch->ai->SetDircZ(RAD2DEG(dirc));
@@ -4806,9 +4844,21 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     char str0[64];
 
                     strcpy(str0, "#Y");
+#if LANGUAGE == LANGUAGE_SPANISH
+                    char* str1 = "Ahora tienes ";
+#else
                     char* str1 = ccKanjiStrSeparate(getItemMenuStr, 0);
+#endif
+#if LANGUAGE == LANGUAGE_ENGLISH
                     strcat(str0, saveData->GetSpcParam(eos->code)->base.name);
                     strcat(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
+#else
+                    strcat(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
+                    strcat(str0, saveData->GetSpcParam(eos->code)->base.name);
+#endif
+#if LANGUAGE == LANGUAGE_SPANISH
+                    strcat(str0, "!");
+#endif
                     DispInfo(str1, str0, 0);
                 }
 
@@ -4834,11 +4884,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                if (!(saveData->partyMemberCall & 0x80000000)) {
-                    SetPartyMemberCall(saveData, eos->code);
+                ccSaveData* sd = saveData;
+                if (!(sd->partyMemberCall & 0x80000000)) {
+                    sd->partyMemberCall |= 1 << eos->code;
                 }
                 else {
-                    saveData->partyMemberCallStore |= 1 << eos->code;
+                    sd->partyMemberCallStore |= 1 << eos->code;
                 }
             }
             break;
@@ -4995,7 +5046,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv >= 1) {
                 if (lv > 1) {
                     ccMenu->itemNum = (eos->category << 16) | (unsigned short)eos->id;
-                    RequestMenu(ccMenu, 29, 0);
+                    {
+                        ccMenuCtrl* m = ccMenu;
+                        m->openReqNum = 29;
+                        m->mode = 0;
+                        m->firstTime = 1;
+                    }
                     ccBreathThread(1);
                     while (ccMenu->CheckMenuType() != -1) {
                         ccBreathThread(1);
@@ -5163,16 +5219,32 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 switch (eos->num) {
                 case 0:
-                    ccLoadOverlay(1, "cdrom0:\\DATA\\DEMO.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\DEMO.PRG"));
                     break;
                 case 1:
-                    ccLoadOverlay(1, "cdrom0:\\DATA\\DESKTOP.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\DESKTOP.PRG"));
                     break;
                 case 2:
-                    ccLoadOverlay(1, "cdrom0:\\DATA\\TOPPAGE.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\TOPPAGE.PRG"));
                     break;
                 case 3:
-                    ccLoadOverlay(1, "cdrom0:\\DATA\\GCMN.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\GCMN.PRG"));
                     break;
                 }
             }
@@ -5411,8 +5483,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                         ccChar* ch = RegistryCharOf(&ccSpcManager, i);
 
                         if (ch) {
-                            ret = (float)eos->rate;
-                            SetAffectColor(ch, eos->r | ((eos->b << 16) | (eos->g << 8)), ret);
+                            SetAffectColor(ch, eos->r | ((eos->b << 16) | (eos->g << 8)), (int)(float)eos->rate);
                         }
                         break;
                     }
@@ -5654,9 +5725,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                int num = EventStatus(saveData, eos->index);
-
-                SetEventStatus(saveData, eos->index, num + eos->num);
+                int idx = eos->index;
+                int num = saveData->eventStatus[idx];
+                SetEventStatus(saveData, idx, num + eos->num);
             }
             break;
         }
@@ -5665,9 +5736,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv >= 1) {
-                int num = EventStatus(saveData, eos->index);
-
-                SetEventStatus(saveData, eos->index, num - eos->num);
+                int idx = eos->index;
+                int num = saveData->eventStatus[idx];
+                SetEventStatus(saveData, idx, num - eos->num);
             }
             break;
         }
@@ -5740,7 +5811,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccScFade* fd = ccMenu->menuFade;
                 // Clears the fades first
                 fd->Init();
-                int fn = fd->EntryFade(eos->cnt, 0, eos->alpha << 24, 0.0f, 0.0f, 512.0f, 448.0f);
+                int fn = fd->EntryFade(eos->cnt, 0, eos->alpha << 24, 0.0f, 0.0f, SCREEN_W, 448.0f);
 
                 eventMng->fadeNum = fn;
             }
@@ -5760,7 +5831,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else {
                     fd->Init();
-                    fn = fd->EntryFade(eos->cnt, eos->alpha << 24, 0, 0.0f, 0.0f, 512.0f, 448.0f);
+                    fn = fd->EntryFade(eos->cnt, eos->alpha << 24, 0, 0.0f, 0.0f, SCREEN_W, 448.0f);
                     eventMng->fadeNum = fn;
                 }
             }
@@ -5768,6 +5839,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         }
         case 0x93: {
             if (lv > 1) {
+                volumeClearFlag = 1;
                 SetPauseFlag(1, game);
                 SetDtForbid(dtMenu, 1);
                 ccSleepAllThread();
@@ -5818,7 +5890,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                RequestMenu(ccMenu, eos->num, 1);
+                RequestMenu(eos->num, ccMenu, 1);
                 ccBreathThread(2);
                 while (ccMenu->CheckMenuType() != -1) {
                     ccBreathThread(1);
@@ -6015,6 +6087,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             }
             break;
         }
+        case 0xa9:
+            break;
         }
     }
 
@@ -6025,7 +6099,9 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
     status = 0;
     return 0;
 }
+#pragma inline_depth(8)
 
+#pragma opt_propagation off
 void ccEvent::MenuBan()
 {
     int i;
@@ -6035,8 +6111,9 @@ void ccEvent::MenuBan()
 
     normalCamID = checkCameraID();
 
-    SetForbid(1, ccMenu);
-    SetTargetForbid(1, ccMenu);
+    int one = 1;
+    SetForbid(one, ccMenu);
+    SetTargetForbid(one, ccMenu);
 
     SetPanelStatus(0, ccMenu);
     SetMapStatus(0, ccMenu);
@@ -6046,7 +6123,8 @@ void ccEvent::MenuBan()
     for (i = 0; i < 3; i++) {
         ccSpcChar* ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
         if (ch) {
-            spcMode[i] = ch->ai->manualSW;
+            int mode = ch->ai->manualSW;
+            spcMode[i] = mode;
 
             ch->ManualModeAI(1);
             ch->ai->SetRemoteCmd(0);
@@ -6066,6 +6144,7 @@ void ccEvent::MenuBan()
         }
     }
 }
+#pragma opt_propagation reset
 
 void ccEvent::MenuClr()
 {
@@ -6126,8 +6205,7 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
 {
     int i;
     ccLayer* msgLayer;
-    i = eventMng->enablePhase;
-    if (i >= 4) {
+    if (eventMng->enablePhase >= 4) {
         i = game->GetStatus();
         if (i == 2 || i == 3) {
             // The desktop menu may be gone
@@ -6169,7 +6247,6 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
         return;
     }
 
-#pragma stale_hascall(0, 0, 1, 0, 1, 0, 1, 0, 0, 1)
     msgLayer = new ccLayer(242, 0);
     msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     ccInitMenuWindow(msgLayer);
@@ -6991,7 +7068,7 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
     s = (S*)ccSpadAlloc(sizeof(S));
 
     if (lzp->cnt < lzp->rate) {
-        lzp->cnt += 1.0f;
+        lzp->cnt += 1.2f;
     }
     rate = lzp->rate;
     lper = lzp->cnt / rate;
@@ -7008,7 +7085,7 @@ void ccEvent::CamzMovMain(ccEvCamz* lzp)
         lzp->now[3] = 1.0f;
 
         if (lzp->spdType != 1) {
-            lzp->rate -= 1.0f;
+            lzp->rate -= 1.2f;
             if (lzp->rate < 0.0f) {
                 lzp->rate = 0.0f;
             }
@@ -7100,7 +7177,7 @@ void ccEvent::CamzInpMain(ccEvCamz* lzp)
     s = (S*)ccSpadAlloc(sizeof(S));
 
     if (lzp->cnt < lzp->rate) {
-        lzp->cnt += 1.0f;
+        lzp->cnt += 1.2f;
     }
     lper0 = lzp->cnt / lzp->rate;
 
@@ -7245,7 +7322,7 @@ void ccStartThEvent()
     ccClearGtHack();
 
     for (grp = 0; grp < 450; grp++) {
-        if (saveData->eventFlag[grp] & 0x8000000000000000L) {
+        if (saveData->eventFlag[grp] & ((slong)1 << 63)) {
             saveData->eventFlag[grp] |= 0x4000000000000000L;
         }
     }
@@ -7285,6 +7362,8 @@ void ccStartEvent(int vol, int sf)
 {
     int i;
     int grp;
+
+    bootCheckEndFlag = 0;
 
     // Counts on from the clears already recorded
     for (i = SaveOf()->clearFlag + 1; i < vol; i++) {
@@ -7340,9 +7419,12 @@ void ccStartEvent(int vol, int sf)
 
 void ccStartEventConvert()
 {
-    int grp = 0;
+    int grp;
 
     switch (volumeNum) {
+    default:
+        grp = 0;
+        break;
     case 2:
         grp = 100;
         break;
@@ -7355,6 +7437,38 @@ void ccStartEventConvert()
     }
 
     saveData->eventFlag[grp] |= 0x4000000000000000L;
+}
+
+static slong strMsgNum;
+static slong strMsgCnt;
+
+// Subtitle cues that the 25 fps streams 16 and 30 miss
+static slong StreamMsgTiming(slong msg)
+{
+    strMsgCnt++;
+    if (msg == -1) {
+        if (strMsgNum == 16 && strMsgCnt == 682) {
+            msg = 5;
+        }
+        else if (strMsgNum == 16 && strMsgCnt == 711) {
+            msg = -2;
+        }
+    }
+    if (strMsgNum == 16 && strMsgCnt == 739) {
+        msg = -1;
+    }
+    if (strMsgNum == 30) {
+        if (strMsgCnt == 680) {
+            msg = -1;
+        }
+        else if (strMsgCnt == 682) {
+            msg = 4;
+        }
+        else if (strMsgCnt == 731) {
+            msg = -2;
+        }
+    }
+    return msg;
 }
 
 void ccEventStream(int num, int mf)
@@ -7381,15 +7495,9 @@ void ccEventStream(int num, int mf)
 
     sm = 0;
     if (mf) {
-        if (saveData->parodyFlag) {
-            sm = evStrMsgTblp[num];
-        }
-        else {
-            sm = evStrMsgTbl[num];
-        }
+        sm = evStrMsgTbl[num];
     }
 
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1)
     if (sm) {
         msgLayer = new ccLayer(242, 0);
         msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
@@ -7397,6 +7505,9 @@ void ccEventStream(int num, int mf)
         ccMsg = new ccMessage;
         ccMsg->layer = msgLayer;
     }
+
+    strMsgNum = num;
+    strMsgCnt = 0;
 
     for (;;) {
         if (tsmStrm->param[0] == -1) {
@@ -7408,6 +7519,7 @@ void ccEventStream(int num, int mf)
 
         if (sm) {
             int msg = ccGetStreamDemoMsg();
+            msg = StreamMsgTiming(msg);
             if (msg == -1) {
                 ccMsg->Close();
             }
@@ -7416,6 +7528,9 @@ void ccEventStream(int num, int mf)
 
                 if (saveData->strWinMode || (smn->emode & 0x800)) {
                     m.emode = 512;
+                    if (smn->emode & 0x2000) {
+                        m.emode |= 0x2000;
+                    }
                     m.str[0] = 0;
                     m.str[1] = ccKanjiStrSeparate(smn->str, 0);
                     m.str[2] = ccKanjiStrSeparate(smn->str, 1);
@@ -7567,7 +7682,7 @@ static void eventSub(int grp)
     if (saveData->eventFlag[grp] & 0x4000000000000000L) {
         return;
     }
-    if (saveData->eventFlag[grp] & 0x8000000000000000L) {
+    if (saveData->eventFlag[grp] & ((slong)1 << 63)) {
         return;
     }
     tbl = eventTbl[grp / 50];
@@ -7583,10 +7698,7 @@ static void eventSub(int grp)
 
     ev = 0;
     for (; ev < 62; ev++) {
-        // -1 terminates; the empty arm is intentional
-        if (*eot != -1) {
-        }
-        else {
+        if (*eot == -1) {
             break;
         }
 
@@ -7617,7 +7729,7 @@ void ccEventFlagSet(int grp)
     if (saveData->eventFlag[grp] & 0x4000000000000000L) {
         return;
     }
-    if (saveData->eventFlag[grp] & 0x8000000000000000L) {
+    if (saveData->eventFlag[grp] & ((slong)1 << 63)) {
         return;
     }
     tbl = eventTbl[grp / 50];
@@ -7628,10 +7740,7 @@ void ccEventFlagSet(int grp)
     eventMng->CheckOpen(eot, grp, -1, 0);
     ev = 0;
     for (; ev < 62; ev++) {
-        // -1 terminates; the empty arm is intentional
-        if (*eot != -1) {
-        }
-        else {
+        if (*eot == -1) {
             break;
         }
 
@@ -8036,15 +8145,17 @@ void ccRegisterEventMng(int flag)
         }
     }
 
-    AddRegistNpcNum(eventMng, ccSpcManager.registryNum);
+    // FAKEMATCH: force ccSpcManager.registryNum load before eventMng
+    int n = *(volatile int*)&ccSpcManager.registryNum;
+    eventMng->registNpcNum += n;
 
     ccRegisterRandomNpc(eventMng->registNpcNum);
 }
 
 static void ccRegisterDifficultyEnemy()
 {
-    int ltp;
     int lsv;
+    int ltp;
     int lrk;
 
     switch (game->area) {
@@ -8314,8 +8425,9 @@ static void ccRegisterRandomNpc(int entNum)
                         else {
                             id += 30;
                         }
-                        SetRegistNpc(eventMng, i, id);
-                        ccRegisterNpc(id);
+                        if (!ccRegisterNpc(id)) {
+                            SetRegistNpc(eventMng, i, id);
+                        }
                         break;
                     }
                     id++;

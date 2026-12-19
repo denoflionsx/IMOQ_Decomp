@@ -365,6 +365,8 @@ inline void SetWordFlag(ccSaveData* data, int id)
 }
 
 extern ccSaveData* saveData;
+extern slong volumeClearFlag; // clear data of some volume was found: all options are open
+extern slong bootCheckEndFlag;
 
 // What ccSaveData holds for party members 0 to 17, for members 18 to 20
 class ccSaveDataEx {

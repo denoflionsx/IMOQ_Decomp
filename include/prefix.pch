@@ -1,5 +1,6 @@
 #line 2 "include/prefix.pch"
 // Every game unit is compiled against the precompiled form of this file.
+#include "language.h"
 #include "eetypes.h"
 #include "eeregs.h"
 #include "eestruct.h"

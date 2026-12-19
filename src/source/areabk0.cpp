@@ -178,13 +178,13 @@ EVENTAREAB8::EVENTAREAB8()
         anmArray[0]->anm->SetHitMatrix();
     }
 
-    bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6bac1", 0));
+    bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6bac1"));
     bg[0]->SetFogSw(0);
-    bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_1", 0));
+    bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_1"));
     bg[1]->SetFogSw(0);
-    bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_2", 0));
+    bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_2"));
     bg[2]->SetFogSw(0);
-    bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6moo1", 0));
+    bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6moo1"));
     bg[3]->SetFogSw(0);
 
     discAnm = new ccAnm;
@@ -298,9 +298,9 @@ EVENTAREAB8::EVENTAREAB8()
     else {
         worldman->SetStartPos(pos2);
 
-        body[0] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit01", 0));
-        body[1] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit02", 0));
-        body[2] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit03", 0));
+        body[0] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit01"));
+        body[1] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit02"));
+        body[2] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit03"));
 
         pos2[0] = -1587.0f;
         pos2[1] = -9111.0f;
@@ -335,7 +335,7 @@ EVENTAREAB8::EVENTAREAB8()
 
     for (i = 0; i < 40; i++) {
         SetFloatRockParam(&rock[i]);
-        rock[i].rock = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(rockname[fieldrand(6)], 0));
+        rock[i].rock = new ccClump((ccClumpChunk*)GetChunk(ccs, rockname[fieldrand(6)]));
     }
 
     effccs = ccStream::GetCCSAdrs("town_z");

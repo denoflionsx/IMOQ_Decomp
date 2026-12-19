@@ -24,6 +24,15 @@
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
+// The game loads status durations from 8-byte-aligned read-only objects.
+static const short curseTime[1] __attribute__((aligned(8))) = { 5400 / 1.2f };
+static const short sleepTime[1] __attribute__((aligned(8))) = { 450 / 1.2f };
+static const short confusionTime[1] __attribute__((aligned(8))) = { 300 / 1.2f };
+static const short charmTime[1] __attribute__((aligned(8))) = { 300 / 1.2f };
+static const short poisonTime[1] __attribute__((aligned(8))) = { 5400 / 1.2f };
+static const short paralysisTime[1] __attribute__((aligned(8))) = { 450 / 1.2f };
+static const short speedTime[1] __attribute__((aligned(8))) = { 900 / 1.2f };
+
 #include "math.h"
 #include "stdlib.h"
 
@@ -198,7 +207,10 @@ void ccFellow::Initialize(char** mtbl)
     }
 
     motionTbl = mtbl;
-    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(motionTbl[actNum], 0), 0);
+    {
+        char* name = motionTbl[actNum];
+        anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
+    }
 
     NoteFunc(anm) = ccFellowCheckNote;
 
@@ -580,15 +592,15 @@ void ccFellow::Influence()
         effAfterDrain(this, 0);
         effDrainCtrl(affectPerson, this, 0, 5, 3);
         effDrainCtrl(affectPerson, this, 1, 5, 3);
-        cd->poison = 5400;
-        cd->paralysis = 450;
+        cd->poison = poisonTime[0];
+        cd->paralysis = paralysisTime[0];
         conditionNum = 1;
-        cd->sleep = 450;
-        cd->confusion = 300;
-        cd->charm = 300;
-        cd->speed = 900;
-        cd->speedValue = 0.5f;
-        cd->curse = 5400;
+        cd->sleep = sleepTime[0];
+        cd->confusion = confusionTime[0];
+        cd->charm = charmTime[0];
+        cd->speed = speedTime[0];
+        cd->speedValue = 0.5f * 1.2f;
+        cd->curse = curseTime[0];
         if (hp > GetMaxHP() / 2) {
             hp = GetMaxHP() / 2;
         }
@@ -607,11 +619,11 @@ void ccFellow::Influence()
     }
 
     if (noDeathFlag) {
-        if (HP < hp) {
+        if (hp > HP) {
             HP = hp;
         }
 
-        if (SP < sp) {
+        if (sp > SP) {
             SP = sp;
         }
     }
@@ -621,7 +633,8 @@ void ccFellow::Influence()
     }
 }
 
-void ccFellow::SetTargetDirc()
+// Retail has no out-of-line copy, and Action no longer calls it.
+inline void ccFellow::SetTargetDirc()
 {
     sceVu0FVECTOR tpos;
 
@@ -834,7 +847,7 @@ void ccFellow::Action()
             case 0:
                 SetActNum(1);
 
-                if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
+                if (ai && game->GetArea() != 0 && game->inBattle != 1 && ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
 
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
@@ -844,7 +857,7 @@ void ccFellow::Action()
 
                 SetActNum(3);
 
-                if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
+                if (ai && game->GetArea() != 0 && game->inBattle != 1 && ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
 
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
@@ -1083,7 +1096,7 @@ void ccFellow::Action()
         anm->frameSpd = 256.0f * (speedRate * condition.speedValue);
     }
     else {
-        anm->frameSpd = 256;
+        anm->frameSpd = 307;
     }
 
     anmFlag = anm->AnimateForward();

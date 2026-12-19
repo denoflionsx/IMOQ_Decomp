@@ -331,7 +331,7 @@ ccBoss08_c::ccBoss08_c()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
 
     anm = new ccAnm;
 
@@ -785,8 +785,7 @@ void ccBoss08_c::OnThinkDie()
     case 4:
         actCount++;
         if (actCount == 20) {
-#pragma stale_hascall(0, 0, 0, 0, 1, 1, 1)
-            scFadeDef->EntryFade(45, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFade(45, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
         }
         else if (actCount == 140) {
             m_unkA4F40 = 0;
@@ -1159,8 +1158,7 @@ void ccBoss08_c::OnThinkTeraLaser()
             ccTransPosP2W(p, p);
 
             ZERO_VECTOR(s);
-            s[1] = 5.0f;
-            s[0] = 5.0f;
+            s[0] = s[1] = 5.0f;
             s[2] = 1.5f;
             ZERO_VECTOR(d);
             m_bossEff = ccBossEffTeraLaserCreate(p, d, s, targetPos, TeraLaserDamageCB);
@@ -1486,11 +1484,10 @@ void ccBoss08_c::OnThinkLaser()
 
         break;
     }
-#pragma stale_hascall(0, 0, 0, 0, 1, 0, 1)
     case 3:
         if (count == 60) {
             m_genEnergy->ParticleKill();
-            scFadeDef->EntryFlash(10, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(10, 0x80E0FFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
             OffDraw();
 
             actProccess++;
@@ -1967,7 +1964,7 @@ ccBoss08Eye::ccBoss08Eye()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
 
     anm = new ccAnm;
     ChangeAction(0, 0, 4);
@@ -2009,7 +2006,7 @@ void ccBoss08Eye::Move()
     ccTransPosW2P(posP, pos);
 
     if (moveSpd != 0.0f) {
-        spd = moveSpd;
+        spd = 1.2f * moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }
@@ -2129,7 +2126,7 @@ void ccBoss08Eye::CalcMasterCoord()
     float spd;
 
     if (m_moveSpdB != 0.0f) {
-        spd = m_moveSpdB;
+        spd = 1.2f * m_moveSpdB;
         m_posB[0] += spd * sinf(m_moveDircB);
         m_posB[1] -= spd * cosf(m_moveDircB);
     }
@@ -2165,7 +2162,7 @@ ccBoss08KillerEye::ccBoss08KillerEye()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
 
     anm = new ccAnm;
 
@@ -2605,7 +2602,7 @@ void ccBoss08KillerEye::OnThinkGenerate()
                 }
             }
         }
-        actPos[2] -= 4.0f;
+        actPos[2] -= 4.0f / 1.2f;
         sceVu0AddVector(dirc, dirc, m_rotSpeed);
         for (i = 0; i < 3; i++) {
             if (dirc[i] < -3.1415927f) {

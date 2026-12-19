@@ -5,6 +5,7 @@
 #include "source/sndlib.h"
 #include "source/stream.h"
 #include "source/world_man.h"
+#include "system/fade.h"
 #include "system/font.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -41,17 +42,7 @@ public:
     /* 0x198 */ float y3;
     /* 0x19C */ int loadDispFlag;
 
-    ccLoadDisp()
-    {
-        loadLayer = new ccLayer(0xFF, 0);
-        backLayer = new ccLayer(0xFF, 0);
-        back = ccStream::GetCCSAdrs("xdl_load");
-        backAnm = new ccAnm;
-        backAnm->SetAnm((ccAnmChunk*)back->GetChunkAdrsF("ANM_xdl_lod1", 0), 0);
-        backAnm->SetFogSw(0);
-        alpha = 0;
-        loadDispFlag = 1;
-    }
+    ccLoadDisp();
 
     ~ccLoadDisp();
     void setupInit();
@@ -80,6 +71,18 @@ inline void SetKt(ccKanji* k, int kt)
 #include "source/loaddisp_text.inc"
 
 static ccLoadDisp* ld;
+
+ccLoadDisp::ccLoadDisp()
+{
+    loadLayer = new ccLayer(0xFF, 0);
+    backLayer = new ccLayer(0xFF, 0);
+    back = ccStream::GetCCSAdrs("xdl_load");
+    backAnm = new ccAnm;
+    backAnm->SetAnm((ccAnmChunk*)back->GetChunkAdrsF("ANM_xdl_lod1", 0), 0);
+    backAnm->SetFogSw(0);
+    alpha = 0;
+    loadDispFlag = 1;
+}
 
 ccLoadDisp::~ccLoadDisp()
 {
@@ -196,15 +199,16 @@ void ccLoadDisp::townSetup()
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
+        buttonIconKt = 0;
     }
     towntype = worldman->GetTownType() * 3;
     strcpy(dest1, townNameTbl[towntype]);
     strcpy(dest2, townNameTbl[towntype + 1]);
 
     x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
-    y1 = 168.0f;
+    y1 = SCREEN_H / 2.0f - 24.0f;
     x2 = 256.0f - ccKanjiStrWidth(dest2, 2) / 2.0f;
-    y2 = 196.0f;
+    y2 = SCREEN_H / 2.0f + 4.0f;
 
     loadType = 0;
 }
@@ -217,10 +221,11 @@ void ccLoadDisp::serverSetup()
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
+        buttonIconKt = 0;
     }
     strcpy(svname1, serverNameTbl[game->server]);
 
-    strcpy(svname2, "Server");
+    strcpy(svname2, LOCALIZED("server", "serveur", "server", "server", "servidor"));
     sx = 364.0f;
     sy = 40.0f;
 }
@@ -238,6 +243,7 @@ void ccLoadDisp::fieldSetup()
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
+        buttonIconKt = 0;
     }
     paramA = worldman->GetWordParamPtr(worldman->A);
     strA = paramA->word;
@@ -251,9 +257,9 @@ void ccLoadDisp::fieldSetup()
     strcat(dest1, strB);
     strcat(dest1, " ");
     strcat(dest1, strC);
-    x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
+    x1 = SCREEN_W / 2.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
 
-    y1 = 182.0f;
+    y1 = SCREEN_H / 2.0f - 10.0f;
 
     loadType = 1;
 }
@@ -295,7 +301,7 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetTexPos(0, 0, 1);
         wakuMask->SetDrawSize(256.0f, 128.0f);
         wakuMask->SetTexelSize(0x100, 0x80);
-        wakuMask->SetPos(256.0f, 192.0f);
+        wakuMask->SetPos(SCREEN_W / 2.0f, SCREEN_H / 2.0f);
         wakuMask->SetCenter(-200.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
         wakuMask->SetAlpha(alpha);
@@ -304,7 +310,7 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetTexPos(0, 0x80, 1);
         wakuMask->SetDrawSize(144.0f, 128.0f);
         wakuMask->SetTexelSize(0x90, 0x80);
-        wakuMask->SetPos(256.0f, 192.0f);
+        wakuMask->SetPos(SCREEN_W / 2.0f, SCREEN_H / 2.0f);
         wakuMask->SetCenter(56.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
         wakuMask->SetAlpha(alpha);
@@ -360,10 +366,18 @@ void ccLoadDisp::serverDisp()
         break;
     }
     kanji[3]->SetAlpha(alpha);
+#if LANGUAGE == LANGUAGE_ENGLISH || LANGUAGE == LANGUAGE_GERMAN
     kanji[3]->SetPos(sx, sy);
+#else // the word for "server" comes first
+    kanji[3]->SetPos(LOCALIZED(0.0f, 84.0f, 0.0f, 72.0f, 84.0f) + sx, sy);
+#endif
     kanji[3]->Disp(svname1, -1, 1.0f, 1.0f);
     kanji[4]->SetAlpha(alpha);
+#if LANGUAGE == LANGUAGE_ENGLISH || LANGUAGE == LANGUAGE_GERMAN
     kanji[4]->SetPos(24.0f + sx, sy);
+#else
+    kanji[4]->SetPos(sx, sy);
+#endif
     kanji[4]->Disp(svname2, -1, 1.0f, 1.0f);
 }
 

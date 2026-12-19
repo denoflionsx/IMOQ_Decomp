@@ -190,7 +190,7 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x01");
+    ccsc = ccStream::GetCCSAdrs("x01" LANGUAGE_SUFFIX);
 
     clump = 0;
 
@@ -208,7 +208,7 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
 
     InitBossCamera(450.0f, 1050.0f);
     CamRotX = 0.26f;
-    bossCam->Xrot = CamRotX;
+    bossCam->SetXrot(CamRotX);
     bossCam->SetRotXLimit(0.6f);
     bossCam->SetZrotControlFlag(1);
 
@@ -368,7 +368,6 @@ void ccBossKyvia01::Action()
 
         affectColorCnt = -10;
         if (anmStatus) {
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
             affectColorFix = 0;
             affectColor = 0;
             affectColorRate = 0;
@@ -387,11 +386,9 @@ void ccBossKyvia01::Action()
     case 4:
 
         LightAtk();
-#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 5:
-#pragma stale_hascall(0, 1)
 
         MegidFlame();
         SpdDown(0.0f, 5.0f);
@@ -1390,7 +1387,7 @@ void ccBossKyvia01::MegidFlame()
         }
         break;
     case 3:
-        if (ccMenu->CheckMenuType() == -1) {
+        if (ccMenu->CheckMenuType() == -1 && !checkPartyAnnihilation() && !compulsionGameOver) {
             ccMenu->RequestStreamMenu(0x30, 0);
             if (bossCam) {
                 bossCam->SetMode(5, 0.0f, 0, 0);

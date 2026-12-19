@@ -133,8 +133,8 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
     int dif;
     ccHeap* before;
     ccHeap* next;
-    ccHeap* now;
     ccHeapFree* free;
+    ccHeap* now;
     ccHeap* top;
     unsigned int fsize;
     unsigned int al;

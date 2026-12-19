@@ -184,7 +184,8 @@ public:
         ZERO_VECTOR(m_accel);
         ZERO_VECTOR(m_startSpeed);
         ZERO_VECTOR(m_endSpeed);
-        m_transparency = m_scale[0] = m_scale[1] = m_scale[2] = m_scale[3] = 1.0f;
+        m_scale[0] = m_scale[1] = m_scale[2] = m_scale[3] = 1.0f;
+        m_transparency = 1.0f;
         m_fadeFlag = 0;
         m_scaleFlag = 0;
         m_startFade = 0.0f;
@@ -194,6 +195,10 @@ public:
         m_fadeAccel = 0.0f;
     }
 
+    void SetTransparency(float t)
+    {
+        m_transparency = t;
+    }
     void SetFade(float s, float e, float t);
     void SetScale(float s)
     {
@@ -230,6 +235,23 @@ public:
     /* 0x180 */ sceVu0FVECTOR* m_syncPos;
     /* 0x184 */ sceVu0FVECTOR* m_syncDirc;
 
+    void SetSyncPos(sceVu0FVECTOR* p)
+    {
+        m_syncPos = p;
+    }
+    void SetSyncDirc(sceVu0FVECTOR* d)
+    {
+        m_syncDirc = d;
+    }
+    void SetSkill(ccSkill* s)
+    {
+        m_skillPtr = s;
+    }
+    static inline void ZeroAccel(float* v)
+    {
+        ZERO_VECTOR(v);
+    }
+
     ccEffectElement()
     {
         m_delFlag = m_endFlag = 0;
@@ -238,10 +260,11 @@ public:
         m_life = -1;
         m_proccess = m_count = m_attr = 0;
         memset(m_status, 0, sizeof(m_status));
-        m_syncDirc = m_syncPos = 0;
+        SetSyncPos(0);
+        SetSyncDirc(0);
         m_proccess = m_count = 0;
-        m_skillPtr = 0;
-        ZERO_VECTOR(m_accel);
+        SetSkill(0);
+        ZeroAccel(m_accel);
     }
 
     virtual void Main() = 0;
@@ -319,7 +342,9 @@ public:
 
     inline void Main();
 
-    ~ccMoveElement();
+    ~ccMoveElement()
+    {
+    }
 }; /* size 0x5A0 */
 #ifdef __MWERKS__
 typedef char check_size_ccMoveElement[sizeof(ccMoveElement) == 0x5A0 ? 1 : -1];

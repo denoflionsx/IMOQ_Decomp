@@ -128,7 +128,7 @@ Web_control::Web_control()
     scrweb.y = 12.0f;
     scrweb.hi = laysize.hi;
     scrweb.wid = 5.0f;
-    RepeatCount = 30;
+    RepeatCount = 30 * 5 / 6;
 
     ResetWebNews();
 }
@@ -216,7 +216,6 @@ void Web_control::ResetWebNews()
     KillFlg = 0;
 }
 
-#pragma stale_hascall(1)
 void Web_control::SetData(ccStream* ccsc, ccLayer* layer)
 {
     Layer = layer;
@@ -239,7 +238,7 @@ void Web_control::WebDataSet()
 
     mask = new ccMask(20, 0);
     mask->SetDrawLayer(Layer);
-    mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
     mask->SetTexPos(0, 55, 1);
     mask->SetSize(9, 25);
 
@@ -314,7 +313,7 @@ void Web_control::MoveCur()
     if (ccSys->pad[0].push & saveData->assignPADcancel) {
         pushflg = 0;
         pushcnt = 0;
-        RepeatCount = 30;
+        RepeatCount = 30 * 5 / 6;
     }
 
     if (KeyRepeat(0x1000)) {
@@ -421,11 +420,11 @@ void Web_control::WriteList()
 {
     int counter;
     int n = counter = 0;
-    char colortitle[34] = "";
+    char colortitle[64] = "";
     char colorfrom[20] = "";
     HtmlData* Temphtml;
     int csr;
-    HtmlData** theIterator;
+    std::vector<HtmlData*>::iterator theIterator;
     float kh;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
@@ -519,8 +518,7 @@ void Web_control::SetLength()
     float y;
     float moveY;
     float Len;
-    Len = static_cast<float>(htmlnumber << 4);
-    T = static_cast<float>(Numremit << 4) / Len;
+    T = static_cast<float>(Numremit << 4) / static_cast<float>(htmlnumber << 4);
 
     h = scrsize.hi * T;
     Temp = h;
@@ -590,13 +588,12 @@ void Web_control::SetWebLength()
     int moveY;
     breakRemit = Len = 0.0f;
 
-    Len = Html->hight / MovePoint * MovePoint;
-    T = Div(MovePoint * (websize.hi / MovePoint), Len);
-
-    h = scrweb.hi;
+    int mp = MovePoint;
+    float wh = websize.hi;
+    T = mp * (wh / mp) / (float)(Html->hight / mp * mp);
     Temp = scrweb.hi * T;
 
-    if (Html->hight <= websize.hi) {
+    if (Html->hight <= wh) {
         Temp = scrweb.hi;
     }
 
@@ -623,7 +620,6 @@ void Web_control::SetWebLength()
 
     WebScrmask->MakePacket(0, 1);
 }
-
 void Web_control::SetWeb()
 {
     if (delflg) {
@@ -651,7 +647,7 @@ int Web_control::setPage()
         tscb->SetParam(1, (spointer)Html->html);
 
         WebScrmask->SetDrawLayer(Layer);
-        WebScrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+        WebScrmask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
         HtmlProccess++;
 
         break;

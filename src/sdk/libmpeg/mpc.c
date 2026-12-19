@@ -242,6 +242,7 @@ static inline void dmaRefImage(MpegDecoder* dec)
     int i;
     int id;
     upointer second;
+    int intr;
 
     for (i = 0; i < cnt; i++) {
         tag[0].tag = ((unsigned long long)((upointer)dec->mbcont[dec->mbcont_index].srcAddr[0][i] & 0x0FFFFFFF) << 32) | 0x30000030;
@@ -251,22 +252,27 @@ static inline void dmaRefImage(MpegDecoder* dec)
         tag += 2;
     }
 
-    DIntr();
+    intr = DIntr();
     __asm__ volatile("sync" : : : "memory");
     *D9_SADR = dec->mbcont[dec->mbcont_index].refBuf;
     *D9_TADR = (upointer)_sprtagdata;
     *D9_QWC = 0;
     *D9_CHCR = 0x105;
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
 }
 
 static inline void receiveDataFromIPU(void* dst, int size)
 {
-    DIntr();
+    int intr = DIntr();
+
     *D3_MADR = ((upointer)dst & 0x0FFFFFFF) | 0x80000000;
     *D3_QWC = size >> 4;
     *D3_CHCR = 0x100;
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
 }
 
 static int _motionComp0(MpegDecoder* dec, int mba, int inc, int mb_type, int motion_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
@@ -1615,6 +1621,7 @@ int _waitBdecOut(MpegDecoder* dec)
     int ret = 1;
     int bp;
     long long top;
+    int intr;
 
     _waitIpuIdle(dec);
     while (REG32(0x1000B020) != 0 && (REG32(0x10002010) & 0x4000) == 0) {
@@ -1637,19 +1644,22 @@ int _waitBdecOut(MpegDecoder* dec)
     }
 
     if ((REG32(0x10002010) & 0x4000) != 0) {
-        ret = 0;
         _Error(dec, "Error code detected(BDEC)");
         b.type = sceMpegCbStopDMA;
         _dispatchMpegCallback(dec->mpeg, &b);
         REG32(0x10002010) = 0x40000000;
         b.type = sceMpegCbRestartDMA;
         _dispatchMpegCallback(dec->mpeg, &b);
-        DIntr();
+        intr = DIntr();
         REG32(0x1000F590) = REG32(0x1000F520) | 0x10000;
         REG32(0x1000B000) = 0;
         REG32(0x1000F590) = REG32(0x1000F520) & 0xFFFEFFFF;
-        EIntr();
+        if (intr) {
+            EIntr();
+        }
+
         REG32(0x1000B020) = 0;
+        ret = 0;
     }
 
     return ret;
@@ -2721,6 +2731,7 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
     int qwc;
     int i;
     int j;
+    int intr;
 
     if (dec->picture_structure == 3 || r->buffHeight == 0) {
         e = r->buffHeight;
@@ -2747,21 +2758,27 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
         int d = dst;
 
         for (i = 0; i < im->mbWidth; i++) {
-            DIntr();
+            intr = DIntr();
             REG32(0x1000D480) = 0;
             REG32(0x1000D410) = src;
             REG32(0x1000D420) = qwc;
             REG32(0x1000D400) = 0x101;
-            EIntr();
+            if (intr) {
+                EIntr();
+            }
+
             while (REG32(0x1000D400) & 0x100) {
             }
 
-            DIntr();
+            intr = DIntr();
             REG32(0x1000D080) = 0;
             REG32(0x1000D010) = d;
             REG32(0x1000D020) = qwc;
             REG32(0x1000D000) = 0x100;
-            EIntr();
+            if (intr) {
+                EIntr();
+            }
+
             while (REG32(0x1000D000) & 0x100) {
             }
 

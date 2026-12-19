@@ -51,7 +51,7 @@ public:
     {
         layer = new ccLayer;
         layer->Init(0xFE, sysLayer.view);
-        layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+        layer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
         ZERO_VECTOR(pos);
         ZERO_VECTOR(dirc);
     }
@@ -75,7 +75,6 @@ public:
         worldman->SetActiveLayer(0);
         return aws;
     }
-#pragma stale_hascall(0, 0, 0, 0, 0, 1, 0, 1, 0, 1)
 }; /* size 0x140 */
 typedef char check_size_PRED_TEXT[sizeof(PRED_TEXT) == 0x140 ? 1 : -1];
 
@@ -233,7 +232,7 @@ inline void PRED_TEXT::Set(int id)
     float mat[4][4];
     float r;
 
-    anmText.SetAnm(ccStream::GetCCSAdrs("x41"), anmName[id], 0);
+    anmText.SetAnm(ccStream::GetCCSAdrs("x41" LANGUAGE_SUFFIX), anmName[id], 0);
     anmText.SetRenderState(CCRS_ZENABLE, 0);
     cameraGetPos(cpos, camID);
     cpos[3] = 1.0f;
@@ -312,7 +311,7 @@ ccBoss04::ccBoss04()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x41");
+    ccsc = ccStream::GetCCSAdrs("x41" LANGUAGE_SUFFIX);
 
     clump = 0;
 
@@ -650,7 +649,6 @@ void ccBoss04::OnThinkNeutral()
         ChangeNextPattern();
     }
 }
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
 
 void ccBoss04::OnThinkDmg()
 {
@@ -1237,7 +1235,7 @@ int ccBoss04::OnIceBreak()
             ZERO_VECTOR(d);
             d[0] = 1.5707964f;
             d[3] = 1.0f;
-            v = 10.0f;
+            v = 1.2f * 10.0f;
             genR = 200.0f;
             outR = 200.0f;
             num = 8;
@@ -1316,7 +1314,7 @@ int ccBoss04::OnIceBreak()
             }
 
             ccLayer* revLayer = new ccLayer(1, sysLayer.view);
-            revLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+            revLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
             m_predInfo.revLayer = revLayer;
 
             m_br = new ccBufferReverce;
@@ -1388,8 +1386,7 @@ int ccBoss04::OnThunderStorm()
 
             OffDraw();
 
-#pragma stale_hascall(0, 0, 1, 0, 1)
-            scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash(15, 0x80E0FFFF);
 
             sceVu0CopyVector(vp, targetPos);
             sceVu0CopyVector(d, dirc);
@@ -1443,6 +1440,7 @@ int ccBoss04::OnGroundQuake()
         offset[0] = 1000.0f;
         offset[2] = 100.0f;
 
+        vp[2] += 200.0f; // Overwritten by the next line
         vp[2] = 0.0f;
         CalcAroundPos(cp, targetPos, centerDirc, 1000.0f, 500.0f);
         bossCam->SetFreeCamPosView(cp, vp);

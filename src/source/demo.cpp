@@ -13,7 +13,7 @@
 #include "system/thread_cleanup.h"
 
 static ccFileList DemoFileList[5] = {
-    { 2, "TITLE1.CCS" }, { 2, "TITLE2.CCS" }, { 2, "TITLE3.CCS" }, { 2, "TITLE4.CCS" }, { -1, 0 },
+    { 2, "TITLE1" LANGUAGE_SUFFIX ".CCS" }, { 2, "TITLE2" LANGUAGE_SUFFIX ".CCS" }, { 2, "TITLE3" LANGUAGE_SUFFIX ".CCS" }, { 2, "TITLE4" LANGUAGE_SUFFIX ".CCS" }, { -1, 0 },
 };
 static ccFileList DemoFileWINDOWList[2] = { { 2, "XWINDO10.CCS" }, { -1, 0 } };
 
@@ -43,7 +43,7 @@ void ccThDemo(void* data)
 {
     int cnt;
     ccTscb* tsm;
-    int flg = 0, ExitFlg = 0;
+    int padOk = 0, flg = 0, ExitFlg = 0;
     char str[20] = "";
     ccOpening_Control* open;
     tsm = (ccTscb*)data;
@@ -54,10 +54,12 @@ void ccThDemo(void* data)
     open = new ccOpening_Control;
 
     open->SetVolCcs();
+    saveSys->StartReq(1);
 
-    while (!flg) {
+    while (!flg || !padOk) {
         tsm->Breath(1);
         flg = open->PlayBootMemCard();
+        padOk = ccCheckPadLost();
     }
 
     if (!ResetOpFlg) {
@@ -124,6 +126,7 @@ void ccThDemo(void* data)
     }
 
     ccSqFade(0, 0, 8, 3);
+    saveSys->EndReq();
 
     tsm->Breath(2);
 

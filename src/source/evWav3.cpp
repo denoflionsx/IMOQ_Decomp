@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\evWav3.cpp"
 #include "source/seWavTbl.h"
 #include "source/evWav3.h"
 
@@ -8,4 +7,6 @@ VOICE_DATA* evVoiceDataVol3M[] = { 0 };
 
 VOICE_DATA* evVoiceDataVol3S[] = { 0 };
 
-VOICE_DATA* evVoiceDataVol3P[] = { 0 };
+VOICE_DATA* evVoiceDataVol3ME[] = { 0 };
+
+VOICE_DATA* evVoiceDataVol3SE[] = { 0 };

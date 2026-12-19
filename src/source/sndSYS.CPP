@@ -688,9 +688,9 @@ int ccSndCommSeLoad()
     strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
 
     dataLoad.iopAddr = seHDaddrTop;
-    dataLoad.ofs = data[CommonSeOffset];
-    dataLoad.hdSize = data[CommonSeHeaderSize];
-    dataLoad.bdSize = data[CommonSeBodySize];
+    dataLoad.ofs = *data++;
+    dataLoad.hdSize = *data++;
+    dataLoad.bdSize = *data;
     dataLoad.spuAddr = 0x5010;
 
     ccSndCmd(0x9210, (spointer)&dataLoad);
@@ -804,11 +804,11 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
-        if (game->field == 0x30) {
+        if (game->GetField() == 0x30) {
             ccSnd->playtype = 0;
         }
 
-        else if (game->areaPrev == 2) {
+        else if (game->GetAreaPrev() == 2) {
             ccSnd->playtype = 1;
         }
         break;
@@ -1255,6 +1255,7 @@ void ccSound::bgmChange()
                             if (playtype != 2) {
                                 ccSqFade(0, 0x100, 30, 1);
                             }
+                            return;
                         }
                     }
                 }

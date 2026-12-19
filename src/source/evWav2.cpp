@@ -1,4 +1,3 @@
-#line 2 "D:\\usr\\RpgUS\\prog\\source\\evWav2.cpp"
 #include "source/seWavTbl.h"
 
 // Event voice lines (set 2): offset and size in the bank

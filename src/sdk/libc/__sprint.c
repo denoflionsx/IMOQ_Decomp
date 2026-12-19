@@ -184,8 +184,8 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
 
 #define PRINT(ptr, len)                                                                                                                                                  \
     {                                                                                                                                                                    \
-        iovp->iov_len = (len);                                                                                                                                           \
         iovp->iov_base = (ptr);                                                                                                                                          \
+        iovp->iov_len = (len);                                                                                                                                           \
         uio.uio_resid += (len);                                                                                                                                          \
         iovp++;                                                                                                                                                          \
         if (++uio.uio_iovcnt >= NIOV) {                                                                                                                                  \
@@ -612,7 +612,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                 }
                 else if (expt <= 0) {
                     PRINT("0", 1);
-                    if (ndig) {
+                    if (expt || ndig) {
                         PRINT(decimal_point, 1);
                         PAD(-expt, zeroes);
                         PRINT(cp, ndig);

@@ -4,8 +4,8 @@
 float scalbnf(float x, int n)
 {
     // 1e30 and 1e-30
-    const float huge = 0x1.93e594p+99f;
-    const float tiny = 0x1.4484c0p-100f;
+    const float huge = 1.0e30f;
+    const float tiny = 1.0e-30f;
     int ix, k;
     unsigned int ax;
 

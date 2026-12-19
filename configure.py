@@ -13,26 +13,24 @@ from pathlib import Path
 
 import ninja_syntax
 from tools.buildtools.elf_patcher import CROSS, read_elf
+from tools.buildtools.split import Program, names_by_unit, read_split
 from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS, compiler_path
 
 SEGMENT_ALIGNMENT = 0x80
+LANGUAGES = ('english', 'french', 'german', 'italian', 'spanish')
 WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
 PREFIX = 'include/prefix.pch'
-MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=PREFIX)
+MWCC_DEFAULT = dict(version='3.0b38', flags='-O2,p -inline auto,level=8', prefix=PREFIX)
 MWCC_UNITS = {
-    'mw/': dict(version='3.0', prefix=None, flags='-O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -sym off'),
-    'mw/MWRTTI': dict(flags='-Isrc/msl -O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
-    'mw/ExceptionHandler': dict(flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
-    'mw/gcc_wrapper': dict(version='3.0.1', flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
-    'msl/': dict(version='3.0', prefix=None, flags='-Isrc/msl -O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
-    'msl/iostream': dict(version='3.0.1'),
+    'mw/': dict(prefix=None, flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -sym off'),
+    'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto,level=8 -lang c++'),
     'system/libcc3d': dict(prefix='include/prefix_libcc3d.pch'),
 }
-NEWLIB = dict(compiler='2.96', assembler='2.9-991111', flags='-O2 -G0 -g -fno-builtin', assembly_flags='-g')
+NEWLIB = dict(compiler='2.96-1', assembler='2.96', assembler_cpu='5900', flags='-O2 -G0 -g -fno-builtin', assembly_flags='-g')
 GCC_UNITS = {
     'sdk/': dict(compiler='2.9-dtls13010', assembler='2.9-dtls13010', assembler_cpu='5900', flags='-O2 -G0'),
     'sdk/libdev/': dict(source_directory=True),
@@ -49,7 +47,6 @@ GCC_UNITS = {
     'sdk/libkernl/diei': dict(flags='-Os -G0'),
     'sdk/libkernl/tlbfunc': dict(flags='-O2 -G0 -fexceptions -fsjlj-exceptions'),
     'sdk/libm/fabsf': dict(flags=NEWLIB['flags'] + ' -mcpu=r4000'),
-    'sdk/libm/modff': dict(assembler='2.96', assembler_cpu='4000'),
 }
 LIBGCC_FP_UNITS = {
     '__make_fp': 'make_sf', '__make_dp': 'make_df', '__pack_f': 'pack_sf', '__pack_d': 'pack_df',
@@ -63,7 +60,7 @@ for _unit, _module in LIBGCC_FP_UNITS.items():
     _defines = '-DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST -DNO_DENORMALS -DL_' + _module
     if _single:
         _defines += ' -DFLOAT -DLARGEST_EXPONENT_IS_NORMAL'
-    GCC_UNITS['sdk/libgcc/' + _unit] = dict(source='src/sdk/libgcc/period/fp-bit.c', compiler='2.96', assembler='2.96',
+    GCC_UNITS['sdk/libgcc/' + _unit] = dict(source='src/sdk/libgcc/period/fp-bit.c', compiler='2.96-1', assembler='2.96',
                                             flags='-O2 -G0 -g1 ' + _defines, libgcc_layout='fp' if _single else 'dp')
 
 LIBGCC_INTEGER_UNITS = ('__divdi3', '__fixsfdi', '__fixunsdfdi', '__fixunssfdi', '__floatdidf',
@@ -72,8 +69,7 @@ for _unit in LIBGCC_INTEGER_UNITS:
     _defines = ('-D__GNUC__=2 -D__GNUC_MINOR__=96 -D__GNUC_PATCHLEVEL__=0 -D__mips__ '
                 "'-D__SIZE_TYPE__=unsigned int' -D__PTRDIFF_TYPE__=int "
                 '-DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc -DL_' + _unit[2:])
-    GCC_UNITS['sdk/libgcc/' + _unit] = dict(source='src/sdk/libgcc/period/integer/libgcc2.c', compiler='2.96',
-                                            assembler='2.9-dtls13010' if _unit == '__fixsfdi' else '2.96',
+    GCC_UNITS['sdk/libgcc/' + _unit] = dict(source='src/sdk/libgcc/period/integer/libgcc2.c', compiler='2.96-1', assembler='2.96',
                                             flags='-O2 -G0 -g1 ' + _defines, libgcc_layout='integer')
 
 GAS_VERSION = '2.9-dtls13010'
@@ -107,6 +103,11 @@ def source_path(unit):
                  if p.suffix.lower() in ('.c', '.cpp', '.s', '.dsm')), None)
 
 
+def language_flags(language):
+    """Translated headers come first; the languages other than English have their own programs."""
+    return f'-DLANGUAGE=LANGUAGE_{language.upper()} -Iinclude/{language} {BASE_FLAGS}' if language else BASE_FLAGS
+
+
 def prefix_output(prefix):
     return f'build/{Path(prefix).stem}.mch'
 
@@ -122,16 +123,27 @@ def unit_defines(settings):
     return [flag for flag in shlex.split(settings.get('flags', '')) if flag.startswith('-D')]
 
 
-def configure(clean, linker_profile=None):
+def read_layout(language):
     layout = tomllib.loads(Path('config/layout.toml').read_text())
+    if language != 'english':
+        changes = tomllib.loads(Path('config', language, 'layout.toml').read_text())
+        layout['game'].update(changes['game'])
+        layout['fonts'].update(changes['fonts'])
+    return layout
+
+
+def configure(clean, linker_profile=None, language='english'):
+    layout = read_layout(language)
     game = layout['game']
+    subdirectory = '' if language == 'english' else language
+    config, iso = Path('config', subdirectory), Path('iso', subdirectory)
     if linker_profile is None:
         linker_profile = 'january' if Path(JANUARY_LINKER).is_file() else 'december'
     linker = {'january': JANUARY_LINKER, 'december': LINKER}[linker_profile]
     if not Path(linker).is_file():
         raise SystemExit(f'Missing {linker}. Run `python tools/setup.py` first.')
     print(f'Using {linker_profile} MWLD: {linker}')
-    subprocess.run(['sha1sum', '-c', 'config/iso.sha1'], check=True)
+    subprocess.run(['sha1sum', '-c', str(config / 'iso.sha1')], check=True)
     if clean:
         for name in ('build', 'assets'):
             path = Path(name).resolve()
@@ -140,7 +152,8 @@ def configure(clean, linker_profile=None):
                 shutil.rmtree(path)
     Path('build').mkdir(exist_ok=True)
     main_basename = game['main']
-    retail = read_elf(Path('iso', main_basename).read_bytes())
+    retail = read_elf((iso / main_basename).read_bytes())
+    symbol_list = game.get('symbols')
     rom_data = retail.get_segment(0).data()
     vubins = {}
     for symbol, font in layout['fonts'].items():
@@ -162,6 +175,7 @@ def configure(clean, linker_profile=None):
         python = python.relative_to(Path.cwd())
     align_text = layout.get('align', {}).get('text', {})
     orders = layout.get('order', {})
+    base_flags = language_flags(game.get('language'))
 
     manifest_objects, commands = [], []
     with open('build.ninja', 'w') as file:
@@ -173,9 +187,9 @@ def configure(clean, linker_profile=None):
         ninja.rule('ee_as', '${cross}as $asflags -o $out $in', description='AS $in')
         ninja.rule('mw_as', f'$python -m tools.buildtools.mw_as {WIBO} {MW_ASSEMBLER} $in $out', description='MW AS $in')
         ninja.rule('dvp_as', f'{DVP_ASSEMBLER} -o $out $in', description='DVP AS $in')
-        ninja.rule('mwcc', f'$python -m tools.buildtools.mwcc {WIBO} $compiler $in $out {BASE_FLAGS} $flags && $python -m tools.buildtools.elf_patcher $patch $out',
+        ninja.rule('mwcc', f'$python -m tools.buildtools.mwcc {WIBO} $compiler $in $out {base_flags} $flags && $python -m tools.buildtools.elf_patcher $patch $out',
                    description='MWCC $in', depfile='$out.d', deps='gcc')
-        ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc --precompile {WIBO} $compiler $in $out {BASE_FLAGS} $flags -lang c++',
+        ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc --precompile {WIBO} $compiler $in $out {base_flags} $flags -lang c++',
                    description='MWCC PCH $in', depfile='$out.d', deps='gcc')
         ninja.rule('ee_gcc', '$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
                              '--assembler-cpu $gcc_as_cpu $source_dir $libgcc_layout --source $in --output $out -- $flags && $python -m tools.buildtools.elf_patcher $patch $out',
@@ -189,10 +203,23 @@ def configure(clean, linker_profile=None):
             ninja.build(prefix_output(prefix), 'mwcc_pch', prefix, implicit=[WIBO, prefix_compiler, 'tools/buildtools/mwcc.py'],
                         variables={'compiler': prefix_compiler, 'flags': MWCC_DEFAULT['flags'] + ' -pragma "cats off"'})
 
+        split_units = {piece.unit for piece in read_split(game['split'])} if 'split' in game else set()
+        built = set(layout.get('source', {}).get('units', ())) if split_units else None
+        if split_units:
+            ninja.rule('split', f'$python -m tools.buildtools.split --split $in {f"--symbols {symbol_list} " if symbol_list else ""}--stamp $out {iso} {main_basename}', description='SPLIT $in', restat=True)
+            ninja.build('build/split.ok', 'split', game['split'],
+                        implicit=['tools/buildtools/split.py', *([symbol_list] if symbol_list else []), *(str(iso / info["basename"]) for info in targets_meta.values())],
+                        implicit_outputs=[f'build/split/{unit}.o' for unit in sorted(split_units)])
+
         base_deps = [CROSS + 'objcopy', 'tools/buildtools/mwcc.py', 'tools/setup.py', PATCHER]
         for target, units in layout['targets'].items():
             for unit in units:
-                if unit in vubins:
+                retail_unit = built is not None and unit not in vubins and unit not in built
+                if retail_unit:
+                    if unit not in split_units:
+                        raise ValueError(f'{unit}: neither split nor built from source')
+                    obj = f'build/split/{unit}.o'
+                elif unit in vubins:
                     asm_path, bin_path = vubins[unit]
                     obj = f'build/{unit}.s.o'
                     ninja.build(obj, 'ee_as', str(asm_path), implicit=[CROSS + 'as', str(bin_path)])
@@ -214,7 +241,7 @@ def configure(clean, linker_profile=None):
                             commands.append({'directory': str(Path.cwd()), 'file': str(src),
                                              'arguments': ['clang' if is_c else 'clang++', '-m32', '-std=gnu89' if is_c else '-std=c++98',
                                                            '-Iinclude', '-Isrc', *unit_defines(gcc), '-fsyntax-only', str(src)]})
-                        patch_args = []
+                        patch_args = ['--align-all-rodata']
                         deps = list(base_deps)
                         if unit in orders:
                             patch_args.append('--order ' + shlex.quote(' '.join(orders[unit])))
@@ -247,7 +274,7 @@ def configure(clean, linker_profile=None):
                             ninja.build(obj, 'mwcc', str(src), implicit=deps,
                                         variables={'flags': flags, 'compiler': compiler,
                                                    'patch': ' '.join(patch_args)})
-                manifest_objects.append(dict(unit=unit, path=obj, name=flat_name(obj), target=target))
+                manifest_objects.append(dict(unit=unit, path=obj, name=flat_name(obj), target=target, retail=retail_unit))
 
         if len({o['name'] for o in manifest_objects}) != len(manifest_objects):
             raise ValueError('link objects have colliding staged filenames')
@@ -261,6 +288,8 @@ def configure(clean, linker_profile=None):
             gp_mode=game['gp_mode'],
             linker=linker,
         )
+        if symbol_list:
+            manifest['keep'] = names_by_unit(read_split(game['split']), Program(iso, main_basename, symbol_list))
         write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
         rom_outputs = [f'build/{info["basename"]}.rom' for info in targets_meta.values()]
         map_outputs = [f'build/{info["basename"]}.map' for info in targets_meta.values()]
@@ -268,8 +297,8 @@ def configure(clean, linker_profile=None):
         ninja.build(f'build/{main_basename}.elf', 'mwld', 'build/link.json',
                     implicit=[o['path'] for o in manifest_objects] + link_tools,
                     implicit_outputs=['build/link.lcf', f'build/{main_basename}.xMAP', *rom_outputs, *map_outputs])
-        ninja.build('build/iso.ok', 'sha1sum', 'config/iso.sha1', implicit=[f'iso/{info["basename"]}' for info in targets_meta.values()])
-        ninja.build('build/rom.ok', 'sha1sum', 'config/rom.sha1', implicit=rom_outputs)
+        ninja.build('build/iso.ok', 'sha1sum', str(config / 'iso.sha1'), implicit=[str(iso / info["basename"]) for info in targets_meta.values()])
+        ninja.build('build/rom.ok', 'sha1sum', str(config / 'rom.sha1'), implicit=rom_outputs)
         ninja.default(['build/iso.ok', 'build/rom.ok'])
     write_file('compile_commands.json', json.dumps(commands, indent=2) + '\n')
     print(f'Configured {len(targets_meta)} images ({len(manifest_objects)} objects).')
@@ -280,5 +309,6 @@ if __name__ == '__main__':
     parser.add_argument('--clean', action='store_true', help='remove previous build and extracted assets')
     parser.add_argument('--linker-profile', choices=('january', 'december'),
                         help='select MWLD (default: January 2002 when installed, otherwise December 2000)')
+    parser.add_argument('--language', default='english', choices=LANGUAGES, help='select the programs to build (default: english)')
     args = parser.parse_args()
-    configure(args.clean, args.linker_profile)
+    configure(args.clean, args.linker_profile, args.language)

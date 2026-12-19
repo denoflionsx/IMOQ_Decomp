@@ -306,6 +306,11 @@ inline void* ccSpadAlloc(int size)
     return p;
 }
 
+static inline char* ccSysMenuDash()
+{
+    return "----";
+}
+
 inline ccSysMenuItem::ccSysMenuItem()
 {
     x = 0;
@@ -313,7 +318,7 @@ inline ccSysMenuItem::ccSysMenuItem()
     event = 0;
     status = 0;
     next = 0;
-    name = "----";
+    name = ccSysMenuDash();
 }
 
 inline ccSysMenu::ccSysMenu()
@@ -323,7 +328,7 @@ inline ccSysMenu::ccSysMenu()
     event = 0;
     status = 0;
     next = 0;
-    name = "----";
+    name = ccSysMenuDash();
     root = 0;
     activeItem = 0;
     itemMax = 0;
@@ -336,7 +341,7 @@ inline ccSysSubMenu::ccSysSubMenu()
     event = 0;
     status = 0;
     next = 0;
-    name = "----";
+    name = ccSysMenuDash();
     root = 0;
     activeItem = 0;
     itemMax = 0;
@@ -350,7 +355,7 @@ inline ccSysMenuItemPush::ccSysMenuItemPush()
     event = 0;
     status = 0;
     next = 0;
-    name = "----";
+    name = ccSysMenuDash();
 }
 
 inline ccSysMenuItemOnOff::ccSysMenuItemOnOff()
@@ -360,7 +365,7 @@ inline ccSysMenuItemOnOff::ccSysMenuItemOnOff()
     event = 0;
     status = 0;
     next = 0;
-    name = "----";
+    name = ccSysMenuDash();
     sw = 0;
 }
 
@@ -371,7 +376,7 @@ inline ccSysMenuItemSel::ccSysMenuItemSel()
     event = 0;
     status = 0;
     next = 0;
-    name = "----";
+    name = ccSysMenuDash();
     sw = 0;
     swnum = 0;
     swmes = 0;

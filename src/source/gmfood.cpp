@@ -2,6 +2,7 @@
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
+#include "source/gamectrl.h"
 #include "source/gimmick.h"
 #include "source/player.h"
 #include "source/sndlib.h"
@@ -126,7 +127,7 @@ ccGimFood::ccGimFood(ccEntry* ent)
 
     ccsc = lccsc = ent->ccsc;
 
-    clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
+    clump = lclump = new ccClump((ccClumpChunk*)GetChunk(lccsc, "CMP_trall"));
 
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
@@ -216,7 +217,7 @@ unsigned char ccGimFood::main()
             break;
         case 1:
 
-            if (actNum != 2) {
+            if (actNum != 2 && !compulsionGameOver) {
                 ccSeOn3D(0xA4, pos);
             }
 

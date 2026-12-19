@@ -18,11 +18,6 @@
 #include "source/menuwin.h"
 #include "source/msgtbl.h"
 
-inline int GetGateMark(ccSaveData* sd, int server)
-{
-    return sd->gateListMark[server][1];
-}
-
 STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
     { 0, "MDL_se2_1fl1", 0, 0, 100000.0f },
     { 0, "MDL_se2_1ba1", 0, 0, 100000.0f },
@@ -46,13 +41,12 @@ EVENTAREA03::EVENTAREA03()
 
     cnt = 0;
 
-    flag = GetGateMark(saveData, game->server) & 0x800;
+    flag = saveData->gateListMark[game->GetServer()][1] & 0x800;
 
     ccs = ccStream::GetCCSAdrs("se2_1");
     r = 30;
     g = 30;
     b = 30;
-#pragma stale_hascall(0, 0, 0, 1, 1)
 
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);

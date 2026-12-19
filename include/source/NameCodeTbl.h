@@ -13,5 +13,6 @@ extern NameBlock KanjiBlock[];
 extern NameBlockL KanjiCodeBlock[];
 extern NameBlock KanjiList[];
 extern NameBlock EigoBlock[];
+extern NameBlock LatinBlock[];
 
 #endif

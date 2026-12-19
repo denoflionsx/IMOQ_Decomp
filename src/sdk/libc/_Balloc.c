@@ -632,15 +632,14 @@ double ratio(_Bigint* a, _Bigint* b)
     return da.d / db.d;
 }
 
-_CONST double tens[] = { 0x1.0000000000000p+0,  0x1.4000000000000p+3,  0x1.9000000000000p+6,  0x1.f400000000000p+9,  0x1.3880000000000p+13,
-                         0x1.86a0000000000p+16, 0x1.e848000000000p+19, 0x1.312d000000000p+23, 0x1.7d78400000000p+26, 0x1.dcd6500000000p+29,
-                         0x1.2a05f20000000p+33, 0x1.74876e8000000p+36, 0x1.d1a94a2000000p+39, 0x1.2309ce5400000p+43, 0x1.6bcc41e900000p+46,
-                         0x1.c6bf526340000p+49, 0x1.1c37937e08000p+53, 0x1.6345785d8a000p+56, 0x1.bc16d674ec800p+59, 0x1.158e460913d00p+63,
-                         0x1.5af1d78b58c40p+66, 0x1.b1ae4d6e2ef50p+69, 0x1.0f0cf064dd592p+73, 0x1.52d02c7e14af6p+76, 0x1.a784379d99db4p+79 };
+_CONST double tens[] = {
+    1.0,  1e1,  1e2,  1e3,  1e4,  1e5,  1e6,  1e7,  1e8,  1e9,  1e10, 1e11, 1e12,
+    1e13, 1e14, 1e15, 1e16, 1e17, 1e18, 1e19, 1e20, 1e21, 1e22, 1e23, 1e24,
+};
 
-_CONST double bigtens[] = { 0x1.1c37937e08000p+53, 0x1.3b8b5b5056e17p+106, 0x1.84f03e93ff9f5p+212, 0x1.27748f9301d32p+425, 0x1.54fdd7f73bf3cp+850 };
+_CONST double bigtens[] = { 1e16, 1e32, 1e64, 1e128, 1e256 };
 
-_CONST double tinytens[] = { 0x1.cd2b297d889bcp-54, 0x1.9f623d5a8a733p-107, 0x1.50ffd44f4a73dp-213, 0x1.bba08cf8c979dp-426, 0x1.8062864ac6f43p-851 };
+_CONST double tinytens[] = { 1e-16, 1e-32, 1e-64, 1e-128, 1e-256 };
 
 double _mprec_log10(int dig)
 {

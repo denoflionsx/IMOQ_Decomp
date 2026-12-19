@@ -58,9 +58,10 @@ short spcOpnCnt = 60;
 short spcCheckInBattleOld;
 short spcBattleCondition;
 
-static ccSpcChar* (*ccSpcStart[18])(int, int) = {
-    ccPlayerStart,   ccFellow01Start, ccFellow02Start, ccFellow03Start, ccFellow04Start, ccFellow05Start, ccFellow06Start, ccFellow07Start, ccFellow08Start,
-    ccFellow09Start, ccFellow10Start, ccFellow11Start, ccFellow12Start, ccFellow13Start, ccFellow14Start, ccFellow15Start, ccFellow16Start, ccFellow17Start,
+static ccSpcChar* (*ccSpcStart[21])(int, int) = {
+    ccPlayerStart,   ccFellow01Start, ccFellow02Start, ccFellow03Start, ccFellow04Start, ccFellow05Start, ccFellow06Start,
+    ccFellow07Start, ccFellow08Start, ccFellow09Start, ccFellow10Start, ccFellow11Start, ccFellow12Start, ccFellow13Start,
+    ccFellow14Start, ccFellow15Start, ccFellow16Start, ccFellow17Start, ccFellow18Start, ccFellow19Start, ccFellow20Start,
 };
 
 // Unused
@@ -1094,6 +1095,28 @@ int ccSPC::EntrySpc(int spcID)
     return n;
 }
 
+// inviteSpc's entry and equipment load, formerly inline there.
+#pragma push
+#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining LoadSpc into inviteSpc
+int ccSPC::LoadSpc(int spcID)
+{
+    int listNum;
+    ccSPCRegistry* rp;
+
+    if ((listNum = EntrySpc(spcID)) != -1) {
+        rp = &registry[listNum];
+        rp->body = LoadBodyCcs(spcID);
+        ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
+        ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
+        ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
+        ChangeBoots(listNum, ccGetCharParam(rp->id)->equipment.leg);
+        ChangeWeapon(listNum, ccGetCharParam(rp->id)->equipment.weapon);
+    }
+
+    return listNum;
+}
+#pragma pop
+
 void ccSPC::DelSpc(int listNum)
 {
     ccSPCRegistry* rp = &registry[listNum];
@@ -1121,6 +1144,18 @@ void ccSPC::DelSpc(int listNum)
     rp->weaponNew = 0;
 
     registryNum--;
+}
+
+ccStream* ccSPC::LoadBodyCcs(int spcID)
+{
+    if (spcID < 0) {
+        return 0;
+    }
+
+    spcTempFileList.category = 9;
+    spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
+    ccLoadFLAddOne(&spcTempFileList);
+    return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
 }
 
 void ccSPC::DelBodyCcs(int spcID)
@@ -1354,7 +1389,7 @@ void ccGetStartPositions(int f1, int f2, int f3)
     sp[0].pos[1] = sp[0].yp;
     sp[0].pos[2] = sp[0].zp;
     sp[0].pos[3] = 1.0f;
-    *(u_long128*)sp[0].dirc = 0;
+    ZeroVector(sp[0].dirc);
     sp[0].dirc[2] = sp[0].rot_z;
 
     for (i = 1; i < 5; i++) {
@@ -1365,14 +1400,14 @@ void ccGetStartPositions(int f1, int f2, int f3)
         n = ccPartyManager.CheckMemberID(spcID);
         if (n == -1) {
             ZERO_VECTOR(sp[i].pos);
-            *(u_long128*)sp[i].dirc = 0;
+            ZeroVector(sp[i].dirc);
             continue;
         }
         sp[i].pos[0] = sp[n].xp;
         sp[i].pos[1] = sp[n].yp;
         sp[i].pos[2] = sp[n].zp;
         sp[i].pos[3] = 1.0f;
-        *(u_long128*)sp[i].dirc = 0;
+        ZeroVector(sp[i].dirc);
         sp[i].dirc[2] = sp[n].rot_z;
     }
 }
@@ -1439,12 +1474,10 @@ void ccSPC::DeleteNoPartyMember()
 inline int AIMsgIdOf(ccSpcChar* c)
 {
     int id;
-    ccAI* ai;
 
     id = -1;
-    ai = c->ai;
-    if (ai != 0) {
-        id = ai->sysMsg.id;
+    if (c->ai != 0) {
+        id = c->ai->sysMsg.id;
     }
 
     return id;
@@ -1492,7 +1525,7 @@ void ccSPC::Sleep(int playerOnly)
     }
 
     for (i = 0; i < num; i++) {
-        spcID = registry[i].id;
+        spcID = GetSpcID(i);
         if (spcID != -1) {
             pc = registry[i].charPtr;
             if (pc->partyFlag == 1) {
@@ -1523,7 +1556,7 @@ void ccSPC::Wakeup(int playerOnly)
     // The early continue matters: with Infection's nested test, MWCC's optimizer keeps the
     // dead case labels of ResetArmsEffect's switch and no longer turns num into a movn.
     for (i = 0; i < num; i++) {
-        spcID = registry[i].id;
+        spcID = GetSpcID(i);
         if (spcID == -1) {
             continue;
         }
@@ -1683,31 +1716,6 @@ ccChar* ccSpcGetCharPtr(int n)
     return ccSpcManager.registry[n].charPtr;
 }
 
-inline ccStream* LoadBodyCcs(int spcID)
-{
-    if (spcID < 0) {
-        return 0;
-    }
-
-    spcTempFileList.category = 9;
-    spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
-    ccLoadFLAddOne(&spcTempFileList);
-    return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
-}
-
-inline void LoadSpcEquipment(int spcID, int listNum)
-{
-    ccSPCRegistry* rp;
-
-    rp = &ccSpcManager.registry[listNum];
-    rp->body = LoadBodyCcs(spcID);
-    ccSpcManager.ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
-    ccSpcManager.ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
-    ccSpcManager.ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
-    ccSpcManager.ChangeBoots(listNum, ccGetCharParam(rp->id)->equipment.leg);
-    ccSpcManager.ChangeWeapon(listNum, ccGetCharParam(rp->id)->equipment.weapon);
-}
-
 unsigned short inviteOffsetTbl[5] = { 0x0000, 0x2000, 0xE000, 0x4000, 0xA000 };
 
 ccChar* inviteSpc(int spcID)
@@ -1720,9 +1728,7 @@ ccChar* inviteSpc(int spcID)
     listNum = ccSpcManager.CheckSpc(spcID);
 
     if (listNum == -1) {
-        if ((listNum = ccSpcManager.EntrySpc(spcID)) != -1) {
-            LoadSpcEquipment(spcID, listNum);
-        }
+        listNum = ccSpcManager.LoadSpc(spcID);
 
         if (listNum == -1) {
             return 0;
@@ -1816,7 +1822,7 @@ void ccAddRequestFileListSpc()
         }
     }
 
-    if ((game->area == 1 || (worldman->GetFieldType() == 4 && game->dungeon == 0)) && game->areaPrev == 0) {
+    if ((game->GetArea() == 1 || (worldman->GetFieldType() == 4 && game->dungeon == 0)) && game->areaPrev == 0) {
         info = worldman->GetEventAreaInfo();
 
         if (ccCheckGtHack()) {

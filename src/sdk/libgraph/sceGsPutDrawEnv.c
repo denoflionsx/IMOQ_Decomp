@@ -1,6 +1,6 @@
 #include "eeregs.h"
 #include "libgraph_c.h"
-#include "stdio.h"
+#include "eekernel.h"
 
 int sceGsPutDrawEnv(sceGifTag* env)
 {
@@ -8,7 +8,7 @@ int sceGsPutDrawEnv(sceGifTag* env)
 
     while (*D2_CHCR & 0x100) {
         if (count++ > 0x01000000) {
-            printf("sceGsPutDrawEnv: DMA Ch.2 does not terminate\r\n");
+            scePrintf("sceGsPutDrawEnv: DMA Ch.2 does not terminate\r\n");
             return -1;
         }
     }

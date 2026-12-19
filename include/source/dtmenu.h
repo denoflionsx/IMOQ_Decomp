@@ -107,6 +107,9 @@ typedef char check_size_ccDtMenu[sizeof(ccDtMenu) == 0x234 ? 1 : -1];
 extern ccDtMenu* dtMenu;
 
 void ccThDtMenu(void* data);
+void ccOpenInfoStr(char* str);
+void ccOpenInfoStr(char* str, int grp, int msgnum);
+void ccChangeInfoStr(char* str);
 
 #define INIT_MENU_LIST_ENTRY(list, entry)                                                                                                                                \
     do {                                                                                                                                                                 \

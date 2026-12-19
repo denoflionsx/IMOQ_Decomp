@@ -175,7 +175,7 @@ void kyviaGomora::GomoraInit(int kLv)
     case 1:
         actAnmTbl = kyviaGomoraAnmTbl;
 
-        ccsc = ccStream::GetCCSAdrs("x01");
+        ccsc = ccStream::GetCCSAdrs("x01" LANGUAGE_SUFFIX);
 
         MasterList = AllGomoraList_1[0];
         KyviaLV = kLv;
@@ -183,7 +183,7 @@ void kyviaGomora::GomoraInit(int kLv)
     case 2:
         actAnmTbl = kyviaGomoraAnmTbl;
 
-        ccsc = ccStream::GetCCSAdrs("x02");
+        ccsc = ccStream::GetCCSAdrs("x02" LANGUAGE_SUFFIX);
 
         MasterList = AllGomoraList_2[0];
         KyviaLV = kLv;
@@ -191,7 +191,7 @@ void kyviaGomora::GomoraInit(int kLv)
     case 3:
         actAnmTbl = kyviaGomoraAnmTbl;
 
-        ccsc = ccStream::GetCCSAdrs("x03");
+        ccsc = ccStream::GetCCSAdrs("x03" LANGUAGE_SUFFIX);
 
         MasterList = AllGomoraList_3[0];
         KyviaLV = kLv;
@@ -199,7 +199,7 @@ void kyviaGomora::GomoraInit(int kLv)
     case 4:
         actAnmTbl = kyviaGomoraAnmTbl;
 
-        ccsc = ccStream::GetCCSAdrs("x04");
+        ccsc = ccStream::GetCCSAdrs("x04" LANGUAGE_SUFFIX);
 
         MasterList = AllGomoraList_4[0];
         KyviaLV = kLv;
@@ -458,7 +458,7 @@ void kyviaGomora::Affect()
         switch (affectType) {
         case 1:
         case 3:
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
@@ -523,7 +523,6 @@ void kyviaGomora::Affect()
 static inline void ChangeActionAndSlow(ccBoss* boss, int action, int forbid, int anm)
 {
     boss->ChangeAction(action, forbid, anm);
-#pragma stale_hascall(0, 1)
     boss->SpdDown(0.0f, 5.0f);
 }
 
@@ -550,7 +549,6 @@ void kyviaGomora::Action()
             ChangeAction(0, 0, 4);
         }
 
-#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 2:
@@ -844,7 +842,7 @@ void kyviaGomora::Move()
     ccTransPosW2P(posP, pos);
 
     if (moveSpd != 0.0f) {
-        spd = moveSpd;
+        spd = 1.2f * moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }
@@ -1128,6 +1126,8 @@ void kyviaGomora::CheckCountAtkTime()
     AuraPos[2] += 230.0f;
     if (LifeFlg) {
         switch (actNum) {
+        default:
+            return;
         case 0:
         case 1:
             TimeAuraCount();

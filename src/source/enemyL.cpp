@@ -637,8 +637,6 @@ void ccEnemyL::action()
 
 void ccEnemyL::moveEL()
 {
-#pragma stale_hascall(0, 0, 0, 1, 1)
-
     switch (actNum) {
     case 0:
         if (targetFlag) {
@@ -653,8 +651,6 @@ void ccEnemyL::moveEL()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-
-#pragma stale_hascall(0, 1, 1, 1)
 
         actFollow(targetDirc, 0.02f, 0.5f * maxSpd, 0.03f, 1.0f);
 
@@ -672,7 +668,6 @@ void ccEnemyL::moveEL()
 
         break;
     case 4:
-#pragma stale_hascall(0, 0, 0, 1)
 
         actFollow(baseDirc, 0.03f, 0.6f * maxSpd, 0.3f, 1.0f);
         break;
@@ -688,12 +683,10 @@ void ccEnemyL::moveEL()
     case 6:
 
         if (targetFlag) {
-#pragma stale_hascall(1, 0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
         break;
     case 7:
-#pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
@@ -705,8 +698,6 @@ void ccEnemyL::moveEL()
 
 void ccEnemyL::moveEL2()
 {
-#pragma stale_hascall(0, 0, 0, 1, 1)
-
     switch (actNum) {
     case 0:
         if (targetFlag) {
@@ -718,7 +709,6 @@ void ccEnemyL::moveEL2()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-#pragma stale_hascall(0, 0, 1, 1, 1, 0, 0, 1)
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
@@ -734,12 +724,9 @@ void ccEnemyL::moveEL2()
         break;
     case 4:
 
-#pragma stale_hascall(0, 0, 1, 1)
-
         actFollow(baseDirc, 0.01f, 0.5f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
-#pragma stale_hascall(0, 0, 1, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -755,7 +742,6 @@ void ccEnemyL::moveEL2()
             break;
         case 5:
         default:
-#pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
             break;
         }
@@ -820,11 +806,9 @@ void ccEnemyL::exclELD()
     if (dispSW) {
         if (actNum == 6 && atkNum == 4) {
             if (actCnt < 190) {
-#pragma stale_hascall(0, 1)
                 ccSetDist(&yoffs, 300.0f, 0.04f);
             }
             else {
-#pragma stale_hascall(0, 1)
                 ccSetDist(&yoffs, 0.0f, 0.1f);
             }
         }
@@ -941,9 +925,9 @@ inline void SetModelBlendType(ccModel* model, int type)
     }
 }
 
-inline int IsBlinkOn(int cnt, int blink)
+inline bool IsBlinkOn(unsigned short cnt, unsigned short blink)
 {
-    return cnt % blink < blink / 2;
+    return cnt % blink < (int)((unsigned int)blink >> 1);
 }
 
 void ccEnemyL::animColor()
@@ -1215,7 +1199,6 @@ void ccEnemyL::setLight()
         sceVu0ApplyMatrix(lvec, lmat, lvec);
 
         sceVu0CopyVector(lpos, bobj0->lwMatrix[3]);
-#pragma stale_hascall(0, 0, 1)
 
         lpos[0] += ccRandF(30.0f, 10.0f);
         lpos[1] += ccRandF(30.0f, 10.0f);
@@ -1333,8 +1316,9 @@ void ccEnemyL::setExtendSkill()
 
 inline void* DupMem(void* src, int n, int es)
 {
+    void* p;
     int size = n * es;
-    void* p = ccMalloc(size);
+    p = ccMalloc(size);
 
     if (p) {
         memcpy(p, src, size);
@@ -1428,7 +1412,6 @@ void ccEnemyL::initELG()
 
     maxSP = 999;
 }
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
 
 void ccEnemyL::moveELG()
 {
@@ -1443,7 +1426,6 @@ void ccEnemyL::moveELG()
         break;
     case 2:
         if (!(actCnt & 0xF)) {
-#pragma stale_hascall(0, 0, 1, 0, 1)
             ccSetRadDisperse(&targetDirc, 0.7853982f);
         }
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
@@ -1454,7 +1436,6 @@ void ccEnemyL::moveELG()
         }
         break;
     case 1:
-#pragma stale_hascall(0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
         actEscape(1, 0.3f);
         break;
     case 4:

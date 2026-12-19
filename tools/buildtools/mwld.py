@@ -61,7 +61,14 @@ def compute_dead_sections(manifest):
             if sec.name in ALLOC_SECS and sec['sh_size'] > 0:
                 raw_sections[(oname, idx)] = (sec.name, target, sec_rels[idx])
 
+    retail = {obj['name'] for obj in objects if obj.get('retail')}
+
     def resolve(target, name, prefer_local=False):
+        # A split object already holds the copies of inline functions that the retail linker kept.
+        for scope in (target, 'main'):
+            for node in global_defs.get((scope, name), ()):
+                if node[0] in retail:
+                    return node
         order = (target, 'main', 'ANY_OVL') if prefer_local else ('main', target, 'ANY_OVL')
         for scope in order:
             cands = global_defs.get((scope, name))
@@ -69,13 +76,19 @@ def compute_dead_sections(manifest):
                 return cands[0]
         return None
 
-    roots = set()
+    roots = {node for node in raw_sections if node[0] in retail}
     ep = resolve('main', 'ENTRYPOINT')
     if ep:
         roots.add(ep)
     for node, (sname, _, _) in raw_sections.items():
         if sname in ('.ctor', '.vutext', '.vudata', '.vubss'):
             roots.add(node)
+
+    # Pieces of a stripped program carry no relocations, so the names known to be in each unit count as used.
+    keep = {unit: set(names) for unit, names in manifest.get('keep', {}).items()}
+    units = {obj['name']: keep[obj['unit']] for obj in objects if obj['unit'] in keep and not obj.get('retail')}
+    for (_, name), nodes in global_defs.items():
+        roots.update(node for node in nodes if name in units.get(node[0], ()))
 
     visited = set(roots)
     queue = deque(roots)
@@ -172,8 +185,10 @@ def stage(manifest, directory, scoped_overlays=False):
         exports, undefined = tables[obj['name']]
         unresolved.update(undefined - defined)
         if not scoped_overlays and obj['target'] != 'main':
+            # An overlay with its own copy of an inline function uses that one, even if main has another.
+            own = shared | (visible['main'] & visible[obj['target']])
             rename_symbols(directory / obj['name'],
-                           {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in (exports | undefined) & shared})
+                           {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in (exports | undefined) & own})
     fixed = {name: value for name, value in manifest.get('symbols', {}).items() if name in unresolved}
     return fixed, sections_by_obj
 
@@ -271,7 +286,7 @@ def generate_lcf(manifest, sections_by_obj):
             for o in objects:
                 if '.sbss' in sections_by_obj[o['name']]:
                     place(o, '.sbss')
-            body.append('__bss_start = .;')
+            body += ['. = ALIGN(0x80);', '__bss_start = .;']
             for o in owned:
                 if '.bss' in sections_by_obj[o['name']]:
                     place(o, '.bss')
