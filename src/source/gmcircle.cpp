@@ -577,12 +577,13 @@ inline void CountDungeonComplete(ccSaveData* sd)
     }
 }
 
-inline void ccMagicCircle::DrawCircle()
+void ccMagicCircle::DrawCircle()
 {
     float rate;
     int i;
     ccMcPart* pa;
 
+    anm->frameSpd = 307;
     anmFlag = anm->AnimateForward();
     if (dispSW) {
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;

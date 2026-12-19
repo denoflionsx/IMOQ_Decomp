@@ -1,6 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\font.cpp"
 #include "string.h"
 #include "source/ccSaveData.h"
+#include "source/message.h"
 #include "system/fade.h"
 #include "system/font.h"
 #include "system/sprite.h"
@@ -15,9 +16,16 @@ ccFont* font;
 ccFont* fontDef;
 ccFont* fontSys;
 ccSprite* fontTex;
+// Button icons in a message: while the flag is set, the glyphs "%5" to "%8" and "%F" to "%I" also report their place
+slong buttonIconFlag;
 void* edFontData;
 void* edFontAlphaData;
 static char fontTempStr[128];
+
+slong buttonIconKt; // extra width of type 3 text
+static int buttonIconType = -1;
+static int buttonIconX = 60;
+static int buttonIconY = 380;
 
 inline void FlipDown(int* f)
 {
@@ -264,27 +272,35 @@ static unsigned short ccGetExtendedCode(unsigned short code)
         code = 0x2530;
         break;
     case 0x83A9:
+    case 0x3FA9:
         code = 0x2531;
         break;
     case 0x83B0:
+    case 0x3FB0:
         code = 0x2532;
         break;
     case 0x83B6:
+    case 0x3FB6:
         code = 0x2533;
         break;
     case 0x83A6:
+    case 0x3FA6:
         code = 0x2534;
         break;
     case 0x819B:
+    case 0x3FB9:
         code = 0x2535;
         break;
     case 0x81A2:
+    case 0x3FA2:
         code = 0x2536;
         break;
     case 0x81A0:
+    case 0x3FA0:
         code = 0x2537;
         break;
     case 0x817E:
+    case 0x3FE7:
         code = 0x2538;
         break;
     case 0x8165:
@@ -294,16 +310,55 @@ static unsigned short ccGetExtendedCode(unsigned short code)
     return code;
 }
 
-static short englishFontOfsL[128] = {
-    3, 6, 2, 1, 1, 1, 0, 5, 4, 4, 0, 0, 5, 0, 5, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 7, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 5, 0, 4, 4, 0, 0, 1, 0, 1, 1, 0, 2, 1, 1, 7, 1, 1, 6, 1, 1, 0, 0, 1, 2, 1, 2, 1,
-    0, 0, 1, 2, 3, 5, 7, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+// Is it the two-byte code of a pad button symbol?
+inline int ccIsExtendedCode(unsigned short code)
+{
+    int ret = 0;
+    switch (code) {
+    case 0x83A2:
+    case 0x83A9:
+    case 0x83B0:
+    case 0x83B6:
+    case 0x83A6:
+    case 0x819B:
+    case 0x81A2:
+    case 0x81A0:
+    case 0x817E:
+    case 0x8165:
+    case 0x3FA9:
+    case 0x3FB0:
+    case 0x3FB6:
+    case 0x3FA6:
+    case 0x3FB9:
+    case 0x3FA2:
+    case 0x3FA0:
+    case 0x3FE7:
+        ret = 1;
+        break;
+    }
+    return ret;
+}
+
+static short englishFontOfsL[256] = {
+    3, 6, 5, 1, 1, 0, 0, 6, 4, 4, 1, 0, 5, 0, 5, 1, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 5, 1, 5, 4, 1,
+    0, 1, 1, 1, 1, 2, 3, 0, 1, 7, 4, 1, 5, 0, 1, 1, 1, 1, 4, 2, 2, 1, 1, 0, 1, 1, 1, 5, 7, 5, 1, 1,
+    0, 1, 5, 0, 4, 0, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 0, 5, 5, 4, 4, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0,
+    6, 2, 0, 1, 0, 6, 2, 0, 0, 1, 0, 1, 0, 0, 3, 0, 1, 0, 2, 2, 1, 1, 1, 0, 0, 3, 2, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1,
+    1, 1, 1, 1, 1, 1, 0, 2, 1, 1, 1, 1, 5, 5, 5, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-static short englishFontOfsS[128] = {
-    1, 3, 3, 0, 1, 0, 0, 3, 3, 3, 0, 1, 3, 0, 3, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0,
-    0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 5, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0,
-    0, 0, 0, 1, 2, 1, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+static short englishFontOfsS[256] = {
+    1, 3, 3, 0, 0, 0, 0, 3, 3, 3, 1, 1, 3, 1, 3, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 3, 4, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 1, 3, 1, 1,
+    1, 0, 0, 2, 0, 0, 2, 0, 0, 4, 2, 0, 4, 0, 0, 0, 1, 0, 2, 0, 1, 1, 0, 0, 0, 0, 1, 2, 5, 2, 0, 0,
+    0, 2, 2, 0, 1, 0, 0, 0, 0, 0, 0, 3, 0, 2, 0, 0, 0, 2, 2, 1, 1, 0, 1, 0, 0, 0, 0, 3, 0, 0, 0, 0,
+    4, 0, 0, 0, 0, 5, 0, 1, 0, 1, 1, 1, 1, 0, 2, 0, 1, 1, 1, 1, 2, 0, 0, 0, 2, 1, 1, 1, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
 extern char ef12x20[];
@@ -334,6 +389,10 @@ void ccKanji::Extract(char* str)
     };
     S* s;
     unsigned char* img;
+    slong width;
+    char* top;
+    slong icon;
+    char* end;
     texAdrsIndex++;
     texAdrsIndex &= 1;
     biT->SetDataAdrs(texAdrs[texAdrsIndex]);
@@ -350,6 +409,9 @@ void ccKanji::Extract(char* str)
     s->aflp = 0;
 
     clm = 0;
+    width = 0;
+    top = str;
+    icon = 0;
 
     if (kt == 0 || kt == 1) {
         s->clm = s->tw / 8;
@@ -360,8 +422,15 @@ void ccKanji::Extract(char* str)
         s->line = s->th / 20;
     }
     s->tw /= 2;
+    end = str + strlen(str);
     for (;;) {
         if (*str == 0) {
+            break;
+        }
+        if (str[0] == '\\' && str[1] == '0') {
+            break;
+        }
+        if (!(str <= end)) {
             break;
         }
         s->hi = str[0] & 0xFF;
@@ -379,10 +448,21 @@ void ccKanji::Extract(char* str)
         if (s->hi == '%') {
             str += 2;
             if (s->lo >= '0' && s->lo <= '9') {
-                s->code = s->lo + 0x2F;
+                if (buttonIconFlag == 0) {
+                    if (s->lo == '6') {
+                        s->lo = '5';
+                    }
+                    else if (s->lo == '5') {
+                        s->lo = '6';
+                    }
+                }
+                s->code = s->lo + 0xB0;
+            }
+            else if (s->lo == 'E') {
+                s->code = 0x8D;
             }
             else if (s->lo >= 'A' && s->lo <= 'Z') {
-                s->code = s->lo + 0x28;
+                s->code = s->lo + 0xA9;
             }
             else if (s->lo == '%') {
                 s->code = 5;
@@ -394,8 +474,25 @@ void ccKanji::Extract(char* str)
                 continue;
             }
         }
-        else if (s->hi >= 0x20 && s->hi < 0x80) {
-            s->code = s->hi - 0x20;
+        else if (s->hi >= 0x20 && s->hi < 0x100) {
+            if (s->hi >= 0xA1 && s->hi < 0xB0) {
+                s->code = s->hi - 0x21;
+            }
+            else if (kt == 0 || kt == 1) {
+                // The small font has these two the other way round
+                if (s->hi == 0xC8) {
+                    s->code = 0xA9;
+                }
+                else if (s->hi == 0xC9) {
+                    s->code = 0xA8;
+                }
+                else {
+                    s->code = s->hi - 0x20;
+                }
+            }
+            else {
+                s->code = s->hi - 0x20;
+            }
             str++;
         }
         else {
@@ -406,6 +503,9 @@ void ccKanji::Extract(char* str)
             img = (unsigned char*)ef8x16;
 
             s->im = img + ((s->code >> 4) << 10) + ((s->code & 0xF) << 2);
+            if (s->code == 0xF3) {
+                s->im = img;
+            }
 
             s->afi = englishFontOfsS[s->code];
 
@@ -453,9 +553,64 @@ void ccKanji::Extract(char* str)
         else {
             img = (unsigned char*)ef12x20;
 
-            s->im = img + (s->code >> 4) * 0x780 + (s->code & 0xF) * 6;
+            bool button = false;
+            bool shoulder = false;
+            if (buttonIconFlag == 1) {
+                button = s->code >= 0xE5 && s->code < 0xE9;
+                shoulder = s->code >= 0xEF && s->code < 0xF3;
+            }
+
+            if (button || shoulder) {
+                slong x;
+                slong y;
+
+                if (s->code == 0xE5) {
+                    buttonIconType = 0;
+                }
+                if (s->code == 0xE6) {
+                    buttonIconType = 1;
+                }
+                if (s->code == 0xE7) {
+                    buttonIconType = 2;
+                }
+                if (s->code == 0xE8) {
+                    buttonIconType = 3;
+                }
+                if (s->code == 0xEF) {
+                    buttonIconType = 4;
+                }
+                if (s->code == 0xF0) {
+                    buttonIconType = 5;
+                }
+                if (s->code == 0xF1) {
+                    buttonIconType = 6;
+                }
+                if (s->code == 0xF2) {
+                    buttonIconType = 7;
+                }
+
+                s->im = img;
+                if (button) {
+                    x = width + 4;
+                    y = 11;
+                }
+                else {
+                    x = width + 16;
+                    y = 11;
+                }
+                buttonIconX = dx;
+                buttonIconX += (int)x;
+                buttonIconY = dy;
+                buttonIconY += (int)y;
+                ccSetButtonIcon(buttonIconType, buttonIconX, buttonIconY, top, icon);
+                icon++;
+            }
+            else {
+                s->im = img + (s->code >> 4) * 0x780 + (s->code & 0xF) * 6;
+            }
 
             s->afi = englishFontOfsL[s->code];
+            width += 12 - s->afi;
 
             if (kt == 2) {
                 s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 6 - s->aflp / 2) + s->tw * 8 + s->tw * ((s->line - s->l) * 20) - s->tw;
@@ -582,9 +737,20 @@ void ccKanji::Disp(char* str, int c, float, float)
     int ix;
     int ixn;
     if (c) {
+        int len;
         ix = 0;
         ixn = 0;
+        len = strlen(str);
         while (str[ix]) {
+            if (!(ix <= len)) {
+                break;
+            }
+            if (str[ix] == '\\' && str[ix + 1] == '0') {
+                break;
+            }
+            if (ixn + 2 > 82) {
+                break;
+            }
             if (str[ix] == '#' && str[ix + 1] == '0') {
                 char* name;
                 name = PlName();
@@ -609,15 +775,16 @@ void ccKanji::Disp(char* str, int c, float, float)
                 ix += 2;
                 ixn += 2;
             }
-            else if (str[ix] >= 0x20 && str[ix] < 0x80) {
+            else if ((unsigned char)str[ix] >= 0x20 && !ccIsExtendedCode(((unsigned char)str[ix] << 8) | (unsigned char)str[ix + 1])) {
                 strn[ixn] = str[ix];
                 ix++;
                 ixn++;
             }
             else {
                 unsigned int code;
+                int ext = ccIsExtendedCode(((unsigned char)str[ix] << 8) | (unsigned char)str[ix + 1]);
                 code = ccGetExtendedCode(((unsigned char)str[ix] << 8) | (unsigned char)str[ix + 1]);
-                if ((unsigned char)(code >> 8) == '%') {
+                if ((unsigned char)(code >> 8) == '%' && ext == 1) {
                     strn[ixn] = code >> 8;
                     strn[ixn + 1] = code;
                     ix += 2;
@@ -671,6 +838,8 @@ void ccKanji::Disp(char* str, int c, float, float)
         col[0] = color[0][0];
         col[1] = color[0][1];
         ch = 0;
+        char* top = str;
+        slong icon = 0;
         for (;;) {
             if (*str == 0 || cn >= c) {
                 f |= 2;
@@ -687,21 +856,32 @@ void ccKanji::Disp(char* str, int c, float, float)
             }
             else if (*str == '%') {
                 if (str[1] >= '0' && str[1] <= '9') {
+                    char num = str[1];
+                    slong code = str[1] - '0' + 0xE0;
+                    if (buttonIconFlag == 1 && code >= 0xE5 && code < 0xE9) {
+                        ccDispButtonIcon(top, icon);
+                        icon++;
+                    }
                     afi += u;
                     if (kt == 2) {
-                        afi -= englishFontOfsL[str[1] - '0' + 0x5F];
+                        afi -= englishFontOfsL[num - '0' + 0xE0];
                     }
                     else if (kt == 0) {
-                        afi -= englishFontOfsS[str[1] - '0' + 0x5F];
+                        afi -= englishFontOfsS[num - '0' + 0xE0];
                     }
                 }
                 else if (str[1] >= 'A' && str[1] <= 'Z') {
+                    slong code = str[1] - 'A' + 0xEA;
+                    if (buttonIconFlag == 1 && code >= 0xEF && code < 0xF3) {
+                        ccDispButtonIcon(top, icon);
+                        icon++;
+                    }
                     afi += u;
                     if (kt == 2) {
-                        afi -= englishFontOfsL[str[1] - 'A' + 0x69];
+                        afi -= englishFontOfsL[str[1] - 'A' + 0xEA];
                     }
                     else if (kt == 0) {
-                        afi -= englishFontOfsS[str[1] - 'A' + 0x69];
+                        afi -= englishFontOfsS[str[1] - 'A' + 0xEA];
                     }
                 }
                 else if (str[1] == '%') {
@@ -733,18 +913,22 @@ void ccKanji::Disp(char* str, int c, float, float)
                     f |= 1;
                 }
             }
-            else if (*str >= 0x20 && *str < 0x80) {
+            else if ((unsigned char)*str >= 0x20) {
                 cn++;
                 cm++;
                 if (cs + cm >= x) {
                     f |= 1;
                 }
                 afi += u;
+                slong code = (unsigned char)*str - 0x20;
+                if ((unsigned char)*str >= 0xA1 && (unsigned char)*str < 0xB0) {
+                    code--;
+                }
                 if (kt == 2) {
-                    afi -= englishFontOfsL[*str - 0x20];
+                    afi -= englishFontOfsL[(int)code];
                 }
                 else if (kt == 0) {
-                    afi -= englishFontOfsS[*str - 0x20];
+                    afi -= englishFontOfsS[(int)code];
                 }
                 str++;
             }
@@ -773,8 +957,15 @@ void ccKanji::Disp(char* str, int c, float, float)
                     afi = 0;
                 }
                 else if (kt == 0) {
-                    SetDrawSize(afi - 1, v);
-                    SetTexelSize(afi, v);
+                    SetDrawSize(afi, v);
+                    SetTexelSize(afi + 1, v);
+                    SetTexPos(aflp, v * ((cn - 1) / x), 1);
+                    aflp += afi;
+                    afi = 0;
+                }
+                else if (kt == 3) {
+                    SetDrawSize(afi, v);
+                    SetTexelSize(afi + 1 + buttonIconKt, v);
                     SetTexPos(aflp, v * ((cn - 1) / x), 1);
                     aflp += afi;
                     afi = 0;
@@ -788,7 +979,7 @@ void ccKanji::Disp(char* str, int c, float, float)
 
                 MakePacket(0, 1);
                 if (kt == 0) {
-                    SetPos(dx + 1.0f, dy);
+                    SetPos(-1.0f + (1.0f + dx), dy);
                 }
 
                 f &= ~1;
@@ -869,6 +1060,7 @@ ccKanji* ccInitKanji(int m, int t)
     }
     k = new ccKanji(ln, m);
     k->kt = t;
+    buttonIconKt = 0;
     return k;
 }
 
@@ -914,6 +1106,12 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
             s2++;
             i++;
         }
+        else if (s1[0] == '\\' && s1[1] == '0') {
+            *s2 = ' ';
+            s2++;
+            s1 += 2;
+            i++;
+        }
         else if (s1[0] == '#') {
             s2[0] = s1[0];
             s2[1] = s1[1];
@@ -927,7 +1125,7 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
             s1 += 2;
             i++;
         }
-        else if (s1[0] >= 0x20 && s1[0] < 0x80) {
+        else if ((unsigned char)s1[0] >= 0x20 && !ccIsExtendedCode(((unsigned char)s1[0] << 8) | (unsigned char)s1[1])) {
             *s2 = *s1;
             s2++;
             s1++;
@@ -936,7 +1134,8 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
         else {
             unsigned int code;
             code = ccGetExtendedCode(((unsigned char)s1[0] << 8) | (unsigned char)s1[1]);
-            if ((unsigned char)(code >> 8) == 0x25) {
+            int ext = ccIsExtendedCode(((unsigned char)s1[0] << 8) | (unsigned char)s1[1]);
+            if ((unsigned char)(code >> 8) == 0x25 && ext == 1) {
                 s2[0] = code >> 8;
                 s2[1] = code;
                 s2 += 2;
@@ -958,12 +1157,20 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
 int ccKanjiStrlen(char* m)
 {
     int i;
+    char* end;
     i = 0;
+    end = m + strlen(m);
     for (;;) {
         if (*m == 0) {
             break;
         }
-        else if (*m == '#') {
+        if (!(m <= end)) {
+            break;
+        }
+        if (m[0] == '\\' && m[1] == '0') {
+            break;
+        }
+        if (*m == '#') {
             if (m[1] == '0') {
                 char* name = PlName();
                 i += ccKanjiStrlen(name);
@@ -989,7 +1196,7 @@ int ccKanjiStrlen(char* m)
                 i++;
             }
         }
-        else if ((unsigned char)*m >= 0x20 && (unsigned char)*m < 0x80) {
+        else if ((unsigned char)m[0] >= 0x20 && !ccIsExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1])) {
             m++;
             i++;
         }
@@ -1011,12 +1218,20 @@ int ccKanjiStrlen(char* m)
 int ccKanjiStrWidth(char* m, int kt)
 {
     int i;
+    char* end;
     i = 0;
+    end = m + strlen(m);
     for (;;) {
         if (*m == 0) {
             break;
         }
-        else if (*m == '#') {
+        if (!(m <= end)) {
+            break;
+        }
+        if (m[0] == '\\' && m[1] == '0') {
+            break;
+        }
+        if (*m == '#') {
             if (m[1] == '0') {
                 char* name = PlName();
                 i += ccKanjiStrWidth(name, kt);
@@ -1034,10 +1249,10 @@ int ccKanjiStrWidth(char* m, int kt)
             }
             else if (kt == 0) {
                 if (m[1] >= '0' && m[1] <= '9') {
-                    i += 8 - englishFontOfsS[m[1] + 0x2F];
+                    i += 8 - englishFontOfsS[m[1] + 0xB0];
                 }
                 else if (m[1] >= 'A' && m[1] <= 'Z') {
-                    i += 8 - englishFontOfsS[m[1] + 0x28];
+                    i += 8 - englishFontOfsS[m[1] + 0xA9];
                 }
                 else if (m[1] == '%') {
                     i += 8 - englishFontOfsS[m[1] - 0x20];
@@ -1051,10 +1266,10 @@ int ccKanjiStrWidth(char* m, int kt)
             }
             else {
                 if (m[1] >= '0' && m[1] <= '9') {
-                    i += 12 - englishFontOfsL[m[1] + 0x2F];
+                    i += 12 - englishFontOfsL[m[1] + 0xB0];
                 }
                 else if (m[1] >= 'A' && m[1] <= 'Z') {
-                    i += 12 - englishFontOfsL[m[1] + 0x28];
+                    i += 12 - englishFontOfsL[m[1] + 0xA9];
                 }
                 else if (m[1] == '%') {
                     i += 12 - englishFontOfsL[m[1] - 0x20];
@@ -1065,18 +1280,23 @@ int ccKanjiStrWidth(char* m, int kt)
             }
             m += 2;
         }
-        else if ((unsigned char)*m >= 0x20 && (unsigned char)*m < 0x80) {
+        else if ((unsigned char)m[0] >= 0x20 && !ccIsExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1])) {
+            unsigned char* glyph = (unsigned char*)m;
+            int code = *glyph - 0x20;
+            if (*glyph >= 0xA1 && *glyph < 0xB0) {
+                code--;
+            }
             if (kt == 1) {
                 i += 8;
             }
             else if (kt == 0) {
-                i += 8 - englishFontOfsS[*m - 0x20];
+                i += 8 - englishFontOfsS[code];
             }
             else if (kt == 3) {
                 i += 12;
             }
             else {
-                i += 12 - englishFontOfsL[*m - 0x20];
+                i += 12 - englishFontOfsL[code];
             }
             m++;
         }
@@ -1088,10 +1308,10 @@ int ccKanjiStrWidth(char* m, int kt)
                 }
                 else if (kt == 0) {
                     if ((code & 0xFF) >= '0' && (code & 0xFF) <= '9') {
-                        i += 8 - englishFontOfsS[(code & 0xFF) + 0x2F];
+                        i += 8 - englishFontOfsS[(code & 0xFF) + 0xB0];
                     }
                     else if (m[1] >= 'A' && m[1] <= 'Z') {
-                        i += 8 - englishFontOfsS[(unsigned char)code + 0x28];
+                        i += 8 - englishFontOfsS[(unsigned char)code + 0xA9];
                     }
                 }
                 else if (kt == 3) {
@@ -1099,10 +1319,10 @@ int ccKanjiStrWidth(char* m, int kt)
                 }
                 else {
                     if ((code & 0xFF) >= '0' && (code & 0xFF) <= '9') {
-                        i += 12 - englishFontOfsL[(code & 0xFF) + 0x2F];
+                        i += 12 - englishFontOfsL[(code & 0xFF) + 0xB0];
                     }
                     else if (m[1] >= 'A' && m[1] <= 'Z') {
-                        i += 12 - englishFontOfsL[(unsigned char)code + 0x28];
+                        i += 12 - englishFontOfsL[(unsigned char)code + 0xA9];
                     }
                 }
                 m += 2;
@@ -1130,6 +1350,7 @@ int ccKanjiStrWidth(char* m, int kt)
 char* ccKanjiStrSeparate(char* m, int n)
 {
     int i;
+    strlen(m);
 
     for (i = 0; i < n; i++) {
         for (;;) {
@@ -1137,11 +1358,15 @@ char* ccKanjiStrSeparate(char* m, int n)
                 m++;
                 break;
             }
-            else if (*m >= 0x20 && *m < 0x80) {
-                m++;
+            else if (m[0] == '\\' && m[1] == '0') {
+                m += 2;
+                break;
+            }
+            else if (ccIsExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1]) == 1) {
+                m += 2;
             }
             else {
-                m += 2;
+                m++;
             }
         }
     }

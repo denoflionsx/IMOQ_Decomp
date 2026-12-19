@@ -226,6 +226,8 @@ void ccThToppageCtrl::_Normal()
     ccAnm* anm;
     anm = m_anmNeutral;
 
+    m_anmCommand->Draw();
+    m_anmCommand->AnimateForward();
     anm->AnimateForward();
     anm->Draw();
 
@@ -274,6 +276,8 @@ void ccThToppageCtrl::_Normal()
 
 void ccThToppageCtrl::_Exit()
 {
+    m_anmCommand->Draw();
+    m_anmCommand->AnimateForward();
     m_anmNeutral->AnimateForward();
     m_anmNeutral->Draw();
 

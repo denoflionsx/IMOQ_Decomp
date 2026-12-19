@@ -25,13 +25,13 @@
 #include "system/libccs2.h"
 
 // Outbreak loads status durations from 8-byte-aligned read-only objects.
-static const short curseTime[1] __attribute__((aligned(8))) = { 5400 };
-static const short sleepTime[1] __attribute__((aligned(8))) = { 450 };
-static const short confusionTime[1] __attribute__((aligned(8))) = { 300 };
-static const short charmTime[1] __attribute__((aligned(8))) = { 300 };
-static const short poisonTime[1] __attribute__((aligned(8))) = { 5400 };
-static const short paralysisTime[1] __attribute__((aligned(8))) = { 450 };
-static const short speedTime[1] __attribute__((aligned(8))) = { 900 };
+static const short curseTime[1] __attribute__((aligned(8))) = { 5400 / 1.2f };
+static const short sleepTime[1] __attribute__((aligned(8))) = { 450 / 1.2f };
+static const short confusionTime[1] __attribute__((aligned(8))) = { 300 / 1.2f };
+static const short charmTime[1] __attribute__((aligned(8))) = { 300 / 1.2f };
+static const short poisonTime[1] __attribute__((aligned(8))) = { 5400 / 1.2f };
+static const short paralysisTime[1] __attribute__((aligned(8))) = { 450 / 1.2f };
+static const short speedTime[1] __attribute__((aligned(8))) = { 900 / 1.2f };
 
 #include "math.h"
 #include "stdlib.h"
@@ -599,7 +599,7 @@ void ccFellow::Influence()
         cd->confusion = confusionTime[0];
         cd->charm = charmTime[0];
         cd->speed = speedTime[0];
-        cd->speedValue = 0.5f;
+        cd->speedValue = 0.5f * 1.2f;
         cd->curse = curseTime[0];
         if (hp > GetMaxHP() / 2) {
             hp = GetMaxHP() / 2;
@@ -1096,7 +1096,7 @@ void ccFellow::Action()
         anm->frameSpd = 256.0f * (speedRate * condition.speedValue);
     }
     else {
-        anm->frameSpd = 256;
+        anm->frameSpd = 307;
     }
 
     anmFlag = anm->AnimateForward();

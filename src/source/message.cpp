@@ -14,15 +14,17 @@
 
 ccMessage* ccMsg;
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+static ccButtonIcon buttonIcon[4];
+static slong buttonIconNum;
 
 static inline void CopyMessageString(ccMessage* message, int line, const char* source)
 {
-    strcpy(message->msgStr[line], source);
+    int len = strlen(source);
+
+    strncpy(message->msgStr[line], source, 72);
+    if (len > 72) {
+        message->msgStr[line][72] = 0;
+    }
     message->msg.str[line] = message->msgStr[line];
 }
 
@@ -61,6 +63,32 @@ ccMessage::~ccMessage()
     delete window;
 }
 
+void ccSetButtonIcon(int button, int x, int y, void* str, int index)
+{
+    if (buttonIconNum < 4) {
+        ccButtonIcon* icon = &buttonIcon[(int)buttonIconNum];
+
+        icon->button = button;
+        icon->x = x;
+        icon->y = y;
+        icon->str = str;
+        icon->index = index;
+        icon->disp = 0;
+        buttonIconNum++;
+    }
+}
+
+void ccDispButtonIcon(void* str, int index)
+{
+    for (slong i = 0; i < buttonIconNum; i++) {
+        ccButtonIcon* icon = &buttonIcon[(int)i];
+
+        if (icon->str == str && icon->index == index) {
+            icon->disp = 1;
+        }
+    }
+}
+
 void ccMessage::Disp()
 {
     int wf;
@@ -79,6 +107,8 @@ void ccMessage::Disp()
     y = dy;
 
     window->SetDrawLayer(layer);
+    buttonIconFlag = 1;
+    buttonIconNum = 0;
 
     switch (mode) {
     case 8:
@@ -158,6 +188,10 @@ void ccMessage::Disp()
                 window->SetPos(x, y);
                 window->DispSquareName(0x1D, 3);
             }
+            else if (msg.str[1] && msg.str[1][0] == '#' && msg.str[1][1] == 'L') {
+                window->SetPos(-10.0f + x, 8.0f + (16.0f + y));
+                window->DispSquare(0x1F, 3, 0);
+            }
             else {
                 window->SetPos(x, 8.0f + (16.0f + y));
                 window->DispSquare(0x1D, 3, 0);
@@ -209,11 +243,17 @@ void ccMessage::Disp()
                             ofs = 14;
                         }
 
-                        if (!(msg.emode & 0x1000)) {
-                            kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
+                        if (msg.emode & 0x1000) {
+                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
+                        }
+                        else if (msg.str[1] && msg.str[1][0] == '#' && msg.str[1][1] == 'L') {
+                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
+                        }
+                        else if (msg.emode & 0x2000) {
+                            kanji[i]->SetPos(6.0f + x, ofs + (y + i * 21));
                         }
                         else {
-                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
+                            kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
                         }
 
                         if (cursol == 4 && select + 2 == i) {
@@ -282,6 +322,18 @@ void ccMessage::Disp()
         window->InitCursol(0);
     }
 
+    for (slong n = 0; n < buttonIconNum; n++) {
+        ccButtonIcon* icon = &buttonIcon[(int)n];
+
+        if (icon->disp) {
+            window->SetAlpha(kanjiAlpha);
+            window->SetDrawPos(icon->x, icon->y);
+            window->DispButton(icon->button);
+        }
+        icon->disp = 0;
+    }
+    buttonIconFlag = 0;
+
     window->SendPacket();
 }
 
@@ -301,8 +353,6 @@ void ccMessage::CloseInstant()
     windowStatus = 0;
 }
 
-// FAKEMATCH: opt_lifetimes splits sp's loop web above IRO CSE temp i*4 (flips $s2/$s3)
-#pragma opt_lifetimes on
 void ccMessage::SetMsg(ccMsgData* m, char* n)
 {
     signed short clm;
@@ -363,7 +413,6 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
 
     cursol = 0;
 }
-#pragma opt_lifetimes reset
 
 void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
 {
@@ -849,6 +898,9 @@ void ccChatMsg::Disp(int t)
                     scope[i][2] = cn[i];
 
                     df |= 1 << i;
+                }
+                if (BaseOf(chatChar[i])->type == 0x1000000 || BaseOf(chatChar[i])->type == 0x2000000 || BaseOf(chatChar[i])->type == 0x4000000) {
+                    scope[i][1] -= 7;
                 }
             }
             else {

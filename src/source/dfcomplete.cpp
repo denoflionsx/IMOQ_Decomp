@@ -75,7 +75,7 @@ int ccDfComp::Main()
             m_Y += 0.5f;
         }
 
-        m_dfInfo->SetSize(128, 16);
+        m_dfInfo->SetSize(128, 15);
         m_dfInfo->SetTexPos(0, m_Sy, 1);
         m_dfInfo->SetCenter(-64.0f, -9.0f);
         m_dfInfo->Scale(m_scale);

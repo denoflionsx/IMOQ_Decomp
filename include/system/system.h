@@ -121,14 +121,15 @@ public:
     /* 0x68 */ unsigned int push;
     /* 0x6C */ unsigned int unpush;
     /* 0x70 */ unsigned int repeat;
+    /* 0x78 */ slong connectCnt;
 
     static unsigned char actuaterSw;
     void Init(unsigned char _port, unsigned char _slot);
     void Ctrl();
     void SetActuater(int act0, int act1, int time);
     void Read();
-}; /* size 0x74 */
-typedef char check_size_ccPad[sizeof(ccPad) == 0x74 ? 1 : -1];
+}; /* size 0x80 */
+typedef char check_size_ccPad[sizeof(ccPad) == 0x80 ? 1 : -1];
 
 class ccFBTex {
 public:
@@ -230,33 +231,33 @@ public:
     /* 0x260 */ upointer spadWork;
     /* 0x264 */ unsigned char spadSw;
     /* 0x268 */ ccPad pad[2];
-    /* 0x350 */ int padfd;
-    /* 0x354 */ unsigned int tick;
-    /* 0x358 */ unsigned int count;
-    /* 0x35C */ ccFrameBuffer frameBuffer;
-    /* 0xBA8 */ unsigned int texBase;
-    /* 0xBAC */ unsigned int fbuffAdrs[2];
-    /* 0xBB4 */ unsigned int zbuffAdrs;
-    /* 0xBB8 */ unsigned int sbuffAdrs;
-    /* 0xBBC */ unsigned int buffEndAdrs;
-    /* 0xBC0 */ unsigned char fbuffType;
-    /* 0xBC1 */ unsigned char zbuffType;
-    /* 0xBC2 */ unsigned char sbuffType;
-    /* 0xBC3 */ unsigned char zbuffSw;
-    /* 0xBC4 */ unsigned char sbuffSw;
-    /* 0xBC5 */ unsigned char field;
-    /* 0xBC6 */ char pad1[2];
-    /* 0xBC8 */ ulong zbuf_1;
-    /* 0xBD0 */ unsigned short changeScreen_w;
-    /* 0xBD2 */ unsigned short changeScreen_h;
-    /* 0xBD4 */ signed char changeScreen_hf;
-    /* 0xBD5 */ unsigned char vblankMode;
-    /* 0xBD6 */ unsigned char harfMode;
-    /* 0xBD7 */ unsigned char noendThreadCnt;
-    /* 0xBD8 */ unsigned char page;
-    /* 0xBE0 */ sceGsDBuff db;
-    /* 0xE10 */ ccFSAAInfo fsaaInfo[2];
-    /* 0xE30 */ ccDrawPacket stillDL;
+    /* 0x368 */ int padfd;
+    /* 0x36C */ unsigned int tick;
+    /* 0x370 */ unsigned int count;
+    /* 0x374 */ ccFrameBuffer frameBuffer;
+    /* 0xBC0 */ unsigned int texBase;
+    /* 0xBC4 */ unsigned int fbuffAdrs[2];
+    /* 0xBCC */ unsigned int zbuffAdrs;
+    /* 0xBD0 */ unsigned int sbuffAdrs;
+    /* 0xBD4 */ unsigned int buffEndAdrs;
+    /* 0xBD8 */ unsigned char fbuffType;
+    /* 0xBD9 */ unsigned char zbuffType;
+    /* 0xBDA */ unsigned char sbuffType;
+    /* 0xBDB */ unsigned char zbuffSw;
+    /* 0xBDC */ unsigned char sbuffSw;
+    /* 0xBDD */ unsigned char field;
+    /* 0xBDE */ char pad1[2];
+    /* 0xBE0 */ ulong zbuf_1;
+    /* 0xBE8 */ unsigned short changeScreen_w;
+    /* 0xBEA */ unsigned short changeScreen_h;
+    /* 0xBEC */ signed char changeScreen_hf;
+    /* 0xBED */ unsigned char vblankMode;
+    /* 0xBEE */ unsigned char harfMode;
+    /* 0xBEF */ unsigned char noendThreadCnt;
+    /* 0xBF0 */ unsigned char page;
+    /* 0xC00 */ sceGsDBuff db;
+    /* 0xE30 */ ccFSAAInfo fsaaInfo[2];
+    /* 0xE50 */ ccDrawPacket stillDL;
 
     void Ctrl();
     void Init();
@@ -274,9 +275,9 @@ public:
         bgColor = c;
         *(ulong*)&db.clear0.rgbaq = *(ulong*)&db.clear1.rgbaq = (ulong)(bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
     }
-}; /* size 0xe40 */
+}; /* size 0xe60 */
 #ifdef __MWERKS__
-typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe40 ? 1 : -1];
+typedef char check_size_ccSystem[sizeof(ccSystem) == 0xe60 ? 1 : -1];
 #endif
 
 extern ccSystem* ccSys;

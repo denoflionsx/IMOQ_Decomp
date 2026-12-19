@@ -28,6 +28,8 @@ int main()
 
     ccInitThread();
 
+    nowLoadingFlag = 1;
+
     ccStartThread(ccPadThread, 100, 0x800);
     ccStartThread(ccThMother, 2, 0x1000);
 

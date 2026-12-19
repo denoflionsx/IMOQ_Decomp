@@ -842,7 +842,7 @@ void kyviaGomora::Move()
     ccTransPosW2P(posP, pos);
 
     if (moveSpd != 0.0f) {
-        spd = moveSpd;
+        spd = 1.2f * moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }

@@ -237,6 +237,7 @@ unsigned char ccDog::main()
         bodyHitCnt = 0;
     }
 
+    anm->frameSpd = 307;
     anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
 
@@ -277,12 +278,12 @@ void ccDog::move()
                 }
             }
             if (actNum == 4) {
-                pos[0] += 1.5f * sinf(deg);
-                pos[1] -= 1.5f * cosf(deg);
+                pos[0] += 1.2f * (1.5f * sinf(deg));
+                pos[1] -= 1.2f * (1.5f * cosf(deg));
             }
             else {
-                pos[0] += 12.0f * sinf(deg);
-                pos[1] -= 12.0f * cosf(deg);
+                pos[0] += 1.2f * (12.0f * sinf(deg));
+                pos[1] -= 1.2f * (12.0f * cosf(deg));
             }
         }
         else {

@@ -4477,7 +4477,7 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
             n++;
         }
 
-        if (n >= 79) {
+        if (n >= 70) {
             break;
         }
     }
@@ -9010,6 +9010,8 @@ void ccAI::ChatMessageWalkingTalk()
     int tt;
     int mn;
     int pn;
+    int id;
+    int n;
     ccSpcChar* bp;
     i = 0;
 
@@ -9039,7 +9041,9 @@ void ccAI::ChatMessageWalkingTalk()
         found:;
         }
 
-        ChatMessage(walkingTalkMessages[MessageIndex()][(rand() >> 3) % 3], CharName(getPartyMenberChar(tt)), 0, 0);
+        id = MessageIndex();
+        n = (rand() >> 3) % 3;
+        ChatMessage(walkingTalkMessages[id][n], CharName(getPartyMenberChar(tt)), 0, 0);
     }
 }
 

@@ -80,6 +80,7 @@ void ccPad::Init(unsigned char _port, unsigned char _slot)
         dmaBuff = dmaBuff0;
     }
 
+    connectCnt = 0;
     direct = 0;
     repeat = 0;
     unpush = 0;
@@ -325,7 +326,7 @@ void ccPad::SetActuater(int act0, int act1, int time)
     int j;
 
     if (actuaterSw) {
-        time = (time * 3 + 25) / 50;
+        time = (time + 10) / 20;
 
         if (connect == 0x40 && actFlag) {
             num = actCtrlNum;
@@ -373,12 +374,16 @@ void ccPad::Read()
             status = scePadGetState(port, slot);
             switch (status) {
             case 0:
-
+                connectCnt = 0;
                 connect = 1;
                 id = 0;
                 break;
             case 6:
             case 2:
+                if (connectCnt < 50) {
+                    connectCnt++;
+                    break;
+                }
 
                 if (scePadRead(port, slot, data) == 0) {
                     break;
@@ -401,6 +406,14 @@ void ccPad::Read()
                     break;
                 }
                 p0 = ((data[2] << 8) | data[3]) ^ 0xFFFF;
+
+                if (nowid == 4) {
+                    p0 = 0;
+                }
+                if (nowid == 7 && press != 1) {
+                    p0 = 0;
+                    break;
+                }
 
                 if (data[1] == 0x79) {
                     int i;

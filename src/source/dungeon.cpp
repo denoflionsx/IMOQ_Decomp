@@ -8236,12 +8236,12 @@ void DUNGEON::DrawMap()
             x = (int)(startpos[level][0][0] / 300.0f);
             x = 200 - x;
             y = (int)(startpos[level][0][1] / 300.0f);
-            map1->SetTexPos(233, 45, 1);
-            map1->SetTexelSize(14, 10);
-            map1->SetDrawSize(14.0f, 10.0f);
+            map1->SetTexPos(232, 45, 1);
+            map1->SetTexelSize(17, 10);
+            map1->SetDrawSize(17.0f, 10.0f);
             map1->SetPos(x * 2 - sx, y * 2 - sy);
             map1->rot = 0.0f;
-            map1->SetCenter(-6.0f, -5.0f);
+            map1->SetCenter(-8.0f, -5.0f);
             map1->SetAlpha(alpha);
             if (type != 8 && type != 9) {
                 map1->MakePacket(0, 1);
@@ -8253,8 +8253,8 @@ void DUNGEON::DrawMap()
             x = 200 - x;
             y = (int)(startpos[level][1][1] / 300.0f);
             map1->SetTexPos(225, 19, 1);
-            map1->SetTexelSize(29, 10);
-            map1->SetDrawSize(29.0f, 10.0f);
+            map1->SetTexelSize(30, 10);
+            map1->SetDrawSize(30.0f, 10.0f);
             map1->SetPos(x * 2 - sx, y * 2 - sy);
             map1->rot = 0.0f;
             map1->SetCenter(-15.0f, -5.0f);

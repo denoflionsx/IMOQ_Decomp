@@ -394,8 +394,6 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
 }
 
 // Adults (0x91-0x99) start idle; chicks wander between markers
-extern "C" const char pgTrallClumpName[] = "CMP_trall";
-
 ccPGuso::ccPGuso(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -828,8 +826,8 @@ void ccPGuso::adultMain()
                 deg1 = RAD2DEG(deg);
                 deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
                 dirc[2] = DEG2RAD(deg0);
-                pos[0] += 12.0f * sinf(deg);
-                pos[1] -= 12.0f * cosf(deg);
+                pos[0] += 1.2f * (12.0f * sinf(deg));
+                pos[1] -= 1.2f * (12.0f * cosf(deg));
                 sceVu0CopyVector(tp, pos);
                 tp[2] += 100.0f;
                 cameraSetView(tp, camID);
@@ -914,12 +912,12 @@ void ccPGuso::move()
                 }
             }
             if (actNum == 3) {
-                pos[0] += 1.5f * sinf(deg);
-                pos[1] -= 1.5f * cosf(deg);
+                pos[0] += 1.2f * (1.5f * sinf(deg));
+                pos[1] -= 1.2f * (1.5f * cosf(deg));
             }
             else {
-                pos[0] += 12.0f * sinf(deg);
-                pos[1] -= 12.0f * cosf(deg);
+                pos[0] += 1.2f * (12.0f * sinf(deg));
+                pos[1] -= 1.2f * (12.0f * cosf(deg));
             }
         }
         else {
@@ -1850,11 +1848,11 @@ void ccPGuso::runAway()
     deg0 += (unsigned short)ccGetDircChg(deg0, deg1, 0x100);
     dirc[2] = DEG2RAD(deg0);
 
-    pos[0] += 12.0f * sinf(deg);
-    pos[1] -= 12.0f * cosf(deg);
+    pos[0] += 1.2f * (12.0f * sinf(deg));
+    pos[1] -= 1.2f * (12.0f * cosf(deg));
 
     deg3 = DEG2RAD(spdeg);
-    pos[2] += 20.0f * sinf(deg3);
+    pos[2] += 1.2f * (20.0f * sinf(deg3));
     spdeg += 0x40;
     if (spdeg > 0x8000) {
         spdeg = 0x8000;

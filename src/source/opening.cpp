@@ -36,14 +36,14 @@ static inline unsigned char CurRepeat(ccOpening_Control* p, unsigned int key)
         return 1;
     }
     else if (ccSys->pad[0].unpush & key) {
-        p->m_RepeatCount = 30;
+        p->m_RepeatCount = 30 * 5 / 6;
         p->m_Pushflg = 0;
         return 0;
     }
     else if (ccSys->pad[0].repeat & key) {
         p->m_Pushcnt++;
         if (p->m_Pushcnt == p->m_RepeatCount) {
-            p->m_RepeatCount = 9;
+            p->m_RepeatCount = 10 * 5 / 6;
             p->m_Pushcnt = 2;
             return 1;
         }
@@ -747,7 +747,7 @@ void ccOpening_Control::Init()
     m_Transparency = 1.0f;
     m_Transparency_ico = 1.0f;
     m_Transparency_win = 1.0f;
-    m_RepeatCount = 30;
+    m_RepeatCount = 30 * 5 / 6;
     m_MainAct = 2;
     m_NutAct = 0;
     m_DatAct = 0;
@@ -953,6 +953,8 @@ void ccOpening_Control::PlayOpeningStream()
         break;
     }
 
+    MaxFlame = MaxFlame * 5 / 6;
+
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
     }
@@ -1103,6 +1105,9 @@ void ccOpening_Control::PlayDataLoad()
         m_DatAct = 3;
         m_Dat_SW = 0;
         m_LoadSW = 0;
+        if (!(m_Mask & 4)) {
+            ccSeOn(7);
+        }
         break;
 
     case 2:
@@ -1195,6 +1200,9 @@ void ccOpening_Control::PlayNextData()
         m_NextAct = 3;
         m_NextSW = 0;
         m_LoadSW = 0;
+        if (!(m_Mask & 4)) {
+            ccSeOn(7);
+        }
 
         break;
 

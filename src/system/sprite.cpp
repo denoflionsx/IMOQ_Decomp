@@ -559,7 +559,7 @@ void ccSprite::MakePacketStr(char* str, int t)
 
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->dv);
 
-                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                         s->rlim++;
                     }
                     s->v01.ul128 = 0;
@@ -572,7 +572,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     s->sv[3] = 1.0f;
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->sv);
 
-                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                         s->rlim++;
                     }
                     s->v02.ul128 = 0;
@@ -585,7 +585,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     s->sv[3] = 1.0f;
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->sv);
 
-                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                         s->rlim++;
                     }
                     s->v03.ul128 = 0;
@@ -598,7 +598,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     s->sv[3] = 1.0f;
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->sv);
 
-                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                         s->rlim++;
                     }
                     s->v04.ul128 = 0;
@@ -610,7 +610,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     }
                 }
                 else {
-                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+                    if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                         continue;
                     }
 
@@ -696,7 +696,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                 p += nreg + 1;
             }
             else {
-                if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
+                if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                     continue;
                 }
 

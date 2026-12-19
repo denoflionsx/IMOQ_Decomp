@@ -84,13 +84,14 @@ void ccThGameOver(ccTscb* tscb)
     OverLay = new ccLayer(0x81, 0);
 
     over = new ccAnm;
-    over->SetAnm(ccsc, "ANM_xdggame0", 0);
+    over->SetAnm(ccsc, "ANM_xdgover0", 0);
     over->SetFogSw(0);
     ccLayer::active = OverLay;
 
     while (!AnmSW) {
         tscb->Breath(1);
         AnmSW = over->AnimateForward();
+        over->frameSpd = 307;
         over->Draw();
     }
 

@@ -53,7 +53,7 @@ ccBossCam* ccIBossEff::cmn_bossCam;
 CINEMASKILLNAME_T _g_cinemaSkillName[76] = {
     { 0, 0, 0 },
     { 0, 0, 0 },
-    { "x11", 0, 0 },
+    { "x11", "TEX_ske_skl", 0 },
     { "x11", 0, 0 },
     { 0, 0, 0 },
     { "x21", "TEX_ini_skl", 0 },
@@ -1989,7 +1989,7 @@ void ccBossEffMeteoriteMissile::Draw()
 
             cameraGetRot(rot, 2);
 
-            v = 75;
+            v = 75 * 6 / 5;
 
             killgp = Pgptemp[no];
             killgp->ParticleDelete();
@@ -4273,11 +4273,11 @@ void ccBossEffMeteo2::Move()
         ClearVector(r);
         ClearVector(spd);
         r[0] = DEG2RAD(-0x4000);
-        v = 45.0f;
+        v = 1.2f * 45.0f;
         effSmokeRock(pos, r, v, 2, 1, -1);
-        spd[2] = 10.0f;
+        spd[2] = 1.2f * 10.0f;
         ccParticleExplode(pos, spd, 5.0f, 1);
-        spd[2] = 15.0f;
+        spd[2] = 1.2f * 15.0f;
         ccParticleExplode(pos, spd, 5.0f, 1);
 
         ccSeOn3D(35, pos);
@@ -4573,7 +4573,7 @@ int ccBossEffThunder2::Shock()
     ClearVector(rot);
     rot[0] = DEG2RAD(-0x4000);
     rot[2] = ccRandF(3.1415927f);
-    v = 45.0f;
+    v = 1.2f * 45.0f;
     for (int i = 0; i < 4; i++) {
         effRadiateSomething2(pos, rot, v, 4, 4);
     }
@@ -5010,7 +5010,7 @@ void ccBossEffRockTower::Draw()
 
                 effSmoke(tbl->pos, spd, 10.0f, 60, 114, 512, 32);
 
-                v = 45.0f;
+                v = 1.2f * 45.0f;
 
                 ClearVector(r);
                 r[0] = DEG2RAD(-0x4000);
@@ -5606,7 +5606,7 @@ void ccBossEffLaserShot::Draw()
     sceVu0CopyVector(sp, m_sp);
     sceVu0CopyVector(ep, m_pos);
     if (ccHitCheckLM(sp, ep, 0x20000000) != -1.0f) {
-        v = 45.0f;
+        v = 1.2f * 45.0f;
 
         ClearVector(rot);
         ClearVector(spd);
@@ -5871,7 +5871,7 @@ void ccBossEffStarDustFlash::_Generate()
                 m_energyUp++;
                 tbl->status = 3;
                 tbl->interval = 60;
-                tbl->velocity = -45.0f;
+                tbl->velocity = 1.2f * -45.0f;
             }
             tbl->scale = s;
             break;
@@ -7319,7 +7319,7 @@ void ccBossEffTeraLaser::Draw()
                 ccTransPosP2W(p, p);
 
                 eff = effExplode3(p, v, 1.0f, 0);
-                eff->SetScaleAnm(4.0f, 10.0f, 15.0 * fabs(ccRandF(5.0f)));
+                eff->SetScaleAnm(4.0f, 10.0f, 1.2f * (15.0 * fabs(ccRandF(5.0f))));
             }
         }
         else if (count >= 40) {
@@ -7330,9 +7330,9 @@ void ccBossEffTeraLaser::Draw()
 
                 ClearVector(v);
                 eff = effExplode3(m_targetPos, v, 1.0f, 0);
-                eff->SetScaleAnm(4.0f, 10.0f, 15.0f);
+                eff->SetScaleAnm(4.0f, 10.0f, 1.2f * 15.0f);
             }
-            m_scale[0] -= 0.083333336f;
+            m_scale[0] -= 0.083333336f * 5.0f / 6.0f;
             if (m_scale[0] < 0.0f) {
                 m_scale[0] = 0.0f;
                 m_actCount = 0;
@@ -7811,7 +7811,7 @@ void ccBossEffLaserRain::_LaserHit(LASER_T* p)
         ClearVector(r);
         r[1] = DEG2RAD(-0x4000);
         r[2] = ccRandF(3.1415927f);
-        effRadiateSomething2(p->ep, r, 45.0f, 4, 4);
+        effRadiateSomething2(p->ep, r, 1.2f * 45.0f, 4, 4);
     }
 }
 
@@ -8175,12 +8175,12 @@ void ccBossEffPhantom::Draw()
             tbl++;
         }
 
-        m_posP[2] += 66.666664f;
+        m_posP[2] += 1.2f * 66.666664f;
         if (m_actProccess == 1 && m_posP[2] > 2000.0f) {
             m_actProccess++;
         }
         else if (m_actProccess == 2) {
-            m_radius -= ELEMENT_RADIUS / 60.0f;
+            m_radius -= 1.2f * (ELEMENT_RADIUS / 60.0f);
             if (m_radius < 0.0f) {
                 m_radius = 0.0f;
                 m_actProccess++;
@@ -8350,7 +8350,7 @@ void ccBossEffPhantom::Draw()
 
                 ClearVector(r);
                 r[1] = DEG2RAD(-0x4000);
-                effRadiateSomething2(m_pos, r, 45.0f, 4, 16);
+                effRadiateSomething2(m_pos, r, 1.2f * 45.0f, 4, 16);
                 ccBossEffExplode2Create(m_basePos);
                 m_firstExplodeFlag = 1;
             }

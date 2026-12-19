@@ -100,7 +100,7 @@ Acces_control::Acces_control()
     scrsize.hi = 156.0f;
     scrsize.wid = 5.0f;
 
-    RepeatCount = 30;
+    RepeatCount = 30 * 5 / 6;
 
     Numremit = 9;
     UpRemit = 2;

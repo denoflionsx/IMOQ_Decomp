@@ -2006,7 +2006,7 @@ void ccBoss08Eye::Move()
     ccTransPosW2P(posP, pos);
 
     if (moveSpd != 0.0f) {
-        spd = moveSpd;
+        spd = 1.2f * moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }
@@ -2126,7 +2126,7 @@ void ccBoss08Eye::CalcMasterCoord()
     float spd;
 
     if (m_moveSpdB != 0.0f) {
-        spd = m_moveSpdB;
+        spd = 1.2f * m_moveSpdB;
         m_posB[0] += spd * sinf(m_moveDircB);
         m_posB[1] -= spd * cosf(m_moveDircB);
     }
@@ -2602,7 +2602,7 @@ void ccBoss08KillerEye::OnThinkGenerate()
                 }
             }
         }
-        actPos[2] -= 4.0f;
+        actPos[2] -= 4.0f / 1.2f;
         sceVu0AddVector(dirc, dirc, m_rotSpeed);
         for (i = 0; i < 3; i++) {
             if (dirc[i] < -3.1415927f) {

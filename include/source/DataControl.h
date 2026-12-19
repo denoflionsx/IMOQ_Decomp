@@ -63,7 +63,7 @@ public:
     void DispButton(int dx, int dy);
     void TimeAlphaCurDraw(int x, int y, int Modeflg);
     void InfoMessage(int pn, bool FLG);
-    void YesNoDialogue(int dialog, bool FLG);
+    void YesNoDialogue(int dialog, int line);
     void WriteDataList();
     void SetLoadPar(ccSaveDataInfo* infoState, int no);
     unsigned char CurRepeat(unsigned int key);

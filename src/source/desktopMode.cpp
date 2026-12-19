@@ -99,7 +99,7 @@ void Desktop_control::PlayOpening()
     ccSeOn(0);
     do {
         ccBreathThread(1);
-        if (Opening->frameNow == 60 && OpenFlg) {
+        if (Opening->frameNow >= 60 && OpenFlg) {
             ccSeOn(1);
             OpenFlg = 0;
         }

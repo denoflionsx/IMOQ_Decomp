@@ -219,7 +219,7 @@ SaveData_control::SaveData_control()
     menuWindow = 0;
     alpha = 0;
     ParFlg = 1;
-    RepeatCount = 30;
+    RepeatCount = 30 * 5 / 6;
 
     tempPN = 1;
 }
@@ -547,6 +547,9 @@ void SaveData_control::SlotSelect()
     }
 }
 
+// Set while a new card is being formatted, whose messages need no button
+extern slong mcFormatted;
+
 void SaveData_control::SlotStateData()
 {
     int pn;
@@ -579,19 +582,28 @@ void SaveData_control::SlotStateData()
     }
 
     if (pn & 0x3000) {
-        if (tempPN && (pn & 0xFFF) == 0x22) {
-            ccSeOn(0x4A);
-            tempPN = 0;
+        if (mcFormatted == 1) {
+            if ((pn & 0xFFF) == 0x22) {
+                ccSeOn(0x4A);
+                saveSys->NextProccess(0);
+            }
+            if ((pn & 0xFFF) == 0x26) {
+                ccSeOn(0x4A);
+                saveSys->NextProccess(0);
+                mcFormatted = 0;
+            }
         }
-        if (tempPN && (pn & 0xFFF) == 0x26) {
-            ccSeOn(0x4A);
-            tempPN = 0;
-        }
-        if (ccSys->pad[0].push & saveData->assignPADok) {
-            ccSeOn(4);
-            saveSys->NextProccess(0);
-            alpha = 0;
-            tempPN = 1;
+        else {
+            if (tempPN && (pn & 0xFFF) == 0x26) {
+                ccSeOn(0x4A);
+                tempPN = 0;
+            }
+            if (ccSys->pad[0].push & saveData->assignPADok) {
+                ccSeOn(4);
+                saveSys->NextProccess(0);
+                alpha = 0;
+                tempPN = 1;
+            }
         }
     }
 

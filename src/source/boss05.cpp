@@ -665,7 +665,7 @@ void ccBoss05::Move()
     ccTransPosW2P(posP, pos);
 
     if (moveSpd != 0.0f) {
-        spd = moveSpd;
+        spd = 1.2f * moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }
@@ -2069,6 +2069,7 @@ void ccBoss05Brother::Move()
     parent = (ccBoss05*)master;
 
     if (0.0f != spdB) {
+        spdB *= 1.2f;
         m_posB[0] += spdB * sinf(moveDircB);
         m_posB[1] -= spdB * cosf(moveDircB);
     }
@@ -2081,7 +2082,7 @@ void ccBoss05Brother::Move()
     ccTransPosW2P(posP, pos);
 
     if (moveSpd != 0.0f) {
-        spd = moveSpd;
+        spd = 1.2f * moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }
@@ -2136,7 +2137,7 @@ void ccBoss05Brother::Think()
     }
 }
 
-// Circles the boss, one degree per frame
+// Circles the boss, 1.2 degrees per frame
 void ccBoss05Brother::OnThinkNeutral()
 {
     float centerDirc;
@@ -2157,7 +2158,7 @@ void ccBoss05Brother::OnThinkNeutral()
         ccSetDirc(&dirc[2], centerDirc, 0x100);
 
         sceVu0UnitMatrix(mat);
-        sceVu0RotMatrixZ(mat, mat, 0.017453292f);
+        sceVu0RotMatrixZ(mat, mat, 1.2f * 3.1415927f / 180.0f);
         sceVu0ApplyMatrix(m_posB, mat, m_posB);
         m_posB[3] = 1.0f;
     }
@@ -2181,7 +2182,7 @@ void ccBoss05Brother::OnThinkEpitaph()
     }
     else {
         sceVu0UnitMatrix(mat);
-        sceVu0RotMatrixZ(mat, mat, 0.017453292f);
+        sceVu0RotMatrixZ(mat, mat, 1.2f * 3.1415927f / 180.0f);
         sceVu0ApplyMatrix(m_posB, mat, m_posB);
         m_posB[3] = 1.0f;
     }
@@ -2246,7 +2247,7 @@ void ccBoss05Brother::OnThinkEpitaphWave()
         }
 
         moveSpd = 0.0f;
-        m_fRad += 0.087266468f;
+        m_fRad += 1.2f * 0.087266468f;
         rad = m_fRad;
         if (rad < -3.1415927f) {
             rad += 6.2831855f;
@@ -2509,7 +2510,7 @@ void ccBoss05Brother::OnThinkWave()
             }
         }
         moveSpd = 0.0f;
-        m_fRad += 0.087266468f;
+        m_fRad += 1.2f * 0.087266468f;
         rad = m_fRad;
         if (rad < -3.1415927f) {
             rad += 6.2831855f;

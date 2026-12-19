@@ -43,7 +43,7 @@ void ccThDemo(void* data)
 {
     int cnt;
     ccTscb* tsm;
-    int flg = 0, ExitFlg = 0;
+    int padOk = 0, flg = 0, ExitFlg = 0;
     char str[20] = "";
     ccOpening_Control* open;
     tsm = (ccTscb*)data;
@@ -56,9 +56,10 @@ void ccThDemo(void* data)
     open->SetVolCcs();
     saveSys->StartReq(1);
 
-    while (!flg) {
+    while (!flg || !padOk) {
         tsm->Breath(1);
         flg = open->PlayBootMemCard();
+        padOk = ccCheckPadLost();
     }
 
     if (!ResetOpFlg) {

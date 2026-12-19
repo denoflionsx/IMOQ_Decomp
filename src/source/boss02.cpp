@@ -269,7 +269,7 @@ void ccBoss02::Move()
     ccTransPosW2P(posP, pos);
 
     if (moveSpd != 0.0f) {
-        spd = moveSpd;
+        spd = 1.2f * moveSpd;
         posP[0] += spd * sinf(moveDirc);
         posP[1] -= spd * cosf(moveDirc);
     }
@@ -3191,10 +3191,10 @@ void ccBoss02Slave::SetTan()
     sceVu0RotMatrixZ(mtx, mtx, -1.5707964f);
 
     if (!(Dist <= 100.0f)) {
-        Spd[0] = 150.0f;
+        Spd[0] = 1.2f * 150.0f;
     }
     else {
-        Spd[0] = 100.0f;
+        Spd[0] = 1.2f * 100.0f;
     }
 
     sceVu0ApplyMatrix(moveVector, mtx, Spd);

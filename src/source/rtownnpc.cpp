@@ -936,8 +936,8 @@ void ccRtownPC::move()
                     bodyHitCnt = 0;
                 }
             }
-            pos[0] += walkSpd * sinf(deg);
-            pos[1] -= walkSpd * cosf(deg);
+            pos[0] += 1.2f * (walkSpd * sinf(deg));
+            pos[1] -= 1.2f * (walkSpd * cosf(deg));
             if (chatCnt == 0) {
                 if (plDist < 100.0f && !eventNpcFlag) {
                     words = rtpcChatTbl[ccRand() & 3];
@@ -973,8 +973,8 @@ void ccRtownPC::move()
             else {
                 navi.GetDestination(nextPos);
                 posCnt = 0;
-                pos[0] += walkSpd * sinf(deg);
-                pos[1] -= walkSpd * cosf(deg);
+                pos[0] += 1.2f * (walkSpd * sinf(deg));
+                pos[1] -= 1.2f * (walkSpd * cosf(deg));
             }
         }
     }
@@ -1049,6 +1049,7 @@ unsigned char ccRtownPC::main()
     }
 
     if (ccCheckCameraDeg(pos, 0x3000)) {
+        anm->frameSpd = 307;
         anm->AnimateForward();
         anm->SetMatrix_PosRotZYX(pos, dirc);
         rtpcPtr = this;
@@ -1618,8 +1619,8 @@ int ccRtownPC::eventMode()
             deg1 = RAD2DEG(deg);
             deg0 += ccGetDircChg(deg0, deg1, 0x40);
             dirc[2] = DEG2RAD(deg0);
-            pos[0] += walkSpd * sinf(deg);
-            pos[1] -= walkSpd * cosf(deg);
+            pos[0] += 1.2f * (walkSpd * sinf(deg));
+            pos[1] -= 1.2f * (walkSpd * cosf(deg));
             if (ds <= 80.0f) {
                 anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
                 evActProcess = 2;

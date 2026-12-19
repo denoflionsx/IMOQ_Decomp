@@ -100,5 +100,6 @@ extern char* registMenuHelp[];
 extern char* registMenuSubTag[];
 extern char* gateWordListMsg[];
 extern char* epitaphStr0X[];
+extern char* ctrlMenuCameraHelp[];
 
 #endif

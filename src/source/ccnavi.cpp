@@ -221,11 +221,10 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
         gp[2] += 150.0f;
         tp[0] = ccHitCheckLM2(sp, gp, result);
 
-        route[0] = 0xFE;
-
-        route[1] = smp;
-
-        route[2] = 0xFF;
+        temp = route;
+        *temp++ = 0xFE;
+        *temp++ = smp;
+        *temp = 0xFF;
 
         if (tp[0] == -1.0f) {
             result = 0;
@@ -237,10 +236,11 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
                 break;
             }
             if (gmp == naviMapPtr[smp].link[i]) {
-                route[0] = 0xFE;
-                route[1] = smp;
-                route[2] = gmp;
-                route[3] = 0xFF;
+                temp = route;
+                *temp++ = 0xFE;
+                *temp++ = smp;
+                *temp++ = gmp;
+                *temp = 0xFF;
                 goto set;
             }
         }
@@ -303,10 +303,10 @@ set:
 
 unsigned char* ccNavi::SetRouteP2M(unsigned char* rt, int start, int goal)
 {
-    rt[0] = start;
-    rt[1] = goal;
+    *rt++ = start;
+    *rt++ = goal;
 
-    return rt + 2;
+    return rt;
 }
 
 unsigned char* ccNavi::SetRouteM2M(unsigned char* rt, int start, int goal)
@@ -320,9 +320,9 @@ unsigned char* ccNavi::SetRouteM2M(unsigned char* rt, int start, int goal)
 
     for (i = 0; i < 8; i++) {
         if (goal == naviMapPtr[start].link[i]) {
-            rt[0] = start;
-            rt[1] = goal;
-            return rt + 2;
+            *rt++ = start;
+            *rt++ = goal;
+            return rt;
         }
     }
 
@@ -367,10 +367,10 @@ unsigned char* ccNavi::SetRouteL2L(unsigned char* rt, int startJCT, int goalJCT)
 
 unsigned char* ccNavi::SetRouteM2P(unsigned char* rt, int start, int goal)
 {
-    rt[0] = start;
-    rt[1] = goal;
+    *rt++ = start;
+    *rt++ = goal;
 
-    return rt + 2;
+    return rt;
 }
 
 unsigned char* ccNavi::SetRouteMainLine(unsigned char* rt, int num, int start, int goal)

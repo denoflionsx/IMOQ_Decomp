@@ -178,11 +178,11 @@ void BreakMirror::Mbreak()
     for (i = 0; i < 60; i++) {
         ZERO_VECTOR(m_pos[i]);
 
-        VX[i] = VX[i] + AX * dt;
-        VZ[i] = VZ[i] + AZ * dt;
+        VX[i] = VX[i] + AX * (1.2f * dt);
+        VZ[i] = VZ[i] + AZ * (1.2f * dt);
 
-        X[i] += VX[i] * dt;
-        Z[i] += VZ[i] * dt;
+        X[i] += VX[i] * (1.2f * dt);
+        Z[i] += VZ[i] * (1.2f * dt);
 
         m_pos[i][0] = X[i];
         m_pos[i][1] = 0.0f;

@@ -236,6 +236,7 @@ unsigned char ccGimIdol::main()
         break;
     }
 
+    anm->frameSpd = 307;
     anmFlag = anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
     Draw();

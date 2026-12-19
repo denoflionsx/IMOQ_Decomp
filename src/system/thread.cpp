@@ -12,6 +12,11 @@ char* noname = "NO NAME";
 // Unused
 char* errString;
 
+ulong nowLoadingFlag;
+static int nowLoadingX = 500;
+static int nowLoadingAlpha = 64;
+static int nowLoadingStep = 2;
+
 ccTscb::ccTscb(int s)
 {
     mask = 0;
@@ -360,5 +365,35 @@ void ccThEndProcess(void*)
 {
     for (;;) {
         WakeupThread(mainTid);
+    }
+}
+
+void ccSetNowLoading(ulong flag)
+{
+    nowLoadingFlag = flag;
+}
+
+void ccDispNowLoading()
+{
+    font->SetLocate(22.0f, 26.0f);
+    font->SetAlpha(nowLoadingAlpha);
+
+    nowLoadingAlpha += nowLoadingStep;
+    if (nowLoadingAlpha < 40) {
+        nowLoadingAlpha = 40;
+        nowLoadingStep = -nowLoadingStep;
+    }
+    if (nowLoadingAlpha > 128) {
+        nowLoadingAlpha = 128;
+        nowLoadingStep = -nowLoadingStep;
+    }
+
+    font->SetColor(12);
+    font->MakePacketStr("N O W   L O A D I N G", 0);
+    font->SetAlpha(128);
+
+    nowLoadingX--;
+    if (nowLoadingX < -50) {
+        nowLoadingX = 512;
     }
 }

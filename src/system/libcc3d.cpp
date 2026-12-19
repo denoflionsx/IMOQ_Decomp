@@ -3171,10 +3171,13 @@ void ccModelDmaTag_SetTag(_sceDmaTag* dp, unsigned int vertexNum, unsigned short
         ((unsigned int*)&dp[1])[2] = 0x05000000;
         ((unsigned int*)&dp[1])[3] = 0x6C01C000;
 
-        *(u_long128*)&dp[2] = 0;
-        ((ulong*)&dp[2])[0] = (slong)n | 0x8000 | ((slong)4 << 60);
-        ((ulong*)&dp[2])[1] = 0x512A;
-        dp += 3;
+        dp++;
+        dp++;
+
+        *(u_long128*)dp = 0;
+        ((ulong*)dp)[0] = (slong)n | 0x8000 | ((slong)4 << 60);
+        ((ulong*)dp)[1] = 0x512A;
+        dp += 1;
 
         dp += sk2;
 
@@ -3238,34 +3241,37 @@ void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
 
     num = vertexNum;
     if (num > 0) {
-        // FAKEMATCH: MWCC 3.0b38 CSEs &normalData[i * 48] across the if/else; separate pointer tracks the unlit branch
+        // FAKEMATCH: a second pointer keeps the unlit branch from sharing the address
         ccModelDmaNormal* nd = normalData;
         do {
             n = (num < 48) ? num : 48;
 
+            dp += 3;
+            dp++;
+
             if (type & 1) {
-                *(u_long128*)&dp[4] = 0;
-                dp[4].id = 0x30;
-                dp[4].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
-                dp[4].next = (_sceDmaTag*)normalData;
-                dp[4].p[0] = 0x05000000;
-                dp[4].p[1] = 0x6E00800A | (n << 16);
-                dp += 5;
+                *(u_long128*)&dp[0] = 0;
+                dp[0].id = 0x30;
+                dp[0].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
+                dp[0].next = (_sceDmaTag*)normalData;
+                dp[0].p[0] = 0x05000000;
+                dp[0].p[1] = 0x6E00800A | (n << 16);
+                dp += 1;
             }
             else {
-                *(u_long128*)&dp[4] = 0;
-                dp[4].id = 0x10;
-                dp[4].qwc = 0;
-                dp[4].p[0] = 0x20000000;
-                dp[4].p[1] = 0x3F3F3F3F;
+                *(u_long128*)&dp[0] = 0;
+                dp[0].id = 0x10;
+                dp[0].qwc = 0;
+                dp[0].p[0] = 0x20000000;
+                dp[0].p[1] = 0x3F3F3F3F;
 
-                *(u_long128*)&dp[5] = 0;
-                dp[5].id = 0x30;
-                dp[5].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
-                dp[5].next = (_sceDmaTag*)nd;
-                dp[5].p[0] = 0x05000000;
-                dp[5].p[1] = 0x7E008009 | (n << 16);
-                dp += 6;
+                *(u_long128*)&dp[1] = 0;
+                dp[1].id = 0x30;
+                dp[1].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
+                dp[1].next = (_sceDmaTag*)nd;
+                dp[1].p[0] = 0x05000000;
+                dp[1].p[1] = 0x7E008009 | (n << 16);
+                dp += 2;
             }
             dp += sk2;
             num -= 48;

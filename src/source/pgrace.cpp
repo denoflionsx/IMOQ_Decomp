@@ -350,7 +350,7 @@ void ccGusoRace::StartRace()
 
     ccPgBgmInit();
     fade = ccMenu->menuFade;
-    fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+    fadeNo = fade->EntryFade(30 * 5 / 6, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNo));
@@ -388,7 +388,7 @@ void ccGusoRace::StartRace()
     }
     lastCourse = course;
 
-    fade->ContinueFade(fadeNo, 30, 0);
+    fade->ContinueFade(fadeNo, 30 * 5 / 6, 0);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNo));
@@ -431,7 +431,7 @@ void ccGusoRace::OpeningDemo()
                 cameraSetView(raceServerCamView[server], camID);
             }
             sceneStep++;
-            fade->ContinueFade(fadeNo, 30, 0);
+            fade->ContinueFade(fadeNo, 30 * 5 / 6, 0);
             ccBgmPlay(3);
             break;
         case 1:
@@ -443,9 +443,9 @@ void ccGusoRace::OpeningDemo()
             cnt = 0;
             break;
         case 5:
-            if (cnt == 30) {
+            if (cnt == 30 * 5 / 6) {
                 fade = ccMenu->menuFade;
-                fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                fadeNo = fade->EntryFade(30 * 5 / 6, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
             }
             if (cnt > 60) {
                 cnt = 0;
@@ -526,7 +526,7 @@ void ccGusoRace::Main()
             CountDown();
             break;
         case 1:
-            if (countNum++ < 30) {
+            if (countNum++ < 30 * 5 / 6) {
                 GetCameraFront(pos, rot, -800.0f, raceCountHeight[server]);
                 ccLayer::active = modelLayer;
                 countAnm->AnimateForward();
@@ -554,7 +554,7 @@ void ccGusoRace::Main()
     } while (!overFlag);
 
     fade = ccMenu->menuFade;
-    fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+    fadeNo = fade->EntryFade(30 * 5 / 6, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNo));
@@ -565,7 +565,7 @@ void ccGusoRace::Main()
     SetPanelStatus(1, ccMenu);
     SetMapStatus(1, ccMenu);
     ccSnd->pgBgmFlag = 0;
-    ccSqPlayFade(1, 0x100, 30);
+    ccSqPlayFade(1, 0x100, 30 * 5 / 6);
 
     for (i = 0; i < 3; i++) {
         flag[i]->fadeFlag = 2;
@@ -583,7 +583,7 @@ void ccGusoRace::Main()
     ccBreathThread(1);
     cameraSoftReset();
 
-    fade->ContinueFade(fadeNo, 30, 0);
+    fade->ContinueFade(fadeNo, 30 * 5 / 6, 0);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNo));
@@ -599,14 +599,14 @@ void ccGusoRace::Goal()
     switch (goalStep) {
     case 0:
         plw.pauseSW = 1;
-        if (cnt++ > 30) {
+        if (cnt++ > 30 * 5 / 6) {
             goalStep++;
             cnt = 0;
         }
         break;
     case 1:
         fade = ccMenu->menuFade;
-        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        fadeNo = fade->EntryFade(30 * 5 / 6, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNo));
@@ -622,7 +622,7 @@ void ccGusoRace::Goal()
         ccBgmStop();
         SetMapStatus(3, ccMenu);
 
-        fade->ContinueFade(fadeNo, 30, 0);
+        fade->ContinueFade(fadeNo, 30 * 5 / 6, 0);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNo));
@@ -744,14 +744,14 @@ void ccGusoRace::TimeOver()
     switch (goalStep) {
     case 0:
         plw.pauseSW = 1;
-        if (cnt++ > 30) {
+        if (cnt++ > 30 * 5 / 6) {
             goalStep++;
             cnt = 0;
         }
         break;
     case 1:
         fade = ccMenu->menuFade;
-        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        fadeNo = fade->EntryFade(30 * 5 / 6, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNo));
@@ -764,13 +764,13 @@ void ccGusoRace::TimeOver()
         SetMapStatus(3, ccMenu);
         ccBgmStop();
 
-        fade->ContinueFade(fadeNo, 30, 0);
+        fade->ContinueFade(fadeNo, 30 * 5 / 6, 0);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNo));
         fade->DeleteFade(fadeNo);
 
-        if (time < 18000) {
+        if (time < 15000) {
             goalStep = 3;
             finishFlag = 2;
         }
@@ -834,10 +834,10 @@ void ccGusoRace::DrawTime()
         if (startFlag) {
             time++;
         }
-        if (time > 18000) {
+        if (time > 15000) {
             startFlag = 0;
             finishFlag = 1;
-            time = 18000;
+            time = 15000;
         }
     }
 
@@ -890,13 +890,13 @@ ccGusoRaceTime ccGusoRace::ConvTime(short t)
 {
     ccGusoRaceTime tm;
 
-    tm.hour = t / 108000;
-    t -= tm.hour * 108000;
-    tm.min = t / 1800;
-    t -= tm.min * 1800;
-    tm.sec = t / 30;
-    t -= tm.sec * 30;
-    tm.frac = t * 100 / 30;
+    tm.hour = t / 90000;
+    t -= tm.hour * 90000;
+    tm.min = t / 1500;
+    t -= tm.min * 1500;
+    tm.sec = t / 25;
+    t -= tm.sec * 25;
+    tm.frac = t * 100 / 25;
     return tm;
 }
 
@@ -1057,10 +1057,18 @@ ccGusoRaceRival gusoRaceRival[4][3] = {
 
 ccGusoRaceRecord* ccGetGusoRaceRecord(int course)
 {
+    if (course == 0) {
+        course = 1;
+    }
+
     return gusoRaceRecord[course - 1];
 }
 
 ccGusoRaceRival* ccGetGusoRaceRival(int course)
 {
+    if (course == 0) {
+        course = 1;
+    }
+
     return gusoRaceRival[course - 1];
 }

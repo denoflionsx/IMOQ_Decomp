@@ -658,6 +658,7 @@ unsigned char ccGimBox::main()
         break;
     }
 
+    anm->frameSpd = 307;
     anmFlag = anm->AnimateForward();
 
     if (dispSW) {

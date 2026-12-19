@@ -9,7 +9,6 @@
 #include "mwUtils_PS2.h"
 
 // Not gp-relative in retail
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 4;
 
 #include "source/camera.h"
 #include "source/ccSaveData.h"
@@ -50,6 +49,20 @@ void* overlay_loadaddr_1 = _overlay_group_addresses[1];
 void* overlay_loadaddr_2 = _overlay_group_addresses[2];
 void* overlay_tbl[2] = { _overlay_group_addresses[1], _overlay_group_addresses[2] };
 ccGame* game;
+
+// The "controller not detected" screen
+static char* padLostMsg[] = {
+    "The analog controller (DUALSHOCK%E2) is not detected.",
+    "Please insert an analog controller (DUALSHOCK%E2)",
+    "to controller port 1",
+    0,
+};
+int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 4;
+static ccLayer* padLostLayer;
+static slong padLostKanjiNum;
+static slong padLostDisp;
+static slong padLostKt;
+static ccKanji* padLostKanji[9];
 
 static void ccThMotherDelete(void* data);
 static void ccThLoadOverlay(ccTscb* tsm);
@@ -390,10 +403,128 @@ static void ccThMotherDelete(void* data)
     delete eventMng;
 }
 
-// In character cells
-static inline int PadConnected(ccPad* p)
+static void ccInitPadLostKanji(slong num, int kt, int color)
 {
-    return p->status == 0 ? 0 : 1;
+    slong i;
+
+    padLostLayer = new ccLayer(500, 0);
+    if (num >= 10) {
+        num = 9;
+    }
+    for (i = 0; i < num; i++) {
+        padLostKanji[(int)i] = new ccKanji(3, 16);
+        ccKanji* k = padLostKanji[(int)i];
+        k->SetDrawLayer(padLostLayer);
+        k->SetColor(color);
+        SetKanjiType(k, kt);
+        buttonIconKt = 0;
+        k->SetAlpha(0x80);
+    }
+    padLostKt = kt;
+    padLostKanjiNum = num;
+    padLostDisp = 1;
+}
+
+static inline void DeletePadLostKanji()
+{
+    slong i;
+
+    for (i = 0; i < padLostKanjiNum; i++) {
+        delete padLostKanji[(int)i];
+        padLostKanji[(int)i] = 0;
+    }
+    delete padLostLayer;
+    padLostLayer = 0;
+}
+
+static inline void DispPadLostKanji(int n, int x, int y, char* str)
+{
+    if (padLostDisp) {
+        ccKanji* k = padLostKanji[n];
+        k->SetPos(x, y);
+        k->Disp(str);
+    }
+}
+
+static inline void DispPadLostKanjiCenter(int n, int y, char* str)
+{
+    if (padLostDisp) {
+        slong w = ccKanjiStrWidth(str, padLostKt);
+        DispPadLostKanji(n, 260 - w / 2, y, str);
+    }
+}
+
+static inline void DispPadLostMsg()
+{
+    char** msg = padLostMsg;
+    int y;
+    slong i = 0;
+
+    if (padLostDisp) {
+        for (y = 250; i < 10; i++, y += 20) {
+            char* str = *msg++;
+            if (!str) {
+                break;
+            }
+            DispPadLostKanji(i + 5, 50, y, str);
+        }
+    }
+}
+
+// A DualShock in analog mode
+static inline int PadConnected(ccPad* pad)
+{
+    if (pad->status == 0) {
+        return 0;
+    }
+    if (pad->id == 7 && pad->press == 1) {
+        return 1;
+    }
+    return 0;
+}
+
+static int padLostCount;
+static slong padLostOpen;
+static slong padFoundCnt;
+static int padLostFade; // never set
+
+void ccResetPadLostCount()
+{
+    padLostCount = 0;
+}
+
+// Once a frame: shows the screen while the controller is missing. Returns whether the game may go on
+int ccCheckPadLost()
+{
+    if (padLostCount) {
+        return PadConnected(&ccSys->pad[0]) ? 1 : 0;
+    }
+    padLostCount++;
+
+    if (PadConnected(&ccSys->pad[0])) {
+        if (padLostOpen) {
+            padLostDisp = 0;
+            if (++padFoundCnt > 6) {
+                game->fade->DeleteFade(padLostFade);
+                DeletePadLostKanji();
+                padLostOpen = 0;
+                padFoundCnt = 0;
+                return 1;
+            }
+            return 0;
+        }
+        return 1;
+    }
+
+    padFoundCnt = 0;
+    if (!padLostOpen) {
+        ccInitPadLostKanji(10, 0, 20);
+        padLostOpen = 1;
+        game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+    }
+    game->fade->SendPacket();
+    DispPadLostMsg();
+    return 0;
 }
 
 void ccThMother(void* data)
@@ -401,7 +532,7 @@ void ccThMother(void* data)
     ccTscb* tsm;
     ccTscb* evTscb;
     int fn;
-    ccFont* fb;
+    slong end;
     tsm = (ccTscb*)data;
     tsm->name = "MOTHER";
     tsm->mask |= 3;
@@ -461,6 +592,7 @@ restart:
             goto restart;
         case 2:
 
+            ccSetNowLoading(0);
             ccSetupDemo();
 
             break;
@@ -492,33 +624,39 @@ restart:
         default:
 
             if (eventMng->enablePhase >= 4) {
-                if (!game->pauseFlag) {
+                if (game->pauseFlag) {
+                    ccCheckPadLost();
+                }
+                else {
                     if (PadConnected(&ccSys->pad[0]) == 0) {
                         FlipOff(game);
                         evTscb->mask &= ~2;
                         ccSleepThread(evTscb);
                         fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+                        ccInitPadLostKanji(10, 0, 20);
+                        end = 0;
                         while (1) {
                             game->fade->SendPacket();
-                            fb = font;
-                            font = fontSys;
-                            font->SetType(1);
-                            font->SetAlpha(0x80);
-                            font->SetLocate(16.0f, 10.0f);
-                            font->SetColor(20);
-                            font->MakePacketStr((char*)"P A U S E", 0);
-                            font->SetType(0);
-                            if (PadConnected(&ccSys->pad[0])) {
-                                font->SetLocate(18.0f, 16.0f);
-                                font->MakePacketStr((char*)"START button: Return to game", 0);
-                                font->SetColor(7);
+                            DispPadLostKanjiCenter(0, 170, (char*)"P A U S E");
+                            if (!PadConnected(&ccSys->pad[0])) {
+                                DispPadLostMsg();
+                            }
+                            else {
+                                DispPadLostKanjiCenter(1, 250, (char*)"START button: Return to game");
                                 if (ccSys->pad[0].push & SCE_PADstart) {
-                                    break;
+                                    end = 1;
+                                    padLostDisp = 0;
+                                }
+                                if (end) {
+                                    end++;
+                                    if (end >= 5) {
+                                        break;
+                                    }
                                 }
                             }
-                            font = fb;
                             tsm->Breath(1);
                         }
+                        DeletePadLostKanji();
                         game->fade->DeleteFade(fn);
                         WakeFlipOn(game);
                         ccWakeThread(evTscb);
@@ -592,7 +730,7 @@ static void ccSetupDemo()
     ccSys->SetFrameRate(1);
 
     ccSndSQLoad(7);
-    ccLoadOverlay(1, "cdrom0:\\DATA\\DEMO.PRG");
+    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\DEMO.PRG");
 
     saveData->NewGame(1);
 
@@ -630,7 +768,7 @@ static void ccSetupDesktop()
         return;
     }
 
-    ccLoadOverlay(1, "cdrom0:\\DATA\\DESKTOP.PRG");
+    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\DESKTOP.PRG");
 
     ccSetFileListDesktop();
 
@@ -690,7 +828,7 @@ static void ccSetupToppage()
         return;
     }
 
-    ccLoadOverlay(1, "cdrom0:\\DATA\\TOPPAGE.PRG");
+    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\TOPPAGE.PRG");
 
     ccSetFileListToppage();
 
@@ -744,7 +882,7 @@ static void ccSetupNewGame()
 
     scFadeDef->Init();
 
-    ccLoadOverlay(1, "cdrom0:\\DATA\\GCMN.PRG");
+    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\GCMN.PRG");
 
     ccSys->SetFrameRate(2);
 

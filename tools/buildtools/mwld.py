@@ -185,8 +185,10 @@ def stage(manifest, directory, scoped_overlays=False):
         exports, undefined = tables[obj['name']]
         unresolved.update(undefined - defined)
         if not scoped_overlays and obj['target'] != 'main':
+            # An overlay with its own copy of an inline function uses that one, even if main has another.
+            own = shared | (visible['main'] & visible[obj['target']])
             rename_symbols(directory / obj['name'],
-                           {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in (exports | undefined) & shared})
+                           {name: f'{name}{OVERLAY_SUFFIX}{obj["target"]}' for name in (exports | undefined) & own})
     fixed = {name: value for name, value in manifest.get('symbols', {}).items() if name in unresolved}
     return fixed, sections_by_obj
 

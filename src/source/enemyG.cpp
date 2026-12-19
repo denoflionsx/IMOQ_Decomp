@@ -1499,7 +1499,7 @@ void ccEnemyG::exclusive()
         float spdper;
         float lsc;
         int lbr;
-        spdper = speed / tParam->maxSpd;
+        spdper = speed / (1.2f * tParam->maxSpd);
         if (spdper < 0.5f) {
             lbr = 5;
             lsc = 2.0f;

@@ -128,7 +128,7 @@ Web_control::Web_control()
     scrweb.y = 12.0f;
     scrweb.hi = laysize.hi;
     scrweb.wid = 5.0f;
-    RepeatCount = 30;
+    RepeatCount = 30 * 5 / 6;
 
     ResetWebNews();
 }
@@ -313,7 +313,7 @@ void Web_control::MoveCur()
     if (ccSys->pad[0].push & saveData->assignPADcancel) {
         pushflg = 0;
         pushcnt = 0;
-        RepeatCount = 30;
+        RepeatCount = 30 * 5 / 6;
     }
 
     if (KeyRepeat(0x1000)) {

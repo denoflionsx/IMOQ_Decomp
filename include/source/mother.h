@@ -167,4 +167,7 @@ inline int InBattle(ccGame* g)
     return g->inBattle;
 }
 
+void ccResetPadLostCount();
+int ccCheckPadLost();
+
 #endif

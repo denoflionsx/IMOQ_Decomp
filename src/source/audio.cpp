@@ -6,10 +6,13 @@
 #include "source/MediaTbl.h"
 #include "source/ccSaveData.h"
 #include "source/dtmenu.h"
+#include "source/menuwin.h"
 #include "source/message.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/stream.h"
+#include "source/strdemo.h"
+#include "source/strmsg.h"
 #include "source/wavetbl.h"
 #include "system/fade.h"
 #include "system/font.h"
@@ -23,6 +26,42 @@
 
 static void BgmRead(void* data);
 static void ccThStrLock(void* data);
+
+static slong demoStrNum;
+static slong demoFrame;
+
+// Two movies lack subtitle marks in their streams: their last lines go by frame count
+static slong AdjustDemoMsg(slong msg)
+{
+    demoFrame++;
+
+    if (msg == -1) {
+        if (demoStrNum == 16 && demoFrame == 682) {
+            msg = 5;
+        }
+        else if (demoStrNum == 16 && demoFrame == 711) {
+            msg = -2;
+        }
+    }
+
+    if (demoStrNum == 16 && demoFrame == 739) {
+        msg = -1;
+    }
+
+    if (demoStrNum == 30) {
+        if (demoFrame == 680) {
+            msg = -1;
+        }
+        else if (demoFrame == 682) {
+            msg = 4;
+        }
+        else if (demoFrame == 731) {
+            msg = -2;
+        }
+    }
+
+    return msg;
+}
 
 // FAKEMATCH
 static double DroppedDouble(double a, double b)
@@ -195,7 +234,7 @@ Audio_control::Audio_control()
     Numremit = 10;
     shiftRemit = 7;
     UpRemit = 2;
-    RepeatCount = 30;
+    RepeatCount = 30 * 5 / 6;
 
     ResetData();
 }
@@ -460,10 +499,10 @@ int Audio_control::SelectMode()
         Infokanji[1].Disp(STR_STR_MODE);
         TimeAlphaCurDraw(21, 65, 0);
 
-        Infokanji[2].SetPos(165.0f, 140.0f);
+        Infokanji[2].SetPos(162.0f, 140.0f);
         Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 5));
 
-        Infokanji[3].SetPos(165.0f, 157.0f);
+        Infokanji[3].SetPos(162.0f, 157.0f);
         Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 6));
 
         break;
@@ -479,31 +518,31 @@ int Audio_control::SelectMode()
         TimeAlphaCurDraw(21, 100, 0);
 
         if (ClearFlagOf(saveData) >= volumeNum) {
-            Infokanji[2].SetPos(165.0f, 140.0f);
+            Infokanji[2].SetPos(162.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 3));
 
-            Infokanji[3].SetPos(165.0f, 157.0f);
+            Infokanji[3].SetPos(162.0f, 157.0f);
             Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 4));
         }
 
         else if (saveData->parodyFlag) {
-            Infokanji[2].SetPos(165.0f, 140.0f);
+            Infokanji[2].SetPos(162.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 9));
 
-            Infokanji[3].SetPos(165.0f, 157.0f);
+            Infokanji[3].SetPos(162.0f, 157.0f);
             Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 10));
         }
         else {
             dec2sjis(volumeNum, NO, 2, 0);
 
-            Infokanji[2].SetPos(165.0f, 140.0f);
+            Infokanji[2].SetPos(162.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 0));
 
             strcpy(STR, ccKanjiStrSeparate(STR_STR_LOCK, 1));
             strcat(STR, NO);
             strcat(STR, ccKanjiStrSeparate(STR_STR_LOCK, 2));
 
-            Infokanji[3].SetPos(165.0f, 157.0f);
+            Infokanji[3].SetPos(162.0f, 157.0f);
             Infokanji[3].Disp(STR);
         }
         break;
@@ -599,6 +638,11 @@ void Audio_control::SimplePlayStream(int num)
     unsigned int bgcol;
     ccTscb* tsmStrm;
     ccStream* ccs;
+    ccEvMsgData* sm;
+    ccLayer* msgLayer;
+    ccLayer* oldWinLayer;
+    ccLayer* oldMsgLayer;
+    ccMsgData m;
     bgcol = ccSys->bgColor;
     ccSys->SetClearColor(0);
 
@@ -614,15 +658,68 @@ void Audio_control::SimplePlayStream(int num)
         ccBreathThread(1);
     }
 
+    sm = evStrMsgTbl[num];
+    if (sm) {
+        msgLayer = new ccLayer(242, 0);
+        msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
+
+        oldWinLayer = menuWin->layer;
+        oldMsgLayer = ccMsg->layer;
+        menuWin->layer = msgLayer;
+        ccMsg->layer = msgLayer;
+    }
+
+    demoStrNum = num;
+    demoFrame = 0;
+    dtMenu->dispFlag = 0;
+
     for (;;) {
         if (tsmStrm->GetParamValue(0) == -1) {
+            if (sm) {
+                ccMsg->Close();
+            }
             break;
+        }
+
+        if (sm) {
+            int msg = ccGetStreamDemoMsg();
+            msg = AdjustDemoMsg(msg);
+            if (msg == -1) {
+                ccMsg->Close();
+            }
+            else if (msg != -2) {
+                ccEvMsgData* smn = &sm[msg];
+
+                if (saveData->strWinMode) {
+                    m.emode = 0x200;
+                    if (smn->emode & 0x2000) {
+                        m.emode |= 0x2000;
+                    }
+                    m.str[0] = 0;
+                    m.str[1] = ccKanjiStrSeparate(smn->str, 0);
+                    m.str[2] = ccKanjiStrSeparate(smn->str, 1);
+                    m.str[3] = ccKanjiStrSeparate(smn->str, 2);
+                    ccMsg->Change(&m, smn->name, -1, -1);
+                }
+            }
+            ccLayer::active = msgLayer;
+            ccMsg->Disp();
+            menuWin->Trans();
         }
 
         ccBreathThread(1);
     }
 
+    dtMenu->dispFlag = 1;
+
     ccDeleteThread(tsmStrm);
+
+    if (sm) {
+        ccBreathThread(3);
+        menuWin->layer = oldWinLayer;
+        ccMsg->layer = oldMsgLayer;
+        delete msgLayer;
+    }
 
     ccSys->SetClearColor(bgcol & 0xFFFFFF);
 }
@@ -801,10 +898,10 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
                 csr = n * 17 + 10;
                 TempStr = strList;
 
-                Infokanji[2].SetPos(165.0f, 140.0f);
+                Infokanji[2].SetPos(162.0f, 140.0f);
                 Infokanji[2].Disp(strList->comment);
 
-                Infokanji[3].SetPos(165.0f, 157.0f);
+                Infokanji[3].SetPos(162.0f, 157.0f);
                 Infokanji[3].Disp(ccKanjiStrSeparate(strList->comment, 1));
             }
             else {
@@ -826,10 +923,10 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
                 csr = n * 17 + 10;
                 TempStr = strList;
 
-                Infokanji[2].SetPos(165.0f, 140.0f);
+                Infokanji[2].SetPos(162.0f, 140.0f);
                 Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 7));
 
-                Infokanji[3].SetPos(165.0f, 157.0f);
+                Infokanji[3].SetPos(162.0f, 157.0f);
                 Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 8));
             }
             else {
@@ -870,10 +967,10 @@ void Audio_control::WriteList()
             kanji[n].Disp(colortitle);
             csr = n * 17 + 10;
 
-            Infokanji[2].SetPos(165.0f, 140.0f);
+            Infokanji[2].SetPos(162.0f, 140.0f);
             Infokanji[2].Disp(TempWave->comment);
 
-            Infokanji[3].SetPos(165.0f, 157.0f);
+            Infokanji[3].SetPos(162.0f, 157.0f);
             Infokanji[3].Disp(ccKanjiStrSeparate(TempWave->comment, 1));
         }
         else {

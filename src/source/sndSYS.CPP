@@ -688,9 +688,9 @@ int ccSndCommSeLoad()
     strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
 
     dataLoad.iopAddr = seHDaddrTop;
-    dataLoad.ofs = data[CommonSeOffset];
-    dataLoad.hdSize = data[CommonSeHeaderSize];
-    dataLoad.bdSize = data[CommonSeBodySize];
+    dataLoad.ofs = *data++;
+    dataLoad.hdSize = *data++;
+    dataLoad.bdSize = *data;
     dataLoad.spuAddr = 0x5010;
 
     ccSndCmd(0x9210, (spointer)&dataLoad);

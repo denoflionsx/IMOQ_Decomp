@@ -405,10 +405,10 @@ int ccConditionIconNum(ccChar* cmnd)
             break;
         case 6:
             if (con->speed) {
-                if (con->speedValue < 1.0f) {
+                if (con->speedValue < 1.2f) {
                     n1 = 2;
                 }
-                else if (con->speedValue > 1.0f) {
+                else if (con->speedValue > 1.2f) {
                     n1 = 22;
                 }
             }

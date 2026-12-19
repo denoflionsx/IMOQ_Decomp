@@ -60,7 +60,7 @@ char* epitaphStr02[3] = {
     "#RBecause the time left to us was short,\0"
     "#RWe were mistaken in our path.\0"
     "\0",
-    "#RBut now do we realize,\0"
+    "#RBut now do we realise,\0"
     "#RWe should change not the whole,\0"
     "#RBut the parts.\0",
 };
@@ -744,16 +744,16 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             }
 
             if (cp == plw.pw && tp == plw.pw) {
-                strcpy(str, ccKanjiStrSeparate(statusUpStr, sn));
                 if (un < 0) {
-                    un = -un;
-                    dec2sjis(un, strNum, 16, 0);
+                    dec2sjis(-un, strNum, 16, 0);
+                    strcpy(str, ccKanjiStrSeparate(statusUpStr, sn));
                     strcat(str, ccKanjiStrSeparate(statusUpStr, 1));
                     strcat(str, strNum);
                     strcat(str, ".");
                 }
                 else {
                     dec2sjis(un, strNum, 16, 0);
+                    strcpy(str, ccKanjiStrSeparate(statusUpStr, sn));
                     strcat(str, ccKanjiStrSeparate(statusUpStr, 0));
                     strcat(str, strNum);
                     strcat(str, ".");

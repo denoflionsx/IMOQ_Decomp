@@ -507,6 +507,9 @@ void Data_Control::TimeAlphaCurDraw(int x, int y, int Modeflg)
     m_Cur->SetAlpha(0x80);
 }
 
+// Rest of the message shown when neither slot has space for the saves
+extern char* saveSysMsgMEMFULL_Boot2;
+
 void Data_Control::InfoMessage(int pn, bool FLG)
 {
     int n;
@@ -548,12 +551,29 @@ void Data_Control::InfoMessage(int pn, bool FLG)
         }
     }
 
+    str = 0;
+    if ((pn & 0xFFF) == 0x29) {
+        str = saveSysMsgMEMFULL_Boot2;
+    }
+
+    if (str) {
+        for (n = 0; n < Max; n++) {
+            SetPosII(&m_KanjiInfo[n], Info_X, Info_Y + (n + 5) * m_hi);
+            if (strcmp(ccKanjiStrSeparate(str, n), "") != 0) {
+                m_KanjiInfo[n].Disp(ccKanjiStrSeparate(str, n), -1, 1.0f, 1.0f);
+            }
+            else {
+                break;
+            }
+        }
+    }
+
     if (pn & 0x3000) {
         DispButton((int)(Info_X + m_hi * 7.5), Info_Y + n * m_hi + m_hi);
     }
 }
 
-void Data_Control::YesNoDialogue(int dialog, bool FLG)
+void Data_Control::YesNoDialogue(int dialog, int line)
 {
     char ColStr[10] = "";
     int Y;
@@ -563,9 +583,9 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
     Y = 3;
     Y2 = 4;
 
-    if (FLG) {
-        Y = 5;
-        Y2 = 6;
+    if (line) {
+        Y = line;
+        Y2 = line + 1;
     }
 
     if (!dialog) {
@@ -767,7 +787,7 @@ void Data_Control::Init()
     m_dialog = 0;
     m_Pushflg = 0;
     m_Pushcnt = 0;
-    m_RepeatCount = 30;
+    m_RepeatCount = 30 * 5 / 6;
 
     if (m_pri > 0) {
         m_KanjiLayer = new ccLayer(m_pri, 0);
@@ -877,7 +897,7 @@ unsigned char Data_Control::CurRepeat(unsigned int key)
         return 1;
     }
     else if (ccSys->pad[0].unpush & key) {
-        m_RepeatCount = 30;
+        m_RepeatCount = 30 * 5 / 6;
         m_Pushflg = 0;
         return 0;
     }
@@ -887,7 +907,7 @@ unsigned char Data_Control::CurRepeat(unsigned int key)
         }
         m_Pushcnt++;
         if (m_Pushcnt == m_RepeatCount) {
-            m_RepeatCount = 9;
+            m_RepeatCount = 10 * 5 / 6;
             m_Pushcnt = 2;
             return 1;
         }
@@ -1029,6 +1049,7 @@ int BootMem_Control::Main_Control()
 void BootMem_Control::BootCheck()
 {
     int pn;
+    int line;
 
     pn = saveSys->GetResult();
 
@@ -1055,7 +1076,11 @@ void BootMem_Control::BootCheck()
             }
         }
 
-        YesNoDialogue(m_dialog, 1);
+        line = 6;
+        if ((pn & 0xFFF) == 0x29) {
+            line = 8;
+        }
+        YesNoDialogue(m_dialog, line);
     }
 
     InfoMessage(pn, 1);
@@ -1076,7 +1101,7 @@ void BootMem_Control::Init()
     m_dialog = 0;
     m_Pushflg = 0;
     m_Pushcnt = 0;
-    m_RepeatCount = 30;
+    m_RepeatCount = 30 * 5 / 6;
     m_SlotProc = 0;
 
     m_KanjiLayer = new ccLayer(0x82, 0);
@@ -1102,7 +1127,7 @@ void BootMem_Control::Init()
 
     m_hi = 17;
 
-    Info_X = 85;
+    Info_X = 40;
     Info_Y = m_hi * 7.5;
 
     m_KanjiInfo = new ccKanji[5];

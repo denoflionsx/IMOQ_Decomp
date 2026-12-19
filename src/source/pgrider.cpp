@@ -667,7 +667,7 @@ int ccPucciguso::ControlMove()
     float sy;
 
     // The search starts as soon as the button is pressed
-    if (game->area == 1 && searchFlag == 0 && (ccSys->pad[0].push & 0x10)) {
+    if (game->area == 1 && searchFlag == 0 && (ccSys->pad[0].push & 0x20)) {
         if (Search(puccigusoSearchTbl[id])) {
             searchFlag = 1;
             guideMode = 40;
@@ -827,7 +827,7 @@ int ccPucciguso::ControlMove()
         SetChatMsg(pgNothingLeftMessages[id], 0);
     }
 
-    if (game->area == 1 && searchFlag == 1 && (ccSys->pad[0].push & 0x10)) {
+    if (game->area == 1 && searchFlag == 1 && (ccSys->pad[0].push & 0x20)) {
         searchFlag = 0;
         guideMode = 0;
         searchWait = 0;
@@ -846,7 +846,7 @@ int ccPucciguso::GuideMove()
     float deg;
 
     if (guideMode == 1) {
-        if (ccSys->pad[0].push & 0x10) {
+        if (ccSys->pad[0].push & 0x20) {
             searchFlag = 0;
             guideMode = 0;
             searchWait = 0;
@@ -1175,8 +1175,8 @@ void ccPucciguso::AnimCtrl()
         anmPG->frameSpd = 256.0f * speedRate * rate;
     }
     else {
-        anm->frameSpd = 0x100;
-        anmPG->frameSpd = 0x100;
+        anm->frameSpd = 307;
+        anmPG->frameSpd = 307;
     }
 
     anmFlag = anm->AnimateForward();

@@ -22,6 +22,7 @@
 #include "source/menumsg.h"
 #include "source/msgtbl.h"
 #include "source/itemtbl.h"
+#include "source/mailtbl.h"
 #include "source/pgrace.h"
 
 short f_limitTbl[20] = {
@@ -32,39 +33,58 @@ short f_limitTbl[20] = {
 static char* saveSysMsgNOCARD1 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
 static char* saveSysMsgNOCARD2 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
 static char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
-static char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
-static char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
-                                  "683KB is needed.\0\0\0";
+static char* saveSysMsgTYPE_1 = "No memory card (8MB) (for\0PlayStation%E2) inserted in\0MEMORY CARD slot 1.\0\0";
+static char* saveSysMsgTYPE_2 = "No memory card (8MB) (for\0PlayStation%E2) inserted in\0MEMORY CARD slot 2.\0\0";
+static char* saveSysMsgMEMFULL = "There is not enough free space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
+static char* saveSysMsgMEMFULL_1 = "There is not enough free space on\0the memory card (8MB) (for\0PlayStation%E2) in MEMORY CARD slot 1.\0\0";
+static char* saveSysMsgMEMFULL_2 = "There is not enough free space on\0the memory card (8MB) (for\0PlayStation%E2) in MEMORY CARD slot 2.\0\0";
+static char* saveSysMsgMEMFULL2 = "To save this game, at least\0" "683 KB is needed.\0\0\0";
 static char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
+static char* saveSysMsgNOFORMAT_1 = "The memory card (8MB) (for\0PlayStation%E2) in MEMORY\0CARD slot 1 is not formatted.\0\0";
+static char* saveSysMsgNOFORMAT_2 = "The memory card (8MB) (for\0PlayStation%E2) in MEMORY\0CARD slot 2 is not formatted.\0\0";
 static char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
 static char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
 static char* saveSysMsgLOADSEL = "Select data to load.\0\0\0\0";
 static char* saveSysMsgLOAD = "Load this data?\0\0\0\0";
-static char* saveSysMsgLOADING1 = "Loading....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgLOADING2 = "Loading....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static char* saveSysMsgLOADING1 =
+    "Loading....  Do not remove memory\0card (8MB) (for PlayStation%E2) in\0MEMORY CARD slot 1, controller or\0reset/switch off console.\0";
+static char* saveSysMsgLOADING2 =
+    "Loading....  Do not remove memory\0card (8MB) (for PlayStation%E2) in\0MEMORY CARD slot 2, controller or\0reset/switch off console.\0";
 static char* saveSysMsgLOADEND = "Data loaded.\0\0\0\0";
 static char* saveSysMsgLOADERR = "Load failed.\0\0\0\0";
+static char* saveSysMsgLOADERR_1 = "Load failed! Check memory\0card (8MB) (for PlayStation%E2) in\0MEMORY CARD slot 1,\0and please try again.\0";
+static char* saveSysMsgLOADERR_2 = "Load failed! Check memory\0card (8MB) (for PlayStation%E2) in\0MEMORY CARD slot 2,\0and please try again.\0";
 static char* saveSysMsgSAVESEL = "Select a place to save.\0\0\0\0";
-static char* saveSysMsgSAVE1 = "Saving....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgSAVE2 = "Saving....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static char* saveSysMsgSAVE1 =
+    "Saving....  Do not remove memory\0card (8MB) (for PlayStation%E2) in\0MEMORY CARD slot 1, controller or\0reset/switch off console.\0";
+static char* saveSysMsgSAVE2 =
+    "Saving....  Do not remove memory\0card (8MB) (for PlayStation%E2) in\0MEMORY CARD slot 2, controller or\0reset/switch off console.\0";
 static char* saveSysMsgSAVEEND = "Data saved.\0\0\0\0";
 static char* saveSysMsgSAVEERR = "Save failed.\0\0\0\0";
 static char* saveSysMsgNEWWRITE = "Create new data?\0\0\0\0";
 static char* saveSysMsgOVERWRITE = "Data already exists.\0Overwrite data?\0\0\0";
-static char* saveSysMsgFORMAT1 = "Formatting....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgFORMAT2 = "Formatting....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static char* saveSysMsgFORMAT1 =
+    "Formatting....  Do not remove memory\0card (8MB) (for PlayStation%E2) in\0MEMORY CARD slot 1, controller or\0reset/switch off console.\0";
+static char* saveSysMsgFORMAT2 =
+    "Formatting....  Do not remove memory\0card (8MB) (for PlayStation%E2) in\0MEMORY CARD slot 2, controller or\0reset/switch off console.\0";
 static char* saveSysMsgFORMATEND = "Formatted memory card (8MB)\0(for PlayStation%E2).\0\0\0";
 static char* saveSysMsgFORMATERR = "Format failed.\0\0\0\0";
-static char* saveSysMsgMKDIR1 = "Creating save data.\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgMKDIR2 = "Creating save data.\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
+static char* saveSysMsgMKDIR1 =
+    "Creating save data.  Do not remove\0memory card (8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1, controller\0"
+    "or reset/switch off console.\0";
+static char* saveSysMsgMKDIR2 =
+    "Creating save data.  Do not remove\0memory card (8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2, controller\0"
+    "or reset/switch off console.\0";
 static char* saveSysMsgMKDIREND = "Save data created.\0\0\0\0";
 static char* saveSysMsgMKDIRERR = "Data creation failed.\0\0\0\0";
 static char* saveSysMsgClrDataOVERWRITE_10 =
     "Data about to be overwritten is\0#R.hack//INFECTION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
 static char* saveSysMsgClrDataOVERWRITE_11 = "Saving will result in loss of\0#R.hack//INFECTION Clear Data#W.\0Overwrite data?\0\0";
-static char* saveSysMsgClrDataOVERWRITE_20 = "Data about to be overwritten is\0#R.hack//MUTATION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
+static char* saveSysMsgClrDataOVERWRITE_20 =
+    "Data about to be overwritten is\0#R.hack//MUTATION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
 static char* saveSysMsgClrDataOVERWRITE_21 = "Saving will result in loss of\0#R.hack//MUTATION Clear Data#W.\0Overwrite data?\0\0";
-static char* saveSysMsgClrDataOVERWRITE_30 = "Data about to be overwritten is\0#R.hack//OUTBREAK Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
+static char* saveSysMsgClrDataOVERWRITE_30 =
+    "Data about to be overwritten is\0#R.hack//OUTBREAK Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
 static char* saveSysMsgClrDataOVERWRITE_31 = "Saving will result in loss of\0#R.hack//OUTBREAK Clear Data#W.\0Overwrite data?\0\0";
 static char* saveSysMsgClrDataOVERWRITE_40 = "Data about to be overwritten is\0#R.hack//QUARANTINE Clear Data#W.\0\0\0";
 static char* saveSysMsgClrDataOVERWRITE_41 = "Saving will result in loss of\0#R.hack//QUARANTINE Clear Data#W.\0Overwrite data?\0\0";
@@ -82,12 +102,30 @@ static char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved data.\0
 static char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
 static char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
 static char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
-static char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 683KB is needed to\0save this game.\0Start the game anyway?\0";
+static char* saveSysMsgNOCARD_Boot =
+    "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 683 KB is needed to\0save this game.\0Start the game anyway?\0";
 static char* saveSysMsgMEMFULL_Boot =
-    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 683KB\0is needed to save this game.\0Start the game anyway?\0";
+    "Insufficient free space on memory card (8MB) (for\0PlayStation%E2) in MEMORY CARD slot 1 or MEMORY CARD\0"
+    "slot 2. Insert a memory card (8MB) (for PlayStation%E2)\0with at least 683 KB of free space, or create some space\0"
+    "using the console's internal browser. Start the game anyway?\0";
+char* saveSysMsgMEMFULL_Boot2 = "\0\0\0";
+static char* saveSysMsgMEMFULL_Boot_1 =
+    "There is insufficient free space on memory card\0(8MB) (for PlayStation%E 2) in MEMORY CARD slot 1.\0"
+    "At least 683 KB is needed to save this game.\0Start the game anyway?\0";
+static char* saveSysMsgMEMFULL_Boot_2 =
+    "There is insufficient free space on memory card\0(8MB) (for PlayStation%E2) in MEMORY CARD slot 2.\0"
+    "At least 683 KB is needed to save this game.\0Start the game anyway?\0";
+
+// The texts that name the slot
+static char* saveSysMsgSlot[4][2] = {
+    { saveSysMsgNOFORMAT_1, saveSysMsgNOFORMAT_2 },
+    { saveSysMsgMEMFULL_1, saveSysMsgMEMFULL_2 },
+    { saveSysMsgTYPE_1, saveSysMsgTYPE_2 },
+    { saveSysMsgLOADERR_1, saveSysMsgLOADERR_2 },
+};
 
 // Indexed by message number
-static char* saveSysMsg[64] = {
+static char* saveSysMsg[66] = {
     0,
     0,
     0,
@@ -130,6 +168,8 @@ static char* saveSysMsg[64] = {
     saveSysMsgMKDIRERR,
     saveSysMsgNOCARD_Boot,
     saveSysMsgMEMFULL_Boot,
+    saveSysMsgMEMFULL_Boot_1,
+    saveSysMsgMEMFULL_Boot_2,
     saveSysMsgClrDataOVERWRITE_10,
     saveSysMsgClrDataOVERWRITE_11,
     saveSysMsgClrDataOVERWRITE_20,
@@ -154,7 +194,12 @@ static char* saveSysMsg[64] = {
     saveSysMsgDATA_BRK,
 };
 
+const slong LOAD_WAIT = 6;
+static slong loadWait;
+slong mcFormatted; // the card was formatted just now: make its save data next
 ccSaveSys* saveSys;
+slong volumeClearFlag; // clear data of some volume was found: all options are open
+slong bootCheckEndFlag;
 
 static void ccThSaveSys(ccTscb*);
 
@@ -328,12 +373,51 @@ void ccSaveSys::BootCheckReq()
     result = 4;
 }
 
+// Looks for clear data of volume vol on a card
+#pragma dont_inline on
+static int ccCheckVolumeClear(int vol, int portNum)
+{
+    ccSaveDataInfo infoTemp[12];
+    ccSaveDataInfo* info;
+    int i;
+
+    if (volumeClearFlag == 1) {
+        return 1;
+    }
+
+    memset(infoTemp, -1, sizeof(infoTemp));
+    info = infoTemp;
+    if (ccMc->ReadSys(portNum, 0, info, sizeof(infoTemp), vol) != 5) {
+        if (saveSys->CheckRightInfo(info)) {
+            for (i = 0; i < 12; i++) {
+                if (infoTemp[i].clearFlag == vol) {
+                    volumeClearFlag = 1;
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+#pragma dont_inline reset
+
+// The same for every volume
+static inline bool ccCheckVolumeClearAll(int portNum)
+{
+    for (int vol = 1; vol <= 4; vol++) {
+        ccCheckVolumeClear(vol, portNum);
+    }
+    return volumeClearFlag;
+}
+
 void ccSaveSys::BootCheckProccess()
 {
     int pr;
+    int ok;
     int chk0;
     int chk1;
     pr = 0;
+    ok = 0;
     while (1) {
         ccBreathThread(1);
 
@@ -345,9 +429,15 @@ void ccSaveSys::BootCheckProccess()
         case 0:
 
             chk0 = ccMc->CheckPort(0, 0);
+            ok = 0;
             if (chk0 != 3 && chk0 != 1 && chk0 != 0) {
-                proccess = 1;
-                result = 1;
+                if (!volumeClearFlag && !ccCheckVolumeClearAll(0)) {
+                    ok = 1; // the other card may still hold clear data
+                }
+                else {
+                    proccess = 1;
+                    result = 1;
+                }
             }
             pr++;
             break;
@@ -356,17 +446,27 @@ void ccSaveSys::BootCheckProccess()
 
             chk1 = ccMc->CheckPort(1, 0);
             if (chk1 != 3 && chk1 != 1 && chk1 != 0) {
+                if (!volumeClearFlag) {
+                    ccCheckVolumeClearAll(1);
+                }
+                proccess = 1;
+                result = 1;
+            }
+            if (ok == 1) {
                 proccess = 1;
                 result = 1;
             }
             pr++;
             break;
         case 2:
-            if (chk0 == 3) {
+            if (chk0 == 3 && chk1 == 3) {
                 result = 0x8029;
             }
+            else if (chk0 == 3) {
+                result = 0x802A;
+            }
             else if (chk1 == 3) {
-                result = 0x8029;
+                result = 0x802B;
             }
             else if (chk0 == 1 || chk0 == 0) {
                 result = 0x8028;
@@ -378,6 +478,7 @@ void ccSaveSys::BootCheckProccess()
             break;
         }
     }
+    bootCheckEndFlag = 1;
 }
 
 // Whether a memory card holds clear data of this volume or a later one
@@ -444,13 +545,26 @@ void ccSaveSys::MainProccess()
     if ((result & 0xFFF) == 1) {
         return;
     }
+    if ((result & 0xFFF) == 0x17) {
+        return;
+    }
     chk = ccMc->CheckPort(port, 0);
     if (chk == 0) {
         if (port == 0) {
-            result = 0x2005;
+            if (proccess == 8) {
+                result = 0x2018;
+            }
+            else {
+                result = 0x2005;
+            }
         }
         else {
-            result = 0x2006;
+            if (proccess == 8) {
+                result = 0x2018;
+            }
+            else {
+                result = 0x2006;
+            }
         }
         proccess = 1;
         return;
@@ -484,22 +598,7 @@ void ccSaveSys::MainProccess()
                         break;
                     }
                     if (operate == 1) {
-                        switch (volumeNum) {
-                        default:
-                            result = 0x103B;
-                            break;
-                        case 2:
-                            result = 0x103C;
-                            break;
-                        case 3:
-                            result = 0x103D;
-                            break;
-                        case 4:
-                            result = 0x103E;
-                            break;
-                        }
-                        proccess = 1;
-                        return;
+                        break;
                     }
                     result = 0x2008;
                     proccess = 1;
@@ -507,7 +606,7 @@ void ccSaveSys::MainProccess()
                 case 2:
 
                     if (operate == 1 || operate == 2) {
-                        result = 0x103A;
+                        result = 0x103C;
                         proccess = 1;
                     }
                     else {
@@ -522,16 +621,16 @@ void ccSaveSys::MainProccess()
                     if (operate == 1) {
                         switch (volumeNum) {
                         default:
-                            result = 0x103B;
-                            break;
-                        case 2:
-                            result = 0x103C;
-                            break;
-                        case 3:
                             result = 0x103D;
                             break;
-                        case 4:
+                        case 2:
                             result = 0x103E;
+                            break;
+                        case 3:
+                            result = 0x103F;
+                            break;
+                        case 4:
+                            result = 0x1040;
                             break;
                         }
                         proccess = 1;
@@ -540,16 +639,16 @@ void ccSaveSys::MainProccess()
 
                     switch (volumeNum) {
                     default:
-                        result = 0x1032;
-                        break;
-                    case 2:
                         result = 0x1034;
                         break;
-                    case 3:
+                    case 2:
                         result = 0x1036;
                         break;
-                    case 4:
+                    case 3:
                         result = 0x1038;
+                        break;
+                    case 4:
+                        result = 0x103A;
                         break;
                     }
                     proccess = 1;
@@ -572,32 +671,32 @@ void ccSaveSys::MainProccess()
             if (operate == 1 || operate == 2) {
                 switch (volumeNum) {
                 default:
-                    result = 0x103B;
-                    break;
-                case 2:
-                    result = 0x103C;
-                    break;
-                case 3:
                     result = 0x103D;
                     break;
-                case 4:
+                case 2:
                     result = 0x103E;
+                    break;
+                case 3:
+                    result = 0x103F;
+                    break;
+                case 4:
+                    result = 0x1040;
                     break;
                 }
             }
             else {
                 switch (volumeNum) {
                 default:
-                    result = 0x1032;
-                    break;
-                case 2:
                     result = 0x1034;
                     break;
-                case 3:
+                case 2:
                     result = 0x1036;
                     break;
-                case 4:
+                case 3:
                     result = 0x1038;
+                    break;
+                case 4:
+                    result = 0x103A;
                     break;
                 }
             }
@@ -627,32 +726,32 @@ void ccSaveSys::MainProccess()
             if (operate == 1 || operate == 2) {
                 switch (vol) {
                 default:
-                    result = 0x103B;
-                    break;
-                case 2:
-                    result = 0x103C;
-                    break;
-                case 3:
                     result = 0x103D;
                     break;
-                case 4:
+                case 2:
                     result = 0x103E;
+                    break;
+                case 3:
+                    result = 0x103F;
+                    break;
+                case 4:
+                    result = 0x1040;
                     break;
                 }
             }
             else {
                 switch (vol) {
                 default:
-                    result = 0x1032;
-                    break;
-                case 2:
                     result = 0x1034;
                     break;
-                case 3:
+                case 2:
                     result = 0x1036;
                     break;
-                case 4:
+                case 3:
                     result = 0x1038;
+                    break;
+                case 4:
+                    result = 0x103A;
                     break;
                 }
             }
@@ -682,8 +781,6 @@ void ccSaveSys::MainProccess()
         break;
     case 8:
 
-        proccess = 1;
-
         if (game) {
             game->gameCntStop = 1;
         }
@@ -694,9 +791,29 @@ void ccSaveSys::MainProccess()
             result = 0x10014;
         }
 
+        // The message shows for a few frames before the card is read
+        if (loadWait < 0 || loadWait > LOAD_WAIT) {
+            loadWait = 1;
+        }
+        if (loadWait == 0) {
+            loadWait = LOAD_WAIT;
+            return;
+        }
+        loadWait--;
+        if (loadWait > 0) {
+            return;
+        }
+
+        proccess = 1;
+
         sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
         if ((ret = ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, volumeNum)) == 5) {
-            result = 0x2018;
+            if (!mcDataBroken) {
+                result = 0x2041;
+            }
+            else {
+                result = 0x2018;
+            }
         }
         else {
             info = saveSys->GetInfo(fileNum);
@@ -708,13 +825,16 @@ void ccSaveSys::MainProccess()
                 result = 0x1017;
             }
             else {
-                result = 0x203F;
+                result = 0x2041;
             }
         }
 
         ccFree(sd);
         if (game) {
             game->gameCntStop = 0;
+        }
+        if (!saveData->voice && !volumeClearFlag) {
+            saveData->voice = 1;
         }
         break;
     case 9:
@@ -750,13 +870,16 @@ void ccSaveSys::MainProccess()
                 result = 0x1017;
             }
             else {
-                result = 0x203F;
+                result = 0x2041;
             }
         }
 
         ccFree(sd);
         if (game) {
             game->gameCntStop = 0;
+        }
+        if (!saveData->voice) {
+            volumeClearFlag = 1;
         }
         break;
     case 11:
@@ -771,16 +894,16 @@ void ccSaveSys::MainProccess()
             else {
                 switch (volumeNum) {
                 case 1:
-                    result = 0x102A;
-                    break;
-                case 2:
                     result = 0x102C;
                     break;
-                case 3:
+                case 2:
                     result = 0x102E;
                     break;
-                case 4:
+                case 3:
                     result = 0x1030;
+                    break;
+                case 4:
+                    result = 0x1032;
                     break;
                 }
             }
@@ -809,6 +932,10 @@ void ccSaveSys::MainProccess()
 
         SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
 
+        // Until the new data is written, the file holds this text
+        char broken[] = "corrupted data";
+        ccMc->DataWrite(port, 0, fileNum, broken, sizeof(broken));
+
         info = saveSys->GetInfo(fileNum);
         info->status = 1;
         info->level = saveData->GetSpcParam(0)->base.level;
@@ -824,7 +951,12 @@ void ccSaveSys::MainProccess()
         }
         else {
             if (ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) == 6) {
-                result = 0x201D;
+                if (ccMc->CheckFull(port, 0)) {
+                    result = 0x2008;
+                }
+                else {
+                    result = 0x201D;
+                }
             }
             else {
                 result = 0x101C;
@@ -842,9 +974,12 @@ void ccSaveSys::MainProccess()
 
         if (ccMc->Format(port, 0) == 8) {
             result = 0x2023;
+            mcFormatted = 0;
         }
         else {
             result = 0x1022;
+            mcFormatted = 1;
+            fileNum = 0;
         }
         break;
     case 15: {
@@ -855,6 +990,7 @@ void ccSaveSys::MainProccess()
         mkdirres = ccMc->MakeDir(port, 0);
         if (mkdirres == 9 || mkdirres == 6) {
             result = 0x2027;
+            mcFormatted = 0;
             break;
         }
         result = 0x1026;
@@ -873,12 +1009,12 @@ void ccSaveSys::NextProccess(int sel)
     case 0x1D:
     case 0x23:
     case 0x27:
-    case 0x3A:
-    case 0x3B:
     case 0x3C:
     case 0x3D:
     case 0x3E:
     case 0x3F:
+    case 0x40:
+    case 0x41:
         result = 0;
         proccess = 1;
         return;
@@ -910,15 +1046,16 @@ void ccSaveSys::NextProccess(int sel)
 
         return;
     case 0x22:
-        result = 2;
-        proccess = 1;
-        return;
-    case 0x32:
-
-        result = 0x8033;
-        proccess = 1;
+        if (port == 0) {
+            result = 0x10024;
+        }
+        else {
+            result = 0x10025;
+        }
+        proccess = 0xF;
         return;
     case 0x34:
+
         result = 0x8035;
         proccess = 1;
         return;
@@ -930,10 +1067,14 @@ void ccSaveSys::NextProccess(int sel)
         result = 0x8039;
         proccess = 1;
         return;
-    case 0x33:
+    case 0x3A:
+        result = 0x803B;
+        proccess = 1;
+        return;
     case 0x35:
     case 0x37:
     case 0x39:
+    case 0x3B:
         if (sel == 0) {
             result = 0;
             proccess = 1;
@@ -949,8 +1090,8 @@ void ccSaveSys::NextProccess(int sel)
 
         return;
     case 0x26:
-        result = 2;
-        proccess = 1;
+        result = 4;
+        proccess = 0xC;
         return;
     case 0x1E:
         if (sel == 0) {
@@ -994,6 +1135,8 @@ void ccSaveSys::NextProccess(int sel)
         return;
     case 0x28:
     case 0x29:
+    case 0x2A:
+    case 0x2B:
         if (sel == 0) {
             return;
         }
@@ -1001,12 +1144,8 @@ void ccSaveSys::NextProccess(int sel)
         proccess = 1;
 
         return;
-    case 0x2A:
-
-        result = 0x802B;
-        proccess = 1;
-        return;
     case 0x2C:
+
         result = 0x802D;
         proccess = 1;
         return;
@@ -1018,10 +1157,14 @@ void ccSaveSys::NextProccess(int sel)
         result = 0x8031;
         proccess = 1;
         return;
-    case 0x2B:
+    case 0x32:
+        result = 0x8033;
+        proccess = 1;
+        return;
     case 0x2D:
     case 0x2F:
     case 0x31:
+    case 0x33:
         if (sel == 0) {
             result = 1;
             proccess = 1;
@@ -1042,7 +1185,21 @@ char* ccSaveSys::GetMessage(int pn)
 {
     char* str;
 
-    str = saveSysMsg[pn & 0xFFF];
+    if ((pn & 0xFFF) == 0x3C) {
+        str = saveSysMsgSlot[0][saveSys->port];
+    }
+    else if ((pn & 0xFFF) == 0x8) {
+        str = saveSysMsgSlot[1][saveSys->port];
+    }
+    else if ((pn & 0xFFF) == 0x7) {
+        str = saveSysMsgSlot[2][saveSys->port];
+    }
+    else if ((pn & 0xFFF) == 0x18) {
+        str = saveSysMsgSlot[3][saveSys->port];
+    }
+    else {
+        str = saveSysMsg[pn & 0xFFF];
+    }
     return str;
 }
 
@@ -1108,12 +1265,12 @@ void ccSaveData::Init(int flag)
     townMoveFlag = 1;
     lastTown = 0;
     assignPADaction = 0x40;
-    assignPADpersonal = 0x10;
     assignPADchat = 0x80;
     assignPADoption = 0x800;
     assignPADmap = 0x100;
     assignPADok = 0x40;
-    assignPADcancel = 0x20;
+    assignPADcancel = 0x10;
+    assignPADpersonal = 0x20;
     assignPADcamIn = 8;
     assignPADcamOut = 2;
     assignPADcamReset = 4;
@@ -1297,6 +1454,16 @@ void ccSaveData::Init(int flag)
     saveDataEx->ClearFlag();
 }
 
+// Clears the mail table's flags and puts cancel on triangle and the personal menu on circle
+static inline void ResetMailAndPad()
+{
+    for (int i = 0; i < 375; i++) {
+        MailTbl[i].mailFlg = 0;
+    }
+    saveData->assignPADcancel = 0x10;
+    saveData->assignPADpersonal = 0x20;
+}
+
 void ccSaveData::NewGame(int f)
 {
     int i;
@@ -1305,6 +1472,8 @@ void ccSaveData::NewGame(int f)
     ccSpcParam* d;
     ccCharBaseParam* base;
     char* nl;
+
+    ResetMailAndPad();
     for (i = 0; i < 21; i++) {
         s = &charTbl[i];
 
@@ -1426,6 +1595,8 @@ void ccSaveData::LoadGame()
     ccSpcParamData* s;
     char* nl;
     int j;
+
+    ResetMailAndPad();
     for (i = 0; i < 21; i++) {
         base = &GetSpcParam(i)->base;
         if (i == 0) {
@@ -1472,6 +1643,8 @@ void ccSaveData::ConvGame()
     ccSpcParam* d;
     ccItemList* il;
     short* sl;
+
+    ResetMailAndPad();
     for (i = 1; i < 21; i++) {
         if (!(partyMemberFlag & (1 << i))) {
             s = &charTbl[i];

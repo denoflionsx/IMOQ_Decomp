@@ -199,6 +199,7 @@ void ccLoadDisp::townSetup()
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
+        buttonIconKt = 0;
     }
     towntype = worldman->GetTownType() * 3;
     strcpy(dest1, townNameTbl[towntype]);
@@ -220,10 +221,11 @@ void ccLoadDisp::serverSetup()
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
+        buttonIconKt = 0;
     }
     strcpy(svname1, serverNameTbl[game->server]);
 
-    strcpy(svname2, "Server");
+    strcpy(svname2, "server");
     sx = 364.0f;
     sy = 40.0f;
 }
@@ -241,6 +243,7 @@ void ccLoadDisp::fieldSetup()
         kanji[i] = new ccKanji(3, 10);
         kanji[i]->SetDrawLayer(loadLayer);
         SetKt(kanji[i], 2);
+        buttonIconKt = 0;
     }
     paramA = worldman->GetWordParamPtr(worldman->A);
     strA = paramA->word;

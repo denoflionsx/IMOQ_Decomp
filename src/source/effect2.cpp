@@ -633,7 +633,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
             sceVu0ApplyMatrix(elements[i].elm->m_speed, mat, offset);
 
             ClearVector(offset);
-            offset[0] = 10.0f;
+            offset[0] = 10.0f * 1.2f;
             sceVu0ApplyMatrix(elements[i].elm->m_accel, mat, offset);
 
             elements[i].elm->m_dirc[1] = tan;
@@ -1453,7 +1453,7 @@ void ccConvergenceElement::Shock3(float* _pos)
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
-    v = 45.0f;
+    v = 45.0f * 1.2f;
 
     switch (m_attr & 0xFC) {
     case 0x8:
@@ -1475,7 +1475,7 @@ void ccConvergenceElement::Shock4(float* _pos)
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
-    v = 45.0f;
+    v = 45.0f * 1.2f;
 
     switch (m_attr) {
     case 0x10: {
@@ -1873,7 +1873,7 @@ ccIceUpheavalMngrElement::~ccIceUpheavalMngrElement()
 void ccIceUpheavalMngrElement::Delete()
 {
     sceVu0FVECTOR d;
-    float v = 45.0f;
+    float v = 45.0f * 1.2f;
     ccEffect* eff;
     sceVu0FVECTOR s;
     ClearVector(s);
@@ -2468,7 +2468,7 @@ ccEffectElement* ccTreeUpheavalMngrElement::_EntryLevel4(int s)
     eff = new ccTreeUpheavalElement(-1);
 
     if (eff) {
-        eff->m_life = 80;
+        eff->m_life = 80 * 5 / 6;
 
         if (s < 5) {
             r = 450.0f;
@@ -2671,7 +2671,7 @@ ccEffectElement* ccSoilUpheavalMngrElement::_Entry(int s)
     eff = new ccSoilUpheavalElement(-1);
 
     if (eff) {
-        eff->m_life = 80;
+        eff->m_life = 80 * 5 / 6;
 
         if (s < 5) {
             r = 250.0f;
@@ -2938,7 +2938,7 @@ void ccWaterSummonsElement::Level4()
                     ClearVector(r);
                     r[0] = DEG2RAD(-0x4000);
                     r[2] = ccRandF(3.1415927f);
-                    v = 45.0f;
+                    v = 45.0f * 1.2f;
 
                     effRadiateSomething2(elements->elm.m_pos, r, v, 8, 10);
 
@@ -3883,7 +3883,7 @@ void ccSoilSummonsElement::Main()
                         ccMenu->menuNoiz->SetNoizBs(20);
                         cameraShake(2, 2, 20, 2);
                     }
-                    effRadiateSomething(elm->m_pos, elm->m_dirc, 45.0f, 4, 4);
+                    effRadiateSomething(elm->m_pos, elm->m_dirc, 45.0f * 1.2f, 4, 4);
 
                     if (i == 0 && ccSkillEntryCheck(m_skillPtr)) {
                         SkillDamage(m_skillPtr);
@@ -4816,11 +4816,11 @@ void ccDarkHandElement::Draw()
     }
     else if (cnt < LIFTUP) {
         m_speed[0] = m_speed[1] = m_speed[2] = m_speed[0] - 1.1f;
-        offset[2] += m_speed[0];
+        offset[2] += 1.2f * m_speed[0];
     }
     else if (cnt < STOP) {
         m_speed[0] = m_speed[1] = m_speed[2] = ElementSpeedX(this) * -0.5f;
-        offset[2] += m_speed[0];
+        offset[2] += 1.2f * m_speed[0];
     }
     else if (cnt < WAIT) {
         if (cnt == STOP) {
@@ -4829,7 +4829,7 @@ void ccDarkHandElement::Draw()
         m_speed[0] = m_speed[1] = m_speed[2] = -10.0f;
     }
     else {
-        offset[2] += m_speed[0];
+        offset[2] += 1.2f * m_speed[0];
     }
 
     hand->AnimateForward();
@@ -5625,11 +5625,11 @@ static inline void SoilBurst(ccSoilUpheavalElement* e)
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
-    effUpheavalFragment(e->m_pos, r, 40.0f, 2, 0);
-    effRadiateSomething2(e->m_pos, r, 45.0f, e->m_attr, 4);
+    effUpheavalFragment(e->m_pos, r, 40.0f * 1.2f, 2, 0);
+    effRadiateSomething2(e->m_pos, r, 45.0f * 1.2f, e->m_attr, 4);
     ClearVector(r);
     r[0] = DEG2RAD(-0x4000);
-    effUpheavalFlash(e->m_pos, r, 40.0f, 6, 0);
+    effUpheavalFlash(e->m_pos, r, 40.0f * 1.2f, 6, 0);
     effSummonRingElement(e->m_sp, e->m_dirc, 0xCA);
 }
 
@@ -5658,17 +5658,17 @@ void ccSoilUpheavalElement::Draw()
     }
     else if (cnt < LIFTUP) {
         speed[0] += -1.1f;
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
     else if (cnt < STOP) {
         speed[0] = -0.5f * speed[0];
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
     else if (cnt < WAIT) {
         speed[0] = -10.0f;
     }
     else {
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
 
     sceVu0CopyVector(m_offset, offset);
@@ -5748,17 +5748,17 @@ void ccTreeUpheavalElement::Draw()
     }
     else if (cnt < LIFTUP) {
         speed[0] += -1.1f;
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
     else if (cnt < STOP) {
         speed[0] = -0.5f * speed[0];
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
     else if (cnt < WAIT) {
         speed[0] = -10.0f;
     }
     else {
-        offset[2] += speed[0];
+        offset[2] += 1.2f * speed[0];
     }
 
     sceVu0CopyVector(m_offset, offset);
@@ -5774,12 +5774,12 @@ void ccTreeUpheavalElement::Draw()
             AnimateFade();
         }
         else {
-            effUpheavalFragment(m_pos, r, 40.0f, 2, 2);
-            effRadiateSomething2(m_pos, r, 45.0f, m_attr, 4);
+            effUpheavalFragment(m_pos, r, 40.0f * 1.2f, 2, 2);
+            effRadiateSomething2(m_pos, r, 45.0f * 1.2f, m_attr, 4);
 
             ClearVector(r);
             r[0] = DEG2RAD(-0x4000);
-            effUpheavalFlash(m_pos, r, 40.0f, 6, 2);
+            effUpheavalFlash(m_pos, r, 40.0f * 1.2f, 6, 2);
 
             SetFade(1.0f, 0.0f, 10.0f);
             m_proccess++;

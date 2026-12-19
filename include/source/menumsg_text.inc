@@ -40,11 +40,19 @@ char* datadrainDemoMenuInfo[2] = {
     "Demo will not run during Data Drain.\0\0",
 };
 
+// Second line of the controller help, shown under ctrlMenuHelp
+char* ctrlMenuCameraHelp[4] = {
+    "",
+    "Camera rotation is opposite A-1.",
+    "",
+    "Camera rotation is opposite B-1.",
+};
+
 char* ctrlMenuHelp[4] = {
-    "Current settings: #YA-1#W.\0\0\0",
-    "Current settings: #YA-2#W.\0Camera rotation is opposite A-1.\0",
-    "Current settings: #YB-1#W.\0\0\0",
-    "Current settings: #YB-2#W.\0Camera rotation is opposite B-1.\0",
+    "Current settings: #YA-1#W.",
+    "Current settings: #YA-2#W.",
+    "Current settings: #YB-1#W.",
+    "Current settings: #YB-2#W.",
 };
 
 char* voiceMenuInfo[2] = {
@@ -177,19 +185,19 @@ char* statusMenuStr[6] = {
 char* statusClassStr = "Twin Blade\0Blademaster\0Heavy Blade\0Heavy Axeman\0Long Arm\0Wavemaster\0";
 
 char* statusMenuHelp[5][15] = {
-    { "Equipped Weapon\0\x81\xA2 button: view status of weapon.\0", "Equipped Head Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Body Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Hand Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Leg Armor\0\x81\xA2 button: view status of armor.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evade opponent's attacks.\0\0" },
+    { "Equipped Weapon\0%6 button: view status of weapon.\0", "Equipped Head Armour\0%6 button: view status of armour.\0", "Equipped Body Armour\0%6 button: view status of armour.\0", "Equipped Hand Armour\0%6 button: view status of armour.\0", "Equipped Leg Armour\0%6 button: view status of armour.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evade opponent's attacks.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Magic power.\0\0", "Defense against opponent's\0magics.\0", "Magic accuracy.\0\0", "Evade opponent's magics.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Affects Earth Element\0attack and defense.\0", "Affects Water Element\0attack and defense.\0", "Affects Fire Element\0attack and defense.\0", "Affects Wood Element\0attack and defense.\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Affects Thunder Element\0attack and defense.\0", "Affects Darkness Element\0attack and defense.\0", "Prevents curse, sleep, charm,\0confusion, and magic down.\0", "Prevents poison, paralysis, slow,\0physical, and element down.\0" },
-    { "\x81\xA2 button: view status.\0\0", "\x81~ button: change equipment.\0\x81\xA2 button: view status.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evasion against opponent's\0attacks.\0" },
+    { "%6 button: view status.\0\0", "\x81~ button: change equipment.\0%6 button: view status.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evasion against opponent's\0attacks.\0" },
 };
 
 char* equipChangeStr[5] = {
-    "Equipped        Weapon:         Available       Weapon:         ",
-    "Equipped        Head Armor:     Available       Head Armor:     ",
-    "Equipped        Body Armor:     Available       Body Armor:     ",
-    "Equipped        Hand Armor:     Available       Hand Armor:     ",
-    "Equipped        Leg Armor:      Available       Leg Armor:      ",
+    "Equipped Weapon:                Available Weapon:               ",
+    "Equipped Head Armour:           Available Head Armour:          ",
+    "Equipped Body Armour:           Available Body Armour:          ",
+    "Equipped Hand Armour:           Available Hand Armour:          ",
+    "Equipped Leg Armour:            Available Leg Armour:           ",
 };
 
 // Unused
@@ -209,7 +217,7 @@ char* partyMenuHelp[3] = {
 char* partyMenuWarn[5] = {
     "You can only form parties in towns.\0\0",
     "You cannot use this command\0unless in a party.\0\0",
-    "Only 3 members to a party.\0Please remove current member by\0choosing \"Remove\" or \"Disband.\"\0",
+    "Only 3 members to a party.\0Please remove current member by\0choosing \"Remove\" or \"Disband\".\0",
     "There are no members to join\0your party.\0\0",
     "There is no response to the\0Flash Mail.\0Player is absent from The World.\0",
 };
@@ -259,7 +267,7 @@ char* timeIdolRankDefStr[10] = {
 };
 
 char* fountainMenuHelp[29] = {
-    "This spring has a strange feel.\0Maybe I should throw in a\0weapon or a piece of armor.\0",
+    "This spring has a strange feel.\0Maybe I should throw in a\0weapon or a piece of armour.\0",
     "You have nothing to throw in.\0\0\0",
     "Throw in #G\0\0\0",
     " #Wwas thrown in.\0\0\0",
@@ -455,7 +463,7 @@ char* raceMenuHelp[8] = {
     "Start the race with this Grunty?\0\0\0",
     "Race Paused\0\0\0",
     "Do you wish to quit?\0\0\0",
-    "The current record is\0:\0:\0",
+    "Your current time is\0:\0:\0",
 };
 
 char* dialogContinue = "Continue        Quit            ";
@@ -464,16 +472,16 @@ char* raceMenuStr[4] = {
     "Rankings        1st Place       2nd Place       3rd Place       ",
     ":",
     "Speed           Acceleration    Turning         ",
-    "\x81~ \x81\xA2 \x81\x9B %9%A        ",
+    "%8 %5 %6 %9%A        ",
 };
 
-char* registMenuTag = "Weapons         Armors          Items           Key Items       ";
+char* registMenuTag = "Weapons         Armours         Items           Key Items       ";
 
 char* registMenuHelp[4] = {
     "There are no items you can\0register.\0\0",
     " items were registered to the\0list from your possession.\0\0",
     " items were registered to the\0list from Elf's Haven.\0\0",
-    "Number of items registered:\0#Y more items need to be registered\0to complete the list.\0",
+    "Number of items registered:\0 more items need to be registered\0to complete the list.\0",
 };
 
 char* registMenuSubTag[4] = {
@@ -506,7 +514,7 @@ char* gateWordListMsg[133] = {
     "Area known as the \"Protected Area\"\0according to a post on the Board.\0\0",
     "Area posted on the Board where\0the girl like figure was\0witnessed.\0",
     "Area invited to by Elk.\0\0\0",
-    "Area revealed by Mistral.\0Rumored to be dangerous.\0\0",
+    "Area revealed by Mistral.\0Rumoured to be dangerous.\0\0",
     "Area revealed from BlackRose's\0investigation.\0\0",
     "Area revealed by Bob.\0\0\0",
     "Area revealed by Linda.\0\0\0",

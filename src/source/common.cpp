@@ -633,12 +633,12 @@ void ccChar::ConditionTimeCount()
 
     if (condition.speed > 0) {
         if (!--condition.speed) {
-            condition.speedValue = 1.0f;
+            condition.speedValue = 1.2f;
         }
     }
     else if (condition.speed < 0) {
         condition.speed = 0;
-        condition.speedValue = 1.0f;
+        condition.speedValue = 1.2f;
     }
 
     int sv;
@@ -838,7 +838,7 @@ void ccChar::ClearCondition()
     condition.regeneHP = 0;
     condition.regeneSP = 0;
     condition.speed = 0;
-    condition.speedValue = 1.0f;
+    condition.speedValue = 1.2f;
 
     condition.hold = 0;
 
@@ -2048,7 +2048,7 @@ void ccChar::DispConditionEffect()
     }
 
     if (condition.speed) {
-        if (!(condition.speedValue <= 1.0f)) {
+        if (!(condition.speedValue <= 1.2f)) {
             if (conditionNum == 22) {
                 goto keepEffect;
             }
@@ -2056,7 +2056,7 @@ void ccChar::DispConditionEffect()
                 selectEffect = 22;
             }
         }
-        if (condition.speedValue < 1.0f) {
+        if (condition.speedValue < 1.2f) {
             if (conditionNum == 2) {
                 goto keepEffect;
             }

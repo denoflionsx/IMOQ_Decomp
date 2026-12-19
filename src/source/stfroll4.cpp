@@ -438,6 +438,10 @@ void StfRoll4Ctrl::SetSplineRoute(StfRoll4Spline* obj, int type)
 
 void StfRoll4Ctrl::Main()
 {
+    if (ccSys->pad[0].push & 0x800) {
+        exitFlag = 1;
+    }
+
     ScrollCredits();
     FadeUpdate();
     DrawCreditsAndLogo();

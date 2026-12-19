@@ -286,7 +286,7 @@ void ccParticleCritical(ccChar* target)
         pos[2] += 0.5f * target->base->height;
         sceVu0CopyVector(eff->offset, pos);
 
-        eff->lifeTime = 50;
+        eff->lifeTime = 50 * 5 / 6;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
 
@@ -333,7 +333,7 @@ void ccParticleDying(ccChar* target)
         pos[2] += 0.5f * target->base->height;
         sceVu0CopyVector(eff->offset, pos);
 
-        eff->lifeTime = 50;
+        eff->lifeTime = 50 * 5 / 6;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
 
@@ -372,7 +372,7 @@ void ccParticleNoDamage(ccChar* target)
         pos[2] += 0.5f * target->base->height;
         sceVu0CopyVector(eff->offset, pos);
 
-        eff->lifeTime = 50;
+        eff->lifeTime = 50 * 5 / 6;
         eff->velocity = 10.0f;
         eff->temp[0].i = 0;
 

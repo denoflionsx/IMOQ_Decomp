@@ -1631,11 +1631,11 @@ static int Int2StrFF(char* str, int r, int k)
     return i;
 }
 
-// Fly-font glyph indices; no terminator
+// Fly-font glyph indices
 #pragma align(8)
 static const char ffstrLEVELDOWN[10] = { '1', '.', '2', '.', '1', ' ', '3', '4', '5', '6' };
-static const char ffstrMISS[4] = { '+', ',', '-', '-' };
-static const char ffstrEXP[3] = { '.', '/', '0' };
+static const char ffstrMISS[] = "!";
+static char ffstrEXP[] = "./0";
 #pragma align
 
 ccDamUprStr* ccEntryFlyFontNewExp(int col, int exp, float*, ccChar* ch)

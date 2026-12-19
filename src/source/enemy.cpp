@@ -853,6 +853,7 @@ void ccEnemy::animEnemy()
 {
     ccChunkName anmName1;
     ccChunkName anmName2;
+    unsigned int base = 307; // 256 * 6 / 5
     float lspf;
     unsigned short lspd;
     float lcr;
@@ -868,7 +869,7 @@ void ccEnemy::animEnemy()
         }
     }
 
-    lspd = 256;
+    lspd = base;
 
     if (1.0f != (lcr = tParam->anmSpd)) {
         switch (moveFlag) {
@@ -876,13 +877,13 @@ void ccEnemy::animEnemy()
         default:
 
             if (!mycon->dead && actNum != 6) {
-                lspf = 256.0f * (1.0f + crisisRate);
+                lspf = base * (1.0f + crisisRate);
                 lspd = lspf;
             }
             break;
         case 1:
 
-            lspf = lcr * (256.0f * (speed / maxSpd));
+            lspf = base * (lcr * (speed / maxSpd));
             lspd = lspf;
             break;
         case 2:
@@ -892,16 +893,14 @@ void ccEnemy::animEnemy()
 
             selectTarget(0);
 
-            lcr = targetDist / 400.0f;
-            if (lcr > 1.0f) {
-                lcr = 1.0f;
+            lspf = targetDist / 400.0f;
+            if (lspf > 1.0f) {
+                lspf = 1.0f;
             }
-            if (lcr < 0.0f) {
-                lcr = 0.0f;
+            if (lspf < 0.0f) {
+                lspf = 0.0f;
             }
-            lcr = 1.0f - lcr;
-
-            lspf = 256.0f + 512.0f * lcr;
+            lspf = base + 2.0f * ((1.0f - lspf) * base);
             lspd = lspf;
 
             actNum = lact;
@@ -911,8 +910,8 @@ void ccEnemy::animEnemy()
         }
     }
 
-    if (lspd < 64) {
-        lspd = 64;
+    if (lspd < base / 2) {
+        lspd = base / 2;
     }
 
     anm->frameSpd = lspd;
