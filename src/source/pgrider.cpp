@@ -157,12 +157,6 @@ static void ccThPuccigusoDelete(void*);
 static void ccPuccigusoExit();
 static void ccPuccigusoCheckNote(ccAnmNote* note);
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
 {
     a->funcNoteProcess = func;

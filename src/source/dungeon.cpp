@@ -6285,8 +6285,9 @@ void DUNGEON::SetRoom(int lvl, int idx)
             room[lvl][idx]->GetAmbient(ambient);
             AddLight(directLight);
             cc3d->SetAmbient(ambient);
-#pragma stale_hascall(0, 0, 0, 1)
-            cc3d->SetFog(32767.0f, 65536.0f, 0.0f, 100.0f, 0);
+            float zero = 0.0f;
+#pragma stale_hascall(0, 0, 1, 1)
+            cc3d->SetFog(32767.0f, 65536.0f, zero, 100.0f, 0);
 
             rotate[lvl][idx] = 0.0f;
 

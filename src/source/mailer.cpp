@@ -39,12 +39,6 @@ static inline float BottomRowY(float hi, int y)
     return hi - 8.0f + y;
 }
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 int MailList_control::MainMailer()
 {
     int replyflg;

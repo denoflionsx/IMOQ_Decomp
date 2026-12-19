@@ -259,12 +259,6 @@ static void ccThSaveSys(ccTscb* tscb)
     }
 }
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 ccSaveSys::ccSaveSys()
 {
     InitInfo();
@@ -3022,8 +3016,6 @@ void ccSaveData::AddTradeCount(int charType, int id)
     }
 }
 
-extern "C" int fptosi(float value);
-
 void ccSaveData::AddLvErosion(int n, float f)
 {
     int erosionTbl[16] = { 7, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20 };
@@ -3037,7 +3029,7 @@ void ccSaveData::AddLvErosion(int n, float f)
 
     n = erosionTbl[static_cast<int>(n + 5)];
     f *= n;
-    erosion += fptosi(f);
+    erosion += (int)f;
     if (erosion > 100) {
         erosion = 100;
     }

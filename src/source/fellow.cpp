@@ -42,12 +42,6 @@ ccFellow* nowFellowPtr;
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 inline ccNoteFunc& NoteFunc(ccAnm* a)
 {
     return a->funcNoteProcess;
@@ -645,8 +639,6 @@ inline void ccFellow::SetTargetDirc()
 }
 
 // Skill and attack phases, idle reactions, death fades, animation
-extern "C" unsigned int fptoui(float value);
-
 void ccFellow::Action()
 {
     if (skillID == 1 && targetChar && ccCheckTarget(targetChar)) {
@@ -1089,10 +1081,10 @@ void ccFellow::Action()
 
     // frameSpd is 8.8 fixed point
     if (actNum == 5) {
-        anm->frameSpd = fptoui(256.0f * (1.375f * speedRate * condition.speedValue));
+        anm->frameSpd = 256.0f * (1.375f * speedRate * condition.speedValue);
     }
     else if (actNum == 6) {
-        anm->frameSpd = fptoui(256.0f * (speedRate * condition.speedValue));
+        anm->frameSpd = 256.0f * (speedRate * condition.speedValue);
     }
     else {
         anm->frameSpd = 256;

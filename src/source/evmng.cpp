@@ -2057,12 +2057,6 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
     return ret;
 }
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 static inline void ChangeMessage(ccMessage* message, ccMsgData* m, char* name, int grp, int msgnum)
 {
     message->Change(m, name, grp, msgnum);
