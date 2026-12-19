@@ -33,7 +33,7 @@ ccMessage::ccMessage()
     window->SetPrim(0x40, 0);
 
     for (i = 0; i < 4; i++) {
-        kanji[i] = ccInitKanji(16, 2);
+        kanji[i] = ccInitKanji(16, 1);
         sf[i] = 0;
     }
     mode = 7;
@@ -129,15 +129,6 @@ void ccMessage::Disp()
         break;
     case 2:
         kf = 1;
-
-        kanjiAlpha += 24;
-        if (kanjiAlpha < 0) {
-            kanjiAlpha = 0;
-        }
-        else if (kanjiAlpha >= 128) {
-            kanjiAlpha = 128;
-        }
-
         break;
     case 4:
         kf = 1;
@@ -181,7 +172,7 @@ void ccMessage::Disp()
                 else {
                     strCnt++;
 
-                    if (strCnt >= ((msg.emode & 0x200) ? 1 : 1)) {
+                    if (strCnt >= ((msg.emode & 0x200) ? 1 : 2)) {
                         strCnt = 0;
                         strClm[strLine]++;
                         if (strClm[strLine] >= sf[strLine]) {
@@ -202,19 +193,14 @@ void ccMessage::Disp()
                             SetKanjiKt(kanji[i], 0);
                         }
                         else {
-                            SetKanjiKt(kanji[i], 2);
+                            SetKanjiKt(kanji[i], 1);
                         }
                         ofs = 6;
                         if (i != 0) {
                             ofs = 14;
                         }
 
-                        if (!(msg.emode & 0x1000)) {
-                            kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
-                        }
-                        else {
-                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
-                        }
+                        kanji[i]->SetPos(14.0f + x, ofs + (y + i * 21));
 
                         if (cursol == 4 && select + 2 == i) {
                             kanji[i]->SetColor(22);
@@ -237,12 +223,12 @@ void ccMessage::Disp()
                         if (msg.emode & 0x400) {
                             SetKanjiKt(kanji[i], 0);
 
-                            kanji[i]->SetDrawPos(256 - sf[i] * 4, iy + 12 + i * 21);
+                            kanji[i]->SetDrawPos(256 - sf[i] * 7, iy + 12 + i * 21);
                         }
                         else {
-                            SetKanjiKt(kanji[i], 2);
+                            SetKanjiKt(kanji[i], 1);
 
-                            kanji[i]->SetDrawPos(256 - ccKanjiStrWidth(msgStr[i], 2) / 2, iy + 12 + i * 21);
+                            kanji[i]->SetDrawPos(256 - sf[i] * 10, iy + 12 + i * 21);
                         }
                         kanji[i]->SetColor(7);
                         kanji[i]->SetAlpha(kanjiAlpha);
@@ -301,13 +287,10 @@ void ccMessage::CloseInstant()
     windowStatus = 0;
 }
 
-// FAKEMATCH: opt_lifetimes splits sp's loop web above IRO CSE temp i*4 (flips $s2/$s3)
-#pragma opt_lifetimes on
 void ccMessage::SetMsg(ccMsgData* m, char* n)
 {
     signed short clm;
     int i;
-    char** sp;
     strCnt = 0;
     if (m->emode & 0x100) {
         clm = -1;
@@ -326,16 +309,14 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     data = m;
     msg.emode = m->emode;
     msg.chain = m->chain;
-    sp = &name;
-    *sp = n;
+    name = n;
     for (i = 0; i < 4; i++) {
         if (m->str[i]) {
-            sp = &m->str[i];
             sf[i] = ccKanjiStrlen(m->str[i]);
             strClm[i] = clm;
 
-            if (sf[i] < 73) {
-                CopyMessageString(this, i, *sp);
+            if (sf[i] < 37) {
+                CopyMessageString(this, i, m->str[i]);
             }
             else {
                 sf[i] = 0;
@@ -346,7 +327,7 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
             sf[i] = ccKanjiStrlen(name);
             strClm[i] = -1;
 
-            if (sf[i] < 73) {
+            if (sf[i] < 37) {
                 CopyMessageString(this, i, name);
             }
             else {
@@ -363,7 +344,6 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
 
     cursol = 0;
 }
-#pragma opt_lifetimes reset
 
 void ccMessage::Open(ccMsgData* m, char* n, int grp, int msgnum)
 {
@@ -445,7 +425,7 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
         sf[0] = ccKanjiStrlen(name);
         strClm[0] = -1;
 
-        if (sf[0] < 73) {
+        if (sf[0] < 37) {
             CopyMessageString(this, 0, name);
         }
         else {
@@ -465,7 +445,7 @@ void ccMessage::SetMsg(ccEvMsgData* m, char* n)
             sf[i] = ccKanjiStrlen(str);
             strClm[i] = clm;
 
-            if (sf[i] < 73) {
+            if (sf[i] < 37) {
                 CopyMessageString(this, i, str);
             }
             else {
@@ -819,11 +799,6 @@ ccChatMsg::~ccChatMsg()
     delete window;
 }
 
-template <class T> static inline ccCharBaseParam* BaseOf(T* c)
-{
-    return c->base;
-}
-
 void ccChatMsg::Disp(int t)
 {
     sceVu0IVECTOR hv;
@@ -842,11 +817,11 @@ void ccChatMsg::Disp(int t)
         }
         if (cf[i] > 0) {
             if (ccCheckTarget(chatChar[i])) {
-                pos[2] = 0.9f * BaseOf(chatChar[i])->height;
+                pos[2] = 0.9f * chatChar[i]->base->height;
                 if (ccCalcTagPosChar(chatChar[i], hv, pos, 0)) {
-                    scope[i][0] = hv[0] - cn[i] / 3;
+                    scope[i][0] = hv[0] - cn[i] * 14 / 3;
                     scope[i][1] = hv[1] - 16;
-                    scope[i][2] = cn[i];
+                    scope[i][2] = cn[i] * 14;
 
                     df |= 1 << i;
                 }
@@ -861,11 +836,9 @@ void ccChatMsg::Disp(int t)
 
     for (int i = 0, col, a; i < 4; i++) {
         if (df & (1 << i)) {
+            col = 1;
             if (chatChar[i] == ccPartyManager.GetMemberChar(0)) {
                 col = 0x12;
-            }
-            else {
-                col = 1;
             }
 
             a = 72;
@@ -951,7 +924,7 @@ int ccChatMsg::OpenChat(ccChar* c, char* m)
                 strcpy(data[i], m);
                 cf[i] = 120;
 
-                cn[i] = ccKanjiStrWidth(m, 0);
+                cn[i] = ccKanjiStrlen(m);
 
                 chatChar[i] = c;
                 break;
@@ -979,27 +952,27 @@ void ccChatMsg::DrawWindow(int h, int v, int n, int col, int a)
     window->SetDrawPos(h - 14, v - 8);
     window->MakePacket(0, 1);
 
-    window->SetDrawSize(n, 16.0f);
+    window->SetDrawSize(n * 14, 16.0f);
     window->SetDrawPos(h, v - 8);
     window->MakePacket(1, 1);
 
     window->SetDrawSize(14.0f, 16.0f);
-    window->SetDrawPos(h + n, v - 8);
+    window->SetDrawPos(h + n * 14, v - 8);
     window->MakePacket(2, 1);
 
     window->SetDrawSize(14.0f, 16.0f);
     window->SetDrawPos(h - 14, v + 8);
     window->MakePacket(8, 1);
 
-    window->SetDrawSize(n, 16.0f);
+    window->SetDrawSize(n * 14, 16.0f);
     window->SetDrawPos(h, v + 8);
     window->MakePacket(9, 1);
 
     window->SetDrawSize(14.0f, 16.0f);
-    window->SetDrawPos(h + n, v + 8);
+    window->SetDrawPos(h + n * 14, v + 8);
     window->MakePacket(10, 1);
 
     window->SetDrawSize(14.0f, 16.0f);
-    window->SetDrawPos(h + n / 3, v + 24);
+    window->SetDrawPos(h + n * 14 / 3, v + 24);
     window->MakePacket(7, 1);
 }

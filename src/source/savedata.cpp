@@ -405,7 +405,7 @@ void SaveData_control::DrawCur()
 
     X = laysize.x;
 
-    Y = (float)(laysize.y) + MoveY * listNO + MoveY + 3.0f;
+    Y = laysize.y + MoveY * listNO;
 
     TimeAlphaCurDraw(X, Y, 0);
 }
@@ -511,7 +511,7 @@ void SaveData_control::SlotSelect()
     char* str;
 
     if (SaveMode == 1) {
-        TimeAlphaCurDraw(laysize.x - 2.0f, laysize.y + Slot * 36 + 14.0f, 0);
+        TimeAlphaCurDraw(laysize.x - 2.0f, laysize.y + Slot * 14, 0);
     }
 
     if (KeyRepeat(0x1000)) {
@@ -580,11 +580,11 @@ void SaveData_control::SlotStateData()
     }
 
     if (pn & 0x3000) {
-        if (tempPN && (pn & 0xFFF) == 0x22) {
+        if (tempPN && (pn & 0xFFF) == 0x1D) {
             ccSeOn(0x4A);
             tempPN = 0;
         }
-        if (tempPN && (pn & 0xFFF) == 0x26) {
+        if (tempPN && (pn & 0xFFF) == 0x20) {
             ccSeOn(0x4A);
             tempPN = 0;
         }
@@ -677,7 +677,7 @@ void SaveData_control::Slot_control()
         InfoWindow(str, pn);
     }
 
-    if (pn == 4 || pn == 0x19) {
+    if (pn == 4 || pn == 0x16) {
         ListMove();
         fn = listNO - 1;
         infoState = saveSys->GetInfo(fn);
@@ -744,7 +744,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
         dec2sjis(no + 1, NO, 2, 2);
         sprintf(Str_Par, "%s%s", STR_DATA, NO);
-        sprintf(Str_Info, "%s%s%s", "Vol.", VOLNUM, STR_CLEAR);
+        sprintf(Str_Info, "%s%s%s", "\x82\x75\x82\x8F\x82\x8C\x81\x44", VOLNUM, STR_CLEAR);
 
         for (n = 0; n < 5; n++) {
             kanji[n].SetColor(6);
@@ -777,7 +777,7 @@ void SaveData_control::SetSavePar(ccSaveDataInfo* infoState, int no)
         strcpy(Str_LV, STR_LV);
         strcat(Str_LV, LV);
 
-        sprintf(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
+        sprintf(Str_TIME, "%s\x81\x40%s\x81\x46%s\x81\x46%s", STR_ALLTIME, H, M, S);
 
         kanji[3].SetPos(Mojipos.x, Mojipos.y);
         kanji[3].Disp(Str_Par, -1, 1.0f, 1.0f);
@@ -826,7 +826,7 @@ void SaveData_control::SaveData()
     }
 
     if (pn & 0x3000) {
-        if (tempPN && (pn & 0xFFF) == 0x1C) {
+        if (tempPN && (pn & 0xFFF) == 0x18) {
             ccSeOn(0x4A);
             tempPN = 0;
         }
@@ -931,12 +931,9 @@ void SaveData_control::InfoWindow(char* str, int pn)
     }
 
     switch (pn & 0xFFF) {
-    case 0x1A:
-    case 0x1B:
-    case 0x20:
-    case 0x21:
-    case 0x24:
-    case 0x25:
+    case 0x17:
+    case 0x1C:
+    case 0x1F:
 
         if (!(pn & 0xB000)) {
             menuWindow->SetType(1);

@@ -612,6 +612,7 @@ void ccBoss03::CalcCamera()
                 cameraSetView(vecView, 3);
                 m_camCount = 0;
 
+#pragma stale_hascall(0, 0, 0, 0, 1, 0, 1)
                 m_laserFlash = scFadeDef->EntryFlash3(80, 80, 20, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             }
 
@@ -2258,6 +2259,7 @@ void ccBoss03::OnThinkLaser()
 
 void ccBoss03::OnThinkRise()
 {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1)
     switch (actProccess) {
     case 0:
         if (actCount++ == 0) {

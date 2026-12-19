@@ -3386,6 +3386,12 @@ void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type)
 }
 
 // fog receives the GS fog coefficient, 0-255
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
+
 static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int flag)
 {
     float fz;

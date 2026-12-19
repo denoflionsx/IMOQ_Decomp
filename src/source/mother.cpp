@@ -78,19 +78,12 @@ static inline void FlipOn(ccGame* g)
     g->layer->OnFlipExcept();
 }
 
-static inline void WakeFlipOn(ccGame* g)
-{
-    ccWakeAllThread();
-    ccBreathThread(1);
-    FlipOn(g);
-}
-
 static inline void FlipOff(ccGame* g)
 {
     fontOffFlip();
     g->layer->OffFlipExcept();
     DecFlip(&ccSys->stillLayer);
-    ccSleepNoSleepThread(1, 1);
+    ccSleepNoSleepThread(1, 0);
 }
 
 static inline void ClearBattle(ccGame* g)
@@ -125,7 +118,7 @@ inline ccGame::~ccGame()
     delete layer;
 }
 
-void ccGame::Init()
+inline void ccGame::Init()
 {
     status = 0;
     request[0] = 0;
@@ -142,7 +135,6 @@ void ccGame::Init()
     gameCntStop = 0;
 
     areaLevel = 0;
-    pauseFlag = 0;
 
     enableReset = 0;
 
@@ -269,6 +261,7 @@ void ccGame::ChangeArea(int a, int n)
 
 static inline void FadeScreen(int& fn, int t, int c0, int c1)
 {
+#pragma stale_hascall(0, 1, 1, 1)
     fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
@@ -395,17 +388,9 @@ static void ccThMotherDelete(void* data)
 }
 
 // In character cells
-static inline int PadConnected(ccPad* p)
-{
-    return p->status == 0 ? 0 : 1;
-}
-
 void ccThMother(void* data)
 {
     ccTscb* tsm;
-    ccTscb* evTscb;
-    int fn;
-    ccFont* fb;
     tsm = (ccTscb*)data;
     tsm->name = "MOTHER";
     tsm->mask |= 3;
@@ -430,7 +415,7 @@ void ccThMother(void* data)
     saveData = new ccSaveData;
 
     eventMng = new ccEvent;
-    evTscb = ccStartThread(ccThEvent, 0x20, 0x1000);
+    ccStartThread(ccThEvent, 0x20, 0x1000);
     tsm->Breath(1);
 restart:
 
@@ -492,44 +477,6 @@ restart:
             FlipOn(game);
             ccDeleteAllThread();
 
-            break;
-        default:
-
-            if (eventMng->enablePhase >= 4) {
-                if (!game->pauseFlag) {
-                    if (PadConnected(&ccSys->pad[0]) == 0) {
-                        FlipOff(game);
-                        evTscb->mask &= ~2;
-                        ccSleepThread(evTscb);
-                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);
-                        while (1) {
-                            game->fade->SendPacket();
-                            fb = font;
-                            font = fontSys;
-                            font->SetType(1);
-                            font->SetAlpha(0x80);
-                            font->SetLocate(16.0f, 10.0f);
-                            font->SetColor(20);
-                            font->MakePacketStr((char*)"P A U S E", 0);
-                            font->SetType(0);
-                            if (PadConnected(&ccSys->pad[0])) {
-                                font->SetLocate(18.0f, 16.0f);
-                                font->MakePacketStr((char*)"START button: Return to game", 0);
-                                font->SetColor(7);
-                                if (ccSys->pad[0].push & SCE_PADstart) {
-                                    break;
-                                }
-                            }
-                            font = fb;
-                            tsm->Breath(1);
-                        }
-                        game->fade->DeleteFade(fn);
-                        WakeFlipOn(game);
-                        ccWakeThread(evTscb);
-                        evTscb->mask |= 2;
-                    }
-                }
-            }
             break;
         }
 

@@ -428,7 +428,7 @@ char* trapDischargeStr = "Disarmed trap.\0\0";
 
 char* puccigusoCallWarnStr = "There are no Grunties you can\0call in this server.\0\0";
 
-char* puccigusoSelectStr = "Please select the Grunty you would\0like to call.\0\0";
+char* puccigusoCallHelpStr = "Please select the Grunty you would\0like to call.\0\0";
 
 char* installWarnStr = "#RINSTALLATION ERROR#W\0Character data overwrite is\0forbidden.\0";
 
@@ -447,7 +447,7 @@ char* newMailStr = "You have new mail.";
 
 char* kyviaStatusStr = "Physical Tol.\0Magic Tol.\0Earth Tol.\0Water Tol.\0Fire Tol.\0Wood Tol.\0Thunder Tol.\0Darkness Tol.\0";
 
-char* raceMenuHelp[8] = {
+char* pgRaceMenuHelp[8] = {
     "It costs 100GP to participate.\0Proceed?\0\0",
     "I await for your returning\0challenge.\0\0",
     "Unfortunately you do not have\0enough money to participate. I\0await for you to challenge again.\0",
@@ -458,9 +458,9 @@ char* raceMenuHelp[8] = {
     "The current record is\0:\0:\0",
 };
 
-char* dialogContinue = "Continue        Quit            ";
+char* dialogPgRace = "Continue        Quit            ";
 
-char* raceMenuStr[4] = {
+char* pgRaceStatusStr[4] = {
     "Rankings        1st Place       2nd Place       3rd Place       ",
     ":",
     "Speed           Acceleration    Turning         ",

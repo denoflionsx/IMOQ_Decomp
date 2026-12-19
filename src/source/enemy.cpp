@@ -38,6 +38,11 @@ void ccEnemyInfluence(ccChar* p)
     }
 }
 
+static inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
+{
+    a->funcNoteProcess = func;
+}
+
 void ccEnemyCheckNote(ccAnmNote* note)
 {
     ccEnemy* ene;
@@ -229,7 +234,7 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, ent->anm[6]), 0);
 
-    anm->funcNoteProcess = ccEnemyCheckNote;
+    SetNoteProcess(anm, ccEnemyCheckNote);
 
     bid = ccCheckMiddleBoss(eneId);
     if (bid >= 0) {

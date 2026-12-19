@@ -1427,6 +1427,7 @@ void ccBoss::UnlockPlayer()
 
 int ccBoss::BeginStageEffect(int rgba, int t0, int t1, int t2)
 {
+#pragma stale_hascall(0, 0, 0, 1)
     if (useStageEff) {
         bStageEffFlag = 1;
         return scStageFade->EntryFlash3(t0, t1, t2, rgba, 0.0f, 0.0f, 512.0f, 384.0f);

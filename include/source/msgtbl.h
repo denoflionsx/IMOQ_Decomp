@@ -18,10 +18,10 @@ extern ccEvMsgData* spcMsgPresent11[];
 extern ccEvMsgData pgEvoMsg[];
 extern ccEvMsgData kiteSelfTalk[];
 // A grunty once three adults are raised and mail 324 has arrived
-extern ccEvMsgData pgAdultTalkMsg[];
+extern ccEvMsgData breedRaceMsg0[];
 // The Flag Race desk
-extern ccEvMsgData raceEntryMsg[];
-extern ccEvMsgData* raceResultMsgTbl[];
+extern ccEvMsgData breedRaceMsg1[];
+extern ccEvMsgData* breedRaceRankMsg[];
 // Completing the item registry
 extern ccEvMsgData registCompleteMsg[];
 

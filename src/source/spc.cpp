@@ -1094,28 +1094,6 @@ int ccSPC::EntrySpc(int spcID)
     return n;
 }
 
-// inviteSpc's entry and equipment load, formerly inline there.
-#pragma push
-#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining LoadSpc into inviteSpc
-int ccSPC::LoadSpc(int spcID)
-{
-    int listNum;
-    ccSPCRegistry* rp;
-
-    if ((listNum = EntrySpc(spcID)) != -1) {
-        rp = &registry[listNum];
-        rp->body = LoadBodyCcs(spcID);
-        ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
-        ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
-        ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
-        ChangeBoots(listNum, ccGetCharParam(rp->id)->equipment.leg);
-        ChangeWeapon(listNum, ccGetCharParam(rp->id)->equipment.weapon);
-    }
-
-    return listNum;
-}
-#pragma pop
-
 void ccSPC::DelSpc(int listNum)
 {
     ccSPCRegistry* rp = &registry[listNum];
@@ -1473,10 +1451,12 @@ void ccSPC::DeleteNoPartyMember()
 inline int AIMsgIdOf(ccSpcChar* c)
 {
     int id;
+    ccAI* ai;
 
     id = -1;
-    if (c->ai != 0) {
-        id = c->ai->sysMsg.id;
+    ai = c->ai;
+    if (ai != 0) {
+        id = ai->sysMsg.id;
     }
 
     return id;
@@ -1715,6 +1695,19 @@ ccChar* ccSpcGetCharPtr(int n)
     return ccSpcManager.registry[n].charPtr;
 }
 
+inline void LoadSpcEquipment(int spcID, int listNum)
+{
+    ccSPCRegistry* rp;
+
+    rp = &ccSpcManager.registry[listNum];
+    rp->body = ccSpcManager.LoadBodyCcs(spcID);
+    ccSpcManager.ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
+    ccSpcManager.ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
+    ccSpcManager.ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
+    ccSpcManager.ChangeBoots(listNum, ccGetCharParam(rp->id)->equipment.leg);
+    ccSpcManager.ChangeWeapon(listNum, ccGetCharParam(rp->id)->equipment.weapon);
+}
+
 unsigned short inviteOffsetTbl[5] = { 0x0000, 0x2000, 0xE000, 0x4000, 0xA000 };
 
 ccChar* inviteSpc(int spcID)
@@ -1727,7 +1720,9 @@ ccChar* inviteSpc(int spcID)
     listNum = ccSpcManager.CheckSpc(spcID);
 
     if (listNum == -1) {
-        listNum = ccSpcManager.LoadSpc(spcID);
+        if ((listNum = ccSpcManager.EntrySpc(spcID)) != -1) {
+            LoadSpcEquipment(spcID, listNum);
+        }
 
         if (listNum == -1) {
             return 0;

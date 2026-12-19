@@ -4,11 +4,6 @@
 #include "system/sysdl.h"
 
 #pragma optimization_level 4
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
 
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
@@ -66,7 +61,7 @@ ccSystem* ccSys;
 unsigned char dma1trans;
 unsigned int tick;
 
-INTCList IntcList[1] = { { 0, 0 } };
+static INTCList IntcList[1] = { { 0, 0 } };
 
 inline int ccGetFramePageNum(unsigned char psm, unsigned short w, int h)
 {
@@ -298,7 +293,7 @@ void InitCCSys()
     ccDrawEnv::active = cc3d;
 }
 
-short interMode;
+static short interMode;
 
 void ccSystem::Ctrl()
 {

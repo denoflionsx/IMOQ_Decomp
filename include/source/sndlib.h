@@ -143,7 +143,7 @@ void ccSetMainVol(int vol);
 void ccSqPlay(int sqId);
 void ccSqStop(int sqId);
 void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw);
-void ccSqPlayFade(int sqId, unsigned short per, int t);
+void ccSqPlayFadeIn(int sqId, unsigned short per, int t);
 void ccSeOn(int code);
 void ccSetInputVol(int vol);
 void ccEvVoiceRequest(int grp, int num);

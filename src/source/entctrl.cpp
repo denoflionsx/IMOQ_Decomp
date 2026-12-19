@@ -520,7 +520,7 @@ void ccRegisterGimmick(int lid)
     ccRegisterGimmickNum++;
 }
 
-int ccRegisterNpcTbl[24];
+int ccRegisterNpcTbl[16];
 int ccRegisterNpcNum = -1;
 
 void ccInitRegisterNpc()
@@ -544,21 +544,17 @@ int ccRegisterNpc(int lid)
     ccEntry* ent;
     int i;
 
-    if (ccRegisterNpcNum > 23) {
-        return 1;
-    }
     ent = &npcTbl[lid].entry;
     ent->exist = 1;
 
     for (i = 0; i < ccRegisterNpcNum; i++) {
         if (lid == ccRegisterNpcTbl[i]) {
-            return 1;
+            return;
         }
     }
 
     ccRegisterNpcTbl[ccRegisterNpcNum] = lid;
     ccRegisterNpcNum++;
-    return 0;
 }
 
 class ccEntryClutName {
@@ -638,7 +634,7 @@ void ccAddRequestFileListEntry()
         }
     }
 
-    for (i = 0; i < 0xB8; i++) {
+    for (i = 0; i < 175; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccAddFileListOne(&ent->fileList);
@@ -843,7 +839,7 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 
-    for (i = 0; i < 0xB8; i++) {
+    for (i = 0; i < 175; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccGetNameCCS(ent->fileList.name, ccsName);

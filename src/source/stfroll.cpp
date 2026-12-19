@@ -27,15 +27,15 @@ public:
     /* 0x0F0 */ ccKanji kanjiBack;
     /* 0x1D8 */ int x;
     /* 0x1DC */ int y;
-    /* 0x1E0 */ char convertBuffer[45];
+    /* 0x1E0 */ char convertBuffer[53];
 
     LINKELEMENT_T* Next()
     {
         return next;
     }
-}; /* size 0x210 */
+}; /* size 0x218 */
 #ifdef __MWERKS__
-typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x210 ? 1 : -1];
+typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x218 ? 1 : -1];
 #endif
 
 inline void SetKanjiTransp(ccSprite* k, float t)
@@ -48,17 +48,17 @@ public:
     /* 0x000 */ ccKanji* m_kanji;
     /* 0x004 */ ccLayer* m_setLayer;
     /* 0x008 */ ccThStaffRollCtrl* m_setCtrl;
-    /* 0x00C */ char m_viewBuffer[45];
-    /* 0x039 */ char m_strBuild[45];
-    /* 0x066 */ char m_strStop[45];
-    /* 0x093 */ char m_stopFlgTbl[44];
-    /* 0x0BF */ char m_strFix[45];
-    /* 0x0EC */ int m_lineIndex;
-    /* 0x0F0 */ float m_transparency;
-    /* 0x0F4 */ float m_backShadowAlpha;
-    /* 0x0F8 */ int m_x;
-    /* 0x0FC */ int m_y;
-    /* 0x100 */ LINKELEMENT_T* m_linkRoot;
+    /* 0x00C */ char m_viewBuffer[53];
+    /* 0x041 */ char m_strBuild[53];
+    /* 0x076 */ char m_strStop[53];
+    /* 0x0AB */ char m_stopFlgTbl[26];
+    /* 0x0C5 */ char m_strFix[53];
+    /* 0x0FC */ int m_lineIndex;
+    /* 0x100 */ float m_transparency;
+    /* 0x104 */ float m_backShadowAlpha;
+    /* 0x108 */ int m_x;
+    /* 0x10C */ int m_y;
+    /* 0x110 */ LINKELEMENT_T* m_linkRoot;
 
     ccThStaffRollLine();
     ~ccThStaffRollLine();
@@ -125,7 +125,7 @@ public:
     unsigned char IsAllStop()
     {
         char* tbl = m_stopFlgTbl;
-        int n = 44;
+        int n = 26;
 
         while (n--) {
             if (*tbl == 0) {
@@ -137,45 +137,45 @@ public:
 
         return 1;
     }
-}; /* size 0x104 */
-typedef char check_size_ccThStaffRollLine[sizeof(ccThStaffRollLine) == 0x104 ? 1 : -1];
+}; /* size 0x114 */
+typedef char check_size_ccThStaffRollLine[sizeof(ccThStaffRollLine) == 0x114 ? 1 : -1];
 
 class ccThStaffRollCtrl {
 public:
     /* 0x0000 */ ccThStaffRollLine m_lineTbl[19];
-    /* 0x134C */ ccKanji* m_kDataTbl;
-    /* 0x1350 */ ccLayer* m_layer;
-    /* 0x1354 */ ccMask* m_maskBG;
-    /* 0x1358 */ ccMask* m_maskBackShadow;
-    /* 0x135C */ char m_lineBuffer[45];
-    /* 0x138C */ ccBufferSampling* m_bs;
-    /* 0x1390 */ int m_status;
-    /* 0x1394 */ int m_count;
-    /* 0x1398 */ int m_prevCount;
-    /* 0x139C */ int m_proccess;
-    /* 0x13A0 */ int m_pageIndex;
-    /* 0x13A4 */ int m_pageNum;
+    /* 0x147C */ ccKanji* m_kDataTbl;
+    /* 0x1480 */ ccLayer* m_layer;
+    /* 0x1484 */ ccMask* m_maskBG;
+    /* 0x1488 */ ccMask* m_maskBackShadow;
+    /* 0x148C */ char m_lineBuffer[53];
+    /* 0x14C4 */ ccBufferSampling* m_bs;
+    /* 0x14C8 */ int m_status;
+    /* 0x14CC */ int m_count;
+    /* 0x14D0 */ int m_prevCount;
+    /* 0x14D4 */ int m_proccess;
+    /* 0x14D8 */ int m_pageIndex;
+    /* 0x14DC */ int m_pageNum;
 
     int PageNum()
     {
         return m_pageNum;
     }
 
-    /* 0x13A8 */ int m_exit;
-    /* 0x13AC */ float m_scale;
-    /* 0x13B0 */ float m_rot;
-    /* 0x13B4 */ float m_rad;
-    /* 0x13B8 */ unsigned int m_abgr;
-    /* 0x13BC */ float m_w;
-    /* 0x13C0 */ float m_h;
-    /* 0x13C4 */ float m_cx;
-    /* 0x13C8 */ float m_cy;
-    /* 0x13CC */ float m_ax;
-    /* 0x13D0 */ float m_ay;
-    /* 0x13D4 */ float m_transparency;
-    /* 0x13D8 */ float m_bgTransparency;
-    /* 0x13DC */ int m_stopTimeRate;
-    /* 0x13E0 */ int m_stopNumRate;
+    /* 0x14E0 */ int m_exit;
+    /* 0x14E4 */ float m_scale;
+    /* 0x14E8 */ float m_rot;
+    /* 0x14EC */ float m_rad;
+    /* 0x14F0 */ unsigned int m_abgr;
+    /* 0x14F4 */ float m_w;
+    /* 0x14F8 */ float m_h;
+    /* 0x14FC */ float m_cx;
+    /* 0x1500 */ float m_cy;
+    /* 0x1504 */ float m_ax;
+    /* 0x1508 */ float m_ay;
+    /* 0x150C */ float m_transparency;
+    /* 0x1510 */ float m_bgTransparency;
+    /* 0x1514 */ int m_stopTimeRate;
+    /* 0x1518 */ int m_stopNumRate;
 
     ccThStaffRollCtrl();
     ~ccThStaffRollCtrl();
@@ -197,24 +197,24 @@ public:
     {
         return m_lineTbl;
     }
-}; /* size 0x13e4 */
-typedef char check_size_ccThStaffRollCtrl[sizeof(ccThStaffRollCtrl) == 0x13e4 ? 1 : -1];
+}; /* size 0x151c */
+typedef char check_size_ccThStaffRollCtrl[sizeof(ccThStaffRollCtrl) == 0x151c ? 1 : -1];
 
-static int SR_RND_FADEIN_TIME = 55;
-static int SR_RND_FADEOUT_TIME = 45;
+static int SR_RND_FADEIN_TIME = 66;
+static int SR_RND_FADEOUT_TIME = 60;
 static int SR_BG_FIX_TIME = 110;
-static int SR_BG_FADEIN_TIME = 45;
-static int SR_BG_FADEOUT_TIME = 25;
+static int SR_BG_FADEIN_TIME = 60;
+static int SR_BG_FADEOUT_TIME = 30;
 static int SR_ONLYBG_FADEIN_TIME = 60;
 static int SR_ONLYBG_FADEOUT_TIME = 96;
-static int SR_ONLYBG_FIX_TIME = 90;
+static int SR_ONLYBG_FIX_TIME = 110;
 static char* SR_CCS_NAME;
 
 static ccFileList stfRollFileList[4] = {
     { 3, "stfroll1" },
     { 3, "stfroll2" },
     { 3, "stfroll3" },
-    { 3, "stfroll4" },
+    { 3, "stfroll3" },
 };
 
 static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize)
@@ -225,7 +225,7 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
     int i;
     writeIndex = 0;
 
-    for (i = 0; i < (int)(bufferSize & 0xFFFFFFFE) || writeIndex < (int)(bufferSize & 0xFFFFFFFE); i++) {
+    for (i = 0; i < (int)(bufferSize & 0xFFFFFFFE) || writeIndex < (int)(bufferSize & 0xFFFFFFFE); i += 2) {
         if (inBuffer[i] == 0) {
             break;
         }
@@ -242,7 +242,6 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
                     readIndex++;
                     writeIndex++;
                 }
-                i++;
             }
 
             else if (inBuffer[i + 1] == '1') {
@@ -257,16 +256,69 @@ static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, 
                     readIndex++;
                     writeIndex++;
                 }
-                i++;
             }
             else {
-                outBuffer[writeIndex] = inBuffer[i];
-                writeIndex++;
+                outBuffer[writeIndex++] = inBuffer[i];
+                outBuffer[writeIndex++] = inBuffer[i + 1];
             }
         }
         else {
-            outBuffer[writeIndex] = inBuffer[i];
-            writeIndex++;
+            outBuffer[writeIndex++] = inBuffer[i];
+            outBuffer[writeIndex++] = inBuffer[i + 1];
+        }
+    }
+}
+
+// Fills the buffer with random double-byte characters
+static void ccGetRandomSJIS(char* buffer, int size)
+{
+    unsigned char* str = (unsigned char*)buffer;
+    int i;
+
+    size = size / 2 * 2;
+    if (size <= 0) {
+        return;
+    }
+
+    for (i = 0; i < size; i += 2) {
+        switch (abs(rand() % 6)) {
+        case 0:
+            // Kanji
+            str[i] = abs(rand()) % 11 + 0x88;
+            switch (str[i]) {
+            case 0x88:
+                str[i + 1] = abs(rand()) % 96 + 0x9F;
+                break;
+            default:
+                str[i + 1] = abs(rand()) % 191 + 0x40;
+                break;
+            }
+            break;
+        case 2:
+            // Hiragana
+            str[i] = 0x82;
+            str[i + 1] = abs(rand()) % 82 + 0x9F;
+            break;
+        case 1:
+            // Katakana
+            str[i] = 0x83;
+            str[i + 1] = abs(rand()) % 87 + 0x40;
+            break;
+        case 5:
+            // Digits
+            str[i] = 0x82;
+            str[i + 1] = abs(rand()) % 10 + 0x4F;
+            break;
+        case 4:
+            // Upper case
+            str[i] = 0x82;
+            str[i + 1] = abs(rand()) % 26 + 0x60;
+            break;
+        case 3:
+            // Lower case
+            str[i] = 0x82;
+            str[i + 1] = abs(rand()) % 26 + 0x81;
+            break;
         }
     }
 }
@@ -279,7 +331,7 @@ void ccThStaffRollDelete(void* data)
 
 void ccThStaffRoll(void* data)
 {
-    char* ccsNameTbl[4] = { "stfroll1", "stfroll2", "stfroll3", "stfroll4" };
+    char* ccsNameTbl[4] = { "stfroll1", "stfroll2", "stfroll3", "stfroll3" };
     ccTscb* tsm;
     ccThStaffRollCtrl* sr;
     tsm = (ccTscb*)data;
@@ -329,7 +381,7 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
         lineTbl->SetLayer(m_layer);
         lineTbl->m_setCtrl = this;
         lineTbl->m_lineIndex = i;
-        x = -262;
+        x = -256;
         lineTbl->m_x = x;
         y = i * 20 - 192;
         lineTbl->m_y = y;
@@ -362,11 +414,11 @@ ccThStaffRollCtrl::ccThStaffRollCtrl()
     ChangePage(0);
     m_exit = 0;
 
-    m_stopNumRate = 44 / SR_RND_FADEIN_TIME;
+    m_stopNumRate = 26 / SR_RND_FADEIN_TIME;
     if (m_stopNumRate == 0) {
         m_stopNumRate = 1;
     }
-    m_stopTimeRate = SR_RND_FADEIN_TIME / 44;
+    m_stopTimeRate = SR_RND_FADEIN_TIME / 26;
 }
 
 ccThStaffRollCtrl::~ccThStaffRollCtrl()
@@ -382,7 +434,7 @@ ccThStaffRollCtrl::~ccThStaffRollCtrl()
 
 void ccThStaffRollCtrl::Main()
 {
-    if (m_pageIndex < m_pageNum) {
+    if (m_pageNum > m_pageIndex) {
         ccLayer::active = m_layer;
 
         switch (m_status) {
@@ -513,23 +565,6 @@ void ccThStaffRollCtrl::BuildPage(int page)
     }
 }
 
-// Avoids the # and % escapes
-inline void SetRandomStr(char* buffer)
-{
-    int j;
-
-    for (j = 0; j < 44; j++) {
-        buffer[j] = abs(ccRand()) % 94 + 33;
-        if ((unsigned char)buffer[j] == '#') {
-            buffer[j] = '$';
-        }
-
-        if ((unsigned char)buffer[j] == '%') {
-            buffer[j] = '&';
-        }
-    }
-}
-
 void ccThStaffRollCtrl::_Random()
 {
     ccThStaffRollLine* line;
@@ -569,8 +604,8 @@ void ccThStaffRollCtrl::_Random()
     m_layer->SetFrame(0.0f, 0.0f, w, h, cx, cy, ax, ay);
 
     for (i = 0; i < 19; i++) {
-        SetRandomStr(lineBuffer);
-        lineBuffer[44] = 0;
+        ccGetRandomSJIS(lineBuffer, 53);
+        lineBuffer[52] = 0;
         line->m_transparency = t;
         line->Draw(lineBuffer);
         line++;
@@ -596,7 +631,7 @@ void ccThStaffRollCtrl::_Random()
         line = m_lineTbl;
         for (i = 0; i < 19; i++) {
             if (line->IsAllStop() == 0) {
-                line->StopChar(44);
+                line->StopChar(26);
             }
             line++;
         }
@@ -798,7 +833,7 @@ ccThStaffRollLine::ccThStaffRollLine()
     m_linkRoot = 0;
     m_kanji = new ccKanji;
 
-    SetKt(3);
+    SetKt(1);
 
     SetLayer(&sysLayer);
     Init();
@@ -826,16 +861,20 @@ void ccThStaffRollLine::Draw(const char* str)
     viewBuffer = ViewBuffer();
 
     if (str) {
-        memcpy(viewBuffer, str, 45);
+        memcpy(viewBuffer, str, 53);
 
-        for (i = 0; i < 44; i++) {
+        for (i = 0; i < 26; i++) {
             if (stopFlgTbl[i]) {
-                if (stopStrBuffer[i] != 0 && stopStrBuffer[i] != ' ') {
-                    viewBuffer[i] = stopStrBuffer[i];
+                if (stopStrBuffer[i * 2] != 0 && stopStrBuffer[i * 2 + 1] != 0 && stopStrBuffer[i * 2] != 0x81
+                    && stopStrBuffer[i * 2 + 1] != 0x40) {
+                    viewBuffer[i * 2] = stopStrBuffer[i * 2];
+                    viewBuffer[i * 2 + 1] = stopStrBuffer[i * 2 + 1];
                 }
                 else {
-                    stopStrBuffer[i] = str[i];
-                    viewBuffer[i] = stopStrBuffer[i];
+                    stopStrBuffer[i * 2] = str[i * 2];
+                    stopStrBuffer[i * 2 + 1] = str[i * 2 + 1];
+                    viewBuffer[i * 2] = stopStrBuffer[i * 2];
+                    viewBuffer[i * 2 + 1] = stopStrBuffer[i * 2 + 1];
                 }
             }
         }
@@ -854,11 +893,11 @@ void ccThStaffRollLine::Init()
 
     ClearLink();
 
-    memset(m_viewBuffer, 0, 45);
-    memset(m_strBuild, 0, 45);
-    memset(m_strStop, 0, 45);
-    memset(m_stopFlgTbl, 0, 44);
-    memset(m_strFix, 0, 45);
+    memset(m_viewBuffer, 0, 53);
+    memset(m_strBuild, 0, 53);
+    memset(m_strStop, 0, 53);
+    memset(m_stopFlgTbl, 0, 26);
+    memset(m_strFix, 0, 53);
 }
 
 void ccThStaffRollLine::SetLink(ccSRData* data)
@@ -870,9 +909,9 @@ void ccThStaffRollLine::SetLink(ccSRData* data)
     newElm->next = 0;
     newElm->kanji.SetDrawLayer(Layer());
 
-    newElm->kanji.kt = 3;
+    newElm->kanji.kt = 1;
     newElm->kanjiBack.SetDrawLayer(Layer());
-    newElm->kanjiBack.kt = 3;
+    newElm->kanjiBack.kt = 1;
 
     last = m_linkRoot;
     while (last && last->next) {
@@ -908,18 +947,18 @@ void ccThStaffRollLine::StopChar(int n)
     int exitNum;
 
     while (n--) {
+        tblNum = 26;
         tbl = StopFlgTbl();
-        tblNum = 44;
         exitNum = tblNum;
         while (1) {
             if (exitNum--) {
-                index = abs(rand() % 44);
+                index = abs(rand() % 26);
                 if (tbl[index] == 1) {
                     continue;
                 }
             }
             else {
-                for (index = 0; index < 44; index++) {
+                for (index = 0; index < 26; index++) {
                     if (tbl[index] == 0) {
                         break;
                     }
@@ -937,60 +976,61 @@ void ccThStaffRollLine::Build()
     LINKELEMENT_T* link;
     ccSRData* data;
     int len, x, bytes, index;
-    char tmpBuffer[46];
+    char tmpBuffer[54];
     buffer = StrBuild();
     link = LinkRoot();
 
-    memset(buffer, 0, 45);
+    memset(buffer, 0, 53);
     if (!link) {
         return;
     }
     {
         while (link) {
-            memset(tmpBuffer, 0, 46);
+            memset(tmpBuffer, 0, 54);
 
             data = link->data;
 
             index = data->x;
 
-            ccTransCode2Name((unsigned char*)tmpBuffer, (unsigned char*)data->str, 44);
-            tmpBuffer[44] = 0;
-            memset(link->convertBuffer, 0, 45);
+            ccTransCode2Name((unsigned char*)tmpBuffer, (unsigned char*)data->str, 52);
+            tmpBuffer[52] = 0;
+            memset(link->convertBuffer, 0, 53);
 
-            len = strlen(tmpBuffer);
+            bytes = strlen(tmpBuffer) & ~1;
+            len = bytes / 2;
 
             if (index == -1) {
-                index = (41 - len) / 2;
+                index = (23 - len) / 2;
             }
             else if (index == -2) {
-                index = 42 - len;
+                index = 24 - len;
             }
             else if (index <= 0) {
                 index = 1;
             }
-            else if (index >= 42) {
+            else if (index >= 24) {
                 goto skip;
             }
-            bytes = len;
-            if (index + bytes > 42) {
-                bytes = 42 - index;
+            if (index + len > 24) {
+                len = 24 - index;
             }
+            bytes = len * 2;
 
-            memcpy(buffer + index, tmpBuffer, bytes);
+            memcpy(buffer + index * 2, tmpBuffer, bytes);
 
             memcpy(link->convertBuffer, tmpBuffer, bytes);
 
         skip:
-            x = index * 12;
+            x = index * 20;
             link->x = x;
             link->y = m_y;
 
-            link = link->Next();
+            link = link->next;
         }
 
-        buffer[44] = 0;
+        buffer[52] = 0;
 
-        memcpy(m_strStop, buffer, 45);
+        memcpy(m_strStop, buffer, 53);
     }
 }
 
@@ -1003,7 +1043,7 @@ void ccThStaffRollLine::DrawFix()
     link = LinkRoot();
 
     while (link) {
-        x = link->x - 262;
+        x = link->x - 256;
         y = link->y;
         link->kanji.SetPos(x, y);
         link->kanji.transp = m_transparency;
@@ -1021,7 +1061,8 @@ void ccThStaffRollLine::Except()
     ccSRData* data;
     int index, bytes, i;
     char* orgnStrBuffer;
-    unsigned char* a;
+    unsigned char* hi;
+    unsigned char* lo;
     viewBuffer = ViewBuffer();
     link = LinkRoot();
 
@@ -1030,18 +1071,20 @@ void ccThStaffRollLine::Except()
     while (link) {
         data = link->data;
 
-        if (link->x > 0 && link->x < 42) {
-            index = link->x / 12;
+        if (link->x > 0 && link->x < 24) {
+            index = link->x / 20 * 2;
             bytes = strlen(data->str);
 
-            if (index + bytes > 44) {
-                bytes = 44 - index;
+            if (index + bytes > 52) {
+                bytes = 52 - index;
             }
 
-            for (i = index; i < index + bytes; i++) {
-                a = (unsigned char*)&orgnStrBuffer[i];
-                if (*a != ' ') {
-                    viewBuffer[i] = ' ';
+            for (i = index; i < index + bytes; i += 2) {
+                hi = (unsigned char*)&orgnStrBuffer[i];
+                lo = (unsigned char*)&orgnStrBuffer[i + 1];
+                if (*hi != 0x81 || *lo != 0x40) {
+                    viewBuffer[i] = 0x81;
+                    viewBuffer[i + 1] = 0x40;
                 }
             }
         }
@@ -1065,7 +1108,7 @@ void ccThStaffRollLine::DrawBackShadow(ccMask*)
         y = link->y;
         kanji = &link->kanjiBack;
 
-        kanji->SetDrawPos(x - 261, y + 1);
+        kanji->SetDrawPos(x - 255, y + 1);
         kanji->transp = t;
         kanji->Disp(link->convertBuffer, -1, 1.0f, 1.0f);
         kanji->SetColor(15);

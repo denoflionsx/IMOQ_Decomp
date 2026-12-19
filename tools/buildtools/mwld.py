@@ -63,14 +63,13 @@ def compute_dead_sections(manifest):
 
     retail = {obj['name'] for obj in objects if obj.get('retail')}
 
-    def resolve(target, name, prefer_local=False):
+    def resolve(target, name):
         # A split object already holds the copies of inline functions that the retail linker kept.
         for scope in (target, 'main'):
             for node in global_defs.get((scope, name), ()):
                 if node[0] in retail:
                     return node
-        order = (target, 'main', 'ANY_OVL') if prefer_local else ('main', target, 'ANY_OVL')
-        for scope in order:
+        for scope in ('main', target, 'ANY_OVL'):
             cands = global_defs.get((scope, name))
             if cands:
                 return cands[0]
@@ -97,11 +96,11 @@ def compute_dead_sections(manifest):
             bind = sym['st_info']['bind']
             if isinstance(shndx, int) and shndx > 0:
                 if bind in ('STB_LOPROC', 'STB_WEAK'):
-                    nxt = resolve(target, sym.name, prefer_local=(gp_mode == 'outbreak' and target != 'main'))
+                    nxt = resolve(target, sym.name)
                 else:
                     nxt = (oname, shndx)
             elif shndx == 'SHN_UNDEF':
-                nxt = resolve(target, sym.name, prefer_local=(gp_mode == 'outbreak' and target != 'main'))
+                nxt = resolve(target, sym.name)
             else:
                 nxt = None
             if nxt and nxt in raw_sections and nxt not in visited:

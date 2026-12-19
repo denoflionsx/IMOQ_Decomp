@@ -34,22 +34,21 @@ public:
     /* 0x40 */ ccKanji* m_KanjiData;
     /* 0x44 */ ccKanji* m_KanjiInfo;
     /* 0x48 */ ccKanji* m_KanjiDia;
-    /* 0x4C */ ccKanji* m_MEMORYCARD;
-    /* 0x50 */ ccKanji* m_KanjiPar;
-    /* 0x54 */ ccMask* m_Cur;
-    /* 0x58 */ int Slot_X;
-    /* 0x5C */ int Slot_Y;
-    /* 0x60 */ int Data_X;
-    /* 0x64 */ int Data_Y;
-    /* 0x68 */ int Info_X;
-    /* 0x6C */ int Info_Y;
-    /* 0x70 */ int Par_X;
-    /* 0x74 */ int Par_Y;
-    /* 0x78 */ CUR_XY m_CurXY;
-    /* 0x80 */ unsigned char m_SelInitFlg;
-    /* 0x81 */ unsigned char m_ExFlg;
-    /* 0x84 */ ccSaveDataInfo* m_infoState;
-    /* 0x88: vtable pointer */
+    /* 0x4C */ ccKanji* m_KanjiPar;
+    /* 0x50 */ ccMask* m_Cur;
+    /* 0x54 */ int Slot_X;
+    /* 0x58 */ int Slot_Y;
+    /* 0x5C */ int Data_X;
+    /* 0x60 */ int Data_Y;
+    /* 0x64 */ int Info_X;
+    /* 0x68 */ int Info_Y;
+    /* 0x6C */ int Par_X;
+    /* 0x70 */ int Par_Y;
+    /* 0x74 */ CUR_XY m_CurXY;
+    /* 0x7C */ unsigned char m_SelInitFlg;
+    /* 0x7D */ unsigned char m_ExFlg;
+    /* 0x80 */ ccSaveDataInfo* m_infoState;
+    /* 0x84: vtable pointer */
 
     Data_Control();
     ~Data_Control();
@@ -67,31 +66,31 @@ public:
     void WriteDataList();
     void SetLoadPar(ccSaveDataInfo* infoState, int no);
     unsigned char CurRepeat(unsigned int key);
-}; /* size 0x8c */
-typedef char check_size_Data_Control[sizeof(Data_Control) == 0x8c ? 1 : -1];
+}; /* size 0x88 */
+typedef char check_size_Data_Control[sizeof(Data_Control) == 0x88 ? 1 : -1];
 
 class DataLoad_Control : public Data_Control {
 public:
-    /* 0x8C */ int m_DataAct;
+    /* 0x88 */ int m_DataAct;
 
     DataLoad_Control();
     ~DataLoad_Control();
     int Main_Control();
-}; /* size 0x90 */
+}; /* size 0x8c */
 
 class NextDataLoad_Control : public Data_Control {
 public:
-    /* 0x8C */ int m_DataAct;
+    /* 0x88 */ int m_DataAct;
 
     NextDataLoad_Control();
     ~NextDataLoad_Control();
     int Main_Control();
-}; /* size 0x90 */
+}; /* size 0x8c */
 
 class BootMem_Control : public Data_Control {
 public:
-    /* 0x8C */ int m_DataAct;
-    /* 0x90 */ int m_DrawFlg;
+    /* 0x88 */ int m_DataAct;
+    /* 0x8C */ int m_DrawFlg;
 
     BootMem_Control();
     ~BootMem_Control();
@@ -99,7 +98,7 @@ public:
     void BootCheck();
     void Init();
     void Delete();
-}; /* size 0x94 */
-typedef char check_size_BootMem_Control[sizeof(BootMem_Control) == 0x94 ? 1 : -1];
+}; /* size 0x90 */
+typedef char check_size_BootMem_Control[sizeof(BootMem_Control) == 0x90 ? 1 : -1];
 
 #endif

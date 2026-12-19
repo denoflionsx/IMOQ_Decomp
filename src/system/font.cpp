@@ -273,39 +273,324 @@ static unsigned short ccGetExtendedCode(unsigned short code)
     case 0x83A6:
         code = 0x2534;
         break;
-    case 0x819B:
-        code = 0x2535;
+    case 0xE4A9:
+        code = 0x2551;
         break;
-    case 0x81A2:
-        code = 0x2536;
+    case 0xE748:
+        code = 0x2552;
         break;
-    case 0x81A0:
-        code = 0x2537;
+    case 0xE5E1:
+        code = 0x2553;
         break;
-    case 0x817E:
-        code = 0x2538;
+    case 0x994E:
+        code = 0x2554;
         break;
-    case 0x8165:
-        code = 0x2544;
+    case 0xE6D1:
+        code = 0x2555;
+        break;
+    case 0xE17A:
+        code = 0x2556;
+        break;
+    case 0x9DB9:
+        code = 0x2557;
+        break;
+    case 0xE0F8:
+        code = 0x2558;
+        break;
+    case 0x9A67:
+        code = 0x2559;
+        break;
+    case 0x9FAD:
+        code = 0x255A;
+        break;
+    case 0xEA69:
+        code = 0x255B;
+        break;
+    case 0x9ABA:
+        code = 0x255C;
+        break;
+    case 0xE8A6:
+        code = 0x255D;
+        break;
+    case 0xE183:
+        code = 0x255E;
+        break;
+    case 0xE3C4:
+        code = 0x255F;
+        break;
+    case 0xE387:
+        code = 0x2560;
+        break;
+    case 0x99EF:
+        code = 0x2561;
+        break;
+    case 0x9A4C:
+        code = 0x2562;
+        break;
+    case 0xE1FB:
+        code = 0x2563;
+        break;
+    case 0xE08A:
+        code = 0x2564;
+        break;
+    case 0x99E1:
+        code = 0x2565;
+        break;
+    case 0xE080:
+        code = 0x2566;
+        break;
+    case 0x9C66:
+        code = 0x2567;
+        break;
+    case 0x9C72:
+        code = 0x2568;
+        break;
+    case 0xE5EB:
+        code = 0x2569;
+        break;
+    case 0xE359:
+        code = 0x256A;
+        break;
+    case 0xE477:
+        code = 0x256B;
+        break;
+    case 0xE590:
+        code = 0x256C;
+        break;
+    case 0xE592:
+        code = 0x256D;
+        break;
+    case 0xE58E:
+        code = 0x256E;
+        break;
+    case 0xE59E:
+        code = 0x256F;
+        break;
+    case 0xE595:
+        code = 0x2570;
+        break;
+    case 0x9E86:
+        code = 0x2571;
+        break;
+    case 0xE9EB:
+        code = 0x2572;
+        break;
+    case 0x9E4F:
+        code = 0x2573;
+        break;
+    case 0x9AEE:
+        code = 0x2574;
+        break;
+    case 0xE34A:
+        code = 0x2575;
+        break;
+    case 0xE581:
+        code = 0x2576;
+        break;
+    case 0x9A6A:
+        code = 0x2577;
+        break;
+    case 0x9980:
+        code = 0x2578;
+        break;
+    case 0xE7EB:
+        code = 0x2579;
+        break;
+    case 0xE666:
+        code = 0x257A;
+        break;
+    case 0xE0A3:
+        code = 0x257B;
+        break;
+    case 0xEA61:
+        code = 0x257C;
+        break;
+    case 0x998B:
+        code = 0x257D;
+        break;
+    case 0xE6F8:
+        code = 0x257E;
+        break;
+    case 0xE757:
+        code = 0x257F;
+        break;
+    case 0xE485:
+        code = 0x2580;
+        break;
+    case 0x99EA:
+        code = 0x2581;
+        break;
+    case 0xE944:
+        code = 0x2582;
+        break;
+    case 0x9D9E:
+        code = 0x2583;
+        break;
+    case 0x9D7C:
+        code = 0x2584;
+        break;
+    case 0x9A6B:
+        code = 0x2585;
+        break;
+    case 0xE587:
+        code = 0x2586;
+        break;
+    case 0xE3A9:
+        code = 0x2587;
+        break;
+    case 0xE0C9:
+        code = 0x2588;
+        break;
+    case 0xE0D3:
+        code = 0x2589;
+        break;
+    case 0xE978:
+        code = 0x258A;
+        break;
+    case 0xE753:
+        code = 0x258B;
+        break;
+    case 0xE74F:
+        code = 0x258C;
+        break;
+    case 0x9B5A:
+        code = 0x258D;
+        break;
+    case 0x9FE9:
+        code = 0x258E;
+        break;
+    case 0xE6D2:
+        code = 0x258F;
+        break;
+    case 0x9968:
+        code = 0x2590;
+        break;
+    case 0x9D43:
+        code = 0x2591;
+        break;
+    case 0xE249:
+        code = 0x2592;
+        break;
+    case 0x9E77:
+        code = 0x2593;
+        break;
+    case 0x9C41:
+        code = 0x2594;
+        break;
+    case 0xE056:
+        code = 0x2595;
+        break;
+    case 0xE282:
+        code = 0x2596;
+        break;
+    case 0xE8B9:
+        code = 0x2597;
+        break;
+    case 0x9EF2:
+        code = 0x2598;
+        break;
+    case 0x9C70:
+        code = 0x2599;
+        break;
+    case 0x9C6A:
+        code = 0x259A;
+        break;
+    case 0x98EB:
+        code = 0x259B;
+        break;
+    case 0xE1D5:
+        code = 0x259C;
+        break;
+    case 0x9BB3:
+        code = 0x259D;
+        break;
+    case 0x99F4:
+        code = 0x259E;
+        break;
+    case 0x9A4B:
+        code = 0x259F;
+        break;
+    case 0x9F4E:
+        code = 0x25A0;
+        break;
+    case 0x9FF9:
+        code = 0x25A1;
+        break;
+    case 0x9B9B:
+        code = 0x25A2;
+        break;
+    case 0x9C63:
+        code = 0x25A3;
+        break;
+    case 0xE774:
+        code = 0x25A4;
+        break;
+    case 0xE36B:
+        code = 0x25A5;
+        break;
+    case 0xE3E8:
+        code = 0x25A6;
+        break;
+    case 0x9FAF:
+        code = 0x25A7;
+        break;
+    case 0xE472:
+        code = 0x25A8;
+        break;
+    case 0x9D66:
+        code = 0x25A9;
+        break;
+    case 0x9DE3:
+        code = 0x25AA;
+        break;
+    case 0x9CD4:
+        code = 0x25AB;
+        break;
+    case 0xE1C1:
+        code = 0x25AC;
         break;
     }
     return code;
 }
 
-static short englishFontOfsL[128] = {
-    3, 6, 2, 1, 1, 1, 0, 5, 4, 4, 0, 0, 5, 0, 5, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 7, 0,
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 5, 0, 4, 4, 0, 0, 1, 0, 1, 1, 0, 2, 1, 1, 7, 1, 1, 6, 1, 1, 0, 0, 1, 2, 1, 2, 1,
-    0, 0, 1, 2, 3, 5, 7, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+// Glyphs of the extended font that make up one extended character: the count, then up to five glyph numbers
+static short extendedFont[118][6] = {
+    { 1, 0, -1, -1, -1, -1 }, { 1, 1, -1, -1, -1, -1 }, { 1, 2, -1, -1, -1, -1 }, { 1, 3, -1, -1, -1, -1 },
+    { 1, 4, -1, -1, -1, -1 }, { 2, 5, 6, -1, -1, -1 }, { 3, 7, 8, 9, -1, -1 }, { 3, 10, 11, 12, -1, -1 },
+    { 4, 13, 14, 15, 16, -1 }, { 4, 17, 18, 19, 20, -1 }, { 5, 21, 22, 23, 24, 25 }, { 3, 26, 27, 28, -1, -1 },
+    { 4, 29, 30, 31, 32, -1 }, { 4, 33, 34, 35, 36, -1 }, { 3, 37, 38, 39, -1, -1 }, { 3, 40, 41, 42, -1, -1 },
+    { 5, 43, 44, 45, 46, 47 }, { 4, 48, 49, 50, 51, -1 }, { 5, 52, 53, 54, 55, 56 }, { 3, 57, 58, 59, -1, -1 },
+    { 2, 60, 61, -1, -1, -1 }, { 3, 62, 63, 64, -1, -1 }, { 3, 65, 66, 67, -1, -1 }, { 3, 68, 69, 70, -1, -1 },
+    { 2, 71, 72, -1, -1, -1 }, { 3, 73, 74, 75, -1, -1 }, { 1, 76, -1, -1, -1, -1 }, { 1, 77, -1, -1, -1, -1 },
+    { 1, 78, -1, -1, -1, -1 }, { 1, 79, -1, -1, -1, -1 }, { 1, 80, -1, -1, -1, -1 }, { 1, 81, -1, -1, -1, -1 },
+    { 1, 82, -1, -1, -1, -1 }, { 1, 83, -1, -1, -1, -1 }, { 1, 84, -1, -1, -1, -1 }, { 1, 85, -1, -1, -1, -1 },
+    { 1, 86, -1, -1, -1, -1 }, { 1, 87, -1, -1, -1, -1 }, { 1, 88, -1, -1, -1, -1 }, { 1, 89, -1, -1, -1, -1 },
+    { 1, 90, -1, -1, -1, -1 }, { 1, 91, -1, -1, -1, -1 }, { 1, 92, -1, -1, -1, -1 }, { 1, 93, -1, -1, -1, -1 },
+    { 1, 94, -1, -1, -1, -1 }, { 1, 95, -1, -1, -1, -1 }, { 1, 96, -1, -1, -1, -1 }, { 1, 97, -1, -1, -1, -1 },
+    { 1, 98, -1, -1, -1, -1 }, { 1, 99, -1, -1, -1, -1 }, { 1, 100, -1, -1, -1, -1 }, { 1, 101, -1, -1, -1, -1 },
+    { 1, 102, -1, -1, -1, -1 }, { 1, 103, -1, -1, -1, -1 }, { 1, 104, -1, -1, -1, -1 }, { 1, 105, -1, -1, -1, -1 },
+    { 1, 106, -1, -1, -1, -1 }, { 1, 107, -1, -1, -1, -1 }, { 1, 108, -1, -1, -1, -1 }, { 1, 109, -1, -1, -1, -1 },
+    { 1, 110, -1, -1, -1, -1 }, { 1, 111, -1, -1, -1, -1 }, { 1, 112, -1, -1, -1, -1 }, { 1, 113, -1, -1, -1, -1 },
+    { 1, 114, -1, -1, -1, -1 }, { 1, 115, -1, -1, -1, -1 }, { 1, 116, -1, -1, -1, -1 }, { 1, 117, -1, -1, -1, -1 },
+    { 1, 118, -1, -1, -1, -1 }, { 1, 119, -1, -1, -1, -1 }, { 1, 120, -1, -1, -1, -1 }, { 1, 121, -1, -1, -1, -1 },
+    { 1, 122, -1, -1, -1, -1 }, { 1, 123, -1, -1, -1, -1 }, { 1, 124, -1, -1, -1, -1 }, { 1, 125, -1, -1, -1, -1 },
+    { 1, 126, -1, -1, -1, -1 }, { 1, 127, -1, -1, -1, -1 }, { 1, 128, -1, -1, -1, -1 }, { 1, 129, -1, -1, -1, -1 },
+    { 1, 130, -1, -1, -1, -1 }, { 1, 131, -1, -1, -1, -1 }, { 1, 132, -1, -1, -1, -1 }, { 1, 133, -1, -1, -1, -1 },
+    { 1, 134, -1, -1, -1, -1 }, { 1, 135, -1, -1, -1, -1 }, { 1, 136, -1, -1, -1, -1 }, { 1, 137, -1, -1, -1, -1 },
+    { 1, 138, -1, -1, -1, -1 }, { 1, 139, -1, -1, -1, -1 }, { 1, 140, -1, -1, -1, -1 }, { 1, 141, -1, -1, -1, -1 },
+    { 1, 142, -1, -1, -1, -1 }, { 1, 143, -1, -1, -1, -1 }, { 1, 144, -1, -1, -1, -1 }, { 1, 145, -1, -1, -1, -1 },
+    { 1, 146, -1, -1, -1, -1 }, { 1, 147, -1, -1, -1, -1 }, { 1, 148, -1, -1, -1, -1 }, { 1, 149, -1, -1, -1, -1 },
+    { 1, 150, -1, -1, -1, -1 }, { 1, 151, -1, -1, -1, -1 }, { 1, 152, -1, -1, -1, -1 }, { 1, 153, -1, -1, -1, -1 },
+    { 1, 154, -1, -1, -1, -1 }, { 1, 155, -1, -1, -1, -1 }, { 1, 156, -1, -1, -1, -1 }, { 1, 157, -1, -1, -1, -1 },
+    { 1, 158, -1, -1, -1, -1 }, { 1, 159, -1, -1, -1, -1 }, { 1, 160, -1, -1, -1, -1 }, { 1, 161, -1, -1, -1, -1 },
+    { 1, 162, -1, -1, -1, -1 }, { 1, 163, -1, -1, -1, -1 }, { 1, 164, -1, -1, -1, -1 }, { 1, 165, -1, -1, -1, -1 },
+    { 1, 166, -1, -1, -1, -1 }, { 1, 167, -1, -1, -1, -1 },
 };
 
-static short englishFontOfsS[128] = {
-    1, 3, 3, 0, 1, 0, 0, 3, 3, 3, 0, 1, 3, 0, 3, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0,
-    0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 0, 3, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 5, 0, 0, 4, 0, 0, 0, 0, 0, 1, 0, 0, 0,
-    0, 0, 0, 1, 2, 1, 5, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-};
-
-extern char ef12x20[];
-extern char ef8x16[];
+extern char kf14x16[];
+extern char kfa14x16[];
+extern char kf20x20[];
+extern char kfa20x20[];
 
 void ccKanji::Extract(char* str)
 {
@@ -326,9 +611,8 @@ void ccKanji::Extract(char* str)
         unsigned char s0; /* 0x3A */
         unsigned char s1; /* 0x3B */
         unsigned char s2; /* 0x3C */
-        int afi; /* 0x40 */
-        int afo; /* 0x44 */
-        int aflp;
+        int ex; /* 0x40 */
+        int exn;
     };
     S* s;
     unsigned char* img;
@@ -343,18 +627,17 @@ void ccKanji::Extract(char* str)
     s->c = 0;
     s->l = 0;
     s->col = 0;
-    s->afi = 0;
-    s->afo = 0;
-    s->aflp = 0;
+    s->ex = 0;
+    s->exn = 0;
 
     clm = 0;
 
-    if (kt == 0 || kt == 1) {
-        s->clm = s->tw / 8;
+    if (kt == 0) {
+        s->clm = s->tw / 14;
         s->line = s->th / 16;
     }
     else {
-        s->clm = s->tw / 12;
+        s->clm = s->tw / 20;
         s->line = s->th / 20;
     }
     s->tw /= 2;
@@ -375,190 +658,127 @@ void ccKanji::Extract(char* str)
         }
 
         if (s->hi == '%') {
-            str += 2;
-            if (s->lo >= '0' && s->lo <= '9') {
-                s->code = s->lo + 0x2F;
+            if (s->exn == 0) {
+                if (s->lo >= '0' && s->lo <= '9') {
+                    s->ex = s->lo - '0';
+                }
+                else if (s->lo >= 'A' && s->lo <= 0xAD) {
+                    s->ex = s->lo - 'A' + 10;
+                }
+                else {
+                    str += 2;
+                    continue;
+                }
             }
-            else if (s->lo >= 'A' && s->lo <= 'Z') {
-                s->code = s->lo + 0x28;
+            s->exn++;
+            s->code = extendedFont[0][s->ex * 6 + s->exn];
+            if (s->exn >= extendedFont[s->ex][0]) {
+                s->exn = 0;
+                str += 2;
             }
-            else if (s->lo == '%') {
-                s->code = 5;
-            }
-            else if (s->lo == '#') {
-                s->code = 3;
-            }
-            else {
-                continue;
-            }
-        }
-        else if (s->hi >= 0x20 && s->hi < 0x80) {
-            s->code = s->hi - 0x20;
-            str++;
-        }
-        else {
-            s->code = 0x3F;
-            str++;
-        }
-        if (kt == 0 || kt == 1) {
-            img = (unsigned char*)ef8x16;
-
-            s->im = img + ((s->code >> 4) << 10) + ((s->code & 0xF) << 2);
-
-            s->afi = englishFontOfsS[s->code];
-
             if (kt == 0) {
-                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 4 - s->aflp / 2) + s->tw * ((s->line - s->l) * 16) - s->tw;
-
-                s->afo = (9 - s->afi) / 2;
-                if (!(s->aflp & 1)) {
-                    for (int i = 0; i < 16; i++) {
-                        for (int j = 0; j < s->afo; j++) {
-                            s->tx[j] = s->im[j];
-                        }
-                        s->tx -= s->tw;
-                        s->im += 0x40;
-                    }
-                }
-                else {
-                    for (int i = 0; i < 16; i++) {
-                        for (int j = 0; j < s->afo; j++) {
-                            s->tx[j - 1] = (s->tx[j - 1] & 0xF) | ((s->im[j] << 4) & 0xF0);
-                            s->tx[j] = (s->im[j] >> 4) & 0xF;
-                        }
-                        s->tx -= s->tw;
-                        s->im += 0x40;
-                    }
-                }
-                s->aflp += s->afi;
+                img = (unsigned char*)kfa14x16;
+            }
+            else if (kt == 1) {
+                img = (unsigned char*)kfa20x20;
             }
             else {
-                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + s->c * 4 + s->tw * ((s->line - s->l) * 16) - s->tw;
-
-                for (int i = 0; i < 16; i++) {
-                    s->afo = s->afi / 4;
-                    for (int j = 0; j < s->afo; j++) {
-                        s->tx[j] = 0;
-                    }
-                    for (int j = s->afo; j < 4; j++) {
-                        s->tx[j] = s->im[j - s->afo];
-                    }
-                    s->tx -= s->tw;
-                    s->im += 0x40;
-                }
+                img = (unsigned char*)kfa20x20;
+            }
+        }
+        else if ((unsigned char)s->hi < 0x80 || ((unsigned char)s->hi >= 0xA0 && (unsigned char)s->hi < 0xE0)) {
+            s->code = 0x60;
+            str++;
+            if (kt == 0) {
+                img = (unsigned char*)kf14x16;
+            }
+            else {
+                img = (unsigned char*)kf20x20;
             }
         }
         else {
-            img = (unsigned char*)ef12x20;
-
-            s->im = img + (s->code >> 4) * 0x780 + (s->code & 0xF) * 6;
-
-            s->afi = englishFontOfsL[s->code];
-
-            if (kt == 2) {
-                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 6 - s->aflp / 2) + s->tw * 8 + s->tw * ((s->line - s->l) * 20) - s->tw;
-
-                s->afo = (13 - s->afi) / 2;
-                if (!(s->aflp & 1)) {
-                    for (int i = 0; i < 20; i++) {
-                        for (int j = 0; j < s->afo; j++) {
-                            s->tx[j] = s->im[j];
-                        }
-                        s->tx -= s->tw;
-                        s->im += 0x60;
-                    }
-                }
-                else {
-                    for (int i = 0; i < 20; i++) {
-                        for (int j = 0; j < s->afo; j++) {
-                            s->tx[j - 1] = (s->tx[j - 1] & 0xF) | ((s->im[j] << 4) & 0xF0);
-                            s->tx[j] = (s->im[j] >> 4) & 0xF;
-                        }
-                        s->tx -= s->tw;
-                        s->im += 0x60;
-                    }
-                }
-                s->aflp += s->afi;
+            if (kt == 0) {
+                img = (unsigned char*)kf14x16;
+            }
+            else if (kt == 1) {
+                img = (unsigned char*)kf20x20;
             }
             else {
-                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + s->c * 6 + s->tw * 8 + s->tw * ((s->line - s->l) * 20) - s->tw;
+                img = (unsigned char*)kf20x20;
+            }
+            str += 2;
 
-                for (int i = 0; i < 20; i++) {
-                    s->afo = s->afi / 4;
-                    for (int j = 0; j < s->afo; j++) {
-                        s->tx[j] = 0;
-                    }
-                    for (int j = s->afo; j < 6; j++) {
-                        s->tx[j] = s->im[j - s->afo];
-                    }
-                    s->tx -= s->tw;
-                    s->im += 0x60;
+            // Shift JIS to JIS
+            if (s->hi >= 0x81 && s->hi <= 0x9F) {
+                s->hi -= 0x81;
+            }
+            s->hi <<= 1;
+            if (s->lo >= 0x40 && s->lo <= 0x7E) {
+                s->lo -= 0x40;
+            }
+            else if (s->lo >= 0x80 && s->lo <= 0x9E) {
+                s->lo = s->lo - 0x40 - 1;
+            }
+            else if (s->lo >= 0x9F && s->lo <= 0xFC) {
+                s->lo -= 0x9F;
+                s->hi++;
+            }
+            s->code = ((s->hi + 1) << 8) + s->lo + 0x2021;
+            if (s->code < 0x2121 || s->code > 0x4F53) {
+                s->code = 0x2223;
+            }
+
+            // JIS to glyph number
+            s->hi = s->code >> 8;
+            if (s->hi >= 0x26) {
+                s->hi -= 10;
+                s->hi = (s->hi - 0x20 - 1) * 94;
+                s->lo = (s->code & 0xFF) - 0x20 - 1;
+                s->code = s->hi + s->lo - 5 - 1;
+            }
+            else {
+                s->hi = (s->hi - 0x20 - 1) * 94;
+                s->lo = (s->code & 0xFF) - 0x20 - 1;
+                s->code = s->hi + s->lo;
+            }
+        }
+
+        if (kt == 0) {
+            s->im = img + (s->code >> 4) * 0x700 + (s->code & 0xF) * 7;
+            s->tx = (unsigned char*)texAdrs[texAdrsIndex] + s->c * 7 + s->tw * ((s->line - s->l) * 16) - s->tw;
+
+            for (int i = 0; i < 16; i++) {
+                for (int j = 0; j < 7; j++) {
+                    s->s0 = s->im[j];
+                    s->tx[j] = s->s0;
                 }
+                s->tx -= s->tw;
+                s->im += 0x70;
+            }
+        }
+        else {
+            s->im = img + (s->code >> 4) * 0xC80 + (s->code & 0xF) * 10;
+            s->tx = (unsigned char*)texAdrs[texAdrsIndex] + s->c * 10 + s->tw * 8 + s->tw * ((s->line - s->l) * 20) - s->tw;
+
+            for (int i = 0; i < 20; i++) {
+                for (int j = 0; j < 10; j++) {
+                    s->s0 = s->im[j];
+                    s->tx[j] = s->s0;
+                }
+                s->tx -= s->tw;
+                s->im += 0xA0;
             }
         }
 
         clm++;
         s->c++;
         if (s->c >= s->clm) {
-            if (kt == 2) {
-                s->im = img;
-                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 6 - s->aflp / 2) + s->tw * 8 + s->tw * ((s->line - s->l) * 20) - s->tw;
-                s->afo = s->aflp / 2 + (0x40 - s->c * 6);
-                for (int i = 0; i < 20; i++) {
-                    for (int j = 0; j < s->afo; j++) {
-                        s->tx[j] = *s->im;
-                    }
-                    s->tx -= s->tw;
-                    s->im += 0x60;
-                }
-            }
-            else if (kt == 0) {
-                s->im = img;
-                s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 4 - s->aflp / 2) + s->tw * ((s->line - s->l) * 16) - s->tw;
-                s->afo = s->aflp / 2 + (0x40 - s->c * 4);
-                for (int i = 0; i < 16; i++) {
-                    for (int j = 0; j < s->afo; j++) {
-                        s->tx[j] = *s->im;
-                    }
-                    s->tx -= s->tw;
-                    s->im += 0x40;
-                }
-            }
-            s->aflp = 0;
-
             s->c = 0;
             s->l++;
             if (s->l < s->line) {
                 continue;
             }
             break;
-        }
-    }
-
-    if (s->c) {
-        if (kt == 2) {
-            s->im = img;
-            s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 6 - s->aflp / 2) + s->tw * 8 + s->tw * ((s->line - s->l) * 20) - s->tw;
-            s->afo = s->aflp / 2 + (0x40 - s->c * 6);
-            for (int i = 0; i < 20; i++) {
-                for (int j = 0; j < s->afo; j++) {
-                    s->tx[j] = *s->im;
-                }
-                s->tx -= s->tw;
-                s->im += 0x60;
-            }
-        }
-        else if (kt == 0) {
-            s->im = img;
-            s->tx = (unsigned char*)texAdrs[texAdrsIndex] + (s->c * 4 - s->aflp / 2) + s->tw * ((s->line - s->l) * 16) - s->tw;
-            s->afo = s->aflp / 2 + (0x40 - s->c * 4);
-            for (int i = 0; i < 16; i++) {
-                for (int j = 0; j < s->afo; j++) {
-                    s->tx[j] = *s->im;
-                }
-                s->tx -= s->tw;
-                s->im += 0x40;
-            }
         }
     }
 
@@ -574,7 +794,7 @@ static inline int LimitGlyphColumns(int columns, const short& maximum)
     return columns;
 }
 
-void ccKanji::Disp(char* str, int c, float, float)
+void ccKanji::Disp(char* str, int c, float sx, float sy)
 {
     char strn[82];
     int ix;
@@ -587,8 +807,10 @@ void ccKanji::Disp(char* str, int c, float, float)
                 char* name;
                 name = PlName();
                 while (*name) {
-                    strn[ixn] = *name++;
-                    ixn++;
+                    strn[ixn] = name[0];
+                    strn[ixn + 1] = name[1];
+                    name += 2;
+                    ixn += 2;
                 }
                 ix += 2;
             }
@@ -596,36 +818,25 @@ void ccKanji::Disp(char* str, int c, float, float)
                 char* name;
                 name = PlRealName();
                 while (*name) {
-                    strn[ixn] = *name++;
-                    ixn++;
+                    strn[ixn] = name[0];
+                    strn[ixn + 1] = name[1];
+                    name += 2;
+                    ixn += 2;
                 }
                 ix += 2;
             }
-            else if (str[ix] == '#' || str[ix] == '%') {
+            else if (((unsigned char)str[ix] < 0x80 && str[ix] != '#' && str[ix] != '%')
+                || ((unsigned char)str[ix] >= 0xA0 && (unsigned char)str[ix] < 0xE0)) {
+                strn[ixn] = 0x81;
+                strn[ixn + 1] = 0xA0;
+                ixn += 2;
+                ix++;
+            }
+            else {
                 strn[ixn] = str[ix];
                 strn[ixn + 1] = str[ix + 1];
                 ix += 2;
                 ixn += 2;
-            }
-            else if (str[ix] >= 0x20 && str[ix] < 0x80) {
-                strn[ixn] = str[ix];
-                ix++;
-                ixn++;
-            }
-            else {
-                unsigned int code;
-                code = ccGetExtendedCode(((unsigned char)str[ix] << 8) | (unsigned char)str[ix + 1]);
-                if ((unsigned char)(code >> 8) == '%') {
-                    strn[ixn] = code >> 8;
-                    strn[ixn + 1] = code;
-                    ix += 2;
-                    ixn += 2;
-                }
-                else {
-                    strn[ixn] = '_';
-                    ix++;
-                    ixn++;
-                }
             }
         }
         strn[ixn] = 0;
@@ -637,34 +848,32 @@ void ccKanji::Disp(char* str, int c, float, float)
         int u;
         int v;
         int x;
-        float dxo;
         int cn;
         int cm;
         int cs;
         int f;
-        int aflp;
-        int afi;
+        int exn;
+        int ex;
         char ch;
         int alpha;
         // Preserve the packed color across text color commands
         ulong col[2];
-        if (kt == 0 || kt == 1) {
-            u = 8;
+        if (kt == 0) {
+            u = 14;
             v = 16;
-            x = 16;
+            x = 9;
         }
         else {
-            u = 12;
-            v = 20;
-            x = 10;
+            v = u = 20;
+            x = 6;
         }
 
         cn = 0;
         cm = 0;
         cs = 0;
         f = 0;
-        aflp = 0;
-        afi = 0;
+        exn = 0;
+        ex = 0;
 
         col[0] = color[0][0];
         col[1] = color[0][1];
@@ -684,67 +893,31 @@ void ccKanji::Disp(char* str, int c, float, float)
                 str += 2;
             }
             else if (*str == '%') {
-                if (str[1] >= '0' && str[1] <= '9') {
-                    afi += u;
-                    if (kt == 2) {
-                        afi -= englishFontOfsL[str[1] - '0' + 0x5F];
+                if (exn == 0) {
+                    if (str[1] >= '0' && str[1] <= '9') {
+                        ex = str[1] - '0';
                     }
-                    else if (kt == 0) {
-                        afi -= englishFontOfsS[str[1] - '0' + 0x5F];
+                    else if (str[1] >= 'A' && str[1] <= 'Z') {
+                        ex = str[1] - 'A' + 10;
                     }
-                }
-                else if (str[1] >= 'A' && str[1] <= 'Z') {
-                    afi += u;
-                    if (kt == 2) {
-                        afi -= englishFontOfsL[str[1] - 'A' + 0x69];
+                    else if (str[1] >= 'a' && str[1] <= 'z') {
+                        ex = str[1] - 'a' + 36;
                     }
-                    else if (kt == 0) {
-                        afi -= englishFontOfsS[str[1] - 'A' + 0x69];
+                    else {
+                        str += 2;
+                        continue;
                     }
                 }
-                else if (str[1] == '%') {
-                    afi += u;
-                    if (kt == 2) {
-                        afi -= englishFontOfsL[str[1] - 0x20];
-                    }
-                    else if (kt == 0) {
-                        afi -= englishFontOfsS[str[1] - 0x20];
-                    }
-                }
-                else if (str[1] == '#') {
-                    afi += u;
-                    if (kt == 2) {
-                        afi -= englishFontOfsL[str[1] - 0x20];
-                    }
-                    else if (kt == 0) {
-                        afi -= englishFontOfsS[str[1] - 0x20];
-                    }
-                }
-                else {
+                exn++;
+                if (exn >= extendedFont[ex][0]) {
+                    exn = 0;
                     str += 2;
-                    continue;
                 }
-                str += 2;
                 cn++;
                 cm++;
                 if (cs + cm >= x) {
                     f |= 1;
                 }
-            }
-            else if (*str >= 0x20 && *str < 0x80) {
-                cn++;
-                cm++;
-                if (cs + cm >= x) {
-                    f |= 1;
-                }
-                afi += u;
-                if (kt == 2) {
-                    afi -= englishFontOfsL[*str - 0x20];
-                }
-                else if (kt == 0) {
-                    afi -= englishFontOfsS[*str - 0x20];
-                }
-                str++;
             }
             else {
                 cn++;
@@ -752,48 +925,19 @@ void ccKanji::Disp(char* str, int c, float, float)
                 if (cs + cm >= x) {
                     f |= 1;
                 }
-                afi += u;
-                if (kt == 2) {
-                    afi -= englishFontOfsL['_' - 0x20];
-                }
-                else if (kt == 0) {
-                    afi -= englishFontOfsS['_' - 0x20];
-                }
-                str++;
+                str += 2;
             }
 
             if (f & 1) {
-                if (kt == 2) {
-                    SetDrawSize(afi, v);
-                    SetTexelSize(afi - 1, v);
-                    SetTexPos(aflp, v * ((cn - 1) / x), 1);
-                    aflp += afi;
-                    afi = 0;
-                }
-                else if (kt == 0) {
-                    SetDrawSize(afi - 1, v);
-                    SetTexelSize(afi, v);
-                    SetTexPos(aflp, v * ((cn - 1) / x), 1);
-                    aflp += afi;
-                    afi = 0;
-                }
-                else {
-                    SetSize(afi, v);
-                    SetTexPos(aflp, v * ((cn - 1) / x), 1);
-                    aflp += afi;
-                    afi = 0;
-                }
-
+                SetSize(u * cm, v);
+                SetTexPos(cs * u, v * ((cn - 1) / x), 1);
+                Scale(sx, sy);
                 MakePacket(0, 1);
-                if (kt == 0) {
-                    SetPos(dx + 1.0f, dy);
-                }
 
                 f &= ~1;
                 cs += cm;
                 if (cs >= x) {
                     cs = 0;
-                    aflp = 0;
                 }
                 cm = 0;
             }
@@ -842,13 +986,12 @@ void ccKanji::SetClm(int c, int u, int v, int wi)
         c = clm;
     }
 
-    if (kt == 0 || kt == 1) {
-        su = 8;
+    if (kt == 0) {
+        su = 14;
         sv = 16;
     }
     else {
-        su = 12;
-        sv = 20;
+        sv = su = 20;
     }
 
     SetSize(c * su, sv);
@@ -883,16 +1026,18 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
         }
 
         if (s1 == 0) {
-            *s2 = ' ';
-            s2++;
+            s2[0] = 0x81;
+            s2[1] = 0x40;
+            s2 += 2;
             i++;
         }
         else if (s1[0] == '#' && s1[1] == '0') {
             char* name = saveData->plName;
             while (i < m && *name) {
-                *s2 = *name;
-                name++;
-                s2++;
+                s2[0] = name[0];
+                s2[1] = name[1];
+                name += 2;
+                s2 += 2;
                 i++;
             }
             s1 += 2;
@@ -900,53 +1045,38 @@ void ccKanjiStrcat(char* s0, char* s1, int m)
         else if (s1[0] == '#' && s1[1] == '1') {
             char* name = saveData->plRealName;
             while (i < m && *name) {
-                *s2 = *name;
-                name++;
-                s2++;
+                s2[0] = name[0];
+                s2[1] = name[1];
+                name += 2;
+                s2 += 2;
                 i++;
             }
             s1 += 2;
         }
         else if (s1[0] == 0) {
-            *s2 = ' ';
-            s2++;
+            s2[0] = 0x81;
+            s2[1] = 0x40;
+            s2 += 2;
             i++;
         }
-        else if (s1[0] == '#') {
+        else if (s1[0] == '#' || s1[0] == '%') {
             s2[0] = s1[0];
             s2[1] = s1[1];
             s2 += 2;
-            s1 += 2;
         }
-        else if (s1[0] == '%') {
-            s2[0] = s1[0];
-            s2[1] = s1[1];
+        else if ((unsigned char)s1[0] < 0x80 || ((unsigned char)s1[0] >= 0xA0 && (unsigned char)s1[0] < 0xE0)) {
+            s2[0] = 0x81;
+            s2[1] = 0xA0;
             s2 += 2;
-            s1 += 2;
-            i++;
-        }
-        else if (s1[0] >= 0x20 && s1[0] < 0x80) {
-            *s2 = *s1;
-            s2++;
             s1++;
             i++;
         }
         else {
-            unsigned int code;
-            code = ccGetExtendedCode(((unsigned char)s1[0] << 8) | (unsigned char)s1[1]);
-            if ((unsigned char)(code >> 8) == 0x25) {
-                s2[0] = code >> 8;
-                s2[1] = code;
-                s2 += 2;
-                s1 += 2;
-                i++;
-            }
-            else {
-                *s2 = '_';
-                s2++;
-                s1++;
-                i++;
-            }
+            s2[0] = s1[0];
+            s2[1] = s1[1];
+            s1 += 2;
+            s2 += 2;
+            i++;
         }
     }
     *s2 = 0;
@@ -974,152 +1104,29 @@ int ccKanjiStrlen(char* m)
             m += 2;
         }
         else if (*m == '%') {
-            if (m[1] == '%') {
-                m += 2;
-                i++;
+            int ex;
+            if (m[1] >= '0' && m[1] <= '9') {
+                ex = m[1] - '0';
             }
-            else if (m[1] == '#') {
-                m += 2;
-                i++;
+            else if (m[1] >= 'A' && m[1] <= 'Z') {
+                ex = m[1] - 'A' + 10;
+            }
+            else if (m[1] >= 'a' && m[1] <= 'z') {
+                ex = m[1] - 'a' + 36;
             }
             else {
                 m += 2;
-                i++;
+                continue;
             }
+            i += extendedFont[ex][0];
+            m += 2;
         }
-        else if ((unsigned char)*m >= 0x20 && (unsigned char)*m < 0x80) {
+        else if ((unsigned char)*m < 0x80 || ((unsigned char)*m >= 0xA0 && (unsigned char)*m < 0xE0)) {
             m++;
+        }
+        else {
+            m += 2;
             i++;
-        }
-        else {
-            unsigned int code = ccGetExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1]);
-            if ((unsigned char)(code >> 8) == 0x25) {
-                m += 2;
-                i++;
-            }
-            else {
-                m++;
-                i++;
-            }
-        }
-    }
-    return i;
-}
-
-int ccKanjiStrWidth(char* m, int kt)
-{
-    int i;
-    i = 0;
-    for (;;) {
-        if (*m == 0) {
-            break;
-        }
-        else if (*m == '#') {
-            if (m[1] == '0') {
-                char* name = PlName();
-                i += ccKanjiStrWidth(name, kt);
-            }
-            else if (m[1] == '1') {
-                char* name = PlRealName();
-                i += ccKanjiStrWidth(name, kt);
-            }
-
-            m += 2;
-        }
-        else if (*m == '%') {
-            if (kt == 1) {
-                i += 8;
-            }
-            else if (kt == 0) {
-                if (m[1] >= '0' && m[1] <= '9') {
-                    i += 8 - englishFontOfsS[m[1] + 0x2F];
-                }
-                else if (m[1] >= 'A' && m[1] <= 'Z') {
-                    i += 8 - englishFontOfsS[m[1] + 0x28];
-                }
-                else if (m[1] == '%') {
-                    i += 8 - englishFontOfsS[m[1] - 0x20];
-                }
-                else if (m[1] == '#') {
-                    i += 8 - englishFontOfsS[m[1] - 0x20];
-                }
-            }
-            else if (kt == 3) {
-                i += 12;
-            }
-            else {
-                if (m[1] >= '0' && m[1] <= '9') {
-                    i += 12 - englishFontOfsL[m[1] + 0x2F];
-                }
-                else if (m[1] >= 'A' && m[1] <= 'Z') {
-                    i += 12 - englishFontOfsL[m[1] + 0x28];
-                }
-                else if (m[1] == '%') {
-                    i += 12 - englishFontOfsL[m[1] - 0x20];
-                }
-                else if (m[1] == '#') {
-                    i += 12 - englishFontOfsL[m[1] - 0x20];
-                }
-            }
-            m += 2;
-        }
-        else if ((unsigned char)*m >= 0x20 && (unsigned char)*m < 0x80) {
-            if (kt == 1) {
-                i += 8;
-            }
-            else if (kt == 0) {
-                i += 8 - englishFontOfsS[*m - 0x20];
-            }
-            else if (kt == 3) {
-                i += 12;
-            }
-            else {
-                i += 12 - englishFontOfsL[*m - 0x20];
-            }
-            m++;
-        }
-        else {
-            unsigned int code = ccGetExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1]);
-            if ((unsigned char)(code >> 8) == 0x25) {
-                if (kt == 1) {
-                    i += 8;
-                }
-                else if (kt == 0) {
-                    if ((code & 0xFF) >= '0' && (code & 0xFF) <= '9') {
-                        i += 8 - englishFontOfsS[(code & 0xFF) + 0x2F];
-                    }
-                    else if (m[1] >= 'A' && m[1] <= 'Z') {
-                        i += 8 - englishFontOfsS[(unsigned char)code + 0x28];
-                    }
-                }
-                else if (kt == 3) {
-                    i += 12;
-                }
-                else {
-                    if ((code & 0xFF) >= '0' && (code & 0xFF) <= '9') {
-                        i += 12 - englishFontOfsL[(code & 0xFF) + 0x2F];
-                    }
-                    else if (m[1] >= 'A' && m[1] <= 'Z') {
-                        i += 12 - englishFontOfsL[(unsigned char)code + 0x28];
-                    }
-                }
-                m += 2;
-            }
-            else {
-                if (kt == 1) {
-                    i += 8;
-                }
-                else if (kt == 0) {
-                    i += 8 - englishFontOfsS['_' - 0x20];
-                }
-                else if (kt == 3) {
-                    i += 12;
-                }
-                else {
-                    i += 12 - englishFontOfsL['_' - 0x20];
-                }
-                m++;
-            }
         }
     }
     return i;
@@ -1163,14 +1170,17 @@ char* dec2sjis(int num, char* sj, int clm, int ctrl)
 
         for (int i = clm; i < 16; i++) {
             if (n[i] != 0 || ctrl == 2) {
-                *sj++ = (char)n[i] + '0';
+                *sj++ = 0x82;
+                *sj++ = n[i] + 0x4F;
                 ctrl = 2;
             }
             else if ((ctrl == 0 && i == 15) || (n[i] == 0 && i == 15)) {
-                *sj++ = '0';
+                *sj++ = 0x82;
+                *sj++ = 0x4F;
             }
             else if (ctrl == 1) {
-                *sj++ = ' ';
+                *sj++ = 0x81;
+                *sj++ = 0x40;
             }
         }
     }
@@ -1180,18 +1190,22 @@ char* dec2sjis(int num, char* sj, int clm, int ctrl)
 
 int sjis2dec(char* sj)
 {
+    unsigned int code;
     int num;
 
-    if (sj[0] < '0' || sj[0] > '9') {
+    code = (unsigned char)sj[0] << 8;
+    code += sj[1];
+    if (code < 0x824F || code > 0x8258) {
         return -1;
     }
 
-    if (sj[1] < '0' || sj[1] > '9') {
+    code = (unsigned char)sj[2] << 8;
+    code += sj[3];
+    if (code < 0x824F || code > 0x8258) {
         return -1;
     }
-
-    num = (sj[0] - '0') * 10;
-    num += sj[1] - '0';
+    num = ((char)sj[1] - 0x4F) * 10;
+    num += (char)sj[3] - 0x4F;
     return num;
 }
 

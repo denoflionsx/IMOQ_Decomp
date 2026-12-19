@@ -53,6 +53,7 @@ public:
     void DispSquare(int w, int h, char* str);
     void DispSquareName(spointer w, int h);
     void DispSquareTag(int w, int h, int n, int m, int sn);
+    void DispSquareTag2(int w, int h, int n, int m, int sn);
     void DispSquareW2(int w0, int w1, int h, char* str);
     void DispSquareSB(int w, int h, int n0, int n1, int, char* str);
     void DispScrollBar(int w, int h, int n, int m);

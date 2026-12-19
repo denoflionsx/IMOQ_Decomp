@@ -30,6 +30,7 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+#pragma stale_hascall(0, 0, 1)
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
     l->view->SetFrame(x, y, w, h, w / 2.0f, h / 2.0f, 1.0f, ay);
@@ -453,10 +454,10 @@ int Audio_control::SelectMode()
         Infokanji[1].Disp(STR_STR_MODE);
         TimeAlphaCurDraw(21, 65, 0);
 
-        Infokanji[2].SetPos(165.0f, 140.0f);
+        Infokanji[2].SetPos(159.0f, 140.0f);
         Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 5));
 
-        Infokanji[3].SetPos(165.0f, 157.0f);
+        Infokanji[3].SetPos(159.0f, 157.0f);
         Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 6));
 
         break;
@@ -472,32 +473,32 @@ int Audio_control::SelectMode()
         TimeAlphaCurDraw(21, 100, 0);
 
         if (ClearFlagOf(saveData) >= volumeNum) {
-            Infokanji[2].SetPos(165.0f, 140.0f);
+            Infokanji[2].SetPos(159.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 3));
 
-            Infokanji[3].SetPos(165.0f, 157.0f);
+            Infokanji[3].SetPos(159.0f, 157.0f);
             Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 4));
         }
 
         else if (saveData->parodyFlag) {
-            Infokanji[2].SetPos(165.0f, 140.0f);
+            Infokanji[2].SetPos(159.0f, 140.0f);
             Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 9));
 
-            Infokanji[3].SetPos(165.0f, 157.0f);
+            Infokanji[3].SetPos(159.0f, 157.0f);
             Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 10));
         }
         else {
             dec2sjis(volumeNum, NO, 2, 0);
 
-            Infokanji[2].SetPos(165.0f, 140.0f);
-            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 0));
-
-            strcpy(STR, ccKanjiStrSeparate(STR_STR_LOCK, 1));
+            strcpy(STR, STR_STR_LOCK);
             strcat(STR, NO);
-            strcat(STR, ccKanjiStrSeparate(STR_STR_LOCK, 2));
+            strcat(STR, ccKanjiStrSeparate(STR_STR_LOCK, 1));
 
-            Infokanji[3].SetPos(165.0f, 157.0f);
-            Infokanji[3].Disp(STR);
+            Infokanji[2].SetPos(159.0f, 140.0f);
+            Infokanji[2].Disp(STR);
+
+            Infokanji[3].SetPos(159.0f, 157.0f);
+            Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 2));
         }
         break;
     }
@@ -527,12 +528,6 @@ void Audio_control::StartStream()
 {
     if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         if (StrNumList[listNO] <= ClearFlg) {
-            if (!saveData->voice && StrNumList[listNO] < 3) {
-                ccTscb* tsm = ccStartThread(ccThStrLock, 2, 0x800);
-                tsm->mask |= 2;
-                dtMenu->openReqNum = 7;
-                return;
-            }
             PreviewCount = 0;
             scFadeDef->EntryFlash3(30, 1, 1, 0x80000000);
             game->enableReset = 0;
@@ -784,7 +779,7 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
     char colorfrom[20] = "";
     int csr;
     StrData* strList;
-    std::vector<StrData*>::iterator theIterator;
+    StrData** theIterator;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 
@@ -794,45 +789,36 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
 
         if (BookLockFlg <= ClearFlg) {
             if (listNO == n + MinMax) {
+                strcat(colortitle, strList->name);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
-                Strkanji[n].SetColor(20);
-                if (!saveData->voice && BookLockFlg < 3) {
-                    Strkanji[n].SetColor(12);
-                }
-                Strkanji[n].Disp(strList->name);
-                Strkanji[n].SetColor(7);
+                Strkanji[n].Disp(colortitle);
                 csr = n * 17 + 10;
                 TempStr = strList;
 
-                Infokanji[2].SetPos(165.0f, 140.0f);
+                Infokanji[2].SetPos(159.0f, 140.0f);
                 Infokanji[2].Disp(strList->comment);
 
-                Infokanji[3].SetPos(165.0f, 157.0f);
+                Infokanji[3].SetPos(159.0f, 157.0f);
                 Infokanji[3].Disp(ccKanjiStrSeparate(strList->comment, 1));
             }
             else {
                 Strkanji[n].SetColor(7);
-                if (!saveData->voice && BookLockFlg < 3) {
-                    Strkanji[n].SetColor(0);
-                }
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
                 Strkanji[n].Disp(strList->name);
-                Strkanji[n].SetColor(7);
             }
         }
         else {
             if (listNO == n + MinMax) {
+                strcat(colortitle, strList->name);
                 Strkanji[n].SetPos(32.0f, n * 17 + 5);
-                Strkanji[n].SetColor(12);
-                Strkanji[n].Disp(strList->name);
-                Strkanji[n].SetColor(7);
+                Strkanji[n].Disp(colortitle);
                 csr = n * 17 + 10;
                 TempStr = strList;
 
-                Infokanji[2].SetPos(165.0f, 140.0f);
+                Infokanji[2].SetPos(159.0f, 140.0f);
                 Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 7));
 
-                Infokanji[3].SetPos(165.0f, 157.0f);
+                Infokanji[3].SetPos(159.0f, 157.0f);
                 Infokanji[3].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 8));
             }
             else {
@@ -859,7 +845,7 @@ void Audio_control::WriteList()
     char colortitle[34] = "";
     char colorfrom[20] = "";
     int csr;
-    std::vector<WaveData*>::iterator theIterator;
+    WaveData** theIterator;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 
@@ -873,10 +859,10 @@ void Audio_control::WriteList()
             kanji[n].Disp(colortitle);
             csr = n * 17 + 10;
 
-            Infokanji[2].SetPos(165.0f, 140.0f);
+            Infokanji[2].SetPos(159.0f, 140.0f);
             Infokanji[2].Disp(TempWave->comment);
 
-            Infokanji[3].SetPos(165.0f, 157.0f);
+            Infokanji[3].SetPos(159.0f, 157.0f);
             Infokanji[3].Disp(ccKanjiStrSeparate(TempWave->comment, 1));
         }
         else {

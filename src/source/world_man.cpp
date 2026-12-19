@@ -22,7 +22,6 @@
 #include "source/town03.h"
 #include "source/town04.h"
 #include "source/town05.h"
-#include "source/town06.h"
 #include "source/vector.h"
 
 #include "system/libcc3d.h"
@@ -45,252 +44,349 @@ struct FIELD_INFO {
     char* backname;
     char bgmax;
 };
-extern EVENTAREACCS eventAreaCCS[21];
+extern EVENTAREACCS eventAreaCCS[20];
 extern FIELD_INFO FIELDINFO[11], FIELDINFO2[11];
 
 // 0xFF keeps the rolled value; dungeonSize uses 0
 WORDPARAM word_a1[] = {
-    { "Bursting", 0, 900, 0xFF, 0, 0xFF, 0xFF, 1, 1, 0xFF, 0xFF, 0xFF },
-    { "Hidden", 1, 900, 0xFF, 0, 0xFF, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF },
-    { "Expansive", 2, 900, 0xFF, 0, 0xFF, 0xFF, 1, 2, 0xFF, 0xFF, 0xFF },
-    { "Boundless", 3, 900, 0xFF, 0, 0xFF, 0xFF, 2, 2, 0xFF, 0xFF, 0xFF },
-    { "Closed", 4, 900, 0xFF, 0, 0xFF, 0xFF, 1, 3, 0xFF, 0xFF, 0xFF },
-    { "Quiet", 5, 900, 0xFF, 0, 0xFF, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF },
-    { "Plenteous", 6, 900, 0xFF, 0, 0xFF, 0xFF, 2, 3, 0xFF, 0xFF, 0xFF },
-    { "Collapsed", 7, 900, 0xFF, 0, 0xFF, 0xFF, 1, 4, 0xFF, 0xFF, 0xFF },
-    { "Cursed", 8, 900, 0xFF, 0, 0xFF, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF },
-    { "Buried", 9, 900, 0xFF, 0, 0xFF, 0xFF, 2, 4, 0xFF, 0xFF, 0xFF },
-    { "Lonely", 10, 900, 0xFF, 0, 0xFF, 0xFF, 0, 5, 0xFF, 0xFF, 0xFF },
-    { "Great", 11, 900, 0xFF, 0, 0xFF, 0xFF, 1, 5, 0xFF, 0xFF, 0xFF },
-    { "Chosen", 12, 900, 0xFF, 0, 0xFF, 0xFF, 2, 5, 0xFF, 0xFF, 0xFF },
-    { "Discovered", 116, 300, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Indiscreet", 117, 300, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Putrid", 118, 300, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Hideous", 119, 300, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Soft", 120, 300, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Beautiful", 121, 300, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Raging", 122, 300, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Noisy", 123, 300, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Dog Dancing", 124, 300, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Rejecting", 125, 300, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sleepy", 126, 300, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sinking", 127, 300, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Greedy", 128, 300, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Voluptuous", 129, 300, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Detestable", 130, 300, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Chronicling", 131, 999, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "\x96\x47\x82\xA6\x97\xA7\x82\xC2", 0, 900, 0xFF, 0, 0xFF, 0xFF, 1, 1, 0xFF, 0xFF, 0xFF }, // Bursting
+    { "\x89\x42\x82\xB3\x82\xEA\x82\xB5", 1, 900, 0xFF, 0, 0xFF, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF }, // Hidden
+    { "\xE4\xA9\x94\x99\x82\xBD\x82\xE9", 2, 900, 0xFF, 0, 0xFF, 0xFF, 1, 2, 0xFF, 0xFF, 0xFF }, // Expansive
+    { "\x89\xCA\x82\xC4\x82\xC8\x82\xAB", 3, 900, 0xFF, 0, 0xFF, 0xFF, 2, 2, 0xFF, 0xFF, 0xFF }, // Boundless
+    { "\x95\xC2\x82\xB4\x82\xB3\x82\xEA\x82\xB5", 4, 900, 0xFF, 0, 0xFF, 0xFF, 1, 3, 0xFF, 0xFF, 0xFF }, // Closed
+    { "\x90\xC3\x89\xB8\x82\xC8\x82\xE9", 5, 900, 0xFF, 0, 0xFF, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF }, // Quiet
+    { "\x96\x4C\x8F\xF5\x82\xC8\x82\xE9", 6, 900, 0xFF, 0, 0xFF, 0xFF, 2, 3, 0xFF, 0xFF, 0xFF }, // Plenteous
+    { "\x8A\xA2\x89\xF0\x82\xB9\x82\xE9", 7, 900, 0xFF, 0, 0xFF, 0xFF, 1, 4, 0xFF, 0xFF, 0xFF }, // Collapsed
+    { "\x8E\xF4\x82\xED\x82\xEA\x82\xB5", 8, 900, 0xFF, 0, 0xFF, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF }, // Cursed
+    { "\x96\x84\x82\xE0\x82\xEA\x82\xB5", 9, 900, 0xFF, 0, 0xFF, 0xFF, 2, 4, 0xFF, 0xFF, 0xFF }, // Buried
+    { "\x8C\xC7\x97\xA7\x82\xB9\x82\xE9", 10, 900, 0xFF, 0, 0xFF, 0xFF, 0, 5, 0xFF, 0xFF, 0xFF }, // Lonely
+    { "\x91\xE5\x82\xA2\x82\xC8\x82\xE9", 11, 900, 0xFF, 0, 0xFF, 0xFF, 1, 5, 0xFF, 0xFF, 0xFF }, // Great
+    { "\x91\x49\x82\xCE\x82\xEA\x82\xB5", 12, 900, 0xFF, 0, 0xFF, 0xFF, 2, 5, 0xFF, 0xFF, 0xFF }, // Chosen
+    { "\x98\x49\x8C\xA9\x82\xB9\x82\xE9", 116, 300, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Discovered
+    { "\x90\x53\x82\xC8\x82\xAB", 117, 300, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Indiscreet
+    { "\x95\x40\x8B\xC8\x82\xAA\x82\xE9", 118, 300, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Putrid
+    { "\x8A\xF5\x82\xDC\x82\xED\x82\xB5\x82\xAB", 119, 300, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Hideous
+    { "\x8F\x5F\x82\xE7\x82\xA9\x82\xAB", 120, 300, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Soft
+    { "\x94\xFC\x82\xB5\x82\xAB", 121, 300, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Beautiful
+    { "\x8C\x83\x93\x7B\x82\xB7\x82\xE9", 122, 300, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Raging
+    { "\x82\xB4\x82\xED\x82\xDF\x82\xAD", 123, 300, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Noisy
+    { "\x8C\xA2\x97\x78\x82\xE9", 124, 300, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Dog Dancing
+    { "\x8B\x91\x90\xE2\x82\xB7\x82\xE9", 125, 300, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Rejecting
+    { "\x8C\xDF\x90\x87\x82\xB7\x82\xE9", 126, 300, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Sleepy
+    { "\x92\xBE\x82\xDD\x82\xE4\x82\xAD", 127, 300, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Sinking
+    { "\x97\x7E\x90\x5B\x82\xAB", 128, 300, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Greedy
+    { "\x94\x59\x82\xDC\x82\xB5\x82\xAB", 129, 300, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Voluptuous
+    { "\x91\x61\x82\xDC\x82\xB5\x82\xAB", 130, 300, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Detestable
+    { "\x8E\x9E\x82\xAB\x82\xB4\x82\xDE", 131, 999, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Chronicling
 };
 
 WORDPARAM word_b1[] = {
-    { "Passed Over", 13, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -10, -10, 0xFF }, { "Forbidden", 14, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -8, -8, 0xFF },
-    { "Haunted", 15, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -6, -6, 0xFF },       { "Corrupted", 16, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -4, -4, 0xFF },
-    { "Oblivious", 17, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -2, -2, 0xFF },     { "Eternal", 18, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Smiling", 19, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2, 2, 0xFF },         { "Momentary", 20, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 4, 4, 0xFF },
-    { "Despaired", 21, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 6, 6, 0xFF },       { "Pagan", 22, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 7, 7, 0xFF },
-    { "Silent", 23, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 8, 8, 0xFF },          { "Distant", 24, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 9, 9, 0xFF },
-    { "Hopeless", 25, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 10, 10, 0xFF },      { "Primitive", 132, 250, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Gluttonous", 133, 250, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },     { "Hot-blooded", 134, 250, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Destroyer's", 135, 250, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },    { "Solitary", 136, 250, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Someone's", 137, 250, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },      { "Her", 138, 250, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Law's", 139, 250, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },          { "Talisman", 140, 250, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Orange", 141, 250, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },         { "Organ Market", 142, 250, 10, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Agonizing", 143, 250, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },      { "Geothermal", 144, 250, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Golden", 145, 250, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },         { "Passionate", 296, 250, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "\x89\xDF\x89\x7A\x82\xB5\x82\xCC", 13, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -10, -10, 0xFF }, // Passed Over
+    { "\x8B\xD6\x92\x66\x82\xCC", 14, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -8, -8, 0xFF }, // Forbidden
+    { "\x91\x9B\x97\xEC\x82\xCC", 15, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -6, -6, 0xFF }, // Haunted
+    { "\x91\xE5\x8D\xDF\x82\xCC", 16, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -4, -4, 0xFF }, // Corrupted
+    { "\x96\x59\x8B\x70\x82\xCC", 17, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, -2, -2, 0xFF }, // Oblivious
+    { "\x8B\x76\x89\x93\x82\xCC", 18, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Eternal
+    { "\x94\xF7\x8F\xCE\x82\xCC", 19, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2, 2, 0xFF }, // Smiling
+    { "\x99\x8B\x93\xDF\x82\xCC", 20, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 4, 4, 0xFF }, // Momentary
+    { "\x8E\xB8\x88\xD3\x82\xCC", 21, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 6, 6, 0xFF }, // Despaired
+    { "\x88\xD9\x8B\xB3\x82\xCC", 22, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 7, 7, 0xFF }, // Pagan
+    { "\x92\xBE\x96\xD9\x82\xCC", 23, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 8, 8, 0xFF }, // Silent
+    { "\x8D\xC5\x89\xCA\x82\xC4\x82\xCC", 24, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 9, 9, 0xFF }, // Distant
+    { "\x90\xE2\x96\x5D\x82\xCC", 25, 850, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 10, 10, 0xFF }, // Hopeless
+    { "\x8C\xB4\x8F\x89\x82\xCC", 132, 250, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Primitive
+    { "\x89\xDF\x90\x48\x82\xCC", 133, 250, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Gluttonous
+    { "\x95\xA6\x8C\x8C\x82\xCC", 134, 250, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Hot-blooded
+    { "\x94\x6A\x89\xF3\x8E\xD2\x82\xCC", 135, 250, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Destroyer's
+    { "\x8C\xC7\x8D\x82\x82\xCC", 136, 250, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Solitary
+    { "\x92\x4E\x82\xAA\x82\xBD\x82\xDF\x82\xCC", 137, 250, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Someone's
+    { "\x94\xDE\x8F\x97\x82\xCC", 138, 250, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Her
+    { "\x9D\x7C\x82\xCC", 139, 250, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Law's
+    { "\x96\x82\x8F\x9C\x82\xAF\x82\xCC", 140, 250, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Talisman
+    { "\x9E\xF2\x90\x46\x82\xCC", 141, 250, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Orange
+    { "\x91\x9F\x8A\xED\x94\x84\x82\xE8\x82\xCC", 142, 250, 10, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Organ Market
+    { "\x8B\xEA\x96\xE3\x82\xCC", 143, 250, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Agonizing
+    { "\x92\x6E\x94\x4D\x82\xCC", 144, 250, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Geothermal
+    { "\x8B\xE0\x90\x46\x82\xCC", 145, 250, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Golden
+    { "\x8F\xEE\x94\x4D\x82\xCC", 296, 250, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Passionate
 };
 
 WORDPARAM word_c1[] = {
-    { "Aqua Field", 26, 800, 10, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Holy Ground", 27, 800, 5, 0, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sea of Sand", 28, 800, 3, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Fort Walls", 29, 800, 7, 0, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Twin Hills", 30, 800, 10, 0, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "White Devil", 31, 800, 6, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Hypha", 32, 800, 9, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Spiral", 33, 800, 7, 0, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Paradise", 34, 800, 8, 0, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Fiery Sands", 35, 800, 2, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Great Seal", 36, 800, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Fertile Land", 37, 800, 8, 0, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Nothingness", 38, 800, 7, 0, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Melody", 146, 200, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Remnant", 147, 200, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "March", 148, 200, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Giant", 149, 200, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Touchstone", 150, 200, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sunny Demon", 151, 200, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Messenger", 152, 200, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Scent", 153, 200, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "New Truth", 154, 200, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Gate", 155, 200, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Pilgrimage", 156, 200, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Scaffold", 157, 200, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Far Thunder", 158, 200, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Tri Pansy", 159, 200, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Treasure Gem", 160, 200, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "\x95\xC9\x96\xEC", 26, 800, 10, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Aqua Field
+    { "\x90\xB9\x88\xE6", 27, 800, 5, 0, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Holy Ground
+    { "\x8D\xB9\x8A\x43", 28, 800, 3, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Sea of Sand
+    { "\x97\xDD\x95\xC7", 29, 800, 7, 0, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Fort Walls
+    { "\x91\x6F\x8B\x75", 30, 800, 10, 0, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Twin Hills
+    { "\x94\x92\x96\x82", 31, 800, 6, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // White Devil
+    { "\x8B\xDB\x8E\x85", 32, 800, 9, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Hypha
+    { "\x97\x86\x90\xF9", 33, 800, 7, 0, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Spiral
+    { "\x8A\x79\x89\x80", 34, 800, 8, 0, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Paradise
+    { "\x94\x4D\x8D\xBB", 35, 800, 2, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Fiery Sands
+    { "\x91\xE5\x8A\x57", 36, 800, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Great Seal
+    { "\x97\x80\x93\x79", 37, 800, 8, 0, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Fertile Land
+    { "\x8B\x95\x96\xB3", 38, 800, 7, 0, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Nothingness
+    { "\x90\xF9\x97\xA5", 146, 200, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Melody
+    { "\x8E\x63\x97\xAF\x8E\x76\x94\x4F", 147, 200, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Remnant
+    { "\x90\x69\x8C\x52", 148, 200, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // March
+    { "\x8B\x90\x90\x6C", 149, 200, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Giant
+    { "\x8E\x8E\x8B\xE0\x90\xCE", 150, 200, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Touchstone
+    { "\x97\x7A\x8B\x53", 151, 200, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Sunny Demon
+    { "\x8E\x67\x82\xA2\x96\x82", 152, 200, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Messenger
+    { "\x8D\x81\x82\xE8", 153, 200, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Scent
+    { "\x90\x56\x8E\x96\x8E\xC0", 154, 200, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // New Truth
+    { "\x96\xE5", 155, 200, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Gate
+    { "\x8F\x84\x97\xE7", 156, 200, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Pilgrimage
+    { "\x8F\x88\x8C\x59\x8F\xEA", 157, 200, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Scaffold
+    { "\x89\x93\x97\x8B", 158, 200, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Far Thunder
+    { "\x8E\x4F\x90\x46\x82\xB7\x82\xDD\x82\xEA", 159, 200, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Tri Pansy
+    { "\x95\xF3\x8E\xEC", 160, 200, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Treasure Gem
 };
 
 WORDPARAM word_a2[] = {
-    { "Soaring Sky", 39, 750, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -10, 0xFF },   { "Dolorous", 40, 750, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -4, 0xFF },
-    { "Nameless", 41, 750, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -3, 0xFF },       { "Resurrecting", 42, 750, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -2, 0xFF },
-    { "Merciless", 43, 750, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -1, 0xFF },      { "Dying", 44, 750, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Dazzling", 45, 750, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2, 0xFF },        { "Blooming", 46, 750, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 4, 0xFF },
-    { "Scattering", 47, 750, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 6, 0xFF },      { "Pulsating", 48, 750, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 8, 0xFF },
-    { "Stalking", 161, 300, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Bitter", 162, 300, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Barking", 163, 300, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },     { "Reckless", 164, 300, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Perceived", 165, 300, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Generous", 166, 300, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Obedient", 167, 300, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Outpouring", 168, 300, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Capricious", 169, 300, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Predatory", 170, 300, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Entwined", 171, 300, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Abrasive", 172, 300, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Lightless", 173, 300, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },   { "Shapeless", 174, 300, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Bottomless", 175, 300, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "\x8B\xF3\x91\x61\x82\xC8\x82\xE9", 39, 750, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -10, 0xFF }, // Soaring Sky
+    { "\x88\xA3\x90\xD8\x82\xC8\x82\xE9", 40, 750, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -4, 0xFF }, // Dolorous
+    { "\x96\xBC\x82\xE0\x82\xC8\x82\xAB", 41, 750, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -3, 0xFF }, // Nameless
+    { "\x91\x68\x90\xB6\x82\xB7\x82\xE9", 42, 750, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -2, 0xFF }, // Resurrecting
+    { "\x97\x65\x8E\xCD\x82\xC8\x82\xAB", 43, 750, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, -1, 0xFF }, // Merciless
+    { "\x96\xC5\x82\xD1\x82\xE4\x82\xAD", 44, 750, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Dying
+    { "\x82\xDC\x82\xCE\x82\xE4\x82\xAB", 45, 750, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2, 0xFF }, // Dazzling
+    { "\x89\xD4\x8A\x4A\x82\xAD", 46, 750, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 4, 0xFF }, // Blooming
+    { "\x8E\x55\x88\xED\x82\xB7\x82\xE9", 47, 750, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 6, 0xFF }, // Scattering
+    { "\x96\xAC\x93\xAE\x82\xB7\x82\xE9", 48, 750, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 8, 0xFF }, // Pulsating
+    { "\x82\xC9\x82\xB6\x82\xE8\x8A\xF1\x82\xE9", 161, 300, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Stalking
+    { "\x82\xD9\x82\xEB\x8B\xEA\x82\xAB", 162, 300, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Bitter
+    { "\x96\x69\x82\xA6\x96\xD2\x82\xE9", 163, 300, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Barking
+    { "\x96\xB3\x96\x64\x82\xC8\x82\xE9", 164, 300, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Reckless
+    { "\x91\xE5\x8C\xE5\x82\xB9\x82\xE9", 165, 300, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Perceived
+    { "\x90\x53\x8D\x4C\x82\xAB", 166, 300, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Generous
+    { "\x8F\x5D\x8F\x87\x82\xC8\x82\xE9", 167, 300, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Obedient
+    { "\x82\xD9\x82\xC6\x82\xCE\x82\xB5\x82\xE9", 168, 300, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Outpouring
+    { "\x88\xDA\x82\xE8\x8B\x43\x82\xC8", 169, 300, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Capricious
+    { "\x95\xDF\x90\x48\x82\xB7\x82\xE9", 170, 300, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Predatory
+    { "\x82\xA9\x82\xE7\x82\xDD\x82\xC2\x82\xAD", 171, 300, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Entwined
+    { "\x90\xE3\x82\xF0\x8F\x6F\x82\xB7", 172, 300, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Abrasive
+    { "\x8C\xF5\x82\xC8\x82\xAB", 173, 300, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Lightless
+    { "\x8E\x70\x82\xC8\x82\xAB", 174, 300, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Shapeless
+    { "\x92\xEA\x92\x6D\x82\xEA\x82\xCA", 175, 300, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Bottomless
 };
 
 WORDPARAM word_b2[] = {
-    { "Bounded", 49, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -10, 0xFF, 0xFF },   { "Evil-eyed", 50, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, -8, 0xFF, 0xFF },
-    { "Seeker's", 51, 700, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF, -6, 0xFF, 0xFF },   { "Confused", 52, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -4, 0xFF, 0xFF },
-    { "Grieving", 53, 700, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF, -2, 0xFF, 0xFF },   { "Madness", 54, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF },
-    { "Sage's", 55, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF },      { "Promised", 56, 700, 0xFF, 0, 7, 0xFF, 0xFF, 0xFF, 6, 0xFF, 0xFF },
-    { "Fossil's", 57, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, 8, 0xFF, 0xFF },    { "Worst", 58, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, 10, 0xFF, 0xFF },
-    { "Guffawing", 176, 250, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Light Trap", 177, 250, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Soul", 178, 250, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },       { "Dusk", 179, 250, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Bemused", 180, 250, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Astigmatic", 181, 250, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Fatal", 182, 250, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },      { "Unending", 183, 250, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Survivor's", 184, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, { "Sacred", 185, 250, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Miracle", 186, 250, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "His", 187, 250, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Ghostly", 188, 250, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Vengeful", 189, 250, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Fantasy", 190, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "\x88\xF6\x89\x8F\x82\xCC", 49, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -10, 0xFF, 0xFF }, // Bounded
+    { "\x8E\xD7\x8A\xE1\x82\xCC", 50, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, -8, 0xFF, 0xFF }, // Evil-eyed
+    { "\x8A\xF3\x8B\x81\x8E\xD2\x82\xCC", 51, 700, 0xFF, 0, 1, 0xFF, 0xFF, 0xFF, -6, 0xFF, 0xFF }, // Seeker's
+    { "\x98\x66\x97\x90\x82\xCC", 52, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, -4, 0xFF, 0xFF }, // Confused
+    { "\x92\x51\x82\xAB\x82\xCC", 53, 700, 0xFF, 0, 0, 0xFF, 0xFF, 0xFF, -2, 0xFF, 0xFF }, // Grieving
+    { "\x8B\xB6\x97\x90\x82\xCC", 54, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF }, // Madness
+    { "\x8C\xAB\x8E\xD2\x82\xCC", 55, 700, 0xFF, 0, 4, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF }, // Sage's
+    { "\x96\xF1\x91\xA9\x82\xCC", 56, 700, 0xFF, 0, 7, 0xFF, 0xFF, 0xFF, 6, 0xFF, 0xFF }, // Promised
+    { "\x89\xBB\x90\xCE\x82\xCC", 57, 700, 0xFF, 0, 2, 0xFF, 0xFF, 0xFF, 8, 0xFF, 0xFF }, // Fossil's
+    { "\x8D\xC5\x88\xAB\x82\xCC", 58, 700, 0xFF, 0, 3, 0xFF, 0xFF, 0xFF, 10, 0xFF, 0xFF }, // Worst
+    { "\x91\xE5\x8F\xCE\x82\xA2\x82\xCC", 176, 250, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Guffawing
+    { "\x97\x55\x89\xE9\x93\x94\x82\xCC", 177, 250, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Light Trap
+    { "\x8D\xB0\x82\xCC", 178, 250, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Soul
+    { "\x8F\xAA\x90\x46\x82\xCC", 179, 250, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Dusk
+    { "\x8D\xA2\x98\x66\x82\xCC", 180, 250, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Bemused
+    { "\x97\x90\x8E\x8B\x82\xCC", 181, 250, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Astigmatic
+    { "\x96\xBD\x8E\xE6\x82\xE8\x82\xCC", 182, 250, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Fatal
+    { "\x93\xB0\x81\x58\x8F\x84\x82\xE8\x82\xCC", 183, 250, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Unending
+    { "\x90\xB6\x91\xB6\x8E\xD2\x82\xCC", 184, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Survivor's
+    { "\x95\x73\x89\xC2\x90\x4E\x82\xCC", 185, 250, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Sacred
+    { "\x8B\x4E\x8E\x80\x89\xF1\x90\xB6\x82\xCC", 186, 250, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Miracle
+    { "\x94\xDE\x82\xCC", 187, 250, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // His
+    { "\x97\x64\x8B\x43\x82\xCC", 188, 250, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Ghostly
+    { "\x8B\x74\x8F\x50\x82\xCC", 189, 250, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Vengeful
+    { "\x96\xB2\x8C\xB6\x82\xCC", 190, 250, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Fantasy
 };
 
 WORDPARAM word_c2[] = {
-    { "Abyss", 297, 650, 0xFF, 0, 0xFF, 0xFF, 0xFF, 1, 0xFF, 0xFF, 0xFF },     { "Widow", 59, 650, 5, 0, 0xFF, 0xFF, 0xFF, 1, 0xFF, 0xFF, 0xFF },
-    { "Prairie", 60, 650, 10, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },      { "Judgment", 61, 650, 2, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },
-    { "Furnace", 62, 650, 0, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },       { "Haunted Land", 63, 650, 4, 0, 0xFF, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF },
-    { "Arctic", 64, 650, 5, 0, 0xFF, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF },        { "Walkway", 65, 650, 10, 0, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF, 0xFF },
-    { "Milestone", 66, 650, 3, 0, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF, 0xFF },     { "Core", 67, 650, 1, 0, 0xFF, 0xFF, 0xFF, 5, 0xFF, 0xFF, 0xFF },
-    { "Dead Lands", 191, 200, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },   { "Limit", 192, 200, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Kaleidoscope", 193, 200, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, { "Impulse", 194, 200, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Feeling", 195, 200, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },      { "Corridor", 196, 200, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Drift", 197, 200, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },        { "Cat Market", 198, 200, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Sanctum", 199, 200, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },      { "Footstep", 200, 200, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Remains", 201, 200, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },      { "Cabbage", 202, 200, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Sand Trap", 203, 200, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },    { "Raw Ore", 204, 200, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Mirror World", 205, 200, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, { "Wavemaster", 299, 910, 2, 0, 0xFF, 0xFF, 0xFF, 5, 0xFF, 0xFF, 0xFF },
+    { "\x90\x5B\x95\xA3", 297, 650, 0xFF, 0, 0xFF, 0xFF, 0xFF, 1, 0xFF, 0xFF, 0xFF }, // Abyss
+    { "\x96\xA2\x96\x53\x90\x6C", 59, 650, 5, 0, 0xFF, 0xFF, 0xFF, 1, 0xFF, 0xFF, 0xFF }, // Widow
+    { "\x95\x97\x96\xEC", 60, 650, 10, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF }, // Prairie
+    { "\x8D\xD9\x82\xAB", 61, 650, 2, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF }, // Judgment
+    { "\x8A\x96", 62, 650, 0, 0, 0xFF, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF }, // Furnace
+    { "\x96\x82\x8B\xAB", 63, 650, 4, 0, 0xFF, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF }, // Haunted Land
+    { "\x8B\xC9\x96\x6B", 64, 650, 5, 0, 0xFF, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF }, // Arctic
+    { "\x8E\x55\x95\xE0\x93\xB9", 65, 650, 10, 0, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF, 0xFF }, // Walkway
+    { "\x93\xB9\x95\x57", 66, 650, 3, 0, 0xFF, 0xFF, 0xFF, 4, 0xFF, 0xFF, 0xFF }, // Milestone
+    { "\x92\x86\x90\x53\x8A\x6A", 67, 650, 1, 0, 0xFF, 0xFF, 0xFF, 5, 0xFF, 0xFF, 0xFF }, // Core
+    { "\x8E\x80\x92\x6E", 191, 200, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Dead Lands
+    { "\x8C\xC0\x8A\x45", 192, 200, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Limit
+    { "\x96\x9C\x89\xD8\x8B\xBE", 193, 200, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Kaleidoscope
+    { "\x8F\xD5\x93\xAE", 194, 200, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Impulse
+    { "\x8A\xB4\x82\xB6", 195, 200, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Feeling
+    { "\x89\xF1\x98\x4C", 196, 200, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Corridor
+    { "\x90\x81\x82\xAB\x97\xAD\x82\xDC\x82\xE8", 197, 200, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Drift
+    { "\x94\x4C\x8E\x73\x8F\xEA", 198, 200, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Cat Market
+    { "\x89\x9C\x82\xCC\x89\x40", 199, 200, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Sanctum
+    { "\x91\xAB\x89\xB9", 200, 200, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Footstep
+    { "\x88\xE2\x90\xD5\x8C\x51", 201, 200, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Remains
+    { "\x90\x85\x94\x6D\x8F\xD4", 202, 200, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Cabbage
+    { "\x8D\xBB\x92\x6E\x8D\x96", 203, 200, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Sand Trap
+    { "\x91\xA2\x8A\xE2\x95\xA8\x8E\xBF", 204, 200, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Raw Ore
+    { "\x8B\xBE\x91\x9C\x90\xA2\x8A\x45", 205, 200, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Mirror World
+    { "\x8E\xF4\x96\xE4\x8E\x67\x82\xA2", 299, 910, 2, 0, 0xFF, 0xFF, 0xFF, 5, 0xFF, 0xFF, 0xFF }, // Wavemaster
 };
 
 WORDPARAM word_a3[] = {
-    { "Chatting", 68, 600, 0xFF, 0, 3, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF },      { "Tested", 69, 600, 0xFF, 0, 0, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF },
-    { "Turbulent", 70, 600, 0xFF, 0, 4, 0xFF, 0xFF, 2, 0xFF, 6, 0xFF },     { "Rising", 71, 600, 0xFF, 0, 1, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF },
-    { "Sorrowful", 72, 600, 0xFF, 0, 0, 0xFF, 0xFF, 3, 0xFF, 6, 0xFF },     { "Fleeting", 73, 600, 0xFF, 0, 7, 0xFF, 0xFF, 4, 0xFF, 2, 0xFF },
-    { "Resonating", 74, 600, 0xFF, 0, 1, 0xFF, 0xFF, 5, 0xFF, 4, 0xFF },    { "Attracting", 206, 300, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Spun", 207, 300, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },      { "Lost", 208, 300, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Incessant", 209, 300, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, { "Seeding", 210, 300, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Clean", 211, 300, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },     { "Solemn", 212, 300, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Unusual", 213, 300, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },   { "Dripping", 214, 300, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Ancient", 215, 300, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },   { "Billowing", 216, 300, 10, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Jealous", 217, 300, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },   { "Mimic", 218, 300, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Corroded", 219, 300, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 },  { "Cracked", 220, 300, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
+    { "\x92\x6B\x8F\xCE\x82\xB7\x82\xE9", 68, 600, 0xFF, 0, 3, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF }, // Chatting
+    { "\x8E\x8E\x82\xB3\x82\xEA\x82\xB5", 69, 600, 0xFF, 0, 0, 0xFF, 0xFF, 2, 0xFF, 0xFF, 0xFF }, // Tested
+    { "\x8B\x74\x8A\xAA\x82\xAF\x82\xE9", 70, 600, 0xFF, 0, 4, 0xFF, 0xFF, 2, 0xFF, 6, 0xFF }, // Turbulent
+    { "\x96\x9E\x82\xBF\x88\xEC\x82\xE9", 71, 600, 0xFF, 0, 1, 0xFF, 0xFF, 3, 0xFF, 0xFF, 0xFF }, // Rising
+    { "\x97\xDC\x82\xB7\x82\xE9", 72, 600, 0xFF, 0, 0, 0xFF, 0xFF, 3, 0xFF, 6, 0xFF }, // Sorrowful
+    { "\x92\xE8\x82\xDF\x82\xC8\x82\xAB", 73, 600, 0xFF, 0, 7, 0xFF, 0xFF, 4, 0xFF, 2, 0xFF }, // Fleeting
+    { "\x8B\xA4\x96\xC2\x82\xB7\x82\xE9", 74, 600, 0xFF, 0, 1, 0xFF, 0xFF, 5, 0xFF, 4, 0xFF }, // Resonating
+    { "\x8E\xE4\x82\xA9\x82\xEA\x82\xA0\x82\xA4", 206, 300, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Attracting
+    { "\x96\x61\x82\xAA\x82\xEA\x82\xB5", 207, 300, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Spun
+    { "\x94\xB2\x82\xAF\x97\x8E\x82\xBF\x82\xE9", 208, 300, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Lost
+    { "\x96\x4F\x82\xAD\x82\xC8\x82\xAB", 209, 300, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Incessant
+    { "\x94\x64\x8E\xED\x82\xB7\x82\xE9", 210, 300, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Seeding
+    { "\x90\xB4\x8F\xF2\x82\xC8\x82\xE9", 211, 300, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Clean
+    { "\x8C\xB5\x82\xA9\x82\xC8\x82\xE9", 212, 300, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Solemn
+    { "\x94\xF1\x96\x7D\x82\xC8\x82\xE9", 213, 300, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Unusual
+    { "\x82\xB5\x82\xBD\x82\xBD\x82\xE8\x82\xB5", 214, 300, 8, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Dripping
+    { "\x94\x4E\x8C\x6F\x82\xBD", 215, 300, 9, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Ancient
+    { "\x94\x67\x91\xC5\x82\xC2", 216, 300, 10, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Billowing
+    { "\x8E\xB9\x93\x69\x82\xB7\x82\xE9", 217, 300, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Jealous
+    { "\x8B\x5B\x91\xD4\x82\xB9\x82\xB5", 218, 300, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Mimic
+    { "\x90\x49\x82\xDC\x82\xEA\x82\xB5", 219, 300, 2, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Corroded
+    { "\x82\xD0\x82\xD1\x8A\x84\x82\xEA\x82\xBD", 220, 300, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Cracked
 };
 
 WORDPARAM word_b3[] = {
-    { "Snaring", 75, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 1, 0xFF, 1 },
-    { "Quicksilver", 76, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 2, 0xFF, 0 },
-    { "Distrusting", 77, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 3, 0xFF, 1 },
-    { "Implacable", 78, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 4, 0xFF, 2 },
-    { "Sweltering", 79, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 5, 0xFF, 1 },
-    { "Fallow", 80, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 6, 0xFF, 0 },
-    { "False", 81, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 7, 0xFF, 2 },
-    { "Fated", 221, 250, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sea of Cloud", 222, 250, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Morphean", 223, 250, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Hard Roe", 224, 250, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Prejudiced", 225, 250, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Loose", 226, 250, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Lifeless", 227, 250, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sun-colored", 228, 250, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Your", 229, 250, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Relativistic", 230, 250, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Half-boiled", 231, 250, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Festive", 232, 250, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Gambler's", 233, 250, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Bloody", 234, 250, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Windmill's", 235, 250, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Truth's", 298, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 8, 0xFF, 1 },
-    { "Betrayed", 300, 920, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "\x96\x64\x97\xAA\x82\xCC", 75, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 1, 0xFF, 1 }, // Snaring
+    { "\x8C\xF5\x91\xAC\x82\xCC", 76, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 2, 0xFF, 0 }, // Quicksilver
+    { "\x95\x73\x90\x4D\x82\xCC", 77, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 3, 0xFF, 1 }, // Distrusting
+    { "\x95\x73\x8B\xE4\x91\xD5\x93\x56\x82\xCC", 78, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 4, 0xFF, 2 }, // Implacable
+    { "\x8F\xC5\x94\x4D\x82\xCC", 79, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 5, 0xFF, 1 }, // Sweltering
+    { "\x8B\x80\x97\x74\x90\x46\x82\xCC", 80, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 6, 0xFF, 0 }, // Fallow
+    { "\x8B\x55\x82\xE8\x82\xCC", 81, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 7, 0xFF, 2 }, // False
+    { "\x89\x5E\x96\xBD\x82\xCC", 221, 250, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Fated
+    { "\x89\x5F\x8A\x43\x82\xCC", 222, 250, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Sea of Cloud
+    { "\x96\xB2\x8E\x59\x82\xDD\x82\xCC", 223, 250, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Morphean
+    { "\x8B\x9B\x97\x91\x82\xCC", 224, 250, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Hard Roe
+    { "\x95\xCE\x88\xA4\x82\xCC", 225, 250, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Prejudiced
+    { "\x82\xE4\x82\xE9\x82\xE4\x82\xE9\x82\xCC", 226, 250, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Loose
+    { "\x8E\x80\x8A\x44\x82\xCC", 227, 250, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Lifeless
+    { "\x97\x7A\x90\x46\x82\xCC", 228, 250, 0xFF, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Sun-colored
+    { "\x82\xA0\x82\xC8\x82\xBD\x82\xCC", 229, 250, 0xFF, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Your
+    { "\x91\x8A\x91\xCE\x98\x5F\x82\xCC", 230, 250, 0xFF, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Relativistic
+    { "\x90\xB6\x8E\xCF\x82\xA6\x82\xCC", 231, 250, 0xFF, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Half-boiled
+    { "\x8F\x6A\x8D\xD5\x82\xCC", 232, 250, 0xFF, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Festive
+    { "\x8F\x9F\x95\x89\x8E\x74\x82\xCC", 233, 250, 0xFF, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Gambler's
+    { "\x91\x4E\x8C\x8C\x82\xCC", 234, 250, 0xFF, 9, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Bloody
+    { "\x95\x97\x8E\xD4\x82\xCC", 235, 250, 0xFF, 10, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Windmill's
+    { "\x90\x5E\x8E\xC0\x82\xCC", 298, 550, 0xFF, 0, 0xFF, 0xFF, 0xFF, 5, 8, 0xFF, 1 }, // Truth's
+    { "\x97\xA0\x90\xD8\x82\xE8\x82\xCC", 300, 920, 5, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Betrayed
 };
 
 WORDPARAM word_c3[] = {
-    { "Twins", 82, 500, 7, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },       { "Valkyrie", 83, 500, 4, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Ice Wall", 84, 500, 6, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Sipping Bug", 85, 500, 8, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Arena", 86, 500, 0, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },       { "Chaos", 87, 500, 9, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Grasslands", 88, 500, 10, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, { "Neigh", 236, 200, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "500 Lohan", 237, 200, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },     { "Trajectory", 238, 200, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Projection", 239, 200, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },    { "Alchemy", 240, 200, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Crossroad", 241, 200, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },     { "Ringing Ears", 242, 200, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Hog's Run", 243, 200, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },     { "Ebb and Flow", 244, 200, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Tragedy", 245, 200, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },       { "Ridgeline", 246, 200, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Clavicle", 247, 200, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },      { "Compass", 248, 200, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Battlefield", 249, 200, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },   { "Whale", 250, 200, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Virgin", 302, 500, 10, 0, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "\x91\x6F\x8E\x71", 82, 500, 7, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Twins
+    { "\x90\xED\x89\xB3\x8F\x97", 83, 500, 4, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Valkyrie
+    { "\x95\x58\x95\xC7", 84, 500, 6, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Ice Wall
+    { "\x82\xB7\x82\xB7\x82\xE8\x92\x8E", 85, 500, 8, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Sipping Bug
+    { "\x93\xAC\x8B\x5A\x8F\xEA", 86, 500, 0, 8, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Arena
+    { "\x8D\xAC\x93\xD7", 87, 500, 9, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Chaos
+    { "\x8B\x78\x8D\x6B\x92\x6E", 88, 500, 10, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Grasslands
+    { "\x82\xA2\x82\xC8\x82\xC8\x82\xAB", 236, 200, 0xFF, 0, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Neigh
+    { "\x8C\xDC\x95\x53\x97\x85\x8A\xBF", 237, 200, 0xFF, 0, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // 500 Lohan
+    { "\x92\x65\x93\xB9", 238, 200, 0xFF, 0, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Trajectory
+    { "\x93\xCB\x8B\x4E", 239, 200, 0xFF, 0, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Projection
+    { "\x97\xFB\x8B\xE0\x8F\x70", 240, 200, 0xFF, 0, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Alchemy
+    { "\x95\xCA\x82\xEA\x93\xB9", 241, 200, 0xFF, 0, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Crossroad
+    { "\x8E\xA8\x96\xC2\x82\xE8", 242, 200, 0xFF, 0, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Ringing Ears
+    { "\x93\xD8\x91\x96\x82\xE8", 243, 200, 0xFF, 0, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Hog's Run
+    { "\x96\x9E\x82\xBF\x88\xF8\x82\xAB", 244, 200, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Ebb and Flow
+    { "\x94\xDF\x8C\x80", 245, 200, 0xFF, 0, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Tragedy
+    { "\x97\xC5\x90\xFC", 246, 200, 0xFF, 0, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Ridgeline
+    { "\x8D\xBD\x8D\x9C", 247, 200, 0xFF, 0, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Clavicle
+    { "\x97\x85\x90\x6A\x94\xD5", 248, 200, 0xFF, 0, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Compass
+    { "\x8C\xC3\x90\xED\x8F\xEA", 249, 200, 0xFF, 0, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Battlefield
+    { "\x97\x45\x8B\x9B", 250, 200, 0xFF, 0, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Whale
+    { "\x90\xB9\x8F\x97", 302, 500, 10, 0, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Virgin
 };
 
 WORDPARAM word_a4[] = {
-    { "Bigoted", 89, 450, 0xFF, 5, 0xFF, 2, 0xFF, 1, 0xFF, 0xFF, 1 },       { "Screaming", 90, 450, 0xFF, 5, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0 },
-    { "Cruel", 91, 450, 0xFF, 6, 0xFF, 1, 0xFF, 2, 0xFF, 0xFF, 1 },         { "Splendid", 92, 450, 0xFF, 7, 0xFF, 1, 0xFF, 3, 0xFF, 0xFF, 2 },
-    { "Dreaming", 93, 450, 0xFF, 7, 0xFF, 0, 0xFF, 3, 0xFF, 0xFF, 1 },      { "Muted", 94, 450, 0xFF, 7, 0xFF, 2, 0xFF, 3, 0xFF, 0xFF, 0 },
-    { "Rotting", 95, 450, 0xFF, 7, 0xFF, 1, 0xFF, 3, 0xFF, 0xFF, 0xFF },    { "Graceful", 96, 450, 0xFF, 8, 0xFF, 2, 0xFF, 4, 0xFF, 0xFF, 1 },
-    { "Reincarnated", 97, 450, 0xFF, 10, 0xFF, 0, 0xFF, 5, 0xFF, 0xFF, 2 }, { "Intimidating", 251, 300, 0xFF, 6, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sickened", 252, 300, 0xFF, 7, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Plundered", 253, 300, 0xFF, 8, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Excessive", 254, 300, 0xFF, 9, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, { "Strayed", 0xFF, 300, 0xFF, 10, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Vaguely", 256, 300, 0xFF, 1, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },   { "Secretive", 257, 300, 0xFF, 2, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Sleepless", 258, 300, 0xFF, 3, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, { "Mysterious", 259, 300, 0xFF, 4, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Writhing", 260, 300, 0xFF, 5, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Unspeakable", 261, 300, 0xFF, 6, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Strange", 262, 300, 0xFF, 7, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },   { "Unenduring", 263, 300, 0xFF, 8, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Breezing", 264, 300, 0xFF, 9, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },  { "Unmatched", 265, 300, 0xFF, 10, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "\x8A\xE6\x96\xC0\x82\xC8\x82\xE9", 89, 450, 0xFF, 5, 0xFF, 2, 0xFF, 1, 0xFF, 0xFF, 1 }, // Bigoted
+    { "\x90\xE2\x8B\xA9\x82\xB7\x82\xE9", 90, 450, 0xFF, 5, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0 }, // Screaming
+    { "\x89\xDF\x8D\x93\x82\xC8\x82\xE9", 91, 450, 0xFF, 6, 0xFF, 1, 0xFF, 2, 0xFF, 0xFF, 1 }, // Cruel
+    { "\x89\xD8\x97\xED\x82\xC8\x82\xE9", 92, 450, 0xFF, 7, 0xFF, 1, 0xFF, 3, 0xFF, 0xFF, 2 }, // Splendid
+    { "\x96\xB2\x8B\xF2\x82\xE7\x82\xA4", 93, 450, 0xFF, 7, 0xFF, 0, 0xFF, 3, 0xFF, 0xFF, 1 }, // Dreaming
+    { "\x95\xA8\x8C\xBE\x82\xED\x82\xCA", 94, 450, 0xFF, 7, 0xFF, 2, 0xFF, 3, 0xFF, 0xFF, 0 }, // Muted
+    { "\x95\x85\x94\x73\x82\xB9\x82\xE9", 95, 450, 0xFF, 7, 0xFF, 1, 0xFF, 3, 0xFF, 0xFF, 0xFF }, // Rotting
+    { "\x82\xBD\x82\xA8\x82\xE2\x82\xA9\x82\xC8", 96, 450, 0xFF, 8, 0xFF, 2, 0xFF, 4, 0xFF, 0xFF, 1 }, // Graceful
+    { "\x97\xD6\x89\xF4\x82\xB7\x82\xE9", 97, 450, 0xFF, 10, 0xFF, 0, 0xFF, 5, 0xFF, 0xFF, 2 }, // Reincarnated
+    { "\x88\xD0\x8A\x64\x82\xB7\x82\xE9", 251, 300, 0xFF, 6, 0, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Intimidating
+    { "\x95\x61\x82\xDF\x82\xE9", 252, 300, 0xFF, 7, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Sickened
+    { "\x97\xAA\x92\x44\x82\xB7\x82\xE9", 253, 300, 0xFF, 8, 2, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Plundered
+    { "\x89\xDF\x8F\xE8\x82\xC8\x82\xE9", 254, 300, 0xFF, 9, 3, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Excessive
+    { "\x96\xC0\x91\x96\x82\xB9\x82\xB5", 0xFF, 300, 0xFF, 10, 4, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Strayed
+    { "\x82\xA8\x82\xDA\x82\xEB\x82\xC8\x82\xE9", 256, 300, 0xFF, 1, 5, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Vaguely
+    { "\x94\xE9\x82\xDF\x82\xE2\x82\xA9\x82\xC8", 257, 300, 0xFF, 2, 6, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Secretive
+    { "\x96\xB0\x82\xEA\x82\xCA", 258, 300, 0xFF, 3, 7, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Sleepless
+    { "\x93\xE4\x82\xDF\x82\xAD", 259, 300, 0xFF, 4, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Mysterious
+    { "\x82\xCC\x82\xBD\x82\xA4\x82\xC2", 260, 300, 0xFF, 5, 5, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Writhing
+    { "\x82\xA6\x82\xE0\x8C\xBE\x82\xA6\x82\xCA", 261, 300, 0xFF, 6, 0, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Unspeakable
+    { "\x95\x97\x95\xCF\x82\xED\x82\xE8\x82\xC8", 262, 300, 0xFF, 7, 1, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Strange
+    { "\x91\xCF\x82\xA6\x82\xAA\x82\xBD\x82\xAB", 263, 300, 0xFF, 8, 2, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Unenduring
+    { "\x95\x97\x97\x56\x82\xD4", 264, 300, 0xFF, 9, 3, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Breezing
+    { "\x94\xE4\x97\xDE\x82\xC8\x82\xAB", 265, 300, 0xFF, 10, 4, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Unmatched
 };
 
 WORDPARAM word_b4[] = {
-    { "Snowflake's", 98, 400, 6, 0, 4, 0xFF, 1, 0xFF, 5, 0xFF, 0xFF },
-    { "Wind Sand's", 99, 400, 2, 0, 3, 0xFF, 2, 0xFF, 6, 0xFF, 0xFF },
-    { "Vengeful", 100, 400, 0, 0, 0, 0xFF, 1, 0xFF, 7, 0xFF, 0xFF },
-    { "Emerald", 101, 400, 4, 0, 2, 0xFF, 2, 0xFF, 8, 0xFF, 0xFF },
-    { "Moonlit", 102, 400, 7, 0, 2, 0xFF, 0, 0xFF, 8, 0xFF, 0xFF },
-    { "Starving", 103, 400, 3, 0, 0, 0xFF, 2, 0xFF, 8, 0xFF, 0xFF },
-    { "Countless", 104, 400, 8, 0, 3, 0xFF, 2, 0xFF, 8, 0xFF, 0xFF },
-    { "Tempting", 105, 400, 9, 0, 2, 0xFF, 2, 0xFF, 9, 0xFF, 0xFF },
-    { "Purgatorial", 106, 400, 1, 0, 0, 0xFF, 1, 0xFF, 10, 0xFF, 0xFF },
-    { "Imprisoned", 266, 250, 0xFF, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Disgraced", 267, 250, 0xFF, 7, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Forest Green", 268, 250, 0xFF, 8, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Abyss'", 269, 250, 0xFF, 9, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Desperate", 270, 250, 0xFF, 10, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Farewell", 271, 250, 0xFF, 1, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Mythical", 272, 250, 0xFF, 2, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Satisfying", 273, 250, 0xFF, 3, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "My", 274, 250, 0xFF, 4, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Illusionary", 275, 250, 0xFF, 5, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Bird Grammar", 276, 250, 0xFF, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Reborn", 277, 250, 0xFF, 7, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Elusive", 278, 250, 0xFF, 8, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Traveler's", 279, 250, 0xFF, 9, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Pseudo", 280, 250, 0xFF, 10, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Facing Mirrors", 303, 250, 0xFF, 10, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
-    { "Darkside", 304, 400, 0xFF, 10, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "\x98\x5A\x89\xD4\x82\xCC", 98, 400, 6, 0, 4, 0xFF, 1, 0xFF, 5, 0xFF, 0xFF }, // Snowflake's
+    { "\x95\x97\x96\xE4\x82\xCC", 99, 400, 2, 0, 3, 0xFF, 2, 0xFF, 6, 0xFF, 0xFF }, // Wind Sand's
+    { "\x95\x9C\x8F\x51\x82\xCC", 100, 400, 0, 0, 0, 0xFF, 1, 0xFF, 7, 0xFF, 0xFF }, // Vengeful
+    { "\x90\x89\x97\xCE\x82\xCC", 101, 400, 4, 0, 2, 0xFF, 2, 0xFF, 8, 0xFF, 0xFF }, // Emerald
+    { "\x8C\x8E\x89\xBA\x82\xCC", 102, 400, 7, 0, 2, 0xFF, 0, 0xFF, 8, 0xFF, 0xFF }, // Moonlit
+    { "\x8B\xF3\x95\xA0\x82\xCC", 103, 400, 3, 0, 0, 0xFF, 2, 0xFF, 8, 0xFF, 0xFF }, // Starving
+    { "\x89\xAD\x90\xE7\x96\x9C\x82\xCC", 104, 400, 8, 0, 3, 0xFF, 2, 0xFF, 8, 0xFF, 0xFF }, // Countless
+    { "\x97\x55\x98\x66\x82\xCC", 105, 400, 9, 0, 2, 0xFF, 2, 0xFF, 9, 0xFF, 0xFF }, // Tempting
+    { "\x97\xF9\x8D\x96\x82\xCC", 106, 400, 1, 0, 0, 0xFF, 1, 0xFF, 10, 0xFF, 0xFF }, // Purgatorial
+    { "\x8E\xFA\x82\xED\x82\xEA\x82\xCC", 266, 250, 0xFF, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Imprisoned
+    { "\x89\x98\x90\x4A\x82\xCC", 267, 250, 0xFF, 7, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Disgraced
+    { "\x97\x74\x90\x46\x82\xCC", 268, 250, 0xFF, 8, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Forest Green
+    { "\x93\xDE\x97\x8E\x82\xCC", 269, 250, 0xFF, 9, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Abyss'
+    { "\x8E\xCC\x82\xC4\x90\x67\x82\xCC", 270, 250, 0xFF, 10, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Desperate
+    { "\x82\xCD\x82\xC8\x82\xDE\x82\xAF\x82\xCC", 271, 250, 0xFF, 1, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Farewell
+    { "\x90\x5F\x98\x62\x82\xCC", 272, 250, 0xFF, 2, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Mythical
+    { "\x89\xEF\x90\x53\x82\xCC", 273, 250, 0xFF, 3, 7, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Satisfying
+    { "\x82\xED\x82\xBD\x82\xB5\x82\xCC", 274, 250, 0xFF, 4, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // My
+    { "\x8C\xB6\x89\x65\x82\xCC", 275, 250, 0xFF, 5, 5, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Illusionary
+    { "\x92\xB9\x8C\xEA\x95\xB6\x96\x40\x82\xCC", 276, 250, 0xFF, 6, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Bird Grammar
+    { "\x8D\xC4\x92\x61\x82\xCC", 277, 250, 0xFF, 7, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Reborn
+    { "\x90\x5F\x8F\x6F\x8B\x53\x96\x76\x82\xCC", 278, 250, 0xFF, 8, 2, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Elusive
+    { "\x97\xB7\x90\x6C\x82\xCC", 279, 250, 0xFF, 9, 3, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Traveler's
+    { "\x8C\xA9\x82\xB9\x82\xA9\x82\xAF\x82\xCC", 280, 250, 0xFF, 10, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Pseudo
+    { "\x8D\x87\x82\xED\x82\xB9\x8B\xBE\x82\xCC", 303, 250, 0xFF, 10, 6, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Facing Mirrors
+    { "\x8E\x6E\x82\xDC\x82\xE8\x82\xCC", 304, 400, 0xFF, 10, 4, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Darkside
 };
 
 WORDPARAM word_c4[] = {
-    { "Capsule", 107, 350, 0xFF, 9, 7, 0xFF, 0xFF, 1, 0xFF, 5, 0xFF },         { "Fate Castle", 108, 350, 0xFF, 8, 7, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF },
-    { "Scars", 109, 350, 0xFF, 7, 7, 0xFF, 0xFF, 1, 0xFF, 7, 0xFF },           { "Nobleman", 110, 350, 0xFF, 6, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
-    { "Gravestone", 111, 350, 0xFF, 5, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },      { "Dry Sea", 112, 350, 0xFF, 4, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },
-    { "Sacrifice", 113, 350, 0xFF, 3, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF },       { "Fallen Angel", 114, 350, 0xFF, 2, 7, 0xFF, 0xFF, 1, 0xFF, 9, 0xFF },
-    { "Altar", 115, 350, 0xFF, 1, 7, 0xFF, 0xFF, 1, 0xFF, 10, 0xFF },          { "Fort", 281, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Stray Bull", 282, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },   { "Excavation", 283, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Duel", 284, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },         { "Secret Tower", 285, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Pure Defense", 286, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, { "Downy Growth", 287, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Safe Haven", 288, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },   { "Lyric Poet", 289, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Code", 290, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },         { "Treasury", 291, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },
-    { "Night Grass", 292, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },  { "Crack", 293, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 },
-    { "Frontline", 294, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 },    { "Den", 295, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 },
-    { "Knights", 301, 930, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF },
+    { "\x94\xED\x96\x8C", 107, 350, 0xFF, 9, 7, 0xFF, 0xFF, 1, 0xFF, 5, 0xFF }, // Capsule
+    { "\x8F\x68\x96\xBD\x8F\xE9", 108, 350, 0xFF, 8, 7, 0xFF, 0xFF, 1, 0xFF, 6, 0xFF }, // Fate Castle
+    { "\x8F\x9D\x8D\xAD", 109, 350, 0xFF, 7, 7, 0xFF, 0xFF, 1, 0xFF, 7, 0xFF }, // Scars
+    { "\x8B\x4D\x8C\xF6\x8E\x71", 110, 350, 0xFF, 6, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF }, // Nobleman
+    { "\x95\xE6\x95\x57", 111, 350, 0xFF, 5, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF }, // Gravestone
+    { "\x8A\xB1\x8A\x43", 112, 350, 0xFF, 4, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF }, // Dry Sea
+    { "\x90\xB6\xE6\xD1", 113, 350, 0xFF, 3, 7, 0xFF, 0xFF, 1, 0xFF, 8, 0xFF }, // Sacrifice
+    { "\x91\xC2\x93\x56\x8E\x67", 114, 350, 0xFF, 2, 7, 0xFF, 0xFF, 1, 0xFF, 9, 0xFF }, // Fallen Angel
+    { "\x8D\xD5\x92\x64", 115, 350, 0xFF, 1, 7, 0xFF, 0xFF, 1, 0xFF, 10, 0xFF }, // Altar
+    { "\x8D\xD4", 281, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Fort
+    { "\x96\xEC\x97\xC7\x8B\x8D", 282, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Stray Bull
+    { "\x94\xAD\x8C\x40", 283, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Excavation
+    { "\x89\xCA\x82\xBD\x82\xB5\x8D\x87\x82\xA2", 284, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Duel
+    { "\x94\xE9\x93\x83", 285, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Secret Tower
+    { "\x90\xE2\x91\xCE\x96\x68\x8C\xE4", 286, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Pure Defense
+    { "\x82\xA4\x82\xD4\x96\xD1", 287, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Downy Growth
+    { "\x88\xC0\x91\xA7\x92\x6E", 288, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Safe Haven
+    { "\x8F\x96\x8F\xEE\x8E\x8D\x90\x6C", 289, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Lyric Poet
+    { "\x88\xC3\x8D\x86", 290, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Code
+    { "\x95\xF3\x95\xA8\x8C\xC9", 291, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Treasury
+    { "\x96\xE9\x8B\x83\x82\xAB\x91\x90", 292, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Night Grass
+    { "\x8B\x54\x97\xF4", 293, 250, 0xFF, 0, 0xFF, 2, 0xFF, 0xFF, 0xFF, 0xFF, 1 }, // Crack
+    { "\x8D\xC5\x91\x4F\x90\xFC", 294, 250, 0xFF, 0, 0xFF, 0, 0xFF, 0xFF, 0xFF, 0xFF, 2 }, // Frontline
+    { "\x91\x83\x8C\x8A", 295, 250, 0xFF, 0, 0xFF, 1, 0xFF, 0xFF, 0xFF, 0xFF, 0 }, // Den
+    { "\x8B\x52\x8E\x6D\x92\x63", 301, 930, 1, 0, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF }, // Knights
 };
 
 WORLD_MAN* worldman = new WORLD_MAN;
@@ -314,125 +410,126 @@ EVENTAREA_INFO eventAreaInfo[] = {
     { 10, 0, 0, 0, 0, 0, 0, 0, 1, 3, 10, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 11, 0, 0, 0, 0, 0, 0, 0, 1, 3, 10, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
     { 12, 0, 0, 0, 0, 0, 0, 0, 1, 3, 10, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 14, "Bursting", "Passed Over", "Aqua Field", 0, 0xFF, 0, 0, 0, 2, 10, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 15, "Hidden", "Forbidden", "Holy Ground", 0, 1, 5, 5, 1, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 17, "Expansive", "Haunted", "Sea of Sand", 0, 1, 11, 11, 0, 3, 3, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 18, "Boundless", "Corrupted", "Fort Walls", 0, 1, 43, 43, 0, 3, 7, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 19, "Closed", "Oblivious", "Twin Hills", 0, 1, 56, 56, 0, 3, 10, 2, 1, { 12, 2, 0, 0, 0, 0, 0, 0 } },
-    { 20, "Quiet", "Eternal", "White Devil", 1, 1, 0, 0, 0, 3, 5, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 21, "Plenteous", "Smiling", "Hypha", 0, 1, 84, 84, 0, 2, 9, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 22, "Collapsed", "Momentary", "Spiral", 1, 1, 22, 22, 0, 3, 7, 2, 1, { 13, 1, 0, 2, 0, 0, 0, 0 } },
-    { 23, "Cursed", "Despaired", "Paradise", 1, 1, 38, 38, 0, 3, 8, 3, 1, { 16, 1, 0, 3, 1, 2, 0, 0 } },
-    { 24, "Buried", "Pagan", "Fiery Sands", 0, 1, 116, 116, 0, 2, 3, 1, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 25, "Lonely", "Silent", "Great Seal", 0, 1, 123, 123, 0, 3, 6, 0, 1, { 14, 1, 1, 4, 2, 1, 0, 0 } },
-    { 26, "Great", "Distant", "Fertile Land", 1, 1, 72, 72, 0, 2, 8, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 27, "Chosen", "Hopeless", "Nothingness", 1, 1, 104, 104, 0, 3, 7, 2, 1, { 15, 1, 0, 1, 1, 4, 2, 1 } },
-    { 16, "Hideous", "Someone's", "Giant", 0, 1, 105, 105, 1, 2, 0xFF, 0xFF, 1, { 19, 1, 0, 0, 0, 0, 0, 0 } },
-    { 28, "Detestable", "Golden", "Sunny Demon", 0, 3, 0, 0, 0, 2, 10, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 29, "Discovered", "Primitive", "Touchstone", 0, 1, 0, 0, 0, 2, 2, 1, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 30, "Indiscreet", "Gluttonous", "Pilgrimage", 0, 1, 22, 22, 0, 2, 7, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 31, "Putrid", "Hot-blooded", "Scaffold", 0, 1, 96, 96, 0, 2, 9, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 32, "Hideous", "Destroyer's", "Far Thunder", 0, 1, 66, 66, 0, 2, 1, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 33, "Soft", "Solitary", "Tri Pansy", 1, 1, 6, 6, 0, 2, 4, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 34, "Beautiful", "Someone's", "Treasure Gem", 1, 1, 19, 19, 0, 2, 10, 1, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 35, "Raging", "Passionate", "Melody", 0, 1, 43, 43, 0, 2, 0, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 36, "Voluptuous", "Her", "Remnant", 0, 1, 11, 16, 0, 2, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 37, "Hideous", "Organ Market", "Scaffold", 0, 1, 84, 89, 0, 2, 9, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 38, "Dog Dancing", "Passionate", "Tri Pansy", 1, 1, 22, 27, 0, 2, 7, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 39, "Detestable", "Golden", "Messenger", 0, 3, 23, 0, 0, 2, 3, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 40, "Detestable", "Golden", "Scent", 0, 3, 56, 0, 0, 2, 6, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 41, "Detestable", "Golden", "New Truth", 0, 3, 85, 0, 0, 2, 7, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 42, "Detestable", "Golden", "Gate", 0, 3, 125, 0, 0, 2, 9, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 43, "Soaring Sky", "Bounded", "Abyss", 1, 1, 0, 0, 1, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 44, "Dolorous", "Evil-eyed", "Widow", 2, 1, 0, 0, 0, 3, 5, 2, 1, { 15, 1, 0, 0, 0, 0, 0, 0 } },
-    { 45, "Nameless", "Seeker's", "Prairie", 2, 1, 6, 6, 0, 3, 10, 0, 1, { 1, 2, 0, 0, 0, 0, 0, 0 } },
-    { 46, "Resurrecting", "Confused", "Judgment", 2, 1, 24, 24, 0, 3, 2, 1, 1, { 12, 2, 3, 1, 4, 1, 0, 0 } },
-    { 47, "Merciless", "Grieving", "Furnace", 2, 1, 42, 42, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 48, "Dying", "Madness", "Haunted Land", 2, 1, 60, 60, 0, 3, 4, 0, 1, { 13, 1, 1, 2, 3, 1, 5, 1 } },
-    { 49, "Dazzling", "Sage's", "Arctic", 2, 1, 89, 89, 0, 2, 5, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 50, "Blooming", "Promised", "Walkway", 2, 1, 101, 101, 0, 3, 10, 0, 1, { 3, 2, 4, 3, 5, 2, 0, 0 } },
-    { 51, "Scattering", "Fossil's", "Milestone", 2, 1, 107, 107, 0, 3, 3, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 52, "Pulsating", "Worst", "Core", 2, 1, 119, 119, 0, 3, 1, 3, 1, { 14, 1, 16, 1, 4, 3, 5, 3 } },
-    { 53, "Detestable", "Vengeful", "Sunny Demon", 2, 3, 0, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 54, "Detestable", "Vengeful", "Messenger", 2, 3, 20, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 55, "Detestable", "Vengeful", "Scent", 2, 3, 42, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 56, "Detestable", "Vengeful", "New Truth", 2, 3, 60, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 57, "Detestable", "Vengeful", "Gate", 2, 3, 89, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 58, "Lightless", "Distant", "Dead Lands", 2, 1, 18, 18, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 59, "Stalking", "Silent", "Footstep", 2, 1, 48, 48, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 60, "Collapsed", "Pagan", "Remains", 2, 1, 12, 12, 0, 2, 7, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 61, "Shapeless", "Haunted", "Holy Ground", 2, 1, 54, 54, 0, 2, 8, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 62, "Quiet", "Oblivious", "Cabbage", 2, 1, 30, 30, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 63, "Bitter", "Hot-blooded", "Sand Trap", 2, 1, 72, 72, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 64, "Bottomless", "Hopeless", "Footstep", 2, 1, 66, 66, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 65, "Bottomless", "Guffawing", "Raw Ore", 2, 1, 36, 36, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 66, "Bitter", "Fantasy", "Mirror World", 1, 1, 118, 118, 1, 2, 0xFF, 0xFF, 1, { 20, 1, 0, 0, 0, 0, 0, 0 } },
-    { 68, "Capricious", "Unending", "Corridor", 2, 1, 57, 57, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 69, "Bottomless", "Soul", "Kaleidoscope", 2, 1, 95, 95, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 70, "Lightless", "Sacred", "Remains", 2, 1, 113, 113, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 120, "Rejecting", "Oblivious", "Wavemaster", 1, 1, 47, 119, 0, 2, 10, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 13, "Pulsating", "Truth's", "Core", 2, 0, 0, 0, 1, 3, 10, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 67, "Bitter", "Fantasy", "Mirror World", 1, 1, 85, 85, 1, 2, 0xFF, 0xFF, 1, { 20, 1, 0, 0, 0, 0, 0, 0 } },
-    { 71, "Chatting", "Snaring", "Twins", 3, 1, 0, 0, 0, 3, 7, 2, 1, { 4, 2, 0, 0, 0, 0, 0, 0 } },
-    { 72, "Tested", "Quicksilver", "Valkyrie", 3, 1, 9, 15, 0, 3, 4, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 73, "Turbulent", "Distrusting", "Ice Wall", 3, 1, 18, 35, 0, 3, 6, 0, 1, { 14, 4, 6, 1, 7, 1, 0, 0 } },
-    { 74, "Rising", "Implacable", "Sipping Bug", 3, 1, 33, 60, 0, 3, 8, 3, 1, { 15, 1, 7, 2, 8, 2, 0, 0 } },
-    { 75, "Sorrowful", "Sweltering", "Arena", 3, 1, 51, 75, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 76, "Fleeting", "Fallow", "Chaos", 3, 1, 63, 85, 0, 3, 7, 0, 1, { 6, 1, 7, 2, 8, 2, 16, 1 } },
-    { 77, "Resonating", "False", "Grasslands", 3, 1, 57, 95, 0, 3, 10, 0, 1, { 6, 1, 7, 3, 8, 1, 17, 1 } },
-    { 78, "Detestable", "Gambler's", "Sunny Demon", 3, 3, 0, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 79, "Detestable", "Gambler's", "Messenger", 3, 3, 9, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 80, "Detestable", "Gambler's", "Scent", 3, 3, 18, 0, 0, 2, 6, 3, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 81, "Detestable", "Gambler's", "New Truth", 3, 3, 33, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 82, "Detestable", "Gambler's", "Gate", 3, 3, 51, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 83, "Attracting", "Fated", "Ebb and Flow", 3, 1, 3, 15, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 84, "Spun", "Bloody", "Tragedy", 3, 1, 21, 15, 0, 2, 7, 1, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 85, "Expansive", "Corrupted", "Ridgeline", 3, 1, 39, 25, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 86, "Dying", "Windmill's", "Neigh", 3, 1, 42, 25, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 87, "Dolorous", "Promised", "Clavicle", 3, 1, 27, 35, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 88, "Soaring Sky", "Madness", "Compass", 3, 1, 33, 35, 0, 2, 8, 5, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 89, "Dying", "Grieving", "Battlefield", 3, 1, 45, 45, 0, 2, 7, 4, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 90, "Cracked", "Worst", "Milestone", 3, 1, 15, 45, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 91, "Pulsating", "Sea of Cloud", "Whale", 2, 1, 78, 55, 1, 2, 0xFF, 0xFF, 0, { 21, 1, 0, 0, 0, 0, 0, 0 } },
-    { 92, "Noisy", "Sacred", "Ringing Ears", 3, 1, 71, 55, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 93, "Unusual", "Ghostly", "Remnant", 3, 1, 77, 65, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 94, "Barking", "Hot-blooded", "500 Lohan", 3, 1, 83, 65, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 95, "Ancient", "Destroyer's", "Battlefield", 3, 1, 89, 75, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 96, "Greedy", "Gambler's", "Drift", 3, 1, 95, 75, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 97, "Tested", "Morphean", "Alchemy", 3, 1, 101, 85, 0, 2, 7, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 98, "Entwined", "Prejudiced", "Chaos", 3, 1, 107, 95, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 99, "Abrasive", "False", "Tragedy", 3, 1, 113, 105, 0, 2, 1, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 121, "Stalking", "Betrayed", "Nothingness", 2, 1, 81, 120, 0, 2, 5, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 123, "Generous", "Bemused", "Virgin", 3, 1, 83, 65, 0, 2, 5, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 100, "Bigoted", "Snowflake's", "Capsule", 4, 1, 0, 0, 0, 3, 6, 0, 1, { 0, 0, 4, 3, 7, 2, 8, 2 } },
-    { 101, "Screaming", "Wind Sand's", "Fate Castle", 3, 1, 130, 110, 0, 3, 2, 1, 1, { 12, 1, 6, 3, 7, 2, 9, 2 } },
-    { 102, "Cruel", "Vengeful", "Scars", 4, 1, 16, 16, 0, 3, 0, 3, 1, { 12, 1, 6, 2, 7, 2, 9, 2 } },
-    { 103, "Splendid", "Emerald", "Nobleman", 4, 1, 48, 48, 0, 3, 4, 0, 1, { 0, 2, 4, 3, 8, 3, 10, 3 } },
-    { 104, "Dreaming", "Moonlit", "Gravestone", 4, 1, 64, 65, 0, 3, 7, 2, 1, { 1, 2, 5, 3, 9, 3, 10, 3 } },
-    { 105, "Muted", "Starving", "Dry Sea", 4, 1, 72, 72, 0, 3, 3, 0, 1, { 2, 2, 6, 3, 9, 3, 11, 3 } },
-    { 106, "Rotting", "Countless", "Sacrifice", 4, 1, 80, 80, 0, 3, 8, 3, 1, { 6, 3, 7, 3, 9, 3, 10, 3 } },
-    { 107, "Graceful", "Tempting", "Fallen Angel", 3, 1, 138, 110, 0, 3, 9, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 108, "Reincarnated", "Purgatorial", "Altar", 0, 1, 130, 110, 0, 3, 1, 3, 1, { 22, 1, 23, 1, 24, 1, 25, 2 } },
-    { 109, "Detestable", "Elusive", "Sunny Demon", 4, 3, 0, 0, 0, 2, 8, 3, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 110, "Detestable", "Elusive", "Messenger", 4, 3, 0, 0, 0, 2, 7, 2, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 111, "Detestable", "Elusive", "Scent", 4, 3, 0, 0, 0, 2, 3, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 112, "Detestable", "Elusive", "New Truth", 4, 3, 0, 0, 0, 2, 6, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 113, "Detestable", "Elusive", "Gate", 4, 3, 0, 0, 0, 2, 1, 3, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 114, "Breezing", "Sage's", "Walkway", 3, 1, 146, 110, 0, 2, 9, 7, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 115, "Collapsed", "Traveler's", "Fort", 4, 1, 56, 56, 0, 2, 10, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 116, "Nameless", "Pseudo", "Sea of Sand", 3, 1, 154, 110, 0, 2, 7, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 117, "Unmatched", "Worst", "Abyss", 3, 1, 162, 110, 0, 2, 5, 1, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 118, "Sickened", "Imprisoned", "Fallen Angel", 4, 1, 24, 24, 0, 2, 10, 6, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 119, "Reincarnated", "Elusive", "Lyric Poet", 4, 1, 96, 96, 0, 2, 9, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 122, "Obedient", "Someone's", "Knights", 4, 1, 40, 40, 0, 2, 1, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 124, "Raging", "Facing Mirrors", "Virgin", 4, 1, 88, 88, 0, 2, 1, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 125, "Hidden", "Darkside", "Holy Ground", 4, 1, 120, 110, 0, 2, 8, 5, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } },
-    { 126, 0, 0, 0, 0, 0, 0, 0, 1, 3, 10, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } },
+    { 14, "\x96\x47\x82\xA6\x97\xA7\x82\xC2", "\x89\xDF\x89\x7A\x82\xB5\x82\xCC", "\x95\xC9\x96\xEC", 0, 0xFF, 0, 0, 0, 2, 10, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Bursting Passed Over Aqua Field
+    { 15, "\x89\x42\x82\xB3\x82\xEA\x82\xB5", "\x8B\xD6\x92\x66\x82\xCC", "\x90\xB9\x88\xE6", 0, 1, 5, 5, 1, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Hidden Forbidden Holy Ground
+    { 17, "\xE4\xA9\x94\x99\x82\xBD\x82\xE9", "\x91\x9B\x97\xEC\x82\xCC", "\x8D\xB9\x8A\x43", 0, 1, 11, 11, 0, 3, 3, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Expansive Haunted Sea of Sand
+    { 18, "\x89\xCA\x82\xC4\x82\xC8\x82\xAB", "\x91\xE5\x8D\xDF\x82\xCC", "\x97\xDD\x95\xC7", 0, 1, 43, 43, 0, 3, 7, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Boundless Corrupted Fort Walls
+    { 19, "\x95\xC2\x82\xB4\x82\xB3\x82\xEA\x82\xB5", "\x96\x59\x8B\x70\x82\xCC", "\x91\x6F\x8B\x75", 0, 1, 56, 56, 0, 3, 10, 2, 1, { 12, 2, 0, 0, 0, 0, 0, 0 } }, // Closed Oblivious Twin Hills
+    { 20, "\x90\xC3\x89\xB8\x82\xC8\x82\xE9", "\x8B\x76\x89\x93\x82\xCC", "\x94\x92\x96\x82", 1, 1, 0, 0, 0, 3, 5, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Quiet Eternal White Devil
+    { 21, "\x96\x4C\x8F\xF5\x82\xC8\x82\xE9", "\x94\xF7\x8F\xCE\x82\xCC", "\x8B\xDB\x8E\x85", 0, 1, 84, 84, 0, 2, 9, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Plenteous Smiling Hypha
+    { 22, "\x8A\xA2\x89\xF0\x82\xB9\x82\xE9", "\x99\x8B\x93\xDF\x82\xCC", "\x97\x86\x90\xF9", 1, 1, 22, 22, 0, 3, 7, 2, 1, { 13, 1, 0, 2, 0, 0, 0, 0 } }, // Collapsed Momentary Spiral
+    { 23, "\x8E\xF4\x82\xED\x82\xEA\x82\xB5", "\x8E\xB8\x88\xD3\x82\xCC", "\x8A\x79\x89\x80", 1, 1, 38, 38, 0, 3, 8, 3, 1, { 16, 1, 0, 3, 1, 2, 0, 0 } }, // Cursed Despaired Paradise
+    { 24, "\x96\x84\x82\xE0\x82\xEA\x82\xB5", "\x88\xD9\x8B\xB3\x82\xCC", "\x94\x4D\x8D\xBB", 0, 1, 116, 116, 0, 2, 3, 1, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Buried Pagan Fiery Sands
+    { 25, "\x8C\xC7\x97\xA7\x82\xB9\x82\xE9", "\x92\xBE\x96\xD9\x82\xCC", "\x91\xE5\x8A\x57", 0, 1, 123, 123, 0, 3, 6, 0, 1, { 14, 1, 1, 4, 2, 1, 0, 0 } }, // Lonely Silent Great Seal
+    { 26, "\x91\xE5\x82\xA2\x82\xC8\x82\xE9", "\x8D\xC5\x89\xCA\x82\xC4\x82\xCC", "\x97\x80\x93\x79", 1, 1, 72, 72, 0, 2, 8, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Great Distant Fertile Land
+    { 27, "\x91\x49\x82\xCE\x82\xEA\x82\xB5", "\x90\xE2\x96\x5D\x82\xCC", "\x8B\x95\x96\xB3", 1, 1, 104, 104, 0, 3, 7, 2, 1, { 15, 1, 0, 1, 1, 4, 2, 1 } }, // Chosen Hopeless Nothingness
+    { 16, "\x8A\xF5\x82\xDC\x82\xED\x82\xB5\x82\xAB", "\x92\x4E\x82\xAA\x82\xBD\x82\xDF\x82\xCC", "\x8B\x90\x90\x6C", 0, 1, 105, 105, 1, 2, 0xFF, 0xFF, 1, { 19, 1, 0, 0, 0, 0, 0, 0 } }, // Hideous Someone's Giant
+    { 28, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8B\xE0\x90\x46\x82\xCC", "\x97\x7A\x8B\x53", 0, 3, 0, 0, 0, 2, 10, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Golden Sunny Demon
+    { 29, "\x98\x49\x8C\xA9\x82\xB9\x82\xE9", "\x8C\xB4\x8F\x89\x82\xCC", "\x8E\x8E\x8B\xE0\x90\xCE", 0, 1, 0, 0, 0, 2, 2, 1, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Discovered Primitive Touchstone
+    { 30, "\x90\x53\x82\xC8\x82\xAB", "\x89\xDF\x90\x48\x82\xCC", "\x8F\x84\x97\xE7", 0, 1, 22, 22, 0, 2, 7, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Indiscreet Gluttonous Pilgrimage
+    { 31, "\x95\x40\x8B\xC8\x82\xAA\x82\xE9", "\x95\xA6\x8C\x8C\x82\xCC", "\x8F\x88\x8C\x59\x8F\xEA", 0, 1, 96, 96, 0, 2, 9, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Putrid Hot-blooded Scaffold
+    { 32, "\x8A\xF5\x82\xDC\x82\xED\x82\xB5\x82\xAB", "\x94\x6A\x89\xF3\x8E\xD2\x82\xCC", "\x89\x93\x97\x8B", 0, 1, 66, 66, 0, 2, 1, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Hideous Destroyer's Far Thunder
+    { 33, "\x8F\x5F\x82\xE7\x82\xA9\x82\xAB", "\x8C\xC7\x8D\x82\x82\xCC", "\x8E\x4F\x90\x46\x82\xB7\x82\xDD\x82\xEA", 1, 1, 6, 6, 0, 2, 4, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Soft Solitary Tri Pansy
+    { 34, "\x94\xFC\x82\xB5\x82\xAB", "\x92\x4E\x82\xAA\x82\xBD\x82\xDF\x82\xCC", "\x95\xF3\x8E\xEC", 1, 1, 19, 19, 0, 2, 10, 1, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Beautiful Someone's Treasure Gem
+    { 35, "\x8C\x83\x93\x7B\x82\xB7\x82\xE9", "\x8F\xEE\x94\x4D\x82\xCC", "\x90\xF9\x97\xA5", 0, 1, 43, 43, 0, 2, 0, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Raging Passionate Melody
+    { 36, "\x94\x59\x82\xDC\x82\xB5\x82\xAB", "\x94\xDE\x8F\x97\x82\xCC", "\x8E\x63\x97\xAF\x8E\x76\x94\x4F", 0, 1, 11, 16, 0, 2, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Voluptuous Her Remnant
+    { 37, "\x8A\xF5\x82\xDC\x82\xED\x82\xB5\x82\xAB", "\x91\x9F\x8A\xED\x94\x84\x82\xE8\x82\xCC", "\x8F\x88\x8C\x59\x8F\xEA", 0, 1, 84, 89, 0, 2, 9, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Hideous Organ Market Scaffold
+    { 38, "\x8C\xA2\x97\x78\x82\xE9", "\x8F\xEE\x94\x4D\x82\xCC", "\x8E\x4F\x90\x46\x82\xB7\x82\xDD\x82\xEA", 1, 1, 22, 27, 0, 2, 7, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Dog Dancing Passionate Tri Pansy
+    { 39, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8B\xE0\x90\x46\x82\xCC", "\x8E\x67\x82\xA2\x96\x82", 0, 3, 23, 0, 0, 2, 3, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Golden Messenger
+    { 40, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8B\xE0\x90\x46\x82\xCC", "\x8D\x81\x82\xE8", 0, 3, 56, 0, 0, 2, 6, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Golden Scent
+    { 41, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8B\xE0\x90\x46\x82\xCC", "\x90\x56\x8E\x96\x8E\xC0", 0, 3, 85, 0, 0, 2, 7, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Golden New Truth
+    { 42, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8B\xE0\x90\x46\x82\xCC", "\x96\xE5", 0, 3, 125, 0, 0, 2, 9, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Golden Gate
+    { 43, "\x8B\xF3\x91\x61\x82\xC8\x82\xE9", "\x88\xF6\x89\x8F\x82\xCC", "\x90\x5B\x95\xA3", 1, 1, 0, 0, 1, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Soaring Sky Bounded Abyss
+    { 44, "\x88\xA3\x90\xD8\x82\xC8\x82\xE9", "\x8E\xD7\x8A\xE1\x82\xCC", "\x96\xA2\x96\x53\x90\x6C", 2, 1, 0, 0, 0, 3, 5, 2, 1, { 15, 1, 0, 0, 0, 0, 0, 0 } }, // Dolorous Evil-eyed Widow
+    { 45, "\x96\xBC\x82\xE0\x82\xC8\x82\xAB", "\x8A\xF3\x8B\x81\x8E\xD2\x82\xCC", "\x95\x97\x96\xEC", 2, 1, 6, 6, 0, 3, 10, 0, 1, { 1, 2, 0, 0, 0, 0, 0, 0 } }, // Nameless Seeker's Prairie
+    { 46, "\x91\x68\x90\xB6\x82\xB7\x82\xE9", "\x98\x66\x97\x90\x82\xCC", "\x8D\xD9\x82\xAB", 2, 1, 24, 24, 0, 3, 2, 1, 1, { 12, 2, 3, 1, 4, 1, 0, 0 } }, // Resurrecting Confused Judgment
+    { 47, "\x97\x65\x8E\xCD\x82\xC8\x82\xAB", "\x92\x51\x82\xAB\x82\xCC", "\x8A\x96", 2, 1, 42, 42, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Merciless Grieving Furnace
+    { 48, "\x96\xC5\x82\xD1\x82\xE4\x82\xAD", "\x8B\xB6\x97\x90\x82\xCC", "\x96\x82\x8B\xAB", 2, 1, 60, 60, 0, 3, 4, 0, 1, { 13, 1, 1, 2, 3, 1, 5, 1 } }, // Dying Madness Haunted Land
+    { 49, "\x82\xDC\x82\xCE\x82\xE4\x82\xAB", "\x8C\xAB\x8E\xD2\x82\xCC", "\x8B\xC9\x96\x6B", 2, 1, 89, 89, 0, 2, 5, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Dazzling Sage's Arctic
+    { 50, "\x89\xD4\x8A\x4A\x82\xAD", "\x96\xF1\x91\xA9\x82\xCC", "\x8E\x55\x95\xE0\x93\xB9", 2, 1, 101, 101, 0, 3, 10, 0, 1, { 3, 2, 4, 3, 5, 2, 0, 0 } }, // Blooming Promised Walkway
+    { 51, "\x8E\x55\x88\xED\x82\xB7\x82\xE9", "\x89\xBB\x90\xCE\x82\xCC", "\x93\xB9\x95\x57", 2, 1, 107, 107, 0, 3, 3, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Scattering Fossil's Milestone
+    { 52, "\x96\xAC\x93\xAE\x82\xB7\x82\xE9", "\x8D\xC5\x88\xAB\x82\xCC", "\x92\x86\x90\x53\x8A\x6A", 2, 1, 119, 119, 0, 3, 1, 3, 1, { 14, 1, 16, 1, 4, 3, 5, 3 } }, // Pulsating Worst Core
+    { 53, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8B\x74\x8F\x50\x82\xCC", "\x97\x7A\x8B\x53", 2, 3, 0, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Vengeful Sunny Demon
+    { 54, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8B\x74\x8F\x50\x82\xCC", "\x8E\x67\x82\xA2\x96\x82", 2, 3, 20, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Vengeful Messenger
+    { 55, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8B\x74\x8F\x50\x82\xCC", "\x8D\x81\x82\xE8", 2, 3, 42, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Vengeful Scent
+    { 56, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8B\x74\x8F\x50\x82\xCC", "\x90\x56\x8E\x96\x8E\xC0", 2, 3, 60, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Vengeful New Truth
+    { 57, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8B\x74\x8F\x50\x82\xCC", "\x96\xE5", 2, 3, 89, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Vengeful Gate
+    { 58, "\x8C\xF5\x82\xC8\x82\xAB", "\x8D\xC5\x89\xCA\x82\xC4\x82\xCC", "\x8E\x80\x92\x6E", 2, 1, 18, 18, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Lightless Distant Dead Lands
+    { 59, "\x82\xC9\x82\xB6\x82\xE8\x8A\xF1\x82\xE9", "\x92\xBE\x96\xD9\x82\xCC", "\x91\xAB\x89\xB9", 2, 1, 48, 48, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Stalking Silent Footstep
+    { 60, "\x8A\xA2\x89\xF0\x82\xB9\x82\xE9", "\x88\xD9\x8B\xB3\x82\xCC", "\x88\xE2\x90\xD5\x8C\x51", 2, 1, 12, 12, 0, 2, 7, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Collapsed Pagan Remains
+    { 61, "\x8E\x70\x82\xC8\x82\xAB", "\x91\x9B\x97\xEC\x82\xCC", "\x90\xB9\x88\xE6", 2, 1, 54, 54, 0, 2, 8, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Shapeless Haunted Holy Ground
+    { 62, "\x90\xC3\x89\xB8\x82\xC8\x82\xE9", "\x96\x59\x8B\x70\x82\xCC", "\x90\x85\x94\x6D\x8F\xD4", 2, 1, 30, 30, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Quiet Oblivious Cabbage
+    { 63, "\x82\xD9\x82\xEB\x8B\xEA\x82\xAB", "\x95\xA6\x8C\x8C\x82\xCC", "\x8D\xBB\x92\x6E\x8D\x96", 2, 1, 72, 72, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Bitter Hot-blooded Sand Trap
+    { 64, "\x92\xEA\x92\x6D\x82\xEA\x82\xCA", "\x90\xE2\x96\x5D\x82\xCC", "\x91\xAB\x89\xB9", 2, 1, 66, 66, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Bottomless Hopeless Footstep
+    { 65, "\x92\xEA\x92\x6D\x82\xEA\x82\xCA", "\x91\xE5\x8F\xCE\x82\xA2\x82\xCC", "\x91\xA2\x8A\xE2\x95\xA8\x8E\xBF", 2, 1, 36, 36, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Bottomless Guffawing Raw Ore
+    { 66, "\x82\xD9\x82\xEB\x8B\xEA\x82\xAB", "\x96\xB2\x8C\xB6\x82\xCC", "\x8B\xBE\x91\x9C\x90\xA2\x8A\x45", 1, 1, 118, 118, 1, 2, 0xFF, 0xFF, 1, { 20, 1, 0, 0, 0, 0, 0, 0 } }, // Bitter Fantasy Mirror World
+    { 68, "\x88\xDA\x82\xE8\x8B\x43\x82\xC8", "\x93\xB0\x81\x58\x8F\x84\x82\xE8\x82\xCC", "\x89\xF1\x98\x4C", 2, 1, 57, 57, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Capricious Unending Corridor
+    { 69, "\x92\xEA\x92\x6D\x82\xEA\x82\xCA", "\x8D\xB0\x82\xCC", "\x96\x9C\x89\xD8\x8B\xBE", 2, 1, 95, 95, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Bottomless Soul Kaleidoscope
+    { 70, "\x8C\xF5\x82\xC8\x82\xAB", "\x95\x73\x89\xC2\x90\x4E\x82\xCC", "\x88\xE2\x90\xD5\x8C\x51", 2, 1, 113, 113, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Lightless Sacred Remains
+    { 120, "\x8B\x91\x90\xE2\x82\xB7\x82\xE9", "\x96\x59\x8B\x70\x82\xCC", "\x8E\xF4\x96\xE4\x8E\x67\x82\xA2", 1, 1, 47, 119, 0, 2, 10, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Rejecting Oblivious Wavemaster
+    { 13, "\x96\xAC\x93\xAE\x82\xB7\x82\xE9", "\x90\x5E\x8E\xC0\x82\xCC", "\x92\x86\x90\x53\x8A\x6A", 2, 0, 0, 0, 1, 3, 10, 0, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Pulsating Truth's Core
+    { 67, "\x82\xD9\x82\xEB\x8B\xEA\x82\xAB", "\x96\xB2\x8C\xB6\x82\xCC", "\x8B\xBE\x91\x9C\x90\xA2\x8A\x45", 1, 1, 85, 85, 1, 2, 0xFF, 0xFF, 1, { 20, 1, 0, 0, 0, 0, 0, 0 } }, // Bitter Fantasy Mirror World
+    { 71, "\x92\x6B\x8F\xCE\x82\xB7\x82\xE9", "\x96\x64\x97\xAA\x82\xCC", "\x91\x6F\x8E\x71", 3, 1, 0, 0, 0, 3, 7, 2, 1, { 4, 2, 0, 0, 0, 0, 0, 0 } }, // Chatting Snaring Twins
+    { 72, "\x8E\x8E\x82\xB3\x82\xEA\x82\xB5", "\x8C\xF5\x91\xAC\x82\xCC", "\x90\xED\x89\xB3\x8F\x97", 3, 1, 9, 15, 0, 3, 4, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Tested Quicksilver Valkyrie
+    { 73, "\x8B\x74\x8A\xAA\x82\xAF\x82\xE9", "\x95\x73\x90\x4D\x82\xCC", "\x95\x58\x95\xC7", 3, 1, 18, 35, 0, 3, 6, 0, 1, { 14, 4, 6, 1, 7, 1, 0, 0 } }, // Turbulent Distrusting Ice Wall
+    { 74, "\x96\x9E\x82\xBF\x88\xEC\x82\xE9", "\x95\x73\x8B\xE4\x91\xD5\x93\x56\x82\xCC", "\x82\xB7\x82\xB7\x82\xE8\x92\x8E", 3, 1, 33, 60, 0, 3, 8, 3, 1, { 15, 1, 7, 2, 8, 2, 0, 0 } }, // Rising Implacable Sipping Bug
+    { 75, "\x97\xDC\x82\xB7\x82\xE9", "\x8F\xC5\x94\x4D\x82\xCC", "\x93\xAC\x8B\x5A\x8F\xEA", 3, 1, 51, 75, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Sorrowful Sweltering Arena
+    { 76, "\x92\xE8\x82\xDF\x82\xC8\x82\xAB", "\x8B\x80\x97\x74\x90\x46\x82\xCC", "\x8D\xAC\x93\xD7", 3, 1, 63, 85, 0, 3, 7, 0, 1, { 6, 1, 7, 2, 8, 2, 16, 1 } }, // Fleeting Fallow Chaos
+    { 77, "\x8B\xA4\x96\xC2\x82\xB7\x82\xE9", "\x8B\x55\x82\xE8\x82\xCC", "\x8B\x78\x8D\x6B\x92\x6E", 3, 1, 57, 95, 0, 3, 10, 0, 1, { 6, 1, 7, 3, 8, 1, 17, 1 } }, // Resonating False Grasslands
+    { 78, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8F\x9F\x95\x89\x8E\x74\x82\xCC", "\x97\x7A\x8B\x53", 3, 3, 0, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Gambler's Sunny Demon
+    { 79, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8F\x9F\x95\x89\x8E\x74\x82\xCC", "\x8E\x67\x82\xA2\x96\x82", 3, 3, 9, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Gambler's Messenger
+    { 80, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8F\x9F\x95\x89\x8E\x74\x82\xCC", "\x8D\x81\x82\xE8", 3, 3, 18, 0, 0, 2, 6, 3, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Gambler's Scent
+    { 81, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8F\x9F\x95\x89\x8E\x74\x82\xCC", "\x90\x56\x8E\x96\x8E\xC0", 3, 3, 33, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Gambler's New Truth
+    { 82, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x8F\x9F\x95\x89\x8E\x74\x82\xCC", "\x96\xE5", 3, 3, 51, 0, 0, 2, 0xFF, 0xFF, 0, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Gambler's Gate
+    { 83, "\x8E\xE4\x82\xA9\x82\xEA\x82\xA0\x82\xA4", "\x89\x5E\x96\xBD\x82\xCC", "\x96\x9E\x82\xBF\x88\xF8\x82\xAB", 3, 1, 3, 15, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Attracting Fated Ebb and Flow
+    { 84, "\x96\x61\x82\xAA\x82\xEA\x82\xB5", "\x91\x4E\x8C\x8C\x82\xCC", "\x94\xDF\x8C\x80", 3, 1, 21, 15, 0, 2, 7, 1, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Spun Bloody Tragedy
+    { 85, "\xE4\xA9\x94\x99\x82\xBD\x82\xE9", "\x91\xE5\x8D\xDF\x82\xCC", "\x97\xC5\x90\xFC", 3, 1, 39, 25, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Expansive Corrupted Ridgeline
+    { 86, "\x96\xC5\x82\xD1\x82\xE4\x82\xAD", "\x95\x97\x8E\xD4\x82\xCC", "\x82\xA2\x82\xC8\x82\xC8\x82\xAB", 3, 1, 42, 25, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Dying Windmill's Neigh
+    { 87, "\x88\xA3\x90\xD8\x82\xC8\x82\xE9", "\x96\xF1\x91\xA9\x82\xCC", "\x8D\xBD\x8D\x9C", 3, 1, 27, 35, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Dolorous Promised Clavicle
+    { 88, "\x8B\xF3\x91\x61\x82\xC8\x82\xE9", "\x8B\xB6\x97\x90\x82\xCC", "\x97\x85\x90\x6A\x94\xD5", 3, 1, 33, 35, 0, 2, 8, 5, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Soaring Sky Madness Compass
+    { 89, "\x96\xC5\x82\xD1\x82\xE4\x82\xAD", "\x92\x51\x82\xAB\x82\xCC", "\x8C\xC3\x90\xED\x8F\xEA", 3, 1, 45, 45, 0, 2, 7, 4, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Dying Grieving Battlefield
+    { 90, "\x82\xD0\x82\xD1\x8A\x84\x82\xEA\x82\xBD", "\x8D\xC5\x88\xAB\x82\xCC", "\x93\xB9\x95\x57", 3, 1, 15, 45, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Cracked Worst Milestone
+    { 91, "\x96\xAC\x93\xAE\x82\xB7\x82\xE9", "\x89\x5F\x8A\x43\x82\xCC", "\x97\x45\x8B\x9B", 2, 1, 78, 55, 1, 2, 0xFF, 0xFF, 0, { 21, 1, 0, 0, 0, 0, 0, 0 } }, // Pulsating Sea of Cloud Whale
+    { 92, "\x82\xB4\x82\xED\x82\xDF\x82\xAD", "\x95\x73\x89\xC2\x90\x4E\x82\xCC", "\x8E\xA8\x96\xC2\x82\xE8", 3, 1, 71, 55, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Noisy Sacred Ringing Ears
+    { 93, "\x94\xF1\x96\x7D\x82\xC8\x82\xE9", "\x97\x64\x8B\x43\x82\xCC", "\x8E\x63\x97\xAF\x8E\x76\x94\x4F", 3, 1, 77, 65, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Unusual Ghostly Remnant
+    { 94, "\x96\x69\x82\xA6\x96\xD2\x82\xE9", "\x95\xA6\x8C\x8C\x82\xCC", "\x8C\xDC\x95\x53\x97\x85\x8A\xBF", 3, 1, 83, 65, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Barking Hot-blooded 500 Lohan
+    { 95, "\x94\x4E\x8C\x6F\x82\xBD", "\x94\x6A\x89\xF3\x8E\xD2\x82\xCC", "\x8C\xC3\x90\xED\x8F\xEA", 3, 1, 89, 75, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Ancient Destroyer's Battlefield
+    { 96, "\x97\x7E\x90\x5B\x82\xAB", "\x8F\x9F\x95\x89\x8E\x74\x82\xCC", "\x90\x81\x82\xAB\x97\xAD\x82\xDC\x82\xE8", 3, 1, 95, 75, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Greedy Gambler's Drift
+    { 97, "\x8E\x8E\x82\xB3\x82\xEA\x82\xB5", "\x96\xB2\x8E\x59\x82\xDD\x82\xCC", "\x97\xFB\x8B\xE0\x8F\x70", 3, 1, 101, 85, 0, 2, 7, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Tested Morphean Alchemy
+    { 98, "\x82\xA9\x82\xE7\x82\xDD\x82\xC2\x82\xAD", "\x95\xCE\x88\xA4\x82\xCC", "\x8D\xAC\x93\xD7", 3, 1, 107, 95, 0, 2, 0xFF, 0xFF, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Entwined Prejudiced Chaos
+    { 99, "\x90\xE3\x82\xF0\x8F\x6F\x82\xB7", "\x8B\x55\x82\xE8\x82\xCC", "\x94\xDF\x8C\x80", 3, 1, 113, 105, 0, 2, 1, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Abrasive False Tragedy
+    { 121, "\x82\xC9\x82\xB6\x82\xE8\x8A\xF1\x82\xE9", "\x97\xA0\x90\xD8\x82\xE8\x82\xCC", "\x8B\x95\x96\xB3", 2, 1, 81, 120, 0, 2, 5, 2, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Stalking Betrayed Nothingness
+    { 123, "\x90\x53\x8D\x4C\x82\xAB", "\x8D\xA2\x98\x66\x82\xCC", "\x90\xB9\x8F\x97", 3, 1, 83, 65, 0, 2, 5, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Generous Bemused Virgin
+    { 100, "\x8A\xE6\x96\xC0\x82\xC8\x82\xE9", "\x98\x5A\x89\xD4\x82\xCC", "\x94\xED\x96\x8C", 4, 1, 10, 15, 0, 3, 6, 0, 1, { 2, 3, 4, 3, 7, 2, 8, 2 } }, // Bigoted Snowflake's Capsule
+    { 101, "\x90\xE2\x8B\xA9\x82\xB7\x82\xE9", "\x95\x97\x96\xE4\x82\xCC", "\x8F\x68\x96\xBD\x8F\xE9", 3, 1, 20, 35, 0, 3, 2, 1, 1, { 12, 1, 6, 3, 7, 2, 9, 2 } }, // Screaming Wind Sand's Fate Castle
+    { 102, "\x89\xDF\x8D\x93\x82\xC8\x82\xE9", "\x95\x9C\x8F\x51\x82\xCC", "\x8F\x9D\x8D\xAD", 4, 1, 30, 45, 0, 3, 0, 3, 1, { 12, 1, 6, 2, 7, 2, 9, 2 } }, // Cruel Vengeful Scars
+    { 103, "\x89\xD8\x97\xED\x82\xC8\x82\xE9", "\x90\x89\x97\xCE\x82\xCC", "\x8B\x4D\x8C\xF6\x8E\x71", 4, 1, 40, 55, 0, 3, 4, 0, 1, { 0, 3, 4, 3, 8, 3, 10, 3 } }, // Splendid Emerald Nobleman
+    { 104, "\x96\xB2\x8B\xF2\x82\xE7\x82\xA4", "\x8C\x8E\x89\xBA\x82\xCC", "\x95\xE6\x95\x57", 4, 1, 50, 65, 0, 3, 7, 2, 1, { 1, 3, 5, 3, 9, 3, 10, 3 } }, // Dreaming Moonlit Gravestone
+    { 105, "\x95\xA8\x8C\xBE\x82\xED\x82\xCA", "\x8B\xF3\x95\xA0\x82\xCC", "\x8A\xB1\x8A\x43", 4, 1, 60, 75, 0, 3, 3, 0, 1, { 2, 3, 6, 3, 9, 3, 11, 3 } }, // Muted Starving Dry Sea
+    { 106, "\x95\x85\x94\x73\x82\xB9\x82\xE9", "\x89\xAD\x90\xE7\x96\x9C\x82\xCC", "\x90\xB6\xE6\xD1", 4, 1, 70, 85, 0, 3, 8, 3, 1, { 3, 3, 7, 3, 9, 3, 10, 3 } }, // Rotting Countless Sacrifice
+    { 107, "\x82\xBD\x82\xA8\x82\xE2\x82\xA9\x82\xC8", "\x97\x55\x98\x66\x82\xCC", "\x91\xC2\x93\x56\x8E\x67", 3, 1, 80, 95, 0, 3, 9, 0, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Graceful Tempting Fallen Angel
+    { 108, "\x97\xD6\x89\xF4\x82\xB7\x82\xE9", "\x97\xF9\x8D\x96\x82\xCC", "\x8D\xD5\x92\x64", 0, 1, 110, 110, 0, 3, 1, 3, 1, { 22, 1, 23, 1, 24, 1, 25, 1 } }, // Reincarnated Purgatorial Altar
+    { 109, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x90\x5F\x8F\x6F\x8B\x53\x96\x76\x82\xCC", "\x97\x7A\x8B\x53", 4, 3, 0, 0, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Elusive Sunny Demon
+    { 110, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x90\x5F\x8F\x6F\x8B\x53\x96\x76\x82\xCC", "\x8E\x67\x82\xA2\x96\x82", 4, 3, 0, 0, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Elusive Messenger
+    { 111, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x90\x5F\x8F\x6F\x8B\x53\x96\x76\x82\xCC", "\x8D\x81\x82\xE8", 4, 3, 0, 0, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Elusive Scent
+    { 112, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x90\x5F\x8F\x6F\x8B\x53\x96\x76\x82\xCC", "\x90\x56\x8E\x96\x8E\xC0", 4, 3, 0, 0, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Elusive New Truth
+    { 113, "\x91\x61\x82\xDC\x82\xB5\x82\xAB", "\x90\x5F\x8F\x6F\x8B\x53\x96\x76\x82\xCC", "\x96\xE5", 4, 3, 0, 0, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Detestable Elusive Gate
+    { 114, "\x95\x97\x97\x56\x82\xD4", "\x8C\xAB\x8E\xD2\x82\xCC", "\x8E\x55\x95\xE0\x93\xB9", 3, 1, 45, 45, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Breezing Sage's Walkway
+    { 115, "\x8A\xA2\x89\xF0\x82\xB9\x82\xE9", "\x97\xB7\x90\x6C\x82\xCC", "\x8D\xD4", 4, 1, 55, 55, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Collapsed Traveler's Fort
+    { 116, "\x96\xBC\x82\xE0\x82\xC8\x82\xAB", "\x8C\xA9\x82\xB9\x82\xA9\x82\xAF\x82\xCC", "\x8D\xB9\x8A\x43", 3, 1, 65, 65, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Nameless Pseudo Sea of Sand
+    { 117, "\x94\xE4\x97\xDE\x82\xC8\x82\xAB", "\x8D\xC5\x88\xAB\x82\xCC", "\x90\x5B\x95\xA3", 3, 1, 75, 75, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Unmatched Worst Abyss
+    { 118, "\x95\x61\x82\xDF\x82\xE9", "\x8E\xFA\x82\xED\x82\xEA\x82\xCC", "\x91\xC2\x93\x56\x8E\x67", 4, 1, 100, 100, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Sickened Imprisoned Fallen Angel
+    { 119, "\x97\xD6\x89\xF4\x82\xB7\x82\xE9", "\x90\x5F\x8F\x6F\x8B\x53\x96\x76\x82\xCC", "\x8F\x96\x8F\xEE\x8E\x8D\x90\x6C", 4, 1, 110, 110, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Reincarnated Elusive Lyric Poet
+    { 122, "\x8F\x5D\x8F\x87\x82\xC8\x82\xE9", "\x92\x4E\x82\xAA\x82\xBD\x82\xDF\x82\xCC", "\x8B\x52\x8E\x6D\x92\x63", 4, 1, 110, 110, 0, 2, 1, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Obedient Someone's Knights
+    { 124, "\x8C\x83\x93\x7B\x82\xB7\x82\xE9", "\x8D\x87\x82\xED\x82\xB9\x8B\xBE\x82\xCC", "\x90\xB9\x8F\x97", 4, 1, 83, 65, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Raging Facing Mirrors Virgin
+    { 125, "\x89\x42\x82\xB3\x82\xEA\x82\xB5", "\x8E\x6E\x82\xDC\x82\xE8\x82\xCC", "\x90\xB9\x88\xE6", 4, 1, 117, 117, 0, 2, 255, 255, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } }, // Hidden Darkside Holy Ground
 };
 
 // Replace areas 71 and 47 once event 217 is done or from volume 3 on
-EVENTAREA_INFO eventAreaInfoAlt71 = { 71, "Chatting", "Snaring", "Twins", 3, 1, 119, 119, 0, 3, 7, 2, 1, { 4, 2, 0, 0, 0, 0, 0, 0 } };
-EVENTAREA_INFO eventAreaInfoAlt47 = { 47, "Merciless", "Grieving", "Furnace", 2, 1, 42, 122, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } };
+// Chatting Snaring Twins
+EVENTAREA_INFO eventAreaInfo2 = { 71, "\x92\x6B\x8F\xCE\x82\xB7\x82\xE9", "\x96\x64\x97\xAA\x82\xCC", "\x91\x6F\x8E\x71", 3, 1, 119, 119, 0, 3, 7, 2, 1, { 4, 2, 0, 0, 0, 0, 0, 0 } };
+// Merciless Grieving Furnace
+EVENTAREA_INFO eventAreaInfo3 = { 47, "\x97\x65\x8E\xCD\x82\xC8\x82\xAB", "\x92\x51\x82\xAB\x82\xCC", "\x8A\x96", 2, 1, 42, 122, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } };
 
 EVENTAREACCS eventAreaCCS[] = {
     { 0, 0 },
@@ -455,7 +552,6 @@ EVENTAREACCS eventAreaCCS[] = {
     { 13, "se1_1.ccs" },
     { 67, "se2_6.ccs" },
     { 91, "se3_5_1.ccs" },
-    { 126, "se1_6.ccs" },
 };
 
 FIELD_INFO FIELDINFO[] = {
@@ -481,11 +577,11 @@ char* DungeonName2[] = {
 };
 
 char* TownCCS[] = {
-    "town01.ccs", "town02.ccs", "town03.ccs", "town04.ccs", "town05.ccs", "town06.ccs",
+    "town01.ccs", "town02.ccs", "town03.ccs", "town04.ccs", "town05.ccs",
 };
 
 char* TownDCCS[] = {
-    "town01d.ccs", "town02d.ccs", "town03d.ccs", "town04d.ccs", "town05.ccs", "town06.ccs",
+    "town01d.ccs", "town02d.ccs", "town03d.ccs", "town04d.ccs", "town05.ccs",
 };
 
 char* tobjName[] = {
@@ -617,9 +713,6 @@ void WORLD_MAN::Quit()
             case 4:
                 delete (ROOTTOWN05*)roottown;
                 break;
-            case 5:
-                delete (ROOTTOWN06*)roottown;
-                break;
             }
         }
 
@@ -650,9 +743,6 @@ void WORLD_MAN::Quit()
                 break;
             case 4:
                 delete (ROOTTOWN05*)roottown;
-                break;
-            case 5:
-                delete (ROOTTOWN06*)roottown;
                 break;
             }
         }
@@ -692,9 +782,6 @@ void WORLD_MAN::Quit()
             case 4:
                 delete (ROOTTOWN05*)roottown;
                 break;
-            case 5:
-                delete (ROOTTOWN06*)roottown;
-                break;
             }
         }
         roottown = 0;
@@ -723,9 +810,6 @@ void WORLD_MAN::Quit()
             case 4:
                 delete (ROOTTOWN05*)roottown;
                 break;
-            case 5:
-                delete (ROOTTOWN06*)roottown;
-                break;
             }
         }
         roottown = 0;
@@ -742,7 +826,7 @@ void WORLD_MAN::Quit()
 }
 
 // 0 in the areas where pgrider may not be used
-int WORLD_MAN::CanUsePgRider()
+int WORLD_MAN::GetDungeonNum()
 {
     switch (eventAreaNumber) {
     case 28:
@@ -821,10 +905,10 @@ void WORLD_MAN::Init()
 static inline EVENTAREA_INFO* FindEventAreaInfo(int field)
 {
     if (field == 71 && (saveData->eventFlag[217] & 0x4000000000000000L)) {
-        return &eventAreaInfoAlt71;
+        return &eventAreaInfo2;
     }
     if (field == 47 && volumeNum >= 3) {
-        return &eventAreaInfoAlt47;
+        return &eventAreaInfo3;
     }
     for (unsigned int i = 0; i < sizeof(eventAreaInfo) / sizeof(EVENTAREA_INFO); i++) {
         if (field == eventAreaInfo[i].code) {
@@ -860,64 +944,41 @@ void WORLD_MAN::SetDungeonTypeFromField()
 
     info = FindEventAreaInfo(eventAreaNumber);
 
-    // Event flag 314.62 gives event areas their unhacked dungeons
-    if (eventAreaNumber == 0 || (saveData->eventFlag[314] & 0x4000000000000000L)) {
-        if (eventAreaNumber == 21 || eventAreaNumber == 18 || eventAreaNumber == 16 || eventAreaNumber == 66 || eventAreaNumber == 91 || eventAreaNumber == 120) {
-            switch (eventAreaNumber) {
-            case 21:
-                dungeonType[0] = 2;
-                break;
-            case 18:
-                dungeonType[0] = 0;
-                break;
-            case 16:
-            case 91:
-                dungeonType[0] = 3;
-                break;
-            case 66:
-                dungeonType[0] = 1;
-                break;
-            case 120:
-                dungeonType[0] = 3;
-                break;
-            }
-        }
-        else {
-            switch (fieldtype) {
-            case 0:
-                dungeonType[0] = 2;
-                break;
-            case 1:
-                dungeonType[0] = 1;
-                break;
-            case 2:
-            case 3:
-                dungeonType[0] = 3;
-                break;
-            case 4:
-                dungeonType[0] = 8;
-                dungeonType[1] = 2;
-                break;
-            case 5:
-            case 6:
-                dungeonType[0] = 1;
-                break;
-            case 7:
-                dungeonType[0] = 0;
-                break;
-            case 8:
-                dungeonType[0] = 3;
-                break;
-            case 9:
-                dungeonType[0] = 2;
-                break;
-            case 10:
-                dungeonType[0] = 0;
-                break;
-            default:
-                dungeonType[0] = 0;
-                break;
-            }
+    if (eventAreaNumber == 0) {
+        switch (fieldtype) {
+        case 0:
+            dungeonType[0] = 2;
+            break;
+        case 1:
+            dungeonType[0] = 1;
+            break;
+        case 2:
+        case 3:
+            dungeonType[0] = 3;
+            break;
+        case 4:
+            dungeonType[0] = 8;
+            dungeonType[1] = 2;
+            break;
+        case 5:
+        case 6:
+            dungeonType[0] = 1;
+            break;
+        case 7:
+            dungeonType[0] = 0;
+            break;
+        case 8:
+            dungeonType[0] = 3;
+            break;
+        case 9:
+            dungeonType[0] = 2;
+            break;
+        case 10:
+            dungeonType[0] = 0;
+            break;
+        default:
+            dungeonType[0] = 0;
+            break;
         }
     }
     else {
@@ -1075,7 +1136,7 @@ void WORLD_MAN::RequestCCS(int f)
 
         if (game->GetField()) {
             if (info->model == 0) {
-                if (info->flag == 3 && !(saveData->eventFlag[314] & 0x4000000000000000L)) {
+                if (info->flag == 3) {
                     FIELDINFO2[fieldtype].backname[6] = bgnum + '1';
 
                     ccAddFileListName(16, FIELDINFO2[fieldtype].ccsname);
@@ -1345,7 +1406,7 @@ void WORLD_MAN::Enter(float* pos)
                     }
                     break;
                 case 108:
-                    game->ChangeArea(1, 12);
+                    game->ChangeArea(1, 9);
                     break;
                 case 66:
                     game->ChangeArea(1, 67);
@@ -2077,9 +2138,6 @@ void WORLD_MAN::GO(int f)
                 case 4:
                     roottown = new ROOTTOWN05();
                     break;
-                case 5:
-                    roottown = new ROOTTOWN06();
-                    break;
                 }
             }
 
@@ -2143,11 +2201,6 @@ void WORLD_MAN::GO(int f)
                 if (world == 0) {
                     world = new WORLD();
                     world->SetHackFlag(hackFlag);
-                    if (saveData->eventFlag[314] & 0x4000000000000000L) {
-                        world->SetHackFlag(2);
-                        worldman->hackFlag = 2;
-                    }
-
                     world->Init();
                     world->Generate();
                 }
@@ -2168,11 +2221,6 @@ void WORLD_MAN::GO(int f)
                     world = new WORLD();
                     world->SetHackFlag(info->flag);
                     worldman->hackFlag = info->flag;
-                    if (saveData->eventFlag[314] & 0x4000000000000000L) {
-                        world->SetHackFlag(2);
-                        worldman->hackFlag = 2;
-                    }
-
                     world->Init();
                     world->Generate();
                 }
@@ -2226,9 +2274,6 @@ void WORLD_MAN::GO(int f)
                     case 0x2B:
                         eventmap = new EVENTAREA03();
                         break;
-                    case 0x7E:
-                        eventmap = new EVENTAREA03B();
-                        break;
                     default:
                         ccHalt();
                         break;
@@ -2247,9 +2292,6 @@ void WORLD_MAN::GO(int f)
         info = FindEventAreaInfo(eventAreaNumber);
         if ((eventAreaNumber != 0) && (info != 0)) {
             worldman->hackFlag = info->flag;
-            if (saveData->eventFlag[314] & 0x4000000000000000L) {
-                worldman->hackFlag = 2;
-            }
         }
 
         if (dungeon[game->GetDungeon()] == 0) {
@@ -2267,7 +2309,7 @@ void WORLD_MAN::GO(int f)
 
         if ((worldman->fieldtype == 4) && (game->GetDungeonPrev() == 1) && (lastRoom == game->GetBlock()) && (game->GetDungeon() == 0)) {
             dseed = seed;
-            sceVu0CopyVector(position, dungeon[0]->startpos[0][1]);
+            sceVu0CopyVector(position, dungeon[0]->startpos[1][0]);
             dungeon[game->GetDungeon()]->ClearRoom();
             dungeon[game->GetDungeon()]->SetRoom(0, lastRoom);
             seed = dseed;
@@ -3755,10 +3797,10 @@ EVENTAREA_INFO* ccGetEventAreaInfo(int num)
 
     ret = 0;
     if (num == 71 && (saveData->eventFlag[217] & 0x4000000000000000L)) {
-        return &eventAreaInfoAlt71;
+        return &eventAreaInfo2;
     }
     if (num == 47 && volumeNum >= 3) {
-        return &eventAreaInfoAlt47;
+        return &eventAreaInfo3;
     }
     for (i = 0; i < eventAreaInfoNum; i++) {
         if (num == eventAreaInfo[i].code) {

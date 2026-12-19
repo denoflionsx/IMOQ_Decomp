@@ -8,26 +8,26 @@ class ccEntry;
 class ccTscb;
 
 // One of a race course's three flags, gimmick 0x2D.
-class ccRaceFlag : public ccGimmick {
+class ccPgflag : public ccGimmick {
 public:
     /* 0x1E0 */ int no;
-    /* 0x1E4 */ int unk1E4;
+    /* 0x1E4 */ int actProcess;
     /* 0x1E8 */ int cnt;
     // Draw alpha, 0 to 1; the town maps scale it to their flag icons.
     /* 0x1EC */ float fadeAlpha;
     /* 0x1F0 */ unsigned char passFlag;
 
-    ccRaceFlag(ccEntry* ent);
+    ccPgflag(ccEntry* ent);
     unsigned char main();
-    float GetAlpha();
-    void effect();
+    float getTransrate();
+    void test();
 }; /* size 0x200 */
 #ifdef __MWERKS__
-typedef char check_size_ccRaceFlag[sizeof(ccRaceFlag) == 0x200 ? 1 : -1];
+typedef char check_size_ccRaceFlag[sizeof(ccPgflag) == 0x200 ? 1 : -1];
 #endif
 
 // A default ranking line of a race course.
-class ccGusoRaceRecord {
+class pgRaceResultTbl {
 public:
     /* 0x0 */ char* name;
     /* 0x4 */ short time;
@@ -35,14 +35,14 @@ public:
 }; /* size 0x8 */
 
 // A rival Grunty of a race course.
-class ccGusoRaceRival {
+class pgRaceStatusTbl {
 public:
     /* 0x0 */ short npcNum;
     /* 0x2 */ short param[3];
 }; /* size 0x8 */
 
 // A race time, converted from frames at 30 per second.
-class ccGusoRaceTime {
+class T_SCORE {
 public:
     /* 0x0 */ char hour;
     /* 0x1 */ char min;
@@ -51,8 +51,8 @@ public:
     /* 0x3 */ char frac;
 }; /* size 0x4 */
 
-// The ride tuning of a race, copied to ccGusoRace.
-class ccGusoRaceTune {
+// The ride tuning of a race, copied to ccPgRace.
+class specTable {
 public:
     /* 0x0 */ float maxSpeed;
     /* 0x4 */ float accel;
@@ -67,9 +67,9 @@ class ccScFade;
 class ccStream;
 
 // The running Grunty race.
-class ccGusoRace {
+class ccPgRace {
 public:
-    /* 0x00 */ int unk0;
+    /* 0x00 */ int raceFlag;
     /* 0x04 */ ccScFade* fade;
     // Start countdown, from xp_text.
     /* 0x08 */ ccAnm* countAnm;
@@ -91,8 +91,8 @@ public:
     /* 0x44 */ ccMask* timeMask2[3];
     /* 0x50 */ ccLayer* modelLayer;
     /* 0x54 */ ccLayer* hudLayer;
-    // Copies of raceFlag at the start.
-    /* 0x58 */ ccRaceFlag* flag[3];
+    // Copies of pgflag at the start.
+    /* 0x58 */ ccPgflag* flag[3];
     // The course's ride tuning: speed limit, acceleration, and the movement
     // smoothing while steering and while stopping
     /* 0x64 */ float maxSpeed;
@@ -115,9 +115,9 @@ public:
     /* 0x92 */ short splitTime[3];
     // Camera scene of the opening and closing demos; 7 once the race is over.
     /* 0x98 */ short sceneStep;
-    /* 0x9A */ ccGusoRaceTime dispTime;
+    /* 0x9A */ T_SCORE dispTime;
     /* 0x9E */ char flagNum;
-    // Flags passed so far, by ccRaceFlag::no
+    // Flags passed so far, by ccPgflag::no
     /* 0x9F */ char flagOrder[3];
     // Placing, 1 to 3, after the goal.
     /* 0xA2 */ char rank;
@@ -129,23 +129,23 @@ public:
     // Set to run the race again.
     /* 0xA6 */ unsigned char retryFlag;
     /* 0xA7 */ unsigned char endFlag;
-    /* 0xA8 */ int unkA8;
+    /* 0xA8 */ int selSpec;
     /* 0xAC */ int lastCourse;
 
-    ccGusoRace();
-    ~ccGusoRace();
-    void StartRace();
-    void OpeningDemo();
-    void CountDown();
-    void Main();
-    void Goal();
-    void SetResult();
-    void TimeOver();
-    void DrawTime();
-    ccGusoRaceTime ConvTime(short t);
-    void Retry();
+    ccPgRace();
+    ~ccPgRace();
+    void pgInit();
+    void pgAdultCamera();
+    void pgCountDown();
+    void pgMain();
+    void pgGoal();
+    void checkRanking();
+    void timeOver();
+    void timeDisp();
+    T_SCORE timeCalc(short t);
+    void checkRetry();
 
-    void SetTune(ccGusoRaceTune* t)
+    void SetTune(specTable* t)
     {
         maxSpeed = t->maxSpeed;
         accel = t->accel;
@@ -153,24 +153,24 @@ public:
         stopRate = t->stopRate;
     }
 }; /* size 0xb0 */
-typedef char check_size_ccGusoRace[sizeof(ccGusoRace) == 0xB0 ? 1 : -1];
+typedef char check_size_ccGusoRace[sizeof(ccPgRace) == 0xB0 ? 1 : -1];
 
 // The race in progress, 0 when none runs.
-extern ccGusoRace* gusoRace;
-// Flags by ccRaceFlag::no, 0 while not entered.
-extern ccRaceFlag* raceFlag[3];
+extern ccPgRace* pgRace;
+// Flags by ccPgflag::no, 0 while not entered.
+extern ccPgflag* pgflag[3];
 
-void ccSetRaceFlag(int no);
-ccChar* ccEntryPgFlag(ccEntry* ent);
+void ccSetPgFlag(int no);
+ccChar* ccEntryGimPgflag(ccEntry* ent);
 
-void ccThGusoRace(ccTscb* tsm);
-void ccPassGusoRaceFlag(int no);
-unsigned char ccCheckGusoRaceEnd();
-unsigned char ccCheckGusoRace();
-void ccInitGusoRace();
-void ccStartGusoRace(int course);
+void ccPgRaceTh(void* p);
+void ccPgRaceGetFlag(int no);
+unsigned char ccPgRaceEndCheck();
+unsigned char ccPgRaceStartCheck();
+void ccPgRaceInit();
+void ccPgRaceStart(int course);
 // Courses are numbered from 1; each returns the course's three entries.
-ccGusoRaceRecord* ccGetGusoRaceRecord(int course);
-ccGusoRaceRival* ccGetGusoRaceRival(int course);
+pgRaceResultTbl* ccGetPgRaceResultTbl(int course);
+pgRaceStatusTbl* ccGetPgRaceStatusTbl(int course);
 
 #endif

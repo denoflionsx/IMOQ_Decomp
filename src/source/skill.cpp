@@ -2667,11 +2667,6 @@ void ccSkill::TornadoSystem()
             ccSeOn3D(sndcode[level - 1], tPos);
 
             effSkillTornadeRingsPos(tPos, param->type & 0xFC, level);
-
-            if (creator != 0 && (type == 0 || type == 2)) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
-            }
         }
         else if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
             if (ccCheckTarget(target) && !target->condition.dead) {
@@ -2694,6 +2689,10 @@ void ccSkill::TornadoSystem()
             holdFlag = 0;
 
             endFlag = 1;
+            if (creator != 0 && (type == 0 || type == 2)) {
+                creator->skillID = 0;
+                creator->skillStatus = 0;
+            }
         }
     }
 }
@@ -2721,18 +2720,17 @@ void ccSkill::FallSystem()
     if (count == 0) {
         if (ccCheckTarget(target)) {
             effMagicAttackSign(target, param->type & 0xFC);
-
             if (param->type & 0x10) {
                 startParticleEffect(target, 38);
             }
         }
         else {
-            endFlag = 1;
-        }
+            if (creator && (type == 0 || type == 2)) {
+                creator->skillID = 0;
+                creator->skillStatus = 0;
+            }
 
-        if (creator && (type == 0 || type == 2)) {
-            creator->skillID = 0;
-            creator->skillStatus = 0;
+            endFlag = 1;
         }
 
         switch (param->type & 0xFC) {
@@ -2740,15 +2738,12 @@ void ccSkill::FallSystem()
             level = ID - 192;
             break;
         case 16:
-
             level = ID - 224;
             break;
         case 64:
-
             level = ID - 256;
             break;
         case 128:
-
             level = ID - 272;
             break;
         }
@@ -2763,12 +2758,10 @@ void ccSkill::FallSystem()
                 m_effElm->m_skillPtr = this;
             }
         }
-
         else if ((count - TC1) % fsDelay[level - 1] == 0) {
             if (target && ccCheckTarget(target)) {
                 sceVu0CopyVector(p, tPos);
                 zz = p[2];
-
                 n = rand() >> 3;
                 r = target->base->width;
                 if (r < 200.0f) {
@@ -2785,7 +2778,6 @@ void ccSkill::FallSystem()
                 p[3] = 1.0f;
 
                 p[2] += 500.0f + (zz + target->base->height);
-
                 if (!(p[2] < 900.0f)) {
                     if ((worldman->GetFieldType() == 4 && game->dungeon == 0) || game->area == 2) {
                         p[2] = 890.0f;
@@ -2795,12 +2787,25 @@ void ccSkill::FallSystem()
                 effPtr[effNum] = effMeteoFireBall2(p, target, param->type & 0xFC);
                 effNum++;
                 step++;
-
                 ccSeOn3D(57, tPos);
             }
             else {
+                if (count < 120) {
+                    if (creator && (type == 0 || type == 2)) {
+                        creator->skillID = 0;
+                        creator->skillStatus = 0;
+                    }
+                }
+
                 endFlag = 1;
             }
+        }
+    }
+
+    if (count == 120) {
+        if (creator && (type == 0 || type == 2)) {
+            creator->skillID = 0;
+            creator->skillStatus = 0;
         }
     }
 
@@ -2808,25 +2813,35 @@ void ccSkill::FallSystem()
         if (m_effElm) {
             if (m_effElm->m_delFlag) {
                 m_effElm = 0;
+                if (count < 120) {
+                    if (creator && (type == 0 || type == 2)) {
+                        creator->skillID = 0;
+                        creator->skillStatus = 0;
+                    }
+                }
 
                 holdFlag = 0;
                 endFlag = 1;
             }
         }
     }
-
     else if (count > TC1) {
         for (i = 0; i < 8; i++) {
             if (effPtr[i] && effPtr[i]->endFlag) {
                 effPtr[i] = 0;
                 tempCnt--;
-
                 ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
             }
         }
 
         if (tempCnt == 0 && step >= FallSystemLevelTbl[level - 1]) {
             holdFlag = 0;
+            if (count < 120) {
+                if (creator && (type == 0 || type == 2)) {
+                    creator->skillID = 0;
+                    creator->skillStatus = 0;
+                }
+            }
 
             endFlag = 1;
         }
@@ -2838,6 +2853,7 @@ void ccSkill::ConvergenceSystem()
     int START = 20;
     int MOVE = 45;
     int FIRE = START + 20;
+    int RELEASE = 93;
     sceVu0FVECTOR tp;
     sceVu0FVECTOR sp;
     int maxFragmentTbl[4] = { 6, 8, 10, 12 };
@@ -2846,13 +2862,11 @@ void ccSkill::ConvergenceSystem()
 
     if (count == 0) {
         effPtr[0] = 0;
-
         if (ccCheckTarget(target)) {
             effMagicAttackSign(target, param->type & 0xFC);
         }
         else {
             endFlag = 1;
-
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
@@ -2884,21 +2898,17 @@ void ccSkill::ConvergenceSystem()
     else if (count == START) {
         if (target && ccCheckTarget(target)) {
             sceVu0CopyVector(tp, target->pos);
-
             sceVu0CopyVector(tPos, target->pos);
-
             if (level >= 3) {
                 m_effElm = ccConvergenceElementGenerate(this, param->type & 0xFC, level);
             }
             else {
                 effPtr[0] = effSkillChargeObject(target, param->type, level);
-
                 ccSeOn3D(63, tPos);
             }
         }
         else {
             endFlag = 1;
-
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
@@ -2915,16 +2925,20 @@ void ccSkill::ConvergenceSystem()
         if (level < 3 && effPtr[0]) {
             effPtr[0]->temp[0].i = 1;
         }
-
-        if (creator && (type == 0 || type == 2)) {
-            creator->skillID = 0;
-            creator->skillStatus = 0;
-        }
     }
     else {
         if (level >= 3) {
+            if (count == RELEASE && creator && (type == 0 || type == 2)) {
+                creator->skillID = 0;
+                creator->skillStatus = 0;
+            }
+
             if (m_effElm && m_effElm->m_delFlag) {
                 endFlag = 1;
+                if (creator && count < RELEASE && (type == 0 || type == 2)) {
+                    creator->skillID = 0;
+                    creator->skillStatus = 0;
+                }
 
                 if (ccCheckTarget(target)) {
                     ccSkillDamage(creator, target, acFlag, ID);
@@ -2939,7 +2953,6 @@ void ccSkill::ConvergenceSystem()
                     ZeroVector(sp);
                     sp[0] = DEG2RAD(-0x4000);
                     effRadiateSomething(tp, sp, 30.0f, param->type & 0xFC, maxFragmentTbl[level - 1]);
-
                     switch (param->type & 0xFC) {
                     case 8:
                         effSmokeIce(tp, sp, 30.0f, 0.5f, maxSmokeObjTbl[level - 1]);
@@ -2954,19 +2967,19 @@ void ccSkill::ConvergenceSystem()
                         break;
 
                     case 64:
+#pragma stale_hascall(0, 1)
                         effSmokeElectric(tp, sp, 30.0f, 1.0f, maxSmokeObjTbl[level - 1]);
                         break;
 
                     case 128:
+#pragma stale_hascall(0, 1)
                         effSmokeSmoke(tp, sp, 30.0f, 2.0f, maxSmokeObjTbl[level - 1]);
                         break;
                     }
 
                     ccSkillDamage(creator, target, acFlag, ID);
-
                     if (checkCameraShakeRange(tPos)) {
                         ccMenu->menuNoiz->SetNoizBs(10);
-
                         cameraShake(0, 2, 10, 0);
                     }
 
@@ -2981,10 +2994,18 @@ void ccSkill::ConvergenceSystem()
                 tempCnt = maxChargeObjTbl[level - 1] + 1;
             }
 
+            if (count == RELEASE && creator && (type == 0 || type == 2)) {
+                creator->skillID = 0;
+                creator->skillStatus = 0;
+            }
+
             if (effPtr[0] && effPtr[0]->temp[0].i >= tempCnt) {
                 holdFlag = 0;
-
                 endFlag = 1;
+                if (creator && (type == 0 || type == 2)) {
+                    creator->skillID = 0;
+                    creator->skillStatus = 0;
+                }
             }
         }
     }
@@ -3016,7 +3037,7 @@ static inline void ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos,
 
 void ccSkill::UpheavalSystem()
 {
-    int START = 20, TC1 = START + 15, TC2 = TC1 + 20, TC3 = TC2 + 20, TC4 = TC3 + 20, TS = 2, TE = TS * 3 + 30;
+    int START = 20, TC1 = START + 15, TC2 = TC1 + 20, TC3 = TC2 + 20, TC4 = TC3 + 20, TS = 2, TE = TS * 3 + 30, RELEASE = 93;
     int DAMAGE_DELAY = 14;
     int s = 0;
     int dmg;
@@ -3158,7 +3179,7 @@ void ccSkill::UpheavalSystem()
         }
     }
 
-    if (count == TC1) {
+    if (count == RELEASE) {
         if (creator && (type == 0 || type == 2)) {
             creator->skillID = 0;
             creator->skillStatus = 0;
@@ -3169,6 +3190,10 @@ void ccSkill::UpheavalSystem()
         holdFlag = 0;
 
         endFlag = 1;
+        if (creator && count < RELEASE && (type == 0 || type == 2)) {
+            creator->skillID = 0;
+            creator->skillStatus = 0;
+        }
     }
 }
 
@@ -3176,30 +3201,33 @@ void ccSkill::SummonsSystem()
 {
     int START = 30;
     int DAMAGE = 52, END = 62;
-    int sp = 0, FREE = 150;
+    int sp = 0, FREE = 60;
     sceVu0FVECTOR vp;
     int s;
 
-    if (ID == 289) {
-        DAMAGE = FREE;
+    if (count > 0 && level >= 3 && ID != 289 && ID != 290) {
+        FREE = 100;
+    }
 
+    if (ID == 289) {
+        DAMAGE = 150;
+        FREE = 100;
         END = 190;
     }
 
     if (ID == 290) {
         DAMAGE = 115;
+        FREE = 100;
         END = 125;
     }
 
     if (count == 0) {
         if (target && ccCheckTarget(target)) {
             ccSeOn3D(62, tPos);
-
             effMagicAttackSign(target, param->type & 0xFC);
         }
         else {
             endFlag = 1;
-
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
@@ -3211,27 +3239,21 @@ void ccSkill::SummonsSystem()
             level = ID - 204;
             break;
         case 8:
-
             level = ID - 220;
             break;
         case 16:
-
             level = ID - 236;
             break;
         case 32:
-
             level = ID - 252;
             break;
         case 64:
-
             level = ID - 268;
             break;
         case 128:
-
             level = ID - 284;
             break;
         default:
-
             if (ID >= 291) {
                 level = ID - 290;
             }
@@ -3243,39 +3265,32 @@ void ccSkill::SummonsSystem()
     }
     else if (count == START) {
         ccSeOn3D(62, tPos);
-
         if (ID == 289) {
             sp = 1;
         }
-
         if (ID == 290) {
             sp = 2;
             sceVu0CopyVector(vp, tPos);
-
             if (ccCheckTarget(target)) {
                 vp[2] += 0.5f * target->base->height;
             }
+
             effSBLockon(vp);
         }
 
         effSummonsRing(cPos, param->type & 0xFC, level, sp);
-
         effSummonsElement(cPos, cHeight, cDirc[2], param->type & 0xFC, sp);
-
         if (ID == 289) {
             s = 0;
-
             if (ccCheckTarget(target)) {
                 switch (ccCheckObjectSize(target)) {
                 case 4:
                     s = 0;
                     break;
                 case 3:
-
                     s = 1;
                     break;
                 case 1:
-
                     s = 2;
                     break;
                 }
@@ -3304,16 +3319,16 @@ void ccSkill::SummonsSystem()
                 break;
             }
         }
+
         if (level >= 3) {
+            if (count == FREE && ccCheckTarget(creator) && (type == 0 || type == 2)) {
+                creator->skillID = 0;
+                creator->skillStatus = 0;
+            }
+
             if (m_effElm) {
                 if (m_effElm->m_delFlag) {
                     holdFlag = 0;
-
-                    if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
-                        creator->skillID = 0;
-                        creator->skillStatus = 0;
-                    }
-
                     endFlag = 1;
                 }
             }
@@ -3321,7 +3336,6 @@ void ccSkill::SummonsSystem()
         else {
             if (count == DAMAGE) {
                 ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
-
                 if (checkCameraShakeRange(cPos)) {
                     if (level == 1) {
                         cameraShake(0, 2, 20, 0);
@@ -3334,15 +3348,14 @@ void ccSkill::SummonsSystem()
                 }
             }
 
+            if (count == FREE && ccCheckTarget(creator) && (type == 0 || type == 2)) {
+                creator->skillID = 0;
+                creator->skillStatus = 0;
+            }
+
             if (count == END) {
                 holdFlag = 0;
-
                 endFlag = 1;
-
-                if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
-                    creator->skillID = 0;
-                    creator->skillStatus = 0;
-                }
             }
         }
     }
@@ -3351,15 +3364,14 @@ void ccSkill::SummonsSystem()
             ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
         }
 
+        if (count == FREE && ccCheckTarget(creator) && (type == 0 || type == 2)) {
+            creator->skillID = 0;
+            creator->skillStatus = 0;
+        }
+
         if (count == END) {
             holdFlag = 0;
-
             endFlag = 1;
-
-            if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
-            }
         }
     }
 }

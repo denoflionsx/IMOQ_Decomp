@@ -52,13 +52,15 @@ static inline void IconX(int& px, float x)
 
 inline void SetMapFrame(ccLayer* l)
 {
+#pragma stale_hascall(1, 0, 0, 0, 0, 0, 0, 1)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 // The enlarged map covers the whole screen.
 inline void SetFullMapFrame(ccLayer* l)
 {
-    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
+#pragma stale_hascall(0, 1, 0, 1, 0, 1)
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
 }
 
 STATIC_MODEL_INFO RT_MODELTABLE02[20] = {
@@ -137,6 +139,7 @@ ROOTTOWN02::ROOTTOWN02()
     g = 0xC0;
     b = 0xF0;
 
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
     fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(1500.0f, 10000.0f, 0.0f, 75.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);
@@ -465,8 +468,8 @@ void ROOTTOWN02::DrawMap()
     int i;
     int addy;
     int cy;
-    float x;
     float y;
+    float x;
     int bx1;
     int bx2;
     int by1;
@@ -553,11 +556,11 @@ void ROOTTOWN02::DrawMap()
     // During a Grunty race the map shows its checkpoint flags, fading
     // them out at the top and bottom edges of the map window.
     map[3]->SetCenter(0.0f, 0.0f);
-    if (ccCheckGusoRace()) {
+    if (ccPgRaceStartCheck()) {
         for (i = 0; i < 3; i++) {
-            if (raceFlag[i]) {
-                sceVu0CopyVector(fpos, raceFlag[i]->pos);
-                fx = (int)((int)(fpos[0] / 100.0f) * stepw);
+            if (pgflag[i]) {
+                sceVu0CopyVector(fpos, pgflag[i]->pos);
+                fx = MapStep(fpos[0], stepw);
                 fy = MapStep((int)(-1.0f * fpos[1]), steph);
                 if (24.0f + (80.0f + (mapY + fy) - cy - addy) > mapY) {
                     fz = 24.0f + (80.0f + (mapY + fy) - cy - addy);
@@ -566,18 +569,18 @@ void ROOTTOWN02::DrawMap()
                         map[3]->SetDrawSize(24.0f, 24.0f);
                         map[3]->SetTexelSize(24, 24);
                         map[3]->SetPos(12.0f + (mapX + 80.0f + fx - 24.0f), fz - 12.0f);
-                        map[3]->SetAlpha((int)(128.0f * raceFlag[i]->GetAlpha()));
+                        map[3]->SetAlpha((int)(128.0f * pgflag[i]->getTransrate()));
 
                         fa = (int)(fz - mapY);
                         if (fa < 11) {
-                            map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                            map[3]->SetAlpha((int)((fa * 12) * pgflag[i]->getTransrate()));
                         }
                         fa = (int)(172.0f - fz);
                         if (fa < 0) {
                             fa = 0;
                         }
                         if (fa < 11) {
-                            map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                            map[3]->SetAlpha((int)((fa * 12) * pgflag[i]->getTransrate()));
                         }
                         map[3]->MakePacket(0, 1);
                         map[3]->ctrl &= ~0x20;
@@ -606,7 +609,7 @@ void ROOTTOWN02::DrawMap()
 
                 RT02ICONPOS[i].tmpx = (int)(6.0f + (mapX + RT02ICONPOS[i].x) - 54.0f);
                 RT02ICONPOS[i].tmpy = (int)(mapY + RT02ICONPOS[i].y - cy - addy - 59.0f);
-                if (ccCheckGusoRace() != 1) {
+                if (ccPgRaceStartCheck() != 1) {
                     map[1]->ctrl |= 0x20;
                 }
             }
@@ -623,7 +626,7 @@ void ROOTTOWN02::DrawMap()
                 alpha2 = 128;
             }
 
-            if (ccCheckGusoRace() != 1) {
+            if (ccPgRaceStartCheck() != 1) {
                 if (alpha2 == 128) {
                     map[1]->SetAlpha(RT02ICONPOS[i].alpha);
                 }
@@ -649,7 +652,7 @@ void ROOTTOWN02::DrawMap()
                 RT02ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT02ICONPOS[i].y - cy - addy - 59.0f));
             }
 
-            if (ccCheckGusoRace() != 1) {
+            if (ccPgRaceStartCheck() != 1) {
                 if (alpha2 == 128) {
                     map[1]->SetAlpha(RT02ICONPOS[i].alpha);
                 }
@@ -673,20 +676,20 @@ void ROOTTOWN02::DrawMap()
                 map[1]->SetTexelSize(54, 59);
                 map[1]->SetDrawSize(54.0f, 59.0f);
                 map[1]->SetDrawPos(RT02ICONPOS[i].tmpx, RT02ICONPOS[i].tmpy);
-                if (ccCheckGusoRace() != 1) {
+                if (ccPgRaceStartCheck() != 1) {
                     map[1]->SetAlpha(RT02ICONPOS[i].alpha);
                 }
                 if (RT02ICONPOS[i].x > mapw / 2) {
-                    if (ccCheckGusoRace() != 1) {
+                    if (ccPgRaceStartCheck() != 1) {
                         map[1]->ctrl &= ~0x20;
                     }
                 }
                 else {
-                    if (ccCheckGusoRace() != 1) {
+                    if (ccPgRaceStartCheck() != 1) {
                         map[1]->ctrl |= 0x20;
                     }
                 }
-                if (ccCheckGusoRace() != 1) {
+                if (ccPgRaceStartCheck() != 1) {
                     map[1]->MakePacket(0, 1);
                     map[1]->ctrl &= ~0x20;
                 }
@@ -695,10 +698,10 @@ void ROOTTOWN02::DrawMap()
                 map[1]->SetDrawSize(25.0f, 24.0f);
                 map[1]->SetTexelSize(25, 24);
                 map[1]->SetDrawPos(RT02ICONPOS[i].tmpx2, RT02ICONPOS[i].tmpy2);
-                if (ccCheckGusoRace() != 1) {
+                if (ccPgRaceStartCheck() != 1) {
                     map[1]->SetAlpha(RT02ICONPOS[i].alpha);
                 }
-                if (ccCheckGusoRace() != 1) {
+                if (ccPgRaceStartCheck() != 1) {
                     map[1]->MakePacket(0, 1);
                 }
 

@@ -84,11 +84,11 @@ public:
     ~ccPucciguso();
     void Main();
     int ControlMove();
-    int GuideMove();
-    int Search(int type);
-    int SearchGimmick();
-    int SearchDungeon();
-    int SearchCircle();
+    int AutoMove();
+    int SearchTarget(int type);
+    int SearchPuccigusoFeed();
+    int SearchDungeonEntrance();
+    int SearchMagicSquare();
     float PadLeverPower(float p);
     void AnimCtrl();
     void CollisionTest();
@@ -97,8 +97,8 @@ public:
     void CameraPosSet();
     void PawSmoke(float d, int mask);
     void DrawPG();
-    void OpenChatMsg();
-    void SetChatMsg(char* msg, char* name);
+    void ChatMessageSender();
+    void ChatMessage(char* msg, char* name);
 
     void SetPos(ccChar* c)
     {
@@ -147,11 +147,11 @@ static char puccigusoAnimTblPG[7][21] = {
 
 unsigned short puccigusoAngleTbl[5] = { 0x0000, 0x6000, 0xA000, 0x7000, 0x9000 };
 
-// What each Grunty searches for, a Search type
-static int puccigusoSearchTbl[9] = { 0, 1, 2, 1, 2, 1, 2, 1, 2 };
+// What each Grunty searches for, a SearchTarget type
+int targetTbl[9] = { 0, 1, 2, 1, 2, 1, 2, 1, 2 };
 
-// Arrival distance by Search type
-static float puccigusoSearchRange[3] = { 1000.0f, 2400.0f, 1000.0f };
+// Arrival distance by SearchTarget type
+float goalRangeTbl[3] = { 1000.0f, 2400.0f, 1000.0f };
 
 static void ccThPuccigusoDelete(void*);
 static void ccPuccigusoExit();
@@ -221,7 +221,7 @@ static void ccThPucciguso(ccTscb* tsm)
                 }
             }
         }
-        else if (pgRideFlag && ccCheckGusoRaceEnd()) {
+        else if (pgRideFlag && ccPgRaceEndCheck()) {
             ccPuccigusoExit();
             break;
         }
@@ -442,7 +442,7 @@ ccPucciguso::ccPucciguso(int n)
 
     id = n;
     base = &pcgsTbl;
-    searchRange = puccigusoSearchRange[puccigusoSearchTbl[id]];
+    searchRange = goalRangeTbl[targetTbl[id]];
     if (game->area == 0) {
         speed = 60.0f;
     }
@@ -524,7 +524,7 @@ void ccPucciguso::Main()
     ZERO_VECTOR(movePos);
 
     if (guideMode) {
-        GuideMove();
+        AutoMove();
     }
     else {
         ControlMove();
@@ -643,7 +643,7 @@ void ccPucciguso::Main()
 
     Draw();
     DrawPG();
-    OpenChatMsg();
+    ChatMessageSender();
 
     cycle++;
 }
@@ -668,16 +668,16 @@ int ccPucciguso::ControlMove()
 
     // The search starts as soon as the button is pressed
     if (game->area == 1 && searchFlag == 0 && (ccSys->pad[0].push & 0x10)) {
-        if (Search(puccigusoSearchTbl[id])) {
+        if (SearchTarget(targetTbl[id])) {
             searchFlag = 1;
             guideMode = 40;
             searchWait = 0;
             guideWait = 20;
-            SetChatMsg(pgSearchMessages[id], targetName);
+            ChatMessage(pgAutoTravelingStartMessages[id], targetName);
             return 0;
         }
 
-        SetChatMsg(pgNothingLeftMessages[id], 0);
+        ChatMessage(pgAutoTravelingNotFoundMessages[id], 0);
     }
 
     xx = yy = 0;
@@ -722,14 +722,14 @@ int ccPucciguso::ControlMove()
                     speedRate = 1.3f;
                 }
 
-                sp = nowSpeed + 6.2f * speedRate * gusoRace->accel;
+                sp = nowSpeed + 6.2f * speedRate * pgRace->accel;
             }
             else {
-                sp = nowSpeed + gusoRace->accel * (gusoRace->maxSpeed * speedRate);
+                sp = nowSpeed + pgRace->accel * (pgRace->maxSpeed * speedRate);
             }
 
-            if (sp > gusoRace->maxSpeed) {
-                sp = gusoRace->maxSpeed;
+            if (sp > pgRace->maxSpeed) {
+                sp = pgRace->maxSpeed;
             }
         }
         else if (!runFlag) {
@@ -746,7 +746,7 @@ int ccPucciguso::ControlMove()
 
         nowSpeed = sp;
         if (game->area == 0) {
-            rate = gusoRace->moveRate;
+            rate = pgRace->moveRate;
         }
         else {
             rate = 0.08f;
@@ -769,7 +769,7 @@ int ccPucciguso::ControlMove()
 
         moveFlag = 0;
         if (game->area == 0) {
-            rate = gusoRace->stopRate;
+            rate = pgRace->stopRate;
         }
         else {
             rate = 0.125f;
@@ -815,30 +815,30 @@ int ccPucciguso::ControlMove()
     }
 
     if (game->area == 1 && searchFlag == 1 && searchWait <= 0) {
-        if (Search(puccigusoSearchTbl[id])) {
+        if (SearchTarget(targetTbl[id])) {
             guideMode = 1;
             searchWait = 0;
             guideWait = 20;
-            SetChatMsg(pgSearchMessages[id], targetName);
+            ChatMessage(pgAutoTravelingStartMessages[id], targetName);
             return 0;
         }
 
         searchFlag = 0;
-        SetChatMsg(pgNothingLeftMessages[id], 0);
+        ChatMessage(pgAutoTravelingNotFoundMessages[id], 0);
     }
 
     if (game->area == 1 && searchFlag == 1 && (ccSys->pad[0].push & 0x10)) {
         searchFlag = 0;
         guideMode = 0;
         searchWait = 0;
-        SetChatMsg(pgAskDestinationMessages[id], 0);
+        ChatMessage(pgAutoTravelingExitMessages[id], 0);
         return 0;
     }
 
     return 1;
 }
 
-int ccPucciguso::GuideMove()
+int ccPucciguso::AutoMove()
 {
     sceVu0FVECTOR tp;
     float pow;
@@ -851,7 +851,7 @@ int ccPucciguso::GuideMove()
             guideMode = 0;
             searchWait = 0;
             guideWait = 20;
-            SetChatMsg(pgAskDestinationMessages[id], 0);
+            ChatMessage(pgAutoTravelingExitMessages[id], 0);
             return 0;
         }
 
@@ -911,13 +911,13 @@ int ccPucciguso::GuideMove()
     sp = speed * speedRate;
     ccTransPosW2P(tp, targetPos);
     sceVu0SubVector(tp, tp, posP);
-    deg = DEG2RAD((unsigned short)((unsigned short)RAD2DEG(atan2f(tp[1], tp[0])) + 0x4000));
+    deg = DEG2RAD((unsigned short)RAD2DEG(atan2f(tp[1], tp[0])) + 0x4000);
     dirc[2] = deg;
     tp[2] = 0.0f;
     if (sqrtf(sceVu0InnerProduct(tp, tp)) <= searchRange) {
         searchFlag = 0;
         guideMode = 0;
-        SetChatMsg(pgArrivedMessages[id], targetName);
+        ChatMessage(pgAutoTravelingArrivalMessages[id], targetName);
         return 0;
     }
 
@@ -930,20 +930,20 @@ int ccPucciguso::GuideMove()
     return 1;
 }
 
-int ccPucciguso::Search(int type)
+int ccPucciguso::SearchTarget(int type)
 {
     int ret;
 
     ret = 0;
     switch (type) {
     case 0:
-        ret = SearchGimmick();
+        ret = SearchPuccigusoFeed();
         break;
     case 1:
-        ret = SearchDungeon();
+        ret = SearchDungeonEntrance();
         break;
     case 2:
-        ret = SearchCircle();
+        ret = SearchMagicSquare();
         break;
     }
 
@@ -951,7 +951,7 @@ int ccPucciguso::Search(int type)
 }
 
 // The nearest searchable gimmick: -1 within reach, 1 farther, 0 none
-int ccPucciguso::SearchGimmick()
+int ccPucciguso::SearchPuccigusoFeed()
 {
     struct S {
         float dist;
@@ -1002,13 +1002,13 @@ int ccPucciguso::SearchGimmick()
     return ret;
 }
 
-int ccPucciguso::SearchDungeon()
+int ccPucciguso::SearchDungeonEntrance()
 {
     int ret;
     sceVu0FVECTOR tp;
 
     ret = 0;
-    if (worldman->CanUsePgRider() == 1) {
+    if (worldman->GetDungeonNum() == 1) {
         sceVu0CopyVector(targetPos, worldman->dungeonPos[0]);
         targetName = 0;
         ccTransPosW2P(tp, targetPos);
@@ -1023,7 +1023,7 @@ int ccPucciguso::SearchDungeon()
     return ret;
 }
 
-int ccPucciguso::SearchCircle()
+int ccPucciguso::SearchMagicSquare()
 {
     struct S {
         float dist;
@@ -1429,7 +1429,7 @@ void ccPucciguso::DrawPG()
     worldman->SetActiveLayer(0);
 }
 
-void ccPucciguso::OpenChatMsg()
+void ccPucciguso::ChatMessageSender()
 {
     if (game->area && chatFlag) {
         ccChat->OpenChat(this, chatMsg);
@@ -1438,7 +1438,7 @@ void ccPucciguso::OpenChatMsg()
 }
 
 // Copies msg to chatMsg with "#a" replaced by name, or by the player's name when name is 0.
-void ccPucciguso::SetChatMsg(char* str, char* name)
+void ccPucciguso::ChatMessage(char* str, char* name)
 {
     int len;
     char* msg;
@@ -1459,8 +1459,8 @@ void ccPucciguso::SetChatMsg(char* str, char* name)
                 }
 
                 while (*dst) {
-                    dst++;
-                    len++;
+                    dst += 2;
+                    len += 2;
                 }
 
                 msg += 2;
@@ -1468,9 +1468,10 @@ void ccPucciguso::SetChatMsg(char* str, char* name)
         }
         else {
             *dst = c;
-            msg++;
-            dst++;
-            len++;
+            dst[1] = msg[1];
+            msg += 2;
+            dst += 2;
+            len += 2;
         }
 
         if (len >= 79) {
@@ -1522,12 +1523,12 @@ inline int IsRiding()
 }
 
 // The Grunty race polls the ride and moves it to the start line
-bool ccCheckPucciguso()
+bool CheckRidePucciguso()
 {
     return IsRiding();
 }
 
-void ccSetPuccigusoPos(float* p, float* d)
+void ccPuccigusoSetPos(float* p, float* d)
 {
     if (IsRiding()) {
         sceVu0CopyVector(pcgs->pos, p);

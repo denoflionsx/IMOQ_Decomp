@@ -11,10 +11,9 @@ public:
     /* 0x08 */ unsigned int readlsn;
     /* 0x0C */ sceCdlFILE fpData;
     /* 0x30 */ sceCdlFILE fpSound;
-    // One more stream file per language; it only searches the English ones.
-    /* 0x54 */ sceCdlFILE fpStream[7];
-    /* 0x150 */ sceCdlFILE fpStreamP[8];
-    /* 0x270 */ sceCdCLOCK clock;
+    /* 0x54 */ sceCdlFILE fpStream[6];
+    /* 0x12C */ sceCdlFILE fpStreamP[6];
+    /* 0x204 */ sceCdCLOCK clock;
 
     ccCdvd();
 
@@ -27,8 +26,8 @@ public:
     int ReadSt(unsigned int sectSize, void* buf);
     void StStart(unsigned int lsn);
     void StInit();
-}; /* size 0x278 */
-typedef char check_size_ccCdvd[sizeof(ccCdvd) == 0x278 ? 1 : -1];
+}; /* size 0x20C */
+typedef char check_size_ccCdvd[sizeof(ccCdvd) == 0x20C ? 1 : -1];
 
 extern ccCdvd* ccCd;
 

@@ -825,8 +825,8 @@ gcmn	.text	source/roottown	0x5dee50	0x5df04c	16
 gcmn	.text	source/dungeon	0x5df050	0x5f887c	16
 gcmn	.text	source/sobj	0x5f8880	0x5f938c	16
 gcmn	.text	source/tobj	0x5f9390	0x5fa698	16
-gcmn	.data	source/pgrace	0x5fa700	0x5fac90	128
-gcmn	.data	source/gmflag	0x5fac90	0x5fad54	16
+gcmn	.data	source/pgrace	0x5fa700	0x5facf0	128
+gcmn	.data	source/gmflag	0x5facf0	0x5fad54	16
 gcmn	.data	source/LvUpPar	0x5fad60	0x5fafe8	16
 gcmn	.data	source/area01	0x5faff0	0x5fb160	16
 gcmn	.data	source/area02	0x5fb160	0x5fb360	16
@@ -1069,7 +1069,8 @@ gcmn	.init	source/spc	0x72b800	0x72b848	8
 gcmn	.ctor	source/gamectrl	0x72b850	0x72b854	16
 gcmn	.ctor	source/menu	0x72b854	0x72b858	4
 gcmn	.ctor	source/spc	0x72b858	0x72b85c	8
-gcmn	.bss	source/areabk0	0x72b880	0x72b910	64
+gcmn	.bss	source/gmflag	0x72b880	0x72b88c	64
+gcmn	.bss	source/areabk0	0x72b890	0x72b910	16
 gcmn	.bss	source/entctrl	0x72b910	0x72ba70	8
 gcmn	.bss	source/rtownnpc	0x72ba70	0x72ba7c	8
 gcmn	.bss	source/ccnavi	0x72ba80	0x75fae0	8

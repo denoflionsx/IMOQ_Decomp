@@ -246,7 +246,7 @@ void Web_control::WebDataSet()
     for (m = 0; m < htmlnumber; m++) {
         kanji[m].SetDrawLayer(Layer);
 
-        kanji[m].SetColor(7);
+        kanji[m].SetColor(15);
 
         kanji[m].OffCtrl(0x10);
     }
@@ -421,36 +421,35 @@ void Web_control::WriteList()
 {
     int counter;
     int n = counter = 0;
-    char colortitle[64] = "";
+    char colortitle[34] = "";
     char colorfrom[20] = "";
     HtmlData* Temphtml;
     int csr;
-    std::vector<HtmlData*>::iterator theIterator;
-    float kh;
+    HtmlData** theIterator;
     strcpy(colortitle, "#G");
     strcpy(colorfrom, "#G");
 
     for (theIterator = htmllist.begin() + MinMax; theIterator != htmllist.end(); theIterator++) {
         Temphtml = *theIterator;
 
-        kh = 16.5f * n;
         if (listNO == n + MinMax) {
             strcat(colortitle, Temphtml->title);
-            kanji[n].OffCtrl(0x10);
-            kanji[n].SetPos(44.0f, kh + 5.0f);
+            kanji[n].OnCtrl(0x10);
+            kanji[n].SetPos(37.0f, n * 17 + 2);
             kanji[n].Disp(colortitle, -1, 1.0f, 1.0f);
+            kanji[n].OffCtrl(0x10);
 
-            csr = kh + 5.0f;
+            csr = n * 17 + 5;
         }
         else {
-            kanji[n].SetPos(44.0f, kh + 5.0f);
+            kanji[n].SetPos(37.0f, n * 17 + 2);
             kanji[n].Disp(Temphtml->title, -1, 1.0f, 1.0f);
         }
 
         if (Temphtml->flg == 0) {
             mask->SetTexPos(0, 55, 1);
             mask->SetSize(25, 9);
-            mask->SetPos(12.0f, kh + 7.0f);
+            mask->SetPos(12.0f, n * 17 + 7);
             mask->MakePacket(0, 1);
         }
 

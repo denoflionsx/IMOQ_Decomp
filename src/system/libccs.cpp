@@ -1,5 +1,4 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs.cpp"
-
 #include "cchalt.h"
 #include "libvu0.h"
 #include "string.h"
@@ -683,10 +682,10 @@ static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, 
 // Groups of 16-bit vertex triples, each padded to a word
 static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
-    unsigned int n;
     unsigned int i;
-    unsigned int m;
     unsigned int j;
+    unsigned int n;
+    unsigned int m;
     unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
     *((unsigned int*&)dataPtr)++ = alc;
     n = CopyU32(readPtr, dataPtr);
@@ -1133,7 +1132,7 @@ void ccStream::CompleteIndexChunkAdrs()
             for (ccs = ccscRoot; ccs; ccs = ccs->next) {
                 if (ccs != this) {
                     for (j = 0; j < ccs->chunkIndexNum; j++) {
-                        if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2) != 0) {
+                        if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2)) {
                             index->ccstag = ccs->chunkIndex[j].ccstag;
                             index->chunk = ccs->chunkIndex[j].chunk;
 
@@ -1877,8 +1876,8 @@ static int xx;
 int drawScene;
 inline void ccStreamDrawLayerList::OffFlip()
 {
-    ccStreamDrawLayer* dl;
     ccLayer* l;
+    ccStreamDrawLayer* dl;
 
     for (dl = root; dl; dl = dl->next) {
         l = dl->layer;
@@ -1890,8 +1889,8 @@ inline void ccStreamDrawLayerList::OffFlip()
 
 inline void ccStreamDrawLayerList::OnFlip()
 {
-    ccStreamDrawLayer* dl;
     ccLayer* l;
+    ccStreamDrawLayer* dl;
 
     for (dl = root; dl; dl = dl->next) {
         l = dl->layer;
@@ -1931,6 +1930,7 @@ void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
     do {
     top:
         if (!(state & 0x10)) {
+            // Hide layers while the frame decodes
             drawLayerList->OffFlip();
             DecodeFrameSection();
             drawLayerList->OnFlip();

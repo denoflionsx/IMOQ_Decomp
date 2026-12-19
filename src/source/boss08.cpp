@@ -275,7 +275,7 @@ inline void OpenStreamMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 106;
     m->streamFlag = 1 << n;
-    m->openReqNum = 0x104A;
+    m->openReqNum = 0x1048;
     m->mode = 0;
     m->firstTime = 1;
 }
@@ -303,18 +303,12 @@ static inline void HideCommandTargets(ccBoss08* bs)
 {
     bs->EraseCmndTarget();
     bs->EraseSeedCmndTarget();
-    if (ccMenu) {
-        ccMenu->cursolOff = 1;
-    }
 }
 
 static inline void ShowCommandTargets(ccBoss08* bs)
 {
     bs->EntryCmndTarget();
     bs->EntrySeedCmndTarget();
-    if (ccMenu) {
-        ccMenu->cursolOff = 0;
-    }
 }
 
 ccBoss08* ccBoss08::cmn_thisPtr;
@@ -1103,7 +1097,8 @@ void ccBoss08::OnThinkFlash()
             UnlockPlayer();
             EndStageEffect(m_stageEff, 0x64000000, 15);
             ccBossEffFinalPhotonFlashCreate(pos);
-            scFadeDef->EntryFlash3(30, 15, 15, 0x80E0FFFF);
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
+            scFadeDef->EntryFlash3(30, 15, 15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
 
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
@@ -1213,6 +1208,7 @@ void ccBoss08::OnThinkBodyPress()
 
 void ccBoss08::OnThinkDie()
 {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1)
     sceVu0FVECTOR p;
     sceVu0FVECTOR d;
     sceVu0FVECTOR offset;
@@ -1253,7 +1249,7 @@ void ccBoss08::OnThinkDie()
         }
 
         if (count == 150) {
-            m_stageEff = scFadeDef->EntryFlash3(100, 20, 1, 0x80FFFFFF);
+            m_stageEff = scFadeDef->EntryFlash3(100, 20, 1, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             SetPanelStatus(3, ccMenu);
             ccDeleteCmnd(this);
         }
@@ -1278,7 +1274,12 @@ void ccBoss08::OnThinkDie()
 
             ccDeleteCmnd(this);
 
-            changeCamera(1);
+            if (bossCam) {
+                changeCamera(2);
+            }
+            else {
+                changeCamera(1);
+            }
         }
         break;
     }
@@ -1306,7 +1307,7 @@ void ccBoss08::OnThinkMagic()
         HideCommandTargets(this);
         LockPlayer(1);
         if (_g_bossEffManager) {
-            _g_bossEffManager->OnCinemaModeSkill(252);
+            _g_bossEffManager->OnSkillCinemaMode(252);
         }
 
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
@@ -1321,7 +1322,7 @@ void ccBoss08::OnThinkMagic()
 
         MagicCamPos(cp, targetPos, d);
 
-        changeCamera(2);
+        changeCamera(3);
         cameraSetPos(cp, camID);
         cameraSetView(vp, camID);
 

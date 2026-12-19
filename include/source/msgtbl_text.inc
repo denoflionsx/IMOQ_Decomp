@@ -155,7 +155,7 @@ ccEvMsgData* breedTeachMsgTbl2[3] = {
     breedTeachMsg2,
 };
 
-ccEvMsgData pgAdultTalkMsg[6] = {
+ccEvMsgData breedRaceMsg0[6] = {
     { 0x1, 0, "The rules of the Flag Race are\0simple. Ride on your Grunty and get\0the 3 flags in the town." },
     { 0x1, 0, "The basic controls of riding your\0Grunty do not change. Quit the race\0by pushing the \x81\x9B button.\0" },
     { 0x1, 0, "Flags are not in order, so you may\0grab them in any order." },
@@ -164,7 +164,7 @@ ccEvMsgData pgAdultTalkMsg[6] = {
     { 0, 0, "Avoiding them makes you go faster." },
 };
 
-ccEvMsgData raceEntryMsg[2] = {
+ccEvMsgData breedRaceMsg1[2] = {
     { 0x1, 0, "Thank you for entering the\0Flag Race." },
     { 0, 0, "Each race will cost 100GP." },
 };
@@ -215,7 +215,7 @@ ccEvMsgData raceResultMsg7[2] = {
 
 // The Flag Race results by placing (0 unplaced, 4 just outside, 5 prizes gone), then the
 // extra first place, the Grand Slam and a first record
-ccEvMsgData* raceResultMsgTbl[9] = {
+ccEvMsgData* breedRaceRankMsg[9] = {
     raceResultMsg0,
     raceResultMsg1,
     raceResultMsg2,

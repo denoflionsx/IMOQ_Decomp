@@ -508,7 +508,7 @@ void Acces_control::WriteList()
     char colortitle[34] = "";
     char colorfrom[20] = "";
     int csr;
-    std::vector<WallData*>::iterator theIterator;
+    WallData** theIterator;
     csr = 0;
 
     strcpy(colortitle, "#G");
@@ -524,10 +524,10 @@ void Acces_control::WriteList()
 
             csr = n * 17 + 7;
 
-            kanji[WallNumber].SetPos(18.0f, 165.0f);
+            kanji[WallNumber].SetPos(12.0f, 165.0f);
             kanji[WallNumber].Disp(TempWall->comment, -1, 1.0f, 1.0f);
 
-            (kanji + WallNumber)[1].SetPos(18.0f, 186.0f);
+            (kanji + WallNumber)[1].SetPos(12.0f, 186.0f);
             (kanji + WallNumber)[1].Disp(ccKanjiStrSeparate(TempWall->comment, 1), -1, 1.0f, 1.0f);
         }
         else {

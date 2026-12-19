@@ -100,10 +100,8 @@ public:
     /* 0x1F4 */ int drainItemCnt;
     /* 0x1F8 */ ccChar* subTarget[16];
     /* 0x238 */ ccChar* dummyTarget;
-    // Set while an idol is used from the menu; party chat commands wait for it
-    /* 0x23C */ int idolUse;
-    /* 0x240 */ int itemNum;
-    /* 0x244 */ int trapNum;
+    /* 0x23C */ int itemNum;
+    /* 0x240 */ int trapNum;
 
     ccMenuCtrl();
     ~ccMenuCtrl();
@@ -127,7 +125,7 @@ public:
     void ChangeMenu();
     void ChangeMenu(int m);
     int CheckMenuType();
-    int Select(int pn, int lim, int af);
+    int Select(int pn, int lim);
     int SelectScr(int pn, int lim, int ofs);
     int SelectXY(int x0, int x1, int y0, int y1, int lim, int xs, int ys);
     void SetMenuFace(int code);
@@ -182,10 +180,6 @@ public:
     void ResetMenu();
     void DataDrainDemoMenu();
     void DataDrainDemoMenuDisp();
-    void VoiceMenu();
-    void VoiceMenuDisp();
-    void StrwinMenu();
-    void StrwinMenuDisp();
     void SpcMenu();
     void PcMenu();
     void NpcMenu();
@@ -258,14 +252,11 @@ public:
     void ItemBoxMenuT();
     void TransFieldMenu();
     void AreaInfoMenu();
-    // Grunty race entry and records, the item registry and its NPC
-    void GusoRaceMenu();
-    void GusoRaceMenuDisp();
-    void GusoRecordMenu();
-    void GusoRecordMenuDisp();
-    void RegistNpcMenu();
-    void RegistMenu();
-    void RegistMenuDisp();
+    // Grunty race entry and records
+    void PgRaceMenu();
+    void PgRaceMenuDisp();
+    void PgRaceRankMenu();
+    void PgRaceRankMenuDisp();
 
     void BackMenu();
 
@@ -278,7 +269,7 @@ public:
     {
         streamNum = n;
         streamFlag = flag;
-        openReqNum = 0x104A;
+        openReqNum = 0x1048;
         mode = 0;
         firstTime = 1;
     }
@@ -292,8 +283,8 @@ public:
     {
         return menuFade;
     }
-}; /* size 0x248 */
-typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x248 ? 1 : -1];
+}; /* size 0x244 */
+typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x244 ? 1 : -1];
 
 extern ccMenuCtrl* ccMenu;
 

@@ -784,6 +784,9 @@ void ccOpening_Control::Init()
 
     m_NutLock = 1;
 
+    saveSys->StartReq(1);
+
+#pragma stale_hascall(0, 0, 0, 1, 1, 1, 1, 1)
     m_Layer = new ccLayer(0x82, 0);
     SetFrameOf(m_Layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
 
@@ -872,16 +875,27 @@ void ccOpening_Control::Delete()
     delete m_O_light;
 }
 
-// The title menu gains a fourth entry from volume 2 on; clear is unused
-void ccOpening_Control::SetMaxCur(int clear)
+// The title menu gains a fourth entry from volume 2 on; a cleared volume adds
+// the parody game.
+void ccOpening_Control::ChackClFLG(int clear)
 {
     switch (m_NowVol) {
     case 1:
+        if (clear == 1) {
+            m_ParoFLG = 1;
+            m_Max_CurNO = 4;
+        }
         break;
     case 2:
     case 3:
     case 4:
-        m_Max_CurNO = 4;
+        if (clear == 1) {
+            m_ParoFLG = 1;
+            m_Max_CurNO = 5;
+        }
+        else {
+            m_Max_CurNO = 4;
+        }
         break;
     }
 }

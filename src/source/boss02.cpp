@@ -294,7 +294,7 @@ inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 42;
     m->streamFlag = 1 << n;
-    m->openReqNum = 0x104A;
+    m->openReqNum = 0x1048;
     m->mode = 0;
     m->firstTime = 1;
 }
@@ -370,23 +370,20 @@ void ccBoss02::Action()
         case 0:
             anm->frameSpd = 0xF00;
             actProccess++;
-            SetBlurAbgr(bossBlur, ExARGB);
+            bossBlur->m_abgr = ExARGB;
             return;
         case 1:
 
             if (actCount++ < 121) {
                 if (anmStatus) {
-                    {
-                        const char* anmName = actAnmTbl[actNum];
-                        anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName, 0), 0);
-                    }
+                    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
                     dirCou = RandDir();
                     ccSeOn3DNote(195, pos, dirCou + 67);
                 }
 
                 break;
             }
-            SetBlurAbgr(bossBlur, DefaultARGB);
+            bossBlur->m_abgr = DefaultARGB;
             anm->frameSpd = 256;
             actProccess++;
             ChangeAction(0, 0, 4);
@@ -395,6 +392,7 @@ void ccBoss02::Action()
         }
         break;
     case 3:
+#pragma stale_hascall(0, 1)
 
         SpdDown(0.0f, 5.0f);
 
@@ -445,6 +443,7 @@ void ccBoss02::Action()
         SetCameraEyes();
         switch (actProccess) {
         case 0:
+#pragma stale_hascall(0, 1)
             SpdDown(0.0f, 5.0f);
             LockPlayer(0);
             break;
@@ -452,6 +451,7 @@ void ccBoss02::Action()
 
         break;
     case 5:
+#pragma stale_hascall(0, 1)
 
         SetCameraEyes();
         SpdDown(0.0f, 5.0f);
@@ -460,7 +460,6 @@ void ccBoss02::Action()
         case 0:
 
             LockPlayer(0);
-            SetForbid(1, ccMenu);
 
             slv = (ccBoss02Slave*)slaveCtrl[0];
             slv->EnemyAttackStream(MonsterID);
@@ -532,9 +531,8 @@ void ccBoss02::Action()
                 }
 
                 ChangeAction(0, 1, 4);
-                if (_g_bossEffManager) {
-                    _g_bossEffManager->OffCinemaMode();
-                }
+
+                return;
             }
         }
         break;
@@ -583,6 +581,7 @@ void ccBoss02::Action()
         NO = -1;
         return;
     case 13:
+#pragma stale_hascall(0, 1)
 
         SpdDown(0.0f, 5.0f);
 
@@ -1870,19 +1869,17 @@ void ccBoss02::SkillAttack()
     if (ccCheckTarget(targetChar) == 0) {
         UnlockPlayer();
         ResetData();
-        ShowCommandTarget(this);
+        EntryCmndTarget();
         return;
     }
     if (cou++ == 90) {
-        if (_g_bossEffManager) {
-            _g_bossEffManager->OffCinemaMode();
-        }
-        SetBlurAbgr(bossBlur, DefaultARGB);
+        bossBlur->m_abgr = DefaultARGB;
         bossCam->SetMode(6, 0.0f, 0, 0);
         bossCam->Xrot = 0.0f;
         UnlockPlayer();
         ResetData();
-        ShowCommandTarget(this);
+        EntryCmndTarget();
+        return;
     }
     else if (cou == 60) {
         ccItemSkillRequest(this, targetChar, SkillID, 0);
@@ -1900,13 +1897,10 @@ void ccBoss02::SkillAttack()
         startParticleGenerator(gp);
         ccSeOn3D(225, targetPos);
         ccSeOn3D(225, targetPos);
-        ccSeOn3D(257, targetPos);
+        ccSeOn3D(241, targetPos);
     }
     else if (cou == 1) {
         LockPlayer(0);
-        if (_g_bossEffManager) {
-            _g_bossEffManager->OnCinemaMode(70);
-        }
 
         ClearVector(ZoomVec);
         ClearVector(ZoomView);
@@ -1928,7 +1922,7 @@ void ccBoss02::SkillAttack()
         sceVu0AddVector(tempPos, targetPos, tempPos);
         bossCam->SetFreeCamPosView(tempPos, tempView);
 
-        HideCommandTarget(this);
+        EraseCmndTarget();
 
         switch (EPITAPH_FLG) {
         case 0:
@@ -1946,7 +1940,7 @@ void ccBoss02::SkillAttack()
         }
     }
     else {
-        bossCam->Xrot = AddF(0.01f, bossCam->Xrot);
+        bossCam->Xrot = 0.01f + bossCam->Xrot;
     }
 }
 
@@ -2090,8 +2084,8 @@ void ccBoss02::CharALLHold()
 
 void ccBoss02::CharRangeHold()
 {
-    int range;
     int i;
+    int range;
 
     range = SkAtk->targetRange;
     for (i = 0; i < 3; i++) {
@@ -2351,6 +2345,7 @@ void ccBoss02::EnemyAttack()
 
 void ccBoss02::AllAttack()
 {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
     ccEffSamonRing* Sub1;
     sceVu0FVECTOR Trot, Tsca;
     sceVu0FVECTOR Spoint;
@@ -2434,7 +2429,7 @@ void ccBoss02::AllAttack()
             QuakeVector[1] = 5.0f;
             QuakeVector[2] = 5.0f;
             OnBodyHit();
-            ShowCommandTarget(this);
+            EntryCmndTarget();
             if (EPITAPH_FLG == 0) {
                 ChangeAction(0, 0, 4);
             }
@@ -2823,7 +2818,7 @@ inline void OpenBossMenuStream(ccMenuCtrl* menu, int stream)
 {
     menu->streamNum = stream;
     menu->streamFlag = 0;
-    menu->openReqNum = 0x104A;
+    menu->openReqNum = 0x1048;
     menu->mode = 0;
     menu->firstTime = 1;
 }

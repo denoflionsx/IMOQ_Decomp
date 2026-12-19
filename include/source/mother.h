@@ -33,9 +33,8 @@ public:
     /* 0x70 */ int gameCntTotal;
     /* 0x74 */ int gameCntStop;
     /* 0x78 */ int areaLevel;
-    /* 0x7C */ int pauseFlag;
-    /* 0x80 */ ccLayer* layer;
-    /* 0x84 */ ccScFade* fade;
+    /* 0x7C */ ccLayer* layer;
+    /* 0x80 */ ccScFade* fade;
 
     ccGame();
     ~ccGame();
@@ -130,8 +129,8 @@ public:
     {
         return inBattleDist;
     }
-}; /* size 0x88 */
-typedef char check_size_ccGame[sizeof(ccGame) == 0x88 ? 1 : -1];
+}; /* size 0x84 */
+typedef char check_size_ccGame[sizeof(ccGame) == 0x84 ? 1 : -1];
 
 // Accessed by full address, not gp-relative
 extern int volumeNum __attribute__((section(".data")));
@@ -155,11 +154,6 @@ void ccSetFileListGcmn();
 inline void SetStatus(int st, ccGame* g)
 {
     g->status = st;
-}
-
-inline void SetPauseFlag(int sw, ccGame* g)
-{
-    g->pauseFlag = sw;
 }
 
 inline int InBattle(ccGame* g)

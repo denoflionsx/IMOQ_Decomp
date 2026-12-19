@@ -49,9 +49,10 @@ public:
 
     PRED_TEXT()
     {
+#pragma stale_hascall(0, 0, 0, 0, 0, 1, 0, 1, 0, 1)
         layer = new ccLayer;
         layer->Init(0xFE, sysLayer.view);
-        layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
+        layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
         ZERO_VECTOR(pos);
         ZERO_VECTOR(dirc);
     }
@@ -188,7 +189,7 @@ inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 68;
     m->streamFlag = 1 << n;
-    m->openReqNum = 0x104A;
+    m->openReqNum = 0x1048;
     m->mode = 0;
     m->firstTime = 1;
 }

@@ -615,6 +615,107 @@ void ccMenuWindow::DispSquareTag(int w, int h, int n, int m, int sn)
     }
 }
 
+// Tab n of m is selected, sn cells wide; the tabs stand apart
+void ccMenuWindow::DispSquareTag2(int w, int h, int n, int m, int sn)
+{
+    SetType(1);
+    char uc1[32];
+    char uc2[32];
+    int id1, id2, id3;
+    int i;
+
+    uc1[0] = 0;
+    uc1[1] = 1;
+    id1 = 2;
+    uc2[0] = 2;
+    id2 = 1;
+    id3 = 1;
+
+    for (i = 0; i < m; i++) {
+        if (i == n) {
+            uc1[id1] = 0x64;
+            id1++;
+            uc2[id2] = 0x6F;
+            id2++;
+            id3++;
+
+            if (sn > 1) {
+                uc1[id1] = 0x66;
+                id1++;
+                uc1[id1] = sn - 1;
+                id1++;
+                uc2[id2] = 0x70;
+                id2++;
+                uc2[id2] = sn - 1;
+                id2++;
+                id3 += sn - 1;
+            }
+
+            uc1[id1] = 0x68;
+            id1++;
+            uc2[id2] = 0x71;
+            id2++;
+            id3++;
+        }
+        else {
+            uc1[id1] = 0x64;
+            id1++;
+            uc2[id2] = 6;
+            id2++;
+            uc2[id2] = 1;
+            id2++;
+            id3++;
+
+            if (sn > 1) {
+                uc1[id1] = 0x66;
+                id1++;
+                uc1[id1] = sn - 1;
+                id1++;
+                uc2[id2] = 6;
+                id2++;
+                uc2[id2] = sn - 1;
+                id2++;
+                id3 += sn - 1;
+            }
+
+            uc1[id1] = 0x68;
+            id1++;
+            uc2[id2] = 6;
+            id2++;
+            uc2[id2] = 1;
+            id2++;
+            id3++;
+        }
+    }
+
+    uc1[id1] = -1;
+    uc2[id2] = 6;
+    id2++;
+    uc2[id2] = w + 1 - id3;
+    id2++;
+    uc2[id2] = 3;
+    id2++;
+    uc2[id2] = -1;
+
+    dy -= 20.0f;
+
+    DispLine(6, 0, uc1);
+
+    DispLine(6, 0, uc2);
+
+    SetDrawSize(14.0f, 16.0f);
+
+    if (h > 0) {
+        char mc[] = { 8, 1, w, 9, -1 };
+        DrawFrameSides(this, h, mc);
+    }
+
+    {
+        char bc[] = { 4, 7, w, 5, -1 };
+        DispLine(2, 0, bc);
+    }
+}
+
 enum {
     DividerTop = 10,
     DividerMiddle = 22,
@@ -965,7 +1066,7 @@ void ccMenuWindow::DispTarget(int sn, int df)
             SetDrawSize(16.0f, 24.0f);
             MakePacket(3, 1);
 
-            ssx = 8.0f * (sn - 1) - 10.0f;
+            ssx = 14.0f * (sn - 1);
 
             if (ssx > 0.0f) {
                 SetDrawSize(ssx, 24.0f);
@@ -1005,7 +1106,7 @@ void ccMenuWindow::DispTarget(int sn, int df)
 
         if (sn) {
             float ssx;
-            ssx = 8.0f * (sn - 1) - 4.0f;
+            ssx = 14.0f * (sn - 1) + 4.0f;
             if (ssx > 0.0f) {
                 SetDrawSize(ssx, 24.0f);
                 MakePacket(4, 1);

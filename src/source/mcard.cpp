@@ -14,18 +14,18 @@
 #include "string.h"
 
 static const char* mcDirName[4] = {
-    "/BASLUS-20267DOTHACK",
-    "/BASLUS-20562DOTHACK",
-    "/BASLUS-20563DOTHACK",
-    "/BASLUS-20564DOTHACK",
+    "/BISLPS-25121DOTHACK",
+    "/BISLPS-25143DOTHACK",
+    "/BISLPS-25158DOTHACK",
+    "/BISLPS-00003DOTHACK",
 };
 
-// ".hack INFECTION" etc. in full-width Shift-JIS
+// "Dot hack Vol.1 ~infection~" etc. in Shift-JIS
 static char* mcTitleName[4] = {
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x68\x82\x6D\x82\x65\x82\x64\x82\x62\x82\x73\x82\x68\x82\x6E\x82\x6D",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x6C\x82\x74\x82\x73\x82\x60\x82\x73\x82\x68\x82\x6E\x82\x6D",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x6E\x82\x74\x82\x73\x82\x61\x82\x71\x82\x64\x82\x60\x82\x6A",
-    "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x70\x82\x74\x82\x60\x82\x71\x82\x60\x82\x6D\x82\x73\x82\x68\x82\x6D\x82\x64",
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x81\x40\x82\x75\x82\x8F\x82\x8C\x82\x50\x81\x60\x8A\xB4\x90\xF5\x8A\x67\x91\xE5\x81\x60",
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x81\x40\x82\x75\x82\x8F\x82\x8C\x82\x51\x81\x60\x88\xAB\x90\xAB\x95\xCF\x88\xD9\x81\x60",
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x81\x40\x82\x75\x82\x8F\x82\x8C\x82\x52\x81\x60\x90\x4E\x90\x48\x89\x98\x90\xF5\x81\x60",
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x81\x40\x82\x75\x82\x8F\x82\x8C\x82\x53\x81\x60\x90\xE2\x91\xCE\x95\xEF\x88\xCD\x81\x60",
 };
 
 static int iconBinTbl[12][2] = {
@@ -34,8 +34,8 @@ static int iconBinTbl[12][2] = {
 };
 
 static const char* iconName[12] = {
-    "icon10.icn", "icon11.icn", "icon12.icn", "icon20.icn", "icon21.icn", "icon22.icn",
-    "icon30.icn", "icon31.icn", "icon32.icn", "icon40.icn", "icon41.icn", "icon42.icn",
+    "icon10.ico", "icon11.ico", "icon12.ico", "icon20.ico", "icon21.ico", "icon22.ico",
+    "icon30.ico", "icon31.ico", "icon32.ico", "icon40.ico", "icon41.ico", "icon42.ico",
 };
 
 static sceVu0IVECTOR bgcolor[4] = {
@@ -66,7 +66,7 @@ static char* mcFname[14] = {
 // Unused
 static unsigned char rwbuff[1024];
 
-sceMcTblGetDir dirTbl[24];
+static sceMcTblGetDir dirTbl[24];
 
 ccMcard* ccMc;
 
@@ -204,7 +204,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     memset(&ccMc->icon, 0, sizeof(sceMcIconSys));
     strcpy((char*)ccMc->icon.Head, "PS2D");
     strcpy((char*)ccMc->icon.TitleName, mcTitleName[volumeNum - 1]);
-    ccMc->icon.OffsLF = 10;
+    ccMc->icon.OffsLF = 22;
     ccMc->icon.TransRate = 0x60;
     memcpy(ccMc->icon.BgColor, bgcolor, sizeof(bgcolor));
     memcpy(ccMc->icon.LightDir, lightdir, sizeof(lightdir));
@@ -298,9 +298,9 @@ int ccMcard::MakeDir(int portNum, int slot)
         ccFree(buf);
     }
 
-    dummyData = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
+    dummyData = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
     for (i = 0; i < 12; i++) {
-        ret = DataWrite(portNum, slot, i, dummyData, SAVE_SLOT_BYTES);
+        ret = DataWrite(portNum, slot, i, dummyData, sizeof(ccSaveData));
         if (ret == 6) {
             ccFree(dummyData);
             return ret;
@@ -308,7 +308,6 @@ int ccMcard::MakeDir(int portNum, int slot)
     }
 
     ccFree(dummyData);
-    saveSys->InitInfo();
     ret = SaveSys(portNum, slot, saveSys->info, sizeof(saveSys->info));
     if (ret == 6) {
         return ret;
@@ -638,16 +637,14 @@ int ccMcard::CheckPort(int portNum, int slot)
         break;
     }
 
-    dirNum = McGetDirSync(portNum, slot, "/BASLUS-?????DOTHACK", 0, 8, dirTbl);
+    dirNum = McGetDirSync(portNum, slot, "/BISLPS-?????DOTHACK", 0, 8, dirTbl);
 
     if (dirNum > 0) {
         entryName = (char*)mcDirName[volumeNum - 1];
 
         for (i = 0; i < dirNum; i++) {
             sceMcTblGetDir* d = &dirTbl[i];
-            char* p = entryName + 1;
-            // FAKEMATCH: keeps MWCC from scheduling a0 (d->EntryName) ahead of a1 (entryName + 1)
-            if (strcmp((char*)d->EntryName, p ? p : p) == 0) {
+            if (strcmp((char*)d->EntryName, entryName + 1) == 0) {
                 totalA = 0;
 
                 strcpy(openname, mcDirName[volumeNum - 1]);
@@ -689,11 +686,11 @@ int ccMcard::CheckPort(int portNum, int slot)
                         totalB = (totalC - 1) / 2;
 
                         total = totalA + totalB + 2;
-                        if (total == 0x2AA) {
+                        if (total == 0x292) {
                             return -1;
                         }
 
-                        if (info->free < 0x2AA - total) {
+                        if (info->free < 0x292 - total) {
                             return 3;
                         }
                         return -1;
@@ -716,7 +713,7 @@ int ccMcard::CheckPort(int portNum, int slot)
             }
         }
 
-        if (info->free < 0x2AA) {
+        if (info->free < 0x292) {
             return 3;
         }
 
@@ -729,7 +726,7 @@ int ccMcard::CheckPort(int portNum, int slot)
     if (dirNum == -2) {
         return 2;
     }
-    if (info->free < 0x2AA) {
+    if (info->free < 0x292) {
         return 3;
     }
 

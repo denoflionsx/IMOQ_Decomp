@@ -21,185 +21,29 @@
 #include "source/pgrace.h"
 
 // pgrider
-bool ccCheckPucciguso();
+bool CheckRidePucciguso();
 void ccPuccigusoStart(int num);
-void ccSetPuccigusoPos(float* p, float* d);
-
-// Flag markers of the race course in each root town.
-char* raceFlagMarker1[3] = { "DMY_marker39", "DMY_marker20", "DMY_marker02" };
-char* raceFlagMarker2[3] = { "DMY_marker57", "DMY_marker12", "DMY_marker39" };
-char* raceFlagMarker3[3] = { "DMY_marker12", "DMY_marker34", "DMY_marker72" };
-char* raceFlagMarker4[3] = { "DMY_marker10", "DMY_marker44", "DMY_marker40" };
-char** raceFlagMarkerTbl[5] = { 0, raceFlagMarker1, raceFlagMarker2, raceFlagMarker3, raceFlagMarker4 };
-
-inline ccDummyPosChunk* GetMarker(char* name)
-{
-    return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
-}
-
-void ccSetRaceFlag(int no)
-{
-    ccEntryParam ep;
-    ccDummyPosChunk* dmy;
-    sceVu0FVECTOR rot;
-
-    ccEntryParamClear(&ep);
-    dmy = (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(raceFlagMarkerTbl[game->GetTown()][no], 0);
-    rot[0] = 0.0f;
-    rot[1] = 0.0f;
-    rot[2] = DEG2RAD(-0x8000);
-    sceVu0CopyVector(ep.pos, dmy->pos);
-    sceVu0CopyVector(ep.dirc, rot);
-    ep.id = 0x2D;
-    ep.type = 1;
-    ep.area = 0;
-    ep.areaNum = game->GetTown();
-    ep.floor = game->GetFloor();
-    ep.block = game->GetBlock();
-    ep.entRoot = -1;
-    ep.param[0] = no;
-    g_entCtrl->entryObject(&ep);
-}
-
-ccRaceFlag* raceFlag[3];
-
-ccChar* ccEntryPgFlag(ccEntry* ent)
-{
-    ccRaceFlag* flag;
-
-    flag = new ccRaceFlag(ent);
-    raceFlag[flag->no] = flag;
-    return flag;
-}
-
-// Flags 1 and 2 recolor the flag model.
-static void SetFlagClut(ccEntry* ent, ccClump* clump, int no)
-{
-    char* clutName[3] = { 0, "CLT_xpflag01c1", "CLT_xpflag01c2" };
-    ccStream* ccsc;
-    char* cp;
-    ccMaterialChunk* mater;
-    ccClutChunk* clut;
-
-    if (no) {
-        ccsc = ent->ccsc;
-        cp = clutName[no];
-        if (*cp) {
-            mater = (ccMaterialChunk*)ccsc->GetChunkAdrsF("MAT_clut", 0);
-            clut = (ccClutChunk*)ccsc->GetChunkAdrsF(cp, 0);
-            clump->Duplicate(0x2000);
-            clump->ChangeClut(clut, mater);
-        }
-    }
-}
-
-ccRaceFlag::ccRaceFlag(ccEntry* ent)
-{
-    ccEntryParam* lep;
-
-    lep = ent->ep;
-    ccEntryParamCopy(&entParam, lep);
-    sceVu0CopyVector(pos, lep->pos);
-    sceVu0CopyVector(dirc, lep->dirc);
-    gimId = lep->id;
-    SetBaseParam(ccGetGimmickParam(0x2D));
-    no = lep->param[0];
-    ccsc = ent->ccsc;
-    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
-    SetFlagClut(ent, clump, no);
-    anm = new ccAnm;
-    anm->SetLightEnv(LIGHT_ENV_GLOBAL);
-    anm->ApplyClump(clump, ccsc);
-    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xpflnut0", 0), 0);
-    anm->SetFogSw(0);
-    deleteCmnd(1);
-    actNum = 2;
-    unk1E4 = 0;
-    passFlag = 0;
-    cnt = 0;
-    fadeAlpha = 1.0f;
-}
-
-unsigned char ccRaceFlag::main()
-{
-    float rate;
-
-    ccTransPosW2P(posP, pos);
-    switch (actNum) {
-    case 0:
-        if (plDist < 200.0f) {
-            fadeFlag = 2;
-            fadeCnt = 15;
-            actNum = 1;
-            ccSeOn3D(0xF0, pos);
-            passFlag = 1;
-            ccPassGusoRaceFlag(no);
-            cnt = 0;
-            effOpenBox(pos);
-        }
-        fadeAlpha = 1.0f;
-        break;
-    case 1:
-        if (cnt++ > 15) {
-            actNum = 2;
-            cnt = 0;
-        }
-        fadeAlpha -= 1.0f / 15.0f;
-        if (fadeAlpha < 0.0f) {
-            fadeAlpha = 0.0f;
-        }
-        break;
-    case 2:
-        fadeAlpha = 0.0f;
-        break;
-    }
-
-    if (plDist < 8500.0f && actNum != 2) {
-        anm->AnimateForward();
-        anm->SetMatrix_PosRotZYX(pos, dirc);
-        rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
-        rate *= setTransparency;
-        (ccDrawEnv::active)->SetShadowAlpha(rate);
-        ccDrawEnv::active->shadowLength = base->height + 2.0f * base->height;
-        anm->localtp = rate;
-        worldman->SetActiveLayer(5);
-        anm->SetMatrix_PosRotZYX(pos, dirc);
-        anm->Draw();
-        worldman->SetActiveLayer(0);
-        (ccDrawEnv::active)->ResetShadowAlpha(0x80);
-        effect();
-    }
-    return 0;
-}
-
-float ccRaceFlag::GetAlpha()
-{
-    return fadeAlpha;
-}
-
-void ccRaceFlag::effect()
-{
-}
+void ccPuccigusoSetPos(float* p, float* d);
 
 // Positions by server: the ride's start, the goal, the goal camera and the
 // player's place after the race.
-sceVu0FVECTOR raceStartPos[5] = {
+static sceVu0FVECTOR playerStartPos[5] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },          { -1053.387f, -6024.298f, 0.0f, 1.0f }, { -2902.544f, -3602.701f, 1.0f, 1.0f },
     { 0.0f, -6612.764f, -400.0f, 1.0f }, { 1000.0f, -3363.56f, 0.0f, 1.0f },
 };
-short raceStartDirc[5] = { 0x0, 0x4000, 0x4000, -0x8000, -0x5C00 };
-sceVu0FVECTOR raceGoalPos[5] = {
+static short playerDeg[5] = { 0x0, 0x4000, 0x4000, -0x8000, -0x5C00 };
+static sceVu0FVECTOR playerGoalPos[5] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },         { -1586.93f, -5505.16f, 0.0f, 1.0f }, { -3486.2f, -3325.04f, 2.0f, 1.0f }, { -25.91f, -7438.29f, -337.99f, 1.0f },
     { 702.72f, -2614.17f, 1.0f, 1.0f },
 };
-sceVu0FVECTOR raceGoalDirc[5] = {
+static sceVu0FVECTOR playerGoalDir[5] = {
     { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.72f, 0.0f }, { 0.0f, 0.0f, 1.5f, 0.0f }, { 0.0f, 0.0f, 1.5f, 0.0f }, { 0.0f, 0.0f, 1.65f, 0.0f },
 };
-sceVu0FVECTOR raceGoalCamPos[5] = {
+static sceVu0FVECTOR camPosGoalDef[5] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },          { -832.81f, -5619.31f, 124.21f, 1.0f }, { -2745.63f, -3667.81f, 206.7f, 1.0f }, { 307.17f, -6652.03f, -54.47f, 1.0f },
     { 941.0f, -3552.84f, 263.0f, 1.0f },
 };
-sceVu0FVECTOR raceGoalCamView[5] = {
+static sceVu0FVECTOR camViewGoalDef[5] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },
     { -1331.98f, -5639.66f, 144.52f, 1.0f },
     { -3226.85f, -3545.01f, 148.03f, 1.0f },
@@ -207,17 +51,17 @@ sceVu0FVECTOR raceGoalCamView[5] = {
     { 899.29f, -3057.95f, 205.17f, 1.0f },
 };
 // Heights of the countdown and result models in front of the camera.
-float raceCountHeight[5] = { 0.0f, 250.0f, 250.0f, -200.0f, 250.0f };
-float raceResultHeight[5] = { 0.0f, 150.0f, 150.0f, -100.0f, 200.0f };
-sceVu0FVECTOR raceEndPos[5] = {
+static float cdz[5] = { 0.0f, 250.0f, 250.0f, -200.0f, 250.0f };
+static float goalz[5] = { 0.0f, 150.0f, 150.0f, -100.0f, 200.0f };
+static sceVu0FVECTOR playerEndPos[5] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },         { -1883.66f, -5645.44f, 0.0f, 1.0f }, { -3510.78f, -3525.42f, 2.0f, 1.0f }, { -73.68f, -7601.63f, -338.0f, 1.0f },
     { 924.32f, -2549.96f, 1.0f, 1.0f },
 };
 // Result models by placing.
-char* raceCupAnmName[4] = { "", "ANM_xp_cup1_a", "ANM_xp_cup2_a", "ANM_xp_cup3_a" };
-char* raceRankAnmName[4] = { "", "ANM_xp_1st_a", "ANM_xp_2nd_a", "ANM_xp_3rd_a" };
+static char* cupAnmTbl[4] = { "", "ANM_xp_cup1_a", "ANM_xp_cup2_a", "ANM_xp_cup3_a" };
+static char* txtAnmTbl[4] = { "", "ANM_xp_1st_a", "ANM_xp_2nd_a", "ANM_xp_3rd_a" };
 
-static void GetCameraFront(float* pos, float* rot, float dist, float z);
+static void pgDispCamFront(float* pos, float* rot, float dist, float z);
 
 static inline void SetPlayerPos(float* p)
 {
@@ -229,7 +73,7 @@ static inline void SetPlayerDirc(float* d)
     sceVu0CopyVector(plw.pw->dirc, d);
 }
 
-ccGusoRace::ccGusoRace()
+ccPgRace::ccPgRace()
 {
     course = -1;
     server = game->server;
@@ -253,9 +97,9 @@ ccGusoRace::ccGusoRace()
     flagNum = 0;
     flagOrder[0] = flagOrder[1] = flagOrder[2] = -1;
     rank = 0;
-    flag[0] = raceFlag[0];
-    flag[1] = raceFlag[1];
-    flag[2] = raceFlag[2];
+    flag[0] = pgflag[0];
+    flag[1] = pgflag[1];
+    flag[2] = pgflag[2];
 
     modelLayer = new ccLayer(200, sysLayer.view);
     modelLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
@@ -297,11 +141,11 @@ ccGusoRace::ccGusoRace()
     timeMask2[2] = new ccMask(8, 0);
     timeMask2[2]->SetDrawLayer(hudLayer);
     timeMask2[2]->SetTex("xp_text", "TEX_xp_tim_1", 1);
-    unkA8 = 0;
+    selSpec = 0;
     lastCourse = 0;
 }
 
-ccGusoRace::~ccGusoRace()
+ccPgRace::~ccPgRace()
 {
     delete modelLayer;
     delete hudLayer;
@@ -333,15 +177,15 @@ ccGusoRace::~ccGusoRace()
 }
 
 // Ride tuning by course, and by server for course 0.
-ccGusoRaceTune raceCourseTune[9] = {
+specTable pgSpecTbl[9] = {
     { 55.0f, 0.6f, 0.06f, 0.09f }, { 62.0f, 0.3f, 0.05f, 0.05f }, { 50.0f, 1.0f, 0.1f, 0.125f }, { 60.0f, 0.2f, 0.04f, 0.08f }, { 50.0f, 1.0f, 0.1f, 0.125f },
     { 62.0f, 1.0f, 0.08f, 0.08f }, { 70.0f, 0.2f, 0.04f, 0.03f }, { 60.0f, 1.0f, 0.04f, 0.08f }, { 53.0f, 1.0f, 0.08f, 0.1f },
 };
-ccGusoRaceTune raceServerTune[5] = {
-    { 0.0f, 0.0f, 0.0f, 0.0f }, { 55.0f, 0.6f, 0.06f, 0.09f }, { 52.0f, 0.4f, 0.06f, 0.09f }, { 65.0f, 0.8f, 0.05f, 0.05f }, { 56.0f, 0.6f, 0.05f, 0.08f },
+specTable pgKizokuSpecTbl[5] = {
+    { 0.0f, 0.0f, 0.0f, 0.0f }, { 55.0f, 0.6f, 0.06f, 0.09f }, { 52.0f, 0.4f, 0.06f, 0.09f }, { 65.0f, 0.8f, 0.05f, 0.05f }, { 58.0f, 0.6f, 0.06f, 0.125f },
 };
 
-void ccGusoRace::StartRace()
+void ccPgRace::pgInit()
 {
     sceVu0FVECTOR camPos;
     sceVu0FVECTOR camView;
@@ -355,13 +199,13 @@ void ccGusoRace::StartRace()
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNo));
 
-    SetPlayerPos(raceStartPos[server]);
+    SetPlayerPos(playerStartPos[server]);
     ZERO_VECTOR(rot);
-    rot[2] = DEG2RAD(raceStartDirc[server]);
+    rot[2] = DEG2RAD(playerDeg[server]);
     SetPlayerDirc(rot);
     plw.pauseSW = 1;
     ccPuccigusoStart(course);
-    OpeningDemo();
+    pgAdultCamera();
 
     changeCamera(1);
     cameraSoftReset();
@@ -381,10 +225,10 @@ void ccGusoRace::StartRace()
     }
 
     if (course) {
-        SetTune(&raceCourseTune[course]);
+        SetTune(&pgSpecTbl[course]);
     }
     else {
-        SetTune(&raceServerTune[server]);
+        SetTune(&pgKizokuSpecTbl[server]);
     }
     lastCourse = course;
 
@@ -396,39 +240,39 @@ void ccGusoRace::StartRace()
 }
 
 // Opening demo cameras by course, and by server for course 0.
-sceVu0FVECTOR raceCourseCamView[9] = {
+static sceVu0FVECTOR pgAdultCamView[9] = {
     { 3366.51f, -4182.74f, 189.49f, 1.0f }, { 3383.06f, 128.09f, 127.48f, 0.0f },   { -2917.88f, -938.3f, 99.1f, 0.0f },
     { 304.38f, 5293.4f, 188.77f, 0.0f },    { -3442.39f, 5871.11f, 111.41f, 0.0f }, { 6443.66f, 1422.66f, -51.47f, 0.0f },
     { -4000.0f, 9240.18f, -300.0f, 0.0f },  { 604.96f, 1325.52f, 119.2f, 0.0f },    { -403.51f, 4535.63f, 195.88f, 0.0f },
 };
-sceVu0FVECTOR raceCourseCamPos[9] = {
+static sceVu0FVECTOR pgAdultCamPos[9] = {
     { 3606.64f, -4607.38f, 300.0f, 1.0f },  { 3453.77f, -56.94f, 304.87f, 0.0f },   { -2574.47f, -1280.2f, 222.34f, 0.0f },
     { 154.21f, 4826.39f, 285.47f, 0.0f },   { -3029.94f, 5634.53f, 266.07f, 0.0f }, { 6514.97f, 1895.91f, 93.25f, 0.0f },
     { -3594.58f, 8938.5f, -154.29f, 0.0f }, { 563.41f, 1814.56f, 214.63f, 0.0f },   { 50.98f, 4379.08f, 333.44f, 0.0f },
 };
-sceVu0FVECTOR raceServerCamView[5] = {
+static sceVu0FVECTOR pgKizokuCamView[5] = {
     { 0.0f, 0.0f, 0.0f, 0.0f },           { 3257.13f, -3907.46f, 113.0f, 1.0f }, { 2955.76f, -3326.79f, 191.28f, 1.0f },
     { 194.3f, -1530.06f, 141.72f, 1.0f }, { -45.75f, -1984.0f, 191.26f, 1.0f },
 };
-sceVu0FVECTOR raceServerCamPos[5] = {
+static sceVu0FVECTOR pgKizokuCamPos[5] = {
     { 0.0f, 0.0f, 0.0f, 0.0f },           { 3517.09f, -4296.35f, 289.57f, 1.0f }, { 2473.25f, -3444.17f, 249.63f, 1.0f },
     { 563.1f, -1840.98f, 273.27f, 1.0f }, { 318.84f, -2031.59f, 318.74f, 1.0f },
 };
 
 // The Grunty (pgbreed) and the race menu advance scenes 2 to 4.
-void ccGusoRace::OpeningDemo()
+void ccPgRace::pgAdultCamera()
 {
     do {
         switch (sceneStep) {
         case 0:
             changeCamera(3);
             if (course) {
-                cameraSetPos(raceCourseCamPos[course], camID);
-                cameraSetView(raceCourseCamView[course], camID);
+                cameraSetPos(pgAdultCamPos[course], camID);
+                cameraSetView(pgAdultCamView[course], camID);
             }
             else {
-                cameraSetPos(raceServerCamPos[server], camID);
-                cameraSetView(raceServerCamView[server], camID);
+                cameraSetPos(pgKizokuCamPos[server], camID);
+                cameraSetView(pgKizokuCamView[server], camID);
             }
             sceneStep++;
             fade->ContinueFade(fadeNo, 30, 0);
@@ -445,6 +289,7 @@ void ccGusoRace::OpeningDemo()
         case 5:
             if (cnt == 30) {
                 fade = ccMenu->menuFade;
+#pragma stale_hascall(0, 0, 0, 0, 0, 1, 1)
                 fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
             }
             if (cnt > 60) {
@@ -466,7 +311,7 @@ void ccGusoRace::OpeningDemo()
     ccBgmStop();
 }
 
-void ccGusoRace::CountDown()
+void ccPgRace::pgCountDown()
 {
     sceVu0FVECTOR pos;
     sceVu0FVECTOR rot;
@@ -502,7 +347,7 @@ void ccGusoRace::CountDown()
         }
     }
 
-    GetCameraFront(pos, rot, -800.0f, raceCountHeight[server]);
+    pgDispCamFront(pos, rot, -800.0f, cdz[server]);
     ccLayer::active = modelLayer;
     countAnm->AnimateForward();
     countAnm->SetMatrix_PosRotZYX(pos, rot);
@@ -510,7 +355,7 @@ void ccGusoRace::CountDown()
     worldman->SetActiveLayer(0);
 }
 
-void ccGusoRace::Main()
+void ccPgRace::pgMain()
 {
     sceVu0FVECTOR pos;
     sceVu0FVECTOR rot;
@@ -518,16 +363,16 @@ void ccGusoRace::Main()
     ccDummyPosChunk* dmy;
     int i;
 
-    StartRace();
+    pgInit();
     do {
         ccBreathThread(1);
         switch (step) {
         case 0:
-            CountDown();
+            pgCountDown();
             break;
         case 1:
             if (countNum++ < 30) {
-                GetCameraFront(pos, rot, -800.0f, raceCountHeight[server]);
+                pgDispCamFront(pos, rot, -800.0f, cdz[server]);
                 ccLayer::active = modelLayer;
                 countAnm->AnimateForward();
                 countAnm->SetMatrix_PosRotZYX(pos, rot);
@@ -540,17 +385,17 @@ void ccGusoRace::Main()
             break;
         case 2:
             if (flagNum == 3) {
-                Goal();
+                pgGoal();
             }
             else {
-                TimeOver();
+                timeOver();
             }
             break;
         case 3:
             break;
         }
-        DrawTime();
-        Retry();
+        timeDisp();
+        checkRetry();
     } while (!overFlag);
 
     fade = ccMenu->menuFade;
@@ -565,7 +410,7 @@ void ccGusoRace::Main()
     SetPanelStatus(1, ccMenu);
     SetMapStatus(1, ccMenu);
     ccSnd->pgBgmFlag = 0;
-    ccSqPlayFade(1, 0x100, 30);
+    ccSqPlayFadeIn(1, 0x100, 30);
 
     for (i = 0; i < 3; i++) {
         flag[i]->fadeFlag = 2;
@@ -575,10 +420,10 @@ void ccGusoRace::Main()
         flag[i]->actNum = 1;
     }
 
-    SetPlayerPos(raceEndPos[server]);
+    SetPlayerPos(playerEndPos[server]);
     dmy = (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant6", 0);
     sceVu0CopyVector(dirc, plw.pw->dirc);
-    dirc[2] = ccGetDirc(raceEndPos[server], dmy->pos);
+    dirc[2] = ccGetDirc(playerEndPos[server], dmy->pos);
     SetPlayerDirc(dirc);
     ccBreathThread(1);
     cameraSoftReset();
@@ -591,7 +436,7 @@ void ccGusoRace::Main()
 }
 
 // All three flags passed.
-void ccGusoRace::Goal()
+void ccPgRace::pgGoal()
 {
     sceVu0FVECTOR pos;
     sceVu0FVECTOR rot;
@@ -611,14 +456,14 @@ void ccGusoRace::Goal()
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNo));
 
-        ccSetPuccigusoPos(raceGoalPos[server], raceGoalDirc[server]);
-        SetPlayerPos(raceGoalPos[server]);
-        SetPlayerDirc(raceGoalDirc[server]);
+        ccPuccigusoSetPos(playerGoalPos[server], playerGoalDir[server]);
+        SetPlayerPos(playerGoalPos[server]);
+        SetPlayerDirc(playerGoalDir[server]);
         changeCamera(3);
-        cameraSetPos(raceGoalCamPos[server], camID);
-        cameraSetView(raceGoalCamView[server], camID);
+        cameraSetPos(camPosGoalDef[server], camID);
+        cameraSetView(camViewGoalDef[server], camID);
         stopRate = 1.0f;
-        SetResult();
+        checkRanking();
         ccBgmStop();
         SetMapStatus(3, ccMenu);
 
@@ -644,7 +489,7 @@ void ccGusoRace::Goal()
         }
         break;
     case 2:
-        GetCameraFront(pos, rot, -500.0f, raceResultHeight[server]);
+        pgDispCamFront(pos, rot, -500.0f, goalz[server]);
         ccLayer::active = modelLayer;
         cupAnm->AnimateForward();
         cupAnm->SetMatrix_PosRotZYX(pos, rot);
@@ -664,7 +509,7 @@ void ccGusoRace::Goal()
         }
         break;
     case 3:
-        GetCameraFront(pos, rot, -500.0f, raceResultHeight[server]);
+        pgDispCamFront(pos, rot, -500.0f, goalz[server]);
         ccLayer::active = modelLayer;
         outAnm->AnimateForward();
         outAnm->SetMatrix_PosRotZYX(pos, rot);
@@ -677,7 +522,7 @@ void ccGusoRace::Goal()
         }
         break;
     case 4:
-        GetCameraFront(pos, rot, -500.0f, raceResultHeight[server]);
+        pgDispCamFront(pos, rot, -500.0f, goalz[server]);
         ccLayer::active = modelLayer;
         outAnm->AnimateForward();
         outAnm->SetMatrix_PosRotZYX(pos, rot);
@@ -700,22 +545,22 @@ void ccGusoRace::Goal()
 
 // Places the race time and loads the result models: cup and placing for the
 // top three, else ANM_xp_out_a.
-void ccGusoRace::SetResult()
+void ccPgRace::checkRanking()
 {
-    rank = saveData->SetGusoRaceRecord(server, time, course + 145);
+    rank = saveData->SetPgRaceResult(server, time, course + 145);
     if (rank) {
         if (rank < 4) {
             cupCcs = ccStream::GetCCSAdrs("xp_cup");
             if (!cupAnm) {
                 cupAnm = new ccAnm;
             }
-            cupAnm->SetAnm((ccAnmChunk*)cupCcs->GetChunkAdrsF(raceCupAnmName[rank], 0), 0);
+            cupAnm->SetAnm((ccAnmChunk*)cupCcs->GetChunkAdrsF(cupAnmTbl[rank], 0), 0);
             cupAnm->SetFogSw(0);
             rankCcs = ccStream::GetCCSAdrs("xp_cup");
             if (!rankAnm) {
                 rankAnm = new ccAnm;
             }
-            rankAnm->SetAnm((ccAnmChunk*)rankCcs->GetChunkAdrsF(raceRankAnmName[rank], 0), 0);
+            rankAnm->SetAnm((ccAnmChunk*)rankCcs->GetChunkAdrsF(txtAnmTbl[rank], 0), 0);
             rankAnm->SetFogSw(0);
         }
         else {
@@ -736,7 +581,7 @@ void ccGusoRace::SetResult()
 }
 
 // The race stopped before every flag was passed.
-void ccGusoRace::TimeOver()
+void ccPgRace::timeOver()
 {
     sceVu0FVECTOR pos;
     sceVu0FVECTOR rot;
@@ -751,15 +596,15 @@ void ccGusoRace::TimeOver()
         break;
     case 1:
         fade = ccMenu->menuFade;
-        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        fadeNo = fade->EntryFade(30, 0, 0x80000000);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNo));
 
-        ccSetPuccigusoPos(raceGoalPos[server], raceGoalDirc[server]);
+        ccPuccigusoSetPos(playerGoalPos[server], playerGoalDir[server]);
         changeCamera(3);
-        cameraSetPos(raceGoalCamPos[server], camID);
-        cameraSetView(raceGoalCamView[server], camID);
+        cameraSetPos(camPosGoalDef[server], camID);
+        cameraSetView(camViewGoalDef[server], camID);
         stopRate = 1.0f;
         SetMapStatus(3, ccMenu);
         ccBgmStop();
@@ -784,7 +629,7 @@ void ccGusoRace::TimeOver()
         }
         break;
     case 2:
-        GetCameraFront(pos, rot, -500.0f, raceResultHeight[server]);
+        pgDispCamFront(pos, rot, -500.0f, goalz[server]);
         ccLayer::active = modelLayer;
         overAnm->AnimateForward();
         overAnm->SetMatrix_PosRotZYX(pos, rot);
@@ -801,7 +646,7 @@ void ccGusoRace::TimeOver()
     }
 }
 
-class ccGusoRaceDigitPos {
+class ccPgRaceDigitPos {
 public:
     /* 0x0 */ int x;
     /* 0x4 */ int y;
@@ -809,20 +654,20 @@ public:
 
 // Screen position of each race time sprite: two digits, a colon, two digits,
 // a colon, two digits.
-ccGusoRaceDigitPos timeDigitPos[8] = {
+static ccPgRaceDigitPos timeDispPos[8] = {
     { 0x00, 0 }, { 0x10, 0 }, { 0x20, 0 }, { 0x30, 0 }, { 0x40, 0 }, { 0x50, 0 }, { 0x60, 0 }, { 0x70, 0 },
 };
 
 // Counts the race time and draws it, with each passed flag's icon and split.
-void ccGusoRace::DrawTime()
+void ccPgRace::timeDisp()
 {
     int num[8];
     int i;
     int j;
-    ccGusoRaceTime t;
+    T_SCORE t;
 
     if (startFlag) {
-        dispTime = ConvTime(time);
+        dispTime = timeCalc(time);
         if (flagNum < 3 && flagOrder[flagNum] != -1) {
             splitTime[flagNum] = time;
             flagNum++;
@@ -852,7 +697,7 @@ void ccGusoRace::DrawTime()
     timeMask->SetDrawSize(16.0f, 32.0f);
     timeMask->SetTexelSize(32, 64);
     for (i = 0; i < 8; i++) {
-        timeMask->SetDrawPos(timeDigitPos[i].x, timeDigitPos[i].y + 20);
+        timeMask->SetDrawPos(timeDispPos[i].x, timeDispPos[i].y + 20);
         timeMask->MakePacket(num[i], 1);
     }
     timeMask->SendPacketS();
@@ -866,7 +711,7 @@ void ccGusoRace::DrawTime()
             flagMask[flagOrder[i]]->MakePacket(0, 1);
             flagMask[flagOrder[i]]->SendPacketS();
 
-            t = ConvTime(splitTime[i]);
+            t = timeCalc(splitTime[i]);
             num[0] = t.min / 10;
             // Retail drops the "* 10" here.
             num[1] = (t.min - num[0]) % 10;
@@ -886,9 +731,9 @@ void ccGusoRace::DrawTime()
     }
 }
 
-ccGusoRaceTime ccGusoRace::ConvTime(short t)
+T_SCORE ccPgRace::timeCalc(short t)
 {
-    ccGusoRaceTime tm;
+    T_SCORE tm;
 
     tm.hour = t / 108000;
     t -= tm.hour * 108000;
@@ -900,7 +745,7 @@ ccGusoRaceTime ccGusoRace::ConvTime(short t)
     return tm;
 }
 
-void ccGusoRace::Retry()
+void ccPgRace::checkRetry()
 {
     sceVu0FVECTOR rot;
 
@@ -927,85 +772,83 @@ void ccGusoRace::Retry()
         sceneStep = 0;
         countAnm->SetAnm((ccAnmChunk*)countCcs->GetChunkAdrsF("ANM_xp_count_a", 0), 0);
         chnutAnm->SetAnm((ccAnmChunk*)chnutCcs->GetChunkAdrsF("ANM_xpchnut0", 0), 0);
-        if (ccCheckPucciguso()) {
+        if (CheckRidePucciguso()) {
             ZERO_VECTOR(rot);
-            rot[2] = DEG2RAD(raceStartDirc[server]);
-            ccSetPuccigusoPos(raceStartPos[server], rot);
+            rot[2] = DEG2RAD(playerDeg[server]);
+            ccPuccigusoSetPos(playerStartPos[server], rot);
         }
-        StartRace();
+        pgInit();
     }
 }
 
-static ccTscb* gusoRaceThread;
-ccGusoRace* gusoRace;
+ccTscb* pgRacePtr;
+ccPgRace* pgRace;
 
-void ccThGusoRace(ccTscb* tsm)
+void ccPgRaceTh(void* p)
 {
+    ccTscb* tsm = (ccTscb*)p;
+
     tsm->name = "PG_RACE";
     tsm->param[2] = 0;
 
-    gusoRace = new ccGusoRace;
-    gusoRace->course = tsm->param[0];
-    gusoRace->Main();
+    pgRace = new ccPgRace;
+    pgRace->course = tsm->param[0];
+    pgRace->pgMain();
     do {
         tsm->Breath(1);
-    } while (ccCheckPucciguso());
+    } while (CheckRidePucciguso());
 
     ccMenu->forbid = 0;
-    delete gusoRace;
-    gusoRaceThread = 0;
-    gusoRace = 0;
+    delete pgRace;
+    pgRacePtr = 0;
+    pgRace = 0;
     ccDeleteThread(tsm);
 }
 
-void ccPassGusoRaceFlag(int no)
+void ccPgRaceGetFlag(int no)
 {
-    if (gusoRace) {
-        gusoRace->flagOrder[gusoRace->flagNum] = no;
+    if (pgRace) {
+        pgRace->flagOrder[pgRace->flagNum] = no;
     }
 }
 
-unsigned char ccCheckGusoRaceEnd()
+unsigned char ccPgRaceEndCheck()
 {
-    if (gusoRace) {
-        return gusoRace->endFlag;
+    if (pgRace) {
+        return pgRace->endFlag;
     }
     return 0;
 }
 
-unsigned char ccCheckGusoRace()
+unsigned char ccPgRaceStartCheck()
 {
     if (game->area) {
         return 0;
     }
-    if (gusoRace) {
-        return 1;
-    }
-    return 0;
+    return !(pgRace == 0);
 }
 
-void ccInitGusoRace()
+void ccPgRaceInit()
 {
     int i;
 
-    gusoRaceThread = 0;
-    gusoRace = 0;
+    pgRacePtr = 0;
+    pgRace = 0;
     for (i = 0; i < 3; i++) {
-        raceFlag[i] = 0;
+        pgflag[i] = 0;
     }
 }
 
-void ccStartGusoRace(int course)
+void ccPgRaceStart(int course)
 {
-    if (game->area == 0 && gusoRaceThread == 0) {
-        gusoRaceThread = ccStartThread(ccThGusoRace, 0x3F, 0x1000);
-        gusoRaceThread->param[0] = course;
+    if (game->area == 0 && pgRacePtr == 0) {
+        (pgRacePtr = ccStartThread(ccPgRaceTh, 0x3F, 0x1000))->param[0] = course;
     }
 }
 
 // A position dist ahead of the camera, level with it, at height z (0 keeps the
 // camera's), and a rotation facing back at the camera.
-static void GetCameraFront(float* pos, float* rot, float dist, float z)
+static void pgDispCamFront(float* pos, float* rot, float dist, float z)
 {
     sceVu0FVECTOR v;
     sceVu0FMATRIX m;
@@ -1042,25 +885,26 @@ static void GetCameraFront(float* pos, float* rot, float dist, float z)
     rot[3] = 1.0f;
 }
 
-ccGusoRaceRecord gusoRaceRecord[4][3] = {
-    { { "Balmung", 0x258, 0x92 }, { "Gardenia", 0x272, 0x92 }, { "Cima", 0x286, 0x93 } },
-    { { "Balmung", 0x22F, 0x94 }, { "Moonstone", 0x241, 0x95 }, { "Edajima", 0x259, 0x91 } },
-    { { "Balmung", 0x1F4, 0x91 }, { "Nuke Usagimaru", 0x216, 0x96 }, { "Hayate", 0x21D, 0x97 } },
-    { { "Balmung", 0xF8, 0x98 }, { "Crim", 0x102, 0x98 }, { "Culhwch", 0x10E, 0x99 } },
+// Balmung, Gardenia, Cima, Moonstone, Edajima, Nuke Usagimaru, Hayate, Crim, Culhwch, in Shift JIS.
+pgRaceResultTbl pgRaceResultDefault[4][3] = {
+    { { "\x83\x6F\x83\x8B\x83\x80\x83\x93\x83\x4E", 0x267, 0x92 }, { "\x83\x4B\x83\x8B\x83\x66\x83\x6A\x83\x41", 0x28A, 0x92 }, { "\x83\x56\x81\x5B\x83\x7D", 0x29E, 0x93 } },
+    { { "\x83\x6F\x83\x8B\x83\x80\x83\x93\x83\x4E", 0x23F, 0x94 }, { "\x8C\x8E\x92\xB7\x90\xCE", 0x256, 0x95 }, { "\x83\x47\x83\x5F\x83\x57\x83\x7D", 0x265, 0x91 } },
+    { { "\x83\x6F\x83\x8B\x83\x80\x83\x93\x83\x4E", 0x1F4, 0x91 }, { "\x83\x6A\x83\x85\x81\x5B\x83\x4E\x93\x65\x8A\xDB", 0x216, 0x96 }, { "\x83\x6E\x83\x84\x83\x65", 0x21D, 0x97 } },
+    { { "\x83\x6F\x83\x8B\x83\x80\x83\x93\x83\x4E", 0xFF, 0x98 }, { "\x83\x4E\x83\x8A\x83\x80", 0x116, 0x98 }, { "\x83\x4E\x83\x8B\x83\x74\x83\x74", 0x13E, 0x99 } },
 };
-ccGusoRaceRival gusoRaceRival[4][3] = {
+pgRaceStatusTbl pgRaceStatus[4][3] = {
     { { 0x92, { 3, 1, 1 } }, { 0x93, { 1, 3, 3 } }, { 0x91, { 2, 2, 2 } } },
     { { 0x94, { 3, 0, 0 } }, { 0x95, { 1, 3, 3 } }, { 0x91, { 2, 1, 2 } } },
     { { 0x96, { 1, 3, 3 } }, { 0x97, { 3, 0, 0 } }, { 0x91, { 2, 2, 1 } } },
-    { { 0x98, { 3, 2, 0 } }, { 0x99, { 1, 3, 3 } }, { 0x91, { 2, 1, 3 } } },
+    { { 0x98, { 3, 3, 0 } }, { 0x99, { 1, 2, 3 } }, { 0x91, { 2, 1, 3 } } },
 };
 
-ccGusoRaceRecord* ccGetGusoRaceRecord(int course)
+pgRaceResultTbl* ccGetPgRaceResultTbl(int course)
 {
-    return gusoRaceRecord[course - 1];
+    return pgRaceResultDefault[course - 1];
 }
 
-ccGusoRaceRival* ccGetGusoRaceRival(int course)
+pgRaceStatusTbl* ccGetPgRaceStatusTbl(int course)
 {
-    return gusoRaceRival[course - 1];
+    return pgRaceStatus[course - 1];
 }

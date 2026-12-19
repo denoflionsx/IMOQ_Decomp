@@ -29,7 +29,7 @@ enum {
     PCM_CLOSE = 4,
 };
 
-void ccPcmSound::Open(int voice)
+void ccPcmSound::Open()
 {
     SemaParam semaParam;
     pcmSetData = 0;
@@ -41,7 +41,6 @@ void ccPcmSound::Open(int voice)
     pcmBuffCntNext = -1;
     pcmErr0 = 0;
     pcmBuff = (char*)ccMemalign(0x80, 0x40000);
-    this->voice = voice;
 
     semaParam.initCount = 0;
     semaParam.maxCount = 0;

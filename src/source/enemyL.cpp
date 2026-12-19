@@ -705,6 +705,8 @@ void ccEnemyL::moveEL()
 
 void ccEnemyL::moveEL2()
 {
+#pragma stale_hascall(0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+
     switch (actNum) {
     case 0:
         if (targetFlag) {
@@ -730,6 +732,7 @@ void ccEnemyL::moveEL2()
         actEscape(1, 0.3f);
         break;
     case 4:
+
 
         actFollow(baseDirc, 0.01f, 0.5f * maxSpd, 0.06f, 0.0f);
         break;
@@ -936,7 +939,7 @@ inline void SetModelBlendType(ccModel* model, int type)
 
 inline bool IsBlinkOn(unsigned short cnt, unsigned short blink)
 {
-    return cnt % blink < (int)((unsigned int)blink >> 1);
+    return cnt % blink < blink / 2;
 }
 
 void ccEnemyL::animColor()

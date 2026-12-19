@@ -1750,7 +1750,7 @@ char* walkingTalkMessages[SpcChatRowCount][SpcChatVariantCount] = {
 
 // Tolerance and stock lines for the personal unit
 
-char* physicalToleranceMessages[SpcChatRowCount] = {
+char* physicGuardMessages[SpcChatRowCount] = {
     0,
     "I see. Physical attacks won't work",
     "Physical tolerance, this is gonna be tough.",
@@ -1773,7 +1773,7 @@ char* physicalToleranceMessages[SpcChatRowCount] = {
     0,
 };
 
-char* magicalToleranceMessages[SpcChatRowCount] = {
+char* magicGuardMessages[SpcChatRowCount] = {
     0,
     "I see. Magic attacks won't work.",
     "Magical tolerance, this is gonna be tough.",
@@ -1819,7 +1819,7 @@ char* useItemMessages[SpcChatRowCount] = {
     0,
 };
 
-char* lastItemMessages[SpcChatRowCount] = {
+char* useLastItemMessages[SpcChatRowCount] = {
     0,
     "That's the last #a.",
     "This is the last #a...",
@@ -1842,7 +1842,7 @@ char* lastItemMessages[SpcChatRowCount] = {
     0,
 };
 
-char* noMoreBuffMessages[SpcChatRowCount] = {
+char* outOfBuffMessages[SpcChatRowCount] = {
     0,
     "That was the only strengthening skill I had.",
     "Sorry, I don't have the other ones.",
@@ -1865,7 +1865,7 @@ char* noMoreBuffMessages[SpcChatRowCount] = {
     0,
 };
 
-char* noMoreDebuffMessages[SpcChatRowCount] = {
+char* outOfDebuffMessages[SpcChatRowCount] = {
     0,
     "That was the only weakening skill I had.",
     "Sorry, I don't have the other ones.",
@@ -1890,7 +1890,7 @@ char* noMoreDebuffMessages[SpcChatRowCount] = {
 
 // The Peco Grunty guide's lines, one per breed
 
-char* pgSearchMessages[9] = {
+char* pgAutoTravelingStartMessages[9] = {
     "Mon ami! I smell #a this way!",
     "I think the dungeon is this way, clang!",
     "There are magic portals this way, ribbit!",
@@ -1902,7 +1902,7 @@ char* pgSearchMessages[9] = {
     "I sense magic portals this way.",
 };
 
-char* pgNothingLeftMessages[9] = {
+char* pgAutoTravelingNotFoundMessages[9] = {
     "I don't smell anything more, mon ami!",
     "There are no dungeon here, clang!",
     "No more magic portals, ribbit.",
@@ -1914,7 +1914,7 @@ char* pgNothingLeftMessages[9] = {
     "Don't feel any magic portals any more.",
 };
 
-char* pgAskDestinationMessages[9] = {
+char* pgAutoTravelingExitMessages[9] = {
     "Tell me where you want to go, mon ami!",
     "Master, where do you want to go, clang!",
     "Master, tell me where you want to go, ribbit.",
@@ -1926,7 +1926,7 @@ char* pgAskDestinationMessages[9] = {
     "Heh heh heh... tell me where to go.",
 };
 
-char* pgArrivedMessages[9] = {
+char* pgAutoTravelingArrivalMessages[9] = {
     "I can smell #a close by, mon ami!",
     "We seem to be close to the dungeon, clang!",
     "Master, we're at a Magic Portal, ribbit.",

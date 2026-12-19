@@ -1543,12 +1543,6 @@ char* field_c_etcObj[3] = {
     "CMP_sfc4roc3_00",
 };
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
-
 // Field cell to minimap pixel, across both map halves
 static inline int MiniMapPos(int m, int* pos)
 {
@@ -1952,7 +1946,7 @@ void WORLD::DrawMiniMap()
         minimap->transp = worldman->GetMapAlpha();
         minimap2->transp = worldman->GetMapAlpha();
         kanji->transp = worldman->GetMapAlpha();
-        kanji->SetPos(10.0f, 6.0f);
+        kanji->SetPos(4.0f, 4.0f);
         kanji->SetColor(7);
         if (worldman->fieldMapMode == 1) {
             kanji->Disp(mapmsg[0], -1, 1.0f, 1.0f);

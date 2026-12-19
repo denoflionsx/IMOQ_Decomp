@@ -453,6 +453,7 @@ static inline void StepSpring(ccGimEtc* e)
 
 unsigned char ccGimEtc::ctrlFountain()
 {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1)
     int i;
     sceVu0FVECTOR effPos;
     sceVu0FVECTOR expPos;
@@ -560,6 +561,7 @@ unsigned char ccGimEtc::ctrlFountain()
             }
         }
 
+#pragma stale_hascall(0, 0, 1)
         ccSetDist(&pos[2], 150.0f, 0.1f);
         ccSetDirc(&dirc[2], plDirc, 0x80);
 
@@ -682,6 +684,7 @@ unsigned char ccGimEtc::ctrlFountain()
 
             break;
         case 90:
+#pragma stale_hascall(0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
             scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
 
             actNum++;
@@ -739,6 +742,7 @@ unsigned char ccGimEtc::ctrlFountain()
     sceVu0CopyVector(vpos, pos);
 
     if (actNum < 3 || actNum > 10) {
+#pragma stale_hascall(0, 1, 0, 1)
         ccSetDist(&windowOfs, 0.0f, 0.01f);
     }
     else {

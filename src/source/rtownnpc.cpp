@@ -435,7 +435,7 @@ static const char tvpcMarkerTbl7[6][4] = { { 9, 8, 9, 8 }, { 30, 34, 30, 34 }, {
 static const char tvpcMarkerTbl8[6][4] = { { 85, 87, 85, 87 }, { 60, 3, 60, 3 }, { 36, 38, 36, 38 }, { 82, 84, 82, 84 }, { 57, 60, 57, 60 }, { 0, 0, 0, 0 } };
 static const char tvpcMarkerTbl9[6][4] = { { 25, 26, 25, 26 }, { 35, 28, 35, 28 }, { 104, 107, 104, 107 }, { 39, 26, 39, 26 }, { 2, 9, 2, 9 }, { 2, 2, 2, 2 } };
 
-static char* tvpcMarkPosTbl[9] = {
+static char* signMarkPosTbl2[9] = {
     (char*)tvpcMarkerTbl1, (char*)tvpcMarkerTbl2, (char*)tvpcMarkerTbl3, (char*)tvpcMarkerTbl4, (char*)tvpcMarkerTbl5,
     (char*)tvpcMarkerTbl6, (char*)tvpcMarkerTbl7, (char*)tvpcMarkerTbl8, (char*)tvpcMarkerTbl9,
 };
@@ -505,13 +505,13 @@ static inline unsigned int TvpcNo(int id)
 
 // Places one of NPCs 159 to 167 by its event status: at a town landmark, or
 // from status 5 on at a dummy of the town stream, whose rotation dummies 0 to 2 also set.
-ccChar* ccSetEventRtownPC(int npcId)
+ccChar* ccSetRtownSIGN(int npcId)
 {
     ccEntryParam ep;
     char markPos2[4];
     char* posptr;
-    int status;
     int i;
+    int status;
     ccChar* ret;
     char* name;
     ccDummyPosRotChunk* dmy;
@@ -526,7 +526,7 @@ ccChar* ccSetEventRtownPC(int npcId)
     ep.entRoot = -1;
     ep.param[0] = -1;
 
-    posptr = tvpcMarkPosTbl[TvpcNo(npcId)];
+    posptr = signMarkPosTbl2[TvpcNo(npcId)];
     status = saveData->eventStatus[npcId - 117];
     ep.param[1] = 1;
     ep.param[2] = status;
@@ -595,7 +595,6 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
 {
     int i;
     char weaponName[64];
-    char weaponFile[64];
     ccEntryParam* lep;
     char* posptr;
     unsigned short deg;
@@ -616,12 +615,12 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 35.0f;
     bodyHit.height = 120.0f;
-    bodyHit.type = 8;
+    bodyHit.type = 2;
     bodyHit.mask2 = 0x40000001;
 
     ccsc = ent->ccsc;
 
-    for (i = 0; i < 50; i++) {
+    for (i = 0; i < 48; i++) {
         if (strcmp(ccsc->ccsName, rtpcCcsName[i]) == 0) {
             ccsType = i;
             break;
@@ -695,21 +694,13 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         }
     }
     else if (ccsType < 41) {
-        // Weapons 180 on come from rtpcWeaponNameEx.
-        if (lep->id < 180) {
-            strcpy(weaponFile, TvpcWeapon(lep->id));
-        }
-        else {
-            strcpy(weaponFile, RtpcWeaponEx(lep->id));
-        }
-
         switch (ccsType) {
         case 35:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-            ccsWeapon = ccStream::GetCCSAdrs(weaponFile);
+            ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
             strcpy(weaponName, "MDL_");
-            strcat(weaponName, weaponFile);
+            strcat(weaponName, TvpcWeapon(lep->id));
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
             break;
@@ -717,16 +708,16 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         case 40:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-            ccsWeapon = ccStream::GetCCSAdrs(weaponFile);
+            ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
 
             strcpy(weaponName, "MDL_");
-            strcat(weaponName, weaponFile);
+            strcat(weaponName, TvpcWeapon(lep->id));
             strcat(weaponName, "l");
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
 
             strcpy(weaponName, "MDL_");
-            strcat(weaponName, weaponFile);
+            strcat(weaponName, TvpcWeapon(lep->id));
             strcat(weaponName, "r");
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandR->SetModel(weaponR);
@@ -734,22 +725,13 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         default:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-            ccsWeapon = ccStream::GetCCSAdrs(weaponFile);
+            ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
             strcpy(weaponName, "MDL_");
-            strcat(weaponName, weaponFile);
+            strcat(weaponName, TvpcWeapon(lep->id));
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandR->SetModel(weaponR);
             break;
         }
-    }
-    else if (ccsType == 48 || ccsType == 49) {
-        objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
-        objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-        ccsWeapon = ccStream::GetCCSAdrs(RtpcWeapon(lep->id));
-        strcpy(weaponName, "MDL_");
-        strcat(weaponName, RtpcWeapon(lep->id));
-        weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
-        objHandR->SetModel(weaponR);
     }
     else {
         weaponR = 0;
@@ -833,7 +815,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     }
     else {
         if (EventStatus(saveData, lep->id - 117) < 5) {
-            posptr = tvpcMarkPosTbl[TvpcNo(lep->id)];
+            posptr = signMarkPosTbl2[TvpcNo(lep->id)];
             posptr += eventStatus * 4;
             for (j = 0; j < 4; j++, posptr++) {
                 markPos[j] = *posptr;
@@ -1012,7 +994,7 @@ unsigned char ccRtownPC::main()
     if (!thinkMode) {
         // NPCs placed by their event status keep to their own mode.
         if (eventNpcFlag) {
-            if (storyMode()) {
+            if (signMode()) {
                 return 0;
             }
         }
@@ -1334,7 +1316,7 @@ int ccRtownPC::normalMode()
 
 // The mode of NPCs placed by their event status. They pulse faintly, keep
 // their hit off, and leave through a box effect when their event ends (evActNum 5).
-int ccRtownPC::storyMode()
+int ccRtownPC::signMode()
 {
     float farDist = 4400.0f;
     float ds;

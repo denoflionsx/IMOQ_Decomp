@@ -33,7 +33,7 @@ public:
     }
     virtual void Main();
     virtual int Attack(ccChar* tp, int);
-    virtual void Influence();
+    virtual int Influence();
     virtual void CheckNote(ccAnmNote* note);
     virtual int UseSkill(int sid, ccChar* tp);
 }; /* size 0x250 */

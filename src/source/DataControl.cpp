@@ -93,8 +93,6 @@ void Data_Control::Main()
 int Data_Control::Slot_Select()
 {
     char colortitle[2][34] = { "" };
-
-    char colortitleMEMORY[2][34] = { "" };
     int n;
     int StrPos;
     int pn;
@@ -108,31 +106,23 @@ int Data_Control::Slot_Select()
 
     if (m_CurNo == 0) {
         strcpy(colortitle[0], "#G");
-        strcpy(colortitleMEMORY[0], "#G");
     }
     if (m_CurNo == 1) {
         strcpy(colortitle[1], "#G");
-        strcpy(colortitleMEMORY[1], "#G");
     }
-
-    strcat(colortitleMEMORY[0], STR_MEMORYCARD);
-    strcat(colortitleMEMORY[1], STR_MEMORYCARD);
 
     strcat(colortitle[0], STR_SLOT1);
     strcat(colortitle[1], STR_SLOT2);
 
     for (n = 0; n < 2; n++) {
-        StrPos = Slot_Y + n * (m_hi * 3);
-
-        m_MEMORYCARD[n].SetDrawPos(Slot_X - 7, StrPos - m_hi);
-        m_MEMORYCARD[n].Disp(colortitleMEMORY[n], -1, 1.0f, 1.0f);
+        StrPos = Slot_Y + n * m_hi;
 
         m_KanjiSlot[n].SetDrawPos(Slot_X, StrPos);
         m_KanjiSlot[n].Disp(colortitle[n], -1, 1.0f, 1.0f);
     }
 
     m_CurXY.X = Slot_X - 12;
-    m_CurXY.Y = Slot_Y + m_CurNo * (m_hi * 3) + 3;
+    m_CurXY.Y = Slot_Y + m_CurNo * m_hi + 3;
 
     TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
 
@@ -194,7 +184,7 @@ int Data_Control::SlotStateData()
     if (pn & 0x3000) {
         m_Mask |= 2;
 
-        if (m_tempPN && (pn & 0xFFF) == 0x17) {
+        if (m_tempPN && (pn & 0xFFF) == 0x14) {
             ccSeOn(0x4A);
             m_tempPN = 0;
         }
@@ -267,7 +257,7 @@ int Data_Control::Data_Select()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADok) {
-            if ((pn & 0xFFF) == 5 || (pn & 0xFFF) == 6) {
+            if ((pn & 0xFFF) == 5) {
                 m_SlotProc = 1;
             }
 
@@ -292,7 +282,7 @@ int Data_Control::Data_Select()
 
     InfoMessage(pn, 0);
 
-    if (pn == 1 || pn == 0x10) {
+    if (pn == 1 || pn == 0xF) {
         m_DataNO = m_CurNo;
         if (m_PrevFlg) {
             m_infoState = saveSys->GetInfoPrev(m_DataNO);
@@ -368,13 +358,13 @@ void Data_Control::LoadData()
     }
 
     if (pn & 0x3000) {
-        if (m_tempPN && (pn & 0xFFF) == 0x17) {
+        if (m_tempPN && (pn & 0xFFF) == 0x14) {
             ccSeOn(0x4A);
             m_tempPN = 0;
         }
 
         if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
-            if ((pn & 0xFFF) == 0x17) {
+            if ((pn & 0xFFF) == 0x14) {
                 m_LoadFlg = 1;
             }
             m_tempPN = 1;
@@ -506,14 +496,10 @@ void Data_Control::InfoMessage(int pn, bool FLG)
     char* str = saveSys->GetMessage(pn);
 
     switch (pn & 0xFFF) {
+    case 0x12:
     case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x16:
-    case 0x20:
-    case 0x21:
-    case 0x24:
-    case 0x25:
+    case 0x1C:
+    case 0x1F:
     case 0x10000:
         m_Mask |= 8;
         m_Mask |= 4;
@@ -593,27 +579,25 @@ void Data_Control::WriteDataList()
     int n;
 
     if ((pn & 0xFFF) != 5) {
-        if ((pn & 0xFFF) != 6) {
-            char StrNo[10] = "", StrDataList[12][20] = { "" };
+        char StrNo[10] = "", StrDataList[12][20] = { "" };
 
-            for (n = 0; n < 12; n++) {
-                dec2sjis(n + 1, StrNo, 2, 2);
-                if (n == m_CurNo) {
-                    sprintf(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
-                }
-                else {
-                    sprintf(StrDataList[n], "%s%s", STR_DATA, StrNo);
-                }
-
-                m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
-                m_KanjiData[n].Disp(StrDataList[n], -1, 1.0f, 1.0f);
+        for (n = 0; n < 12; n++) {
+            dec2sjis(n + 1, StrNo, 2, 2);
+            if (n == m_CurNo) {
+                sprintf(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
+            }
+            else {
+                sprintf(StrDataList[n], "%s%s", STR_DATA, StrNo);
             }
 
-            m_CurXY.X = Data_X - 14;
-            m_CurXY.Y = Data_Y + m_hi * m_CurNo + 3;
-
-            TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
+            m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
+            m_KanjiData[n].Disp(StrDataList[n], -1, 1.0f, 1.0f);
         }
+
+        m_CurXY.X = Data_X - 14;
+        m_CurXY.Y = Data_Y + m_hi * m_CurNo + 3;
+
+        TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
     }
 }
 
@@ -648,7 +632,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
             dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
             dec2sjis(no + 1, NO, 2, 2);
 
-            sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
+            sprintf(Str_Par, "%s%s\x81\x40\x81\x40%s%s%s", STR_DATA, NO, "\x82\x75\x82\x8F\x82\x8C\x81\x44", VOLNUM, STR_CLEAR);
 
             for (n = 0; n < 4; n++) {
                 m_KanjiPar[n].SetColor(6);
@@ -665,7 +649,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         else {
             dec2sjis(no + 1, NO, 2, 2);
 
-            sprintf(Str_Par, "%s%s", STR_DATA, NO);
+            sprintf(Str_Par, "%s%s\x81\x40\x81\x40\x81\x40", STR_DATA, NO);
 
             for (n = 0; n < 4; n++) {
                 m_KanjiPar[n].SetColor(7);
@@ -677,7 +661,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
         dec2sjis(no + 1, NO, 2, 2);
 
-        sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
+        sprintf(Str_Par, "%s%s\x81\x40\x81\x40%s%s%s", STR_DATA, NO, "\x82\x75\x82\x8F\x82\x8C\x81\x44", VOLNUM, STR_CLEAR);
 
         for (n = 0; n < 4; n++) {
             m_KanjiPar[n].SetColor(6);
@@ -696,7 +680,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         strcpy(Str_LV, STR_LV);
         strcat(Str_LV, LV);
 
-        sprintf(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
+        sprintf(Str_TIME, "%s\x81\x40%s\x81\x46%s\x81\x46%s", STR_ALLTIME, H, M, S);
 
         m_KanjiPar[3].SetDrawPos(Par_X, Par_Y);
         m_KanjiPar[3].Disp(Str_Par, -1, 1.0f, 1.0f);
@@ -734,7 +718,6 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
 Data_Control::Data_Control()
 {
     m_pri = 0;
-    m_MEMORYCARD = 0;
 }
 
 Data_Control::~Data_Control()
@@ -794,7 +777,7 @@ void Data_Control::Init()
     m_hi = 17;
 
     Slot_X = 75;
-    Slot_Y = m_hi * 7;
+    Slot_Y = m_hi * 6;
     Data_X = 75;
     Data_Y = m_hi * 6;
     Info_X = 165;
@@ -808,12 +791,7 @@ void Data_Control::Init()
     m_KanjiDia = new ccKanji[2];
     m_KanjiPar = new ccKanji[4];
 
-    m_MEMORYCARD = new ccKanji[2];
-
     for (n = 0; n < 2; n++) {
-        m_MEMORYCARD[n].SetDrawLayer(m_KanjiLayer);
-        m_MEMORYCARD[n].SetColor(7);
-
         m_KanjiSlot[n].SetDrawLayer(m_KanjiLayer);
         m_KanjiSlot[n].SetColor(7);
     }
@@ -851,9 +829,6 @@ void Data_Control::Delete()
     delete[] m_KanjiDia;
     delete[] m_KanjiSlot;
     delete[] m_KanjiData;
-    if (m_MEMORYCARD) {
-        delete[] m_MEMORYCARD;
-    }
 }
 
 inline unsigned int KeyIn(unsigned int m, unsigned int key)
@@ -1068,6 +1043,7 @@ void BootMem_Control::Init()
     m_SlotProc = 0;
 
     m_KanjiLayer = new ccLayer(0x82, 0);
+#pragma stale_hascall(0, 1, 0, 0, 0, 0, 1, 0)
     SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f, m_KanjiLayer);
 
     m_Cur = new ccMask(10, 0);

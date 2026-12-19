@@ -63,7 +63,7 @@ short daOAK;
 
 extern int pgR;
 
-static void Influence(ccChar* p);
+static int Influence(ccChar* p);
 
 static const char playerAnimTbl[26][21] = {
     "ANM_ctu1nut0", "ANM_ctu1nut1", "ANM_ctu1nut2", "ANM_ctu1nut3", "ANM_ctu1nut4", "ANM_ctu1run0", "ANM_ctu1wal0",  "ANM_ctu1dmg0", "ANM_ctu1dmg1",
@@ -311,7 +311,7 @@ ccPlayer::ccPlayer(int listNum)
         ccEntryCmnd(this);
     }
 
-    affectFunc = ::Influence;
+    affectFunc = (void (*)(ccChar*))::Influence;
 
     SetBootStatus(CheckBootStatus());
 
@@ -1312,7 +1312,7 @@ void ccPlayer::SetTargetDist()
     }
 }
 
-static void Influence(ccChar* p)
+static int Influence(ccChar* p)
 {
     ccPlayer* pw = (ccPlayer*)p;
     ccCondition* cd;
@@ -1348,7 +1348,7 @@ static void Influence(ccChar* p)
                 hp = 0;
             }
 
-            plw.pw->ai->RecordDamage(p0);
+            plw.pw->ai->receiveDamage(p0);
             if (hp > 0 && p->affectType != 1) {
                 break;
             }
@@ -1469,11 +1469,11 @@ static void Influence(ccChar* p)
     }
 
     if (pw->noDeathFlag) {
-        if (hp > p->HP) {
+        if (p->HP < hp) {
             p->HP = hp;
         }
 
-        if (sp > p->SP) {
+        if (p->SP < sp) {
             p->SP = sp;
         }
     }

@@ -407,7 +407,7 @@ static inline short Param1Of(ccChar* character)
     return character->affectParam[1];
 }
 
-void ccFellow::Influence()
+int ccFellow::Influence()
 {
     ccCondition* cd;
     signed short p0;
@@ -432,7 +432,7 @@ void ccFellow::Influence()
             hp = 0;
         }
 
-        ai->RecordDamage(p0);
+        ai->receiveDamage(p0);
         if (condition.dead) {
             break;
         }
@@ -589,15 +589,15 @@ void ccFellow::Influence()
         effAfterDrain(this, 0);
         effDrainCtrl(affectPerson, this, 0, 5, 3);
         effDrainCtrl(affectPerson, this, 1, 5, 3);
-        cd->poison = poisonTime[0];
-        cd->paralysis = paralysisTime[0];
+        cd->poison = 5400;
+        cd->paralysis = 450;
         conditionNum = 1;
-        cd->sleep = sleepTime[0];
-        cd->confusion = confusionTime[0];
-        cd->charm = charmTime[0];
-        cd->speed = speedTime[0];
+        cd->sleep = 450;
+        cd->confusion = 300;
+        cd->charm = 300;
+        cd->speed = 900;
         cd->speedValue = 0.5f;
-        cd->curse = curseTime[0];
+        cd->curse = 5400;
         if (hp > GetMaxHP() / 2) {
             hp = GetMaxHP() / 2;
         }
@@ -605,22 +605,18 @@ void ccFellow::Influence()
         if (sp > this->GetMaxSP() / 2) {
             sp = this->GetMaxSP() / 2;
         }
-
-        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
-            ai->AffectMessages(affectType, affectPerson, Param1Of(this));
-        }
         break;
     case 0:
-        ai->InterruptTalk();
+        ai->EndOfTalk();
         break;
     }
 
     if (noDeathFlag) {
-        if (hp > HP) {
+        if (HP < hp) {
             HP = hp;
         }
 
-        if (sp > SP) {
+        if (SP < sp) {
             SP = sp;
         }
     }

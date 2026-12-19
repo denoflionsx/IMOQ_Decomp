@@ -8,7 +8,7 @@ ccChar* ccEntryGimSymbol(ccEntry* entry);
 ccChar* ccEntryGimEtc(ccEntry* entry);
 ccChar* ccEntryGimFood(ccEntry* entry);
 ccChar* ccEntryGimIdol(ccEntry* entry);
-ccChar* ccEntryPgFlag(ccEntry* entry);
+ccChar* ccEntryGimPgflag(ccEntry* entry);
 
 ccGimmickTable gimmickTbl[46] = {
     { { { "Treasure", "ITEM_T_BOX", 16384, 0, 0, 0, 0, 60.0f, 40.0f, 0 } }, { 0, ccEntryGimBox, 1, 0, 0, 0, 0, "", { 12, "XGBBOX0.CCS" } } },
@@ -56,5 +56,5 @@ ccGimmickTable gimmickTbl[46] = {
     { { { "Treasure", "IDOL_SOIL", 1048576, 42, 0, 0, 0, 60.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSEBOD1.CCS" } } },
     { { { "Treasure", "IDOL_DARK", 1048576, 43, 0, 0, 0, 60.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSDBOD1.CCS" } } },
     { { { "Zeit Statue", "IDOL_TIME", 2097152, 44, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSTBOD1.CCS" } } },
-    { { { "\x8A\xF8\x82\xB6\x82\xE1\x83{\x83P", "PG_FLAG", 0, 45, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryPgFlag, 1, 0, 0, 0, 0, "", { 15, "XP_FLAG.CCS" } } },
+    { { { "\x8A\xF8\x82\xB6\x82\xE1\x83{\x83P", "PG_FLAG", 0, 45, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryGimPgflag, 1, 0, 0, 0, 0, "", { 15, "XP_FLAG.CCS" } } },
 };
