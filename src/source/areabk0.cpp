@@ -493,7 +493,7 @@ void EVENTAREAB8::HitEnable(int num)
 
 // While the world manager carries the field, the disc animation and
 // its position advance here as well.
-void EVENTAREAB8::UpdateDisc()
+void EVENTAREAB8::MoveDisc()
 {
     sceVu0FVECTOR pos;
     ccCoord* coord = nullptr;
@@ -696,7 +696,7 @@ void EVENTAREAB8::Draw()
     }
 
     if (worldman->GetTransMode() == 1) {
-        ((EVENTAREAB8*)worldman->eventmap)->UpdateDisc();
+        ((EVENTAREAB8*)worldman->eventmap)->MoveDisc();
     }
 }
 

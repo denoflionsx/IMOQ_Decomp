@@ -903,7 +903,7 @@ void ccBoss08_b::OnThinkSybly()
         HideCommandTarget(this);
         LockPlayer(1);
         if (_g_bossEffManager) {
-            _g_bossEffManager->OnCinemaModeSkill(157);
+            _g_bossEffManager->OnSkillCinemaMode(157);
         }
 
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
@@ -1545,7 +1545,7 @@ void ccBoss08_b::OnThinkMagic()
         HideCommandTarget(this);
         LockPlayer(1);
         if (_g_bossEffManager) {
-            _g_bossEffManager->OnCinemaModeSkill(244);
+            _g_bossEffManager->OnSkillCinemaMode(244);
         }
 
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();

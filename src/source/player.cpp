@@ -1315,7 +1315,7 @@ static void Influence(ccChar* p)
                 hp = 0;
             }
 
-            plw.pw->ai->RecordDamage(p0);
+            plw.pw->ai->receiveDamage(p0);
             if (hp > 0 && p->affectType != 1) {
                 break;
             }

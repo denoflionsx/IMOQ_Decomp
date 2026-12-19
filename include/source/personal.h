@@ -153,7 +153,7 @@ public:
     int CureOnlyCharmConfusionOtherSPC(int danger);
     int CureOnlyParalysisSleepOtherSPC(int danger);
     int CurePoisonSPC();
-    int CurePoisonCurseSPC(int danger);
+    int CurePoisonSanityCurseSPC(int danger);
     int ChatCommandDeBuffPlz();
     int ChatCommandBuffPlz();
     void ChatMessage(const char* message, const char* temp, const char* arg1, const char* arg2);
@@ -188,7 +188,7 @@ public:
     int UseSkill(int sid, ccChar* target);
     int UseItem(int iid, ccChar* target);
     void ChangeMode(int n, int f);
-    int CheckNeedHealing(ccChar* tp, float rate);
+    int CheckNeedHealingByRate(ccChar* tp, float rate);
     int CheckConditionMinus(ccChar* p, int n);
     int CheckFrontObstacle(float d);
     int CheckFrontObstacleF(float* goal);
@@ -255,12 +255,12 @@ public:
     void ChatMessageFellowIsHighLevel(const char* tname);
     void ChatMessageGratsLevelUp(ccChar* tp);
     void ChatMessageWalkingTalk();
-    void ChatMessagePhysicalTolerance();
-    void ChatMessageMagicalTolerance();
+    void ChatMessagePhysicGuard();
+    void ChatMessageMagicGuard();
     void ChatMessageUseItem(int iid);
-    void ChatMessageLastItem(int iid);
-    void ChatMessageNoMoreBuff();
-    void ChatMessageNoMoreDebuff();
+    void ChatMessageUseLastItem(int iid);
+    void ChatMessageOutOfBuff();
+    void ChatMessageOutOfDebuff();
     int Reconnoiter();
     void ChangeStrategyCMD(int n);
     void ChangeStrategy(int n);
@@ -283,11 +283,11 @@ public:
     int HealPlzBattleMode();
     int CheckGoalBeaconPos(float* p);
     float CheckEyeLineToTarget(ccChar* tp);
-    void RecordDamage(int dmg);
-    int CheckPartyDanger();
-    int DebuffByPriority();
-    int BuffByPriority();
-    void InterruptTalk();
+    void receiveDamage(int dmg);
+    int EmergencyCheck();
+    int CheckDeBuff();
+    int CheckBuff();
+    void EndOfTalk();
     void SetLevelOld(int level)
     {
         levelOld = level;
@@ -499,9 +499,9 @@ int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);
 void ccAISysMsgWithdrawal(int id);
 void ccThAISystem(void* data);
 void ccThAISystemDelete(void*);
-int itemHealPoint(int iid);
+int ccCheckItemRecoveryValue(int iid);
 const char* getAttributeStr(int atype, int sw);
-int getExdefense(ccChar* tp, int sid);
+int ccCheckResist(ccChar* tp, int sid);
 
 int ccAISysMsgDeleteDelay(unsigned int name, unsigned short receiver, unsigned short priority);
 

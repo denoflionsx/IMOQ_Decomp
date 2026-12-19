@@ -49,7 +49,7 @@ public:
     int IsMove();
     void HitDisable(int num);
     void HitEnable(int num);
-    void UpdateDisc();
+    void MoveDisc();
     void DrawRock();
 }; /* size 0xcc0 */
 

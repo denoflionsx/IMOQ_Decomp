@@ -1036,7 +1036,7 @@ public:
         fontDy = 24;
     }
 
-    void Fade();
+    void Ctrl();
     void SetMes(char* str);
     void SetMes(char* str, int last);
 
@@ -1161,7 +1161,7 @@ ccStrMsgLine::~ccStrMsgLine()
 }
 
 // Steps alpha toward alphaEnd and applies it to every line
-void ccStrMsg::Fade()
+void ccStrMsg::Ctrl()
 {
     int i;
 
@@ -1296,8 +1296,8 @@ public:
 
     void Disp()
     {
-        msg[0]->Fade();
-        msg[1]->Fade();
+        msg[0]->Ctrl();
+        msg[1]->Ctrl();
         msg[0]->Disp();
         msg[1]->Disp();
     }
@@ -3573,9 +3573,9 @@ static void Func_str0710(ccTscb* tscb)
 
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
-        msg->Fade();
+        msg->Ctrl();
         msg->Disp();
-        msg1->Fade();
+        msg1->Ctrl();
         msg1->Disp();
         ectrl->Ctrl();
 
@@ -4244,7 +4244,7 @@ int ccObjPart1070::Ctrl()
 }
 
 // Object number and scale of each part
-static const ccPartScale1070 partScaleTbl1070[10] = {
+static const ccPartScale1070 part1070Tbl[10] = {
     { 4, 1.5f }, { 5, 0.8f }, { 4, 1.2f }, { 2, 0.6f }, { 4, 0.9f }, { 4, 0.6f }, { 1, 0.4f }, { 0, 0.2f }, { 2, 1.0f }, { 1, 0.7f },
 };
 
@@ -4288,9 +4288,9 @@ int ccObjPartCreate1070::Ctrl()
             sceVu0CopyVector(op->rotspd, s->v1);
 
             rnum = StrRand(10);
-            s->v0[0] = s->v0[1] = s->v0[2] = partScaleTbl1070[rnum].scale;
+            s->v0[0] = s->v0[1] = s->v0[2] = part1070Tbl[rnum].scale;
             sceVu0CopyVector(op->scale, s->v0);
-            op->obj.Init(chunk[partScaleTbl1070[rnum].no], 0, 0);
+            op->obj.Init(chunk[part1070Tbl[rnum].no], 0, 0);
             ccSys->spadAdrs = (upointer)s;
         }
     }

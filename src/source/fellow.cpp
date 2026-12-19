@@ -432,7 +432,7 @@ void ccFellow::Influence()
             hp = 0;
         }
 
-        ai->RecordDamage(p0);
+        ai->receiveDamage(p0);
         if (condition.dead) {
             break;
         }
@@ -611,7 +611,7 @@ void ccFellow::Influence()
         }
         break;
     case 0:
-        ai->InterruptTalk();
+        ai->EndOfTalk();
         break;
     }
 

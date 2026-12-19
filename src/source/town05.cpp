@@ -50,7 +50,7 @@ static inline int MapStep(float v, float step)
 // Grunty race
 static inline void FlipIcon(ccMask*& icon)
 {
-    if (!ccCheckGusoRace()) {
+    if (!ccPgRaceStartCheck()) {
         icon->ctrl |= 0x20;
     }
 }
@@ -412,10 +412,10 @@ void ROOTTOWN05::DrawMap()
     // During a Grunty race the map shows its checkpoint flags, fading
     // them out at the top and bottom edges of the map window.
     map[1]->SetCenter(0.0f, 0.0f);
-    if (ccCheckGusoRace()) {
-        for (i = 0; i < std::ssize(raceFlag); i++) {
-            if (raceFlag[i]) {
-                sceVu0CopyVector(fpos, raceFlag[i]->pos);
+    if (ccPgRaceStartCheck()) {
+        for (i = 0; i < std::ssize(pgflag); i++) {
+            if (pgflag[i]) {
+                sceVu0CopyVector(fpos, pgflag[i]->pos);
                 fx = (int)((int)(fpos[0] / 100.0f) * stepw);
                 fy = MapStep((int)(-1.0f * fpos[1]), steph);
                 if (24.0f + (80.0f + (mapY + fy) - cy - addy) > mapY) {
@@ -425,18 +425,18 @@ void ROOTTOWN05::DrawMap()
                         map[3]->SetDrawSize(24.0f, 24.0f);
                         map[3]->SetTexelSize(24, 24);
                         map[3]->SetPos(24.0f + (mapX + 80.0f + fx - 24.0f), fz);
-                        map[3]->SetAlpha((int)(128.0f * raceFlag[i]->GetAlpha()));
+                        map[3]->SetAlpha((int)(128.0f * pgflag[i]->getTransrate()));
 
                         fa = (int)(fz - mapY);
                         if (fa < 11) {
-                            map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                            map[3]->SetAlpha((int)((fa * 12) * pgflag[i]->getTransrate()));
                         }
                         fa = (int)(172.0f - fz);
                         if (fa < 0) {
                             fa = 0;
                         }
                         if (fa < 11) {
-                            map[3]->SetAlpha((int)((fa * 12) * raceFlag[i]->GetAlpha()));
+                            map[3]->SetAlpha((int)((fa * 12) * pgflag[i]->getTransrate()));
                         }
                         map[3]->MakePacket(0, 1);
                         map[3]->ctrl &= ~0x20;
@@ -450,7 +450,7 @@ void ROOTTOWN05::DrawMap()
     map[1]->SetCenter(0.0f, 0.0f);
     for (i = 0; i < std::ssize(RT05ICONPOS); i++) {
         if (cy + addy < RT05ICONPOS[i].y && RT05ICONPOS[i].y < cy + addy + 160) {
-            if (!ccCheckGusoRace()) {
+            if (!ccPgRaceStartCheck()) {
                 map[1]->SetTexPos(0xA4, 0, 1);
                 map[1]->SetTexelSize(54, 59);
                 map[0]->SetCenter(-27.0f, -29.0f);
@@ -480,7 +480,7 @@ void ROOTTOWN05::DrawMap()
                 alpha2 = 128;
             }
 
-            if (!ccCheckGusoRace()) {
+            if (!ccPgRaceStartCheck()) {
                 if (alpha2 == 128) {
                     map[1]->SetAlpha(RT05ICONPOS[i].alpha);
                 }
@@ -513,7 +513,7 @@ void ROOTTOWN05::DrawMap()
                 alpha2 = 128;
             }
 
-            if (!ccCheckGusoRace()) {
+            if (!ccPgRaceStartCheck()) {
                 if (alpha2 == 128) {
                     map[1]->SetAlpha(RT05ICONPOS[i].alpha);
                 }
@@ -533,7 +533,7 @@ void ROOTTOWN05::DrawMap()
         }
         else {
             if (RT05ICONPOS[i].alpha != 0 && RT05ICONPOS[i].tmpx != -1) {
-                if (!ccCheckGusoRace()) {
+                if (!ccPgRaceStartCheck()) {
                     map[1]->SetTexPos(0xA4, 0, 1);
                     map[1]->SetTexelSize(54, 59);
                     map[1]->SetDrawSize(54.0f, 59.0f);

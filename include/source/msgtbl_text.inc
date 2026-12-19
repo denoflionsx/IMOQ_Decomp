@@ -163,7 +163,7 @@ ccEvMsgData pgAdultTalkMsg[6] = {
     { 0, 0, "Avoiding them makes you go faster.\0\0" },
 };
 
-ccEvMsgData raceEntryMsg[2] = {
+ccEvMsgData breedRaceMsg1[2] = {
     { 0x1, 0, "Thank you for entering the\0Flag Race.\0" },
     { 0, 0, "Each race will cost 100GP.\0\0" },
 };
@@ -214,7 +214,7 @@ ccEvMsgData raceResultMsg7[2] = {
 
 // The Flag Race results by placing (0 unplaced, 4 just outside, 5 prizes gone), then the
 // extra first place, the Grand Slam and a first record
-ccEvMsgData* raceResultMsgTbl[9] = {
+ccEvMsgData* breedRaceRankMsg[9] = {
     raceResultMsg0,
     raceResultMsg1,
     raceResultMsg2,

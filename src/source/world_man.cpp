@@ -496,8 +496,8 @@ EVENTAREA_INFO eventAreaInfo[] = {
 };
 
 // Replace areas 71 and 47 once event 217 is done or from volume 3 on
-EVENTAREA_INFO eventAreaInfoAlt71 = { 71, "Chatting", "Snaring", "Twins", 3, 1, 119, 119, 0, 3, 7, 2, 1, { 4, 2, 0, 0, 0, 0, 0, 0 } };
-EVENTAREA_INFO eventAreaInfoAlt47 = { 47, "Merciless", "Grieving", "Furnace", 2, 1, 42, 122, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } };
+EVENTAREA_INFO eventAreaInfo2 = { 71, "Chatting", "Snaring", "Twins", 3, 1, 119, 119, 0, 3, 7, 2, 1, { 4, 2, 0, 0, 0, 0, 0, 0 } };
+EVENTAREA_INFO eventAreaInfo3 = { 47, "Merciless", "Grieving", "Furnace", 2, 1, 42, 122, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } };
 
 EVENTAREACCS eventAreaCCS[] = {
     { 0, 0 },
@@ -712,7 +712,7 @@ void WORLD_MAN::Quit()
 }
 
 // 0 in the areas where pgrider may not be used
-int WORLD_MAN::CanUsePgRider()
+int WORLD_MAN::GetDungeonNum()
 {
     static constexpr int kNoPgRiderAreas[] = {
         28, 39, 40, 41, 42, 53, 54, 55, 56, 57, 78, 79, 80, 81, 82, 109, 110, 111, 112, 113,
@@ -776,10 +776,10 @@ void WORLD_MAN::Init()
 static inline EVENTAREA_INFO* FindEventAreaInfo(int field)
 {
     if (field == 71 && (saveData->eventFlag[217] & 0x4000000000000000L)) {
-        return &eventAreaInfoAlt71;
+        return &eventAreaInfo2;
     }
     if (field == 47 && volumeNum >= 3) {
-        return &eventAreaInfoAlt47;
+        return &eventAreaInfo3;
     }
     for (unsigned int i = 0; i < sizeof(eventAreaInfo) / sizeof(EVENTAREA_INFO); i++) {
         if (field == eventAreaInfo[i].code) {
@@ -3335,10 +3335,10 @@ EVENTAREA_INFO* ccGetEventAreaInfo(int num)
 
     ret = 0;
     if (num == 71 && (saveData->eventFlag[217] & 0x4000000000000000L)) {
-        return &eventAreaInfoAlt71;
+        return &eventAreaInfo2;
     }
     if (num == 47 && volumeNum >= 3) {
-        return &eventAreaInfoAlt47;
+        return &eventAreaInfo3;
     }
     for (i = 0; i < eventAreaInfoNum; i++) {
         if (num == eventAreaInfo[i].code) {

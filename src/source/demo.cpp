@@ -77,7 +77,7 @@ void ccThDemo(void* data)
     }
 
     SetDeleteFunc(tsm, ccThDemoDelete, open);
-    open->SetMaxCur(saveSys->CheckClearData());
+    open->SetMaxCur(saveSys->ClearFlagCheck());
     while (1) {
 #ifdef IMOQ_WALKTHROUGH
         while (!ccTestBootNewGame() && !ccTestBootLoadSlot()) {

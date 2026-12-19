@@ -132,7 +132,7 @@ public:
     int GetBG();
     void Init();
     void Quit();
-    int CanUsePgRider();
+    int GetDungeonNum();
     void SetEventData();
     void DeleteEvent();
     void RequestCCS(int type);

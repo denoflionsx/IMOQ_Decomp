@@ -123,26 +123,26 @@ CINEMASKILLNAME_T _g_cinemaSkillName[76] = {
 };
 
 // Names of the skills a field's boss shares with the player characters
-static CINEMASKILLNAME_T _g_cinemaSkillNameF2[20] = {
+static CINEMASKILLNAME_T _g_iniSkillName[20] = {
     { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 },
     { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 },
     { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 },
 };
-static CINEMASKILLNAME_T _g_cinemaSkillNameF4[8] = {
+static CINEMASKILLNAME_T _g_fidSkillName[8] = {
     { "x41", "TEX_fid_skl", 8 },  { "x41", "TEX_fid_skl", 9 },  { "x41", "TEX_fid_skl", 10 }, { "x41", "TEX_fid_skl", 11 },
     { "x41", "TEX_fid_skl", 12 }, { "x41", "TEX_fid_skl", 13 }, { "x41", "TEX_fid_skl", 14 },
 };
-static CINEMASKILLNAME_T _g_cinemaSkillNameF5[8] = {
+static CINEMASKILLNAME_T _g_golSkillName[8] = {
     { "x51", "TEX_gol_skl", 3 }, { "x51", "TEX_gol_skl", 4 }, { "x51", "TEX_gol_skl", 5 }, { "x51", "TEX_gol_skl", 6 },
     { "x51", "TEX_gol_skl", 7 }, { "x51", "TEX_gol_skl", 8 }, { "x51", "TEX_gol_skl", 9 }, { "x51", "TEX_gol_skl", 10 },
 };
-static CINEMASKILLNAME_T _g_cinemaSkillNameF6[5] = {
+static CINEMASKILLNAME_T _g_mahSkillName[5] = {
     { "x61", "TEX_mah_skl", 2 }, { "x61", "TEX_mah_skl", 3 }, { "x61", "TEX_mah_skl", 4 }, { "x61", "TEX_mah_skl", 5 }, { "x61", "TEX_mah_skl", 6 },
 };
-static CINEMASKILLNAME_T _g_cinemaSkillNameF7[5] = {
+static CINEMASKILLNAME_T _g_talSkillName[5] = {
     { "x71", "TEX_tal_skl", 2 }, { "x71", "TEX_tal_skl", 3 }, { "x71", "TEX_tal_skl", 4 }, { "x71", "TEX_tal_skl", 5 }, { "x71", "TEX_tal_skl", 6 },
 };
-static CINEMASKILLNAME_T _g_cinemaSkillNameF8[4] = {
+static CINEMASKILLNAME_T _g_colSkillName[4] = {
     { "x81", "TEX_col_skl", 5 },
     { "x81", "TEX_col_skl", 6 },
     { "x81", "TEX_col_skl", 7 },
@@ -216,7 +216,7 @@ static inline int RegisterBossEff(ccIBossEff* eff)
 }
 
 // A boss's player skill takes its name from the field's table
-static CINEMASKILLNAME_T* FieldSkillName(int skillID)
+static CINEMASKILLNAME_T* ccGetCinemaSkillName2(int skillID)
 {
     CINEMASKILLNAME_T* name = 0;
     int index;
@@ -285,7 +285,7 @@ static CINEMASKILLNAME_T* FieldSkillName(int skillID)
             break;
         }
         if (index != -1) {
-            name = &_g_cinemaSkillNameF2[index];
+            name = &_g_iniSkillName[index];
         }
     }
     else if (game->field == 4) {
@@ -316,7 +316,7 @@ static CINEMASKILLNAME_T* FieldSkillName(int skillID)
             break;
         }
         if (index != -1) {
-            name = &_g_cinemaSkillNameF4[index];
+            name = &_g_fidSkillName[index];
         }
     }
     else if (game->field == 5) {
@@ -350,7 +350,7 @@ static CINEMASKILLNAME_T* FieldSkillName(int skillID)
             break;
         }
         if (index != -1) {
-            name = &_g_cinemaSkillNameF5[index];
+            name = &_g_golSkillName[index];
         }
     }
     else if (game->field == 6) {
@@ -375,7 +375,7 @@ static CINEMASKILLNAME_T* FieldSkillName(int skillID)
             break;
         }
         if (index != -1) {
-            name = &_g_cinemaSkillNameF6[index];
+            name = &_g_mahSkillName[index];
         }
     }
     else if (game->field == 7) {
@@ -400,7 +400,7 @@ static CINEMASKILLNAME_T* FieldSkillName(int skillID)
             break;
         }
         if (index != -1) {
-            name = &_g_cinemaSkillNameF7[index];
+            name = &_g_talSkillName[index];
         }
     }
     else if (game->field == 8) {
@@ -419,7 +419,7 @@ static CINEMASKILLNAME_T* FieldSkillName(int skillID)
             break;
         }
         if (index != -1) {
-            name = &_g_cinemaSkillNameF8[index];
+            name = &_g_colSkillName[index];
         }
     }
 
@@ -584,12 +584,12 @@ void ccBossEffManager::OnCinemaMode(int skillID)
     }
 }
 
-void ccBossEffManager::OnCinemaModeSkill(int skillID)
+void ccBossEffManager::OnSkillCinemaMode(int skillID)
 {
     int mode = m_cinema->GetCineMode();
 
     if (mode != 2 && mode != 3 && mode != 1 && !checkPartyAnnihilation() && !compulsionGameOver) {
-        m_cinema->CinemaOnSkill(skillID);
+        m_cinema->SkillCinemaOn(skillID);
     }
 }
 
@@ -3582,10 +3582,10 @@ void ccBossEffCinemaFade::CinemaOn(int skillID)
     CineMode = 2;
 }
 
-void ccBossEffCinemaFade::CinemaOnSkill(int skillID)
+void ccBossEffCinemaFade::SkillCinemaOn(int skillID)
 {
     CINEMASKILLNAME_T* c;
-    c = FieldSkillName(skillID);
+    c = ccGetCinemaSkillName2(skillID);
     if (c) {
         SetupSkillName(c);
     }
@@ -6752,7 +6752,7 @@ void ccBossEffWave::Draw()
     m_func(m_anmWave, m_pos);
 }
 
-ccBossEffEnergySpark::ccBossEffEnergySpark(float* pos)
+ccBossEffSpark::ccBossEffSpark(float* pos)
 {
     ccStream* ccsc;
     ccClutChunk* clut;
@@ -6780,12 +6780,12 @@ ccBossEffEnergySpark::ccBossEffEnergySpark(float* pos)
     m_bEnabled = 1;
 }
 
-ccBossEffEnergySpark::~ccBossEffEnergySpark()
+ccBossEffSpark::~ccBossEffSpark()
 {
     delete m_eff;
 }
 
-void ccBossEffEnergySpark::Draw()
+void ccBossEffSpark::Draw()
 {
     SPARK_T* tbl;
     ccEff* eff;
@@ -6823,7 +6823,7 @@ void ccBossEffEnergySpark::Draw()
 }
 
 // Starts up to n + 1 resting sparks on the sphere
-void ccBossEffEnergySpark::Entry(int n)
+void ccBossEffSpark::Entry(int n)
 {
     SPARK_T* tbl;
     int i;
@@ -6877,8 +6877,8 @@ ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
     startParticleGenerator(gp);
 
     // A second charge and the sparks replace the photon and shock wave
-    gen = g_energyGrow2Gen;
-    ff = g_energyGrow2FF;
+    gen = g_laserEnergyGen;
+    ff = g_laserEnergyFF;
     m_gp = 0;
     m_gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
     if (m_gp) {
@@ -6886,7 +6886,7 @@ ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
         startParticleGenerator(m_gp);
     }
 
-    m_spark = new ccBossEffEnergySpark(pos);
+    m_spark = new ccBossEffSpark(pos);
     m_spark->SetRadius(0.0f);
     m_sparkRadius = 0.0f;
 
