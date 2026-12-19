@@ -1,0 +1,14 @@
+# Differences from config/layout.toml
+[game]
+main = "HACK.03F"
+language = "french"
+split = "config/french/split.tsv"
+symbols = "config/french/symbols.tsv"
+
+[fonts]
+ef12x20 = { offset = 0xf3480, size = 0x7080 }
+ef8x16 = { offset = 0xfa500, size = 0x3c00 }
+
+# Units linked just before another one
+[before]
+"source/chartbl" = "source/bbsmsg"

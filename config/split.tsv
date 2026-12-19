@@ -278,9 +278,9 @@ main	.data	source/sdmng	0x2129d0	0x212ab0	16
 main	.data	source/sndlib	0x212ab0	0x212d18	16
 main	.data	source/snddtbl	0x212d18	0x2147a0	8
 main	.data	source/sndtbl	0x2147a0	0x217920	32
-main	.data	source/strdemo	0x217920	0x21b610	32
-main	.data	source/strtbl	0x21b610	0x21c380	16
-main	.data	source/strmsg	0x21c380	0x21dff0	128
+main	.data	source/strdemo	0x217920	0x217db0	32
+main	.data	source/strtbl	0x217db0	0x21b680	16
+main	.data	source/strmsg	0x21b680	0x21dff0	128
 main	.data	source/loaddisp	0x21dff0	0x21e060	16
 main	.data	source/world_man	0x21e060	0x224750	32
 main	.data	source/evmng	0x224750	0x224890	16
@@ -385,8 +385,8 @@ main	.rodata	source/sndlib	0x2b4140	0x2b4cc0	64
 main	.rodata	source/sndSYS	0x2b4cc0	0x2b5030	64
 main	.rodata	source/strdemo	0x2b5030	0x2b6c10	16
 main	.rodata	source/stream	0x2b6c10	0x2b6c50	16
-main	.rodata	source/strtbl	0x2b6c50	0x2bb8e8	16
-main	.rodata	source/strmsg	0x2bb8e8	0x2c1978	8
+main	.rodata	source/strtbl	0x2b6c50	0x2b8610	16
+main	.rodata	source/strmsg	0x2b8610	0x2c1978	8
 main	.rodata	source/loaddisp	0x2c1978	0x2c1ac8	8
 main	.rodata	source/world_man	0x2c1ac8	0x2c3418	8
 main	.rodata	source/message	0x2c3418	0x2c3470	8

@@ -4845,7 +4845,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                     strcpy(str0, "#Y");
 #if LANGUAGE == LANGUAGE_SPANISH
-                    char* str1 = (char*)"Ahora tienes ";
+                    char* str1 = "Ahora tienes ";
 #else
                     char* str1 = ccKanjiStrSeparate(getItemMenuStr, 0);
 #endif

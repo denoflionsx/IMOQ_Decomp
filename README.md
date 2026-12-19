@@ -1,6 +1,6 @@
 # .hack//Outbreak (PAL)
 
-Matching decompilation of the European PlayStation 2 release (SLES_524.69), English programs (`HACK.03E` and the overlays in `PRG_PR`). Files listed under `[source]` in `config/layout.toml` are built from source; the rest are cut from the retail programs by `config/split.tsv`. Each build makes the main program image and all four overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) and verifies all five outputs against `config/rom.sha1`.
+Matching decompilation of the European PlayStation 2 release (SLES_524.69) in its five languages. The disc holds one set of programs per language: `HACK.03E`, `HACK.03F`, `HACK.03G`, `HACK.03I` and `HACK.03S`, each with its own overlays. Files listed under `[source]` in `config/layout.toml` are built from source; the rest are cut from the retail programs by `config/split.tsv`. Each build makes the main program image and all four overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) of one language and verifies all five outputs against `config/rom.sha1`.
 
 ## Build
 
@@ -18,6 +18,25 @@ python tools/setup.py
 python configure.py
 ninja
 ```
+
+## Languages
+
+English is the default. For another language, extract its programs to a directory of its own and name it when configuring:
+
+| Language | Extract to | Files on the disc |
+| --- | --- | --- |
+| `french` | `iso/french` | `HACK.03F`, `PRG_PRF/*.PRG` |
+| `german` | `iso/german` | `HACK.03G`, `PRG_PRG/*.PRG` |
+| `italian` | `iso/italian` | `HACK.03I`, `PRG_PRI/*.PRG` |
+| `spanish` | `iso/spanish` | `HACK.03S`, `PRG_PRS/*.PRG` |
+
+```sh
+7z e '/path/to/Outbreak.iso' -oiso/french HACK.03F PRG_PRF/GCMN.PRG PRG_PRF/DEMO.PRG PRG_PRF/DESKTOP.PRG PRG_PRF/TOPPAGE.PRG
+python configure.py --language french
+ninja
+```
+
+All languages share `src/`. Long tables of text are in `include/source/` (English) and `include/<language>/source/`; short texts and numbers use `LOCALIZED(english, french, german, italian, spanish)` from `include/language.h`. `config/<language>/` holds the addresses, checksums and layout changes of each language. Source files are UTF-8, and the build converts accented letters to the game's Windows-1252.
 
 ## Configuration
 

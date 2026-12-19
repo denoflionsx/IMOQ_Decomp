@@ -25569,7 +25569,7 @@ void ccMenuCtrl::RegistMenu()
     int type;
     char str[2][80];
     ccMsgData m;
-#if LANGUAGE == LANGUAGE_GERMAN || LANGUAGE == LANGUAGE_ITALIAN || LANGUAGE == LANGUAGE_SPANISH
+#if LANGUAGE == LANGUAGE_ITALIAN || LANGUAGE == LANGUAGE_SPANISH
     char str2[48];
 #endif
     char num[8];
@@ -25881,11 +25881,7 @@ void ccMenuCtrl::RegistMenu()
             break;
         }
 
-#if LANGUAGE == LANGUAGE_GERMAN
-        sprintf(str[0], "#LAnzahl der eingetragenen Gegenstände: %i", temp[0]);
-        sprintf(str[1], "Anzahl der noch einzutragenden Gegenstände,");
-        sprintf(str2, "um die Liste zu vervollständigen: %i", temp[1] - temp[0]);
-#elif LANGUAGE == LANGUAGE_ITALIAN
+#if LANGUAGE == LANGUAGE_ITALIAN
         sprintf(str[0], "Oggetti registrati: %i", temp[0]);
         sprintf(str[1], "Per completare l'elenco devi");
         sprintf(str2, "registrare ancora %i oggetti.", temp[1] - temp[0]);
@@ -25905,7 +25901,7 @@ void ccMenuCtrl::RegistMenu()
         m.str[0] = 0;
         m.str[1] = str[0];
         m.str[2] = str[1];
-#if LANGUAGE == LANGUAGE_GERMAN || LANGUAGE == LANGUAGE_ITALIAN || LANGUAGE == LANGUAGE_SPANISH
+#if LANGUAGE == LANGUAGE_ITALIAN || LANGUAGE == LANGUAGE_SPANISH
         m.str[3] = str2;
 #else
         m.str[3] = ccKanjiStrSeparate(registMenuHelp[3], 2);
