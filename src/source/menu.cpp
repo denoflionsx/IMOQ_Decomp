@@ -9,6 +9,7 @@ extern const char anmXdhfram1[];
 #include "libvu0.h"
 #include "math.h"
 #include "stdlib.h"
+#include "stdio.h"
 #include "string.h"
 
 #include "source/effect.h"
@@ -332,197 +333,7 @@ static short defGateMenuT[8] = { 6, 9, 5, 57, 79, 59, 60, 61 };
 static short defPersonalMenuTS[11] = { 7, 9, 8, 81, 5, 6, 7, 8, 63, 87, 10 };
 static short defSkillMenuT[11] = { 4, 16, 8, -1, -1, -1, -1, -1, -1, -1, -1 };
 static short defTalkListMenu[5] = { 6, 9, 2, 47, 91 };
-// Per menu: list name, window title, layout data
-static ccMenuElement menuElementDataAll[93] = {
-    { 0, "PERSONAL", defPersonalTownMenu },
-    { 0, "PERSONAL", defPersonalFieldMenu },
-    { 0, "PERSONAL", defPersonalDungeonMenu },
-    { "Chat", "CHAT", defTargetMenu },
-    { "Skills", 0, defSkillMenu },
-    { "Items", 0, defItemMenu },
-    { "Key Items", 0, defItemMenu },
-    { "Discard Item", 0, defItemMenu },
-    { "Status", 0, defNothingMenu },
-    { "Party", "PARTY", defPartyMenu },
-    { "Gate Out", 0, defDialogMenu },
-    { "Log Out", 0, defDialogMenu },
-    { 0, "OPTION", defOptionMenuAll },
-    { "Controller", "CONTROLLER", defContMenu },
-    { "Vibration", 0, defNothingMenu },
-    { "Adjust Screen", 0, defNothingMenu },
-    { "Sound", "SOUND", defNothingMenu },
-    { "Title Screen", 0, defDialogMenu },
-    { "Data Drain", 0, defNothingMenu },
-    { "Voiceover", 0, defNothingMenu },
-    { "Movie Text", 0, defNothingMenu },
-    { 0, 0, defSpcMenu },
-    { 0, 0, defPcMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defVenderMenu },
-    { 0, 0, defRecorderMenu },
-    { 0, 0, defFairyshopMenu },
-    { 0, 0, defBreederMenu },
-    { 0, 0, defGateMenu },
-    { 0, 0, defDialogMenu },
-    { 0, 0, defItemMenu },
-    { 0, 0, defItemMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defDialogMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defDialogMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNorainuMenu },
-    { 0, 0, defOtonainuMenu },
-    { 0, 0, defInuMenu },
-    { "Talk", 0, defNothingMenu },
-    { "Trade", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { "Gift", 0, defItemMenu },
-    { "Sell", 0, defSellMenu },
-    { "Buy", 0, defNothingMenu },
-    { "Save", 0, defNothingMenu },
-    { "Store Items", 0, defItemMenu },
-    { "Withdraw Items", 0, defItemMenu },
-    { "Give Food", "FOODS", defNothingMenu },
-    { "Random", 0, defNothingMenu },
-    { "New Keyword", 0, defNothingMenu },
-    { "Word List", 0, defNothingMenu },
-    { "Warp History", 0, defNothingMenu },
-    { "Other Servers", "SERVER", defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { "Equipment", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { "Add", "PARTY", defTargetMenu },
-    { "Remove", "PARTY", defTargetMenu },
-    { "Disband", "PARTY", defDialogMenu },
-    { 0, "CHAT", defTargetMenu },
-    { 0, "CHAT", defSkillMenu },
-    { 0, "CHAT", defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { 0, "PERSONAL", defPersonalMenuT },
-    { "Party", "PARTY", defPartyMenuT },
-    { "Add", "PARTY", defTargetMenu },
-    { 0, 0, defGateMenuT },
-    { "New Keyword", 0, defNothingMenu },
-    { 0, "PERSONAL", defPersonalMenuTS },
-    { "Skills", 0, defSkillMenuT },
-    { 0, 0, defTargetMenu },
-    { "Chat", "CHAT", defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { "Area Information", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defTalkListMenu },
-    { "Item List", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-};
-static ccMenuElement menuElementData[93] = {
-    { 0, "PERSONAL", defPersonalTownMenu },
-    { 0, "PERSONAL", defPersonalFieldMenu },
-    { 0, "PERSONAL", defPersonalDungeonMenu },
-    { "Chat", "CHAT", defTargetMenu },
-    { "Skills", 0, defSkillMenu },
-    { "Items", 0, defItemMenu },
-    { "Key Items", 0, defItemMenu },
-    { "Discard Item", 0, defItemMenu },
-    { "Status", 0, defNothingMenu },
-    { "Party", "PARTY", defPartyMenu },
-    { "Gate Out", 0, defDialogMenu },
-    { "Log Out", 0, defDialogMenu },
-    { 0, "OPTION", defOptionMenu },
-    { "Controller", "CONTROLLER", defContMenu },
-    { "Vibration", 0, defNothingMenu },
-    { "Adjust Screen", 0, defNothingMenu },
-    { "Sound", "SOUND", defNothingMenu },
-    { "Title Screen", 0, defDialogMenu },
-    { "Data Drain", 0, defNothingMenu },
-    { "Voiceover", 0, defNothingMenu },
-    { "Movie Text", 0, defNothingMenu },
-    { 0, 0, defSpcMenu },
-    { 0, 0, defPcMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defVenderMenu },
-    { 0, 0, defRecorderMenu },
-    { 0, 0, defFairyshopMenu },
-    { 0, 0, defBreederMenu },
-    { 0, 0, defGateMenu },
-    { 0, 0, defDialogMenu },
-    { 0, 0, defItemMenu },
-    { 0, 0, defItemMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defDialogMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defDialogMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNorainuMenu },
-    { 0, 0, defOtonainuMenu },
-    { 0, 0, defInuMenu },
-    { "Talk", 0, defNothingMenu },
-    { "Trade", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { "Gift", 0, defItemMenu },
-    { "Sell", 0, defSellMenu },
-    { "Buy", 0, defNothingMenu },
-    { "Save", 0, defNothingMenu },
-    { "Store Items", 0, defItemMenu },
-    { "Withdraw Items", 0, defItemMenu },
-    { "Give Food", "FOODS", defNothingMenu },
-    { "Random", 0, defNothingMenu },
-    { "New Keyword", 0, defNothingMenu },
-    { "Word List", 0, defNothingMenu },
-    { "Warp History", 0, defNothingMenu },
-    { "Other Servers", "SERVER", defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { "Equipment", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { "Add", "PARTY", defTargetMenu },
-    { "Remove", "PARTY", defTargetMenu },
-    { "Disband", "PARTY", defDialogMenu },
-    { 0, "CHAT", defTargetMenu },
-    { 0, "CHAT", defSkillMenu },
-    { 0, "CHAT", defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { 0, "PERSONAL", defPersonalMenuT },
-    { "Party", "PARTY", defPartyMenuT },
-    { "Add", "PARTY", defTargetMenu },
-    { 0, 0, defGateMenuT },
-    { "New Keyword", 0, defNothingMenu },
-    { 0, "PERSONAL", defPersonalMenuTS },
-    { "Skills", 0, defSkillMenuT },
-    { 0, 0, defTargetMenu },
-    { "Chat", "CHAT", defTargetMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { "Area Information", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-    { 0, 0, defTalkListMenu },
-    { "Item List", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-};
+#include "source/menu_text.inc"
 // Side-effect ids per erosion band (erosion / 25); picked at random
 static int dataDrainErosionTbl[5][16] = {
     { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 23 },           { 0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 21, 22, 24 },
@@ -536,18 +347,37 @@ static int virusCol[6][4][3] = {
     { { 255, 32, 0 }, { 255, 192, 0 }, { 255, 128, 0 }, { 255, 160, 0 } },  { { 255, 0, 0 }, { 255, 64, 0 }, { 255, 0, 0 }, { 255, 32, 0 } },
 };
 
-static ccFileList flGtHackMenu = { 5, "XDHHACK.CCS" };
+static ccFileList flGtHackMenu = { 5, "XDHHACK" LANGUAGE_SUFFIX ".CCS" };
 static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
 
 // Layout of the parameter display: the PAL names are wider than the US ones
+#if LANGUAGE == LANGUAGE_ITALIAN
+static slong battleTextLen = 96;
+static slong battleTextOfs = -92;
+static slong battleStartTexX = 96;
+static slong battleStartLen = 80;
+static slong battleStateOfs = 15;
+static slong battleEndTexX = 96;
+static slong battleEndLen = 80;
+#elif LANGUAGE == LANGUAGE_SPANISH
+static slong battleTextLen = 96;
+static slong battleTextOfs = -92;
+static slong battleStartTexX = 96;
+static slong battleStartOfs = 4;
+static slong battleStartLen = 96;
+static slong battleEndTextLen = 87;
+static slong battleEndLen = 80;
+static slong battleEndTexX = 96;
+static slong battleEndOfs = -7;
+#endif
 static slong paramNumOfs = 13;
 static slong paramCursolLenOfs = 1;
 static slong paramClmOfs = 14;
 static slong paramMagicNumOfs = 14;
 static slong paramTolOfs = -14;
 static slong paramAtrCursolLenOfs = -1;
-static int paramAtrCursolOfs = 32;
-static int paramTolCursolOfs = 20;
+static slong paramAtrCursolOfs = 32;
+static slong paramTolCursolOfs = 20;
 static slong paramAtrNumOfs = -7;
 static slong paramNameOfs = -1;
 static slong skillDispOfs = -2;
@@ -1000,7 +830,7 @@ ccMenuCtrl::ccMenuCtrl()
     menuFace[3]->SetDrawLayer(menuLayer);
     menuFace[3]->SetTexPos(0, 0, 1);
     menuIcon = new ccSprite;
-    menuIcon->SetTex("xwindow", "TEX_xicon00", 1);
+    menuIcon->SetTex("xwindow" LANGUAGE_SUFFIX, "TEX_xicon00", 1);
     menuIcon->SetDrawLayer(menuLayer);
     conIcon = new ccSprite;
     conIcon->SetPrim(0x54, 0);
@@ -1019,11 +849,11 @@ ccMenuCtrl::ccMenuCtrl()
     menuBg->SetDrawSize(128.0f, 224.0f);
     menuProtect = new ccSprite;
     menuProtect->SetPrim(0x10, 0);
-    menuProtect->SetTex("xwin_vir", "TEX_xwin_vir", 1);
+    menuProtect->SetTex("xwin_vir" LANGUAGE_SUFFIX, "TEX_xwin_vir", 1);
     menuProtect->SetDrawLayer(menuLayer);
     menuDrain = new ccSprite;
     menuDrain->SetPrim(8, 2);
-    menuDrain->SetTex("xwin_vir", "TEX_xwin_vir", 1);
+    menuDrain->SetTex("xwin_vir" LANGUAGE_SUFFIX, "TEX_xwin_vir", 1);
     menuDrain->SetDrawLayer(menuLayer);
     menuMask = new ccSprite;
     menuMask->SetPrim(0x40, 0);
@@ -2047,6 +1877,11 @@ void ccMenuCtrl::Disp()
                 if (((cmndt->base->type & 0x80) && ccGetBossParam(n0)->Exdefense) || ((cmndt->base->type & 0x60) && ccGetEnemyParam(n0)->Exdefense)) {
                     int an2;
                     SetSpriteColor0(nameKanji, ccSpriteColorTable[23]);
+#if LANGUAGE != LANGUAGE_ENGLISH
+                    if (exDefX) {
+                        SetSpriteColor0(nameKanji, ccSpriteColorTable[2]);
+                    }
+#endif
                     if (cursolAlpha < 4) {
                         an2 = cursolAlpha * 32;
                     }
@@ -2357,10 +2192,10 @@ void ccMenuCtrl::Disp()
                         }
 
                         font->SetDrawPos(hvE[0] - 25, hvE[1]);
-                        font->MakePacketStr((char*)"ENEMY", 0);
+                        font->MakePacketStr((char*)LOCALIZED("ENEMY", "ENNEMI", "FEIND", "NEMICO", "ENEMIGO"), 0);
                         eneLife->SetTexPos(0x9A, 0x80, 1);
                         eneLife->SetTexelSize(24, 24);
-                        SetScale(eneLife, 68.0f, 24.0f);
+                        SetScale(eneLife, LOCALIZED(68.0f, 80.0f, 68.0f, 80.0f, 90.0f), 24.0f);
                         eneLife->SetDrawPos(hvE[0] - 33, hvE[1] - 6);
                         SetSpriteColor0(eneLife, ccSpriteColorTable[2]);
                         eneLife->SetAlpha(80);
@@ -2478,6 +2313,59 @@ void ccMenuCtrl::Disp()
                     }
 
                     eneLife->SetAlpha(n1);
+#if LANGUAGE == LANGUAGE_ITALIAN
+                    eneLife->SetTexPos(0, 0xA0, 1);
+                    eneLife->SetSize(battleTextLen, 32);
+                    eneLife->SetCenter(battleTextOfs, -8.0f);
+                    ScaleXY(eneLife, 1.8f, 2.0f);
+                    SetSpritePosF(eneLife, 256.0f - xo, 176.0f);
+                    eneLife->MakePacket(0, 1);
+                    if (i == 0) {
+                        eneLife->SetTexPos(battleStartTexX, 0xA0, 2);
+                        eneLife->SetSize(battleStartLen, 32);
+                        eneLife->SetCenter(battleStateOfs, -8.0f);
+                        ScaleXY(eneLife, 1.8f, 2.0f);
+                        SetSpritePosF(eneLife, 256.0f - xo, 176.0f);
+                        eneLife->MakePacket(i, 1);
+                    }
+                    else {
+                        eneLife->SetTexPos(battleEndTexX, 0xA0, 2);
+                        eneLife->SetSize(battleEndLen, 32);
+                        eneLife->SetCenter(battleStateOfs, -8.0f);
+                        ScaleXY(eneLife, 1.8f, 2.0f);
+                        SetSpritePosF(eneLife, 256.0f - xo, 176.0f);
+                        eneLife->MakePacket(i, 1);
+                    }
+#elif LANGUAGE == LANGUAGE_SPANISH
+                    if (i == 0) {
+                        eneLife->SetTexPos(0, 0xA0, 1);
+                        eneLife->SetSize(battleTextLen, 32);
+                        eneLife->SetCenter(battleTextOfs, -8.0f);
+                        ScaleXY(eneLife, 1.8f, 2.0f);
+                        SetSpritePosF(eneLife, 256.0f - xo, 176.0f);
+                        eneLife->MakePacket(0, 1);
+                        eneLife->SetTexPos(battleStartTexX, 0xA0, 2);
+                        eneLife->SetSize(battleStartLen, 32);
+                        eneLife->SetCenter(battleStartOfs, -8.0f);
+                        ScaleXY(eneLife, 1.8f, 2.0f);
+                        SetSpritePosF(eneLife, 256.0f - xo, 176.0f);
+                        eneLife->MakePacket(i, 1);
+                    }
+                    else {
+                        eneLife->SetTexPos(0, 0xA0, 1);
+                        eneLife->SetSize(battleEndTextLen, 32);
+                        eneLife->SetCenter(battleTextOfs, -8.0f);
+                        ScaleXY(eneLife, 1.8f, 2.0f);
+                        SetSpritePosF(eneLife, 256.0f - xo, 176.0f);
+                        eneLife->MakePacket(0, 1);
+                        eneLife->SetTexPos(battleEndTexX, 0xA0, 2);
+                        eneLife->SetSize(battleEndLen, 32);
+                        eneLife->SetCenter(battleEndOfs, -8.0f);
+                        ScaleXY(eneLife, 1.8f, 2.0f);
+                        SetSpritePosF(eneLife, 256.0f - xo, 176.0f);
+                        eneLife->MakePacket(i, 1);
+                    }
+#else
                     eneLife->SetTexPos(0, 0xA0, 1);
                     eneLife->SetSize(144, 32);
                     eneLife->SetCenter(-92.0f, -8.0f);
@@ -2490,6 +2378,7 @@ void ccMenuCtrl::Disp()
                     ScaleXY(eneLife, 1.8f, 2.0f);
                     SetSpritePosF(eneLife, 256.0f - xo, 176.0f);
                     eneLife->MakePacket(i, 1);
+#endif
                     SetSpriteColor0(eneLife, ccSpriteColorTable[7]);
                     eneLife->SetCenter(0.0f, 0.0f);
                 }
@@ -2498,8 +2387,8 @@ void ccMenuCtrl::Disp()
                 SetSpriteColor0(eneLife, ccSpriteColorTable[2]);
                 eneLife->SetAlpha(bc);
                 eneLife->SetTexPos(0, 0xA0, 1);
-                eneLife->SetSize(192, 32);
-                eneLife->SetCenter(-92.0f, -16.0f);
+                eneLife->SetSize(LOCALIZED(192, 192, 192, 176, 192), 32);
+                eneLife->SetCenter(LOCALIZED(-92.0f, -92.0f, -92.0f, -108.0f, -92.0f), -16.0f);
                 eneLife->Scale(1.0f);
                 SetSpritePosF(SpriteOf(eneLife), 128.0f - 256.0f * battleCnt / 48.0f, 16.0f);
                 eneLife->MakePacket(0, 1);
@@ -3058,7 +2947,7 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
 
     if (wf) {
         menuWindow->SetPos(x, y);
-        menuWindow->DispSquare(11, 3, 0);
+        menuWindow->DispSquare(LOCALIZED(11, 11, 11, 11, 12), 3, 0);
     }
 
     x += 10.0f;
@@ -3104,7 +2993,7 @@ void ccMenuCtrl::LevelDisp(float x, float y, int cnum, int wf)
         }
     }
     font->MakeNum(0, clm, b->gold);
-    font->MakePacketStr((char*)"GP", 0);
+    font->MakePacketStr((char*)LOCALIZED("GP", "PO", "GM", "MO", "PO"), 0);
 
     y += 17.0f;
     settingKanji[0]->SetPos(x, y);
@@ -5171,7 +5060,7 @@ void ccMenuCtrl::ChatMenu()
                 menuStatus = 1;
                 ml->disp = 9;
                 ml->pageNum = 3;
-                ml->x = 12;
+                ml->x = LOCALIZED(12, 12, 12, 12, 13);
                 if (game->area != 2 || (game->area == 2 && (worldman->GetDungeonType() == 8 || worldman->GetDungeonType() == 9)) || game->inBattle
                     || !eventMng->CheckOperate(14, 1)) {
                     ml->y = 7;
@@ -7086,7 +6975,7 @@ void ccMenuCtrl::ItemMenuDisp()
                     x = 187;
                     font->SetPos(x, y);
                     font->MakeNum(0, 7, ccGetItemPrice(il->category, il->id) / 2);
-                    font->MakePacketStr((char*)"GP", 0);
+                    font->MakePacketStr((char*)LOCALIZED("GP", "PO", "GM", "MO", "PO"), 0);
                 }
                 else {
                     x = 235;
@@ -7708,12 +7597,16 @@ void ccMenuCtrl::ThrowItemMenu()
             il = &itlist[ml->select];
 
             dec2sjis(waitCount, strN, 16, 0);
+#if LANGUAGE == LANGUAGE_GERMAN
+            sprintf(str, "%s #G%s#W wegwerfen#W.", strN, ccGetItemName(il->category, il->id));
+#else
             str[0] = 0;
             strcat(str, ccKanjiStrSeparate(itemMenuHelp[7], 0));
             strcat(str, strN);
             strcat(str, " #G");
             strcat(str, ccGetItemName(il->category, il->id));
             strcat(str, "#W.");
+#endif
 
             ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
 
@@ -11396,9 +11289,13 @@ void ccMenuCtrl::PartyInMenu()
         ml->y = 2;
         ml->select = 0;
         SetKanji(menuKanji, dialogDefault);
+#if LANGUAGE == LANGUAGE_GERMAN
+        sprintf(str, "%s zur Gruppe hinzufügen.", saveData->GetSpcParam(faceNum)->base.name);
+#else
         strcpy(str, ccKanjiStrSeparate(partyInMenuInfo[0], 0));
         strcat(str, saveData->GetSpcParam(faceNum)->base.name);
         strcat(str, ccKanjiStrSeparate(partyInMenuInfo[0], 1));
+#endif
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         menuWindow->InitCursol(1);
         menuWindowPr->InitCursol(1);
@@ -11697,9 +11594,13 @@ void ccMenuCtrl::PartyOutMenu()
         ml->select = 0;
         SetKanji(menuKanji, dialogDefault);
 
+#if LANGUAGE == LANGUAGE_GERMAN
+        sprintf(str, "%s aus Gruppe entfernen.", CharBaseName(ccPartyManager.memberChar[ml->page]));
+#else
         strcpy(str, ccKanjiStrSeparate(partyOutMenuInfo[0], 0));
         strcat(str, CharBaseName(ccPartyManager.memberChar[ml->page]));
         strcat(str, ccKanjiStrSeparate(partyOutMenuInfo[0], 1));
+#endif
 
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         menuWindow->InitCursol(1);
@@ -13802,7 +13703,7 @@ void ccMenuCtrl::GetItemMenu()
         strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 0));
         strcat(str[0], "#G");
         strcat(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
-        strcat(str[0], "#W!");
+        strcat(str[0], LOCALIZED("#W!", "#W !", "#W!", "#W!", "#W!"));
 
         if ((itemNum >> 16) != 15) {
             ccMsg->OpenInfo(str[0], 0, 0, 0, -1, -1);
@@ -13889,10 +13790,14 @@ void ccMenuCtrl::GetItemMenu()
         break;
     case 12:
         if (ccMsg->Check(0)) {
+#if LANGUAGE == LANGUAGE_GERMAN
+            sprintf(str[0], "#G%s#W wurde aufgegeben.", ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+#else
             strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
             strcat(str[0], "#G");
             strcat(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
             strcat(str[0], "#W.");
+#endif
 
             ccMsg->ChangeInfo(str[0], 0, 0, 0, -1, -1);
             waitCount = 0;
@@ -13959,10 +13864,14 @@ void ccMenuCtrl::GetItemMenu()
         break;
     case 22:
 
+#if LANGUAGE == LANGUAGE_GERMAN
+        sprintf(str[0], "#G%s#W wurde aufgegeben.", ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+#else
         strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
         strcat(str[0], "#G");
         strcat(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
         strcat(str[0], "#W.");
+#endif
 
         ccMsg->ChangeInfo(str[0], 0, 0, 0, -1, -1);
         waitCount = 0;
@@ -14128,6 +14037,10 @@ void ccMenuCtrl::ReplaceItemMenu()
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
 
+#if LANGUAGE == LANGUAGE_GERMAN
+            sprintf(str[0], "#G%s#W wegwerfen und", ccGetItemName(il->category, il->id));
+            sprintf(str[1], "#G%s#W einpacken", ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
+#else
             strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 11));
             strcat(str[0], "#G");
             strcat(str[0], ccGetItemName(il->category, il->id));
@@ -14135,6 +14048,7 @@ void ccMenuCtrl::ReplaceItemMenu()
             strcat(str[1], "#G");
             strcat(str[1], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
             strcat(str[1], "#W?");
+#endif
 
             ccMsg->OpenInfo(str[0], str[1], 0, 0, -1, -1);
             menuWindow->InitCursol(0);
@@ -14184,6 +14098,10 @@ void ccMenuCtrl::ReplaceItemMenu()
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
 
+#if LANGUAGE == LANGUAGE_GERMAN
+            sprintf(str[0], "#G%s#W wurde weggeworfen. ", ccGetItemName(il->category, il->id));
+            sprintf(str[1], "Du hast jetzt #G%s#W", ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
+#else
             strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 5));
             strcat(str[0], "#G");
             strcat(str[0], ccGetItemName(il->category, il->id));
@@ -14191,7 +14109,8 @@ void ccMenuCtrl::ReplaceItemMenu()
             strcpy(str[1], ccKanjiStrSeparate(getItemMenuStr, 9));
             strcat(str[1], "#G");
             strcat(str[1], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
-            strcat(str[1], "#W!");
+            strcat(str[1], LOCALIZED("#W!", "#W !", "#W!", "#W!", "#W!"));
+#endif
 
             ccMsg->OpenInfo(str[0], str[1], 0, 0, -1, -1);
             waitCount = 0;
@@ -14245,10 +14164,14 @@ void ccMenuCtrl::ReplaceItemMenu()
         if (menuStatus == 0) {
             SetItemList(0, ml->page, itlist, 0);
 
+#if LANGUAGE == LANGUAGE_GERMAN
+            sprintf(str[0], "#G%s#W aufgeben", ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
+#else
             strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 10));
             strcat(str[0], "#G");
             strcat(str[0], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
             strcat(str[0], "#W?");
+#endif
 
             ccMsg->OpenInfo(str[0], 0, 0, 0, -1, -1);
             menuWindow->InitCursol(0);
@@ -14295,10 +14218,14 @@ void ccMenuCtrl::ReplaceItemMenu()
             ml->x = ml->sx;
             ml->y = ml->sy;
 
+#if LANGUAGE == LANGUAGE_GERMAN
+            sprintf(str[0], "#G%s#W wurde aufgegeben.", ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+#else
             strcpy(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
             strcat(str[0], "#G");
             strcat(str[0], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
             strcat(str[0], "#W.");
+#endif
 
             ccMsg->ChangeInfo(str[0], 0, 0, 0, -1, -1);
             waitCount = 0;
@@ -14606,9 +14533,13 @@ void ccMenuCtrl::SymbolMenu()
 
         sk = ccGetSkillParam(trapNum);
 
+#if LANGUAGE == LANGUAGE_GERMAN
+        sprintf(str, "Effekt von %s erhalten", sk->name);
+#else
         strcpy(str, getSkillMenuStr);
         strcat(str, sk->name);
-        strcat(str, "#W!");
+        strcat(str, LOCALIZED("#W!", "#W!", "#W!", "#W!", "#W"));
+#endif
 
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         waitCount = 0;
@@ -14963,10 +14894,17 @@ void ccMenuCtrl::TimeIdolMenu()
         strcat(str[0], strT);
         if (t == 2) {
             strcpy(str[1], ccKanjiStrSeparate(timeIdolMenuHelp[t], 0));
+#if LANGUAGE == LANGUAGE_SPANISH
+            strcat(str[1], ccKanjiStrSeparate(timeIdolMenuHelp[t], 1));
+            strcat(str[1], ccKanjiStrSeparate(timeIdolMenuStr, r));
+
+            strcpy(str[2], ccKanjiStrSeparate(timeIdolMenuHelp[t], 0));
+#else
             strcat(str[1], ccKanjiStrSeparate(timeIdolMenuStr, r));
             strcat(str[1], ccKanjiStrSeparate(timeIdolMenuHelp[t], 1));
 
             strcpy(str[2], ccKanjiStrSeparate(timeIdolMenuHelp[t], 1));
+#endif
             strcpy(str[2], ccKanjiStrSeparate(timeIdolMenuStr, r + 5));
         }
         else {
@@ -15132,9 +15070,15 @@ void ccMenuCtrl::FountainMenu3()
         ml->select = 0;
         exceptionDisp = 0;
         SetKanji(menuKanji, dialogDefault);
+#if LANGUAGE == LANGUAGE_GERMAN
+        strcpy(str, "#G");
+        strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+        strcat(str, ccKanjiStrSeparate(fountainMenuHelp[2], 0));
+#else
         strcpy(str, ccKanjiStrSeparate(fountainMenuHelp[2], 0));
         strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
         strcat(str, "#W?");
+#endif
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         proccess++;
         break;
@@ -15189,9 +15133,14 @@ void ccMenuCtrl::FountainMenu3()
 
         ccSpcConditionEffectOFF();
         ccClearConditionAllEnemy();
+#if LANGUAGE == LANGUAGE_SPANISH
+        strcpy(str, ccKanjiStrSeparate(fountainMenuHelp[3], 0));
+        strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+#else
         strcpy(str, "#G");
         strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
         strcat(str, ccKanjiStrSeparate(fountainMenuHelp[3], 0));
+#endif
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         proccess++;
         break;
@@ -15218,7 +15167,7 @@ void ccMenuCtrl::FountainMenu3()
             menuWindowPr->InitCursol(1);
             waitCount = 0;
             ml->select = 0;
-            ml->x = 6;
+            ml->x = LOCALIZED(6, 6, 6, 8, 7);
             ml->y = 3;
             ml->disp = 11;
             menuStatus = 1;
@@ -15979,7 +15928,7 @@ void ccMenuCtrl::InuMenuDisp()
     x = ml->x * 14 + 87;
     y = (ml->select - ml->dy) * 20 + 112;
     menuWindow->SetPos(336.0f, 36.0f);
-    menuWindow->DispSquare(9, 6, "STATUS");
+    menuWindow->DispSquare(9, 6, LOCALIZED("STATUS", "STATUT", "STATUS", "STATO", "ESTADO"));
 
     settingKanji[0]->SetColor(7);
     settingKanji[0]->SetAlpha(alpha);
@@ -16144,11 +16093,17 @@ void ccMenuCtrl::BreedingMenu()
 
         if (menuStatus == 0) {
             dec2sjis(waitCount, strn, 16, 0);
+#if LANGUAGE == LANGUAGE_GERMAN
+            sprintf(str, "%s Stück #G%s#W geben.", strn, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+#elif LANGUAGE == LANGUAGE_SPANISH
+            sprintf(str, "Das %s unidades de #G%s#W.", strn, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
+#else
             strcpy(str, ccKanjiStrSeparate(breedingMenuHelp[1], 0));
             strcat(str, strn);
             strcat(str, " #G");
             strcat(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
             strcat(str, "#W.");
+#endif
 
             ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
 
@@ -16279,7 +16234,7 @@ void ccMenuCtrl::BreedingMenu()
             strcpy(str, ccKanjiStrSeparate(getItemMenuStr, 0));
             strcat(str, "#G");
             strcat(str, ccGetItemName(15, 49));
-            strcat(str, "#W!");
+            strcat(str, LOCALIZED("#W!", "#W !", "#W!", "#W!", "#W!"));
 
             ccMsg->OpenInfo(str, ccKanjiStrSeparate(getItemMenuStr, 8), 0, 0, -1, -1);
             saveData->AddItem(0, 15, 49, 1);
@@ -16435,7 +16390,7 @@ void ccMenuCtrl::BreedingMenuDisp()
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
     menuWindow->SetPos(336.0f, 36.0f);
-    menuWindow->DispSquare(9, 6, "STATUS");
+    menuWindow->DispSquare(9, 6, LOCALIZED("STATUS", "STATUT", "STATUS", "STATO", "ESTADO"));
 
     settingKanji[0]->SetColor(7);
     settingKanji[0]->SetAlpha(alpha);
@@ -17468,7 +17423,7 @@ void ccMenuCtrl::TradeSubMenu()
                 strcpy(str, ccKanjiStrSeparate(getItemMenuStr, 0));
                 strcat(str, "#G");
                 strcat(str, ccGetItemName(drainItem[0] >> 16, drainItem[0] & 0xFFFF));
-                strcat(str, "#W!");
+                strcat(str, LOCALIZED("#W!", "#W !", "#W!", "#W!", "#W!"));
                 ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
             }
 
@@ -17510,7 +17465,10 @@ void ccMenuCtrl::TradeSubMenu()
                     strcat(str, ccKanjiStrSeparate(presentMenuHelp[5], 0));
                     strcat(str, "#G");
                     strcat(str, ccGetItemName(drainItem[i] >> 16, drainItem[i] & 0xFFFF));
-                    strcat(str, "#W.");
+                    strcat(str, LOCALIZED("#W.", "#W.", "#W", "#W.", "#W."));
+#if LANGUAGE == LANGUAGE_GERMAN
+                    strcat(str, ccKanjiStrSeparate(presentMenuHelp[5], 1));
+#endif
                     ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
                     ccSeOn(92);
                     drainItem[i] = -1;
@@ -17565,7 +17523,10 @@ void ccMenuCtrl::TradeSubMenu()
                 strcat(str, ccKanjiStrSeparate(presentMenuHelp[4], 0));
                 strcpy(str2, "#G");
                 strcat(str2, ccGetItemName(drainItem[ix] >> 16, drainItem[ix] & 0xFFFF));
-                strcat(str2, "#W.");
+                strcat(str2, LOCALIZED("#W.", "#W.", "#W", "#W.", "#W."));
+#if LANGUAGE == LANGUAGE_GERMAN
+                strcat(str2, ccKanjiStrSeparate(presentMenuHelp[4], 1));
+#endif
                 ccMsg->OpenInfo(str, str2, 0, 0, -1, -1);
                 drainItem[ix] = -1;
                 proccess++;
@@ -18404,11 +18365,17 @@ void ccMenuCtrl::PresentMenu()
             il = &itlist[ml->select];
 
             dec2sjis(waitCount, strN, 16, 0);
+#if LANGUAGE == LANGUAGE_GERMAN
+            sprintf(str, "%s Stück #G%s#W geben.", strN, ccGetItemName(il->category, il->id));
+#elif LANGUAGE == LANGUAGE_SPANISH
+            sprintf(str, "Das %s unidades de #G%s#W.", strN, ccGetItemName(il->category, il->id));
+#else
             strcpy(str, ccKanjiStrSeparate(presentMenuHelp[1], 0));
             strcat(str, strN);
             strcat(str, " #G");
             strcat(str, ccGetItemName(il->category, il->id));
             strcat(str, "#W.");
+#endif
 
             ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
 
@@ -18694,7 +18661,10 @@ void ccMenuCtrl::PresentMenu()
 
             strcpy(str2, "#G");
             strcat(str2, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
-            strcat(str2, "#W.");
+            strcat(str2, LOCALIZED("#W.", "#W.", "#W", "#W.", "#W."));
+#if LANGUAGE == LANGUAGE_GERMAN
+            strcat(str2, ccKanjiStrSeparate(presentMenuHelp[trapNum + 3], 1));
+#endif
             ccMsg->OpenInfo(str, str2, 0, 0, -1, -1);
 
             if (trapNum == 2) {
@@ -19043,7 +19013,7 @@ void ccMenuCtrl::SellMenuDisp()
     font->SetAlpha(alpha);
     font->SetPos(107, 298);
     font->MakeNum(0, 7, plw.pw->base->gold);
-    font->MakePacketStr((char*)"GP", 0);
+    font->MakePacketStr((char*)LOCALIZED("GP", "PO", "GM", "MO", "PO"), 0);
 
     if (exceptionDisp == 2) {
         n0 = ml->x * 14 + 87;
@@ -19060,7 +19030,7 @@ void ccMenuCtrl::SellMenuDisp()
             pr = 9999999;
         }
         font->MakeNum(0, 7, pr);
-        font->MakePacketStr((char*)"GP", 0);
+        font->MakePacketStr((char*)LOCALIZED("GP", "PO", "GM", "MO", "PO"), 0);
 
         font->SetPos(n0 + 134, n1);
         font->MakeNum(0, 2, waitCount);
@@ -19535,7 +19505,7 @@ void ccMenuCtrl::BuyMenuDisp()
             font->SetAlpha(alpha);
             font->SetPos(187, i * 20 + 112);
             font->MakeNum(0, 7, ccGetItemPrice(il[n0] >> 16, il[n0] & 0xFFFF));
-            font->MakePacketStr((char*)"GP", 0);
+            font->MakePacketStr((char*)LOCALIZED("GP", "PO", "GM", "MO", "PO"), 0);
             itemIcon->SetAlpha(alpha);
             itemIcon->SetPos(51.0f, i * 20 + 110);
             itemIcon->MakePacket(ccGetItemIcon(il[n0] >> 16, il[n0] & 0xFFFF), 1);
@@ -19561,7 +19531,7 @@ void ccMenuCtrl::BuyMenuDisp()
     font->SetAlpha(alpha);
     font->SetPos(107, 298);
     font->MakeNum(0, 7, plw.pw->base->gold);
-    font->MakePacketStr((char*)"GP", 0);
+    font->MakePacketStr((char*)LOCALIZED("GP", "PO", "GM", "MO", "PO"), 0);
     if (exceptionDisp == 2) {
         n0 = ml->x * 14 + 87;
         n1 = (ml->select - ml->dy) * 20 + 112;
@@ -19583,7 +19553,7 @@ void ccMenuCtrl::BuyMenuDisp()
         font->SetAlpha(alpha);
         font->SetPos(n0 + 8, n1);
         font->MakeNum(0, 7, i);
-        font->MakePacketStr((char*)"GP", 0);
+        font->MakePacketStr((char*)LOCALIZED("GP", "PO", "GM", "MO", "PO"), 0);
         font->SetPos(n0 + 134, n1);
         font->MakeNum(0, 2, waitCount);
         menuWindow->SetPos(n0, n1 + 32);
@@ -19932,15 +19902,15 @@ void ccMenuCtrl::RecordMenuDisp()
         menuWindow->SetColor(7);
         menuWindow->SetAlpha(alpha);
         menuWindow->SetPos(39.0f, 96.0f);
-        menuWindow->DispSquare(ml->x, ml->y, 0);
+        menuWindow->DispSquare(LOCALIZED(ml->x, 14, 13, 12, 13), ml->y, 0);
 
         for (i = 0; i < ml->y; i++) {
             if (ml->index == i) {
-                menuWindow->DispSelectCursol(39.0f, i * 20 + 112, 11, ml->index, alpha, 3);
+                menuWindow->DispSelectCursol(39.0f, i * 20 + 112, LOCALIZED(11, 14, 13, 12, 13), ml->index, alpha, 3);
             }
             menuKanji->SetPos(53.0f, i * 20 + 112);
             menuKanji->MakePacket(4, 1);
-            menuKanji->SetPos(149.0f, i * 20 + 112);
+            menuKanji->SetPos(LOCALIZED(149.0f, 173.0f, 149.0f, 173.0f, 141.0f), i * 20 + 112);
             menuKanji->MakePacket(i, 1);
         }
         break;
@@ -19990,7 +19960,7 @@ void ccMenuCtrl::RecordMenuDisp()
 
             menuKanji->SetPos(n0 + 14, i * 20 + 80);
             menuKanji->MakePacket(3, 1);
-            font->SetPos(n0 + 56, i * 20 + 82);
+            font->SetPos(n0 + LOCALIZED(56, 74, 56, 56, 56), i * 20 + 82);
             if (i < 9) {
                 font->MakeNum(0, 1, 0);
                 font->MakeNum(0, 1, i + 1);
@@ -20001,10 +19971,10 @@ void ccMenuCtrl::RecordMenuDisp()
             font->MakePacketStr((char*)":", 0);
             if (info->status) {
                 ccKanjiStrcat(str, info->name, 16);
-                settingKanji[sk]->SetPos(n0 + 95, i * 20 + 80);
+                settingKanji[sk]->SetPos(n0 + LOCALIZED(95, 113, 95, 95, 95), i * 20 + 80);
                 settingKanji[sk]->MakePacket(n1, 1);
                 font->SetPos(n0 + 220, i * 20 + 80);
-                font->MakePacketStr((char*)"Lv.", 0);
+                font->MakePacketStr((char*)LOCALIZED("Lv.", "Nv.", "Lv.", "Lv.", "Nv."), 0);
                 font->SetPos(n0 + 250, i * 20 + 80);
                 if (info->level < 10) {
                     font->MakeNum(0, 1, 0);
@@ -20041,7 +20011,7 @@ void ccMenuCtrl::RecordMenuDisp()
             else {
                 ccKanjiStrcat(str, recordMenuStr + 32, 16);
 
-                settingKanji[sk]->SetPos(n0 + 95, i * 20 + 80);
+                settingKanji[sk]->SetPos(n0 + LOCALIZED(95, 113, 95, 95, 95), i * 20 + 80);
                 settingKanji[sk]->MakePacket(n1, 1);
             }
             if (n1 == 7) {
@@ -20240,11 +20210,15 @@ void ccMenuCtrl::ItemDepositMenu()
             il = &itlist[ml->select];
 
             dec2sjis(waitCount, strN, 16, 0);
+#if LANGUAGE == LANGUAGE_SPANISH
+            sprintf(str, "Depositas %s unidades de #G%s#W.", strN, ccGetItemName(il->category, il->id));
+#else
             strcpy(str, ccKanjiStrSeparate(itemDepositMenuHelp[1], 0));
             strcat(str, strN);
             strcat(str, " #G");
             strcat(str, ccGetItemName(il->category, il->id));
             strcat(str, "#W.");
+#endif
             ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
 
             exceptionDisp = 0;
@@ -20569,16 +20543,26 @@ void ccMenuCtrl::ItemDrawMenu()
         if (!menuStatus) {
             char str[65];
             char strN[33];
+#if LANGUAGE == LANGUAGE_GERMAN
+            char str2[48];
+#endif
             SetPlItemList(ml->page, itlist, 0);
             il = &itlist[ml->select];
 
             dec2sjis(waitCount, strN, 16, 0);
+#if LANGUAGE == LANGUAGE_GERMAN
+            sprintf(str, "%s Stück #G%s#W", strN, ccGetItemName(il->category, il->id));
+            sprintf(str2, "werden eingepackt.");
+#elif LANGUAGE == LANGUAGE_SPANISH
+            sprintf(str, " Retiras %s unidades de #G%s#W.", strN, ccGetItemName(il->category, il->id));
+#else
             strcpy(str, ccKanjiStrSeparate(itemDrawMenuHelp[1], 0));
             strcat(str, strN);
             strcat(str, " #G");
             strcat(str, ccGetItemName(il->category, il->id));
             strcat(str, "#W.");
-            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+#endif
+            ccMsg->OpenInfo(str, LOCALIZED(0, 0, str2, 0, 0), 0, 0, -1, -1);
 
             exceptionDisp = 0;
             menuStatus = 1;
@@ -21604,7 +21588,7 @@ static int ccGetGtNewColor(int w0, int w1, int w2, int x0, int x1, int x2, int n
 }
 
 // Markers coloured by rank against the other two words
-extern "C" const char menuWordTitleStr[] = "WORD";
+extern "C" const char menuWordTitleStr[] = LOCALIZED("WORD", "MONDE", "WORT", "PAROLA", "PALABRA");
 void ccMenuCtrl::GtNewMenuDisp()
 {
     ccMenuList* ml;
@@ -21691,7 +21675,7 @@ void ccMenuCtrl::GtNewMenuDisp()
         strcat(str, ccKanjiStrSeparate(gtNewStr0, 2));
         strcat(str, ccKanjiStrSeparate(gtNewStr0, 3));
         strcat(str, ccKanjiStrSeparate(gtNewStr0, worldman->GetFieldAttrb() + 4));
-        ccKanjiStrcat(str, "Area Information", 16);
+        ccKanjiStrcat(str, LOCALIZED("Area Information", "Information Zone", "Gebietsinfo", "Dati sull'area", "Datos de la zona"), 16);
         menuKanji->SetClm(16, 0, 0, 1);
         menuKanji->Extract(str);
         y = yb + 112;
@@ -21738,7 +21722,7 @@ void ccMenuCtrl::GtNewMenuDisp()
         font->SetColor(7);
         font->SetAlpha(kanjiAlpha);
         font->ccSprite::SetPos(85, y + 36);
-        font->MakePacketStr((char*)"Lv.", 0);
+        font->MakePacketStr((char*)LOCALIZED("Lv.", "Nv.", "Lv.", "Lv.", "Nv."), 0);
         ltp = game->areaLevel;
         if (ltp <= 0 || game->area == 0) {
             wpm = worldman->wordparam;
@@ -21777,7 +21761,7 @@ void ccMenuCtrl::GtNewMenuDisp()
 
     y = yb + 112;
     menuWindow->SetPos(206.0f, y);
-    menuWindow->DispSquare(17, 9, "STATUS");
+    menuWindow->DispSquare(17, 9, LOCALIZED("STATUS", "STATUT", "STATUS", "STATO", "ESTADO"));
     str[0] = 0;
     for (i = 0; i < 8; i++) {
         ccKanjiStrcat(str, gtNewStr1[i], 16);
@@ -23049,7 +23033,7 @@ ccHackMenu::ccHackMenu(ccStream* c)
     hackMask = new ccSprite;
     hackMask->SetPrim(4, 0);
     SetAlphaBlendType(hackMask, 1);
-    hackMask->SetTex("xdhhack", "TEX_xdhroma1", 1);
+    hackMask->SetTex("xdhhack" LANGUAGE_SUFFIX, "TEX_xdhroma1", 1);
     hackMask->SetDrawLayer(maskLayer);
     hackMask->SetTexPos(0, 0, 4);
     hackMask->SetTexelSize(56, 48);
@@ -23433,7 +23417,7 @@ void ccMenuCtrl::GtHackMenu()
         }
 
         menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, SCREEN_W, 448.0f);
-        ccs = ccStream::GetCCSAdrs("xdhhack");
+        ccs = ccStream::GetCCSAdrs("xdhhack" LANGUAGE_SUFFIX);
         hm = new ccHackMenu(ccs);
         for (i = 0; i < 55; i++) {
             hm->Draw();
@@ -23813,9 +23797,13 @@ void ccMenuCtrl::PartyInMenuT()
         reverseHead = 2;
         SetKanji(menuKanji, dialogDefault);
 
+#if LANGUAGE == LANGUAGE_GERMAN
+        sprintf(str, "%s zur Gruppe hinzufügen.", saveData->GetSpcParam(faceNum)->base.name);
+#else
         strcpy(str, ccKanjiStrSeparate(partyInMenuInfo[0], 0));
         strcat(str, saveData->GetSpcParam(faceNum)->base.name);
         strcat(str, ccKanjiStrSeparate(partyInMenuInfo[0], 1));
+#endif
 
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
         menuWindow->InitCursol(1);
@@ -25306,7 +25294,7 @@ void ccMenuCtrl::GusoRaceMenuDisp()
         settingKanji[0]->MakePacket(2, 1);
         settingKanji[0]->SetPos(x + 150, 160.0f);
         settingKanji[0]->MakePacket(3, 1);
-        settingKanji[0]->SetPos(x + 204, 160.0f);
+        settingKanji[0]->SetPos(x + LOCALIZED(204, 212, 224, 204, 204), 160.0f);
         settingKanji[0]->MakePacket(4, 1);
         settingKanji[0]->SetPos(x + 300, 160.0f);
         settingKanji[0]->MakePacket(5, 1);
@@ -25588,6 +25576,9 @@ void ccMenuCtrl::RegistMenu()
     int type;
     char str[2][80];
     ccMsgData m;
+#if LANGUAGE == LANGUAGE_GERMAN || LANGUAGE == LANGUAGE_ITALIAN || LANGUAGE == LANGUAGE_SPANISH
+    char str2[48];
+#endif
     char num[8];
 
     ml = &menuList[menu];
@@ -25688,9 +25679,19 @@ void ccMenuCtrl::RegistMenu()
     case 3:
         if (itemNum) {
             dec2sjis(itemNum, num, 2, 0);
+#if LANGUAGE == LANGUAGE_ITALIAN
+            sprintf(str[0], "Sono stati registrati nell'elenco");
+            sprintf(str[1], "%i oggetti in tuo possesso.", itemNum);
+            OpenInfo2(str[0], str[1]);
+#elif LANGUAGE == LANGUAGE_SPANISH
+            sprintf(str[0], "%i de tus objetos han quedado", itemNum);
+            sprintf(str[1], "registrados en la lista.");
+            OpenInfo2(str[0], str[1]);
+#else
             strcpy(str[0], num);
             strcat(str[0], ccKanjiStrSeparate(registMenuHelp[1], 0));
             OpenInfo2(str[0], ccKanjiStrSeparate(registMenuHelp[1], 1));
+#endif
             proccess++;
             break;
         }
@@ -25711,10 +25712,20 @@ void ccMenuCtrl::RegistMenu()
         break;
     case 6:
         if (trapNum) {
+#if LANGUAGE == LANGUAGE_ITALIAN
+            sprintf(str[0], "Sono stati registrati nell'elenco");
+            sprintf(str[1], "%i oggetti al Ritiro dell'Elfo.", trapNum);
+            OpenInfo2(str[0], str[1]);
+#elif LANGUAGE == LANGUAGE_SPANISH
+            sprintf(str[0], "%i objetos del Refugio del elfo", trapNum);
+            sprintf(str[1], "han quedado registrados en la lista.");
+            OpenInfo2(str[0], str[1]);
+#else
             dec2sjis(trapNum, num, 2, 0);
             strcpy(str[0], num);
             strcat(str[0], ccKanjiStrSeparate(registMenuHelp[2], 0));
             OpenInfo2(str[0], ccKanjiStrSeparate(registMenuHelp[2], 1));
+#endif
             proccess++;
             break;
         }
@@ -25877,17 +25888,35 @@ void ccMenuCtrl::RegistMenu()
             break;
         }
 
+#if LANGUAGE == LANGUAGE_GERMAN
+        sprintf(str[0], "#LAnzahl der eingetragenen Gegenstände: %i", temp[0]);
+        sprintf(str[1], "Anzahl der noch einzutragenden Gegenstände,");
+        sprintf(str2, "um die Liste zu vervollständigen: %i", temp[1] - temp[0]);
+#elif LANGUAGE == LANGUAGE_ITALIAN
+        sprintf(str[0], "Oggetti registrati: %i", temp[0]);
+        sprintf(str[1], "Per completare l'elenco devi");
+        sprintf(str2, "registrare ancora %i oggetti.", temp[1] - temp[0]);
+#elif LANGUAGE == LANGUAGE_SPANISH
+        sprintf(str[0], "Número de objetos registrados: %i", temp[0]);
+        sprintf(str[1], "Falta registrar %i objetos", temp[1] - temp[0]);
+        sprintf(str2, "más para completar la lista. ");
+#else
         strcpy(str[0], ccKanjiStrSeparate(registMenuHelp[3], 0));
         dec2sjis(temp[0], num, 3, 0);
         strcat(str[0], num);
         dec2sjis(temp[1] - temp[0], num, 3, 0);
         strcpy(str[1], num);
         strcat(str[1], ccKanjiStrSeparate(registMenuHelp[3], 1));
+#endif
         m.emode = 0x100;
         m.str[0] = 0;
         m.str[1] = str[0];
         m.str[2] = str[1];
+#if LANGUAGE == LANGUAGE_GERMAN || LANGUAGE == LANGUAGE_ITALIAN || LANGUAGE == LANGUAGE_SPANISH
+        m.str[3] = str2;
+#else
         m.str[3] = ccKanjiStrSeparate(registMenuHelp[3], 2);
+#endif
         ccMsg->DispMsg(&m, 0);
         break;
     case 42:

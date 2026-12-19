@@ -17,6 +17,7 @@ from tools.buildtools.split import Program, names_by_unit, read_split
 from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS, compiler_path
 
 SEGMENT_ALIGNMENT = 0x80
+LANGUAGES = ('english', 'french', 'german', 'italian', 'spanish')
 WIBO = 'tools/toolchain/wibo'
 PATCHER = 'tools/buildtools/elf_patcher.py'
 BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iinclude -Isrc'
@@ -102,6 +103,11 @@ def source_path(unit):
                  if p.suffix.lower() in ('.c', '.cpp', '.s', '.dsm')), None)
 
 
+def language_flags(language):
+    """Translated headers come first; the languages other than English have their own programs."""
+    return f'-DLANGUAGE=LANGUAGE_{language.upper()} -Iinclude/{language} {BASE_FLAGS}' if language else BASE_FLAGS
+
+
 def prefix_output(prefix):
     return f'build/{Path(prefix).stem}.mch'
 
@@ -117,16 +123,32 @@ def unit_defines(settings):
     return [flag for flag in shlex.split(settings.get('flags', '')) if flag.startswith('-D')]
 
 
-def configure(clean, linker_profile=None):
+def read_layout(language):
     layout = tomllib.loads(Path('config/layout.toml').read_text())
+    if language != 'english':
+        changes = tomllib.loads(Path('config', language, 'layout.toml').read_text())
+        layout['game'].update(changes['game'])
+        layout['fonts'].update(changes['fonts'])
+        for unit, successor in changes.get('before', {}).items():
+            for units in layout['targets'].values():
+                if unit in units:
+                    units.remove(unit)
+                    units.insert(units.index(successor), unit)
+    return layout
+
+
+def configure(clean, linker_profile=None, language='english'):
+    layout = read_layout(language)
     game = layout['game']
+    subdirectory = '' if language == 'english' else language
+    config, iso = Path('config', subdirectory), Path('iso', subdirectory)
     if linker_profile is None:
         linker_profile = 'january' if Path(JANUARY_LINKER).is_file() else 'december'
     linker = {'january': JANUARY_LINKER, 'december': LINKER}[linker_profile]
     if not Path(linker).is_file():
         raise SystemExit(f'Missing {linker}. Run `python tools/setup.py` first.')
     print(f'Using {linker_profile} MWLD: {linker}')
-    subprocess.run(['sha1sum', '-c', 'config/iso.sha1'], check=True)
+    subprocess.run(['sha1sum', '-c', str(config / 'iso.sha1')], check=True)
     if clean:
         for name in ('build', 'assets'):
             path = Path(name).resolve()
@@ -135,7 +157,7 @@ def configure(clean, linker_profile=None):
                 shutil.rmtree(path)
     Path('build').mkdir(exist_ok=True)
     main_basename = game['main']
-    retail = read_elf(Path('iso', main_basename).read_bytes())
+    retail = read_elf((iso / main_basename).read_bytes())
     symbol_list = game.get('symbols')
     rom_data = retail.get_segment(0).data()
     vubins = {}
@@ -158,6 +180,7 @@ def configure(clean, linker_profile=None):
         python = python.relative_to(Path.cwd())
     align_text = layout.get('align', {}).get('text', {})
     orders = layout.get('order', {})
+    base_flags = language_flags(game.get('language'))
 
     manifest_objects, commands = [], []
     with open('build.ninja', 'w') as file:
@@ -169,9 +192,9 @@ def configure(clean, linker_profile=None):
         ninja.rule('ee_as', '${cross}as $asflags -o $out $in', description='AS $in')
         ninja.rule('mw_as', f'$python -m tools.buildtools.mw_as {WIBO} {MW_ASSEMBLER} $in $out', description='MW AS $in')
         ninja.rule('dvp_as', f'{DVP_ASSEMBLER} -o $out $in', description='DVP AS $in')
-        ninja.rule('mwcc', f'$python -m tools.buildtools.mwcc {WIBO} $compiler $in $out {BASE_FLAGS} $flags && $python -m tools.buildtools.elf_patcher $patch $out',
+        ninja.rule('mwcc', f'$python -m tools.buildtools.mwcc {WIBO} $compiler $in $out {base_flags} $flags && $python -m tools.buildtools.elf_patcher $patch $out',
                    description='MWCC $in', depfile='$out.d', deps='gcc')
-        ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc --precompile {WIBO} $compiler $in $out {BASE_FLAGS} $flags -lang c++',
+        ninja.rule('mwcc_pch', f'$python -m tools.buildtools.mwcc --precompile {WIBO} $compiler $in $out {base_flags} $flags -lang c++',
                    description='MWCC PCH $in', depfile='$out.d', deps='gcc')
         ninja.rule('ee_gcc', '$python -m tools.buildtools.ee_gcc --compiler $gcc --cpp $gcc_cpp --assembler $gcc_as '
                              '--assembler-cpu $gcc_as_cpu $source_dir $libgcc_layout --source $in --output $out -- $flags && $python -m tools.buildtools.elf_patcher $patch $out',
@@ -188,9 +211,9 @@ def configure(clean, linker_profile=None):
         split_units = {piece.unit for piece in read_split(game['split'])} if 'split' in game else set()
         built = set(layout.get('source', {}).get('units', ())) if split_units else None
         if split_units:
-            ninja.rule('split', f'$python -m tools.buildtools.split --split $in {f"--symbols {symbol_list} " if symbol_list else ""}--stamp $out iso {main_basename}', description='SPLIT $in', restat=True)
+            ninja.rule('split', f'$python -m tools.buildtools.split --split $in {f"--symbols {symbol_list} " if symbol_list else ""}--stamp $out {iso} {main_basename}', description='SPLIT $in', restat=True)
             ninja.build('build/split.ok', 'split', game['split'],
-                        implicit=['tools/buildtools/split.py', *([symbol_list] if symbol_list else []), *(f'iso/{info["basename"]}' for info in targets_meta.values())],
+                        implicit=['tools/buildtools/split.py', *([symbol_list] if symbol_list else []), *(str(iso / info["basename"]) for info in targets_meta.values())],
                         implicit_outputs=[f'build/split/{unit}.o' for unit in sorted(split_units)])
 
         base_deps = [CROSS + 'objcopy', 'tools/buildtools/mwcc.py', 'tools/setup.py', PATCHER]
@@ -271,7 +294,7 @@ def configure(clean, linker_profile=None):
             linker=linker,
         )
         if symbol_list:
-            manifest['keep'] = names_by_unit(read_split(game['split']), Program('iso', main_basename, symbol_list))
+            manifest['keep'] = names_by_unit(read_split(game['split']), Program(iso, main_basename, symbol_list))
         write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
         rom_outputs = [f'build/{info["basename"]}.rom' for info in targets_meta.values()]
         map_outputs = [f'build/{info["basename"]}.map' for info in targets_meta.values()]
@@ -279,8 +302,8 @@ def configure(clean, linker_profile=None):
         ninja.build(f'build/{main_basename}.elf', 'mwld', 'build/link.json',
                     implicit=[o['path'] for o in manifest_objects] + link_tools,
                     implicit_outputs=['build/link.lcf', f'build/{main_basename}.xMAP', *rom_outputs, *map_outputs])
-        ninja.build('build/iso.ok', 'sha1sum', 'config/iso.sha1', implicit=[f'iso/{info["basename"]}' for info in targets_meta.values()])
-        ninja.build('build/rom.ok', 'sha1sum', 'config/rom.sha1', implicit=rom_outputs)
+        ninja.build('build/iso.ok', 'sha1sum', str(config / 'iso.sha1'), implicit=[str(iso / info["basename"]) for info in targets_meta.values()])
+        ninja.build('build/rom.ok', 'sha1sum', str(config / 'rom.sha1'), implicit=rom_outputs)
         ninja.default(['build/iso.ok', 'build/rom.ok'])
     write_file('compile_commands.json', json.dumps(commands, indent=2) + '\n')
     print(f'Configured {len(targets_meta)} images ({len(manifest_objects)} objects).')
@@ -291,5 +314,6 @@ if __name__ == '__main__':
     parser.add_argument('--clean', action='store_true', help='remove previous build and extracted assets')
     parser.add_argument('--linker-profile', choices=('january', 'december'),
                         help='select MWLD (default: January 2002 when installed, otherwise December 2000)')
+    parser.add_argument('--language', default='english', choices=LANGUAGES, help='select the programs to build (default: english)')
     args = parser.parse_args()
-    configure(args.clean, args.linker_profile)
+    configure(args.clean, args.linker_profile, args.language)

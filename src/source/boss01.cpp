@@ -209,7 +209,7 @@ ccBoss01::ccBoss01()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x11");
+    ccsc = ccStream::GetCCSAdrs("x11" LANGUAGE_SUFFIX);
 
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
 

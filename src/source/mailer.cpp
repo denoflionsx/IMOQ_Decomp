@@ -158,7 +158,7 @@ MailList_control::MailList_control()
 
     resmask = new ccMask(300, 0);
     resmask->layer = resLayer;
-    resmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    resmask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
 
     InfoKanji = new ccKanji[1];
 
@@ -1674,7 +1674,7 @@ int MailList_control::InfoWindow()
 {
     SetViewFrame(resLayer, 160.0f, 50.0f, ressize.wid, ressize.hi, 0.85714287f);
 
-    InfoKanji->SetPos(48.0f, 28.0f);
+    InfoKanji->SetPos(LOCALIZED(48.0f, 48.0f, 67.0f, 72.0f, 48.0f), 28.0f);
 
     InfoKanji->Disp(STR_NEWMAIL, -1, 1.0f, 1.0f);
     ResWindow(0, 0);
@@ -1687,7 +1687,7 @@ void MailList_control::InfoWindowEnd()
 {
     SetViewFrame(resLayer, 200.0f, 150.0f, ressize.wid, ressize.hi, 0.85714287f);
 
-    InfoKanji->SetPos(72.0f, 30.0f);
+    InfoKanji->SetPos(LOCALIZED(72.0f, 52.0f, 52.0f, 55.0f, 46.0f), 30.0f);
 
     InfoKanji->Disp(STR_SEND_COMP, -1, 1.0f, 1.0f);
     ResWindow(0, 0);

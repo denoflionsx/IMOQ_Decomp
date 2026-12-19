@@ -331,7 +331,7 @@ ccBoss08_c::ccBoss08_c()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
 
     anm = new ccAnm;
 
@@ -1964,7 +1964,7 @@ ccBoss08Eye::ccBoss08Eye()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
 
     anm = new ccAnm;
     ChangeAction(0, 0, 4);
@@ -2162,7 +2162,7 @@ ccBoss08KillerEye::ccBoss08KillerEye()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x81");
+    ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
 
     anm = new ccAnm;
 

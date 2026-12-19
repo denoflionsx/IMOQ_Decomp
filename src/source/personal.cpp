@@ -72,10 +72,10 @@ short debuffSkillAttributeTable[6] = { 169, 170, 171, 172, 173, 174 };
 short buffSkillAbilityTable[6] = { 181, 182, 183, 184, 185, 186 };
 short buffSkillAttributeTable[6] = { 187, 188, 189, 190, 191, 192 };
 char* attributeStrTbl[8] = {
-    "!", "?", "Earth", "Water", "Fire", "Wood", "Thunder", "Darkness",
+    "!", "?", LOCALIZED("Earth", "Terre", "Erde", "Terra", "Tierra"), LOCALIZED("Water", "Eau", "Wasser", "Acqua", "Agua"), LOCALIZED("Fire", "Feu", "Feuer", "Fuoco", "Fuego"), LOCALIZED("Wood", "Bois", "Holz", "Legno", "Madera"), LOCALIZED("Thunder", "Tonnerre", "Donner", "Tuono", "Trueno"), LOCALIZED("Darkness", "Ténèbres", "Dunkelheit", "Buio", "Oscuridad"),
 };
 char* attributeStrTbl2[8] = {
-    "!", "?", "Wood", "Fire", "Water", "Earth", "Darkness", "Thunder",
+    "!", "?", LOCALIZED("Wood", "Bois", "Holz", "Legno", "Madera"), LOCALIZED("Fire", "Feu", "Feuer", "Fuoco", "Fuego"), LOCALIZED("Water", "Eau", "Wasser", "Acqua", "Agua"), LOCALIZED("Earth", "Terre", "Erde", "Terra", "Tierra"), LOCALIZED("Darkness", "Ténèbres", "Dunkelheit", "Buio", "Oscuridad"), LOCALIZED("Thunder", "Tonnerre", "Donner", "Tuono", "Trueno"),
 };
 
 ccAISystem* ccAISys;

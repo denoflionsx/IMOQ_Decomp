@@ -65,39 +65,7 @@ static signed short defTitleOptionMenu[8] = { 5, 9, 5, 2, 3, 4, 5, 11 };
 static signed short defDialogMenu[5] = { 11, 6, 2, -1, -1 };
 static signed short defNothingMenu[3] = { 4, 0, 0 };
 
-// Every option, once a cleared Volume 4 save exists
-static ccMenuElement dtMenuElementDataAll[13] = {
-    { "Options", "OPTION", defOptionMenuAll },
-    { "Options", 0, defTitleOptionMenuAll },
-    { "Controller", 0, defNothingMenu },
-    { "Vibration", 0, defNothingMenu },
-    { "Adjust Screen", 0, defNothingMenu },
-    { "Sound", 0, defNothingMenu },
-    { "Title Screen", 0, defDialogMenu },
-    { "\x83\x74\x83\x46\x81\x5B\x83\x68", 0, defNothingMenu },
-    { "\x83\x5A\x81\x5B\x83\x75\x91\x49\x91\xF0", 0, defDialogMenu },
-    { "\x83\x5A\x81\x5B\x83\x75", 0, defNothingMenu },
-    { "Voiceover", 0, defNothingMenu },
-    { "Movie Text", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-};
-
-// Without the voice option
-static ccMenuElement dtMenuElementData[13] = {
-    { "Options", "OPTION", defOptionMenu },
-    { "Options", 0, defTitleOptionMenu },
-    { "Controller", 0, defNothingMenu },
-    { "Vibration", 0, defNothingMenu },
-    { "Adjust Screen", 0, defNothingMenu },
-    { "Sound", 0, defNothingMenu },
-    { "Title Screen", 0, defDialogMenu },
-    { "\x83\x74\x83\x46\x81\x5B\x83\x68", 0, defNothingMenu },
-    { "\x83\x5A\x81\x5B\x83\x75\x91\x49\x91\xF0", 0, defDialogMenu },
-    { "\x83\x5A\x81\x5B\x83\x75", 0, defNothingMenu },
-    { "Voiceover", 0, defNothingMenu },
-    { "Movie Text", 0, defNothingMenu },
-    { 0, 0, defNothingMenu },
-};
+#include "source/dtmenu_text.inc"
 
 // Splits a help string into up to three lines and opens the window with them
 void ccOpenInfoStr(char* str)
@@ -2485,17 +2453,17 @@ void ccDtMenu::SaveMenuDisp()
         menuWindow->SetColor(7);
         menuWindow->SetAlpha(alpha);
         menuWindow->SetPos(179.0f, 136.0f);
-        menuWindow->DispSquare(ml->x, ml->y, 0);
+        menuWindow->DispSquare(LOCALIZED(ml->x, 14, 13, 12, 13), ml->y, 0);
         for (i = 0; i < ml->y; i++) {
             if (ml->index == i) {
-                menuWindow->DispSelectCursol(179.0f, i * 20 + 152, 11, ml->index, alpha, 3);
+                menuWindow->DispSelectCursol(179.0f, i * 20 + 152, LOCALIZED(11, 14, 13, 12, 13), ml->index, alpha, 3);
             }
 
             menuKanji->SetColor(7);
             menuKanji->SetAlpha(alpha);
             menuKanji->SetPos(193.0f, i * 20 + 152);
             menuKanji->MakePacket(4, 1);
-            menuKanji->SetPos(289.0f, i * 20 + 152);
+            menuKanji->SetPos(LOCALIZED(289.0f, 313.0f, 289.0f, 313.0f, 281.0f), i * 20 + 152);
             menuKanji->MakePacket(i, 1);
         }
         break;

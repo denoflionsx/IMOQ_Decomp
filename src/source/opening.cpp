@@ -717,19 +717,19 @@ void ccOpening_Control::SetVolCcs()
 
     switch (m_NowVol) {
     case 1:
-        ccsc = ccStream::GetCCSAdrs("title1");
+        ccsc = ccStream::GetCCSAdrs("title1" LANGUAGE_SUFFIX);
         break;
 
     case 2:
-        ccsc = ccStream::GetCCSAdrs("title2");
+        ccsc = ccStream::GetCCSAdrs("title2" LANGUAGE_SUFFIX);
         break;
 
     case 3:
-        ccsc = ccStream::GetCCSAdrs("title3");
+        ccsc = ccStream::GetCCSAdrs("title3" LANGUAGE_SUFFIX);
         break;
 
     case 4:
-        ccsc = ccStream::GetCCSAdrs("title4");
+        ccsc = ccStream::GetCCSAdrs("title4" LANGUAGE_SUFFIX);
         break;
     }
 
@@ -792,16 +792,16 @@ void ccOpening_Control::Init()
 
     switch (m_NowVol) {
     case 1:
-        m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title1" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 2:
-        m_Cur->SetTex("title2", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title2" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 3:
-        m_Cur->SetTex("title3", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title3" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 4:
-        m_Cur->SetTex("title4", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title4" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     }
 
@@ -911,7 +911,7 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 450;
         }
         else {
-            tsmStrm->param[0] = 0;
+            tsmStrm->param[0] = LOCALIZED(0, 140, 141, 142, 143);
             MaxFlame = 410;
         }
 
@@ -923,7 +923,7 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 490;
         }
         else {
-            tsmStrm->param[0] = 21;
+            tsmStrm->param[0] = LOCALIZED(21, 144, 145, 146, 147);
             MaxFlame = 450;
         }
 
@@ -935,7 +935,7 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 490;
         }
         else {
-            tsmStrm->param[0] = 50;
+            tsmStrm->param[0] = LOCALIZED(50, 148, 149, 150, 151);
             MaxFlame = 450;
         }
 
@@ -947,7 +947,7 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 490;
         }
         else {
-            tsmStrm->param[0] = 75;
+            tsmStrm->param[0] = LOCALIZED(75, 152, 153, 154, 155);
             MaxFlame = 450;
         }
         break;

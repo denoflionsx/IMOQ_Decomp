@@ -1231,7 +1231,7 @@ void ccMenuWindow::DispPageCursol(int f)
         x = dx;
         y = dy;
 
-        char* str = "WAIT";
+        char* str = LOCALIZED("WAIT", "ATTENDS", "WARTE", "ATTENDI", "ESPERA");
         slong len = strlen(str);
         float ofs = -(len / 2) * 9;
 
@@ -1275,7 +1275,7 @@ void ccInitMenuWindow(ccLayer* layer)
 {
     menuWin = new ccSprite;
     if (game->status != 1) {
-        menuWin->SetTex("xwindow", "TEX_xwindo00", 1);
+        menuWin->SetTex("xwindow" LANGUAGE_SUFFIX, "TEX_xwindo00", 1);
     }
     else {
         menuWin->SetTex("xwindo10", "TEX_xwindo10", 1);

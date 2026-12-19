@@ -4871,9 +4871,21 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     char str0[64];
 
                     strcpy(str0, "#Y");
+#if LANGUAGE == LANGUAGE_SPANISH
+                    char* str1 = (char*)"Ahora tienes ";
+#else
                     char* str1 = ccKanjiStrSeparate(getItemMenuStr, 0);
+#endif
+#if LANGUAGE == LANGUAGE_ENGLISH
                     strcat(str0, saveData->GetSpcParam(eos->code)->base.name);
                     strcat(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
+#else
+                    strcat(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
+                    strcat(str0, saveData->GetSpcParam(eos->code)->base.name);
+#endif
+#if LANGUAGE == LANGUAGE_SPANISH
+                    strcat(str0, "!");
+#endif
                     DispInfo(str1, str0, 0);
                 }
 
@@ -5234,16 +5246,32 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 switch (eos->num) {
                 case 0:
-                    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\DEMO.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\DEMO.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\DEMO.PRG"));
                     break;
                 case 1:
-                    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\DESKTOP.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\DESKTOP.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\DESKTOP.PRG"));
                     break;
                 case 2:
-                    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\TOPPAGE.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\TOPPAGE.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\TOPPAGE.PRG"));
                     break;
                 case 3:
-                    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\GCMN.PRG");
+                    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRF\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRG\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRI\\GCMN.PRG",
+                                               "cdrom0:\\\\PRG_PRS\\GCMN.PRG"));
                     break;
                 }
             }

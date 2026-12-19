@@ -8236,12 +8236,12 @@ void DUNGEON::DrawMap()
             x = (int)(startpos[level][0][0] / 300.0f);
             x = 200 - x;
             y = (int)(startpos[level][0][1] / 300.0f);
-            map1->SetTexPos(232, 45, 1);
-            map1->SetTexelSize(17, 10);
-            map1->SetDrawSize(17.0f, 10.0f);
+            map1->SetTexPos(LOCALIZED(232, 54, 104, 205, 147), LOCALIZED(45, 245, 245, 245, 245), 1);
+            map1->SetTexelSize(LOCALIZED(17, 35, 30, 20, 40), 10);
+            map1->SetDrawSize(LOCALIZED(17.0f, 35.0f, 30.0f, 20.0f, 40.0f), 10.0f);
             map1->SetPos(x * 2 - sx, y * 2 - sy);
             map1->rot = 0.0f;
-            map1->SetCenter(-8.0f, -5.0f);
+            map1->SetCenter(LOCALIZED(-8.0f, -17.0f, -15.0f, -10.0f, -20.0f), -5.0f);
             map1->SetAlpha(alpha);
             if (type != 8 && type != 9) {
                 map1->MakePacket(0, 1);
@@ -8252,12 +8252,12 @@ void DUNGEON::DrawMap()
             x = (int)(startpos[level][1][0] / 300.0f);
             x = 200 - x;
             y = (int)(startpos[level][1][1] / 300.0f);
-            map1->SetTexPos(225, 19, 1);
-            map1->SetTexelSize(30, 10);
-            map1->SetDrawSize(30.0f, 10.0f);
+            map1->SetTexPos(LOCALIZED(225, 56, 113, 205, 151), LOCALIZED(19, 229, 229, 227, 229), 1);
+            map1->SetTexelSize(LOCALIZED(30, 30, 12, 20, 33), LOCALIZED(10, 10, 10, 12, 10));
+            map1->SetDrawSize(LOCALIZED(30.0f, 30.0f, 12.0f, 20.0f, 33.0f), LOCALIZED(10.0f, 10.0f, 10.0f, 12.0f, 10.0f));
             map1->SetPos(x * 2 - sx, y * 2 - sy);
             map1->rot = 0.0f;
-            map1->SetCenter(-15.0f, -5.0f);
+            map1->SetCenter(LOCALIZED(-15.0f, -15.0f, -6.0f, -10.0f, -16.0f), -5.0f);
             map1->SetAlpha(alpha);
             map1->MakePacket(0, 1);
         }

@@ -262,11 +262,11 @@ ccGusoRace::ccGusoRace()
     hudLayer = new ccLayer(100, sysLayer.view);
     hudLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
 
-    countCcs = ccStream::GetCCSAdrs("xp_text");
+    countCcs = ccStream::GetCCSAdrs("xp_text" LANGUAGE_SUFFIX);
     countAnm = new ccAnm;
     countAnm->SetAnm((ccAnmChunk*)countCcs->GetChunkAdrsF("ANM_xp_count_a", 0), 0);
     countAnm->SetFogSw(0);
-    chnutCcs = ccStream::GetCCSAdrs("xp_cup");
+    chnutCcs = ccStream::GetCCSAdrs("xp_cup" LANGUAGE_SUFFIX);
     chnutAnm = new ccAnm;
     chnutAnm->SetAnm((ccAnmChunk*)chnutCcs->GetChunkAdrsF("ANM_xpchnut0", 0), 0);
     chnutAnm->SetFogSw(0);
@@ -275,28 +275,28 @@ ccGusoRace::ccGusoRace()
     outAnm = 0;
     overAnm = 0;
 
-    textCcs = ccStream::GetCCSAdrs("xp_text");
+    textCcs = ccStream::GetCCSAdrs("xp_text" LANGUAGE_SUFFIX);
     timeMask = new ccMask(8, 0);
     timeMask->SetDrawLayer(hudLayer);
-    timeMask->SetTex("xp_text", "TEX_xp_tim_1", 1);
+    timeMask->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xp_tim_1", 1);
     flagMask[0] = new ccMask(1, 0);
     flagMask[0]->SetDrawLayer(hudLayer);
-    flagMask[0]->SetTex("xp_text", "TEX_xpflag02", 1);
+    flagMask[0]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xpflag02", 1);
     flagMask[1] = new ccMask(1, 0);
     flagMask[1]->SetDrawLayer(hudLayer);
-    flagMask[1]->SetTex("xp_text", "TEX_xpflag03", 1);
+    flagMask[1]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xpflag03", 1);
     flagMask[2] = new ccMask(1, 0);
     flagMask[2]->SetDrawLayer(hudLayer);
-    flagMask[2]->SetTex("xp_text", "TEX_xpflag04", 1);
+    flagMask[2]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xpflag04", 1);
     timeMask2[0] = new ccMask(8, 0);
     timeMask2[0]->SetDrawLayer(hudLayer);
-    timeMask2[0]->SetTex("xp_text", "TEX_xp_tim_1", 1);
+    timeMask2[0]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xp_tim_1", 1);
     timeMask2[1] = new ccMask(8, 0);
     timeMask2[1]->SetDrawLayer(hudLayer);
-    timeMask2[1]->SetTex("xp_text", "TEX_xp_tim_1", 1);
+    timeMask2[1]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xp_tim_1", 1);
     timeMask2[2] = new ccMask(8, 0);
     timeMask2[2]->SetDrawLayer(hudLayer);
-    timeMask2[2]->SetTex("xp_text", "TEX_xp_tim_1", 1);
+    timeMask2[2]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xp_tim_1", 1);
     unkA8 = 0;
     lastCourse = 0;
 }
@@ -705,13 +705,13 @@ void ccGusoRace::SetResult()
     rank = saveData->SetGusoRaceRecord(server, time, course + 145);
     if (rank) {
         if (rank < 4) {
-            cupCcs = ccStream::GetCCSAdrs("xp_cup");
+            cupCcs = ccStream::GetCCSAdrs("xp_cup" LANGUAGE_SUFFIX);
             if (!cupAnm) {
                 cupAnm = new ccAnm;
             }
             cupAnm->SetAnm((ccAnmChunk*)cupCcs->GetChunkAdrsF(raceCupAnmName[rank], 0), 0);
             cupAnm->SetFogSw(0);
-            rankCcs = ccStream::GetCCSAdrs("xp_cup");
+            rankCcs = ccStream::GetCCSAdrs("xp_cup" LANGUAGE_SUFFIX);
             if (!rankAnm) {
                 rankAnm = new ccAnm;
             }

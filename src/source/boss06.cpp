@@ -217,7 +217,7 @@ ccBoss06::ccBoss06()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x61");
+    ccsc = ccStream::GetCCSAdrs("x61" LANGUAGE_SUFFIX);
 
     anm = new ccAnm;
 

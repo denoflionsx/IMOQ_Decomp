@@ -319,10 +319,10 @@ void Audio_control::SetData()
     ScrLayer->SetFrame(Tmpsize.x, Tmpsize.y, Tmpsize.wid, Tmpsize.hi);
 
     mask->SetDrawLayer(layer);
-    mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
 
     scrmask->SetDrawLayer(ScrLayer);
-    scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    scrmask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
 }
 
 void Audio_control::ControlDataSet(ccLayer* TempLayer)

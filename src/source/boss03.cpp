@@ -436,7 +436,7 @@ ccBoss03::ccBoss03()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x31");
+    ccsc = ccStream::GetCCSAdrs("x31" LANGUAGE_SUFFIX);
 
     clump = 0;
 
@@ -2699,7 +2699,7 @@ ccBoss03Leaf::ccBoss03Leaf()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x31");
+    ccsc = ccStream::GetCCSAdrs("x31" LANGUAGE_SUFFIX);
 
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_ex31leaf", 0));
 
@@ -3377,7 +3377,7 @@ inline void ccBoss03Leaf::SetBlinkTime(unsigned int t)
 #pragma opt_propagation off
 ccBoss03LeafExplode::ccBoss03LeafExplode()
 {
-    ccStream* ccs = ccStream::GetCCSAdrs("xeffect");
+    ccStream* ccs = ccStream::GetCCSAdrs("xeffect" LANGUAGE_SUFFIX);
 
     m_eff = new ccEffObj((ccEffChunk*)ccs->GetChunkAdrsF("EFF_ex31exp2", 0));
     m_exp = new ccObj((ccObjChunk*)ccs->GetChunkAdrsF("OBJ_ex31exp1", 0), 0, 0);
@@ -3464,7 +3464,7 @@ void ccBoss03LeafExplode::SetMatrix_PosRotZYX(float* _pos, float* _rot)
 #pragma opt_propagation off
 ccBoss03LaserShock::ccBoss03LaserShock()
 {
-    m_ccs = ccStream::GetCCSAdrs("xeffect");
+    m_ccs = ccStream::GetCCSAdrs("xeffect" LANGUAGE_SUFFIX);
 
     obj = 0;
     eff = 0;

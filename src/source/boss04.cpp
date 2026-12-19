@@ -232,7 +232,7 @@ inline void PRED_TEXT::Set(int id)
     float mat[4][4];
     float r;
 
-    anmText.SetAnm(ccStream::GetCCSAdrs("x41"), anmName[id], 0);
+    anmText.SetAnm(ccStream::GetCCSAdrs("x41" LANGUAGE_SUFFIX), anmName[id], 0);
     anmText.SetRenderState(CCRS_ZENABLE, 0);
     cameraGetPos(cpos, camID);
     cpos[3] = 1.0f;
@@ -311,7 +311,7 @@ ccBoss04::ccBoss04()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x41");
+    ccsc = ccStream::GetCCSAdrs("x41" LANGUAGE_SUFFIX);
 
     clump = 0;
 

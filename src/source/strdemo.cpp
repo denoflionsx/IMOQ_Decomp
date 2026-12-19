@@ -1426,8 +1426,8 @@ static void DroppedPartCalls(ccStrPart* part, ccPartCreate* create)
 
 extern const BossSkillNameTbl bossSkillNameTbl[7];
 const BossSkillNameTbl bossSkillNameTbl[7] = {
-    { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 }, { "x03", "TEX_kbi_skl", 2 },
-    { "x04", "TEX_kbi_skl", 2 },       { "x51", "TEX_gol_skl", 1 }, { "x71", "TEX_tal_skl", 1 },
+    { "xeffect" LANGUAGE_SUFFIX, "TEX_detadrain", 0 }, { "x01" LANGUAGE_SUFFIX, "TEX_kbi_skl", 2 }, { "x02" LANGUAGE_SUFFIX, "TEX_kbi_skl", 2 }, { "x03" LANGUAGE_SUFFIX, "TEX_kbi_skl", 2 },
+    { "x04" LANGUAGE_SUFFIX, "TEX_kbi_skl", 2 },       { "x51" LANGUAGE_SUFFIX, "TEX_gol_skl", 1 }, { "x71" LANGUAGE_SUFFIX, "TEX_tal_skl", 1 },
 };
 
 // Both are out of line, after the part classes.
@@ -3498,8 +3498,20 @@ static void Func_str0610(ccTscb* tscb)
 extern const char str0710ClosingLine1[];
 extern const char str0710ClosingLine2[];
 extern const ccEventObjTbl evObjTbl0710[6];
-const char str0710ClosingLine1[] = "We had come so far,\nbut we knew so little...";
-const char str0710ClosingLine2[] = "And now, the true battle is\nabout to begin...";
+const char str0710ClosingLine1[] = LOCALIZED(
+    "We had come so far,\nbut we knew so little...",
+    "Nous étions arrivés si loin,\nen sachant si peu de choses.",
+    "Wir sind schon so weit gekommen,\nund doch wissen wir so wenig.",
+    "Eravamo arrivati così lontano,\nma sapevamo così poco...",
+    "Habíamos llegado muy lejos,\npero sabíamos tan poco..."
+);
+const char str0710ClosingLine2[] = LOCALIZED(
+    "And now, the true battle is\nabout to begin...",
+    "Le vrai combat allait\npouvoir commencer.",
+    "Die wahre Schlacht\nbeginnt.",
+    "E ora, inizia\nla vera battaglia...",
+    "Y ahora la verdadera batalla\niba a comenzar."
+);
 
 // The same objects as str0581
 const ccEventObjTbl evObjTbl0710[6] = {

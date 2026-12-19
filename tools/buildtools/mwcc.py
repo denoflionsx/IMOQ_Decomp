@@ -1,5 +1,6 @@
 """Run MWCC with the same guest path lengths in every checkout."""
 import argparse
+import re
 import shutil
 import subprocess
 import tempfile
@@ -9,12 +10,37 @@ from pathlib import Path, PureWindowsPath
 from tools.setup import MWCC_TOOLCHAINS, compiler_matches
 
 
+def escape(data):
+    """Sources are UTF-8, the game's text is Windows-1252: spell its accented letters as octal escapes."""
+    return re.sub(r'[^\x00-\x7f]', lambda match: f'\\{match[0].encode("cp1252")[0]:03o}', data.decode()).encode()
+
+
+def mirror(source, target, escaped):
+    """Link the contents of a directory, except for the files below it that need their text escaped."""
+    target.mkdir()
+    for path in source.iterdir():
+        if path in escaped:
+            (target / path.name).write_bytes(escape(path.read_bytes()))
+        elif any(path in file.parents for file in escaped):
+            mirror(path, target / path.name, escaped)
+        else:
+            (target / path.name).symlink_to(path)
+
+
 def run(arguments, depfile):
     # MWCC allocates names for its working directory even when #line supplies the debug filenames.
     # The directory name's length changes its heap layout and the order of DWARF types.
+    texts = (path for flag in arguments if flag.startswith('-Iinclude') for path in Path(flag[2:]).glob('source/*'))
+    files = [Path(arguments[-1]), *(path for path in texts if path.is_file())]
+    candidates = {path.resolve() for path in files if not path.read_bytes().isascii()}
     with tempfile.TemporaryDirectory(prefix='mwcc-', dir='/tmp') as temporary:
         for name in ('tools', 'include', 'src', 'build'):
-            (Path(temporary) / name).symlink_to(Path(name).resolve(), target_is_directory=True)
+            directory = Path(name).resolve()
+            escaped = {path for path in candidates if directory in path.parents}
+            if escaped:
+                mirror(directory, Path(temporary) / name, escaped)
+            else:
+                (Path(temporary) / name).symlink_to(directory, target_is_directory=True)
         environment = {'MWCIncludes': 'include'}
         subprocess.run(arguments, cwd=temporary, env=environment, check=True)
         beside = Path(temporary) / Path(arguments[-1]).with_suffix('.d')

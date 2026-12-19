@@ -238,7 +238,7 @@ void Web_control::WebDataSet()
 
     mask = new ccMask(20, 0);
     mask->SetDrawLayer(Layer);
-    mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
     mask->SetTexPos(0, 55, 1);
     mask->SetSize(9, 25);
 
@@ -647,7 +647,7 @@ int Web_control::setPage()
         tscb->SetParam(1, (spointer)Html->html);
 
         WebScrmask->SetDrawLayer(Layer);
-        WebScrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+        WebScrmask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
         HtmlProccess++;
 
         break;

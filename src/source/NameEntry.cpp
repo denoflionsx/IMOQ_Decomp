@@ -782,8 +782,8 @@ void NameEntry_Control::SelName()
             return;
 
         case 2:
-            m_NameNum = strlen("Kite");
-            FillName(m_GameName, "Kite", 14);
+            m_NameNum = strlen(LOCALIZED("Kite", "Kite", "Drachen", "Kite", "Kite"));
+            FillName(m_GameName, LOCALIZED("Kite", "Kite", "Drachen", "Kite", "Kite"), 14);
             break;
         }
     }
@@ -1078,11 +1078,31 @@ void NameEntry_Control::KanjiDraw()
     ccKanji* mlist;
 
     static char* MenuBlockE[5] = {
-        "Default        One Back        Backspace        Enter",
-        "#GDefault       #W One Back        Backspace        Enter",
-        "Default        #GOne Back       #W Backspace        Enter",
-        "Default        One Back        #GBackspace       #W Enter",
-        "Default        One Back        Backspace        #GEnter#W",
+        LOCALIZED("Default        One Back        Backspace        Enter",
+                  "Par défaut       Retour       Effacer       Entrée",
+                  "Standard   Schritt zurück   Zurücksetzen   Eingabe ",
+                  "Predefinito     Indietro       Cancella        Accetta",
+                  "Predet.     Uno atrás      Borrar         Introducir"),
+        LOCALIZED("#GDefault       #W One Back        Backspace        Enter",
+                  "#GPar défaut      #W Retour       Effacer       Entrée",
+                  "#GStandard  #W Schritt zurück   Zurücksetzen   Eingabe ",
+                  "#GPredefinito    #W Indietro       Cancella        Accetta",
+                  "#GPredet.    #W Uno atrás      Borrar         Introducir"),
+        LOCALIZED("Default        #GOne Back       #W Backspace        Enter",
+                  "Par défaut       #GRetour      #W Effacer       Entrée",
+                  "Standard   #GSchritt zurück  #W Zurücksetzen   Eingabe ",
+                  "Predefinito     #GIndietro      #W Cancella        Accetta",
+                  "Predet.     #GUno atrás     #W Borrar         Introducir"),
+        LOCALIZED("Default        One Back        #GBackspace       #W Enter",
+                  "Par défaut       Retour       #GEffacer      #W Entrée",
+                  "Standard   Schritt zurück   #GZurücksetzen  #W Eingabe ",
+                  "Predefinito     Indietro       #GCancella       #W Accetta",
+                  "Predet.     Uno atrás      #GBorrar        #W Introducir"),
+        LOCALIZED("Default        One Back        Backspace        #GEnter#W",
+                  "Par défaut       Retour       Effacer       #GEntrée#W",
+                  "Standard   Schritt zurück   Zurücksetzen   #GEingabe #W",
+                  "Predefinito     Indietro       Cancella        #GAccetta#W",
+                  "Predet.     Uno atrás      Borrar         #GIntroducir#W"),
     };
 
     pointX = 0;
@@ -1414,8 +1434,15 @@ void NameEntry_Control::KanjiDraw()
             m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1));
             break;
         case 2:
+#if LANGUAGE == LANGUAGE_FRENCH || LANGUAGE == LANGUAGE_GERMAN
+            m_Info[0].SetDrawPos(infoX + (infoW - ccKanjiStrWidth(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0), 2)) / 2, m_InfoPos.Y);
+            m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
+            m_Info[1].SetDrawPos(infoX + (infoW - ccKanjiStrWidth(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1), 2)) / 2, m_InfoPos.Y + 20);
+            m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1));
+#else
             m_Info[0].SetDrawPos(infoX + (infoW - ccKanjiStrWidth(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0), 2)) / 2, m_InfoPos.Y + 10);
             m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
+#endif
             break;
         case 3:
             m_Info[0].SetDrawPos(infoX + (infoW - ccKanjiStrWidth(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0), 2)) / 2, m_InfoPos.Y);
@@ -1434,10 +1461,18 @@ void NameEntry_Control::KanjiDraw()
     if (MenuFlg) {
         m_menu->SetDrawPos(m_ModePos.X, m_ModePos.Y);
         if (m_NowMode == 2) {
-            m_menu->Disp("#G   ABC#W       Symbols");
+            m_menu->Disp(LOCALIZED("#G   ABC#W       Symbols",
+                                   "#G   ABC#W       Symboles",
+                                   "#G   ABC#W       Symbole",
+                                   "#G   ABC#W       Simboli",
+                                   "#G   ABC#W       Símbolos"));
         }
         else {
-            m_menu->Disp("#W   ABC#G       Symbols");
+            m_menu->Disp(LOCALIZED("#W   ABC#G       Symbols",
+                                   "#W   ABC#G       Symboles",
+                                   "#W   ABC#G       Symbole",
+                                   "#W   ABC#G       Simboli",
+                                   "#W   ABC#G       Símbolos"));
         }
     }
 
@@ -1484,7 +1519,11 @@ void NameEntry_Control::KanjiDraw()
                 break;
             case 3:
                 m_Info[0].SetDrawPos(m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
-                m_Info[0].Disp("Delete the last character");
+                m_Info[0].Disp(LOCALIZED("Delete the last character",
+                                         "Effacer la dernière lettre",
+                                         "Letzten Buchstaben löschen",
+                                         "Cancella l'ultimo carattere",
+                                         "Suprimir el último caracter"));
                 break;
             default:
                 m_Info[0].SetDrawPos(m_MsgInfoPos.X + 7, m_MsgInfoPos.Y);
@@ -1719,8 +1758,8 @@ void NameEntry_Control::JudgmentProcess()
 int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
 {
     char* List[24] = {
-        "mia",      "orca",          "marlo",     "sanjuro", "nukeusagimaru", "balmung", "moonstone",         "piros", "wiseman",  "elk",     "natsume", "rachel",
-        "gardenia", "terajimaryoko", "blackrose", "mistral", "helba",         "lios",    "bandai@uchiyamada", "linda", "tartarga", "tsukasa", "subaru",  "sora",
+        "mia",      "orca",          "marlo",     "sanjuro", "nukeusagimaru", "balmung", "moonstone",         "piros", LOCALIZED("wiseman", "le sage", "wiseman", "saggio", "hombre sabio"),  LOCALIZED("elk", "elan", "elk", "elk", "elk"),     "natsume", "rachel",
+        "gardenia", "terajimaryoko", LOCALIZED("blackrose", "rose noire", "blackrose", "blackrose", "blackrose"), "mistral", "helba",         "lios",    "bandai@uchiyamada", "linda", "tartarga", "tsukasa", "subaru",  "sora",
     };
     int n;
     int i;
@@ -1912,7 +1951,7 @@ void NameEntry_Control::Init()
 
     FillName(m_MyName, 7);
     FillName(m_SurName, 18);
-    FillName(m_GameName, "Kite", 14);
+    FillName(m_GameName, LOCALIZED("Kite", "Kite", "Drachen", "Kite", "Kite"), 14);
     m_NowMode = 2;
     m_NameNum = NameCount(this, m_SurName);
 
@@ -2107,13 +2146,13 @@ void NameEntry_Control::SetALLPos()
 
     space = ccKanjiStrWidth(" ", 0);
     menuX[0] = 44;
-    SetMenuWidth(0, "Default       ");
+    SetMenuWidth(0, LOCALIZED("Default       ", "Par défaut      ", "Standard  ", "Predefinito    ", "Predet.    "));
     menuX[1] = space + (menuX[0] + menuAdv[0]);
-    SetMenuWidth(1, "One Back       ");
+    SetMenuWidth(1, LOCALIZED("One Back       ", "Retour      ", "Schritt zurück  ", "Indietro      ", "Uno atrás     "));
     menuX[2] = space + (menuX[1] + menuAdv[1]);
-    SetMenuWidth(2, "Backspace       ");
+    SetMenuWidth(2, LOCALIZED("Backspace       ", "Effacer      ", "Zurücksetzen  ", "Cancella       ", "Borrar        "));
     menuX[3] = space + (menuX[2] + menuAdv[2]);
-    SetMenuWidth(3, "Enter");
+    SetMenuWidth(3, LOCALIZED("Enter", "Entrée", "Eingabe ", "Accetta", "Introducir"));
 
     m_EnterEndPos.Y = 0x10E;
 

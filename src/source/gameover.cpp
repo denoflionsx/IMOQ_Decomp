@@ -22,7 +22,7 @@
 #include "system/thread_cleanup.h"
 
 static ccFileList GameOverFileList[2] = {
-    { 1, "OVER.CCS" },
+    { 1, "OVER" LANGUAGE_SUFFIX ".CCS" },
     { -1, 0 },
 };
 
@@ -79,7 +79,7 @@ void ccThGameOver(ccTscb* tscb)
         tscb->Breath(1);
     }
 
-    ccsc = ccStream::GetCCSAdrs("over");
+    ccsc = ccStream::GetCCSAdrs("over" LANGUAGE_SUFFIX);
 
     OverLay = new ccLayer(0x81, 0);
 

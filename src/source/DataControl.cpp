@@ -92,6 +92,10 @@ int Data_Control::Slot_Select()
     char colortitle[2][34] = { "" };
 
     char colortitleMEMORY[2][34] = { "" };
+#if LANGUAGE != LANGUAGE_ENGLISH
+    // "slot for", "MEMORY CARD" and the number are on three lines
+    char colortitleNo[2][34] = { "" };
+#endif
     int n;
     int StrPos;
     int pn;
@@ -106,10 +110,16 @@ int Data_Control::Slot_Select()
     if (m_CurNo == 0) {
         strcpy(colortitle[0], "#G");
         strcpy(colortitleMEMORY[0], "#G");
+#if LANGUAGE != LANGUAGE_ENGLISH
+        strcpy(colortitleNo[0], "#G");
+#endif
     }
     if (m_CurNo == 1) {
         strcpy(colortitle[1], "#G");
         strcpy(colortitleMEMORY[1], "#G");
+#if LANGUAGE != LANGUAGE_ENGLISH
+        strcpy(colortitleNo[1], "#G");
+#endif
     }
 
     strcat(colortitleMEMORY[0], STR_MEMORYCARD);
@@ -118,6 +128,38 @@ int Data_Control::Slot_Select()
     strcat(colortitle[0], STR_SLOT1);
     strcat(colortitle[1], STR_SLOT2);
 
+#if LANGUAGE != LANGUAGE_ENGLISH
+    strcat(colortitleNo[0], STR_SLOT1_NO);
+    strcat(colortitleNo[1], STR_SLOT2_NO);
+
+    for (n = 0; n < 2; n++) {
+        StrPos = Slot_Y + n * (m_hi * 4);
+
+#if LANGUAGE == LANGUAGE_GERMAN
+        m_MEMORYCARD[n].SetDrawPos(Slot_X - 7, StrPos - m_hi);
+        m_MEMORYCARD[n].Disp(colortitleMEMORY[n], -1, 1.0f, 1.0f);
+
+        m_KanjiSlot[n].SetDrawPos(Slot_X, StrPos);
+        m_KanjiSlot[n].Disp(colortitle[n], -1, 1.0f, 1.0f);
+#else
+        m_KanjiSlot[n].SetDrawPos(Slot_X, StrPos - m_hi);
+        m_KanjiSlot[n].Disp(colortitle[n], -1, 1.0f, 1.0f);
+
+        m_MEMORYCARD[n].SetDrawPos(Slot_X - 7, StrPos);
+        m_MEMORYCARD[n].Disp(colortitleMEMORY[n], -1, 1.0f, 1.0f);
+#endif
+
+        m_KanjiSlotNo[n].SetDrawPos(Slot_X - 7, StrPos + m_hi);
+        m_KanjiSlotNo[n].Disp(colortitleNo[n], -1, 1.0f, 1.0f);
+    }
+
+    m_CurXY.X = Slot_X - 12;
+#if LANGUAGE == LANGUAGE_GERMAN
+    m_CurXY.Y = Slot_Y + m_CurNo * (m_hi * 4) + 4;
+#else
+    m_CurXY.Y = Slot_Y + m_CurNo * (m_hi * 4) - (m_hi - 4);
+#endif
+#else
     for (n = 0; n < 2; n++) {
         StrPos = Slot_Y + n * (m_hi * 3);
 
@@ -130,6 +172,7 @@ int Data_Control::Slot_Select()
 
     m_CurXY.X = Slot_X - 12;
     m_CurXY.Y = Slot_Y + m_CurNo * (m_hi * 3) + 3;
+#endif
 
     TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
 
@@ -807,16 +850,16 @@ void Data_Control::Init()
 
     switch (volumeNum) {
     case 1:
-        m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title1" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 2:
-        m_Cur->SetTex("title2", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title2" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 3:
-        m_Cur->SetTex("title3", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title3" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 4:
-        m_Cur->SetTex("title4", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title4" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     }
 
@@ -838,6 +881,9 @@ void Data_Control::Init()
     m_KanjiPar = new ccKanji[4];
 
     m_MEMORYCARD = new ccKanji[2];
+#if LANGUAGE != LANGUAGE_ENGLISH
+    m_KanjiSlotNo = new ccKanji[2];
+#endif
 
     for (n = 0; n < 2; n++) {
         m_MEMORYCARD[n].SetDrawLayer(m_KanjiLayer);
@@ -845,6 +891,11 @@ void Data_Control::Init()
 
         m_KanjiSlot[n].SetDrawLayer(m_KanjiLayer);
         m_KanjiSlot[n].SetColor(7);
+#if LANGUAGE != LANGUAGE_ENGLISH
+
+        m_KanjiSlotNo[n].SetDrawLayer(m_KanjiLayer);
+        m_KanjiSlotNo[n].SetColor(7);
+#endif
     }
 
     for (n = 0; n < 4; n++) {
@@ -883,6 +934,11 @@ void Data_Control::Delete()
     if (m_MEMORYCARD) {
         delete[] m_MEMORYCARD;
     }
+#if LANGUAGE != LANGUAGE_ENGLISH
+    if (m_KanjiSlotNo) {
+        delete[] m_KanjiSlotNo;
+    }
+#endif
 }
 
 inline unsigned int KeyIn(unsigned int m, unsigned int key)
@@ -1112,16 +1168,16 @@ void BootMem_Control::Init()
 
     switch (volumeNum) {
     case 1:
-        m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title1" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 2:
-        m_Cur->SetTex("title2", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title2" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 3:
-        m_Cur->SetTex("title3", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title3" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     case 4:
-        m_Cur->SetTex("title4", "TEX_xgtcur00", 1);
+        m_Cur->SetTex("title4" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
         break;
     }
 

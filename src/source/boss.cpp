@@ -42,10 +42,10 @@ static void bossAffectFunc(ccChar* ch);
 static const float sAreaSize = 3000.0f;
 
 static ccFileList bossFileList[16] = {
-    { 14, "X11.CCS" }, { 14, "X21.CCS" }, { 14, "X31.CCS" }, { 14, "X41.CCS" }, { 14, "X51.CCS" }, { 14, "X61.CCS" }, { 14, "X71.CCS" }, { 14, "X81.CCS" },
-    { 0, "NULL" },     { 0, "NULL" },     { 0, "NULL" },     { 0, "NULL" },     { 14, "X01.CCS" }, { 14, "X02.CCS" }, { 14, "X03.CCS" }, { 14, "X04.CCS" },
+    { 14, "X11" LANGUAGE_SUFFIX ".CCS" }, { 14, "X21" LANGUAGE_SUFFIX ".CCS" }, { 14, "X31" LANGUAGE_SUFFIX ".CCS" }, { 14, "X41" LANGUAGE_SUFFIX ".CCS" }, { 14, "X51" LANGUAGE_SUFFIX ".CCS" }, { 14, "X61" LANGUAGE_SUFFIX ".CCS" }, { 14, "X71" LANGUAGE_SUFFIX ".CCS" }, { 14, "X81" LANGUAGE_SUFFIX ".CCS" },
+    { 0, "NULL" },     { 0, "NULL" },     { 0, "NULL" },     { 0, "NULL" },     { 14, "X01" LANGUAGE_SUFFIX ".CCS" }, { 14, "X02" LANGUAGE_SUFFIX ".CCS" }, { 14, "X03" LANGUAGE_SUFFIX ".CCS" }, { 14, "X04" LANGUAGE_SUFFIX ".CCS" },
 };
-static ccFileList bossEffect = { 14, "XEFFECT.CCS" };
+static ccFileList bossEffect = { 14, "XEFFECT" LANGUAGE_SUFFIX ".CCS" };
 
 void ccSetFileListBoss(int bn)
 {
@@ -345,7 +345,7 @@ ccBoss::ccBoss()
     m_bUseAfterImage = 0;
 
     useBossEffect = 0;
-    ccscEff = ccStream::GetCCSAdrs("xeffect");
+    ccscEff = ccStream::GetCCSAdrs("xeffect" LANGUAGE_SUFFIX);
 
     bossCam = 0;
 

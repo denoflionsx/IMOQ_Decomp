@@ -265,7 +265,7 @@ ccBoss05::ccBoss05()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x51");
+    ccsc = ccStream::GetCCSAdrs("x51" LANGUAGE_SUFFIX);
 
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
 
@@ -2015,7 +2015,7 @@ void ccBoss05Brother::Init(ccBoss05* _master, float* offset, int id)
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x51");
+    ccsc = ccStream::GetCCSAdrs("x51" LANGUAGE_SUFFIX);
 
     clump = 0;
 

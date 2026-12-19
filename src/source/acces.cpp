@@ -187,12 +187,12 @@ void Acces_control::SetData()
     SetViewFrame(ScrLayer, laysize.x, laysize.y, laysize.wid, laysize.hi, 1.0f);
 
     mask->SetDrawLayer(layer);
-    mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
     mask->SetTexPos(13, 0, 1);
     mask->SetSize(14, 11);
 
     scrmask->SetDrawLayer(ScrLayer);
-    scrmask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    scrmask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
 }
 
 void Acces_control::ControlDataSet(ccLayer* TempLayer, ccAnm* Back, WallData* wall)

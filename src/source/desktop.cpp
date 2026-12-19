@@ -26,7 +26,7 @@ void ccThDesktopDelete(void* data)
     DESKTOP_FLG = 0;
 }
 
-static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
+static ccFileList desktopFileList[2] = { { 3, "xddesk01" LANGUAGE_SUFFIX ".CCS" }, { -1, 0 } };
 
 void ccAddRequestFileListDesktop()
 {
@@ -45,7 +45,7 @@ void ccThDesktop(void* data)
     tsm = (ccTscb*)data;
     tsm->name = "DESKTOP";
 
-    ccsc = ccStream::GetCCSAdrs("xddesk01");
+    ccsc = ccStream::GetCCSAdrs("xddesk01" LANGUAGE_SUFFIX);
 
     Desktop_control* desk = new Desktop_control;
     SetDeleteFunc(tsm, ccThDesktopDelete, desk);

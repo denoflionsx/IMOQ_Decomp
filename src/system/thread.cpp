@@ -389,7 +389,11 @@ void ccDispNowLoading()
     }
 
     font->SetColor(12);
-    font->MakePacketStr("N O W   L O A D I N G", 0);
+    font->MakePacketStr(LOCALIZED("N O W   L O A D I N G",
+                                  "C H A R G E M E N T . . .",
+                                  "L A D E V O R G A N G . . .",
+                                  "C A R I C A M E N T O",
+                                  "C A R G A N D O"), 0);
     font->SetAlpha(128);
 
     nowLoadingX--;

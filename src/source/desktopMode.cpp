@@ -542,7 +542,7 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     }
 
     SetLayer(mask, kanjilayer);
-    mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
     mask->SetTexPos(0, 0, 1);
     mask->SetSize(12, 9);
 }

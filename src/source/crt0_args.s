@@ -5,7 +5,7 @@
 .equ MAX_ARGLEN, 256
 
 .bss
-.balign 128
+.balign 64
 .global _args
 _args:
     .space 4

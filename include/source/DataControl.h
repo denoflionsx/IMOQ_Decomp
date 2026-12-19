@@ -35,6 +35,9 @@ public:
     /* 0x44 */ ccKanji* m_KanjiInfo;
     /* 0x48 */ ccKanji* m_KanjiDia;
     /* 0x4C */ ccKanji* m_MEMORYCARD;
+#if LANGUAGE != LANGUAGE_ENGLISH // moves everything below by 4
+    ccKanji* m_KanjiSlotNo;
+#endif
     /* 0x50 */ ccKanji* m_KanjiPar;
     /* 0x54 */ ccMask* m_Cur;
     /* 0x58 */ int Slot_X;
@@ -68,7 +71,7 @@ public:
     void SetLoadPar(ccSaveDataInfo* infoState, int no);
     unsigned char CurRepeat(unsigned int key);
 }; /* size 0x8c */
-typedef char check_size_Data_Control[sizeof(Data_Control) == 0x8c ? 1 : -1];
+typedef char check_size_Data_Control[sizeof(Data_Control) == LOCALIZED(0x8c, 0x90, 0x90, 0x90, 0x90) ? 1 : -1];
 
 class DataLoad_Control : public Data_Control {
 public:
@@ -100,6 +103,6 @@ public:
     void Init();
     void Delete();
 }; /* size 0x94 */
-typedef char check_size_BootMem_Control[sizeof(BootMem_Control) == 0x94 ? 1 : -1];
+typedef char check_size_BootMem_Control[sizeof(BootMem_Control) == LOCALIZED(0x94, 0x98, 0x98, 0x98, 0x98) ? 1 : -1];
 
 #endif

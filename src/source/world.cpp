@@ -2555,7 +2555,7 @@ void WORLD::Init()
 
     tobj = 0;
     bird = 0;
-    particle = ccStream::GetCCSAdrs("particle");
+    particle = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
     cmnEff = 0;
     cmnEff = new ccEff((ccEffChunk*)particle->GetChunkAdrsF("EFF_x001", 0), 1);
     switch (fieldType) {

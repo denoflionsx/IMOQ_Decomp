@@ -195,7 +195,7 @@ ccBoss02::ccBoss02()
     bodyHit.type = base->type;
     bodyHit.SetHitSW(1);
 
-    ccsc = ccStream::GetCCSAdrs("x21");
+    ccsc = ccStream::GetCCSAdrs("x21" LANGUAGE_SUFFIX);
 
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex21nut0", 0);
@@ -2781,7 +2781,7 @@ ccBoss02Slave::ccBoss02Slave()
 
     OffDraw();
 
-    CMPSTR = "x21";
+    CMPSTR = "x21" LANGUAGE_SUFFIX;
     ccsc = ccStream::GetCCSAdrs(CMPSTR);
 
     anm = new ccAnm;

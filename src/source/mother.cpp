@@ -52,9 +52,21 @@ ccGame* game;
 
 // The "controller not detected" screen
 static char* padLostMsg[] = {
-    "The analog controller (DUALSHOCK%E2) is not detected.",
-    "Please insert an analog controller (DUALSHOCK%E2)",
-    "to controller port 1",
+    LOCALIZED("The analog controller (DUALSHOCK%E2) is not detected.",
+              "La manette analogique (DUALSHOCK%E2) n'est pas détectée.",
+              "Kein Analog Controller (DUALSHOCK%E2) entdeckt.",
+              "Il controller analogico (DUALSHOCK%E2) non è stato rilevato.",
+              "No se encuentra el mando analógico (DUALSHOCK%E2)."),
+    LOCALIZED("Please insert an analog controller (DUALSHOCK%E2)",
+              "Veuillez insérer une manette analogique (DUALSHOCK%E2)",
+              "Bitte stecke einen Analog Controller (DUALSHOCK%E2)",
+              "Inserire un controller analogico (DUALSHOCK%E2)",
+              "Por favor, inserte un mando analógico (DUALSHOCK%E2)"),
+    LOCALIZED("to controller port 1",
+              "dans le port de manette Nº1.",
+              "in Controller-Anschluss 1 ein.",
+              "nell'ingresso controller 1.",
+              "en el puerto de mando 1."),
     0,
 };
 int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 4;
@@ -637,12 +649,16 @@ restart:
                         end = 0;
                         while (1) {
                             game->fade->SendPacket();
-                            DispPadLostKanjiCenter(0, 170, (char*)"P A U S E");
+                            DispPadLostKanjiCenter(0, 170, (char*)LOCALIZED("P A U S E", "P A U S E", "P A U S E", "PAUSA", "P A U S A"));
                             if (!PadConnected(&ccSys->pad[0])) {
                                 DispPadLostMsg();
                             }
                             else {
-                                DispPadLostKanjiCenter(1, 250, (char*)"START button: Return to game");
+                                DispPadLostKanjiCenter(1, 250, (char*)LOCALIZED("START button: Return to game",
+                                                                                "Touche START : retourner au jeu",
+                                                                                "Drücke START-Taste,  um zum Spiel zurückzukehren.",
+                                                                                "Tasto START: Ritorna al gioco",
+                                                                                "Botón START: volver al juego"));
                                 if (ccSys->pad[0].push & SCE_PADstart) {
                                     end = 1;
                                     padLostDisp = 0;
@@ -730,7 +746,11 @@ static void ccSetupDemo()
     ccSys->SetFrameRate(1);
 
     ccSndSQLoad(7);
-    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\DEMO.PRG");
+    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DEMO.PRG",
+                               "cdrom0:\\\\PRG_PRF\\DEMO.PRG",
+                               "cdrom0:\\\\PRG_PRG\\DEMO.PRG",
+                               "cdrom0:\\\\PRG_PRI\\DEMO.PRG",
+                               "cdrom0:\\\\PRG_PRS\\DEMO.PRG"));
 
     saveData->NewGame(1);
 
@@ -768,7 +788,11 @@ static void ccSetupDesktop()
         return;
     }
 
-    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\DESKTOP.PRG");
+    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DESKTOP.PRG",
+                               "cdrom0:\\\\PRG_PRF\\DESKTOP.PRG",
+                               "cdrom0:\\\\PRG_PRG\\DESKTOP.PRG",
+                               "cdrom0:\\\\PRG_PRI\\DESKTOP.PRG",
+                               "cdrom0:\\\\PRG_PRS\\DESKTOP.PRG"));
 
     ccSetFileListDesktop();
 
@@ -828,7 +852,11 @@ static void ccSetupToppage()
         return;
     }
 
-    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\TOPPAGE.PRG");
+    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\TOPPAGE.PRG",
+                               "cdrom0:\\\\PRG_PRF\\TOPPAGE.PRG",
+                               "cdrom0:\\\\PRG_PRG\\TOPPAGE.PRG",
+                               "cdrom0:\\\\PRG_PRI\\TOPPAGE.PRG",
+                               "cdrom0:\\\\PRG_PRS\\TOPPAGE.PRG"));
 
     ccSetFileListToppage();
 
@@ -882,7 +910,11 @@ static void ccSetupNewGame()
 
     scFadeDef->Init();
 
-    ccLoadOverlay(1, "cdrom0:\\\\PRG_PR\\GCMN.PRG");
+    ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\GCMN.PRG",
+                               "cdrom0:\\\\PRG_PRF\\GCMN.PRG",
+                               "cdrom0:\\\\PRG_PRG\\GCMN.PRG",
+                               "cdrom0:\\\\PRG_PRI\\GCMN.PRG",
+                               "cdrom0:\\\\PRG_PRS\\GCMN.PRG"));
 
     ccSys->SetFrameRate(2);
 
@@ -1117,11 +1149,11 @@ void ccThExecuteStream(ccTscb* tscb)
 }
 
 static ccFileList cmnFileList[7] = {
-    { 0, "XASC00.CCS" }, { 0, "XNOTE.CCS" }, { 0, "XDL_LOAD.CCS" }, { 0, "XDL_TIT.CCS" }, { 0, "XALLOW0.CCS" }, { 1, "XWINDOW.CCS" }, { -1, 0 },
+    { 0, "XASC00.CCS" }, { 0, "XNOTE.CCS" }, { 0, "XDL_LOAD.CCS" }, { 0, "XDL_TIT.CCS" }, { 0, "XALLOW0.CCS" }, { 1, "XWINDOW" LANGUAGE_SUFFIX ".CCS" }, { -1, 0 },
 };
 static ccFileList gcmnFileList[32] = {
-    { 1, "XWIN_BG.CCS" }, { 5, "XWIN_VIR.CCS" }, { 5, "XWIN_F00.CCS" }, { 9, "CTU1BODY.CCS" },
-    { 6, "DRAIN.CCS" },   { 6, "PARTICLE.CCS" }, { 6, "X104.CCS" },     { 6, "X204.CCS" },
+    { 1, "XWIN_BG.CCS" }, { 5, "XWIN_VIR" LANGUAGE_SUFFIX ".CCS" }, { 5, "XWIN_F00.CCS" }, { 9, "CTU1BODY.CCS" },
+    { 6, "DRAIN.CCS" },   { 6, "PARTICLE" LANGUAGE_SUFFIX ".CCS" }, { 6, "X104.CCS" },     { 6, "X204.CCS" },
     { 6, "X304.CCS" },    { 6, "X404.CCS" },     { 6, "X504.CCS" },     { 6, "X604.CCS" },
     { 6, "X704.CCS" },    { 6, "X703.CCS" },     { 6, "X705.CCS" },     { 6, "X706.CCS" },
     { 8, "ctu0ski2" },    { 8, "ctu0ski3" },     { 8, "ctu0ski4" },     { 8, "cbu0ski2" },

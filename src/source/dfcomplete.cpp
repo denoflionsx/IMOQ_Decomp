@@ -128,7 +128,7 @@ void ccDfComp::Init()
 
     m_dfInfo = new ccSprite;
     m_dfInfo->SetPrim(0x14, 0);
-    m_dfInfo->SetTex("xwindow", "TEX_xwindo01", 1);
+    m_dfInfo->SetTex("xwindow" LANGUAGE_SUFFIX, "TEX_xwindo01", 1);
     m_dfInfo->layer = m_layer;
 
     switch (m_Mode) {

@@ -1,0 +1,14 @@
+# Differences from config/layout.toml
+[game]
+main = "HACK.04G"
+language = "german"
+split = "config/german/split.tsv"
+symbols = "config/german/symbols.tsv"
+
+[fonts]
+ef12x20 = { offset = 0xfaf80, size = 0x7080 }
+ef8x16 = { offset = 0x102000, size = 0x3c00 }
+
+# Units linked just before another one
+[before]
+"source/chartbl" = "source/bbsmsg"

@@ -316,7 +316,7 @@ ccBossKyvia04::ccBossKyvia04(int kLv)
     bodyHit.type = base->type;
     bodyHit.SetHitSW(bodyHitSW);
 
-    ccsc = ccStream::GetCCSAdrs("x04");
+    ccsc = ccStream::GetCCSAdrs("x04" LANGUAGE_SUFFIX);
 
     clump = 0;
 

@@ -86,17 +86,17 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
     menuWindow->SetDrawLayer(infoLayer);
 
     mask->SetDrawLayer(Layer);
-    mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
     mask->SetTexPos(13, 0, 1);
     mask->SetSize(14, 11);
 
     info->SetDrawLayer(Layer);
-    info->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    info->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
     info->SetTexPos(13, 0, 1);
     info->SetSize(14, 11);
 
     icon->SetDrawLayer(infoLayer);
-    icon->SetTex("xddesk01", "TEX_xddcurs1", 1);
+    icon->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
     icon->SetTexPos(13, 0, 1);
     icon->SetSize(14, 11);
 

@@ -2,9 +2,15 @@
 #ifndef MAPMSG_H
 #define MAPMSG_H
 
-static char* mapmsg[2] = { "Overall Map", "Default Map" };
-static char* levelstr[15] = {
-    "B 1", "B 2", "B 3", "B 4", "B 5", "B 6", "B 7", "B 8", "B 9", "B 10", "B 11", "B 12", "B 13", "B 14", "B 15",
+static char* mapmsg[2] = {
+    LOCALIZED("Overall Map", "Carte globale", "Gesamtkarte", "Mappa globale", "Mapa general"),
+    LOCALIZED("Default Map", "Carte défaut", "Standardkarte", "Mappa predefinita", "Mapa normal"),
 };
+
+#define FLOOR LOCALIZED("B ", "S ", "B ", "S", "S ")
+static char* levelstr[15] = {
+    FLOOR "1", FLOOR "2", FLOOR "3", FLOOR "4", FLOOR "5", FLOOR "6", FLOOR "7", FLOOR "8", FLOOR "9", FLOOR "10", FLOOR "11", FLOOR "12", FLOOR "13", FLOOR "14", FLOOR "15",
+};
+#undef FLOOR
 
 #endif
