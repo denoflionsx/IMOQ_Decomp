@@ -1952,7 +1952,7 @@ void WORLD::DrawMiniMap()
         minimap->transp = worldman->GetMapAlpha();
         minimap2->transp = worldman->GetMapAlpha();
         kanji->transp = worldman->GetMapAlpha();
-        kanji->SetPos(10.0f, 6.0f);
+        kanji->SetPos(4.0f, 4.0f);
         kanji->SetColor(7);
         if (worldman->fieldMapMode == 1) {
             kanji->Disp(mapmsg[0], -1, 1.0f, 1.0f);

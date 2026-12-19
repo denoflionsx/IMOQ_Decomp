@@ -1191,7 +1191,7 @@ void ccPucciguso::CollisionTest()
 {
     posP[2] = pos[2] = ccLandHitCheck(pos, 0x20000001);
 
-    if (!dneFlag && hitResultNum) {
+    if (game->area && !dneFlag && hitResultNum) {
         if (hitResultNearest.face.attlibute & 0x80000) {
             pgR = 0;
             pgDIN = 1;

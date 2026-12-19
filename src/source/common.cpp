@@ -905,11 +905,7 @@ void ccRestoreSpcCondition(ccChar* ch)
     ccStoreCondition* con;
     ccSpcParam* param;
 
-    if (game->area == 1 && game->GetField() == 13 && saveData->eventStatus[39] == 1) {
-        ch->HP = ch->maxHP;
-        ch->SP = ch->maxSP;
-    }
-    else {
+    if (!(game->area == 1 && game->GetField() == 13 && saveData->eventStatus[39] == 1)) {
         if (game->area != 0 && game->areaPrev != -1) {
             con = storeCondition;
 

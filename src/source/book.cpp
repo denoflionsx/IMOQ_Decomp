@@ -250,7 +250,14 @@ static ccItemList* GetTpcTradeList(int i)
     return tpcTradeList[i][0];
 }
 
-// 17 party characters, 36 NPCs, 14 traders
+static inline void ClearItem(ccItemList* item)
+{
+    item->id = -1;
+    item->category = -1;
+    item->num = -1;
+}
+
+// 20 party characters, 36 NPCs, 14 traders and six more NPCs
 static void SetCharInfo(CHARINFO* charinfo)
 {
     ccSpcParam* spc;
@@ -259,12 +266,11 @@ static void SetCharInfo(CHARINFO* charinfo)
     int i;
     int j;
 
-    for (i = 1; i < 18; i++) {
+    for (i = 1; i < 21; i++) {
         int iln;
+
         spc = ccGetCharParam(i);
-
         strcpy(charinfo->name, spc->base.name);
-
         charinfo->tradeNum = saveData->CheckTradeCount(4, i);
         if (charinfo->tradeNum == -1) {
             charinfo->tradeNum = 0;
@@ -273,48 +279,38 @@ static void SetCharInfo(CHARINFO* charinfo)
         if (charinfo->tradeNum > 9999) {
             charinfo->tradeNum = 9999;
         }
+
         charinfo->isOnline = IsSpcOnline(i);
-
         charinfo->isFriend = saveData->partyMemberFlag & (1 << i);
-
         if (charinfo->isFriend == 0 || charinfo->isFriend == -1) {
             charinfo->tradeNum = 0;
             charinfo->isFriend = -1;
             strcpy(charinfo->name, hiddenName);
         }
 
-        list = SpcTradeList(saveData, i - 1);
-
+        list = saveData->GetSpcTradeList(i - 1);
         iln = 0;
         for (j = 0; j < 16; j++) {
-            charinfo->item[j].id = -1;
-            charinfo->item[j].category = -1;
-            charinfo->item[j].num = -1;
+            ClearItem(&charinfo->item[j]);
             if (list[j].category >= 0 && list[j].id >= 0) {
                 memcpy(&charinfo->item[iln], &list[j], sizeof(ccItemList));
                 iln++;
             }
         }
 
-        charinfo->partyTime = saveData->partyTime[i - 1] / 60;
-
-        charinfo->present = saveData->spcPresent[i - 1];
-
+        charinfo->partyTime = saveData->GetPartyTime(i) / 60;
+        charinfo->present = saveData->GetSpcPresent(i);
         charinfo->friendship = spc->friendship;
-
         charinfo++;
     }
 
-    for (i = 0; i < 36; i++) {
+    for (i = 30; i <= 65; i++) {
         int iln;
-        npc = ccGetNpcParam(i + 30);
 
+        npc = ccGetNpcParam(i);
         strcpy(charinfo->name, npc->base.name);
-
-        charinfo->tradeNum = saveData->CheckTradeCount(8, i + 30);
-
-        charinfo->isOnline = IsNpcOnline(i + 30);
-
+        charinfo->tradeNum = saveData->CheckTradeCount(8, i);
+        charinfo->isOnline = IsNpcOnline(i);
         charinfo->isFriend = charinfo->tradeNum;
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
@@ -329,13 +325,10 @@ static void SetCharInfo(CHARINFO* charinfo)
             charinfo->tradeNum = 9999;
         }
 
-        list = NpcTradeList(saveData, i);
-
+        list = saveData->GetNpcTradeList(i);
         iln = 0;
         for (j = 0; j < 16; j++) {
-            charinfo->item[j].id = -1;
-            charinfo->item[j].category = -1;
-            charinfo->item[j].num = -1;
+            ClearItem(&charinfo->item[j]);
             if (list[j].category >= 0 && list[j].id >= 0) {
                 memcpy(&charinfo->item[iln], &list[j], sizeof(ccItemList));
                 iln++;
@@ -343,25 +336,19 @@ static void SetCharInfo(CHARINFO* charinfo)
         }
 
         charinfo->partyTime = 0;
-
         charinfo->present = 0;
-
         charinfo->friendship = 0;
         charinfo++;
     }
 
     for (i = 0; i < 14; i++) {
         int iln;
+
         npc = ccGetNpcParam(i + 66);
-
         strcpy(charinfo->name, npc->base.name);
-
         charinfo->tradeNum = saveData->CheckTradeCount(8, i + 66);
-
         charinfo->isOnline = IsNpcOnline(i + 66);
-
         charinfo->isFriend = charinfo->tradeNum;
-
         list = GetTpcTradeList(i);
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
@@ -375,10 +362,9 @@ static void SetCharInfo(CHARINFO* charinfo)
         if (charinfo->tradeNum > 9999) {
             charinfo->tradeNum = 9999;
         }
+
         for (j = 0; j < 16; j++) {
-            charinfo->item[j].id = -1;
-            charinfo->item[j].category = -1;
-            charinfo->item[j].num = -1;
+            ClearItem(&charinfo->item[j]);
         }
 
         iln = 0;
@@ -390,9 +376,65 @@ static void SetCharInfo(CHARINFO* charinfo)
         }
 
         charinfo->partyTime = 0;
-
         charinfo->present = 0;
+        charinfo->friendship = 0;
+        charinfo++;
+    }
 
+    for (i = 0; i < 6; i++) {
+        int iln;
+        int id;
+
+        id = 0;
+        if (i == 0) {
+            id = 181;
+        }
+        else if (i == 1) {
+            id = 180;
+        }
+        else if (i == 2) {
+            id = 182;
+        }
+        else if (i == 3) {
+            id = 183;
+        }
+        else if (i == 4) {
+            id = 121;
+        }
+        else if (i == 5) {
+            id = 120;
+        }
+
+        npc = ccGetNpcParam(id);
+        strcpy(charinfo->name, npc->base.name);
+        charinfo->tradeNum = saveData->CheckTradeCount(8, id);
+        charinfo->isOnline = IsNpcOnline(id);
+        charinfo->isFriend = charinfo->tradeNum;
+        if (charinfo->isFriend == 0) {
+            charinfo->isFriend = 1;
+        }
+        else if (charinfo->isFriend == -1) {
+            charinfo->tradeNum = 0;
+            charinfo->isFriend = -1;
+            strcpy(charinfo->name, hiddenName);
+        }
+
+        if (charinfo->tradeNum > 9999) {
+            charinfo->tradeNum = 9999;
+        }
+
+        list = saveData->GetNpcTradeList(id);
+        iln = 0;
+        for (j = 0; j < 16; j++) {
+            ClearItem(&charinfo->item[j]);
+            if (list[j].category >= 0 && list[j].id >= 0) {
+                memcpy(&charinfo->item[iln], &list[j], sizeof(ccItemList));
+                iln++;
+            }
+        }
+
+        charinfo->partyTime = 0;
+        charinfo->present = 0;
         charinfo->friendship = 0;
         charinfo++;
     }

@@ -1897,7 +1897,7 @@ void ccBoss02::SkillAttack()
         startParticleGenerator(gp);
         ccSeOn3D(225, targetPos);
         ccSeOn3D(225, targetPos);
-        ccSeOn3D(241, targetPos);
+        ccSeOn3D(257, targetPos);
     }
     else if (cou == 1) {
         LockPlayer(0);

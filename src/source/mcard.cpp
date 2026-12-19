@@ -298,9 +298,9 @@ int ccMcard::MakeDir(int portNum, int slot)
         ccFree(buf);
     }
 
-    dummyData = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
+    dummyData = (ccSaveData*)ccMalloc(sizeof(ccSaveData) + sizeof(ccSaveDataEx));
     for (i = 0; i < 12; i++) {
-        ret = DataWrite(portNum, slot, i, dummyData, sizeof(ccSaveData));
+        ret = DataWrite(portNum, slot, i, dummyData, sizeof(ccSaveData) + sizeof(ccSaveDataEx));
         if (ret == 6) {
             ccFree(dummyData);
             return ret;
@@ -686,11 +686,11 @@ int ccMcard::CheckPort(int portNum, int slot)
                         totalB = (totalC - 1) / 2;
 
                         total = totalA + totalB + 2;
-                        if (total == 0x292) {
+                        if (total == 0x2AB) {
                             return -1;
                         }
 
-                        if (info->free < 0x292 - total) {
+                        if (info->free < 0x2AB - total) {
                             return 3;
                         }
                         return -1;
@@ -713,7 +713,7 @@ int ccMcard::CheckPort(int portNum, int slot)
             }
         }
 
-        if (info->free < 0x292) {
+        if (info->free < 0x2AB) {
             return 3;
         }
 
@@ -726,7 +726,7 @@ int ccMcard::CheckPort(int portNum, int slot)
     if (dirNum == -2) {
         return 2;
     }
-    if (info->free < 0x292) {
+    if (info->free < 0x2AB) {
         return 3;
     }
 

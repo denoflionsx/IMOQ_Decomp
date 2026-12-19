@@ -24633,11 +24633,11 @@ static char* menuFaceCcsList[38] = {
     "xwin_f00",
     "TEX_xwin_f18",
 };
-// Character 0 uses row 18 until the player colour is chosen
+// Character 0 uses row 21 until the player colour is chosen
 static char** ccCheckMenuFaceName(int num)
 {
     if (num == 0 && !saveData->plcol) {
-        num = 18;
+        num = 21;
     }
     return &menuFaceCcsList[num * 2];
 }
@@ -24652,7 +24652,7 @@ static char** ccCheckMenuFaceNameParty(int num)
     }
 
     if (id == 0 && !saveData->plcol) {
-        id = 18;
+        id = 21;
     }
     return &menuFaceCcsList[id * 2];
 }
@@ -24798,7 +24798,7 @@ static void ccThStrParty(ccTscb* tscb)
 
     for (;;) {
         tscb->Breath(1);
-        if (!ccStream::GetCCSAdrs(strmccs) || !(strmccs->state & 0x40)) {
+        if (!strPtr || !ccStream::GetCCSAdrs(strmccs) || !(strmccs->state & 0x40)) {
             break;
         }
 
@@ -24824,11 +24824,52 @@ static void ccThStrParty(ccTscb* tscb)
                 if (wk->anm[i]) {
                     obj = (ccObj*)strmccs->GetSubstAdrsF(spcDmyTbl[pn], 0);
                     if (obj) {
+                        int frame;
+
                         sceVu0CopyMatrix(wk->anm[i]->matrix, obj->matrix);
+                        frame = ccGetStreamFrame();
+                        // Stream 0x67 grows the party in from frame 70
+                        if (tscb->param[3] == 0x67) {
+                            float sz;
+                            sceVu0FMATRIX m;
+
+                            sz = frame;
+                            sz -= 70.0f;
+                            if (sz < 0.0f) {
+                                sz = 0.0f;
+                            }
+
+                            sz *= 2.0f;
+                            sz += 40.0f;
+                            if (!(sz < 100.0f)) {
+                                sz = 100.0f;
+                            }
+
+                            sceVu0UnitMatrix(m);
+                            m[0][0] = 1.0f;
+                            m[1][1] = 1.0f;
+                            m[2][2] = sz / 100.0f;
+                            sceVu0MulMatrix(wk->anm[i]->matrix, wk->anm[i]->matrix, m);
+                        }
+
                         wk->anm[i]->AnimateForward();
                         wk->anm[i]->UpdateLWMatrix();
+                        // and fades it out into fog from frame 410
                         if (tscb->param[3] == 0x67) {
-                            ccDrawEnv::active->SetFogBlend(90.0f, 0x4080);
+                            float fog;
+
+                            fog = frame;
+                            fog -= 410.0f;
+                            if (fog < 0.0f) {
+                                fog = 0.0f;
+                            }
+
+                            if (!(fog <= 40.0f)) {
+                                fog = 40.0f;
+                            }
+
+                            fog = 80.0f - 2.0f * fog;
+                            ccDrawEnv::active->SetFogBlend(fog, 0x103090);
                             wk->anm[i]->Draw();
                             ccDrawEnv::active->ResetFogBlend();
                         }

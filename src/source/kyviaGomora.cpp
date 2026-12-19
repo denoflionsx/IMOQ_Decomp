@@ -208,6 +208,10 @@ int kyviaGomora::GetAttribute()
     signed short* List;
 
     List = MasterList[NowListNum];
+    if (!List) {
+        NowListNum = 0;
+        List = MasterList[NowListNum];
+    }
     return List[slaveID];
 }
 

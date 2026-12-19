@@ -78,7 +78,7 @@ void kyviaCore::InitData()
     NowDmgtime = 0;
     DmgCount = 0;
     DmgWait = 1000;
-    Dmgtime = 3000;
+    Dmgtime = 5400;
 
     AtkMeter = 30;
     ThinkLock = 0;
@@ -1364,7 +1364,7 @@ void kyviaCore::CheckCountGomora()
     if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
         GomoraMeter = 0;
         GomoraCount = 0;
-        NowDmgtime += 1800;
+        NowDmgtime += 1200;
         slv = (kyviaGomora*)slaveCtrl[0];
         for (i = 0; i < 5; i++) {
             slv->NextGList();

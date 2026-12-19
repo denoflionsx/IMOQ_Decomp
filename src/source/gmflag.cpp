@@ -105,7 +105,7 @@ ccPgflag::ccPgflag(ccEntry* ent)
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xpflnut0", 0), 0);
     anm->SetFogSw(0);
     deleteCmnd(1);
-    actNum = 1;
+    actNum = 2;
     actProcess = 0;
     passFlag = 0;
     cnt = 0;

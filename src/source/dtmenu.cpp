@@ -1678,7 +1678,7 @@ void ccDtMenu::FadeMenu()
     switch (proccess) {
     case 0:
         if (fade == -1) {
-            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            fade = menuFade->EntryFade(10, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
         }
 
         menuStatus = 0;

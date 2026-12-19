@@ -257,7 +257,7 @@ void ccSaveSys::EndReq()
 void ccSaveSys::SlotSelectReq()
 {
     proccess = 2;
-    result = 13;
+    result = 12;
 }
 
 void ccSaveSys::LoadInfoReq(int pn)
@@ -285,7 +285,7 @@ void ccSaveSys::LoadInfoPrevReq(int pn)
 void ccSaveSys::LoadSelectReq()
 {
     proccess = 5;
-    result = 16;
+    result = 15;
 }
 
 void ccSaveSys::LoadDataReq(int fn)
@@ -309,7 +309,7 @@ void ccSaveSys::LoadDataPrevReq(int fn)
 void ccSaveSys::SaveSelectReq()
 {
     proccess = 10;
-    result = 25;
+    result = 22;
 }
 
 void ccSaveSys::SaveDataReq(int fn)
@@ -360,16 +360,16 @@ void ccSaveSys::BootCheckProccess()
             break;
         case 2:
             if (chk0 == 3) {
-                result = 0x8029;
+                result = 0x8023;
             }
             else if (chk1 == 3) {
-                result = 0x8029;
+                result = 0x8023;
             }
             else if (chk0 == 1 || chk0 == 0) {
-                result = 0x8028;
+                result = 0x8022;
             }
             else if (chk1 == 1 || chk1 == 0) {
-                result = 0x8028;
+                result = 0x8022;
             }
             pr = 0;
             break;
@@ -869,148 +869,47 @@ void ccSaveSys::NextProccess(int sel)
     switch (result & 0xFFF) {
     case 0x5:
     case 0x6:
-    case 0x7:
-    case 0x18:
-    case 0x1D:
-    case 0x23:
-    case 0x27:
-    case 0x3A:
-    case 0x3B:
-    case 0x3C:
-    case 0x3D:
-    case 0x3E:
-    case 0x3F:
+    case 0x15:
+    case 0x19:
+    case 0x1E:
+    case 0x21:
+    case 0x34:
+    case 0x35:
+    case 0x36:
+    case 0x37:
+    case 0x38:
+    case 0x39:
         result = 0;
+        proccess = 1;
+        return;
+    case 0x7:
+        result = 0x2008;
         proccess = 1;
         return;
     case 0x8:
-        result = 0x2009;
-        proccess = 1;
-        return;
-    case 0x9:
         result = 0;
         proccess = 1;
         return;
-    case 0xA:
-        result = 0x800B;
+    case 0x9:
+        result = 0x800A;
         proccess = 1;
         return;
-    case 0xB:
+    case 0xA:
         if (sel == 0) {
             result = 0;
             proccess = 1;
             return;
         }
-        if (port == 0) {
-            result = 0x10020;
-        }
-        else {
-            result = 0x10021;
-        }
+        result = 0x1001C;
         proccess = 0xE;
 
         return;
-    case 0x22:
+    case 0x1D:
         result = 2;
-        proccess = 1;
-        return;
-    case 0x32:
-
-        result = 0x8033;
-        proccess = 1;
-        return;
-    case 0x34:
-        result = 0x8035;
-        proccess = 1;
-        return;
-    case 0x36:
-        result = 0x8037;
-        proccess = 1;
-        return;
-    case 0x38:
-        result = 0x8039;
-        proccess = 1;
-        return;
-    case 0x33:
-    case 0x35:
-    case 0x37:
-    case 0x39:
-        if (sel == 0) {
-            result = 0;
-            proccess = 1;
-            return;
-        }
-        if (port == 0) {
-            result = 0x10024;
-        }
-        else {
-            result = 0x10025;
-        }
-        proccess = 0xF;
-
-        return;
-    case 0x26:
-        result = 2;
-        proccess = 1;
-        return;
-    case 0x1E:
-        if (sel == 0) {
-            result = 1;
-            proccess = 1;
-            return;
-        }
-        result = 4;
-        proccess = 0xC;
-
-        return;
-    case 0x1F:
-        if (sel == 0) {
-            result = 1;
-            proccess = 1;
-            return;
-        }
-        result = 4;
-        proccess = 0xD;
-
-        return;
-    case 0x11:
-        if (sel == 0) {
-            result = 1;
-            proccess = 1;
-            return;
-        }
-        result = 4;
-        proccess = 8;
-
-        return;
-    case 0x12:
-        if (sel == 0) {
-            result = 1;
-            proccess = 1;
-            return;
-        }
-        result = 4;
-        proccess = 9;
-
-        return;
-    case 0x28:
-    case 0x29:
-        if (sel == 0) {
-            // FAKEMATCH
-            sel = 0;
-
-            return;
-        }
-        result = 1;
-        proccess = 1;
-
-        return;
-    case 0x2A:
-
-        result = 0x802B;
         proccess = 1;
         return;
     case 0x2C:
+
         result = 0x802D;
         proccess = 1;
         return;
@@ -1022,10 +921,100 @@ void ccSaveSys::NextProccess(int sel)
         result = 0x8031;
         proccess = 1;
         return;
-    case 0x2B:
+    case 0x32:
+        result = 0x8033;
+        proccess = 1;
+        return;
     case 0x2D:
     case 0x2F:
     case 0x31:
+    case 0x33:
+        if (sel == 0) {
+            result = 0;
+            proccess = 1;
+            return;
+        }
+        result = 0x1001F;
+        proccess = 0xF;
+
+        return;
+    case 0x20:
+        result = 2;
+        proccess = 1;
+        return;
+    case 0x1A:
+        if (sel == 0) {
+            result = 1;
+            proccess = 1;
+            return;
+        }
+        result = 4;
+        proccess = 0xC;
+
+        return;
+    case 0x1B:
+        if (sel == 0) {
+            result = 1;
+            proccess = 1;
+            return;
+        }
+        result = 4;
+        proccess = 0xD;
+
+        return;
+    case 0x10:
+        if (sel == 0) {
+            result = 1;
+            proccess = 1;
+            return;
+        }
+        result = 4;
+        proccess = 8;
+
+        return;
+    case 0x11:
+        if (sel == 0) {
+            result = 1;
+            proccess = 1;
+            return;
+        }
+        result = 4;
+        proccess = 9;
+
+        return;
+    case 0x22:
+    case 0x23:
+        if (sel == 0) {
+            // FAKEMATCH
+            sel = 0;
+
+            return;
+        }
+        result = 1;
+        proccess = 1;
+
+        return;
+    case 0x24:
+
+        result = 0x8025;
+        proccess = 1;
+        return;
+    case 0x26:
+        result = 0x8027;
+        proccess = 1;
+        return;
+    case 0x28:
+        result = 0x8029;
+        proccess = 1;
+        return;
+    case 0x2A:
+        result = 0x802B;
+        proccess = 1;
+        return;
+    case 0x25:
+    case 0x27:
+    case 0x29:
+    case 0x2B:
         if (sel == 0) {
             result = 1;
             proccess = 1;
@@ -3000,9 +2989,9 @@ int ccSaveData::CheckTimeIdolRankIn(int t)
         strt = timeIdolRankStr[i][1];
         h = sjis2dec(strt);
 
-        m = sjis2dec(strt + 3);
+        m = sjis2dec(strt + 6);
 
-        s = sjis2dec(strt + 6);
+        s = sjis2dec(strt + 12);
 
         tt = h * 216000 + m * 3600 + s * 60;
         if (tt > t) {

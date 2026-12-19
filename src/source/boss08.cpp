@@ -275,7 +275,7 @@ inline void OpenStreamMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 106;
     m->streamFlag = 1 << n;
-    m->openReqNum = 0x104A;
+    m->openReqNum = 0x1048;
     m->mode = 0;
     m->firstTime = 1;
 }

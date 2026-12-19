@@ -7262,7 +7262,8 @@ void ccStartEvent(int vol, int sf)
     int i;
     int grp;
 
-    for (i = 1; i < vol; i++) {
+    // Counts on from the clears already recorded
+    for (i = SaveOf()->clearFlag + 1; i < vol; i++) {
         SaveOf()->clearFlag++;
     }
     grp = 0;
@@ -7609,6 +7610,10 @@ void ccEntryEventMng()
     sceVu0FVECTOR pos;
     sceVu0FVECTOR rot;
 
+    // Field 126 enters nothing
+    if (game->field == 126) {
+        return;
+    }
     for (int i = 0; i < 16; i++) {
         ccEvEntry* ent = eventMng->GetEntry(i);
 
@@ -7622,13 +7627,19 @@ void ccEntryEventMng()
 
                         if (ent->marker >= 0) {
                             switch (game->GetArea()) {
-                            case 0: {
-                                ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[ent->marker]);
+                            case 0:
+                                // Marker 99 keeps the character where it stands
+                                if (ent->marker < 99) {
+                                    ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[ent->marker]);
 
-                                sceVu0CopyVector(pos, dmy->pos);
-                                sceVu0CopyVector(rot, dmy->rot);
+                                    sceVu0CopyVector(pos, dmy->pos);
+                                    sceVu0CopyVector(rot, dmy->rot);
+                                }
+                                else {
+                                    sceVu0CopyVector(pos, ch->pos);
+                                    sceVu0CopyVector(rot, ch->dirc);
+                                }
                                 break;
-                            }
                             case 1:
                             case 2: {
                                 ccEvPos* ep = 0;
@@ -7740,6 +7751,7 @@ void ccEntryEventMng()
                 if (t & 0x10) {
                     ch = ccSetMerchant(ent->code);
                 }
+                // Event NPCs place themselves
                 else if (ent->param == -1) {
                     ccSetRtownSIGN(ent->code);
                 }
@@ -7873,11 +7885,10 @@ void ccEntryEventMng()
             ccSetDog();
         case 2:
         case 3:
-            ccSetChibiGuso();
-            ccEntryRandomNpc();
-            break;
+        // Town 4 gets its random NPCs too
         case 4:
             ccSetChibiGuso();
+            ccEntryRandomNpc();
             break;
         }
     }
@@ -7904,6 +7915,10 @@ void ccRegisterEventMng(int flag)
 {
     ccInitRegisterAll();
 
+    // Field 126 registers nothing
+    if (game->field == 126) {
+        return;
+    }
     if (flag) {
         ccRegisterRegularGimmick();
         return;
@@ -8203,6 +8218,9 @@ static void ccRegisterRegularNpc()
 
 static void ccRegisterRandomNpc(int entNum)
 {
+    // NPCs for the extra random slots, unlocked by event flags
+    static int extraNpc[6] = { 180, 181, 183, 182, 120, 121 };
+
     if (game->area == 0) {
         for (int i = 0; i < 16; i++) {
             SetRegistNpc(eventMng, i, -1);
@@ -8219,29 +8237,56 @@ static void ccRegisterRandomNpc(int entNum)
         case 3:
             m -= 2;
             break;
+        case 4:
+            m -= 10;
+            break;
         }
         if (m > 0) {
-            char list[50];
+            char list[56];
 
-            for (int i = 0; i < 50; i++) {
+            for (int i = 0; i < 56; i++) {
                 list[i] = 0;
+            }
+            if (!CheckEventFlag(saveData, 300, 62)) {
+                list[50] = 1;
+                list[51] = 1;
+                list[52] = 1;
+            }
+            if (!CheckEventFlag(saveData, 358, 62)) {
+                list[53] = 1;
+            }
+            if (!CheckEventFlag(saveData, 315, 62)) {
+                list[54] = 1;
+                list[55] = 1;
             }
 
             for (int i = 0; i < m; i++) {
-                int id = ccRand() % 50;
+                int id;
+
+                if (i < 3) {
+                    id = ccRand() % 50;
+                }
+                else {
+                    id = ccRand() % 56;
+                }
                 if (id < 0) {
                     id = -id;
                 }
                 for (;;) {
                     if (!list[id]) {
                         list[id] = 1;
-
-                        SetRegistNpc(eventMng, i, id + 30);
-                        ccRegisterNpc(id + 30);
+                        if (id > 49) {
+                            id = extraNpc[id - 50];
+                        }
+                        else {
+                            id += 30;
+                        }
+                        SetRegistNpc(eventMng, i, id);
+                        ccRegisterNpc(id);
                         break;
                     }
                     id++;
-                    if (id >= 50) {
+                    if (id >= 56) {
                         id = 0;
                     }
                 }

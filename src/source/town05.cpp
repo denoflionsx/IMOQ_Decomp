@@ -227,6 +227,9 @@ ROOTTOWN05::~ROOTTOWN05()
 
     delete mapBaseLayer;
     delete fullMapLayer;
+    for (i = 0; i < 19; i++) {
+        delete omniEff[i];
+    }
 }
 
 void ROOTTOWN05::DrawBG()
@@ -617,6 +620,26 @@ void ROOTTOWN05::Draw()
     for (i = 0; i < sizeof(RT_MODELTABLE05) / sizeof(STATIC_MODEL_INFO); i++) {
         if (modelArray[i]->type == 0) {
             modelArray[i]->Draw();
+        }
+    }
+
+    worldman->SetActiveLayer(3);
+    for (i = 0; i < 19; i++) {
+        if (omniWait[i] == 0) {
+            omniEff[i]->Draw(omniPos[i], fieldrand(omniEff[i]->patNum));
+            omniCnt[i]--;
+            if (omniCnt[i] == 0) {
+                omniWait[i] = fieldrand(100) + 30;
+                omniCnt[i] = fieldrand(15) + 1;
+            }
+        }
+        else {
+            omniWait[i]--;
+            omniEff[i]->Draw(omniPos[i], omniFrame[i]);
+            omniFrame[i]++;
+            if (omniFrame[i] == omniEff[i]->patNum) {
+                omniFrame[i] = 0;
+            }
         }
     }
 

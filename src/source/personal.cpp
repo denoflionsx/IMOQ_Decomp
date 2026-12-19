@@ -4406,10 +4406,13 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
     while (*mp) {
         if (*mp == '#') {
             if (mp[1] == '0') {
-                strcpy(np, getPartyMenberChar(0)->base->name);
+                {
+                    char* p0 = getPartyMenberChar(0)->base->name;
+                    strcpy(np, p0);
+                }
                 while (*np) {
-                    np++;
-                    n++;
+                    np += 2;
+                    n += 2;
                 }
                 mp += 2;
             }
@@ -4418,11 +4421,14 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
                     strcpy(np, name);
                 }
                 else {
-                    strcpy(np, getPartyMenberChar(0)->base->name);
+                    {
+                        char* p0 = getPartyMenberChar(0)->base->name;
+                        strcpy(np, p0);
+                    }
                 }
                 while (*np) {
-                    np++;
-                    n++;
+                    np += 2;
+                    n += 2;
                 }
                 mp += 2;
             }
@@ -4431,12 +4437,12 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
                     strcpy(np, arg1);
                 }
                 else {
-                    strcpy(np, " ");
+                    strcpy(np, "\x81\xA6");
                 }
 
                 while (*np) {
-                    np++;
-                    n++;
+                    np += 2;
+                    n += 2;
                 }
                 mp += 2;
             }
@@ -4445,24 +4451,22 @@ void ccAI::ChatMessageModify(char* message, char* name, char* arg1, char* arg2)
                     strcpy(np, arg2);
                 }
                 else {
-                    strcpy(np, " ");
+                    strcpy(np, "\x81\xA6");
                 }
 
                 while (*np) {
-                    np++;
-                    n++;
+                    np += 2;
+                    n += 2;
                 }
-                mp += 2;
-            }
-            else {
                 mp += 2;
             }
         }
         else {
             *np = *mp;
-            mp++;
-            np++;
-            n++;
+            np[1] = mp[1];
+            mp += 2;
+            np += 2;
+            n += 2;
         }
 
         if (n >= 79) {

@@ -554,6 +554,7 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
 // Adults (0x91-0x99) start idle; chicks wander between markers
 extern "C" const char pgTrallClumpName[] = "CMP_trall";
 
+// Adults (0x91-0x99) start idle; chicks wander between markers
 ccPGuso::ccPGuso(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -580,7 +581,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 65.0f;
     bodyHit.height = 60.0f;
-    bodyHit.type = 2;
+    bodyHit.type = 0x10;
 
     bodyHit.HitEnable();
 
@@ -595,10 +596,10 @@ ccPGuso::ccPGuso(ccEntry* ent)
     }
 
     ccsc = ent->ccsc;
-    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
 
     ccscB = ccStream::GetCCSAdrs("cdogbodb");
-    clumpB = new ccClump((ccClumpChunk*)GetChunk(ccscB, "CMP_trall"));
+    clumpB = new ccClump((ccClumpChunk*)ccscB->GetChunkAdrsF("CMP_trall", 0));
 
     anmNum = 0;
 
@@ -606,9 +607,9 @@ ccPGuso::ccPGuso(ccEntry* ent)
     anmB = new ccAnm;
 
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[anmNum], 0), 0);
-    SetNoteFunc(inuCheckNote, anm);
+    NoteFunc(anm) = inuCheckNote;
     anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(pgAnmTblB[anmNum], 0), 0);
-    SetNoteFunc(inuCheckNote, anmB);
+    NoteFunc(anmB) = inuCheckNote;
 
     actChange = -1;
     actProcess = 0;
@@ -829,6 +830,14 @@ unsigned char ccPGuso::main()
     case 9:
         adultMain();
         return 0;
+    }
+
+    if (actNum != 3 && actNum != 7) {
+        sceVu0FVECTOR tp;
+
+        ccTransPosW2M(tp, pos);
+        pos[2] = ccLandHitCheck(tp, 0x20000002);
+        hitAttribute = checkHitResultAttlibute();
     }
 
     sceVu0CopyVector(bodyHit.pos, pos);
@@ -2397,8 +2406,10 @@ static void dogAction2(ccChar* p)
     case 14:
 
         inu->msgNum = 7;
+        inu->actProcess = 1;
         break;
     case 0:
+        inu->actProcess = 2;
         break;
     case 11:
         break;

@@ -577,13 +577,13 @@ void MailList_control::SetMailData(ccMailData* mail)
 
     kMail[mail->line].SetDrawLayer(kanjiLayer);
 
-    kMail[mail->line].SetColor(7);
+    kMail[mail->line].SetColor(15);
 
     kMail[mail->line].OffCtrl(0x10);
 
     (&(kMail + mail->line)[1])->SetDrawLayer(kanjiLayer);
 
-    (kMail + mail->line)[1].SetColor(7);
+    (kMail + mail->line)[1].SetColor(15);
 
     (&(kMail + mail->line)[1])->OffCtrl(0x10);
 }
@@ -606,13 +606,13 @@ void MailList_control::SetMailData(ccReMailData* mail)
 
     ResSen[mail->line].SetDrawLayer(kanjiLayer);
 
-    ResSen[mail->line].SetColor(7);
+    ResSen[mail->line].SetColor(15);
 
     ResSen[mail->line].OffCtrl(0x10);
 
     (&(ResSen + mail->line)[1])->SetDrawLayer(kanjiLayer);
 
-    (ResSen + mail->line)[1].SetColor(7);
+    (ResSen + mail->line)[1].SetColor(15);
 
     (&(ResSen + mail->line)[1])->OffCtrl(0x10);
 }
@@ -642,7 +642,7 @@ void MailList_control::WriteMail(int pos, ccMailData* mail)
     remitpos = 0;
 
     for (n = pos; n < mail->line; n++) {
-        kMail[n].SetPos(8.0f, remitpos * 17 + 48);
+        kMail[n].SetPos(15.0f, remitpos * 17 + 44);
         kMail[n].Disp(sentence[n]);
         remitpos++;
         if (Numremit == remitpos) {
@@ -650,10 +650,10 @@ void MailList_control::WriteMail(int pos, ccMailData* mail)
         }
     }
 
-    kMail[mail->line].SetPos(140.0f, 24.0f);
+    kMail[mail->line].SetPos(134.0f, 22.0f);
     kMail[mail->line].Disp(mail->title);
 
-    (kMail + mail->line)[1].SetPos(22.0f, 24.0f);
+    (kMail + mail->line)[1].SetPos(15.0f, 22.0f);
     (kMail + mail->line)[1].Disp(mail->from);
 
     if (mail->mailFlg == 0) {
@@ -703,20 +703,20 @@ void MailList_control::WriteTitle(int breakRemit)
 
             if (mailNO == counter + breakRemit) {
                 strcat(colortitle, mail->title);
-                kanji[n].SetPos(139.0f, counter * 17 + 48);
+                kanji[n].SetPos(134.0f, counter * 17 + 44);
                 kanji[n].Disp(colortitle);
 
                 strcat(colorfrom, mail->from);
-                (kanji + n)[1].SetPos(20.0f, counter * 17 + 48);
+                (kanji + n)[1].SetPos(15.0f, counter * 17 + 44);
                 (kanji + n)[1].Disp(colorfrom);
 
                 csr = counter;
             }
             else {
-                kanji[n].SetPos(139.0f, counter * 17 + 48);
+                kanji[n].SetPos(134.0f, counter * 17 + 44);
                 kanji[n].Disp(mail->title);
 
-                (kanji + n)[1].SetPos(20.0f, counter * 17 + 48);
+                (kanji + n)[1].SetPos(15.0f, counter * 17 + 44);
                 (kanji + n)[1].Disp(mail->from);
             }
 
@@ -726,7 +726,7 @@ void MailList_control::WriteTitle(int breakRemit)
 
                 mask->SetCenter(-6.0f, -17.0f);
                 mask->Scale(IconScale);
-                mask->SetPos(8.0f, 48.0f + 9.0f * (IconScale - 1.0f) + (counter + 1) * 17);
+                mask->SetPos(8.0f, 47.0f + 9.0f * (IconScale - 1.0f) + (counter + 1) * 17);
 
                 mask->MakePacket(0, 1);
 
@@ -735,7 +735,7 @@ void MailList_control::WriteTitle(int breakRemit)
             else {
                 mask->SetTexPos(12, 13, 1);
                 mask->SetSize(13, 10);
-                mask->SetPos(0.0f, counter * 17 + 48);
+                mask->SetPos(0.0f, counter * 17 + 47);
                 mask->MakePacket(0, 1);
             }
             counter++;
@@ -750,21 +750,16 @@ void MailList_control::WriteTitle(int breakRemit)
     char STR[80] = "";
     if (NewMailNum > 0) {
         dec2sjis(NewMailNum, NUM, 3, 0);
-        if (NewMailNum == 1) {
-            sprintf(STR, "%s%s%s", ccKanjiStrSeparate(STR_MAIL, 0), NUM, ccKanjiStrSeparate(STR_MAIL, 1));
-        }
-        else {
-            sprintf(STR, "%s%s%s", ccKanjiStrSeparate(STR_MAIL, 0), NUM, ccKanjiStrSeparate(STR_MAIL, 3));
-        }
-        MailnumKanji->SetPos(20.0f, 3.0f);
+        sprintf(STR, "%s%s", NUM, STR_MAIL);
+        MailnumKanji->SetPos(15.0f, 1.0f);
         MailnumKanji->Disp(STR);
     }
     else {
-        MailnumKanji->SetPos(20.0f, 3.0f);
-        MailnumKanji->Disp(ccKanjiStrSeparate(STR_MAIL, 2));
+        MailnumKanji->SetPos(15.0f, 1.0f);
+        MailnumKanji->Disp(ccKanjiStrSeparate(STR_MAIL, 1));
     }
 
-    TimeAlphaCurDraw(0, csr * 17 + 53, 0, 0);
+    TimeAlphaCurDraw(0, csr * 17 + 49, 0, 0);
 }
 
 void MailList_control::PreviewMail(ccMailData* mail)
@@ -1248,7 +1243,7 @@ inline void MailList_control::WriteMail(int pos, ccReMailData* mail)
 
     remitpos = 0;
     for (n = pos; n < mail->line; n++) {
-        ResSen[n].SetDrawPos(20, remitpos * 17 + 48);
+        ResSen[n].SetDrawPos(15, remitpos * 17 + 44);
         ResSen[n].Disp(ResSentence[n]);
         remitpos++;
         if (Numremit == remitpos) {
@@ -1256,9 +1251,9 @@ inline void MailList_control::WriteMail(int pos, ccReMailData* mail)
         }
     }
 
-    ResSen[mail->line].SetDrawPos(139, 22);
+    ResSen[mail->line].SetDrawPos(134, 22);
     ResSen[mail->line].Disp(mail->title);
-    (&(ResSen + mail->line)[1])->SetDrawPos(20, 22);
+    (&(ResSen + mail->line)[1])->SetDrawPos(15, 22);
     (ResSen + mail->line)[1].Disp(mail->from);
 }
 
@@ -1659,7 +1654,7 @@ int MailList_control::InfoWindow()
 #pragma stale_hascall(1, 1, 1)
     SetViewFrame(resLayer, 160.0f, 50.0f, ressize.wid, ressize.hi, 0.85714287f);
 
-    InfoKanji->SetPos(48.0f, 28.0f);
+    InfoKanji->SetPos(24.0f, 25.0f);
 
     InfoKanji->Disp(STR_NEWMAIL, -1, 1.0f, 1.0f);
     ResWindow(0, 0);
@@ -1673,7 +1668,7 @@ void MailList_control::InfoWindowEnd()
 #pragma stale_hascall(1, 1, 1)
     SetViewFrame(resLayer, 200.0f, 150.0f, ressize.wid, ressize.hi, 0.85714287f);
 
-    InfoKanji->SetPos(72.0f, 30.0f);
+    InfoKanji->SetPos(50.0f, 30.0f);
 
     InfoKanji->Disp(STR_SEND_COMP, -1, 1.0f, 1.0f);
     ResWindow(0, 0);

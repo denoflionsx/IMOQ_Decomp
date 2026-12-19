@@ -132,7 +132,7 @@ void ccFellow::Initialize(char** mtbl)
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = ((ccSpcParam*)personality)->base.width;
-    bodyHit.height = ((ccSpcParam*)personality)->base.height / 2.0f;
+    bodyHit.height = ((ccSpcParam*)personality)->base.height / 1.66f;
     bodyHit.type = 6;
     bodyHit.mask2 = 0x40000001;
 
@@ -156,7 +156,7 @@ void ccFellow::Initialize(char** mtbl)
         if (!game->areaPrev) {
             info = worldman->GetEventAreaInfo();
 
-            if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
+            if (ccCheckGtHack() && gateHackingOutID != -1) {
                 dispSW = 0;
 
                 dispWait = 0x41;

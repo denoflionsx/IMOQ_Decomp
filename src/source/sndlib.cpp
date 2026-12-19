@@ -296,7 +296,12 @@ void ccSeOn(int code)
 {
     SETBL* se = &seData[code];
 
-    sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0
+    if (se->progNo < 0) {
+        return;
+    }
+
+    // FAKEMATCH: the cast re-extends the program number loaded for the check
+    sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | (((char)se->progNo & 0x7F) << 8)) == 0
         ? sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((se->note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16))
         : 0;
 }
@@ -312,8 +317,12 @@ void ccSeOnNote(int code, char note)
         note = 127;
     }
     se = &seData[code];
+    if (se->progNo < 0) {
+        return;
+    }
 
-    sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | ((se->progNo & 0x7F) << 8)) == 0
+    // FAKEMATCH: as in ccSeOn
+    sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0xC0) & 0xFF) | (((char)se->progNo & 0x7F) << 8)) == 0
         ? sceMSIn_PutMsg(msinCtxPtr, se->port, ((se->ch | 0x90) & 0xFF) | ((note & 0x7F) << 8) | ((se->velocity & 0x7F) << 16))
         : 0;
 }
@@ -327,6 +336,9 @@ void ccSeOn3D(int code, float* pos)
     unsigned short cdeg;
 
     se = &seData[code];
+    if (se->progNo < 0) {
+        return;
+    }
 
     velocity = calcVel(pos, se);
 
@@ -363,7 +375,9 @@ void ccSeOn3DNote(int code, float* pos, char note)
     unsigned short cdeg;
 
     se = &seData[code];
-
+    if (se->progNo < 0) {
+        return;
+    }
     if (note < 0 || note > 127) {
         return;
     }
@@ -403,6 +417,9 @@ int ccSeOn3DLoop(int code, float* pos)
     int i;
 
     se = &seData[code];
+    if (se->progNo < 0) {
+        return -1;
+    }
 
     velocity = calcVel(pos, se);
     if (velocity == -1) {
@@ -524,6 +541,9 @@ void ccSeOffLoop(int code, int id)
     SETBL* se;
 
     se = &seData[code];
+    if (se->progNo < 0) {
+        return;
+    }
 
     sceMSIn_MakeHsNoteOff(&hsMsg, se->ch, se->note, id);
     sceMSIn_PutHsMsg(msinCtxPtr, se->port, &hsMsg);
@@ -551,8 +571,6 @@ void ccSeOnPCStep(ccChar* pc)
 
     code = seHitAttr(hitAttr);
     if (code == 202) {
-        note = 67;
-        ccSeOn3DNote(code, pos, note);
         return;
     }
 
@@ -709,18 +727,13 @@ void ccSeSetParamPC(unsigned int param, ccChar* ch, int ccstype)
 
     if (param == 0) {
         hitAttr = ch->GetHitAttribute();
-
         sceVu0CopyVector(pos, ch->pos);
         code = seHitAttr(hitAttr);
-
         if (code == 202) {
-            note = 67;
-            ccSeOn3DNote(code, pos, note);
             return;
         }
 
         note = SeStepNote(ccstype);
-
         ccSeOn3DNote(code, pos, note);
     }
 }
@@ -846,6 +859,7 @@ void ccSndBgmCtrl()
         break;
     case 4:
         if (!game->CheckSceneReplace()) {
+            ccSnd->sqReadyFlag = 1;
             return;
         }
     case 3:
@@ -879,6 +893,7 @@ void ccSndBgmCtrl()
             switch (saveData->dtBgm) {
             case 7:
             case 27:
+            case 47:
                 ccSqPlay(1);
                 break;
             default:
@@ -1625,6 +1640,14 @@ void wavPlay()
         vBank.ofs = vdata->ofs;
         vBank.siz = vdata->siz;
         vBank.mode = bgmParam[ccSnd->wavCode][0];
+        if (ccSnd->outputMode) {
+            if (ccSnd->wavCode == 7) {
+                vBank.mode |= 0x10;
+            }
+        }
+        else if (ccSnd->wavCode == 7) {
+            vBank.mode |= 0x10;
+        }
 
         volume = bgmParam[ccSnd->wavCode][1];
 
@@ -1638,7 +1661,12 @@ void wavPlay()
 
         strcat(vBank.fName, "BGM.BIN");
 
-        sewordCmd(0x80F0, (spointer)&vBank);
+        if (ccSnd->wavCode != 7) {
+            sewordCmd(0x80F0, (spointer)&vBank);
+        }
+        else {
+            sewordCmd(0x80E0, (spointer)&vBank);
+        }
 
         break;
     case 0x120:
@@ -2167,6 +2195,7 @@ void ccSndMoviePlayer(int sw, int playNum)
         switch (playNum) {
         case 7:
         case 27:
+        case 47:
             ccSqStop(1);
             break;
         default:
@@ -2179,6 +2208,7 @@ void ccSndMoviePlayer(int sw, int playNum)
     switch (playNum) {
     case 7:
     case 27:
+    case 47:
         ccSqPlay(1);
         break;
     default:

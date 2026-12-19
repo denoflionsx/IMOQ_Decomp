@@ -196,8 +196,6 @@ void ccGame::InitScene()
 
 void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
 {
-    int town2server[8] = { 0, 1, 2, 3, 4, 0, 1, 2 };
-
     townPrev = town;
     if (t >= -1) {
         town = t;
@@ -205,9 +203,7 @@ void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
     }
 
     serverPrev = server;
-    if (town >= 0) {
-        server = town2server[town];
-    }
+    server = town;
 
     fieldPrev = field;
     if (fd >= -1) {
@@ -442,7 +438,7 @@ restart:
     saveData->Init(1);
     eventMng->Init();
 
-    ccStartEvent(3, 0);
+    ccStartEvent(4, 0);
     game->ChangeRequest(2, 7);
     while (1) {
         switch (PopRequest(game)) {

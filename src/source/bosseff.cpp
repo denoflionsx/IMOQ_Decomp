@@ -4310,15 +4310,14 @@ ccBossEffIceBreak::~ccBossEffIceBreak()
     }
 }
 
-#pragma stale_hascall(0, 0, 0, 1, 0, 1)
 void ccBossEffIceBreak::Draw()
 {
+#pragma stale_hascall(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
     switch (m_proccess) {
     case 0:
         scFadeDef->EntryFlash(60, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         m_count = 0;
         m_proccess++;
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1)
         break;
     case 1:
 
@@ -7658,6 +7657,7 @@ ccBossEffLaserRain::~ccBossEffLaserRain()
 
 void ccBossEffLaserRain::Draw()
 {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1)
     LASER_T* tbl;
     CONNECTION_T* co;
     sceVu0FMATRIX mat;
