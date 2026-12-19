@@ -14,22 +14,22 @@
 extern float fabsf(float x);
 
 static const float one = 1.0f;
-static const float pio4 = 0x1.921fb4p-1f;
-static const float pio4lo = 0x1.4442dp-25f;
+static const float pio4 = 7.8539812565e-01f;
+static const float pio4lo = 3.7748947079e-08f;
 static const float T[13] = {
-    0x1.5555560000000p-2f,
-    0x1.1111120000000p-3f,
-    0x1.ba1ba20000000p-5f,
-    0x1.664f480000000p-6f,
-    0x1.226e3e0000000p-7f,
-    0x1.d6d22c0000000p-9f,
-    0x1.7dbc900000000p-10f,
-    0x1.344d900000000p-11f,
-    0x1.026f720000000p-12f,
-    0x1.47e88a0000000p-14f,
-    0x1.2b80f40000000p-14f,
-    -0x1.375cbe0000000p-16f,
-    0x1.b2a7080000000p-16f
+    3.3333334327e-01f,
+    1.3333334029e-01f,
+    5.3968254477e-02f,
+    2.1869488060e-02f,
+    8.8632395491e-03f,
+    3.5920790397e-03f,
+    1.4562094584e-03f,
+    5.8804126456e-04f,
+    2.4646313977e-04f,
+    7.8179444245e-05f,
+    7.1407252108e-05f,
+    -1.8558637748e-05f,
+    2.5907305826e-05f
 };
 
 float __kernel_tanf(float x, float y, int iy)

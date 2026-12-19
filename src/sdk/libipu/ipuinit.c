@@ -7,7 +7,7 @@ typedef union {
     u_long128 value;
 } IpuQuadword;
 
-static char __ps2_libinfo__[16] = "PsIIlibipu  2400";
+static char __ps2_libinfo__[16] = "PsIIlibipu  2500";
 
 static volatile IpuQuadword iqval[5] = {
     { { 0x13101008, 0x16161310, 0x16161616, 0x1B1A181A } },

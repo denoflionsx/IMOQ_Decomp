@@ -102,8 +102,6 @@ typedef struct {
     unsigned char ipuTags[0x840];
 } MpegDecoder;
 
-static char __ps2_libinfo__[16] = "PsIIlibmpeg 2420";
-
 void sceIpuInit(void);
 int _defStopDMA(sceMpeg*, sceMpegCbData*, void*);
 int _defRestartDMA(sceMpeg*, sceMpegCbData*, void*);
@@ -146,12 +144,16 @@ int _sceMpegFlush(sceMpeg*);
 
 int sceMpegInit(void)
 {
-    DIntr();
+    int intr = DIntr();
+
     *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 | 0x10000;
     *(volatile unsigned int*)0x1000B000 &= 0xFFFFFEFF;
     *(volatile unsigned int*)0x1000B400 &= 0xFFFFFEFF;
     *(volatile unsigned int*)0x1000F590 = *(volatile unsigned int*)0x1000F520 & 0xFFFEFFFF;
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
+
     *(volatile unsigned int*)0x1000B020 = 0;
     *(volatile unsigned int*)0x1000B420 = 0;
     sceIpuInit();

@@ -23,13 +23,13 @@ BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iincl
 PREFIX = 'include/prefix.pch'
 MWCC_DEFAULT = dict(version='3.0b52', flags='-O2,p -inline auto,level=8', prefix=PREFIX)
 MWCC_UNITS = {
-    'mw/': dict(prefix=None, flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -pragma "padloop off" -sym off'),
+    'mw/': dict(prefix=None, flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -sym off'),
     'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
     'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto,level=8 -lang c++'),
     'system/libcc3d': dict(prefix='include/prefix_libcc3d.pch'),
 }
-NEWLIB = dict(compiler='2.96', assembler='2.9-991111', flags='-O2 -G0 -g -fno-builtin', assembly_flags='-g')
+NEWLIB = dict(compiler='2.96-1', assembler='2.96', assembler_cpu='5900', flags='-O2 -G0 -g -fno-builtin', assembly_flags='-g')
 GCC_UNITS = {
     'sdk/': dict(compiler='2.9-dtls13010', assembler='2.9-dtls13010', assembler_cpu='5900', flags='-O2 -G0'),
     'sdk/libdev/': dict(source_directory=True),
@@ -46,7 +46,6 @@ GCC_UNITS = {
     'sdk/libkernl/diei': dict(flags='-Os -G0'),
     'sdk/libkernl/tlbfunc': dict(flags='-O2 -G0 -fexceptions -fsjlj-exceptions'),
     'sdk/libm/fabsf': dict(flags=NEWLIB['flags'] + ' -mcpu=r4000'),
-    'sdk/libm/modff': dict(assembler='2.96', assembler_cpu='4000'),
 }
 LIBGCC_FP_UNITS = {
     '__make_fp': 'make_sf', '__make_dp': 'make_df', '__pack_f': 'pack_sf', '__pack_d': 'pack_df',
@@ -60,7 +59,7 @@ for _unit, _module in LIBGCC_FP_UNITS.items():
     _defines = '-DFINE_GRAINED_LIBRARIES -DFLOAT_BIT_ORDER_MISMATCH -DUS_SOFTWARE_GOFAST -DNO_DENORMALS -DL_' + _module
     if _single:
         _defines += ' -DFLOAT -DLARGEST_EXPONENT_IS_NORMAL'
-    GCC_UNITS['sdk/libgcc/' + _unit] = dict(source='src/sdk/libgcc/period/fp-bit.c', compiler='2.96', assembler='2.96',
+    GCC_UNITS['sdk/libgcc/' + _unit] = dict(source='src/sdk/libgcc/period/fp-bit.c', compiler='2.96-1', assembler='2.96',
                                             flags='-O2 -G0 -g1 ' + _defines, libgcc_layout='fp' if _single else 'dp')
 
 LIBGCC_INTEGER_UNITS = ('__divdi3', '__fixsfdi', '__fixunsdfdi', '__fixunssfdi', '__floatdidf',
@@ -69,8 +68,7 @@ for _unit in LIBGCC_INTEGER_UNITS:
     _defines = ('-D__GNUC__=2 -D__GNUC_MINOR__=96 -D__GNUC_PATCHLEVEL__=0 -D__mips__ '
                 "'-D__SIZE_TYPE__=unsigned int' -D__PTRDIFF_TYPE__=int "
                 '-DIN_GCC -DIN_LIBGCC2 -D__GCC_FLOAT_NOT_NEEDED -Dinhibit_libc -DL_' + _unit[2:])
-    GCC_UNITS['sdk/libgcc/' + _unit] = dict(source='src/sdk/libgcc/period/integer/libgcc2.c', compiler='2.96',
-                                            assembler='2.9-dtls13010' if _unit == '__fixsfdi' else '2.96',
+    GCC_UNITS['sdk/libgcc/' + _unit] = dict(source='src/sdk/libgcc/period/integer/libgcc2.c', compiler='2.96-1', assembler='2.96',
                                             flags='-O2 -G0 -g1 ' + _defines, libgcc_layout='integer')
 
 GAS_VERSION = '2.9-dtls13010'

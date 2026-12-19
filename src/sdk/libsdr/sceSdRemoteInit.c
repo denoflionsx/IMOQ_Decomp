@@ -1,7 +1,7 @@
 #include "sif.h"
 #include "eekernel.h"
 #include "sifrpc.h"
-#include "stdio.h"
+#include "libsdr.h"
 #include "ee_stdarg.h"
 #include "types.h"
 
@@ -13,7 +13,7 @@ static unsigned char stack[0x130];
 static upointer sbuff[16] __attribute__((aligned(64)));
 static sceSifClientData sceSd_gCd;
 
-static char __ps2_libinfo__[16] = "PsIIlibsdr  2400";
+static char __ps2_libinfo__[16] = "PsIIlibsdr  2530";
 static sceSifEndFunc sceSd_gEnd_func = 0;
 
 extern unsigned int _sce_sdr_transIntr0Hdr;
@@ -30,7 +30,7 @@ int sceSdRemoteInit(void)
     sceSifInitRpc(0);
     for (;;) {
         if (sceSifBindRpc(&sceSd_gCd, 0x80000701, 0) < 0) {
-            printf("sceSdRemoteInit() RPC bind error!\n");
+            scePrintf("sceSdRemoteInit() RPC bind error!\n");
             return -1;
         }
 
@@ -89,10 +89,10 @@ int sceSdRemote(int arg, ...)
     unsigned int func;
     unsigned int mode;
     sceSifEndFunc callback = 0;
-    int result;
-
+    unsigned int old;
     // FAKEMATCH
     int pad[4];
+    unsigned int result;
 
     va_start(args, arg);
     sbuff[0] = (upointer)sbuff;
@@ -109,29 +109,57 @@ int sceSdRemote(int arg, ...)
         callback = sceSd_gEnd_func;
     }
 
-    if (func == 0x8160) {
+    old = 0;
+    if (func == rSdSetTransIntrHandler) {
         if (sbuff[1] == 0) {
+            old = _sce_sdr_transIntr0Hdr;
             _sce_sdr_transIntr0Hdr = sbuff[2];
             _sce_sdr_transIntr0Arg = sbuff[3];
         }
         else {
+            old = _sce_sdr_transIntr1Hdr;
             _sce_sdr_transIntr1Hdr = sbuff[2];
             _sce_sdr_transIntr1Arg = sbuff[3];
         }
     }
-    else if (func == 0x8170) {
+    else if (func == rSdSetSpu2IntrHandler) {
+        old = _sce_sdr_spu2IntrHdr;
         _sce_sdr_spu2IntrHdr = sbuff[1];
         _sce_sdr_spu2IntrArg = sbuff[2];
     }
 
-    if (func == 0x8130) {
-        sceSifCallRpc(&sceSd_gCd, 0x8130 | sbuff[1], mode, (void*)sbuff[2], 64, 0, 0, callback, (void*)sbuff[0]);
+    result = 0;
+    if (func == rSdSetEffectAttr || func == rSdSetEffectMode || func == rSdSetEffectModeParams) {
+        sceSifCallRpc(&sceSd_gCd, func | sbuff[1], mode, (void*)sbuff[2], 64, sbuff, 64, callback, (void*)sbuff[0]);
         result = sbuff[0];
     }
-    else if (func == 0x8140) {
-        sceSifCallRpc(&sceSd_gCd, 0x8140 | sbuff[1], mode, sbuff, 64, (void*)sbuff[2], 64, callback, (void*)sbuff[2]);
+    else if (func == rSdGetEffectAttr) {
+        sceSifCallRpc(&sceSd_gCd, rSdGetEffectAttr | sbuff[1], mode, sbuff, 64, (void*)sbuff[2], 64, callback, (void*)sbuff[2]);
     }
-    else if (func >= 0x9000 && func <= 0x90F0) {
+    else if (func == rSdProcBatch2 || func == rSdProcBatchEx2) {
+        sceSdBatch* batch = (sceSdBatch*)sbuff[1];
+        void* returns;
+        int size;
+
+        // The first entry carries the arguments of the whole batch
+        batch->entry = sbuff[2];
+        if (func == rSdProcBatchEx2) {
+            batch->value = sbuff[5];
+        }
+
+        returns = (void*)sbuff[3];
+        size = sbuff[4];
+        if (returns == 0) {
+            returns = &result;
+            size = sizeof(result);
+        }
+
+        sceSifCallRpc(&sceSd_gCd, func, mode, (void*)sbuff[1], (sbuff[2] + 1) * sizeof(sceSdBatch), returns, size, callback, sbuff);
+        if (sbuff[3] != 0) {
+            result = *(unsigned int*)sbuff[3];
+        }
+    }
+    else if (func >= rSdUserCommand0 && func <= rSdUserCommandF) {
         sceSifCallRpc(&sceSd_gCd, func, mode, (void*)sbuff[1], sbuff[2], sbuff, 16, callback, sbuff);
         result = sbuff[0];
     }
@@ -140,6 +168,9 @@ int sceSdRemote(int arg, ...)
         result = sbuff[0];
     }
 
-    // Unset on the 0x8140 path
+    if (func == rSdSetTransIntrHandler || func == rSdSetSpu2IntrHandler) {
+        result = old;
+    }
+
     return result;
 }

@@ -11,7 +11,7 @@
 
 float floorf(float x)
 {
-    const float huge = 0x1.93e594p+99f;
+    const float huge = 1.0e30f;
     int i0, j0, i;
     unsigned int ix;
 

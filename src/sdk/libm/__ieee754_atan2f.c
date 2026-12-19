@@ -17,10 +17,10 @@ extern float fabsf(float x);
 
 float __ieee754_atan2f(float y, float x)
 {
-    const float pi_o_2 = 0x1.921fb6p+0f;
-    const float pi = 0x1.921fb4p+1f;
-    const float pi_o_2_hi = 0x1.921fb8p+0f;
-    const float pi_lo = 0x1.4442dp-23f;
+    const float pi_o_2 = 1.5707963705e+00f;
+    const float pi = 3.1415925026e+00f;
+    const float pi_lo = 1.5099578832e-07f;
+    const float pi_o_2_hi = pi_o_2 + 0.5f * pi_lo;
     float z;
     int k, m, hx, hy, ix, iy;
 

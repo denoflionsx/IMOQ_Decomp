@@ -17,7 +17,8 @@ typedef struct {
     CdFileBytes file;
     char name[256];
     void* addr;
-} CdSearchReq; /* size 0x128 */
+    int layer;
+} CdSearchReq; /* size 0x12C */
 typedef struct {
     int size1;
     int size2;
@@ -51,7 +52,7 @@ static sceSifClientData cddr;
 static int _i_mode __attribute__((aligned(64)));
 static int _dr_mode __attribute__((aligned(16)));
 
-static char __ps2_libinfo__[16] = "PsIIlibcdvd 2420";
+static char __ps2_libinfo__[16] = "PsIIlibcdvd 2530";
 int SCE_CD_debug __attribute__((section(".data"))) = 0;
 static int cb_thid __attribute__((section(".data"))) = 0;
 static int scmd_sema_keep_cmd __attribute__((section(".data"))) = 0;
@@ -121,15 +122,19 @@ void sceCdDelayThread(unsigned short ticks)
 int* sceCdCallback(CdCallback func)
 {
     CdCallback ret;
+    int intr;
 
     if (sceCdSync(1) != 0) {
         return 0;
     }
 
-    DIntr();
+    intr = DIntr();
     ret = sceCdCbfunc;
     sceCdCbfunc = func;
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
+
     return ret;
 }
 
@@ -246,6 +251,8 @@ static void cmd_sem_init(void)
 
 static void cdvd_exit(void)
 {
+    int intr;
+
     if (cb_thid != 0) {
         sceCdCbfunc_num = -1;
 
@@ -255,24 +262,30 @@ static void cdvd_exit(void)
     DeleteSema(_sceCd_ncmd_semid);
     DeleteSema(_sceCd_scmd_semid);
     DeleteSema(cb_semid);
-    DIntr();
+    intr = DIntr();
     sceSifRemoveCmdHandler(0x80000012);
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
 }
 
 int* sceCdPOffCallback(CdPowerCallback func, void* arg)
 {
     CdPowerCallback ret;
+    int intr;
 
     if (_icmd_bind < 0) {
         PowerOffCB();
     }
 
-    DIntr();
+    intr = DIntr();
     ret = sceCdPoffCbfunc;
     sceCdPoffCbdata = arg;
     sceCdPoffCbfunc = func;
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
+
     return ret;
 }
 
@@ -285,16 +298,21 @@ static void _sceCd_Poff_Intr(void* packet, void* data)
 
 static int PowerOffCB(void)
 {
+    int intr;
+
     CD_SHARED(Init_seq) = 1;
-    DIntr();
+    intr = DIntr();
     sceSifAddCmdHandler(0x80000012, _sceCd_Poff_Intr, 0);
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
+
     CD_SHARED(Init_seq) = 0;
     _icmd_bind = 1;
     return 1;
 }
 
-int sceCdSearchFile(sceCdlFILE* fp, const char* name)
+int sceCdLayerSearchFile(sceCdlFILE* fp, const char* name, int layer)
 {
     CdSearchReq* req;
     int w;
@@ -349,14 +367,15 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
         _sf_data.name[i - 1] = 0;
     }
 
-    req = &_sf_data;
-    req->addr = req;
     if (SCE_CD_debug > 0) {
-        scePrintf("ee call cmd search %s\n", req->name);
+        scePrintf("ee call cmd search %s\n", _sf_data.name);
     }
 
-    sceSifWriteBackDCache(req, 0x128);
-    if (sceSifCallRpc(&cdrdsf, 0, 0, req, 0x128, sfrdata, 4, 0, 0) < 0) {
+    req = &_sf_data;
+    req->layer = layer;
+    req->addr = req;
+    sceSifWriteBackDCache(req, sizeof(*req));
+    if (sceSifCallRpc(&cdrdsf, 0, 0, req, sizeof(*req), sfrdata, 4, 0, 0) < 0) {
         SignalSema(CD_SHARED(_sceCd_ncmd_semid));
         return 0;
     }
@@ -376,6 +395,11 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
     v = *(int*)((spointer)sfrdata | 0x20000000);
     SignalSema(CD_SHARED(_sceCd_ncmd_semid));
     return v;
+}
+
+int sceCdSearchFile(sceCdlFILE* fp, const char* name)
+{
+    return sceCdLayerSearchFile(fp, name, 0);
 }
 
 int _sceCd_ncmd_prechk(int cmd)

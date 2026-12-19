@@ -107,3 +107,70 @@ int sceSifLoadIopHeap(const char* filename, void* addr)
 
     return rdata[0];
 }
+
+unsigned int sceSifQueryMemSize(void)
+{
+    if (_bind < 0) {
+        return 0;
+    }
+
+    if (sceSifCallRpc(&cd, 5, 0, 0, 0, rdata, 4, 0, 0) < 0) {
+        return 0xFFFFFFFF;
+    }
+
+    return rdata[0];
+}
+
+unsigned int sceSifQueryMaxFreeMemSize(void)
+{
+    if (_bind < 0) {
+        return 0;
+    }
+
+    if (sceSifCallRpc(&cd, 6, 0, 0, 0, rdata, 4, 0, 0) < 0) {
+        return 0xFFFFFFFF;
+    }
+
+    return rdata[0];
+}
+
+unsigned int sceSifQueryTotalFreeMemSize(void)
+{
+    if (_bind < 0) {
+        return 0;
+    }
+
+    if (sceSifCallRpc(&cd, 7, 0, 0, 0, rdata, 4, 0, 0) < 0) {
+        return 0xFFFFFFFF;
+    }
+
+    return rdata[0];
+}
+
+void* sceSifQueryBlockTopAddress(void* addr)
+{
+    if (_bind < 0) {
+        return 0;
+    }
+
+    sdata[0] = (spointer)addr;
+    if (sceSifCallRpc(&cd, 8, 0, sdata, 4, rdata, 4, 0, 0) < 0) {
+        return (void*)0xFFFFFFFF;
+    }
+
+    return (void*)rdata[0];
+}
+
+unsigned int sceSifQueryBlockSize(void* addr)
+{
+    if (_bind < 0) {
+        return 0;
+    }
+
+    sdata[0] = (spointer)addr;
+    if (sceSifCallRpc(&cd, 9, 0, sdata, 4, rdata, 4, 0, 0) < 0) {
+        return 0xFFFFFFFF;
+    }
+
+    return rdata[0];
+}

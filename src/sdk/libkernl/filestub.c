@@ -232,7 +232,7 @@ extern char __ps2_klibinfo__[16];
 
 static FsSendData _send_data __attribute__((aligned(64)));
 static int _rcv_data_rpc[16] __attribute__((aligned(64)));
-static FsReplyPacket _rcv_data_cmd __attribute__((aligned(64)));
+static FsReplyPacket _rcv_data_cmd[2] __attribute__((aligned(64)));
 static FsIob _iob[32];
 static sceSifClientData _cd;
 static FsWordBytes _fsversion;
@@ -241,7 +241,11 @@ static FsPowerData _sif_FsPoff_Data __attribute__((aligned(64)));
 
 // No-wait slots, released by the reply interrupt
 volatile int _sceFs_q[32] = { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 };
+// Reply buffer the last answer came in
+static int _rcv_index = 0;
 static int _fs_init = 0;
+// The file server answers into both reply buffers in turn
+static int _fs_double_buffer = 0;
 static int _fs_semid = -1;
 static int _fs_iob_semid = -1;
 static int _fs_fsq_semid = -1;
@@ -321,18 +325,22 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
     unsigned int len;
     int i;
     unsigned int k;
+    FsReplyPacket* received;
 
-    *(FsWordBytes*)&id = *(FsWordBytes*)((upointer)&_rcv_data_cmd.sema | 0x20000000);
-    *(FsWordBytes*)&cmd = *(FsWordBytes*)((upointer)&_rcv_data_cmd.cmd | 0x20000000);
-    *(FsWordBytes*)&buf = *(FsWordBytes*)((upointer)&_rcv_data_cmd.buf | 0x20000000);
-    *(FsWordBytes*)&size = *(FsWordBytes*)((upointer)&_rcv_data_cmd.size | 0x20000000);
+    _rcv_index = _fs_double_buffer ? ((int*)packet)[3] : 0;
+    received = (FsReplyPacket*)((upointer)&_rcv_data_cmd[_rcv_index] | 0x20000000);
+
+    *(FsWordBytes*)&id = received->sema;
+    *(FsWordBytes*)&cmd = received->cmd;
+    *(FsWordBytes*)&buf = received->buf;
+    *(FsWordBytes*)&size = received->size;
     if (id >= 0) {
-        memcpy(buf, (void*)((upointer)&_rcv_data_cmd.data | 0x20000000), size);
+        memcpy(buf, &received->data, size);
     }
 
     switch (cmd) {
     case 2: {
-        FsReadEnd* reply = (FsReadEnd*)((upointer)&_rcv_data_cmd.data.reply.extra.read | 0x20000000);
+        FsReadEnd* reply = &received->data.reply.extra.read;
 
         if (reply->n0 > 0) {
             char* dst = reply->d0;
@@ -352,27 +360,27 @@ static void _sceFs_Rcv_Intr(void* packet, void* arg)
         break;
     }
     case 11: {
-        *(FsWordBytes*)&addr = *(FsWordBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.dir.dest | 0x20000000);
-        *(FsDirentBytes*)addr = *(FsDirentBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.dir.entry | 0x20000000);
+        *(FsWordBytes*)&addr = received->data.reply.extra.dir.dest;
+        *(FsDirentBytes*)addr = received->data.reply.extra.dir.entry;
         break;
     }
     case 12: {
-        *(FsWordBytes*)&addr = *(FsWordBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.stat.dest | 0x20000000);
-        *(FsStatBytes*)addr = *(FsStatBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.stat.stat | 0x20000000);
+        *(FsWordBytes*)&addr = received->data.reply.extra.stat.dest;
+        *(FsStatBytes*)addr = received->data.reply.extra.stat.stat;
         break;
     }
     case 23:
     case 25:
     case 26: {
-        *(FsWordBytes*)&addr = *(FsWordBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.control.dest | 0x20000000);
-        *(FsWordBytes*)&len = *(FsWordBytes*)((upointer)&_rcv_data_cmd.data.reply.extra.control.length | 0x20000000);
+        *(FsWordBytes*)&addr = received->data.reply.extra.control.dest;
+        *(FsWordBytes*)&len = received->data.reply.extra.control.length;
         k = len;
         if (k > 1024) {
             len = 1024;
             k = 1024;
         }
 
-        memcpy(addr, (void*)((upointer)&_rcv_data_cmd.data.reply.extra.control.data | 0x20000000), k);
+        memcpy(addr, &received->data.reply.extra.control.data, k);
         break;
     }
     }
@@ -419,17 +427,21 @@ int* scePowerOffHandler(FsPowerCallback handler, void* arg)
 {
     FsPowerData* data = &_sif_FsPoff_Data;
     FsPowerCallback previous;
+    int intr;
 
     _sceFsWaitS(0x1B);
     if (_fs_init == 0) {
         sceFsInit();
     }
 
-    DIntr();
+    intr = DIntr();
     previous = data->func;
     data->param = arg;
     data->func = handler;
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
+
     _sceFsSigSema();
     return previous;
 }
@@ -447,19 +459,24 @@ static void _sceFs_Poff_Intr(void* packet, void* arg)
 
 int sceFsInit(void)
 {
-    static FsReplyPacket* rcv_adr;
+    static FsReplyPacket* rcv_adr[2];
     FsPowerData* poff = &_sif_FsPoff_Data;
     FsIob* p;
     FsIob* end;
     int i;
+    int intr;
+    FsReplyWord buffers;
 
     sceSifInitRpc(0);
     poff->func = 0;
     poff->param = 0;
-    DIntr();
+    intr = DIntr();
     sceSifAddCmdHandler(0x80000011, _sceFs_Rcv_Intr, _sif_FsRcv_Data);
     sceSifAddCmdHandler(0x80000013, _sceFs_Poff_Intr, poff);
-    EIntr();
+    if (intr) {
+        EIntr();
+    }
+
     for (;;) {
         if (sceSifBindRpc(&_cd, 0x80000001, 0) < 0) {
             return -1;
@@ -483,12 +500,15 @@ int sceFsInit(void)
     }
 
     SignalSema(_fs_iob_semid);
-    rcv_adr = &_rcv_data_cmd;
-    if (sceSifCallRpc(&_cd, 0xFF, 0, &rcv_adr, 4, _rcv_data_rpc, 4, 0, 0) < 0) {
+    rcv_adr[0] = &_rcv_data_cmd[0];
+    rcv_adr[1] = &_rcv_data_cmd[1];
+    if (sceSifCallRpc(&_cd, 0xFF, 0, rcv_adr, 8, _rcv_data_rpc, 8, 0, 0) < 0) {
         return -0x10001;
     }
 
-    _fsversion = *(FsWordBytes*)((upointer)_rcv_data_rpc | 0x20000000);
+    _fsversion = *(FsWordBytes*)((upointer)&_rcv_data_rpc[0] | 0x20000000);
+    buffers.wire = *(FsWordBytes*)((upointer)&_rcv_data_rpc[1] | 0x20000000);
+    _fs_double_buffer = buffers.value == 2;
     _fs_init = 1;
     return 0;
 }
@@ -790,7 +810,6 @@ int sceRead(int fd, void* buf, int nbyte)
         sceSifWriteBackDCache(buf, nbyte);
     }
 
-    sceSifWriteBackDCache(&_rcv_data_cmd, 0xA4);
     sceSifWriteBackDCache(g, 0x20);
     rc = sceSifCallRpc(&_cd, 2, 0, &_send_data.rd, 0x20, _rcv_data_rpc, 4, 0, 0);
     if (rc < 0) {
@@ -961,11 +980,11 @@ int sceIoctl(int fd, int request, void* argp)
         _sceFsSigSema();
         return 0;
     case 2:
-        *(int*)argp = *(int*)((upointer)&_rcv_data_cmd.data | 0x20000000);
+        *(int*)argp = *(int*)((upointer)&_rcv_data_cmd[_rcv_index].data | 0x20000000);
         _sceFsSigSema();
         return 0;
     case 3:
-        *(long long*)argp = *(long long*)((upointer)&_rcv_data_cmd.data | 0x20000000);
+        *(long long*)argp = *(long long*)((upointer)&_rcv_data_cmd[_rcv_index].data | 0x20000000);
         _sceFsSigSema();
         return 0;
     }
