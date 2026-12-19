@@ -2070,6 +2070,13 @@ static double DroppedDouble(double a, double b)
     return a + b;
 }
 
+static inline void SetEventColor(ccEvSpcCol* eos, ccChar* ch)
+{
+    if (ch) {
+        SetAffectColor(ch, eos->r | ((eos->b << 16) | (eos->g << 8)), (int)(float)eos->rate);
+    }
+}
+
 static inline void ChangeMessage(ccMessage* message, ccMsgData* m, char* name, int grp, int msgnum)
 {
     message->Change(m, name, grp, msgnum);
@@ -4980,11 +4987,11 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
                     strcpy(str0, "#B");
                     strcat(str0, ccKanjiStrSeparate(serverStr, info->server));
-                    strcat(str0, " ");
+                    strcat(str0, "\x81\x40");
                     strcat(str0, info->wordA);
-                    strcat(str0, " ");
+                    strcat(str0, "\x81\x40");
                     strcat(str0, info->wordB);
-                    strcat(str0, " ");
+                    strcat(str0, "\x81\x40");
                     strcat(str0, info->wordC);
                     DispInfo(str0, ccKanjiStrSeparate(getItemMenuStr, 7), 0);
                 }
@@ -5443,11 +5450,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
             if (lv > 1) {
                 for (i = 0; i < 5; i++) {
                     if (eos->code == RegistryIDOf(&ccSpcManager, i)) {
-                        ccChar* ch = RegistryCharOf(&ccSpcManager, i);
-
-                        if (ch) {
-                            SetAffectColor(ch, eos->r | ((eos->b << 16) | (eos->g << 8)), (int)(float)eos->rate);
-                        }
+                        SetEventColor(eos, RegistryCharOf(&ccSpcManager, i));
                         break;
                     }
                 }

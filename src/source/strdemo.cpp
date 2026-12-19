@@ -1418,9 +1418,9 @@ static void DroppedPartCalls(ccStrPart* part, ccPartCreate* create)
 }
 #pragma dont_inline reset
 
-static const BossSkillNameTbl bossSkillNameTbl[7] = {
+static const BossSkillNameTbl bossSkillNameTbl[6] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 }, { "x03", "TEX_kbi_skl", 2 },
-    { "x04", "TEX_kbi_skl", 2 },       { "x51", "TEX_gol_skl", 1 }, { "x71", "TEX_tal_skl", 1 },
+    { "x04", "TEX_kbi_skl", 2 },       { "x51", "TEX_gol_skl", 1 },
 };
 
 static ccTscb* eventExTscb;
@@ -1431,15 +1431,19 @@ static unsigned int eventExNoteParamTbl[8];
 static ccCoord* eventExNoteCoordTbl[8];
 static unsigned int eventExNum;
 int eventMsg = -2;
-// Unused
-static char* fogOffTown2[6];
+// Scene objects that take no fog, by town; only lists 3a, 4a and the net slum one are used
+static char* fogOffTown2[6] = { "" };
 static char* fogOffTown2a[9];
-static char* fogOffTown3[6];
-static char* fogOffTown3a[9];
+static char* fogOffTown3[6] = { "OBJ_sr3bac1", "OBJ_sr3bac2", "OBJ_sr3mou1", "OBJ_sr3mou2", "OBJ_sr3wat00", "" };
+static char* fogOffTown3a[9] = {
+    "OBJ_sr3bac1", "OBJ_sr3bac2", "OBJ_sr3mou1", "OBJ_sr3mou2", "OBJ_sr3dat1_1", "OBJ_sr3dat1_2", "OBJ_sr3dat1_3", "OBJ_sr3wat00", "",
+};
 static char* fogOffTown4[5];
-static char* fogOffTown4a[8];
+static char* fogOffTown4a[8] = {
+    "OBJ_sr4bac1", "OBJ_sr4clo1_1", "OBJ_sr4clo1_2", "OBJ_sr4clo2", "OBJ_sr4dat1_1", "OBJ_sr4dat1_2", "OBJ_sr4dat1_3", "",
+};
 static char* fogOffTown5[3];
-static char* fogOffNetSlum[2];
+static char* fogOffNetSlum[2] = { "OBJ_se1_1bg1", "" };
 
 // Pops the newest queued note
 static inline ccAnmNote* GetEventExNote(unsigned int& param)
@@ -3492,11 +3496,15 @@ static void Func_str0610(ccTscb* tscb)
 }
 
 // Str0710's closing lines, then their parody-mode versions
-static const char strMes0710[] = "We had come so far,\nbut we knew so little...";
-static const char strMes0710_1[] = "And now, the true battle is\nabout to begin...";
-static const char strMes0710p[] =
+static const char str0710mes00[] =
+    "\x82\xDA\x82\xAD\x82\xBD\x82\xBF\x82\xCD\x81\x41\x89\xBD\x82\xE0\x82\xED\x82\xA9\x82\xC1\x82\xBF\x82\xE1\x82\xA2\x82\xC8\x82\xA9\x82\xC1\x82\xBD\x81\x42";
+static const char str0710mes01[] =
+    "\x81\x75\x82\xBB\x82\xB5\x82\xC4\x81\x41\x82\xA0\x82\xEA\x82\xAA\x81\x5C\x81\x5C\x81\x5C\n"
+    "\x82\xDA\x82\xAD\x82\xBD\x82\xBF\x82\xCC\x90\xED\x82\xA2\x82\xCC\x81\x41\x96\x7B\x93\x96\x82\xCC\x8E\x6E\x82\xDC\x82\xE8\x82\xBE\x82\xC1\x82\xBD\x81\x76";
+static const char str0710mes00p[] =
     "\x82\xA8\x82\xEA\x82\xBD\x82\xBF\x82\xCD\x81\x41\x89\xBD\x82\xE0\x82\xED\x82\xA9\x82\xC1\x82\xBF\x82\xE1\x82\xA2\x82\xC8\x82\xA9\x82\xC1\x82\xBD\x81\x42";
-static const char strMes0710p_1[] = "\x82\xDC\x82\x9F\x81\x41\x82\xBB\x82\xA4\x82\xA2\x82\xA4\x82\xB1\x82\xC6\x81\x63\x81\x63";
+static const char str0710mes01p[] =
+    "\x82\xDC\x82\x9F\x81\x41\x82\xBB\x82\xA4\x82\xA2\x82\xA4\x82\xB1\x82\xC6\x81\x63\x81\x63";
 
 // The same objects as str0581
 static const ccEventObjTbl eventObjTbl_0710[6] = {
@@ -3608,7 +3616,7 @@ static void Func_str0710(ccTscb* tscb)
                     fd->Entry(20, 0x40000000, 0x80000000);
                     break;
                 case 700:
-                    msg->SetMes(saveData->parodyFlag == 0 ? (char*)strMes0710 : (char*)strMes0710p);
+                    msg->SetMes(saveData->parodyFlag == 0 ? (char*)str0710mes00 : (char*)str0710mes00p);
                     msg->CenterX(256);
                     msg->CenterY(175);
                     msg->FadeIn();
@@ -3617,7 +3625,7 @@ static void Func_str0710(ccTscb* tscb)
                     msg->FadeOut();
                     break;
                 case 710:
-                    msg1->SetMes(saveData->parodyFlag == 0 ? (char*)strMes0710_1 : (char*)strMes0710p_1);
+                    msg1->SetMes(saveData->parodyFlag == 0 ? (char*)str0710mes01 : (char*)str0710mes01p);
                     msg1->CenterX(256);
                     msg1->CenterY(175);
                     msg1->FadeIn();
@@ -4366,7 +4374,7 @@ int ccObjPart1070::Ctrl()
 }
 
 // Object number and scale of each part
-static const ccPartScale1070 partScaleTbl1070[10] = {
+static const ccPartScale1070 part1070Tbl[10] = {
     { 4, 1.5f }, { 5, 0.8f }, { 4, 1.2f }, { 2, 0.6f }, { 4, 0.9f }, { 4, 0.6f }, { 1, 0.4f }, { 0, 0.2f }, { 2, 1.0f }, { 1, 0.7f },
 };
 
@@ -4417,9 +4425,9 @@ int ccObjPartCreate1070::Ctrl()
             sceVu0CopyVector(op->rotspd, s->v1);
 
             rnum = StrRand(10);
-            s->v0[0] = s->v0[1] = s->v0[2] = partScaleTbl1070[rnum].scale;
+            s->v0[0] = s->v0[1] = s->v0[2] = part1070Tbl[rnum].scale;
             sceVu0CopyVector(op->scale, s->v0);
-            op->obj.Init(chunk[partScaleTbl1070[rnum].no], 0, 0);
+            op->obj.Init(chunk[part1070Tbl[rnum].no], 0, 0);
             ccSys->spadAdrs = (upointer)s;
         }
     }
@@ -4427,13 +4435,13 @@ int ccObjPartCreate1070::Ctrl()
     return time < timeEnd ? 0 : 1;
 }
 
-static ccObjPartParam1070 p1070 = { 2900.0f, 1000.0f, -15.0f, 10.0f, 0.0f, 0.0f, 0.0f, 500.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
-static ccObjPartParam1070 p1070_1 = { 2900.0f, 1000.0f, -15.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 2048, 0, 300 } };
-static ccObjPartParam1070 p1070_2 = { 4000.0f, 2200.0f, 20.0f, 10.0f, 0.0f, 0.0f, 0.0f, 500.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
-static ccObjPartParam1070 p1070_3 = { 4000.0f, 2200.0f, 20.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 2048, 0, 200 } };
-static ccObjPartParam1070 p1070_4 = { 3000.0f, 2000.0f, 150.0f, 120.0f, 0.0f, 1.0f, 1000.0f, 2000.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
-static ccObjPartParam1070 p1070_5 = { 3000.0f, 2000.0f, 120.0f, 120.0f, 0.0f, 1.0f, 500.0f, 1000.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 3072, 0, 200 } };
-static ccObjPartParam1070 p1070_6 = { 1000.0f, 4000.0f, 15.0f, 200.0f, 0.0f, 1.0f, 0.0f, 3000.0f, 10.0f, 30.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 262144, 0, 1 } };
+static ccObjPartParam1070 param1070_1s = { 2900.0f, 1000.0f, -15.0f, 10.0f, 0.0f, 0.0f, 0.0f, 500.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
+static ccObjPartParam1070 param1070_1 = { 2900.0f, 1000.0f, -15.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 2048, 0, 300 } };
+static ccObjPartParam1070 param1070_2s = { 4000.0f, 2200.0f, 20.0f, 10.0f, 0.0f, 0.0f, 0.0f, 500.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
+static ccObjPartParam1070 param1070_2 = { 4000.0f, 2200.0f, 20.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 2048, 0, 200 } };
+static ccObjPartParam1070 param1070_4s = { 3000.0f, 2000.0f, 150.0f, 120.0f, 0.0f, 1.0f, 1000.0f, 2000.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
+static ccObjPartParam1070 param1070_4 = { 3000.0f, 2000.0f, 120.0f, 120.0f, 0.0f, 1.0f, 500.0f, 1000.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 3072, 0, 200 } };
+static ccObjPartParam1070 param1070_5 = { 1000.0f, 4000.0f, 15.0f, 200.0f, 0.0f, 1.0f, 0.0f, 3000.0f, 10.0f, 30.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 262144, 0, 1 } };
 
 static void Func_str1070(ccTscb* tscb)
 {
@@ -4462,33 +4470,33 @@ static void Func_str1070(ccTscb* tscb)
         switch (FrameNow(ccs)) {
         case 260:
             grp->Clear();
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070);
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_1);
+            ccObjPartCreate1070::Create(grp, chunk, 0, &param1070_1s);
+            ccObjPartCreate1070::Create(grp, chunk, 0, &param1070_1);
             break;
         case 261:
             sd->EnableDepth(2, 7, 500.0f, 2.0f, 64);
             break;
         case 411:
             grp->Clear();
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_2);
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_3);
+            ccObjPartCreate1070::Create(grp, chunk, 0, &param1070_2s);
+            ccObjPartCreate1070::Create(grp, chunk, 0, &param1070_2);
             break;
         case 505:
             sd->EnableDepth(1, 7, 3100.0f, 1.0f, 80);
             grp->Clear();
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_4);
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_5);
+            ccObjPartCreate1070::Create(grp, chunk, 0, &param1070_4s);
+            ccObjPartCreate1070::Create(grp, chunk, 0, &param1070_4);
             break;
         case 636:
             sd->EnableDepth(2, 8, 2500.0f, 2.0f, 64);
             grp->Clear();
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_4);
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_5);
+            ccObjPartCreate1070::Create(grp, chunk, 0, &param1070_4s);
+            ccObjPartCreate1070::Create(grp, chunk, 0, &param1070_4);
             break;
         case 781:
             sd->EnableDepth(2, 8, 8500.0f, 1.3f, 80);
             grp->Clear();
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_6);
+            ccObjPartCreate1070::Create(grp, chunk, 0, &param1070_5);
             break;
         case 932:
             sd->flag = 0;
@@ -4672,9 +4680,9 @@ static void Func_str9204(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-static const sceVu0FVECTOR hitRot3010[2] = { { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f } };
 static void Func_str3000(ccTscb* tscb)
 {
+    static const sceVu0FVECTOR hitRot3000[2] = { { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f } };
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
     ccScFade_sc* fd;
@@ -4702,7 +4710,7 @@ static void Func_str3000(ccTscb* tscb)
             switch (eventExNoteParam) {
             case 600:
             case 601:
-                EmitSceneHit(eventExNote, hitRot3010[hitRotCnt++], strEffLayer);
+                EmitSceneHit(eventExNote, hitRot3000[hitRotCnt++], strEffLayer);
                 break;
             case 809:
                 tim = FrameEnd(ccs) - FrameNow(ccs);
@@ -5732,6 +5740,7 @@ static void Func_str3111(ccTscb* tscb)
 static const sceVu0FVECTOR hitRot3200[2] = { { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f } };
 static void Func_str3200(ccTscb* tscb)
 {
+#pragma stale_hascall(0, 0, 1, 1)
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
     ccScFade_sc* fd;
@@ -5794,6 +5803,7 @@ static void Func_str3200(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 5:
+#pragma stale_hascall(1)
                 bs->Enable(1.0f, 0.0f, 0x44808080);
                 break;
             case 15:
