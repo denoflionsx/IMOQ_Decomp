@@ -72,26 +72,142 @@ inline ccDummyPosChunk* GetMarker(char* name)
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
 }
 
-static char* pgAnmTblA[5] = { "ANM_cdganut0", "ANM_cdganut1", "ANM_cdgaeat0", "ANM_cdgawal0", "ANM_cdgaevo0" };
-static char* pgAnmTblB[5] = { "ANM_cdgbnut0", "ANM_cdgbnut1", "ANM_cdgbeat0", "ANM_cdgbwal0", "ANM_cdgbevo0" };
-static char* pgAnmTbl0[4] = { "ANM_cdg0nut0", "ANM_cdg0nut1", "ANM_cdg0run0", "ANM_cdg0wal0" };
-static char* pgAnmTbl2[4] = { "ANM_cdg2nut0", "ANM_cdg2nut1", "ANM_cdg2run0", "ANM_cdg2wal0" };
-static char* pgAnmTbl3[4] = { "ANM_cdg3nut0", "ANM_cdg3nut1", "ANM_cdg3run0", "ANM_cdg3wal0" };
-static char* pgAnmTbl4[4] = { "ANM_cdg4nut0", "ANM_cdg4nut1", "ANM_cdg4run0", "ANM_cdg4wal0" };
-static char* pgAnmTbl5[4] = { "ANM_cdg5nut0", "ANM_cdg5nut1", "ANM_cdg5run0", "ANM_cdg5wal0" };
-static char* pgAnmTbl6[4] = { "ANM_cdg6nut0", "ANM_cdg6nut1", "ANM_cdg6run0", "ANM_cdg6wal0" };
-static char* pgAnmTbl7[4] = { "ANM_cdg7nut0", "ANM_cdg7nut1", "ANM_cdg7run0", "ANM_cdg7wal0" };
-static char* pgAnmTbl8[4] = { "ANM_cdg8nut0", "ANM_cdg8nut1", "ANM_cdg8run0", "ANM_cdg8wal0" };
-static char* pgAnmTbl9[4] = { "ANM_cdg9nut0", "ANM_cdg9nut1", "ANM_cdg9run0", "ANM_cdg9wal0" };
-static char** pgAnmPtr[4] = { pgAnmTblA, pgAnmTblA, pgAnmTblB, pgAnmTblB };
-static char** pgAnmPtrAdult[9] = { pgAnmTbl0, pgAnmTbl2, pgAnmTbl3, pgAnmTbl4, pgAnmTbl5, pgAnmTbl6, pgAnmTbl7, pgAnmTbl8, pgAnmTbl9 };
-static char* ccsTblPG[9] = { "cdogbod0", "cdogbod2", "cdogbod3", "cdogbod4", "cdogbod5", "cdogbod6", "cdogbod7", "cdogbod8", "cdogbod9" };
-static char* markerTbl1[4] = { "DMY_marker34", "DMY_marker35", "DMY_marker36", 0 };
-static char* markerTbl2[4] = { "DMY_marker27", "DMY_marker26", "DMY_marker30", 0 };
-static char* markerTbl3[4] = { "DMY_marker118", "DMY_marker119", "DMY_marker120", 0 };
-static char* markerTbl4[4] = { "DMY_marker01", "DMY_marker02", "DMY_marker03", 0 };
-static char* markerTblAdult[4] = { "DMY_cdog0", "DMY_cdog1", "DMY_cdog2", 0 };
-static char** markPosTbl[8] = { markerTbl1, markerTblAdult, markerTbl2, markerTblAdult, markerTbl3, markerTblAdult, markerTbl4, markerTblAdult };
+static char* pgAnmTblA[5] = {
+    "ANM_cdganut0",
+    "ANM_cdganut1",
+    "ANM_cdgaeat0",
+    "ANM_cdgawal0",
+    "ANM_cdgaevo0",
+};
+static char* pgAnmTblB[5] = {
+    "ANM_cdgbnut0",
+    "ANM_cdgbnut1",
+    "ANM_cdgbeat0",
+    "ANM_cdgbwal0",
+    "ANM_cdgbevo0",
+};
+static char* pgAnmTbl0[4] = {
+    "ANM_cdg0nut0",
+    "ANM_cdg0nut1",
+    "ANM_cdg0run0",
+    "ANM_cdg0wal0",
+};
+static char* pgAnmTbl2[4] = {
+    "ANM_cdg2nut0",
+    "ANM_cdg2nut1",
+    "ANM_cdg2run0",
+    "ANM_cdg2wal0",
+};
+static char* pgAnmTbl3[4] = {
+    "ANM_cdg3nut0",
+    "ANM_cdg3nut1",
+    "ANM_cdg3run0",
+    "ANM_cdg3wal0",
+};
+static char* pgAnmTbl4[4] = {
+    "ANM_cdg4nut0",
+    "ANM_cdg4nut1",
+    "ANM_cdg4run0",
+    "ANM_cdg4wal0",
+};
+static char* pgAnmTbl5[4] = {
+    "ANM_cdg5nut0",
+    "ANM_cdg5nut1",
+    "ANM_cdg5run0",
+    "ANM_cdg5wal0",
+};
+static char* pgAnmTbl6[4] = {
+    "ANM_cdg6nut0",
+    "ANM_cdg6nut1",
+    "ANM_cdg6run0",
+    "ANM_cdg6wal0",
+};
+static char* pgAnmTbl7[4] = {
+    "ANM_cdg7nut0",
+    "ANM_cdg7nut1",
+    "ANM_cdg7run0",
+    "ANM_cdg7wal0",
+};
+static char* pgAnmTbl8[4] = {
+    "ANM_cdg8nut0",
+    "ANM_cdg8nut1",
+    "ANM_cdg8run0",
+    "ANM_cdg8wal0",
+};
+static char* pgAnmTbl9[4] = {
+    "ANM_cdg9nut0",
+    "ANM_cdg9nut1",
+    "ANM_cdg9run0",
+    "ANM_cdg9wal0",
+};
+static char** pgAnmPtr[4] = {
+    pgAnmTblA,
+    pgAnmTblA,
+    pgAnmTblB,
+    pgAnmTblB,
+};
+static char** pgAnmPtrAdult[9] = {
+    pgAnmTbl0,
+    pgAnmTbl2,
+    pgAnmTbl3,
+    pgAnmTbl4,
+    pgAnmTbl5,
+    pgAnmTbl6,
+    pgAnmTbl7,
+    pgAnmTbl8,
+    pgAnmTbl9,
+};
+static char* ccsTblPG[9] = {
+    "cdogbod0",
+    "cdogbod2",
+    "cdogbod3",
+    "cdogbod4",
+    "cdogbod5",
+    "cdogbod6",
+    "cdogbod7",
+    "cdogbod8",
+    "cdogbod9",
+};
+static char* markerTbl1[4] = {
+    "DMY_marker34",
+    "DMY_marker35",
+    "DMY_marker36",
+    0,
+};
+static char* markerTbl2[4] = {
+    "DMY_marker27",
+    "DMY_marker26",
+    "DMY_marker30",
+    0,
+};
+static char* markerTbl3[4] = {
+    "DMY_marker118",
+    "DMY_marker119",
+    "DMY_marker120",
+    0,
+};
+static char* markerTbl4[4] = {
+    "DMY_marker01",
+    "DMY_marker02",
+    "DMY_marker03",
+    0,
+};
+static char* markerTblAdult[4] = {
+    "DMY_cdog0",
+    "DMY_cdog1",
+    "DMY_cdog2",
+    0,
+};
+static char** markPosTbl[8] = {
+    markerTbl1,
+    markerTblAdult,
+    markerTbl2,
+    markerTblAdult,
+    markerTbl3,
+    markerTblAdult,
+    markerTbl4,
+    markerTblAdult,
+};
 static GROWTH_PARAM adultGusoParam[4] = {
     { 0, 30, 10, 5, 20, 15, 5, { 0, 0, 0 }, 0 },
     { 0, 40, 20, 10, 15, 15, 5, { 0, 0, 0 }, 0 },
@@ -105,15 +221,36 @@ static char pgSizeParam[4][4] = {
     { 7, 15, 25, 40 },
 };
 FOOD_PARAM foodTbl[] = {
-    { 2, 0, 0, 0, 0, 0 },   { 1, 0, 4, -4, -2, -1 }, { 1, 4, 3, -3, 0, 1 },  { 1, 1, 5, -2, -1, 2 },   { 1, 3, 1, -1, 1, 0 },  { 1, 2, 2, 0, 2, 4 },
-    { 1, -1, 0, 1, 3, 5 },  { 1, -2, -1, 2, 0, 3 },  { 1, -3, -2, 3, 5, 0 }, { 1, -4, -3, 0, -3, -3 }, { 1, 5, 0, 4, -4, -4 }, { 1, 0, -4, 5, 4, -2 },
-    { 2, -3, -1, 3, 2, 1 }, { 2, -1, -3, 1, 2, 3 },  { 2, 3, 1, 0, -1, -3 }, { 2, 1, 3, 0, -3, -1 },
+    { 2, 0, 0, 0, 0, 0 },
+    { 1, 0, 4, -4, -2, -1 },
+    { 1, 4, 3, -3, 0, 1 },
+    { 1, 1, 5, -2, -1, 2 },
+    { 1, 3, 1, -1, 1, 0 },
+    { 1, 2, 2, 0, 2, 4 },
+    { 1, -1, 0, 1, 3, 5 },
+    { 1, -2, -1, 2, 0, 3 },
+    { 1, -3, -2, 3, 5, 0 },
+    { 1, -4, -3, 0, -3, -3 },
+    { 1, 5, 0, 4, -4, -4 },
+    { 1, 0, -4, 5, 4, -2 },
+    { 2, -3, -1, 3, 2, 1 },
+    { 2, -1, -3, 1, 2, 3 },
+    { 2, 3, 1, 0, -1, -3 },
+    { 2, 1, 3, 0, -3, -1 },
 };
 static char needFoodTbl1[5][4] = {
-    { 2, 4, 10, 14 }, { 1, 2, 3, 15 }, { 8, 10, 11, 12 }, { 6, 8, 11, 5 }, { 5, 6, 7, 13 },
+    { 2, 4, 10, 14 },
+    { 1, 2, 3, 15 },
+    { 8, 10, 11, 12 },
+    { 6, 8, 11, 5 },
+    { 5, 6, 7, 13 },
 };
 static char needFoodTbl2[5][4] = {
-    { 7, 8, 9, 12 }, { 8, 9, 11, 13 }, { 1, 2, 3, 1 }, { 1, 9, 10, 15 }, { 9, 10, 11, 14 },
+    { 7, 8, 9, 12 },
+    { 8, 9, 11, 13 },
+    { 1, 2, 3, 1 },
+    { 1, 9, 10, 15 },
+    { 9, 10, 11, 14 },
 };
 static sceVu0FVECTOR camPosDef[4] = {
     { -2006.958f, -5058.859f, 152.4267f, 1.0f },
@@ -140,10 +277,22 @@ static sceVu0FVECTOR playerPos[4] = {
     { 1008.81f, -2881.62f, 0.0f, 1.0f },
 };
 static char* pgChatTbl[16] = {
-    "I wanna eat some Grunt Mints oink!", "I wanna eat Twilight Onions oink!", "I wanna eat Snakey Cactus oink!",   "I wanna eat Oh No Melon oink!",
-    "I wanna eat Cordyceps oink!",        "I wanna eat White Cherries oink!",  "I wanna eat Root Vegetables oink!", "I wanna eat La Pumpkins oink!",
-    "I wanna eat Mushrooms oink!",        "I wanna eat Mandragoras oink!",     "I wanna eat Piney Apples oink!",    "I wanna eat Immature Eggs oink!",
-    "I wanna eat Bear Cat Eggs oink!",    "I wanna eat Invisible Eggs oink!",  "I wanna eat Bloody Eggs oink!",     "I wanna eat Golden Eggs oink!",
+    "\x83\x77\x83\x72\x83\x4F\x83\x5C\x83\x7E\x83\x93\x83\x67\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x83\x49\x83\x6A\x83\x49\x83\x93\x83\x69\x83\x43\x83\x63\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x83\x54\x83\x7B\x83\x77\x83\x72\x83\x65\x83\x93\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x83\x82\x83\x45\x83\x5F\x83\x81\x83\x8D\x83\x93\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x83\x67\x81\x5B\x83\x60\x83\x85\x81\x5B\x83\x4A\x83\x5C\x81\x5B\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x83\x7A\x83\x8F\x83\x43\x83\x67\x83\x60\x83\x46\x83\x8A\x81\x5B\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x83\x4A\x83\x75\x83\x4A\x83\x75\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x83\x89\x81\x45\x83\x70\x83\x93\x83\x76\x83\x4C\x83\x93\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x83\x7D\x83\x57\x83\x62\x83\x4E\x83\x4C\x83\x6D\x83\x52\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x83\x7D\x83\x93\x83\x68\x83\x89\x83\x53\x83\x8B\x83\x40\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x83\x69\x83\x62\x83\x76\x83\x8B\x83\x41\x83\x62\x83\x76\x83\x8B\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x96\xA2\x8A\xAE\x82\xCC\x97\x91\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x8C\x46\x94\x4C\x82\xCC\x97\x91\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x96\xA2\x82\xBE\x8C\xA9\x82\xCA\x97\x91\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x8C\x8C\x90\xF5\x82\xDF\x82\xCC\x97\x91\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
+    "\x8B\xE0\x82\xCC\x97\x91\x82\xAA\x90\x48\x82\xD7\x82\xBD\x82\xA2\x83\x75\x83\x71\x81\x5B\x81\x49",
 };
 
 static ccPGuso* pgPtr;
@@ -165,13 +314,22 @@ static ccFileList pgRaceFileList[4] = {
 
 // Race targets for adultMain: by course (from 1), then by runner (from 1)
 static sceVu0FVECTOR pgKizokuNextPos[5] = {
-    { 0.0f, 0.0f, 0.0f, 0.0f },        { 1525.75f, -5432.49f, 400.0f, 1.0f }, { 2244.13f, -4440.83f, 447.08f, 1.0f },
-    { 0.0f, -3214.27f, 329.0f, 1.0f }, { 216.64f, -3231.09f, 313.72f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 1525.75f, -5432.49f, 400.0f, 1.0f },
+    { 2244.13f, -4440.83f, 447.08f, 1.0f },
+    { 0.0f, -3214.27f, 329.0f, 1.0f },
+    { 216.64f, -3231.09f, 313.72f, 1.0f },
 };
 static sceVu0FVECTOR pgAdultNextPos[9] = {
-    { 0.0f, 0.0f, 0.0f, 0.0f },           { 3034.0f, 1636.14f, 400.0f, 1.0f },    { -2965.56f, -3460.84f, 183.36f, 1.0f },
-    { -1000.0f, 5064.22f, 400.0f, 1.0f }, { -2595.72f, -4231.71f, 400.0f, 1.0f }, { 5430.0f, 238.16f, 20.4f, 1.0f },
-    { -4586.52f, 7792.39f, 5.61f, 1.0f }, { -1148.31f, 622.57f, 172.48f, 1.0f },  { -1266.63f, -3182.56f, 408.67f, 1.0f },
+    { 0.0f, 0.0f, 0.0f, 0.0f },
+    { 3034.0f, 1636.14f, 400.0f, 1.0f },
+    { -2965.56f, -3460.84f, 183.36f, 1.0f },
+    { -1000.0f, 5064.22f, 400.0f, 1.0f },
+    { -2595.72f, -4231.71f, 400.0f, 1.0f },
+    { 5430.0f, 238.16f, 20.4f, 1.0f },
+    { -4586.52f, 7792.39f, 5.61f, 1.0f },
+    { -1148.31f, 622.57f, 172.48f, 1.0f },
+    { -1266.63f, -3182.56f, 408.67f, 1.0f },
 };
 
 void ccAddRequestFileListInu()

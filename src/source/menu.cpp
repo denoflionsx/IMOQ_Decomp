@@ -304,22 +304,22 @@ static ccMenuElement menuElementData[89] = {
     { 0, "PERSONAL", defPersonalTownMenu },
     { 0, "PERSONAL", defPersonalFieldMenu },
     { 0, "PERSONAL", defPersonalDungeonMenu },
-    { "Chat", "CHAT", defTargetMenu },
-    { "Skills", 0, defSkillMenu },
-    { "Items", 0, defItemMenu },
-    { "Key Items", 0, defItemMenu },
-    { "Discard Item", 0, defItemMenu },
-    { "Status", 0, defNothingMenu },
-    { "Party", "PARTY", defPartyMenu },
-    { "Gate Out", 0, defDialogMenu },
-    { "Log Out", 0, defDialogMenu },
+    { "\x83\x60\x83\x83\x83\x62\x83\x67", "CHAT", defTargetMenu },
+    { "\x83\x58\x83\x4C\x83\x8B", 0, defSkillMenu },
+    { "\x83\x41\x83\x43\x83\x65\x83\x80", 0, defItemMenu },
+    { "\x8F\x64\x97\x76\x83\x41\x83\x43\x83\x65\x83\x80", 0, defItemMenu },
+    { "\x83\x41\x83\x43\x83\x65\x83\x80\x82\xB7\x82\xC4\x82\xE9", 0, defItemMenu },
+    { "\x83\x58\x83\x65\x81\x5B\x83\x5E\x83\x58", 0, defNothingMenu },
+    { "\x83\x70\x81\x5B\x83\x65\x83\x42\x81\x5B", "PARTY", defPartyMenu },
+    { "\x83\x51\x81\x5B\x83\x67\x83\x41\x83\x45\x83\x67", 0, defDialogMenu },
+    { "\x83\x67\x83\x62\x83\x76\x83\x79\x81\x5B\x83\x57\x82\xD6", 0, defDialogMenu },
     { 0, "OPTION", defOptionMenu },
-    { "Controller", "CONTROLLER", defContMenu },
-    { "Vibrate", 0, defNothingMenu },
-    { "Adjust Screen", 0, defNothingMenu },
-    { "Sound", "SOUND", defNothingMenu },
-    { "Title Screen", 0, defDialogMenu },
-    { "Data Drain", 0, defNothingMenu },
+    { "\x83\x52\x83\x93\x83\x67\x83\x8D\x81\x5B\x83\x89", "CONTROLLER", defContMenu },
+    { "\x83\x6F\x83\x43\x83\x75\x83\x8C\x81\x5B\x83\x56\x83\x87\x83\x93", 0, defNothingMenu },
+    { "\x89\xE6\x96\xCA\x88\xCA\x92\x75\x92\xB2\x90\xAE", 0, defNothingMenu },
+    { "\x83\x54\x83\x45\x83\x93\x83\x68", "SOUND", defNothingMenu },
+    { "\x83\x5E\x83\x43\x83\x67\x83\x8B\x82\xC9\x96\xDF\x82\xE9", 0, defDialogMenu },
+    { "\x83\x66\x81\x5B\x83\x5E\x83\x68\x83\x8C\x83\x43\x83\x93\x83\x66\x83\x82", 0, defNothingMenu },
     { 0, 0, defSpcMenu },
     { 0, 0, defPcMenu },
     { 0, 0, defNothingMenu },
@@ -346,62 +346,67 @@ static ccMenuElement menuElementData[89] = {
     { 0, 0, defNorainuMenu },
     { 0, 0, defOtonainuMenu },
     { 0, 0, defInuMenu },
-    { "Talk", 0, defNothingMenu },
-    { "Trade", 0, defNothingMenu },
+    { "\x98\x62\x82\xB7", 0, defNothingMenu },
+    { "\x83\x67\x83\x8C\x81\x5B\x83\x68", 0, defNothingMenu },
     { 0, 0, defNothingMenu },
-    { "Gift", 0, defItemMenu },
-    { "Sell", 0, defSellMenu },
-    { "Buy", 0, defNothingMenu },
-    { "Save", 0, defNothingMenu },
-    { "Store Items", 0, defItemMenu },
-    { "Withdraw Items", 0, defItemMenu },
-    { "Give Food", "FOODS", defNothingMenu },
-    { "Random", 0, defNothingMenu },
-    { "New Keyword", 0, defNothingMenu },
-    { "Word List", 0, defNothingMenu },
-    { "Warp History", 0, defNothingMenu },
-    { "Other Servers", "SERVER", defTargetMenu },
+    { "\x83\x76\x83\x8C\x83\x5B\x83\x93\x83\x67", 0, defItemMenu },
+    { "\x94\x84\x82\xE9", 0, defSellMenu },
+    { "\x94\x83\x82\xA4", 0, defNothingMenu },
+    { "\x8B\x4C\x98\x5E\x82\xB7\x82\xE9", 0, defNothingMenu },
+    { "\x83\x41\x83\x43\x83\x65\x83\x80\x82\xA0\x82\xB8\x82\xAF\x82\xE9", 0, defItemMenu },
+    { "\x83\x41\x83\x43\x83\x65\x83\x80\x82\xD0\x82\xAB\x82\xBE\x82\xB7", 0, defItemMenu },
+    { "\x90\x48\x82\xD7\x95\xA8\x82\xF0\x82\xA0\x82\xBD\x82\xA6\x82\xE9", "FOODS", defNothingMenu },
+    { "\x83\x89\x83\x93\x83\x5F\x83\x80", 0, defNothingMenu },
+    { "\x90\x56\x82\xB5\x82\xAD\x93\xFC\x97\xCD", 0, defNothingMenu },
+    { "\x83\x8F\x81\x5B\x83\x68\x83\x8A\x83\x58\x83\x67", 0, defNothingMenu },
+    { "\x93\x5D\x91\x97\x97\x9A\x97\xF0", 0, defNothingMenu },
+    { "\x91\xBC\x82\xCC\x83\x54\x81\x5B\x83\x6F\x81\x5B\x82\xD6\x93\x5D\x91\x97", "SERVER", defTargetMenu },
     { 0, 0, defNothingMenu },
-    { "Equipment", 0, defNothingMenu },
+    { "\x91\x95\x94\xF5", 0, defNothingMenu },
     { 0, 0, defNothingMenu },
     { 0, 0, defTargetMenu },
     { 0, 0, defNothingMenu },
     { 0, 0, defNothingMenu },
-    { "Add", "PARTY", defTargetMenu },
-    { "Remove", "PARTY", defTargetMenu },
-    { "Disband", "PARTY", defDialogMenu },
+    { "\x93\xFC\x82\xEA\x82\xE9", "PARTY", defTargetMenu },
+    { "\x82\xCD\x82\xB8\x82\xB7", "PARTY", defTargetMenu },
+    { "\x89\xF0\x8E\x55\x82\xB7\x82\xE9", "PARTY", defDialogMenu },
     { 0, "CHAT", defTargetMenu },
     { 0, "CHAT", defSkillMenu },
     { 0, "CHAT", defTargetMenu },
     { 0, 0, defNothingMenu },
     { 0, "PERSONAL", defPersonalMenuT },
-    { "Party", "PARTY", defPartyMenuT },
-    { "Add", "PARTY", defTargetMenu },
+    { "\x83\x70\x81\x5B\x83\x65\x83\x42\x81\x5B", "PARTY", defPartyMenuT },
+    { "\x93\xFC\x82\xEA\x82\xE9", "PARTY", defTargetMenu },
     { 0, 0, defGateMenuT },
-    { "New Keyword", 0, defNothingMenu },
+    { "\x90\x56\x82\xB5\x82\xAD\x93\xFC\x97\xCD", 0, defNothingMenu },
     { 0, "PERSONAL", defPersonalMenuTS },
-    { "Skills", 0, defSkillMenuT },
+    { "\x83\x58\x83\x4C\x83\x8B", 0, defSkillMenuT },
     { 0, 0, defTargetMenu },
-    { "Chat", "CHAT", defTargetMenu },
+    { "\x83\x60\x83\x83\x83\x62\x83\x67", "CHAT", defTargetMenu },
     { 0, 0, defNothingMenu },
     { 0, 0, defNothingMenu },
     { 0, 0, defNothingMenu },
-    { "Area Information", 0, defNothingMenu },
+    { "\x83\x47\x83\x8A\x83\x41\x8F\xEE\x95\xF1", 0, defNothingMenu },
     { 0, 0, defNothingMenu },
     { 0, 0, defNothingMenu },
     { 0, 0, defNothingMenu },
 };
 // Side-effect ids per erosion band (erosion / 25); picked at random
 static int dataDrainErosionTbl[5][16] = {
-    { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 23 },           { 0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 21, 22, 24 },
-    { 0, 7, 8, 9, 10, 11, 12, 14, 15, 16, 15, 20, 19, 21, 22, 25 },    { 0, 8, 12, 15, 19, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 28 },
+    { 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 23 },
+    { 0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 21, 22, 24 },
+    { 0, 7, 8, 9, 10, 11, 12, 14, 15, 16, 15, 20, 19, 21, 22, 25 },
+    { 0, 8, 12, 15, 19, 14, 15, 16, 17, 18, 19, 20, 21, 22, 26, 28 },
     { 0, 14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 27, 28, 28, 29, 30 },
 };
 // Gauge colours per erosion band (erosion / 17): two pulsing RGB pairs
 static int virusCol[6][4][3] = {
-    { { 0, 192, 255 }, { 0, 128, 255 }, { 0, 160, 255 }, { 0, 160, 255 } }, { { 0, 255, 32 }, { 0, 255, 128 }, { 0, 255, 64 }, { 0, 255, 96 } },
-    { { 96, 255, 0 }, { 0, 255, 64 }, { 32, 255, 32 }, { 32, 255, 32 } },   { { 255, 64, 0 }, { 96, 255, 0 }, { 160, 128, 0 }, { 128, 160, 0 } },
-    { { 255, 32, 0 }, { 255, 192, 0 }, { 255, 128, 0 }, { 255, 160, 0 } },  { { 255, 0, 0 }, { 255, 64, 0 }, { 255, 0, 0 }, { 255, 32, 0 } },
+    { { 0, 192, 255 }, { 0, 128, 255 }, { 0, 160, 255 }, { 0, 160, 255 } },
+    { { 0, 255, 32 }, { 0, 255, 128 }, { 0, 255, 64 }, { 0, 255, 96 } },
+    { { 96, 255, 0 }, { 0, 255, 64 }, { 32, 255, 32 }, { 32, 255, 32 } },
+    { { 255, 64, 0 }, { 96, 255, 0 }, { 160, 128, 0 }, { 128, 160, 0 } },
+    { { 255, 32, 0 }, { 255, 192, 0 }, { 255, 128, 0 }, { 255, 160, 0 } },
+    { { 255, 0, 0 }, { 255, 64, 0 }, { 255, 0, 0 }, { 255, 32, 0 } },
 };
 
 static ccFileList flGtHackMenu = { 5, "XDHHACK.CCS" };
@@ -4904,7 +4909,7 @@ void ccMenuCtrl::ChatMenu()
                     if (cmnd) {
                         if (y == ml->select) {
                             chatMember = ml->select;
-                            menuList[71].select = 0;
+                            menuList[69].select = 0;
                             ChangeMenu(69);
                             break;
                         }
@@ -5007,7 +5012,7 @@ void ccMenuCtrl::ChatMenu()
                     if (cmnd) {
                         if (y == ml->select) {
                             chatMember = ml->select;
-                            menuList[71].select = 0;
+                            menuList[69].select = 0;
                             ChangeMenu(69);
                             break;
                         }
@@ -5420,8 +5425,8 @@ void ccMenuCtrl::ChatMenu1()
             y = 0;
             switch (chatAction) {
             case 11:
-                menuList[73].select = 0;
-                menuList[73].dy = 0;
+                menuList[71].select = 0;
+                menuList[71].dy = 0;
                 ChangeMenu(71);
                 break;
             case 16: {
@@ -5485,8 +5490,8 @@ void ccMenuCtrl::ChatMenu1()
                 break;
             }
             case 5:
-                menuList[72].select = 0;
-                menuList[72].dy = 0;
+                menuList[70].select = 0;
+                menuList[70].dy = 0;
                 ChangeMenu(70);
                 break;
             case 20: {
@@ -14122,7 +14127,7 @@ void ccMenuCtrl::ItemIdolMenu()
 }
 
 // Time-ranking prizes, first place first; category << 16 | ID
-static int timeIdolItem[5] = { 0x00000040, 0x00090042, 0x00080041, 0x00070042, 0x00060043 };
+static int timeIdolItem[5] = { 64, 589890, 524353, 458818, 393283 };
 
 // Dungeon clear time; prizes for a new ranking
 void ccMenuCtrl::TimeIdolMenu()
@@ -14171,10 +14176,10 @@ void ccMenuCtrl::TimeIdolMenu()
 
         dec2sjis(th, strTemp, 2, 2);
         strcpy(strT, strTemp);
-        strcat(strT, ":");
+        strcat(strT, "\x81\x46");
         dec2sjis(tm, strTemp, 2, 2);
         strcat(strT, strTemp);
-        strcat(strT, ":");
+        strcat(strT, "\x81\x46");
         dec2sjis(ts, strTemp, 2, 2);
         strcat(strT, strTemp);
 
@@ -20352,13 +20357,13 @@ void ccMenuCtrl::GtRandomMenu()
         ml->select = 0;
         strcpy(str, "#B");
         strcat(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
-        strcat(str, " ");
+        strcat(str, "\x81\x40");
         wp = worldman->GetWordParamPtr(temp[0]);
         ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-        strcat(str, " ");
+        strcat(str, "\x81\x40");
         wp = worldman->GetWordParamPtr(temp[1]);
         ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-        strcat(str, " ");
+        strcat(str, "\x81\x40");
         wp = worldman->GetWordParamPtr(temp[2]);
         ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
         OpenInfo2(str, gtMenuInfo);
@@ -20672,13 +20677,13 @@ void ccMenuCtrl::GtNewMenu()
 
         strcpy(str, "#B");
         strcat(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
-        strcat(str, " ");
+        strcat(str, "\x81\x40");
         wp = worldman->GetWordParamPtr(temp[0]);
         ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-        strcat(str, " ");
+        strcat(str, "\x81\x40");
         wp = worldman->GetWordParamPtr(temp[1]);
         ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-        strcat(str, " ");
+        strcat(str, "\x81\x40");
         wp = worldman->GetWordParamPtr(temp[2]);
         ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
         ChangeInfo2(str, gtMenuInfo);
@@ -20912,7 +20917,7 @@ void ccMenuCtrl::GtNewMenuDisp()
         strcat(str, ccKanjiStrSeparate(gtNewStr0, 2));
         strcat(str, ccKanjiStrSeparate(gtNewStr0, 3));
         strcat(str, ccKanjiStrSeparate(gtNewStr0, worldman->GetFieldAttrb() + 4));
-        ccKanjiStrcat(str, "Area Information", 9);
+        ccKanjiStrcat(str, "\x83\x47\x83\x8A\x83\x41\x8F\xEE\x95\xF1", 9);
         menuKanji->SetClm(9, 0, 0, 1);
         menuKanji->Extract(str);
         y = 144;
@@ -21449,13 +21454,13 @@ void ccMenuCtrl::GtListMenu()
             menuWindowPr->InitCursol(1);
             strcpy(str, "#B");
             strcat(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
-            strcat(str, " ");
+            strcat(str, "\x81\x40");
             wp = worldman->GetWordParamPtr(temp[0]);
             ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-            strcat(str, " ");
+            strcat(str, "\x81\x40");
             wp = worldman->GetWordParamPtr(temp[1]);
             ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-            strcat(str, " ");
+            strcat(str, "\x81\x40");
             wp = worldman->GetWordParamPtr(temp[2]);
             ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
             OpenInfo2(str, gtMenuInfo);
@@ -21723,13 +21728,13 @@ void ccMenuCtrl::GtRecordMenu()
             menuWindowPr->InitCursol(1);
             strcpy(str, "#B");
             strcat(str, ccKanjiStrSeparate(serverStr, game->GetServer()));
-            strcat(str, " ");
+            strcat(str, "\x81\x40");
             wp = worldman->GetWordParamPtr(temp[0]);
             ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-            strcat(str, " ");
+            strcat(str, "\x81\x40");
             wp = worldman->GetWordParamPtr(temp[1]);
             ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
-            strcat(str, " ");
+            strcat(str, "\x81\x40");
             wp = worldman->GetWordParamPtr(temp[2]);
             ccKanjiStrcat(str, wp->word, ccKanjiStrlen(wp->word));
             OpenInfo2(str, gtMenuInfo);
@@ -22103,16 +22108,58 @@ void ccMenuCtrl::GtTownMenuDisp()
 }
 
 static char* hackCrystalOn[16] = {
-    "OBJ_xdhon05", "OBJ_xdhon06", "OBJ_xdhon07", "OBJ_xdhon08", "OBJ_xdhon09", "OBJ_xdhon10", "OBJ_xdhon11", "OBJ_xdhon12",
-    "OBJ_xdhon13", "OBJ_xdhon14", "OBJ_xdhon15", "OBJ_xdhon16", "OBJ_xdhon01", "OBJ_xdhon02", "OBJ_xdhon03", "OBJ_xdhon04",
+    "OBJ_xdhon05\0\0\0\0",
+    "OBJ_xdhon06",
+    "OBJ_xdhon07",
+    "OBJ_xdhon08",
+    "OBJ_xdhon09",
+    "OBJ_xdhon10",
+    "OBJ_xdhon11",
+    "OBJ_xdhon12",
+    "OBJ_xdhon13",
+    "OBJ_xdhon14",
+    "OBJ_xdhon15",
+    "OBJ_xdhon16",
+    "OBJ_xdhon01",
+    "OBJ_xdhon02",
+    "OBJ_xdhon03",
+    "OBJ_xdhon04",
 };
 static char* hackCrystalOnF[16] = {
-    "OBJ_xdhon05f", "OBJ_xdhon06f", "OBJ_xdhon07f", "OBJ_xdhon08f", "OBJ_xdhon09f", "OBJ_xdhon10f", "OBJ_xdhon11f", "OBJ_xdhon12f",
-    "OBJ_xdhon13f", "OBJ_xdhon14f", "OBJ_xdhon15f", "OBJ_xdhon16f", "OBJ_xdhon01f", "OBJ_xdhon02f", "OBJ_xdhon03f", "OBJ_xdhon04f",
+    "OBJ_xdhon05f",
+    "OBJ_xdhon06f",
+    "OBJ_xdhon07f",
+    "OBJ_xdhon08f",
+    "OBJ_xdhon09f",
+    "OBJ_xdhon10f",
+    "OBJ_xdhon11f",
+    "OBJ_xdhon12f",
+    "OBJ_xdhon13f",
+    "OBJ_xdhon14f",
+    "OBJ_xdhon15f",
+    "OBJ_xdhon16f",
+    "OBJ_xdhon01f",
+    "OBJ_xdhon02f",
+    "OBJ_xdhon03f",
+    "OBJ_xdhon04f",
 };
 static char* hackCrystalOff[16] = {
-    "OBJ_xdhoff05", "OBJ_xdhoff06", "OBJ_xdhoff07", "OBJ_xdhoff08", "OBJ_xdhoff09", "OBJ_xdhoff10", "OBJ_xdhoff11", "OBJ_xdhoff12",
-    "OBJ_xdhoff13", "OBJ_xdhoff14", "OBJ_xdhoff15", "OBJ_xdhoff16", "OBJ_xdhoff01", "OBJ_xdhoff02", "OBJ_xdhoff03", "OBJ_xdhoff04",
+    "OBJ_xdhoff05",
+    "OBJ_xdhoff06",
+    "OBJ_xdhoff07",
+    "OBJ_xdhoff08",
+    "OBJ_xdhoff09",
+    "OBJ_xdhoff10",
+    "OBJ_xdhoff11",
+    "OBJ_xdhoff12",
+    "OBJ_xdhoff13",
+    "OBJ_xdhoff14",
+    "OBJ_xdhoff15",
+    "OBJ_xdhoff16",
+    "OBJ_xdhoff01",
+    "OBJ_xdhoff02",
+    "OBJ_xdhoff03",
+    "OBJ_xdhoff04",
 };
 // Hides crystals beyond each core's protect count
 ccHackMenu::ccHackMenu(ccStream* c)
@@ -24547,11 +24594,44 @@ void ccMenuCtrl::PgRaceRankMenuDisp()
 
 // Stream and clump names per character; row 18: alternate player
 static char* menuFaceCcsList[38] = {
-    "xwin_f00",     "TEX_xwin_f00", "xwin_f00",     "TEX_xwin_f01", "xwin_f00",     "TEX_xwin_f02", "xwin_f00",     "TEX_xwin_f03", "xwin_f00",
-    "TEX_xwin_f04", "xwin_f00",     "TEX_xwin_f05", "xwin_f00",     "TEX_xwin_f06", "xwin_f00",     "TEX_xwin_f07", "xwin_f00",     "TEX_xwin_f08",
-    "xwin_f00",     "TEX_xwin_f09", "xwin_f00",     "TEX_xwin_f10", "xwin_f00",     "TEX_xwin_f11", "xwin_f00",     "TEX_xwin_f12", "xwin_f00",
-    "TEX_xwin_f13", "xwin_f00",     "TEX_xwin_f14", "xwin_f00",     "TEX_xwin_f15", "xwin_f00",     "TEX_xwin_f16", "xwin_f00",     "TEX_xwin_f17",
-    "xwin_f00",     "TEX_xwin_f18",
+    "xwin_f00",
+    "TEX_xwin_f00",
+    "xwin_f00",
+    "TEX_xwin_f01",
+    "xwin_f00",
+    "TEX_xwin_f02",
+    "xwin_f00",
+    "TEX_xwin_f03",
+    "xwin_f00",
+    "TEX_xwin_f04",
+    "xwin_f00",
+    "TEX_xwin_f05",
+    "xwin_f00",
+    "TEX_xwin_f06",
+    "xwin_f00",
+    "TEX_xwin_f07",
+    "xwin_f00",
+    "TEX_xwin_f08",
+    "xwin_f00",
+    "TEX_xwin_f09",
+    "xwin_f00",
+    "TEX_xwin_f10",
+    "xwin_f00",
+    "TEX_xwin_f11",
+    "xwin_f00",
+    "TEX_xwin_f12",
+    "xwin_f00",
+    "TEX_xwin_f13",
+    "xwin_f00",
+    "TEX_xwin_f14",
+    "xwin_f00",
+    "TEX_xwin_f15",
+    "xwin_f00",
+    "TEX_xwin_f16",
+    "xwin_f00",
+    "TEX_xwin_f17",
+    "xwin_f00",
+    "TEX_xwin_f18",
 };
 // Character 0 uses row 18 until the player colour is chosen
 static char** ccCheckMenuFaceName(int num)
@@ -24625,15 +24705,26 @@ int ccGetNowMaxColor(int n, int m)
 }
 
 static char* spcAnmTbl[18] = {
-    "ANM_ctu1nut2", "ANM_cbu3nut2", "ANM_cbu4nut2", "ANM_cbu2nut2", "ANM_chb2nut2", "ANM_cla1nut2", "ANM_cbu1nut2",
-    "ANM_ctu3nut2", "ANM_cha1nut2", "ANM_cwm3nut2", "ANM_cwm1nut2", "ANM_ctu2nut2", "ANM_cbu5nut2", "ANM_cla2nut2",
-    "ANM_cha2nut2", "ANM_chb1nut2", "ANM_cwm4nut2", "ANM_cwm2nut2",
+    "ANM_ctu1nut2",
+    "ANM_cbu3nut2",
+    "ANM_cbu4nut2",
+    "ANM_cbu2nut2",
+    "ANM_chb2nut2",
+    "ANM_cla1nut2",
+    "ANM_cbu1nut2",
+    "ANM_ctu3nut2",
+    "ANM_cha1nut2",
+    "ANM_cwm3nut2",
+    "ANM_cwm1nut2",
+    "ANM_ctu2nut2",
+    "ANM_cbu5nut2",
+    "ANM_cla2nut2",
+    "ANM_cha2nut2",
+    "ANM_chb1nut2",
+    "ANM_cwm4nut2",
+    "ANM_cwm2nut2",
 };
-static char* spcDmyTbl[3] = {
-    "OBJ_dmy_spc0",
-    "OBJ_dmy_spc1",
-    "OBJ_dmy_spc2",
-};
+static char* spcDmyTbl[3] = { "OBJ_dmy_spc0", "OBJ_dmy_spc1", "OBJ_dmy_spc2" };
 
 static void ccThStrPartyDelete(void* t)
 {
