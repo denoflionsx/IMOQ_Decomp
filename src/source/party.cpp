@@ -139,7 +139,7 @@ inline int ccParty::GetAliveNum()
     return n - dead;
 }
 
-int getPartyAliveNum()
+int getPartyAliveMemberNum()
 {
     return ccPartyManager.GetAliveNum();
 }

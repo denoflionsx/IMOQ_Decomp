@@ -145,7 +145,7 @@ public:
     void Init(CinemaDataSet* Data);
     void SetupSkillName(CINEMASKILLNAME_T* name);
     void CinemaOn(int skillID);
-    void CinemaOnSkill(int skillID);
+    void SkillCinemaOn(int skillID);
     void CinemaOff();
     void Clear();
     int GetCineMode()
@@ -335,7 +335,7 @@ public:
 static_assert(sizeof(ccBossEffEnergyGrow) == 0xF0);
 
 // Sparks thrown off a sphere around the energy
-class ccBossEffEnergySpark : public ccIBossEff {
+class ccBossEffSpark : public ccIBossEff {
 public:
     class SPARK_T {
     public:
@@ -352,8 +352,8 @@ public:
     /* 0x1830 */ sceVu0FVECTOR m_pos;
     /* 0x1840 */ int m_actCount;
 
-    ccBossEffEnergySpark(float* pos);
-    virtual ~ccBossEffEnergySpark();
+    ccBossEffSpark(float* pos);
+    virtual ~ccBossEffSpark();
     virtual void Draw();
     void Entry(int n);
     void SetRadius(float r)
@@ -361,7 +361,7 @@ public:
         m_radius = r;
     }
 }; /* size 0x1850 */
-static_assert(sizeof(ccBossEffEnergySpark) == 0x1850);
+static_assert(sizeof(ccBossEffSpark) == 0x1850);
 
 class ccBossEffEnergyGrow2 : public ccIBossEff {
 public:
@@ -373,7 +373,7 @@ public:
     /* 0x48 */ int m_actCount;
     /* 0x4C */ int m_actProccess;
     /* 0x50 */ float m_sparkRadius;
-    /* 0x54 */ ccBossEffEnergySpark* m_spark;
+    /* 0x54 */ ccBossEffSpark* m_spark;
 
     ccBossEffEnergyGrow2(float* pos);
     virtual ~ccBossEffEnergyGrow2();
@@ -1199,7 +1199,7 @@ public:
     void Init();
     void Draw();
     void OnCinemaMode(int skillID);
-    void OnCinemaModeSkill(int skillID);
+    void OnSkillCinemaMode(int skillID);
     void OffCinemaMode();
     void Release();
     void DeleteAllEffects();
@@ -1213,7 +1213,7 @@ extern ccBossEffManager* _g_bossEffManager;
 inline void ccBossCinemaSkill(int skillID)
 {
     if (_g_bossEffManager) {
-        _g_bossEffManager->OnCinemaModeSkill(skillID);
+        _g_bossEffManager->OnSkillCinemaMode(skillID);
     }
 }
 

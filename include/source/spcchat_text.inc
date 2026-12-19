@@ -2049,7 +2049,7 @@ const char* noMoreDebuffMessages[SpcChatRowCount] = {
 
 // The Peco Grunty guide's lines, one per breed
 
-const char* pgSearchMessages[9] = {
+const char* pgAutoTravelingStartMessages[9] = {
     "Mon ami! I smell #a this way!",
     "I think the dungeon is this way, clang!",
     "There are magic portals this way, ribbit!",
@@ -2061,7 +2061,7 @@ const char* pgSearchMessages[9] = {
     "I sense magic portals this way.",
 };
 
-const char* pgNothingLeftMessages[9] = {
+const char* pgAutoTravelingNotFoundMessages[9] = {
     "I don't smell anything more, mon ami!",
     "There are no dungeon here, clang!",
     "No more magic portals, ribbit.",
@@ -2073,7 +2073,7 @@ const char* pgNothingLeftMessages[9] = {
     "Don't feel any magic portals any more.",
 };
 
-const char* pgAskDestinationMessages[9] = {
+const char* pgAutoTravelingExitMessages[9] = {
     "Tell me where you want to go, mon ami!",
     "Master, where do you want to go, clang!",
     "Master, tell me where you want to go, ribbit.",

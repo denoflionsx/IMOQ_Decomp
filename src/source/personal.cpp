@@ -140,7 +140,7 @@ int SkillDamageValueAttributeCritical;
 int SkillDamageValueAttributeGuard;
 // Candidates of the last buff or debuff target search, latest first: five fellows or 32 enemies,
 // each list ended by a cleared entry
-static ccChar* unusedTargets[33];
+static ccChar* SBUF_Buff[33];
 
 static inline void SetMoveRun(ccAI* a, int f)
 {
@@ -3100,8 +3100,8 @@ int ccAI::ChatCommandFulfilCheck()
             goto deny;
         }
 
-        if (BuffByPriority() == -1 && !ccAISysMsgSearchQueuedBuff(sysMsg.id)) {
-            ChatMessageNoMoreBuff();
+        if (CheckBuff() == -1 && !ccAISysMsgSearchQueuedBuff(sysMsg.id)) {
+            ChatMessageOutOfBuff();
             goto cancel;
         }
 
@@ -3118,8 +3118,8 @@ int ccAI::ChatCommandFulfilCheck()
             goto deny;
         }
 
-        if (DebuffByPriority() == -1 && !ccAISysMsgSearchQueuedDebuff(sysMsg.id)) {
-            ChatMessageNoMoreDebuff();
+        if (CheckDeBuff() == -1 && !ccAISysMsgSearchQueuedDebuff(sysMsg.id)) {
+            ChatMessageOutOfDebuff();
             goto cancel;
         }
 
@@ -4030,7 +4030,7 @@ int ccAI::CurePoisonSPC()
     return 1;
 }
 
-int ccAI::CurePoisonCurseSPC(int danger)
+int ccAI::CurePoisonSanityCurseSPC(int danger)
 {
     int i;
     int nm;
@@ -4281,7 +4281,7 @@ int ccAI::ChatCommandDeBuffPlz()
     }
 
     if (game->inBattle != 1) {
-        if (DebuffByPriority() != -1) {
+        if (CheckDeBuff() != -1) {
             return 0;
         }
 
@@ -4302,7 +4302,7 @@ int ccAI::ChatCommandDeBuffPlz()
             }
         }
 
-        ChatMessageNoMoreDebuff();
+        ChatMessageOutOfDebuff();
     }
 
     return 0;
@@ -4408,7 +4408,7 @@ int ccAI::ChatCommandBuffPlz()
     }
 
     if (game->inBattle != 1) {
-        if (BuffByPriority() != -1) {
+        if (CheckBuff() != -1) {
             return 0;
         }
 
@@ -4429,7 +4429,7 @@ int ccAI::ChatCommandBuffPlz()
             chatCmdFlag = 0;
         }
 
-        ChatMessageNoMoreBuff();
+        ChatMessageOutOfBuff();
     }
 
 done:
@@ -5013,8 +5013,8 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
 
     s = (AITargetSearchScratch*)ccSpadAlloc(sizeof(AITargetSearchScratch));
     ret = 0;
-    unusedTargets[0] = 0;
-    unusedTargets[32] = 0;
+    SBUF_Buff[0] = 0;
+    SBUF_Buff[32] = 0;
     sceVu0CopyVector(s->posP0, bodyPtr->posP);
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
     zOfst = 0.8f * bodyPtr->base->height;
@@ -5043,10 +5043,10 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
                     if (s->dist < param->cautionRange) {
                         if (s->distm >= s->dist || s->distm < 0.0f) {
                             for (i = 31; i > 0; i--) {
-                                unusedTargets[i] = unusedTargets[i - 1];
+                                SBUF_Buff[i] = SBUF_Buff[i - 1];
                             }
 
-                            unusedTargets[0] = cmnd;
+                            SBUF_Buff[0] = cmnd;
                             ret = cmnd;
                             s->distm = s->dist;
                         }
@@ -5071,8 +5071,8 @@ ccChar* ccAI::SearchBuffUnusedFellow(int sid)
 
     s = (AITargetSearchScratch*)ccSpadAlloc(sizeof(AITargetSearchScratch));
     ret = 0;
-    unusedTargets[0] = 0;
-    unusedTargets[5] = 0;
+    SBUF_Buff[0] = 0;
+    SBUF_Buff[5] = 0;
     sceVu0CopyVector(s->posP0, bodyPtr->posP);
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
     zOfst = 0.8f * bodyPtr->base->height;
@@ -5091,10 +5091,10 @@ ccChar* ccAI::SearchBuffUnusedFellow(int sid)
                     if (s->dist < param->cautionRange) {
                         if (s->distm >= s->dist || s->distm < 0.0f) {
                             for (i = 4; i > 0; i--) {
-                                unusedTargets[i] = unusedTargets[i - 1];
+                                SBUF_Buff[i] = SBUF_Buff[i - 1];
                             }
 
-                            unusedTargets[0] = cmnd;
+                            SBUF_Buff[0] = cmnd;
                             ret = cmnd;
                             s->distm = s->dist;
                         }
@@ -5264,7 +5264,7 @@ int ccAI::CheckHealParty(float rate)
                 m |= 1;
             }
 
-            if (!pp->condition.dead && CheckNeedHealing(pp, rate)) {
+            if (!pp->condition.dead && CheckNeedHealingByRate(pp, rate)) {
                 m |= 2;
             }
 
@@ -5900,7 +5900,7 @@ int ccAI::UseItem(int iid, ccChar* target)
         ConsumeItemList(iid);
 
         if (num == 1) {
-            ChatMessageLastItem(iid);
+            ChatMessageUseLastItem(iid);
         }
         else {
             ChatMessageUseItem(iid);
@@ -5993,7 +5993,7 @@ void ccAI::ChangeMode(int n, int f)
 }
 
 // Below full HP, or below healRate percent in battle
-int ccAI::CheckNeedHealing(ccChar* tp, float rate)
+int ccAI::CheckNeedHealingByRate(ccChar* tp, float rate)
 {
     int result;
     int n;
@@ -7828,7 +7828,7 @@ int ccAI::ChatCommandExecute()
         if (!ccMenu->idolUse && ccMenu->CheckMenuType() == -1 && !bp->skillID && bp->CheckAction(0)) {
             ccUseItemRequest(bodyPtr, bodyPtr, 0xD0001, 0);
             if (!ConsumeItemList(0xD0001)) {
-                ChatMessageLastItem(0xD0001);
+                ChatMessageUseLastItem(0xD0001);
             }
             else {
                 ChatMessageUseOcarina();
@@ -8607,15 +8607,15 @@ void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
 
     if (bp->partyFlag == 1) {
         if (dmg == 0) {
-            def = getExdefense(tp, sid);
+            def = ccCheckResist(tp, sid);
 
             if (def & 1) {
-                ChatMessagePhysicalTolerance();
+                ChatMessagePhysicGuard();
                 return;
             }
 
             if (def & 2) {
-                ChatMessageMagicalTolerance();
+                ChatMessageMagicGuard();
                 return;
             }
 
@@ -9044,7 +9044,7 @@ void ccAI::ChatMessageWalkingTalk()
     }
 }
 
-void ccAI::ChatMessagePhysicalTolerance()
+void ccAI::ChatMessagePhysicGuard()
 {
     ccSpcChar* bp;
 
@@ -9054,7 +9054,7 @@ void ccAI::ChatMessagePhysicalTolerance()
     }
 }
 
-void ccAI::ChatMessageMagicalTolerance()
+void ccAI::ChatMessageMagicGuard()
 {
     ccSpcChar* bp;
 
@@ -9076,7 +9076,7 @@ void ccAI::ChatMessageUseItem(int iid)
     }
 }
 
-void ccAI::ChatMessageLastItem(int iid)
+void ccAI::ChatMessageUseLastItem(int iid)
 {
     ccSpcChar* bp;
     const char* iname;
@@ -9088,7 +9088,7 @@ void ccAI::ChatMessageLastItem(int iid)
     }
 }
 
-void ccAI::ChatMessageNoMoreBuff()
+void ccAI::ChatMessageOutOfBuff()
 {
     ccSpcChar* bp;
 
@@ -9098,7 +9098,7 @@ void ccAI::ChatMessageNoMoreBuff()
     }
 }
 
-void ccAI::ChatMessageNoMoreDebuff()
+void ccAI::ChatMessageOutOfDebuff()
 {
     ccSpcChar* bp;
 
@@ -9373,7 +9373,7 @@ int ccAI::DebuffForUnusedEnemy(int sid, int mode)
             p = SearchDebuffUnusedEnemy(sid);
         }
         else {
-            p = unusedTargets[++j];
+            p = SBUF_Buff[++j];
         }
         if (!p) {
             return 0;
@@ -9441,7 +9441,7 @@ int ccAI::BuffForUnusedFellow(int sid, int mode)
             p = SearchBuffUnusedFellow(sid);
         }
         else {
-            p = unusedTargets[++j];
+            p = SBUF_Buff[++j];
         }
         if (!p) {
             return 0;
@@ -10532,7 +10532,7 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
 
         if (!selfFlag) {
             if (game->inBattle != 1) {
-                op = (ccSpcChar*)CheckHealSkillOtherSPC(itemHealPoint(iid));
+                op = (ccSpcChar*)CheckHealSkillOtherSPC(ccCheckItemRecoveryValue(iid));
                 if (op) {
                     if (checkHealSkillOtherSPCFlag == -1 || (rand() >> 3)) {
                         nm = tp->CheckSysMsgID();
@@ -10562,7 +10562,7 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
         if (iid != -1) {
             if (!selfFlag) {
                 if (game->inBattle != 1) {
-                    op = (ccSpcChar*)CheckHealSkillOtherSPC(itemHealPoint(iid));
+                    op = (ccSpcChar*)CheckHealSkillOtherSPC(ccCheckItemRecoveryValue(iid));
                     if (op) {
                         if (checkHealSkillOtherSPCFlag == -1 || (rand() >> 3)) {
                             nm = tp->CheckSysMsgID();
@@ -10629,7 +10629,7 @@ int ccAI::HealPlzNormalMode()
     int danger;
 
     danger = 0;
-    if (CheckPartyDanger() == 1) {
+    if (EmergencyCheck() == 1) {
         danger = 1;
     }
 
@@ -10639,7 +10639,7 @@ int ccAI::HealPlzNormalMode()
     if (ResurrectSPC(danger)) {
         return 1;
     }
-    if (CurePoisonCurseSPC(danger)) {
+    if (CurePoisonSanityCurseSPC(danger)) {
         return 1;
     }
     if (HealSPC(0, 100.0f, danger)) {
@@ -10666,7 +10666,7 @@ int ccAI::HealPlzBattleMode()
     int danger;
 
     danger = 0;
-    if (CheckPartyDanger() == 1) {
+    if (EmergencyCheck() == 1) {
         danger = 1;
     }
 
@@ -10743,7 +10743,7 @@ float ccAI::CheckEyeLineToTarget(ccChar* tp)
 }
 
 // Keeps the largest hit taken, capped at half the body's maximum HP
-void ccAI::RecordDamage(int dmg)
+void ccAI::receiveDamage(int dmg)
 {
     if (bodyPtr->GetMaxHP() / 2 < dmg) {
         dmg = bodyPtr->GetMaxHP() / 2;
@@ -10759,7 +10759,7 @@ void ccAI::RecordDamage(int dmg)
 }
 
 // -1 if this body cannot act, 1 if it is alone or most of the party is down or badly hurt
-int ccAI::CheckPartyDanger()
+int ccAI::EmergencyCheck()
 {
     ccCondition* cd;
     ccChar* p;
@@ -10774,7 +10774,7 @@ int ccAI::CheckPartyDanger()
         return -1;
     }
 
-    if (getPartyAliveNum() != 1) {
+    if (getPartyAliveMemberNum() != 1) {
         for (i = 0, hurt = 0, unable = 0; i < 3; i++) {
             if ((p = getPartyMenberChar(i)) && p != bodyPtr) {
                 cd = p->GetCondition();
@@ -10798,7 +10798,7 @@ int ccAI::CheckPartyDanger()
 }
 
 // Tries the character's debuff priority list; 0 without debuff skills or items, -1 if none applied
-int ccAI::DebuffByPriority()
+int ccAI::CheckDeBuff()
 {
     int i;
     int j;
@@ -10847,7 +10847,7 @@ int ccAI::DebuffByPriority()
 }
 
 // Tries the character's buff priority list; 0 without buff skills or items, -1 if none applied
-int ccAI::BuffByPriority()
+int ccAI::CheckBuff()
 {
     int i;
     int j;
@@ -10895,7 +10895,7 @@ int ccAI::BuffByPriority()
     return -1;
 }
 
-void ccAI::InterruptTalk()
+void ccAI::EndOfTalk()
 {
     talkFlag = 0;
     actTime = 90;
@@ -10906,7 +10906,7 @@ void ccAI::InterruptTalk()
 }
 
 // HP restored by a healing item's skill
-int itemHealPoint(int iid)
+int ccCheckItemRecoveryValue(int iid)
 {
     int point;
 
@@ -10959,7 +10959,7 @@ const char* getAttributeStr(int atype, int sw)
 }
 
 // Bits of the target's special defenses that hold against the skill (-1: normal attack)
-int getExdefense(ccChar* tp, int sid)
+int ccCheckResist(ccChar* tp, int sid)
 {
     int result;
     int type;

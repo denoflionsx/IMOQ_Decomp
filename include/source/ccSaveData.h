@@ -37,7 +37,7 @@ public:
 static_assert(sizeof(GROWTH_PARAM) == 0x18);
 
 // A best time of a Grunty race course
-class ccGusoRaceRank {
+class pgRaceResult {
 public:
     /* 0x0 */ signed short time; // Frames at 30 Hz. Zero selects the course default.
     /* 0x2 */ signed short npcNum;
@@ -142,8 +142,8 @@ public:
     /* 0x842D */ char mapMode[3];
     /* 0x8430 */ char strWinMode;
     /* 0x8431 */ char cameraMode;
-    /* 0x8432 */ ccGusoRaceRank raceRank[4][3];
-    /* 0x8462 */ char raceRankFlag[4][3]; // Prize claims per course and place, up to three.
+    /* 0x8432 */ pgRaceResult pgRaceResultTown[4][3];
+    /* 0x8462 */ char pgRacePrize[4][3]; // Prize claims per course and place, up to three.
     /* 0x846E */ char reserved[190];
 
     void SetDefaultWord();
@@ -392,7 +392,7 @@ public:
 
     // Party members 18 to 20 and six new NPCs live in ccSaveDataEx
     void SetTradeCount(int charType, int id, int n);
-    int SetGusoRaceRecord(int course, short time, short no);
+    int SetPgRaceResult(int course, short time, short no);
     void SetTalkNum(int id, int n);
     void SetPartyTime(int id, int t);
     void SetSpcPresent(int id, int n);

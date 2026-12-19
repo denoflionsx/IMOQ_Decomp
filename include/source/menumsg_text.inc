@@ -442,7 +442,7 @@ const char* newMailStr = "You have new mail.";
 
 const char* kyviaStatusStr = "Physical Tol.\0Magic Tol.\0Earth Tol.\0Water Tol.\0Fire Tol.\0Wood Tol.\0Thunder Tol.\0Darkness Tol.\0Supreme Defense\0";
 
-const char* raceMenuHelp[8] = {
+const char* pgRaceMenuHelp[8] = {
     "It costs 100GP to participate.\0Proceed?\0\0",
     "I await for your returning\0challenge.\0\0",
     "Unfortunately you do not have\0enough money to participate. I\0await for you to challenge again.\0",
@@ -453,7 +453,7 @@ const char* raceMenuHelp[8] = {
     "The current record is\0:\0:\0",
 };
 
-const char* dialogContinue = "Continue        Quit            ";
+const char* dialogPgRace = "Continue        Quit            ";
 
 const char* raceMenuStr[4] = {
     "Rankings        1st Place       2nd Place       3rd Place       ",

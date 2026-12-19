@@ -628,25 +628,25 @@ static inline int GateRecord(ccSaveData* s, int server, int n)
 }
 
 // The three Flag Race times of a course, counted from 1
-static inline ccGusoRaceRank* RaceRecord(ccSaveData* s, int course)
+static inline pgRaceResult* RaceRecord(ccSaveData* s, int course)
 {
-    return s->raceRank[course - 1];
+    return s->pgRaceResultTown[course - 1];
 }
 
 // How often a course's prize for a placing has been given; both count from 1
 static inline int RacePrizeCount(ccSaveData* s, int course, int rank)
 {
-    return s->raceRankFlag[course - 1][rank - 1];
+    return s->pgRacePrize[course - 1][rank - 1];
 }
 
 static inline void AddRacePrizeCount(ccSaveData* s, int course, int rank)
 {
-    s->raceRankFlag[course - 1][rank - 1]++;
+    s->pgRacePrize[course - 1][rank - 1]++;
 }
 
 static inline int RacePrizeCount(int course, int rank)
 {
-    return saveData->raceRankFlag[course - 1][rank - 1];
+    return saveData->pgRacePrize[course - 1][rank - 1];
 }
 
 static inline int GetGold(ccChar* c)
@@ -2719,11 +2719,11 @@ void ccMenuCtrl::ExceptionDisp()
     case kMenuAreaInfo:
         GtNewMenuDisp();
         break;
-    case kMenuGusoRace:
-        GusoRaceMenuDisp();
+    case kMenuPgRace:
+        PgRaceMenuDisp();
         break;
-    case kMenuGusoRecord:
-        GusoRecordMenuDisp();
+    case kMenuPgRaceRank:
+        PgRaceRankMenuDisp();
         break;
     case kMenuRegist:
         RegistMenuDisp();
@@ -4707,11 +4707,11 @@ void ccThMenu(void* data)
 
             ccMenu->AreaInfoMenu();
             break;
-        case kMenuGusoRace:
-            ccMenu->GusoRaceMenu();
+        case kMenuPgRace:
+            ccMenu->PgRaceMenu();
             break;
-        case kMenuGusoRecord:
-            ccMenu->GusoRecordMenu();
+        case kMenuPgRaceRank:
+            ccMenu->PgRaceRankMenu();
             break;
         case kMenuRegistNpc:
             ccMenu->RegistNpcMenu();
@@ -13321,11 +13321,11 @@ void ccMenuCtrl::BreederMenu()
                     proccess++;
                 }
                 else if (ml->select == 1) {
-                    ChangeMenu(kMenuGusoRace);
+                    ChangeMenu(kMenuPgRace);
                     ccMsg->Close();
                 }
                 else {
-                    ChangeMenu(kMenuGusoRecord);
+                    ChangeMenu(kMenuPgRaceRank);
                     ccMsg->Close();
                 }
             }
@@ -24275,25 +24275,25 @@ void ccMenuCtrl::AreaInfoMenu()
     }
 }
 
-static ccItemList gusoRaceFirstPrize[4][5] = {
+static ccItemList pgRacePrizeTbl[4][5] = {
     { { 0, 13, 1 }, { 30, 12, 1 }, { 31, 12, 1 }, { 59, 11, 1 }, { 56, 11, 1 } },
     { { 0, 13, 1 }, { 30, 12, 1 }, { 31, 12, 1 }, { 20, 10, 1 }, { 2, 13, 1 } },
     { { 0, 13, 1 }, { 30, 12, 1 }, { 31, 12, 1 }, { 59, 11, 1 }, { 54, 11, 1 } },
     { { 0, 13, 1 }, { 30, 12, 1 }, { 31, 12, 1 }, { 20, 10, 1 }, { 55, 11, 1 } },
 };
-static ccItemList gusoRaceRepeatPrize[4][5] = {
+static ccItemList pgRacePrizeTbl2[4][5] = {
     { { 0, 13, 1 }, { 4, 14, 1 }, { 3, 14, 1 }, { 2, 14, 1 }, { 56, 11, 1 } },
     { { 0, 13, 1 }, { 66, 11, 1 }, { 61, 11, 1 }, { 57, 11, 1 }, { 2, 13, 1 } },
     { { 0, 13, 1 }, { 68, 11, 1 }, { 63, 11, 1 }, { 58, 11, 1 }, { 54, 11, 1 } },
     { { 0, 13, 1 }, { 70, 11, 1 }, { 65, 11, 1 }, { 59, 11, 1 }, { 55, 11, 1 } },
 };
-static short gusoRaceWallTbl[5] = { 55, 51, 52, 53, 54 };
+static short pgRaceWallPaperTbl[5] = { 55, 51, 52, 53, 54 };
 
 // The Flag Race desk. Entry costs 100GP; then a rival Grunty is chosen, the race
 // runs with a pause menu, and the result pays out a prize, the first first place a wallpaper
 static inline void AddRacePrizeCount(int course, int rank)
 {
-    saveData->raceRankFlag[course - 1][rank - 1]++;
+    saveData->pgRacePrize[course - 1][rank - 1]++;
 }
 
 static inline int RacePrizeCountOrdered(ccGame* g, int rank)
@@ -24302,17 +24302,17 @@ static inline int RacePrizeCountOrdered(ccGame* g, int rank)
     int course;
     course = *(int volatile*)&g->server;
     s = *(ccSaveData* volatile*)&saveData;
-    return s->raceRankFlag[course - 1][rank - 1];
+    return s->pgRacePrize[course - 1][rank - 1];
 }
 
 static inline int RacePrizeCountOrderedRef(ccGame* g, ccSaveData*& s, int rank)
 {
     int course = *(int volatile*)&g->server;
     s = *(ccSaveData* volatile*)&saveData;
-    return s->raceRankFlag[course - 1][rank - 1];
+    return s->pgRacePrize[course - 1][rank - 1];
 }
 
-void ccMenuCtrl::GusoRaceMenu()
+void ccMenuCtrl::PgRaceMenu()
 {
     ccMenuList* ml;
     int i;
@@ -24324,7 +24324,7 @@ void ccMenuCtrl::GusoRaceMenu()
     case 0:
         ml->disp = 4;
         menuStatus = 0;
-        OpenTalk(raceEntryMsg, CharBaseName(cmndTarget));
+        OpenTalk(breedRaceMsg1, CharBaseName(cmndTarget));
         proccess++;
         break;
     case 1:
@@ -24346,7 +24346,7 @@ void ccMenuCtrl::GusoRaceMenu()
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             SetKanji(menuKanji, dialogDefault);
-            OpenInfo1(ccKanjiStrSeparate(raceMenuHelp[0], 0));
+            OpenInfo1(ccKanjiStrSeparate(pgRaceMenuHelp[0], 0));
             proccess++;
         }
         break;
@@ -24397,9 +24397,9 @@ void ccMenuCtrl::GusoRaceMenu()
             ccChangeCmndTarget(cmndTargetPrev);
             m.emode = 0;
             m.str[0] = 0;
-            m.str[1] = ccKanjiStrSeparate(raceMenuHelp[waitCount + 1], 0);
-            m.str[2] = ccKanjiStrSeparate(raceMenuHelp[waitCount + 1], 1);
-            m.str[3] = ccKanjiStrSeparate(raceMenuHelp[waitCount + 1], 2);
+            m.str[1] = ccKanjiStrSeparate(pgRaceMenuHelp[waitCount + 1], 0);
+            m.str[2] = ccKanjiStrSeparate(pgRaceMenuHelp[waitCount + 1], 1);
+            m.str[3] = ccKanjiStrSeparate(pgRaceMenuHelp[waitCount + 1], 2);
             OpenTalk(&m, CharBaseName(cmndTarget));
             proccess++;
         }
@@ -24439,7 +24439,7 @@ void ccMenuCtrl::GusoRaceMenu()
 
         m.emode = 0x100;
         m.str[0] = 0;
-        m.str[1] = ccKanjiStrSeparate(raceMenuHelp[3], 0);
+        m.str[1] = ccKanjiStrSeparate(pgRaceMenuHelp[3], 0);
         m.str[2] = 0;
         m.str[3] = 0;
         DispTalk(&m, CharBaseName(cmndTargetPrev));
@@ -24455,7 +24455,7 @@ void ccMenuCtrl::GusoRaceMenu()
             menuStatus = 1;
             exceptionDisp = 0;
             SetKanji(menuKanji, dialogDefault);
-            OpenInfo1(ccKanjiStrSeparate(raceMenuHelp[4], 0));
+            OpenInfo1(ccKanjiStrSeparate(pgRaceMenuHelp[4], 0));
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
@@ -24489,17 +24489,17 @@ void ccMenuCtrl::GusoRaceMenu()
         }
         break;
     case 20:
-        ccStartGusoRace(ccGetGusoRaceRival(game->server)[ml->page].npcNum - 145);
+        ccPgRaceStart(ccGetPgRaceStatusTbl(game->server)[ml->page].npcNum - 145);
         proccess++;
         break;
     case 21:
-        if (gusoRace) {
-            if (gusoRace->finishFlag == 2 || gusoRace->finishFlag == 3) {
+        if (pgRace) {
+            if (pgRace->finishFlag == 2 || pgRace->finishFlag == 3) {
                 proccess = 30;
                 break;
             }
 
-            if (gusoRace->startFlag && CancelPush()) {
+            if (pgRace->startFlag && CancelPush()) {
                 ccSleepAllThread();
                 StillOn();
                 bgStatus = 1;
@@ -24513,8 +24513,8 @@ void ccMenuCtrl::GusoRaceMenu()
         ml->x = 8;
         ml->y = 2;
         ml->my = ml->y;
-        SetKanji(menuKanji, dialogContinue);
-        OpenInfo1(ccKanjiStrSeparate(raceMenuHelp[5], 0));
+        SetKanji(menuKanji, dialogPgRace);
+        OpenInfo1(ccKanjiStrSeparate(pgRaceMenuHelp[5], 0));
         menuWindow->InitCursol(1);
         menuWindowPr->InitCursol(1);
         proccess++;
@@ -24552,7 +24552,7 @@ void ccMenuCtrl::GusoRaceMenu()
             ml->my = ml->y;
             ml->select = 1;
             SetKanji(menuKanji, dialogDefault);
-            OpenInfo1(ccKanjiStrSeparate(raceMenuHelp[6], 0));
+            OpenInfo1(ccKanjiStrSeparate(pgRaceMenuHelp[6], 0));
             menuWindow->InitCursol(1);
             menuWindowPr->InitCursol(1);
             proccess++;
@@ -24579,8 +24579,8 @@ void ccMenuCtrl::GusoRaceMenu()
             Disp();
             ccBreathThread(1);
             StillOff();
-            gusoRace->startFlag = 0;
-            gusoRace->finishFlag = 1;
+            pgRace->startFlag = 0;
+            pgRace->finishFlag = 1;
             proccess += 2;
         }
         break;
@@ -24591,7 +24591,7 @@ void ccMenuCtrl::GusoRaceMenu()
         }
         break;
     case 28:
-        if (gusoRace->finishFlag == 2 || gusoRace->finishFlag == 3) {
+        if (pgRace->finishFlag == 2 || pgRace->finishFlag == 3) {
             proccess = 40;
         }
         break;
@@ -24603,23 +24603,23 @@ void ccMenuCtrl::GusoRaceMenu()
 
         // Times count 30 per second
         str[0] = 0;
-        t = gusoRace->time;
+        t = pgRace->time;
         n = t / 1800;
         dec2sjis(n, num, 2, 2);
         imoq::AppendText(str, num);
-        imoq::AppendText(str, ccKanjiStrSeparate(raceMenuHelp[7], 1));
+        imoq::AppendText(str, ccKanjiStrSeparate(pgRaceMenuHelp[7], 1));
         t -= n * 1800;
         n = t / 30;
         dec2sjis(n, num, 2, 2);
         imoq::AppendText(str, num);
-        imoq::AppendText(str, ccKanjiStrSeparate(raceMenuHelp[7], 2));
+        imoq::AppendText(str, ccKanjiStrSeparate(pgRaceMenuHelp[7], 2));
         t -= n * 30;
         dec2sjis(t * 100 / 30, num, 2, 2);
         imoq::AppendText(str, num);
-        imoq::AppendText(str, ccKanjiStrSeparate(raceMenuHelp[7], 3));
+        imoq::AppendText(str, ccKanjiStrSeparate(pgRaceMenuHelp[7], 3));
         m.emode = 0;
         m.str[0] = 0;
-        m.str[1] = ccKanjiStrSeparate(raceMenuHelp[7], 0);
+        m.str[1] = ccKanjiStrSeparate(pgRaceMenuHelp[7], 0);
         m.str[2] = str;
         m.str[3] = 0;
         OpenTalk(&m, CharBaseName(cmndTargetPrev));
@@ -24628,7 +24628,7 @@ void ccMenuCtrl::GusoRaceMenu()
     }
     case 31:
         if (ccMsg->Check(0)) {
-            if (gusoRace->rank > 0 && gusoRace->rank < 4) {
+            if (pgRace->rank > 0 && pgRace->rank < 4) {
                 menuStatus = 1;
                 ml->disp = 4;
                 exceptionDisp = 2;
@@ -24646,12 +24646,12 @@ void ccMenuCtrl::GusoRaceMenu()
         }
         break;
     case 40:
-        i = gusoRace->rank;
+        i = pgRace->rank;
         if (i == 1 && !RacePrizeCountOrdered(game, i)) {
             i = 8;
         }
 
-        ChangeEvMsg(raceResultMsgTbl[i], CharBaseName(cmndTargetPrev), -1, -1);
+        ChangeEvMsg(breedRaceRankMsg[i], CharBaseName(cmndTargetPrev), -1, -1);
         proccess++;
         break;
     case 41:
@@ -24664,7 +24664,7 @@ void ccMenuCtrl::GusoRaceMenu()
         if (waitCount++ > 6) {
             ccSaveData* s42;
             ccSaveData* s43;
-            char rank = gusoRace->rank;
+            char rank = pgRace->rank;
 
             if (rank == 1 && !RacePrizeCountOrderedRef(game, s42, rank)) {
                 proccess = 50;
@@ -24676,7 +24676,7 @@ void ccMenuCtrl::GusoRaceMenu()
                 break;
             }
 
-            ChangeEvMsg(raceResultMsgTbl[5], CharBaseName(cmndTargetPrev), -1, -1);
+            ChangeEvMsg(breedRaceRankMsg[5], CharBaseName(cmndTargetPrev), -1, -1);
             proccess++;
         }
         break;
@@ -24688,23 +24688,23 @@ void ccMenuCtrl::GusoRaceMenu()
         break;
     case 44:
         if (waitCount++ > 6) {
-            int rank = gusoRace->rank;
+            int rank = pgRace->rank;
             ccItemList* il;
 
-            gusoRace->overFlag = 1;
+            pgRace->overFlag = 1;
             ccMenu->SetMenuForbid(1);
             ccSleepAllThread();
             StillOn();
             bgStatus = 1;
             if (rank <= 0 || rank >= 4 || RacePrizeCount(game->server, rank) < 3) {
-                il = &gusoRaceFirstPrize[game->server - 1][rank];
+                il = &pgRacePrizeTbl[game->server - 1][rank];
                 itemNum = il->category << 16 | il->id;
                 if (rank > 0 && rank < 4) {
                     AddRacePrizeCount(game->GetServer(), rank);
                 }
             }
             else {
-                il = &gusoRaceRepeatPrize[game->server - 1][rank];
+                il = &pgRacePrizeTbl2[game->server - 1][rank];
                 itemNum = il->category << 16 | il->id;
             }
 
@@ -24719,11 +24719,11 @@ void ccMenuCtrl::GusoRaceMenu()
         StillOn();
         bgStatus = 1;
         imoq::CopyText(str, bookWallPaperAdd);
-        dec2sjis(gusoRaceWallTbl[game->server], num, 3, 0);
+        dec2sjis(pgRaceWallPaperTbl[game->server], num, 3, 0);
         imoq::AppendText(str, num);
         OpenInfo2(str, bookItemAddMsg);
         ccSeOn(74);
-        SetWallFlag(saveData, gusoRaceWallTbl[game->server] - 1);
+        SetWallFlag(saveData, pgRaceWallPaperTbl[game->server] - 1);
         proccess++;
         break;
     }
@@ -24746,13 +24746,13 @@ void ccMenuCtrl::GusoRaceMenu()
     case 53:
         waitCount = 0;
         for (i = 1; i <= 4; i++) {
-            if (saveData->raceRankFlag[i - 1][0] > 0) {
+            if (saveData->pgRacePrize[i - 1][0] > 0) {
                 waitCount++;
             }
         }
 
         if (waitCount >= 3) {
-            ChangeEvMsg(raceResultMsgTbl[7], CharBaseName(cmndTargetPrev), -1, -1);
+            ChangeEvMsg(breedRaceRankMsg[7], CharBaseName(cmndTargetPrev), -1, -1);
             waitCount = 0;
             proccess++;
             break;
@@ -24775,11 +24775,11 @@ void ccMenuCtrl::GusoRaceMenu()
             StillOn();
             bgStatus = 1;
             imoq::CopyText(str, bookWallPaperAdd);
-            dec2sjis(gusoRaceWallTbl[0], num, 3, 0);
+            dec2sjis(pgRaceWallPaperTbl[0], num, 3, 0);
             imoq::AppendText(str, num);
             OpenInfo2(str, bookItemAddMsg);
             ccSeOn(74);
-            SetWallFlag(saveData, gusoRaceWallTbl[0] - 1);
+            SetWallFlag(saveData, pgRaceWallPaperTbl[0] - 1);
             proccess++;
         }
         break;
@@ -24800,7 +24800,7 @@ void ccMenuCtrl::GusoRaceMenu()
         }
         break;
     case 60:
-        ChangeEvMsg(raceResultMsgTbl[6], CharBaseName(cmndTargetPrev), -1, -1);
+        ChangeEvMsg(breedRaceRankMsg[6], CharBaseName(cmndTargetPrev), -1, -1);
         waitCount = 0;
         proccess = 43;
         break;
@@ -24808,12 +24808,12 @@ void ccMenuCtrl::GusoRaceMenu()
 }
 
 // The Flag Race course list beside each course's three rivals and their placings
-void ccMenuCtrl::GusoRaceMenuDisp()
+void ccMenuCtrl::PgRaceMenuDisp()
 {
     ccMenuList* ml;
     char str[160];
     int x;
-    ccGusoRaceRival* rv;
+    pgRaceStatusTbl* rv;
     int i;
     int ox;
 
@@ -24845,7 +24845,7 @@ void ccMenuCtrl::GusoRaceMenuDisp()
         SetKanjiType(settingKanji[1], 3);
         settingKanji[1]->SetClm(2, 0, 0, 8);
         str[0] = 0;
-        rv = ccGetGusoRaceRival(game->server);
+        rv = ccGetPgRaceStatusTbl(game->server);
         for (i = 0; i < 3; i++) {
             ccKanjiStrcat(str, ccGetNpcParam(rv[i].npcNum)->base.name, 16);
             if (rv[i].param[0] == 3) {
@@ -24889,13 +24889,13 @@ void ccMenuCtrl::GusoRaceMenuDisp()
         menuWindow->DispSelectCursol(x + 14, ml->select * 20 + 180, ml->x - 2, ml->select, alpha, 3);
         break;
     case 2:
-        GusoRecordMenuDisp();
+        PgRaceRankMenuDisp();
         break;
     }
 }
 
 // The Flag Race records stay up until a button is pressed
-void ccMenuCtrl::GusoRecordMenu()
+void ccMenuCtrl::PgRaceRankMenu()
 {
     switch (proccess) {
     case 0:
@@ -24915,13 +24915,13 @@ void ccMenuCtrl::GusoRecordMenu()
 
 // The current course's best three Flag Race times, filled up with the default
 // rankings; the line just set blinks after a race
-void ccMenuCtrl::GusoRecordMenuDisp()
+void ccMenuCtrl::PgRaceRankMenuDisp()
 {
     int y;
     int n;
-    ccGusoRaceRank* rec;
+    pgRaceResult* rec;
     char str[64];
-    ccGusoRaceRecord* def;
+    pgRaceResultTbl* def;
     int t;
     int k;
     int m;
@@ -24955,7 +24955,7 @@ void ccMenuCtrl::GusoRecordMenuDisp()
     y += 80;
     n = 0;
     rec = RaceRecord(saveData, game->server);
-    def = ccGetGusoRaceRecord(game->server);
+    def = ccGetPgRaceResultTbl(game->server);
     for (i = 0; i < 3; i++) {
         str[0] = 0;
         if (rec[i].time) {
@@ -24995,7 +24995,7 @@ void ccMenuCtrl::GusoRecordMenuDisp()
         font->MakePacketStr((char*)":", 0);
         font->SetPos(355, y);
         font->MakeNum(0, 2, f + 100);
-        if (exceptionDisp == 2 && gusoRace->rank - 1 == i) {
+        if (exceptionDisp == 2 && pgRace->rank - 1 == i) {
             int t2 = ccSys->count % 24;
             if (t2 > 12) {
                 t2 = 24 - t2;

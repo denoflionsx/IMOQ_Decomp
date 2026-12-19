@@ -28,7 +28,7 @@ public:
     /* 0x2B6 */ short changeRouteCnt;
     /* 0x2B8 */ short chatCnt;
     /* 0x2BA */ short shopNum;
-    // storyMode's fade phase
+    // signMode's fade phase
     /* 0x2BC */ short storyFadePhase;
     // Event status the NPC was placed by
     /* 0x2BE */ short eventStatus;
@@ -41,7 +41,7 @@ public:
     /* 0x2D0 */ const char** anmTbl;
     /* 0x2D4 */ unsigned char thinkType;
     /* 0x2D5 */ unsigned char changeRouteFlag;
-    // Placed by ccSetEventRtownPC
+    // Placed by ccSetRtownSIGN
     /* 0x2D6 */ unsigned char eventNpcFlag;
     // Leaves while the PG music plays
     /* 0x2D7 */ unsigned char pgBgmLeaveFlag;
@@ -55,7 +55,7 @@ public:
     void move();
     unsigned char main();
     int normalMode();
-    int storyMode();
+    int signMode();
     int eventMode();
     int whatShop();
     void changeRoute(int f);
@@ -65,6 +65,6 @@ public:
 void ccAddRtpcWeapon(int id);
 ccChar* ccSetRtownPC(int npcId, int marker);
 // Enters an event NPC at the position its event status selects
-ccChar* ccSetEventRtownPC(int npcId);
+ccChar* ccSetRtownSIGN(int npcId);
 
 #endif

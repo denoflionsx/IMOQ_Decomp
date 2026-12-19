@@ -73,7 +73,7 @@ public:
     void InitInfo();
     int CheckRightInfo(ccSaveDataInfo* inf);
     void BootCheckProccess();
-    int CheckClearData();
+    int ClearFlagCheck();
     void MainProccess();
     ccSaveSys();
     void StartReq(int op);

@@ -1356,7 +1356,7 @@ void ccBoss08::OnThinkMagic()
         HideCommandTargets(this);
         LockPlayer(1);
         if (_g_bossEffManager) {
-            _g_bossEffManager->OnCinemaModeSkill(252);
+            _g_bossEffManager->OnSkillCinemaMode(252);
         }
 
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();

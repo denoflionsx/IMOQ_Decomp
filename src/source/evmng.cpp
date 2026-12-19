@@ -7495,7 +7495,7 @@ void ccThEvent(ccTscb* tscb)
                 continue;
             }
             // The Grunty race holds events too
-            if (gusoRace) {
+            if (pgRace) {
                 continue;
             }
         }
@@ -7789,7 +7789,7 @@ void ccEntryEventMng()
                 }
                 // Event NPCs place themselves
                 else if (ent->param == -1) {
-                    ccSetEventRtownPC(ent->code);
+                    ccSetRtownSIGN(ent->code);
                 }
                 else {
                     ch = ccSetRtownPC(ent->code, -1);

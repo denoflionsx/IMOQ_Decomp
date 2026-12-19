@@ -287,7 +287,7 @@ void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw)
 }
 
 // Fades a sequence in from silence
-void ccSqPlayFade(int sqId, unsigned short per, int t)
+void ccSqPlayFadeIn(int sqId, unsigned short per, int t)
 {
     if (sqId < 3) {
         ccSqPlayVol(sqId, 0);

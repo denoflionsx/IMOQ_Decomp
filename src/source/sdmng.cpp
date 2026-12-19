@@ -402,7 +402,7 @@ void ccSaveSys::BootCheckProccess()
 }
 
 // Whether a memory card holds clear data of this volume or a later one
-int ccSaveSys::CheckClearData()
+int ccSaveSys::ClearFlagCheck()
 {
     ccSaveDataInfo infoTemp[12];
     int port;
@@ -1260,11 +1260,11 @@ void ccSaveData::Init(int flag)
         strWinMode = 1;
     }
     cameraMode = 3;
-    for (i = 0; i < static_cast<int>(std::size(raceRank)); i++) {
-        for (j = 0; j < static_cast<int>(std::size(raceRank[i])); j++) {
-            raceRank[i][j].time = 0;
-            raceRank[i][j].npcNum = 0;
-            raceRankFlag[i][j] = 0;
+    for (i = 0; i < static_cast<int>(std::size(pgRaceResultTown)); i++) {
+        for (j = 0; j < static_cast<int>(std::size(pgRaceResultTown[i])); j++) {
+            pgRaceResultTown[i][j].time = 0;
+            pgRaceResultTown[i][j].npcNum = 0;
+            pgRacePrize[i][j] = 0;
         }
     }
     saveDataEx->ClearFlag();
@@ -2937,21 +2937,21 @@ bool ccSaveData::HasUnreadMail() const
 
 // Enters time into the course's three best times; returns the rank (1 to 3), 4 within 30 of
 // the third, or 0
-int ccSaveData::SetGusoRaceRecord(int course, short time, short no)
+int ccSaveData::SetPgRaceResult(int course, short time, short no)
 {
     int ret;
     int t;
     int d;
-    ccGusoRaceRank* rank;
-    ccGusoRaceRecord* def;
+    pgRaceResult* rank;
+    pgRaceResultTbl* def;
     int i;
     int j;
 
     ret = 0;
     t = 0;
     d = 0;
-    rank = raceRank[course - 1];
-    def = ccGetGusoRaceRecord(course);
+    rank = pgRaceResultTown[course - 1];
+    def = ccGetPgRaceResultTbl(course);
     for (i = 0; i < 3; i++) {
         if (rank[i].time == 0) {
             t = def[d].time;

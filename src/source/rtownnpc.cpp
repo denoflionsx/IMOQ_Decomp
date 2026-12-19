@@ -430,7 +430,7 @@ static const char tvpcMarkerTbl7[6][4] = { { 9, 8, 9, 8 }, { 30, 34, 30, 34 }, {
 static const char tvpcMarkerTbl8[6][4] = { { 85, 87, 85, 87 }, { 60, 3, 60, 3 }, { 36, 38, 36, 38 }, { 82, 84, 82, 84 }, { 57, 60, 57, 60 }, { 0, 0, 0, 0 } };
 static const char tvpcMarkerTbl9[6][4] = { { 25, 26, 25, 26 }, { 35, 28, 35, 28 }, { 104, 107, 104, 107 }, { 39, 26, 39, 26 }, { 2, 9, 2, 9 }, { 2, 2, 2, 2 } };
 
-static const char* tvpcMarkPosTbl[9] = {
+static const char* signMarkPosTbl2[9] = {
     (char*)tvpcMarkerTbl1, (char*)tvpcMarkerTbl2, (char*)tvpcMarkerTbl3, (char*)tvpcMarkerTbl4, (char*)tvpcMarkerTbl5,
     (char*)tvpcMarkerTbl6, (char*)tvpcMarkerTbl7, (char*)tvpcMarkerTbl8, (char*)tvpcMarkerTbl9,
 };
@@ -500,7 +500,7 @@ static inline unsigned int TvpcNo(int id)
 
 // Places one of NPCs 159 to 167 by its event status: at a town landmark, or
 // from status 5 on at a dummy of the town stream, whose rotation dummies 0 to 2 also set.
-ccChar* ccSetEventRtownPC(int npcId)
+ccChar* ccSetRtownSIGN(int npcId)
 {
     ccEntryParam ep;
     char markPos2[4];
@@ -521,7 +521,7 @@ ccChar* ccSetEventRtownPC(int npcId)
     ep.entRoot = -1;
     ep.param[0] = -1;
 
-    posptr = tvpcMarkPosTbl[TvpcNo(npcId)];
+    posptr = signMarkPosTbl2[TvpcNo(npcId)];
     status = EventStatus(saveData, npcId - 117);
     ep.param[1] = 1;
     ep.param[2] = status;
@@ -826,7 +826,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     }
     else {
         if (EventStatus(saveData, lep->id - 117) < 5) {
-            posptr = tvpcMarkPosTbl[TvpcNo(lep->id)];
+            posptr = signMarkPosTbl2[TvpcNo(lep->id)];
             posptr += eventStatus * 4;
             for (j = 0; j < 4; j++, posptr++) {
                 markPos[j] = *posptr;
@@ -1005,7 +1005,7 @@ unsigned char ccRtownPC::main()
     if (!thinkMode) {
         // NPCs placed by their event status keep to their own mode.
         if (eventNpcFlag) {
-            if (storyMode()) {
+            if (signMode()) {
                 return 0;
             }
         }
@@ -1327,7 +1327,7 @@ int ccRtownPC::normalMode()
 
 // The mode of NPCs placed by their event status. They pulse faintly, keep
 // their hit off, and leave through a box effect when their event ends (evActNum 5).
-int ccRtownPC::storyMode()
+int ccRtownPC::signMode()
 {
     float farDist = 4400.0f;
     float ds;

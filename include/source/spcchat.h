@@ -86,9 +86,9 @@ extern const char* useItemMessages[];
 extern const char* lastItemMessages[];
 extern const char* noMoreBuffMessages[];
 extern const char* noMoreDebuffMessages[];
-extern const char* pgSearchMessages[];
-extern const char* pgNothingLeftMessages[];
-extern const char* pgAskDestinationMessages[];
+extern const char* pgAutoTravelingStartMessages[];
+extern const char* pgAutoTravelingNotFoundMessages[];
+extern const char* pgAutoTravelingExitMessages[];
 extern const char* pgArrivedMessages[];
 
 #endif

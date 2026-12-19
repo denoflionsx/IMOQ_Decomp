@@ -96,8 +96,8 @@ enum MenuId : int {
     kMenuItemBoxT2,
     kMenuTransField,
     kMenuAreaInfo,
-    kMenuGusoRace,
-    kMenuGusoRecord,
+    kMenuPgRace,
+    kMenuPgRaceRank,
     kMenuRegistNpc,
     kMenuRegist,
     kMenuIdle,
@@ -363,10 +363,10 @@ public:
     void TransFieldMenu();
     void AreaInfoMenu();
     // Grunty race entry and records, the item registry and its NPC
-    void GusoRaceMenu();
-    void GusoRaceMenuDisp();
-    void GusoRecordMenu();
-    void GusoRecordMenuDisp();
+    void PgRaceMenu();
+    void PgRaceMenuDisp();
+    void PgRaceRankMenu();
+    void PgRaceRankMenuDisp();
     void RegistNpcMenu();
     void RegistMenu();
     void RegistMenuDisp();
