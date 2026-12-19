@@ -1565,7 +1565,7 @@ void ccBossKyvia04::DeadKyviaAction()
             actProccess++;
             actCount = 0;
             ccSeOn3DNote(0xC0, pos, 48);
-            scFadeDef->EntryFlash3(5, 5, 5, 0x80FFFFFF);
+            scFadeDef->EntryFlash3(5, 5, 5, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             bossBlur->SetAbgr(0x70808080);
             bossBlur->SetScale(1.02f);
             ccSqFade(0, 0, 30, 3);
@@ -3079,6 +3079,7 @@ void ccBossKyvia04::BIGMegidFlame()
             actProccess++;
 #pragma stale_hascall(0, 0, 1, 0, 1)
 
+#pragma stale_hascall(0, 0, 0, 0, 1)
             scFadeDef->EntryFlash(50, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
 
             bossCam->SetMode(5, 0.0f, 0, 0);

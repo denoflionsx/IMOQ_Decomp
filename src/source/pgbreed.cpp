@@ -552,9 +552,6 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
 }
 
 // Adults (0x91-0x99) start idle; chicks wander between markers
-extern "C" const char pgTrallClumpName[] = "CMP_trall";
-
-// Adults (0x91-0x99) start idle; chicks wander between markers
 ccPGuso::ccPGuso(ccEntry* ent)
 {
     ccEntryParam* lep;
@@ -935,8 +932,8 @@ void ccPGuso::adultMain()
     ccDummyPosRotChunk* dmy;
     float ds;
     float deg;
-    float d1;
     float d0;
+    float d1;
     unsigned short deg0;
     unsigned short deg1;
     sceVu0FVECTOR tp;
@@ -1006,12 +1003,27 @@ void ccPGuso::adultMain()
             }
         }
     }
+    else {
+        switch (actProcess) {
+        case 1:
+            ccSetDirc(&dirc[2], plDirc, 0x40);
+            break;
+        case 2:
+            // Turn back to the marker's facing
+            dmy = (ccDummyPosRotChunk*)GetMarker(*markPos);
+            d0 = RAD2DEG(dmy->rot[2]);
+            d1 = RAD2DEG(dirc[2]);
+            d0 = ccGetDircChg(d1, d0, 0x80);
+            dirc[2] = DEG2RAD(d1 + d0);
+            if (d0 == 0.0f) {
+                actProcess = 0;
+            }
+            break;
+        }
+    }
 
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
-        sceVu0AddVector(pos, pos, bodyHit.offset);
-        sceVu0AddVector(posP, posP, bodyHit.offset);
-        sceVu0CopyVector(bodyHit.pos, pos);
         bodyHitFlag = 1;
         bodyHitCnt++;
     }

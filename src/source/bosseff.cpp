@@ -56,12 +56,12 @@ CINEMASKILLNAME_T _g_cinemaSkillName[76] = {
     { "x11", 0, 0 },
     { "x11", 0, 0 },
     { 0, 0, 0 },
-    { "x21", "TEX_ini_skl", 0 },
-    { "x21", "TEX_ini_skl", 1 },
-    { "x21", "TEX_ini_skl", 2 },
-    { "x21", "TEX_ini_skl", 3 },
-    { "x31", "TEX_mei_skl", 0 },
-    { "x31", "TEX_mei_skl", 1 },
+    { "x21", 0, 0 },
+    { "x21", 0, 0 },
+    { "x21", 0, 0 },
+    { "x21", 0, 0 },
+    { "x31", 0, 0 },
+    { "x31", 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
     { 0, 0, 0 },
@@ -121,7 +121,7 @@ CINEMASKILLNAME_T _g_cinemaSkillName[76] = {
     { "x41", "TEX_fid_skl", 7 },
     { "x51", "TEX_gol_skl", 2 },
     { "x61", "TEX_mah_skl", 1 },
-    { "x21", "TEX_ini_skl", 4 },
+    { "x21", 0, 0 },
     { "x04", "TEX_kbi_skl", 6 },
     { 0, "TEX_kbi_skl", 7 },
     { 0, "TEX_kbi_skl", 7 },
@@ -5126,6 +5126,7 @@ void ccBossEffTransform::Draw()
                 EntryLay(2);
             }
             if (count == 60) {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
                 scFadeDef->EntryFlash3(120, 30, 30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             }
             else if (count >= 150) {
@@ -7187,6 +7188,7 @@ void ccBossEffTeraLaser::Draw()
             ccTransPosP2W(vp, vp);
 #pragma stale_hascall(0, 0, 1, 0, 1)
 
+#pragma stale_hascall(0, 0, 0, 0, 1)
             scFadeDef->EntryFlash(15, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
 
             m_actCount = 0;

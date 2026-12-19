@@ -281,8 +281,8 @@ main	.data	source/datatbl	0x32d750	0x338c70	16
 main	.data	source/mcard	0x338c70	0x338e10	16
 main	.data	source/mother	0x338e10	0x338f90	16
 main	.data	source/dtmenu	0x338f90	0x339050	16
-main	.data	source/sdmng	0x339050	0x339230	16
-main	.data	source/sndlib	0x339230	0x339360	16
+main	.data	source/sdmng	0x339050	0x339210	16
+main	.data	source/sndlib	0x339210	0x339360	16
 main	.data	source/sndSYS	0x339360	0x3393a0	32
 main	.data	source/snddtbl	0x3393a0	0x33ae20	32
 main	.data	source/sndtbl	0x33ae20	0x33dfa0	32
@@ -302,8 +302,8 @@ main	.data	source/menumsg	0x374200	0x3749c0	128
 main	.data	source/particle	0x3749c0	0x374c70	64
 main	.data	source/effect	0x374c70	0x375c60	16
 main	.data	source/ptcltbl	0x375c60	0x37ab30	32
-main	.data	source/tradelst	0x37ab30	0x37e400	16
-main	.data	source/calc	0x37e400	0x37e480	128
+main	.data	source/tradelst	0x37ab30	0x37dcd0	16
+main	.data	source/calc	0x37dcd0	0x37e480	16
 main	.rodata	source/mwUtils_PS2	0x37e480	0x37e488	128
 main	.rodata	system/system	0x37e488	0x37e5e0	8
 main	.rodata	mw/MWRTTI	0x37e5e0	0x37e610	32
@@ -786,8 +786,8 @@ gcmn	.text	source/gmgate	0x48ce70	0x48d6a0	16
 gcmn	.text	source/gmidol	0x48d6a0	0x48ddd0	32
 gcmn	.text	source/gmsymbol	0x48ddd0	0x48f2e0	16
 gcmn	.text	source/boss	0x48f2e0	0x493c60	32
-gcmn	.text	source/bosscam	0x493c60	0x495760	32
-gcmn	.text	source/bosseff	0x495760	0x4aed10	32
+gcmn	.text	source/bosscam	0x493c60	0x495200	32
+gcmn	.text	source/bosseff	0x495200	0x4aed10	128
 gcmn	.text	source/boss01	0x4aed10	0x4b25d0	16
 gcmn	.text	source/boss02	0x4b25d0	0x4bbc90	16
 gcmn	.text	source/boss03	0x4bbc90	0x4c5250	16
@@ -927,8 +927,8 @@ gcmn	.data	source/dog	0x63ba60	0x63bb10	32
 gcmn	.data	source/pgbreed	0x63bb10	0x63c1f0	16
 gcmn	.data	source/pgrider	0x63c1f0	0x63c338	16
 gcmn	.data	source/ccnavi	0x63c338	0x63c350	8
-gcmn	.data	source/efftblB	0x63c350	0x63f810	16
-gcmn	.data	source/enemytbl	0x63f810	0x660c20	16
+gcmn	.data	source/efftblB	0x63c350	0x63f8d0	16
+gcmn	.data	source/enemytbl	0x63f8d0	0x660c20	16
 gcmn	.data	source/bosstbl	0x660c20	0x662010	32
 gcmn	.data	source/navitbl	0x662010	0x666fd0	16
 gcmn	.data	source/npctbl	0x666fd0	0x66c050	16

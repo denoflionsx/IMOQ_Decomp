@@ -257,6 +257,10 @@ public:
     void PgRaceMenuDisp();
     void PgRaceRankMenu();
     void PgRaceRankMenuDisp();
+    // The item registry and its NPC
+    void RegistNpcMenu();
+    void RegistMenu();
+    void RegistMenuDisp();
 
     void BackMenu();
 

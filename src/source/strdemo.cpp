@@ -317,6 +317,16 @@ public:
         fadeAlpha1 = (a << 12) / t;
         fadeTime = t;
     }
+
+    void FadeIn(int t, int a0)
+    {
+        int a = (signed char)(color >> 24);
+        int end = a0;
+
+        fadeAlpha0 = end;
+        fadeAlpha1 = ((a - a0) << 12) / t;
+        fadeTime = t;
+    }
 }; /* size 0x50 */
 typedef char check_size_ccBufferSampling_sc[sizeof(ccBufferSampling_sc) == 0x50 ? 1 : -1];
 
@@ -1001,6 +1011,29 @@ static void Func_str3111(ccTscb* tscb);
 static void Func_str3200(ccTscb* tscb);
 static void Func_str9902(ccTscb* tscb);
 static void Func_str9903(ccTscb* tscb);
+static void Func_str1800(ccTscb* tscb);
+static void Func_str1930(ccTscb* tscb);
+static void Func_str1931(ccTscb* tscb);
+static void Func_str1940(ccTscb* tscb);
+static void Func_str1980(ccTscb* tscb);
+static void Func_str2020(ccTscb* tscb);
+static void Func_str2021(ccTscb* tscb);
+static void Func_str2030(ccTscb* tscb);
+static void Func_str2031(ccTscb* tscb);
+static void Func_str2032(ccTscb* tscb);
+static void Func_str2060(ccTscb* tscb);
+static void Func_str2061(ccTscb* tscb);
+static void Func_str2062(ccTscb* tscb);
+static void Func_str2063(ccTscb* tscb);
+static void Func_str2064(ccTscb* tscb);
+static void Func_str2065(ccTscb* tscb);
+static void Func_str2070(ccTscb* tscb);
+static void Func_str9705(ccTscb* tscb);
+static void Func_str3340(ccTscb* tscb);
+static void Func_str3420(ccTscb* tscb);
+static void Func_str3430(ccTscb* tscb);
+static void Func_str3440(ccTscb* tscb);
+static void Func_str3450(ccTscb* tscb);
 
 static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
                                          190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
@@ -1012,6 +1045,10 @@ extern ccEvMsgData strMsg1200[];
 extern ccEvMsgData strMsg1200p[];
 extern ccEvMsgData strMsg1430a[];
 extern ccEvMsgData strMsg1430ap[];
+extern ccEvMsgData strMsg1800[];
+extern ccEvMsgData strMsg1800p[];
+extern ccEvMsgData strMsg2020[];
+extern ccEvMsgData strMsg2020p[];
 static sceVu0FVECTOR vecWork[8];
 static int vecWorkCnt;
 
@@ -1120,10 +1157,10 @@ public:
         }
     }
 
-    void FadeIn()
+    void FadeIn(int frames = 20)
     {
         alpha = 0.0f;
-        alphaAdd = 0.05f;
+        alphaAdd = 1.0f / frames;
         alphaEnd = 1.0f;
     }
 
@@ -1323,8 +1360,8 @@ public:
         msg[msgf]->SetColor(color);
     }
 
-    // Shows lines 0 to 3 of the next message of the table
-    void SetMes()
+    // Shows lines 0 to 3 of the next message of the table, fading in over frames
+    void SetMes(int frames = 20)
     {
         if (!msgTbl) {
             return;
@@ -1334,7 +1371,7 @@ public:
         msgCnt++;
         msg[msgf]->CenterX(256);
         msg[msgf]->CenterY(175);
-        msg[msgf]->FadeIn();
+        msg[msgf]->FadeIn(frames);
         msg[msgf]->SetColor(color);
     }
 
@@ -1431,15 +1468,19 @@ static unsigned int eventExNoteParamTbl[8];
 static ccCoord* eventExNoteCoordTbl[8];
 static unsigned int eventExNum;
 int eventMsg = -2;
-// Unused
-static char* fogOffTown2[6];
+// Scene objects that take no fog, by town; only lists 3a, 4a and the net slum one are used
+static char* fogOffTown2[6] = { "" };
 static char* fogOffTown2a[9];
-static char* fogOffTown3[6];
-static char* fogOffTown3a[9];
+static char* fogOffTown3[6] = { "OBJ_sr3bac1", "OBJ_sr3bac2", "OBJ_sr3mou1", "OBJ_sr3mou2", "OBJ_sr3wat00", "" };
+static char* fogOffTown3a[9] = {
+    "OBJ_sr3bac1", "OBJ_sr3bac2", "OBJ_sr3mou1", "OBJ_sr3mou2", "OBJ_sr3dat1_1", "OBJ_sr3dat1_2", "OBJ_sr3dat1_3", "OBJ_sr3wat00", "",
+};
 static char* fogOffTown4[5];
-static char* fogOffTown4a[8];
+static char* fogOffTown4a[8] = {
+    "OBJ_sr4bac1", "OBJ_sr4clo1_1", "OBJ_sr4clo1_2", "OBJ_sr4clo2", "OBJ_sr4dat1_1", "OBJ_sr4dat1_2", "OBJ_sr4dat1_3", "",
+};
 static char* fogOffTown5[3];
-static char* fogOffNetSlum[2];
+static char* fogOffNetSlum[2] = { "OBJ_se1_1bg1", "" };
 
 // Pops the newest queued note
 static inline ccAnmNote* GetEventExNote(unsigned int& param)
@@ -1499,12 +1540,6 @@ static inline void EmitSceneTransfer(ccAnmNote* note, int type, ccLayer* layer)
             vecWorkCnt = 0;
         }
     }
-}
-
-// FAKEMATCH: pins empty string literal "" earlier in .rodata.
-static const char* EmitEmptyStr()
-{
-    return "";
 }
 
 static ccStream* GetSceneStream(const char* name)
@@ -3492,8 +3527,11 @@ static void Func_str0610(ccTscb* tscb)
 }
 
 // Str0710's closing lines, then their parody-mode versions
-static const char strMes0710[] = "We had come so far,\nbut we knew so little...";
-static const char strMes0710_1[] = "And now, the true battle is\nabout to begin...";
+static const char strMes0710[] =
+    "\x82\xDA\x82\xAD\x82\xBD\x82\xBF\x82\xCD\x81\x41\x89\xBD\x82\xE0\x82\xED\x82\xA9\x82\xC1\x82\xBF\x82\xE1\x82\xA2\x82\xC8\x82\xA9\x82\xC1\x82\xBD\x81\x42";
+static const char strMes0710_1[] =
+    "\x81\x75\x82\xBB\x82\xB5\x82\xC4\x81\x41\x82\xA0\x82\xEA\x82\xAA\x81\x5C\x81\x5C\x81\x5C\n"
+    "\x82\xDA\x82\xAD\x82\xBD\x82\xBF\x82\xCC\x90\xED\x82\xA2\x82\xCC\x81\x41\x96\x7B\x93\x96\x82\xCC\x8E\x6E\x82\xDC\x82\xE8\x82\xBE\x82\xC1\x82\xBD\x81\x76";
 static const char strMes0710p[] =
     "\x82\xA8\x82\xEA\x82\xBD\x82\xBF\x82\xCD\x81\x41\x89\xBD\x82\xE0\x82\xED\x82\xA9\x82\xC1\x82\xBF\x82\xE1\x82\xA2\x82\xC8\x82\xA9\x82\xC1\x82\xBD\x81\x42";
 static const char strMes0710p_1[] = "\x82\xDC\x82\x9F\x81\x41\x82\xBB\x82\xA4\x82\xA2\x82\xA4\x82\xB1\x82\xC6\x81\x63\x81\x63";
@@ -5483,6 +5521,1052 @@ static void Func_str9504(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
+static void Func_str1800(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccScFade_sc* fd;
+    ccStrMsgEasy* msg;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    fd = ectrl->fd;
+    msg = new ccStrMsgEasy(saveData->parodyFlag == 0 ? &strMsg1800[2] : &strMsg1800p[2]);
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 700:
+                msg->SetMes();
+                break;
+            case 709:
+                msg->Next();
+                break;
+            case 899:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        msg->Disp();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete msg;
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str1930(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccScFade_sc* fd;
+    ccBufferSampling_sc* bs;
+    ccBufferShade_sc* sd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    fd = ectrl->fd;
+    bs = ectrl->bs;
+    sd = ectrl->sd;
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 151:
+            sd->EnableDepth(3, 8, 600.0f, 1.6f, 0x40);
+            break;
+        case 1274:
+            bs->Enable(1.0f, 0.0f, 0x40808080);
+            break;
+        case 1291:
+            bs->flag = 0;
+            bs->execTime = 0;
+            bs->fadeTime = 0;
+            break;
+        case 1347:
+            bs->Enable(1.01f, 0.0f, 0x50808080);
+            break;
+        case 1400:
+            sd->EnableDepth(2, 8, 1000.0f, 1.0f, 0x40);
+            break;
+        case 1420:
+            bs->FadeIn(40);
+            bs->flag = 2;
+            break;
+        case 1553:
+            sd->flag = 0;
+            bs->Enable(1.005f, 0.0f, 0x50808080);
+            break;
+        case 1925:
+            bs->FadeIn(40);
+            bs->flag = 2;
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 1:
+                rn->Enable();
+                break;
+            case 2:
+                rn->flag = 0;
+                break;
+            case 5:
+#pragma stale_hascall(0, 1)
+                bs->Enable(1.02f, 0.0f, 0x50808080);
+                break;
+            case 6:
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                break;
+            case 899:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        // ectrl->Ctrl() written out
+        ectrl->bs->Ctrl();
+        ectrl->fd->Ctrl();
+        ectrl->rn->Ctrl();
+        ectrl->br->Ctrl();
+        ectrl->sd->Ctrl();
+        if (ectrl->bsn) {
+            ectrl->bsn->Ctrl();
+        }
+
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str1931(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccScFade_sc* fd;
+    ccBufferSampling_sc* bs;
+    ccBufferShade_sc* sd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    fd = ectrl->fd;
+    bs = ectrl->bs;
+    sd = ectrl->sd;
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 37:
+            sd->EnableDepth(1, 7, 750.0f, 1.0f, 0x40);
+            break;
+        case 92:
+            sd->EnableDepth(1, 7, 1000.0f, 1.0f, 0x40);
+            bs->Enable(1.01f, 0.0f, 0x60808080);
+            bs->FadeIn(30, 0x38);
+            bs->flag = 2;
+            break;
+        case 231:
+            bs->FadeIn(30);
+            bs->flag = 2;
+            break;
+        case 339:
+            sd->EnableDepth(1, 7, 550.0f, 1.5f, 0x40);
+            bs->Enable(1.0f, 0.0f, 0x38808080);
+            break;
+        case 414:
+            sd->EnableDepth(1, 7, 1000.0f, 1.0f, 0x40);
+            break;
+        case 548:
+            sd->EnableDepth(2, 7, 1000.0f, 1.0f, 0x40);
+            bs->flag = 2;
+            break;
+        case 722:
+            sd->EnableDepth(2, 7, 700.0f, 1.3f, 0x40);
+            bs->flag = 2;
+            break;
+        case 800:
+            sd->FadeAlpha(0, 30);
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 11:
+                rn->Enable();
+                break;
+            case 12:
+                rn->flag = 0;
+                break;
+            case 15:
+                bs->Enable(1.015f, 0.0f, 0x50808080);
+                break;
+            case 16:
+                break;
+            case 899:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        // ectrl->Ctrl() written out
+        ectrl->bs->Ctrl();
+        ectrl->fd->Ctrl();
+        ectrl->rn->Ctrl();
+        ectrl->br->Ctrl();
+        ectrl->sd->Ctrl();
+        if (ectrl->bsn) {
+            ectrl->bsn->Ctrl();
+        }
+
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str1940(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccScFade_sc* fd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    fd = ectrl->fd;
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 500:
+            case 501:
+                EmitSceneTransfer(eventExNote, 10, strEffLayer);
+                break;
+            case 899:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str1980(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccScFade_sc* fd;
+    ccBufferSampling_sc* bs;
+    ccBufferShade_sc* sd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    fd = ectrl->fd;
+    bs = ectrl->bs;
+    sd = ectrl->sd;
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 60:
+            bs->Enable(1.01f, 0.0f, 0x70808080);
+            bs->execTime = 15;
+            bs->FadeIn(80);
+            break;
+        case 120:
+            sd->EnableDepth(1, 7, 900.0f, 1.0f, 0x40);
+            bs->flag = 0;
+            bs->execTime = 0;
+            bs->fadeTime = 0;
+            break;
+        case 156:
+            bs->Enable(1.01f, 0.0f, 0x40808080);
+            sd->EnableDepth(2, 7, 400.0f, 2.7f, 0x40);
+            break;
+        case 465:
+            bs->flag = 0;
+            bs->execTime = 0;
+            bs->fadeTime = 0;
+            bs->FadeIn(40);
+            break;
+        case 725:
+            sd->EnableDepth(1, 7, 1000.0f, 2.7f, 0x40);
+            break;
+        case 890:
+            sd->EnableDepth(1, 7, 600.0f, 2.7f, 0x40);
+            break;
+        case 935:
+            sd->EnableDepth(2, 8, 1000.0f, 1.0f, 0x40);
+            break;
+        case 955:
+            sd->FadeAlpha(0, 30);
+            break;
+        case 1120:
+            sd->EnableDepth(2, 7, 25000.0f, 1.0f, 0x50);
+            break;
+        case 1240:
+            sd->EnableDepth(2, 8, 1800.0f, 1.0f, 0x50);
+            break;
+        default:
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 1:
+                rn->Enable();
+                break;
+            case 2:
+                rn->flag = 0;
+                break;
+            case 5:
+#pragma stale_hascall(0, 1)
+                bs->Enable(1.015f, 0.0f, 0x50808080);
+                break;
+            case 6:
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                break;
+            case 899:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        // ectrl->Ctrl() written out
+        ectrl->bs->Ctrl();
+        ectrl->fd->Ctrl();
+        ectrl->rn->Ctrl();
+        ectrl->br->Ctrl();
+        ectrl->sd->Ctrl();
+        if (ectrl->bsn) {
+            ectrl->bsn->Ctrl();
+        }
+
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2020(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccScFade_sc* fd;
+    ccBufferSampling_sc* bs;
+    ccBufferReverce_sc* br;
+    ccStrMsgEasy* msg;
+    int flashFlag;
+    int flashCnt;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    fd = ectrl->fd;
+    bs = ectrl->bs;
+    br = ectrl->br;
+    msg = new ccStrMsgEasy(saveData->parodyFlag == 0 ? &strMsg2020[20] : &strMsg2020p[20]);
+    flashFlag = 0;
+    flashCnt = 1;
+    while (!tscb->param[1]) {
+        if (flashFlag && flashCnt) {
+            flashCnt--;
+            if (!flashCnt) {
+                flashCnt = rand() % 6 + 2;
+                fd->Entry(40, 0x40FFFFFF, 0);
+            }
+        }
+
+        switch (FrameNow(ccs)) {
+        case 5200:
+            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 700:
+            case 710:
+            case 720:
+            case 730:
+            case 740:
+            case 750:
+            case 760:
+            case 770:
+            case 780:
+            case 790:
+            case 800:
+                fd->Entry(30, 0xFFFFFF, 0x40FFFFFF);
+                msg->SetMes(10);
+                flashFlag = 1;
+                flashCnt = 25;
+                break;
+            case 709:
+            case 719:
+            case 729:
+            case 739:
+            case 749:
+            case 759:
+            case 769:
+            case 779:
+            case 789:
+            case 799:
+            case 809:
+                msg->Next();
+                flashFlag = 0;
+                break;
+            case 1:
+            case 11:
+            case 21:
+                rn->Enable();
+                break;
+            case 2:
+            case 12:
+            case 22:
+                rn->flag = 0;
+                break;
+            case 3:
+            case 13:
+                br->flag = 1;
+                break;
+            case 4:
+            case 14:
+                br->flag = 0;
+                break;
+            case 5:
+                bs->Enable(1.015f, 0.0f, 0x50808080);
+                break;
+            case 15:
+                bs->Enable(1.015f, 0.0f, 0x50808080);
+                break;
+            case 6:
+            case 16:
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                break;
+            }
+        }
+
+        // ectrl->Ctrl() written out
+        ectrl->bs->Ctrl();
+        ectrl->fd->Ctrl();
+        ectrl->rn->Ctrl();
+        ectrl->br->Ctrl();
+        ectrl->sd->Ctrl();
+        if (ectrl->bsn) {
+            ectrl->bsn->Ctrl();
+        }
+
+        msg->Disp();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete msg;
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2021(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    ectrl = new ccStrEffectCtrl(ccs);
+    scFadeDef->Init();
+    scFadeDef->EntryFade(10, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2030(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccScFade_sc* fd;
+    ccBufferSampling_sc* bs;
+    ccBufferReverce_sc* br;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    fd = ectrl->fd;
+    bs = ectrl->bs;
+    br = ectrl->br;
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 1:
+                rn->Enable();
+                break;
+            case 2:
+                rn->flag = 0;
+                break;
+            case 3:
+                br->flag = 1;
+                break;
+            case 4:
+                br->flag = 0;
+                break;
+            case 5:
+            case 15:
+#pragma stale_hascall(0, 1)
+                bs->Enable(1.0f, 0.0f, 0x40808080);
+                break;
+            case 6:
+            case 16:
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                break;
+            case 910:
+            case 920:
+                fd->Entry(12, 0x80FFFFFF, 0xFFFFFF);
+                break;
+            case 999:
+                fd->Entry(4, 0xFFFFFF, 0x80FFFFFF);
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2031(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccScFade_sc* fd;
+    ccBufferSampling_sc* bs;
+    ccBufferReverce_sc* br;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+    int i;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    fd = ectrl->fd;
+    bs = ectrl->bs;
+    br = ectrl->br;
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 1438:
+            bs->Enable(1.015f, 0.0f, 0x70808080);
+            bs->execTime = 4;
+            bs->FadeIn(15, 0x58);
+            break;
+        case 1521:
+            bs->Enable(1.0f, 0.0f, 0x50808080);
+            break;
+        case 1627:
+        case 1753:
+            bs->Enable(1.02f, 0.0f, 0x50808080);
+            bs->execTime = 5;
+            bs->FadeIn(15);
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 3:
+            case 13:
+            case 23:
+                br->flag = 1;
+                bs->Enable(1.01f, 0.0f, 0x60808080);
+                break;
+            case 4:
+            case 14:
+            case 24:
+                br->flag = 0;
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                break;
+            case 5:
+                bs->Enable(1.0f, 0.0f, 0x30808080);
+                break;
+            case 6:
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                break;
+            case 999:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0xFFFFFF, 0x80FFFFFF);
+                break;
+            }
+        }
+
+        ectrl->CtrlPre();
+        ectrl->br->Ctrl();
+        ectrl->CtrlPost();
+
+        tscb->Breath(1);
+    }
+
+    eventExTscb2 = tscb;
+    while (tscb->param[1] != 2) {
+        ectrl->bs->Ctrl();
+        ectrl->fd->Ctrl();
+        ectrl->rn->Ctrl();
+        ectrl->br->Ctrl();
+        ectrl->sd->Ctrl();
+        if (ectrl->bsn) {
+            ectrl->bsn->Ctrl();
+        }
+        tscb->Breath(1);
+    }
+
+    for (i = 0; i < 3; i++) {
+        ectrl->bs->Ctrl();
+        ectrl->fd->Ctrl();
+        ectrl->rn->Ctrl();
+        ectrl->br->Ctrl();
+        ectrl->sd->Ctrl();
+        if (ectrl->bsn) {
+            ectrl->bsn->Ctrl();
+        }
+        tscb->Breath(1);
+    }
+
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2032(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccBufferSampling_sc* bs;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    bs = ectrl->bs;
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 259:
+        case 635:
+        case 666:
+            bs->Enable(1.015f, 0.0f, 0x68808080);
+            bs->execTime = 5;
+            bs->FadeIn(15);
+            break;
+        case 361:
+            bs->Enable(1.0f, 0.0f, 0x30808080);
+            break;
+        case 716:
+            bs->Enable(1.0f, 0.0f, 0x40808080);
+            break;
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2060(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccBufferSampling_sc* bs;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    bs = ectrl->bs;
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 190:
+#pragma stale_hascall(0, 1)
+            bs->Enable(0.99f, 0.0f, 0x30808080);
+            break;
+        case 255:
+#pragma stale_hascall(0, 1)
+            bs->Enable(1.0f, 0.0f, 0x40808080);
+            break;
+        case 359:
+            bs->flag = 0;
+            bs->execTime = 0;
+            bs->fadeTime = 0;
+            break;
+        case 395:
+#pragma stale_hascall(0, 1)
+            bs->Enable(1.0f, 0.0f, 0x32808080);
+            break;
+        case 716:
+#pragma stale_hascall(0, 1)
+            bs->Enable(1.0f, 0.0f, 0x40808080);
+            break;
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2061(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccScFade_sc* fd;
+    ccBufferSampling_sc* bs;
+    ccBufferReverce_sc* br;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    fd = ectrl->fd;
+    bs = ectrl->bs;
+    br = ectrl->br;
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 1:
+                rn->Enable();
+                break;
+            case 2:
+                rn->flag = 0;
+                break;
+            case 3:
+                br->flag = 1;
+                bs->Enable(1.0f, 0.0f, 0x32808080);
+                break;
+            case 4:
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                br->flag = 0;
+                break;
+            case 999:
+                fd->Entry(20, 0xFFFFFF, 0x80FFFFFF);
+                break;
+            case 900:
+                fd->Entry(30, 0x80FFFFFF, 0xFFFFFF);
+                break;
+            case 899:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        ectrl->CtrlPre();
+        ectrl->br->Ctrl();
+        ectrl->CtrlPost();
+
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2062(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccScFade_sc* fd;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    fd = ectrl->fd;
+    scFadeDef->Init();
+    fd->Entry(20, 0x80FFFFFF, 0xFFFFFF);
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 638:
+            scFadeDef->Init();
+            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            break;
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2063(ccTscb* tscb)
+{
+#pragma stale_hascall(0, 0, 0, 0, 0, 1, 1, 1)
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccScFade_sc* fd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    fd = ectrl->fd;
+    scFadeDef->Init();
+    scFadeDef->EntryFade(20, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 899:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                scFadeDef->Init();
+                scFadeDef->EntryFade(tim ? tim : 1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+                break;
+            case 999:
+                fd->Entry(20, 0xFFFFFF, 0x80FFFFFF);
+                break;
+            case 900:
+            case 910:
+            case 920:
+            case 930:
+            case 940:
+                fd->Entry(30, 0x80FFFFFF, 0xFFFFFF);
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2064(ccTscb* tscb)
+{
+#pragma stale_hascall(0, 0, 0, 0, 0, 1, 1, 1)
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    scFadeDef->Init();
+    scFadeDef->EntryFade(10, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 990:
+            scFadeDef->Init();
+            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2065(ccTscb* tscb)
+{
+#pragma stale_hascall(0, 0, 0, 0, 0, 1, 1, 1)
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccBufferSampling_sc* bs;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    bs = ectrl->bs;
+    scFadeDef->Init();
+    scFadeDef->EntryFade(10, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 2600:
+            scFadeDef->Init();
+            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 5:
+            case 15:
+            case 25:
+                bs->Enable(1.015f, 0.0f, 0x50808080);
+                break;
+            case 6:
+            case 16:
+            case 26:
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str2070(ccTscb* tscb)
+{
+#pragma stale_hascall(0, 0, 0, 0, 0, 1, 1, 1)
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccScFade_sc* fd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ectrl = new ccStrEffectCtrl(ccs);
+    fd = ectrl->fd;
+    scFadeDef->Init();
+    scFadeDef->EntryFade(60, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 909:
+                fd->Entry(20, 0xFFFFFF, 0x80FFFFFF);
+                break;
+            case 900:
+                fd->Entry(30, 0x80FFFFFF, 0xFFFFFF);
+                break;
+            case 809:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str9705(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccView* view;
+    ccStrEffectCtrl* ectrl;
+    ccBufferSampling_sc* bs;
+
+    SetEffLayerView(ccs);
+    view = ccs->defaultLayer->view;
+#pragma stale_hascall(1, 0, 0, 1, 1)
+    view->SetFrame(0.0f, 30.0f, 512.0f, 324.0f, 256.0f, 162.0f, 1.0f, 324.0f / 384.0f);
+#pragma stale_hascall(1, 0, 0, 1)
+    ccs->drawEnv->SetFog(1500.0f, 12000.0f, 0.0f, 70.0f, 0x1E1E1E);
+    ectrl = new ccStrEffectCtrl(ccs);
+    bs = ectrl->bs;
+    bs->Enable(1.0f, 0.0f, 0x38808080);
+    ectrl->bsn = new BossSkillName(&bossSkillNameTbl[6]);
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 453:
+#pragma stale_hascall(1)
+            bs->Enable(1.001f, 0.0f, 0x58808080);
+            bs->FadeIn(40);
+            bs->flag = 2;
+            break;
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+#pragma stale_hascall(0, 0, 0, 1, 0, 1)
+    view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
 static void Func_str9902(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
@@ -5493,7 +6577,7 @@ static void Func_str9902(ccTscb* tscb)
 
     SetEffLayerView(ccs);
     view = ccs->defaultLayer->view;
-#pragma stale_hascall(1, 0, 0, 0, 0, 0, 1)
+#pragma stale_hascall(1, 0, 0, 1, 1)
     view->SetFrame(0.0f, 30.0f, 512.0f, 324.0f, 256.0f, 162.0f, 1.0f, 324.0f / 384.0f);
     ectrl = new ccStrEffectCtrl(ccs);
     bs = ectrl->bs;
@@ -5526,7 +6610,7 @@ static void Func_str9902(ccTscb* tscb)
     }
 
     tscb->Breath(1);
-#pragma stale_hascall(0, 0, 0, 1)
+#pragma stale_hascall(0, 0, 0, 1, 0, 1)
     view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
     delete ectrl;
     ccDeleteThread(tscb);
@@ -5732,6 +6816,7 @@ static void Func_str3111(ccTscb* tscb)
 static const sceVu0FVECTOR hitRot3200[2] = { { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f } };
 static void Func_str3200(ccTscb* tscb)
 {
+#pragma stale_hascall(0, 0, 1, 1)
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
     ccScFade_sc* fd;
@@ -5794,6 +6879,7 @@ static void Func_str3200(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 5:
+#pragma stale_hascall(1)
                 bs->Enable(1.0f, 0.0f, 0x44808080);
                 break;
             case 15:
@@ -5843,7 +6929,245 @@ static void Func_str3200(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-static const demoFuncTbl StreamDemoFuncTbl[82] = {
+static void Func_str3340(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccScFade_sc* fd;
+    ccBufferShade_sc* sd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ccs->drawEnv->SetFog(300.0f, 3000.0f, 0.0f, 80.0f, 0x1E1414);
+    ectrl = new ccStrEffectCtrl(ccs);
+    fd = ectrl->fd;
+    sd = ectrl->sd;
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 261:
+            sd->EnableDepth(2, 8, 590.0f, 1.0f, 0x30);
+            break;
+        case 331:
+            sd->EnableDepth(2, 8, 420.0f, 1.0f, 0x40);
+            break;
+        case 516:
+            sd->EnableDepth(1, 8, 1500.0f, 1.0f, 0x50);
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 899:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str3420(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccScFade_sc* fd;
+    ccBufferShade_sc* sd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ccs->drawEnv->SetFog(0.0f, 3000.0f, 0.0f, 75.0f, 0x281423);
+    ectrl = new ccStrEffectCtrl(ccs);
+    fd = ectrl->fd;
+    sd = ectrl->sd;
+    sd->EnableDepth(2, 8, 500.0f, 1.6f, 0x60);
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 24:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str3430(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccScFade_sc* fd;
+    ccBufferShade_sc* sd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+    unsigned int tim;
+
+    SetEffLayerView(ccs);
+    ccs->drawEnv->SetFog(0.0f, 3000.0f, 0.0f, 75.0f, 0x281423);
+    ectrl = new ccStrEffectCtrl(ccs);
+    fd = ectrl->fd;
+    sd = ectrl->sd;
+    sd->EnableDepth(2, 8, 600.0f, 1.0f, 0x50);
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 24:
+                tim = FrameEnd(ccs) - FrameNow(ccs);
+                fd->Entry(tim, 0, 0x80000000);
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str3440(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccBufferSampling_sc* bs;
+    ccBufferReverce_sc* br;
+    ccBufferShade_sc* sd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    SetEffLayerView(ccs);
+#pragma stale_hascall(0, 1, 1)
+    ccs->drawEnv->SetFog(0.0f, 3000.0f, 0.0f, 75.0f, 0x281423);
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    bs = ectrl->bs;
+    br = ectrl->br;
+    sd = ectrl->sd;
+    sd->EnableDepth(2, 8, 900.0f, 2.0f, 0x40);
+    while (!tscb->param[1]) {
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 15:
+                bs->Enable(1.01f, 0.0f, 0x40808080);
+                break;
+            case 16:
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                break;
+            case 11:
+                rn->Enable();
+                break;
+            case 12:
+                rn->flag = 0;
+                break;
+            case 13:
+                br->flag = 1;
+                break;
+            case 14:
+                br->flag = 0;
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static void Func_str3450(ccTscb* tscb)
+{
+    ccStream* ccs = (ccStream*)GetParam(tscb, 0);
+    ccStrEffectCtrl* ectrl;
+    ccRasterNoizeSDM_sc* rn;
+    ccBufferSampling_sc* bs;
+    ccBufferShade_sc* sd;
+    ccAnmNote* eventExNote;
+    unsigned int eventExNoteParam;
+
+    SetEffLayerView(ccs);
+#pragma stale_hascall(0, 1, 1)
+    ccs->drawEnv->SetFog(0.0f, 3000.0f, 0.0f, 75.0f, 0x281423);
+    ectrl = new ccStrEffectCtrl(ccs);
+    rn = ectrl->rn;
+    bs = ectrl->bs;
+    sd = ectrl->sd;
+    while (!tscb->param[1]) {
+        switch (FrameNow(ccs)) {
+        case 400:
+            sd->EnableDepth(2, 8, 800.0f, 1.0f, 0x58);
+            break;
+        case 537:
+            sd->EnableDepth(2, 8, 300.0f, 1.2f, 0x58);
+            break;
+        case 805:
+            sd->flag = 0;
+            break;
+        case 945:
+            sd->EnableDepth(2, 8, 820.0f, 1.6f, 0x40);
+            break;
+        }
+
+        while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
+            switch (eventExNoteParam) {
+            case 501:
+                EmitSceneTransfer(eventExNote, 1, strEffLayer);
+                break;
+            case 502:
+                EmitSceneTransfer(eventExNote, 10, strEffLayer);
+                break;
+            case 15:
+                bs->Enable(0.985f, 0.0f, 0x4C808080);
+                break;
+            case 16:
+                bs->flag = 0;
+                bs->execTime = 0;
+                bs->fadeTime = 0;
+                break;
+            case 13:
+                rn->Enable();
+                break;
+            case 14:
+                rn->flag = 0;
+                break;
+            }
+        }
+
+        ectrl->Ctrl();
+        tscb->Breath(1);
+    }
+
+    tscb->Breath(1);
+    delete ectrl;
+    ccDeleteThread(tscb);
+}
+
+static const demoFuncTbl StreamDemoFuncTbl[121] = {
     { "str7100", Func_str7100 },
     { "str8000", Func_str8000 },
     { "str8800", Func_str8800 },
@@ -5925,6 +7249,45 @@ static const demoFuncTbl StreamDemoFuncTbl[82] = {
     { "str3110", Func_str3110 },
     { "str3111", Func_str3111 },
     { "str3200", Func_str3200 },
+    { "str1795", Func_str1195 },
+    { "str1800", Func_str1800 },
+    { "str1930", Func_str1930 },
+    { "str1931", Func_str1931 },
+    { "str1940", Func_str1940 },
+    { "str1980", Func_str1980 },
+    { "str2020", Func_str2020 },
+    { "str2021", Func_str2021 },
+    { "str2030", Func_str2030 },
+    { "str2031", Func_str2031 },
+    { "str2032", Func_str2032 },
+    { "str2060", Func_str2060 },
+    { "str2061", Func_str2061 },
+    { "str2062", Func_str2062 },
+    { "str2063", Func_str2063 },
+    { "str2064", Func_str2064 },
+    { "str2065", Func_str2065 },
+    { "str2070", Func_str2070 },
+    { "str9601", Func_str9001 },
+    { "str9701", Func_str9001 },
+    { "str9801", Func_str9001 },
+    { "str9602", Func_str8000 },
+    { "str9702", Func_str8000 },
+    { "str9603", Func_str9003 },
+    { "str9703", Func_str9003 },
+    { "str9604", Func_str9000 },
+    { "str9706", Func_str9000 },
+    { "str9824", Func_str9000 },
+    { "str9504", Func_str9504 },
+    { "str9705", Func_str9705 },
+    { "str9922", Func_str9902 },
+    { "str9932", Func_str9902 },
+    { "str9923", Func_str9913 },
+    { "str9923", Func_str9913 },
+    { "str3340", Func_str3340 },
+    { "str3420", Func_str3420 },
+    { "str3430", Func_str3430 },
+    { "str3440", Func_str3440 },
+    { "str3450", Func_str3450 },
     { "", 0 },
 };
 

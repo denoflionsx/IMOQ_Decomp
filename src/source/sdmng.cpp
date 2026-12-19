@@ -29,72 +29,169 @@ short f_limitTbl[20] = {
 };
 
 // NUL-separated lines
-static char* saveSysMsgNOCARD1 = "memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
-static char* saveSysMsgNOCARD2 = "memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
-static char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
-static char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
-static char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
-                                  "706KB is needed.\0\0\0";
-static char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
-static char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
-static char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
-static char* saveSysMsgLOADSEL = "Select data to load.\0\0\0\0";
-static char* saveSysMsgLOAD = "Load this data?\0\0\0\0";
-static char* saveSysMsgLOADING1 = "Loading....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgLOADING2 = "Loading....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
-static char* saveSysMsgLOADEND = "Data loaded.\0\0\0\0";
-static char* saveSysMsgLOADERR = "Load failed.\0\0\0\0";
-static char* saveSysMsgSAVESEL = "Select a place to save.\0\0\0\0";
-static char* saveSysMsgSAVE1 = "Saving....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgSAVE2 = "Saving....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
-static char* saveSysMsgSAVEEND = "Data saved.\0\0\0\0";
-static char* saveSysMsgSAVEERR = "Save failed.\0\0\0\0";
-static char* saveSysMsgNEWWRITE = "Create new data?\0\0\0\0";
-static char* saveSysMsgOVERWRITE = "Data already exists.\0Overwrite data?\0\0\0";
-static char* saveSysMsgFORMAT1 = "Formatting....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgFORMAT2 = "Formatting....\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
-static char* saveSysMsgFORMATEND = "Formatted memory card (8MB)\0(for PlayStation%E2).\0\0\0";
-static char* saveSysMsgFORMATERR = "Format failed.\0\0\0\0";
-static char* saveSysMsgMKDIR1 = "Creating save data.\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 1.\0";
-static char* saveSysMsgMKDIR2 = "Creating save data.\0Do not remove memory card\0(8MB) (for PlayStation%E2)\0in MEMORY CARD slot 2.\0";
-static char* saveSysMsgMKDIREND = "Save data created.\0\0\0\0";
-static char* saveSysMsgMKDIRERR = "Data creation failed.\0\0\0\0";
+static char* saveSysMsgNOCARD =
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\0"
+    "\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xAA\0"
+    "\x8D\xB7\x82\xB3\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\0\0";
+static char* saveSysMsgTYPE =
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\0"
+    "\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xC5\x82\xCD\0"
+    "\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\0\0";
+static char* saveSysMsgMEMFULL =
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\0"
+    "\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xCC\0"
+    "\x8B\xF3\x82\xAB\x97\x65\x97\xCA\x82\xAA\x95\x73\x91\xAB\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\0\0";
+static char* saveSysMsgMEMFULL2 =
+    "\x82\xB1\x82\xCC\x83\x51\x81\x5B\x83\x80\x82\xCC\x83\x66\x81\x5B\x83\x5E\x82\xF0\x83\x5A\x81\x5B\x83\x75\x82\xB7\x82\xE9\x82\xC9\x82\xCD\0"
+    "\x82\x55\x82\x57\x82\x52\x82\x6A\x82\x61\x88\xC8\x8F\xE3\x82\xCC\x8B\xF3\x82\xAB\x97\x65\x97\xCA\x82\xAA\0"
+    "\x95\x4B\x97\x76\x82\xC5\x82\xB7\x81\x42\0\0";
+static char* saveSysMsgNOFORMAT =
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\0"
+    "\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xAA\0"
+    "\x83\x74\x83\x48\x81\x5B\x83\x7D\x83\x62\x83\x67\x82\xB3\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\0\0";
+static char* saveSysMsgNOFORMAT2 =
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\0"
+    "\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xF0\0"
+    "\x83\x74\x83\x48\x81\x5B\x83\x7D\x83\x62\x83\x67\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0";
+static char* saveSysMsgSLOTSEL =
+    "\x82\x6C\x82\x64\x82\x6C\x82\x6E\x82\x71\x82\x78\x81\x40\x82\x62\x82\x60\x82\x71\x82\x63\x8D\xB7\x8D\x9E\x8C\xFB\x82\xF0\0"
+    "\x91\x49\x82\xF1\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\0\0\0";
+static char* saveSysMsgLOADSEL = "\x83\x8D\x81\x5B\x83\x68\x82\xB7\x82\xE9\x83\x66\x81\x5B\x83\x5E\x82\xF0\x91\x49\x82\xF1\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\0\0\0\0";
+static char* saveSysMsgLOAD = "\x82\xB1\x82\xCC\x83\x66\x81\x5B\x83\x5E\x82\xF0\x83\x8D\x81\x5B\x83\x68\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0\0\0";
+static char* saveSysMsgLOADING =
+    "\x83\x8D\x81\x5B\x83\x68\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\0"
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\0"
+    "\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xF0\0"
+    "\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\0";
+static char* saveSysMsgLOADEND = "\x83\x66\x81\x5B\x83\x5E\x82\xCC\x83\x8D\x81\x5B\x83\x68\x82\xAA\x8F\x49\x97\xB9\x82\xB5\x82\xDC\x82\xB5\x82\xBD\0\0\0\0";
+static char* saveSysMsgLOADERR = "\x83\x66\x81\x5B\x83\x5E\x82\xCC\x83\x8D\x81\x5B\x83\x68\x82\xC9\x8E\xB8\x94\x73\x82\xB5\x82\xDC\x82\xB5\x82\xBD\0\0\0\0";
+static char* saveSysMsgSAVESEL = "\x83\x5A\x81\x5B\x83\x75\x82\xB7\x82\xE9\x8F\xEA\x8F\x8A\x82\xF0\x91\x49\x82\xF1\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\0\0\0\0";
+static char* saveSysMsgSAVE =
+    "\x83\x5A\x81\x5B\x83\x75\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\0"
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\0"
+    "\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xF0\0"
+    "\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\0";
+static char* saveSysMsgSAVEEND = "\x83\x66\x81\x5B\x83\x5E\x82\xCC\x83\x5A\x81\x5B\x83\x75\x82\xAA\x8F\x49\x97\xB9\x82\xB5\x82\xDC\x82\xB5\x82\xBD\0\0\0\0";
+static char* saveSysMsgSAVEERR = "\x83\x66\x81\x5B\x83\x5E\x82\xCC\x83\x5A\x81\x5B\x83\x75\x82\xC9\x8E\xB8\x94\x73\x82\xB5\x82\xDC\x82\xB5\x82\xBD\0\0\0\0";
+static char* saveSysMsgNEWWRITE = "\x90\x56\x82\xB5\x82\xA2\x83\x66\x81\x5B\x83\x5E\x82\xF0\x8D\xEC\x90\xAC\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0\0\0";
+static char* saveSysMsgOVERWRITE =
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB7\x82\xE9\x82\xC6\x91\x4F\x82\xCC\x83\x66\x81\x5B\x83\x5E\x82\xCD\x8F\xC1\x82\xA6\x82\xC4\0"
+    "\x82\xB5\x82\xDC\x82\xA2\x82\xDC\x82\xB7\0"
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0";
+static char* saveSysMsgFORMAT =
+    "\x83\x74\x83\x48\x81\x5B\x83\x7D\x83\x62\x83\x67\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\0"
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\0"
+    "\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xF0\0"
+    "\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\0";
+static char* saveSysMsgFORMATEND =
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\0"
+    "\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xCC\0"
+    "\x83\x74\x83\x48\x81\x5B\x83\x7D\x83\x62\x83\x67\x82\xAA\x8F\x49\x97\xB9\x82\xB5\x82\xDC\x82\xB5\x82\xBD\0\0";
+static char* saveSysMsgFORMATERR = "\x83\x74\x83\x48\x81\x5B\x83\x7D\x83\x62\x83\x67\x82\xC9\x8E\xB8\x94\x73\x82\xB5\x82\xDC\x82\xB5\x82\xBD\0\0\0\0";
+static char* saveSysMsgMKDIR =
+    "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xF0\x8D\xEC\x90\xAC\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\0"
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\0"
+    "\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xF0\0"
+    "\x94\xB2\x82\xA9\x82\xC8\x82\xA2\x82\xC5\x82\xAD\x82\xBE\x82\xB3\x82\xA2\0";
+static char* saveSysMsgMKDIREND = "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xCC\x8D\xEC\x90\xAC\x82\xAA\x8F\x49\x97\xB9\x82\xB5\x82\xDC\x82\xB5\x82\xBD\0\0\0\0";
+static char* saveSysMsgMKDIRERR = "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xCC\x8D\xEC\x90\xAC\x82\xC9\x8E\xB8\x94\x73\x82\xB5\x82\xDC\x82\xB5\x82\xBD\0\0\0\0";
 static char* saveSysMsgClrDataOVERWRITE_10 =
-    "Data about to be overwritten is\0#R.hack//INFECTION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
-static char* saveSysMsgClrDataOVERWRITE_11 = "Saving will result in loss of\0#R.hack//INFECTION Clear Data#W.\0Overwrite data?\0\0";
-static char* saveSysMsgClrDataOVERWRITE_20 = "Data about to be overwritten is\0#R.hack//MUTATION Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
-static char* saveSysMsgClrDataOVERWRITE_21 = "Saving will result in loss of\0#R.hack//MUTATION Clear Data#W.\0Overwrite data?\0\0";
-static char* saveSysMsgClrDataOVERWRITE_30 = "Data about to be overwritten is\0#R.hack//OUTBREAK Clear Data#W.\0This is required to transfer data\0to the next volume.\0";
-static char* saveSysMsgClrDataOVERWRITE_31 = "Saving will result in loss of\0#R.hack//OUTBREAK Clear Data#W.\0Overwrite data?\0\0";
-static char* saveSysMsgClrDataOVERWRITE_40 = "Data about to be overwritten is\0#R.hack//QUARANTINE Clear Data#W.\0\0\0";
-static char* saveSysMsgClrDataOVERWRITE_41 = "Saving will result in loss of\0#R.hack//QUARANTINE Clear Data#W.\0Overwrite data?\0\0";
-static char* saveSysMsgNODIR = "There is no saved data for this\0game. Create new save data?\0\0\0";
-static char* saveSysMsgNODIR_10 = "There is no saved data for\0.hack//INFECTION (each volume\0requires its own saved data).\0\0";
-static char* saveSysMsgNODIR_11 = "Create new save data for\0.hack//INFECTION?\0\0\0";
-static char* saveSysMsgNODIR_20 = "There is no saved data for\0.hack//MUTATION (each volume\0requires its own saved data).\0\0";
-static char* saveSysMsgNODIR_21 = "Create new save data for\0.hack//MUTATION?\0\0\0";
-static char* saveSysMsgNODIR_30 = "There is no saved data for\0.hack//OUTBREAK. (each volume\0requires its own saved data).\0\0";
-static char* saveSysMsgNODIR_31 = "Create new save data for\0.hack//OUTBREAK?\0\0\0";
-static char* saveSysMsgNODIR_40 = "There is no saved data for\0.hack//QUARANTINE (each volume\0requires its own saved data).\0\0";
-static char* saveSysMsgNODIR_41 = "Create new save data for\0.hack//QUARANTINE?\0\0\0";
-static char* saveSysMsgNODIR_10_LD = "There is no .hack//INFECTION\0saved data.\0\0\0";
-static char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved data.\0\0\0";
-static char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
-static char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
-static char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
-static char* saveSysMsgNOCARD_Boot = "memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 706KB is needed to\0save this game.\0Start the game anyway?\0";
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB5\x82\xE6\x82\xA4\x82\xC6\x82\xB5\x82\xC4\x82\xA2\x82\xE9\x83\x66\x81\x5B\x83\x5E\x82\xCD\0"
+    "#R\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x50\x83\x4E\x83\x8A\x83\x41\x83\x66\x81\x5B\x83\x5E#W\x82\xC5\x82\xB7\0"
+    "\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x51\x82\xD6\x88\xF8\x8C\x70\x82\xAE\x82\xCC\x82\xC9\x95\x4B\x97\x76\x82\xC5\x82\xB7\0\0";
+static char* saveSysMsgClrDataOVERWRITE_11 =
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB7\x82\xE9\x82\xC6#R\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x50\x83\x4E\x83\x8A\x83\x41\x83\x66\x81\x5B\x83\x5E#W\0"
+    "\x82\xAA#R\x8E\xB8\x82\xED\x82\xEA\x82\xC4\x82\xB5\x82\xDC\x82\xA2\x82\xDC\x82\xB7#W\0"
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0";
+static char* saveSysMsgClrDataOVERWRITE_20 =
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB5\x82\xE6\x82\xA4\x82\xC6\x82\xB5\x82\xC4\x82\xA2\x82\xE9\x83\x66\x81\x5B\x83\x5E\x82\xCD\0"
+    "#R\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x51\x83\x4E\x83\x8A\x83\x41\x83\x66\x81\x5B\x83\x5E#W\x82\xC5\x82\xB7\0"
+    "\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x52\x82\xD6\x88\xF8\x8C\x70\x82\xAE\x82\xCC\x82\xC9\x95\x4B\x97\x76\x82\xC5\x82\xB7\0\0";
+static char* saveSysMsgClrDataOVERWRITE_21 =
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB7\x82\xE9\x82\xC6#R\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x51\x83\x4E\x83\x8A\x83\x41\x83\x66\x81\x5B\x83\x5E#W\0"
+    "\x82\xAA#R\x8E\xB8\x82\xED\x82\xEA\x82\xC4\x82\xB5\x82\xDC\x82\xA2\x82\xDC\x82\xB7#W\0"
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0";
+static char* saveSysMsgClrDataOVERWRITE_30 =
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB5\x82\xE6\x82\xA4\x82\xC6\x82\xB5\x82\xC4\x82\xA2\x82\xE9\x83\x66\x81\x5B\x83\x5E\x82\xCD\0"
+    "#R\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x52\x83\x4E\x83\x8A\x83\x41\x83\x66\x81\x5B\x83\x5E#W\x82\xC5\x82\xB7\0"
+    "\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x53\x82\xD6\x88\xF8\x8C\x70\x82\xAE\x82\xCC\x82\xC9\x95\x4B\x97\x76\x82\xC5\x82\xB7\0\0";
+static char* saveSysMsgClrDataOVERWRITE_31 =
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB7\x82\xE9\x82\xC6#R\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x52\x83\x4E\x83\x8A\x83\x41\x83\x66\x81\x5B\x83\x5E#W\0"
+    "\x82\xAA#R\x8E\xB8\x82\xED\x82\xEA\x82\xC4\x82\xB5\x82\xDC\x82\xA2\x82\xDC\x82\xB7#W\0"
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0";
+static char* saveSysMsgClrDataOVERWRITE_40 =
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB5\x82\xE6\x82\xA4\x82\xC6\x82\xB5\x82\xC4\x82\xA2\x82\xE9\x83\x66\x81\x5B\x83\x5E\x82\xCD\0"
+    "#R\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x53\x83\x4E\x83\x8A\x83\x41\x83\x66\x81\x5B\x83\x5E#W\x82\xC5\x82\xB7\0\0\0";
+static char* saveSysMsgClrDataOVERWRITE_41 =
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB7\x82\xE9\x82\xC6#R\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x53\x83\x4E\x83\x8A\x83\x41\x83\x66\x81\x5B\x83\x5E#W\0"
+    "\x82\xAA#R\x8E\xB8\x82\xED\x82\xEA\x82\xC4\x82\xB5\x82\xDC\x82\xA2\x82\xDC\x82\xB7#W\0"
+    "\x8F\xE3\x8F\x91\x82\xAB\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0";
+static char* saveSysMsgNODIR =
+    "\x82\xB1\x82\xCC\x83\x51\x81\x5B\x83\x80\x82\xCC\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xAA\0"
+    "\x8D\xEC\x82\xE7\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\0"
+    "\x8D\xEC\x90\xAC\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0";
+static char* saveSysMsgNODIR_10 =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x50\x82\xCC\0"
+    "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xAA\x8D\xEC\x82\xE7\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81\x42\0"
+    "\x81\x69\x8A\x65\x82\x75\x82\x8F\x82\x8C\x96\x88\x82\xC9\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xAA\x95\x4B\x97\x76\x81\x6A\0\0";
+static char* saveSysMsgNODIR_11 =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x50\x82\xCC\0"
+    "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xF0\x8D\xEC\x82\xE8\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0\0";
+static char* saveSysMsgNODIR_20 =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x51\x82\xCC\0"
+    "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xAA\x8D\xEC\x82\xE7\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81\x42\0"
+    "\x81\x69\x8A\x65\x82\x75\x82\x8F\x82\x8C\x96\x88\x82\xC9\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xAA\x95\x4B\x97\x76\x81\x6A\0\0";
+static char* saveSysMsgNODIR_21 =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x51\x82\xCC\0"
+    "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xF0\x8D\xEC\x82\xE8\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0\0";
+static char* saveSysMsgNODIR_30 =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x52\x82\xCC\0"
+    "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xAA\x8D\xEC\x82\xE7\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81\x42\0"
+    "\x81\x69\x8A\x65\x82\x75\x82\x8F\x82\x8C\x96\x88\x82\xC9\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xAA\x95\x4B\x97\x76\x81\x6A\0\0";
+static char* saveSysMsgNODIR_31 =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x52\x82\xCC\0"
+    "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xF0\x8D\xEC\x82\xE8\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0\0";
+static char* saveSysMsgNODIR_40 =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x53\x82\xCC\0"
+    "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xAA\x8D\xEC\x82\xE7\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81\x42\0"
+    "\x81\x69\x8A\x65\x82\x75\x82\x8F\x82\x8C\x96\x88\x82\xC9\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xAA\x95\x4B\x97\x76\x81\x6A\0\0";
+static char* saveSysMsgNODIR_41 =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x53\x82\xCC\0"
+    "\x83\x5A\x81\x5B\x83\x75\x97\xCC\x88\xE6\x82\xF0\x8D\xEC\x82\xE8\x82\xDC\x82\xB7\x82\xA9\x81\x48\0\0\0";
+static char* saveSysMsgNODIR_10_LD =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x50\x82\xCC\0"
+    "\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81\x42\0\0\0";
+static char* saveSysMsgNODIR_20_LD =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x51\x82\xCC\0"
+    "\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81\x42\0\0\0";
+static char* saveSysMsgNODIR_30_LD =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x52\x82\xCC\0"
+    "\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81\x42\0\0\0";
+static char* saveSysMsgNODIR_40_LD =
+    "\x83\x68\x83\x62\x83\x67\x83\x6E\x83\x62\x83\x4E\x82\x75\x82\x8F\x82\x8C\x81\x44\x82\x53\x82\xCC\0"
+    "\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81\x42\0\0\0";
+static char* saveSysMsgDATA_BRK = "\x83\x66\x81\x5B\x83\x5E\x82\xAA\x89\xF3\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB7\0\0\0\0";
+static char* saveSysMsgNOCARD_Boot =
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xAA\0"
+    "\x8D\xB7\x82\xB3\x82\xEA\x82\xC4\x82\xA2\x82\xDC\x82\xB9\x82\xF1\x81\x42\0"
+    "\x82\xB1\x82\xCC\x83\x51\x81\x5B\x83\x80\x82\xCC\x83\x66\x81\x5B\x83\x5E\x82\xF0\x83\x5A\x81\x5B\x83\x75\x82\xB7\x82\xE9\x82\xC9\x82\xCD\x82\x55\x82\x57\x82\x52\x82\x6A\x82\x61\x88\xC8\x8F\xE3\x82\xCC\x8B\xF3\x82\xAB\x97\x65\x97\xCA\x82\xAA\0"
+    "\x95\x4B\x97\x76\x82\xC5\x82\xB7\x81\x42\0"
+    "\x82\xB1\x82\xCC\x82\xDC\x82\xDC\x82\xC5\x8A\x4A\x8E\x6E\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0";
 static char* saveSysMsgMEMFULL_Boot =
-    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 706KB\0is needed to save this game.\0Start the game anyway?\0";
+    "\x81\x68\x82\x6F\x82\x8C\x82\x81\x82\x99\x82\x72\x82\x94\x82\x81\x82\x94\x82\x89\x82\x8F\x82\x8E\x81\x40\x82\x51\x81\x68\x90\xEA\x97\x70\x83\x81\x83\x82\x83\x8A\x81\x5B\x83\x4A\x81\x5B\x83\x68\x81\x69\x82\x57\x82\x6C\x82\x61\x81\x6A\x82\xCC\0"
+    "\x8B\xF3\x82\xAB\x97\x65\x97\xCA\x82\xAA\x95\x73\x91\xAB\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81\x42\0"
+    "\x82\xB1\x82\xCC\x83\x51\x81\x5B\x83\x80\x82\xCC\x83\x66\x81\x5B\x83\x5E\x82\xF0\x83\x5A\x81\x5B\x83\x75\x82\xB7\x82\xE9\x82\xC9\x82\xCD\x82\x55\x82\x57\x82\x52\x82\x6A\x82\x61\x88\xC8\x8F\xE3\x82\xCC\x8B\xF3\x82\xAB\x97\x65\x97\xCA\x82\xAA\0"
+    "\x95\x4B\x97\x76\x82\xC5\x82\xB7\x81\x42\0"
+    "\x82\xB1\x82\xCC\x82\xDC\x82\xDC\x82\xC5\x8A\x4A\x8E\x6E\x82\xB5\x82\xDC\x82\xB7\x82\xA9\x81\x48\0";
 
 // Indexed by message number
-static char* saveSysMsg[64] = {
+static char* saveSysMsg[58] = {
     0,
     0,
     0,
     0,
     0,
-    saveSysMsgNOCARD1,
-    saveSysMsgNOCARD2,
+    saveSysMsgNOCARD,
     saveSysMsgTYPE,
     saveSysMsgMEMFULL,
     saveSysMsgMEMFULL2,
@@ -107,25 +204,20 @@ static char* saveSysMsg[64] = {
     saveSysMsgLOADSEL,
     saveSysMsgLOAD,
     saveSysMsgLOAD,
-    saveSysMsgLOADING1,
-    saveSysMsgLOADING2,
-    saveSysMsgLOADING1,
-    saveSysMsgLOADING2,
+    saveSysMsgLOADING,
+    saveSysMsgLOADING,
     saveSysMsgLOADEND,
     saveSysMsgLOADERR,
     saveSysMsgSAVESEL,
-    saveSysMsgSAVE1,
-    saveSysMsgSAVE2,
+    saveSysMsgSAVE,
     saveSysMsgSAVEEND,
     saveSysMsgSAVEERR,
     saveSysMsgNEWWRITE,
     saveSysMsgOVERWRITE,
-    saveSysMsgFORMAT1,
-    saveSysMsgFORMAT2,
+    saveSysMsgFORMAT,
     saveSysMsgFORMATEND,
     saveSysMsgFORMATERR,
-    saveSysMsgMKDIR1,
-    saveSysMsgMKDIR2,
+    saveSysMsgMKDIR,
     saveSysMsgMKDIREND,
     saveSysMsgMKDIRERR,
     saveSysMsgNOCARD_Boot,
@@ -441,12 +533,7 @@ void ccSaveSys::MainProccess()
     }
     chk = ccMc->CheckPort(port, 0);
     if (chk == 0) {
-        if (port == 0) {
-            result = 0x2005;
-        }
-        else {
-            result = 0x2006;
-        }
+        result = 0x2005;
         proccess = 1;
         return;
     }
@@ -467,11 +554,11 @@ void ccSaveSys::MainProccess()
         return;
     }
     if (!(result & 0x3000) && !(result & 0x8000)) {
-        if ((result & 0xFFF) != 0 && (result & 0xFFF) != 0x20 && (result & 0xFFF) != 0x21 && (result & 0xFFF) != 0x24 && (result & 0xFFF) != 0x25) {
+        if ((result & 0xFFF) != 0 && (result & 0xFFF) != 0x1C && (result & 0xFFF) != 0x1F) {
             if (chk >= 0) {
                 switch (chk) {
                 case 1:
-                    result = 0x2007;
+                    result = 0x2006;
                     proccess = 1;
                     return;
                 case 3:
@@ -481,32 +568,32 @@ void ccSaveSys::MainProccess()
                     if (operate == 1) {
                         switch (volumeNum) {
                         default:
-                            result = 0x103B;
+                            result = 0x1035;
                             break;
                         case 2:
-                            result = 0x103C;
+                            result = 0x1036;
                             break;
                         case 3:
-                            result = 0x103D;
+                            result = 0x1037;
                             break;
                         case 4:
-                            result = 0x103E;
+                            result = 0x1038;
                             break;
                         }
                         proccess = 1;
                         return;
                     }
-                    result = 0x2008;
+                    result = 0x2007;
                     proccess = 1;
                     return;
                 case 2:
 
                     if (operate == 1 || operate == 2) {
-                        result = 0x103A;
+                        result = 0x1034;
                         proccess = 1;
                     }
                     else {
-                        result = 0x100A;
+                        result = 0x1009;
                         proccess = 1;
                     }
                     return;
@@ -517,16 +604,16 @@ void ccSaveSys::MainProccess()
                     if (operate == 1) {
                         switch (volumeNum) {
                         default:
-                            result = 0x103B;
+                            result = 0x1035;
                             break;
                         case 2:
-                            result = 0x103C;
+                            result = 0x1036;
                             break;
                         case 3:
-                            result = 0x103D;
+                            result = 0x1037;
                             break;
                         case 4:
-                            result = 0x103E;
+                            result = 0x1038;
                             break;
                         }
                         proccess = 1;
@@ -535,16 +622,16 @@ void ccSaveSys::MainProccess()
 
                     switch (volumeNum) {
                     default:
-                        result = 0x1032;
+                        result = 0x102C;
                         break;
                     case 2:
-                        result = 0x1034;
+                        result = 0x102E;
                         break;
                     case 3:
-                        result = 0x1036;
+                        result = 0x1030;
                         break;
                     case 4:
-                        result = 0x1038;
+                        result = 0x1032;
                         break;
                     }
                     proccess = 1;
@@ -567,32 +654,32 @@ void ccSaveSys::MainProccess()
             if (operate == 1 || operate == 2) {
                 switch (volumeNum) {
                 default:
-                    result = 0x103B;
+                    result = 0x1035;
                     break;
                 case 2:
-                    result = 0x103C;
+                    result = 0x1036;
                     break;
                 case 3:
-                    result = 0x103D;
+                    result = 0x1037;
                     break;
                 case 4:
-                    result = 0x103E;
+                    result = 0x1038;
                     break;
                 }
             }
             else {
                 switch (volumeNum) {
                 default:
-                    result = 0x1032;
+                    result = 0x102C;
                     break;
                 case 2:
-                    result = 0x1034;
+                    result = 0x102E;
                     break;
                 case 3:
-                    result = 0x1036;
+                    result = 0x1030;
                     break;
                 case 4:
-                    result = 0x1038;
+                    result = 0x1032;
                     break;
                 }
             }
@@ -622,32 +709,32 @@ void ccSaveSys::MainProccess()
             if (operate == 1 || operate == 2) {
                 switch (vol) {
                 default:
-                    result = 0x103B;
+                    result = 0x1035;
                     break;
                 case 2:
-                    result = 0x103C;
+                    result = 0x1036;
                     break;
                 case 3:
-                    result = 0x103D;
+                    result = 0x1037;
                     break;
                 case 4:
-                    result = 0x103E;
+                    result = 0x1038;
                     break;
                 }
             }
             else {
                 switch (vol) {
                 default:
-                    result = 0x1032;
+                    result = 0x102C;
                     break;
                 case 2:
-                    result = 0x1034;
+                    result = 0x102E;
                     break;
                 case 3:
-                    result = 0x1036;
+                    result = 0x1030;
                     break;
                 case 4:
-                    result = 0x1038;
+                    result = 0x1032;
                     break;
                 }
             }
@@ -667,13 +754,13 @@ void ccSaveSys::MainProccess()
 
         proccess = 1;
 
-        result = 0x8011;
+        result = 0x8010;
         break;
     case 7:
 
         proccess = 1;
 
-        result = 0x8012;
+        result = 0x8011;
         break;
     case 8:
 
@@ -682,16 +769,11 @@ void ccSaveSys::MainProccess()
         if (game) {
             game->gameCntStop = 1;
         }
-        if (port == 0) {
-            result = 0x10013;
-        }
-        else {
-            result = 0x10014;
-        }
+        result = 0x10012;
 
         sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
         if ((ret = ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, volumeNum)) == 5) {
-            result = 0x2018;
+            result = 0x2015;
         }
         else {
             info = saveSys->GetInfo(fileNum);
@@ -700,10 +782,10 @@ void ccSaveSys::MainProccess()
             if (sum1 == sum0) {
                 *saveData = *sd;
                 *saveDataEx = *(ccSaveDataEx*)(sd + 1);
-                result = 0x2017;
+                result = 0x2014;
             }
             else {
-                result = 0x203F;
+                result = 0x2039;
             }
         }
 
@@ -719,12 +801,7 @@ void ccSaveSys::MainProccess()
         if (game) {
             game->gameCntStop = 1;
         }
-        if (port == 0) {
-            result = 0x10013;
-        }
-        else {
-            result = 0x10014;
-        }
+        result = 0x10012;
 
         sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
         vol = volumeNum - 1;
@@ -733,7 +810,7 @@ void ccSaveSys::MainProccess()
         }
 
         if ((ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData), vol)) == 5) {
-            result = 0x2018;
+            result = 0x2015;
         }
         else {
             info = saveSys->GetInfoPrev(fileNum);
@@ -741,10 +818,10 @@ void ccSaveSys::MainProccess()
             unsigned short sum1 = info->sum;
             if (sum1 == sum0) {
                 *saveData = *sd;
-                result = 0x2017;
+                result = 0x2014;
             }
             else {
-                result = 0x203F;
+                result = 0x2039;
             }
         }
 
@@ -760,27 +837,27 @@ void ccSaveSys::MainProccess()
         info = saveSys->GetInfo(fileNum);
         if (info->status) {
             if (info->clearFlag < volumeNum || info->clearFlag == saveData->clearFlag) {
-                result = 0x801F;
+                result = 0x801B;
             }
             else {
                 switch (volumeNum) {
                 case 1:
-                    result = 0x102A;
+                    result = 0x1024;
                     break;
                 case 2:
-                    result = 0x102C;
+                    result = 0x1026;
                     break;
                 case 3:
-                    result = 0x102E;
+                    result = 0x1028;
                     break;
                 case 4:
-                    result = 0x1030;
+                    result = 0x102A;
                     break;
                 }
             }
         }
         else {
-            result = 0x801E;
+            result = 0x801A;
         }
         break;
     case 12:
@@ -790,12 +867,7 @@ void ccSaveSys::MainProccess()
         if (game) {
             game->gameCntStop = 1;
         }
-        if (port == 0) {
-            result = 0x1001A;
-        }
-        else {
-            result = 0x1001B;
-        }
+        result = 0x10017;
 
         sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
         *sd = *saveData;
@@ -814,14 +886,14 @@ void ccSaveSys::MainProccess()
 
         info = saveSys->GetInfo(0);
         if (ccMc->SaveSys(port, 0, info, sizeof(infoTemp)) == 6) {
-            result = 0x201D;
+            result = 0x2019;
         }
         else {
             if (ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) == 6) {
-                result = 0x201D;
+                result = 0x2019;
             }
             else {
-                result = 0x101C;
+                result = 0x1018;
             }
         }
         ccFree(sd);
@@ -835,10 +907,10 @@ void ccSaveSys::MainProccess()
         proccess = 1;
 
         if (ccMc->Format(port, 0) == 8) {
-            result = 0x2023;
+            result = 0x201E;
         }
         else {
-            result = 0x1022;
+            result = 0x101D;
         }
         break;
     case 15: {
@@ -848,16 +920,16 @@ void ccSaveSys::MainProccess()
 
         mkdirres = ccMc->MakeDir(port, 0);
         if (mkdirres == 9 || mkdirres == 6) {
-            result = 0x2027;
+            result = 0x2021;
             break;
         }
         InitInfo();
         info = saveSys->GetInfo(0);
         if (ccMc->SaveSys(port, 0, info, sizeof(infoTemp)) == 5) {
-            result = 0x2027;
+            result = 0x2021;
         }
         else {
-            result = 0x1026;
+            result = 0x1020;
         }
         break;
     }
@@ -2950,6 +3022,8 @@ void ccSaveData::AddTradeCount(int charType, int id)
     }
 }
 
+extern "C" int fptosi(float value);
+
 void ccSaveData::AddLvErosion(int n, float f)
 {
     int erosionTbl[16] = { 7, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 20 };
@@ -2963,7 +3037,7 @@ void ccSaveData::AddLvErosion(int n, float f)
 
     n = erosionTbl[static_cast<int>(n + 5)];
     f *= n;
-    erosion += static_cast<short>(static_cast<int>(f));
+    erosion += fptosi(f);
     if (erosion > 100) {
         erosion = 100;
     }

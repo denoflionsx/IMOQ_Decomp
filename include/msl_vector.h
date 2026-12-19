@@ -45,6 +45,14 @@ public:
 namespace std {
 template <class T> class allocator { };
 
+template <class T> inline T* copy(const T* first, const T* last, T* result)
+{
+    for (; first < last; ++first, ++result) {
+        *result = *first;
+    }
+    return result;
+}
+
 template <class T, class Allocator> class __vector_pod {
 public:
     /* 0x0 */ Metrowerks::compressed_pair<Allocator, unsigned int> capacity_;
@@ -60,8 +68,8 @@ public:
 
     ~__vector_pod()
     {
-        if (data_) {
-            ::operator delete(data_);
+        if (begin()) {
+            ::operator delete(begin());
         }
     }
 
@@ -72,7 +80,7 @@ public:
 
     T* end()
     {
-        return begin() + size();
+        return begin() + size_;
     }
 
     unsigned int size() const
@@ -85,8 +93,14 @@ public:
         return data_[n];
     }
 
+    void clear()
+    {
+        size_ = 0;
+    }
+
     T& at(unsigned int n);
     void insert(T* position, unsigned int n, const T& x);
+    T* erase(T* position);
 }; /* size 0xc */
 
 template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned int n)
@@ -100,6 +114,17 @@ template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned i
     return *(data_ + n);
 }
 
+template <class T, class Allocator> T* __vector_pod<T, Allocator>::erase(T* position)
+{
+    T* last = end();
+
+    if (last - position - 1) {
+        copy(position + 1, last, position);
+    }
+    --size_;
+    return position;
+}
+
 template <class T>
 class __vector_imp : private __vector_pod<unsigned int, allocator<unsigned int> >, private Metrowerks::compile_assert<sizeof(T) == sizeof(unsigned int)> {
 public:
@@ -109,6 +134,8 @@ public:
     using __vector_pod<unsigned int, allocator<unsigned int> >::operator[];
     using __vector_pod<unsigned int, allocator<unsigned int> >::at;
     using __vector_pod<unsigned int, allocator<unsigned int> >::insert;
+    using __vector_pod<unsigned int, allocator<unsigned int> >::clear;
+    using __vector_pod<unsigned int, allocator<unsigned int> >::erase;
 
     ~__vector_imp()
     {
@@ -118,7 +145,15 @@ public:
 // Only four-byte POD and pointer elements
 template <class T> class vector : private __vector_imp<T> {
 public:
+    typedef T* iterator;
+
     using __vector_imp<T>::insert;
+    using __vector_imp<T>::clear;
+
+    T* erase(T* position)
+    {
+        return (T*)__vector_imp<T>::erase((unsigned int*)position);
+    }
 
     T* insert(T* position, const T& x)
     {
@@ -145,6 +180,11 @@ public:
     unsigned int size() const
     {
         return this->size_;
+    }
+
+    T& back()
+    {
+        return end()[-1];
     }
 
     T& operator[](unsigned int n)

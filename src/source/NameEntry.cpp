@@ -1666,7 +1666,7 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
     char cbuf[3];
     char name[20];
     strcpy(name, "\0");
-    char* List[22] = {
+    char* List[25] = {
         "\x83\x7E\x83\x41", // mia
         "\x83\x49\x83\x8B\x83\x4A", // orca
         "\x83\x7D\x81\x5B\x83\x8D\x81\x5B", // marlo
@@ -1689,6 +1689,9 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
         "\x83\x6F\x83\x93\x83\x5F\x83\x43\x81\x97\x93\xE0\x8E\x52\x93\x63", // bandai@uchiyamada
         "\x83\x8A\x83\x93\x83\x5F", // linda
         "\x83\x5E\x83\x8B\x83\x5E\x83\x8B\x83\x4B", // tartarga
+        "\x8E\x69",
+        "\x9D\xE3",
+        "\x91\x5E\x97\xC7",
     };
     NameBuf J_buf;
 
@@ -1712,7 +1715,7 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
     }
 
     if (NameAct == 2) {
-        for (n = 0; n < 22; n++) {
+        for (n = 0; n < 25; n++) {
             if (strcmp(name, List[n]) == 0) {
                 return 1;
             }

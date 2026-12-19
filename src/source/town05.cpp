@@ -1,6 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town05.cpp"
 #include "libvu0.h"
 #include "math.h"
+#include "stdio.h"
+#include "string.h"
 #include "source/camera.h"
 #include "source/ccSaveData.h"
 #include "source/player.h"
@@ -95,6 +97,7 @@ ROOTTOWN05::ROOTTOWN05()
     sceVu0FVECTOR pos = { 0.0f, 4200.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
+    char name[32];
     townCode = 4;
 
     cloudFlag = 0;
@@ -210,6 +213,20 @@ ROOTTOWN05::ROOTTOWN05()
     LensFlare[3] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_5", 0), 1);
     LensFlare[4] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
+
+    // Each omni light point flickers on its own timer.
+    for (i = 0; i < 19; i++) {
+        omniEff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
+        omniEff[i]->prim = omniEff[i]->GetPrim() & ~(ulong)0x20;
+        omniFrame[i] = fieldrand(omniEff[i]->patNum);
+        omniWait[i] = fieldrand(100) + 30;
+        omniCnt[i] = fieldrand(15) + 1;
+    }
+    for (i = 0; i < 19; i++) {
+        memset(name, 0, sizeof(name));
+        sprintf(name, "DMY_omnpoint%.2d", i + 1);
+        sceVu0CopyVector(omniPos[i], ((ccDummyPosChunk*)ccs->GetChunkAdrsF(name, 0))->pos);
+    }
 }
 
 ROOTTOWN05::~ROOTTOWN05()

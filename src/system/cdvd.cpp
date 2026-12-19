@@ -33,7 +33,7 @@ void ccCdInit()
     ccCd = new ccCdvd;
 
     ccCd->cdMode.trycount = 0;
-    ccCd->SetSpindle(SCECdSpinNom);
+    ccCd->SetSpindle(SCECdSpinMax);
     ccCd->cdMode.datapattern = SCECdSecS2048;
     while (!sceCdSearchFile(&ccCd->fpSound, "\\DATA\\SNDDATA.BIN;1")) {
     }
@@ -42,14 +42,25 @@ void ccCdInit()
 
     while (!sceCdSearchFile(&ccCd->fpStream[0], "\\STREAM\\STRCMN.BIN;1")) {
     }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[0], "\\STREAM\\STRCMNE.BIN;1")) {
-    }
+    ccCd->fpStreamP[0] = ccCd->fpStream[0];
 
     while (!sceCdSearchFile(&ccCd->fpStream[1], "\\STREAM\\STR1.BIN;1")) {
     }
 
-    while (!sceCdSearchFile(&ccCd->fpStreamP[1], "\\STREAM\\STR1E.BIN;1")) {
+    while (!sceCdSearchFile(&ccCd->fpStream[2], "\\STREAM\\STR2.BIN;1")) {
+    }
+
+    while (!sceCdSearchFile(&ccCd->fpStream[5], "\\STREAM\\STRSUB.BIN;1")) {
+    }
+    ccCd->fpStreamP[5] = ccCd->fpStream[5];
+
+    while (!sceCdSearchFile(&ccCd->fpStream[3], "\\STREAM\\STR3.BIN;1")) {
+    }
+
+    while (!sceCdSearchFile(&ccCd->fpStream[4], "\\STREAM\\STR4.BIN;1")) {
+    }
+
+    while (!sceCdSearchFile(&ccCd->fpStreamP[4], "\\STREAM\\STR4P.BIN;1")) {
     }
 
     sceSifInitRpc(0);
@@ -90,6 +101,26 @@ int ccCdvd::Read2(unsigned int lsn, unsigned int sectSize, void* buf)
     } while (err);
 
     return 1;
+}
+
+void* ccCdvd::Read(char* fname, void* buf)
+{
+    sceCdlFILE fp;
+    char name[64];
+
+    strcpy(name, fname);
+    strupr(name);
+    strcat(name, ";1");
+    while (!sceCdSearchFile(&fp, name)) {
+    }
+
+    if (buf == 0) {
+        buf = ccMalloc((fp.size + 2047) & ~2047);
+    }
+    unsigned int sectSize = (fp.size + 2047) >> 11;
+    Read2(fp.lsn, sectSize, buf);
+
+    return buf;
 }
 
 void ccLoadModule(char* name, int args, char* argp)
@@ -189,6 +220,7 @@ void ccCdvd::StStart(unsigned int lsn)
 
 void ccCdvd::StInit()
 {
+    ccCd->SetSpindle(SCECdSpinMax);
     sceCdDiskReady(0);
 
     sceCdStInit(0x40, 4, iop_buf);

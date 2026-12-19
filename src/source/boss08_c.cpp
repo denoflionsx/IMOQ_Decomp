@@ -1491,6 +1491,7 @@ void ccBoss08_c::OnThinkLaser()
     case 3:
         if (count == 60) {
             m_genEnergy->ParticleKill();
+#pragma stale_hascall(0, 0, 0, 0, 1)
             scFadeDef->EntryFlash(10, 0x80E0FFFF, 0.0f, 0.0f, 512.0f, 384.0f);
             OffDraw();
 

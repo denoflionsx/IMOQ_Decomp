@@ -1305,8 +1305,16 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                 case 0x39:
                     ccSqFade(1, 0, 30, 3);
                     break;
-                case 0x7E:
+                case 0x57:
                     ccSqFade(0, 0, 30, 3);
+                    break;
+                case 0x7E:
+                    if (!ccSnd->bgmChangeFlag) {
+                        ccSqFade(0, 0, 30, 3);
+                    }
+                    else {
+                        ccSqFade(1, 0, 30, 3);
+                    }
                     break;
                 case 0x83:
                     ccSqFade(0, 0, 30, 3);
@@ -1320,6 +1328,9 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                     ccSqFade(0, 0, 30, 3);
                     ccSqFade(1, 256, 30, 1);
                     sqStatus[1] = 1;
+                    break;
+                case 0x86:
+                    ccSqFade(0, 0, 30, 3);
                     break;
                 case 0x76:
                 case 0x77:
@@ -1363,6 +1374,10 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                 ccSqPlayVol(0, 0);
                 ccSqFade(0, 256, 30, 1);
                 break;
+            case 0x57:
+                ccSqPlayVol(1, 0);
+                ccSqFade(1, 256, 30, 1);
+                break;
             case 0x83:
                 ccSqPlayVol(1, 0);
                 ccSqFade(1, 256, 30, 1);
@@ -1372,6 +1387,12 @@ void ccSndStreamCtrl(int code, STREAMDATA* sdata, int param)
                 ccSqStop(1);
                 ccSqPlayVol(0, 0);
                 ccSqFade(0, 256, 30, 1);
+                break;
+            case 0x86:
+                ccSqPlayVol(0, 0);
+                ccSqFade(0, 256, 30, 1);
+                break;
+            case 0x87:
                 break;
             case 0x71:
                 if (game->field == 16) {
@@ -1457,31 +1478,18 @@ int ccWordsPlay(int code, ccChar* cp)
     return 0;
 }
 
-static VOICE_DATA* voiceData[18] = {
-    voiceKiteTbl, voiceMiaTbl,  voiceOrkaTbl,   voiceMerlawTbl,  voiceSunaTbl, voiceUsagiTbl,  voiceValTbl,   voiceGettyouTbl, voicePiroTbl,
-    voiceWaizTbl, voiceElkuTbl, voiceNatumeTbl, voiceReichelTbl, voiceGaruTbl, voiceRyoukoTbl, voiceBlackTbl, voiceMistTbl,    voiceHerubaTbl,
+static VOICE_DATA* voiceData[21] = {
+    voiceKiteTbl,    voiceMiaTbl,   voiceOrkaTbl, voiceMerlawTbl, voiceSunaTbl,   voiceUsagiTbl,   voiceValTbl,
+    voiceGettyouTbl, voicePiroTbl,  voiceWaizTbl, voiceElkuTbl,   voiceNatumeTbl, voiceReichelTbl, voiceGaruTbl,
+    voiceRyoukoTbl,  voiceBlackTbl, voiceMistTbl, voiceHerubaTbl, voiceSpc18Tbl,  voiceSpc19Tbl,   voiceSpc20Tbl,
 };
 
-static char* spcVoiceData[19] = {
-    "cdrom0:\\VOICE\\SPC00.BIN",
-    "cdrom0:\\VOICE\\SPC01.BIN",
-    "cdrom0:\\VOICE\\SPC02.BIN",
-    "cdrom0:\\VOICE\\SPC03.BIN",
-    "cdrom0:\\VOICE\\SPC04.BIN",
-    "cdrom0:\\VOICE\\SPC05.BIN",
-    "cdrom0:\\VOICE\\SPC06.BIN",
-    "cdrom0:\\VOICE\\SPC07.BIN",
-    "cdrom0:\\VOICE\\SPC08.BIN",
-    "cdrom0:\\VOICE\\SPC09.BIN",
-    "cdrom0:\\VOICE\\SPC10.BIN",
-    "cdrom0:\\VOICE\\SPC11.BIN",
-    "cdrom0:\\VOICE\\SPC12.BIN",
-    "cdrom0:\\VOICE\\SPC13.BIN",
-    "cdrom0:\\VOICE\\SPC14.BIN",
-    "cdrom0:\\VOICE\\SPC15.BIN",
-    "cdrom0:\\VOICE\\SPC16.BIN",
-    "cdrom0:\\VOICE\\SPC17.BIN",
-    0,
+static char* spcVoiceData[21] = {
+    "cdrom0:\\VOICE2\\SPC00.BIN", "cdrom0:\\VOICE2\\SPC01.BIN", "cdrom0:\\VOICE2\\SPC02.BIN", "cdrom0:\\VOICE2\\SPC03.BIN", "cdrom0:\\VOICE2\\SPC04.BIN",
+    "cdrom0:\\VOICE2\\SPC05.BIN", "cdrom0:\\VOICE2\\SPC06.BIN", "cdrom0:\\VOICE2\\SPC07.BIN", "cdrom0:\\VOICE2\\SPC08.BIN", "cdrom0:\\VOICE2\\SPC09.BIN",
+    "cdrom0:\\VOICE2\\SPC10.BIN", "cdrom0:\\VOICE2\\SPC11.BIN", "cdrom0:\\VOICE2\\SPC12.BIN", "cdrom0:\\VOICE2\\SPC13.BIN", "cdrom0:\\VOICE2\\SPC14.BIN",
+    "cdrom0:\\VOICE2\\SPC15.BIN", "cdrom0:\\VOICE2\\SPC16.BIN", "cdrom0:\\VOICE2\\SPC17.BIN", "cdrom0:\\VOICE2\\SPC18.BIN", "cdrom0:\\VOICE2\\SPC19.BIN",
+    "cdrom0:\\VOICE2\\SPC20.BIN",
 };
 
 void skillVoicePlay()
@@ -1579,6 +1587,16 @@ void skillVoicePlay()
                         skillNum = choice.skillID - 150;
                     }
                     break;
+                case 18:
+                case 19:
+                case 20:
+                    if (!skillType) {
+                        skillNum = 0;
+                    }
+                    else {
+                        skillNum = 1;
+                    }
+                    break;
                 default:
                     skillNum = choice.skillID - 6;
                     break;
@@ -1623,8 +1641,8 @@ void ccBgmStop()
     }
 }
 
-static int bgmParam[7][2] = {
-    { 2, 0x7FFF7FFF }, { 0, 0x7FFF7FFF }, { 0, 0x7FFF7FFF }, { 0, 0x7FFF7FFF }, { 0, 0x7FFF7FFF }, { 2, 0x7FFF7FFF }, { 0, 0x7FFF7FFF },
+static int bgmParam[8][2] = {
+    { 2, 0x7FFF7FFF }, { 0, 0x7FFF7FFF }, { 0, 0x7FFF7FFF }, { 0, 0x7FFF7FFF }, { 0, 0x7FFF7FFF }, { 2, 0x7FFF7FFF }, { 0, 0x7FFF7FFF }, { 2, 0x7FFF7FFF },
 };
 
 void wavPlay()
@@ -2216,4 +2234,48 @@ void ccSndMoviePlayer(int sw, int playNum)
         break;
     }
     ccSnd->moviePlayerFlag = 0;
+}
+
+void ccSndWavInterlude(int playNum)
+{
+    int wait;
+
+    switch (playNum) {
+    case 7:
+    case 27:
+    case 47:
+        ccSqFade(1, 0, 10, 1);
+        ccBreathThread(10);
+        ccPortVolSet(2, 0);
+        break;
+    default:
+        ccSqFade(0, 0, 10, 1);
+        ccBreathThread(10);
+        ccPortVolSet(1, 0);
+        break;
+    }
+    ccBgmPlay(7);
+    wait = 60;
+    while (wait--) {
+        ccBreathThread(1);
+    }
+    wait = 12780;
+    while (wait--) {
+        ccBreathThread(1);
+        if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            break;
+        }
+    }
+    ccBgmStop();
+    switch (playNum) {
+    case 7:
+    case 27:
+    case 47:
+        ccSqFade(1, 256, 10, 1);
+        break;
+    default:
+        ccSqFade(0, 256, 10, 1);
+        break;
+    }
+    ccBreathThread(10);
 }

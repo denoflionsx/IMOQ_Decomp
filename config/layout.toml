@@ -52,6 +52,18 @@ section = ".text"
 after = "source/bbs"
 size = 0x80
 
+[[pads]]
+target = "desktop"
+section = ".text"
+after = "source/NameEntry"
+size = 0x80
+
+[[pads]]
+target = "gcmn"
+section = ".text"
+after = "source/stfroll4"
+size = 0x80
+
 [targets]
 main = [
     "source/crt0",
@@ -502,6 +514,7 @@ units = [
     "source/crt0",
     "mw/gcc_wrapper",
     "source/mwUtils_PS2",
+    "system/system",
     "mw/arrcondes",
     "mw/delarrop",
     "mw/MWRTTI",
@@ -701,20 +714,27 @@ units = [
     "system/libhit",
     "system/ringbuff",
     "system/ungzip",
+    "system/cdvd",
     "system/thread",
     "system/main",
     "system/oakdebug",
     "system/sprite",
+    "system/font",
     "system/fade",
     "source/camera",
     "source/filelib",
     "source/mcard",
     "source/mother",
     "source/dtmenu",
+    "source/sdmng",
+    "source/sndlib",
     "source/sndSYS",
+    "source/strdemo",
     "source/stream",
+    "source/loaddisp",
     "source/world_man",
     "source/message",
+    "source/evmng",
     "source/menuwin",
     "source/particle",
     "source/effect",
@@ -730,6 +750,8 @@ units = [
     "source/area06",
     "source/areab0",
     "source/areabk0",
+    "source/book",
+    "source/fellow",
     "source/fellow01",
     "source/fellow02",
     "source/fellow03",
@@ -754,6 +776,7 @@ units = [
     "source/town02",
     "source/town03",
     "source/town04",
+    "source/town05",
     "source/entctrl",
     "source/enemy",
     "source/enesub",
@@ -788,6 +811,8 @@ units = [
     "source/gmidol",
     "source/gmsymbol",
     "source/boss",
+    "source/bosscam",
+    "source/bosseff",
     "source/boss01",
     "source/boss02",
     "source/boss03",
@@ -797,22 +822,31 @@ units = [
     "source/boss07",
     "source/boss08",
     "source/boss08_b",
+    "source/boss08_c",
     "source/kyvia01",
     "source/kyvia02",
     "source/kyvia03",
+    "source/kyvia04",
     "source/kyviaCore",
+    "source/kyviaGomora",
+    "source/effect2",
     "source/water",
     "source/snow",
     "source/merchan",
     "source/rtownnpc",
     "source/dog",
+    "source/pgbreed",
     "source/ccnavi",
     "source/BreakMirror",
     "source/gameover",
+    "source/gamectrl",
+    "source/menu",
     "source/common",
     "source/hit",
     "source/skill",
     "source/lattice",
+    "source/useitem",
+    "source/personal",
     "source/player",
     "source/party",
     "source/spc",
@@ -827,6 +861,7 @@ units = [
     "source/pgrace",
     "source/gmflag",
     "source/town06",
+    "source/stfroll4",
     "source/demo",
     "source/DataControl",
     "source/opening",
@@ -837,6 +872,7 @@ units = [
     "source/audio",
     "source/webnews",
     "source/savedata",
+    "source/NameEntry",
     "source/toppage",
     "source/bbs",
     "system/ccInitDL",
@@ -892,4 +928,8 @@ units = [
     "source/NameCodeTbl",
     "source/bbsmsg",
     "source/bbsmsgP",
+    "mw/ExceptionHandler",
+    "msl/iostream",
+    "sdk/libc/errno",
+    "sdk/libkernl/sifcmd",
 ]

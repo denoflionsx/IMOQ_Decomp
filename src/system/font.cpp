@@ -15,6 +15,9 @@ ccFont* font;
 ccFont* fontDef;
 ccFont* fontSys;
 ccSprite* fontTex;
+// Large event font, loaded from KFED.BIN and KFAED.BIN
+void* kfed;
+void* kfaed;
 static char fontTempStr[128];
 
 inline void FlipDown(int* f)
@@ -683,7 +686,7 @@ void ccKanji::Extract(char* str)
                 img = (unsigned char*)kfa20x20;
             }
             else {
-                img = (unsigned char*)kfa20x20;
+                img = (unsigned char*)kfaed;
             }
         }
         else if ((unsigned char)s->hi < 0x80 || ((unsigned char)s->hi >= 0xA0 && (unsigned char)s->hi < 0xE0)) {
@@ -692,8 +695,11 @@ void ccKanji::Extract(char* str)
             if (kt == 0) {
                 img = (unsigned char*)kf14x16;
             }
-            else {
+            else if (kt == 1) {
                 img = (unsigned char*)kf20x20;
+            }
+            else {
+                img = (unsigned char*)kfed;
             }
         }
         else {
@@ -704,7 +710,7 @@ void ccKanji::Extract(char* str)
                 img = (unsigned char*)kf20x20;
             }
             else {
-                img = (unsigned char*)kf20x20;
+                img = (unsigned char*)kfed;
             }
             str += 2;
 

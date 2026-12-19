@@ -351,6 +351,9 @@ void ccLoadDisp::serverDisp()
     case 4:
         kanji[3]->SetColor(5);
         break;
+    case 5:
+        kanji[3]->SetColor(5);
+        break;
     }
     kanji[3]->SetAlpha(alpha);
     kanji[3]->SetPos(sx, sy);

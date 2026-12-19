@@ -173,7 +173,7 @@ void kyviaGomora::GomoraInit(int kLv)
 
         ccsc = ccStream::GetCCSAdrs("x03");
 
-        MasterList = AllGomoraList_1[0];
+        MasterList = AllGomoraList_3[0];
         KyviaLV = kLv;
         break;
     case 4:
@@ -907,6 +907,12 @@ void kyviaGomora::ListStepUp(int num)
     case 2:
         if (AllGomoraList_2[num]) {
             MasterList = AllGomoraList_2[num];
+        }
+        break;
+
+    case 3:
+        if (AllGomoraList_3[num]) {
+            MasterList = AllGomoraList_3[num];
         }
         break;
 
