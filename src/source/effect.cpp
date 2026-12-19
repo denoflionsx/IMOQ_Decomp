@@ -659,7 +659,7 @@ ccEffectCtrl::ccEffectCtrl(int sw)
         }
 
         effSBL = new ccLayer(60, sysLayer.view);
-        effSBL->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+        effSBL->SetFrame(0, 0, 512.0f, 384.0f);
     }
 
     ccpfSmoke1.param = &ccpffpSmoke1;
@@ -4241,12 +4241,28 @@ ccEffect* effTransfer(ccChar* t)
     return eff;
 }
 
+static inline ccEffect* AllocEffect(int e)
+{
+    ccEffect* ep = 0;
+    ccEffectCtrl* cp = effc;
+
+    for (int i = 0; i < 500; i++) {
+        if (!cp->eff[i].status) {
+            ep = &cp->eff[i];
+            ep->InitEffect(e, 0);
+            break;
+        }
+    }
+
+    return ep;
+}
+
 ccEffect* effWarpTransfer(ccChar* t)
 {
     ccEffect* eff;
     sceVu0FVECTOR p;
 
-    eff = effc->NewEffect(-25, 0);
+    eff = AllocEffect(-25);
     if (eff) {
         SetTarget(eff, t);
         eff->lifeTime = 2;
@@ -4314,6 +4330,11 @@ int effSmokeN(float* pos, float* speed, float scale, int life, int id, unsigned 
     return 0;
 }
 
+static inline float* WorldPosOf(ccCoord* c)
+{
+    return c->lwMatrix[3];
+}
+
 int ccEffPawSmoke(ccChar* tp, float speed)
 {
     int c;
@@ -4330,11 +4351,11 @@ int ccEffPawSmoke(ccChar* tp, float speed)
     sceVu0RotMatrixZ(m, m, p[2]);
     op = (ccObj*)tp->clump->GetObjAdrsF("OBJ_t0 l foot", 0, 0);
     op->UpdateLWMatrix();
-    sceVu0CopyVector(lp, op->lwMatrix[3]);
+    sceVu0CopyVector(lp, WorldPosOf(op));
     lp[3] = 1.0f;
     op = (ccObj*)tp->clump->GetObjAdrsF("OBJ_t0 r foot", 0, 0);
     op->UpdateLWMatrix();
-    sceVu0CopyVector(rp, op->lwMatrix[3]);
+    sceVu0CopyVector(rp, WorldPosOf(op));
     rp[3] = 1.0f;
     if (lp[2] < rp[2]) {
         sceVu0CopyVector(p, lp);
@@ -5575,12 +5596,14 @@ ccEffect* effPhysicalSkillHitShockWave(float* p, int atr)
         effSmokeIce(p, sp, 30.0f, 0.5f, 8);
         break;
     case 0x10:
+#pragma stale_hascall(0, 0, 0, 0, 1)
         p1 = 0xA2;
         p2 = 0xDA;
         p3 = 0xD3;
         effSmokeSparks(p, sp, 30.0f, 2.0f, 8);
         break;
     case 0x20:
+#pragma stale_hascall(0, 0, 0, 0, 1)
         p1 = 0xA4;
         p2 = 0xDC;
         p3 = 0xD5;

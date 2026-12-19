@@ -1772,9 +1772,6 @@ void WORLD_MAN::DeleteEvent()
     case 43:
         delete (EVENTAREA03*)eventmap;
         break;
-    case 126:
-        delete (EVENTAREA03B*)eventmap;
-        break;
     }
 }
 
@@ -2020,19 +2017,19 @@ void WORLD_MAN::GO(int f)
     bgLayer[9] = new ccLayer(-30, sysLayer.view);
     bgLayer[9]->SetFrame(0, 0, 512, 384);
     objLayer = new ccLayer(0, sysLayer.view);
-    objLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    objLayer->SetFrame(0, 0, 512.0f, 384.0f);
     obj2Layer = new ccLayer(-10, sysLayer.view);
-    obj2Layer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    obj2Layer->SetFrame(0, 0, 512.0f, 384.0f);
     floorLayer = new ccLayer(-20, sysLayer.view);
-    floorLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    floorLayer->SetFrame(0, 0, 512.0f, 384.0f);
     charLayer = new ccLayer(10, sysLayer.view);
-    charLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    charLayer->SetFrame(0, 0, 512.0f, 384.0f);
     effLayer = new ccLayer(20, sysLayer.view);
-    effLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    effLayer->SetFrame(0, 0, 512.0f, 384.0f);
     refLayer = new ccLayer(30, sysLayer.view);
-    refLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    refLayer->SetFrame(0, 0, 512.0f, 384.0f);
     refLayer2 = new ccLayer(5, sysLayer.view);
-    refLayer2->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    refLayer2->SetFrame(0, 0, 512.0f, 384.0f);
     if (shadow) {
         delete shadow;
         shadow = 0;
@@ -3596,7 +3593,7 @@ void WORLD_MAN::SetABC()
 {
     EVENTAREA_INFO* code;
 
-    if (eventAreaNumber > 12 && eventAreaNumber != 126) {
+    if (eventAreaNumber > 12) {
         code = ccGetEventAreaInfo(eventAreaNumber);
         if (code) {
             A = GetWordParamID(code->wordA);

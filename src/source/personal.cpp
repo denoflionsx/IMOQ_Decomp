@@ -2732,10 +2732,11 @@ void ccAI::Greeting(ccChar* target, int n)
     sceVu0FVECTOR ap;
     sceVu0FVECTOR tp;
 
+    targetPtr = target;
     talkFlag = 1;
 
     sceVu0CopyVector(ap, bodyPtr->posP);
-    sceVu0CopyVector(tp, target->posP);
+    sceVu0CopyVector(tp, targetPtr->posP);
     sceVu0SubVector(ap, tp, ap);
     gDeg = RAD2DEG(atan2f(ap[0], -ap[1]));
 
@@ -4542,10 +4543,6 @@ void ccAI::AffectMessages(int words, ccChar* pp, int sid)
     case 18:
         ChatMessageConditionModify(sid);
         break;
-
-    case 13:
-        ChatMessageConditionModify(sid);
-        break;
     }
 }
 
@@ -4948,11 +4945,11 @@ int ccAI::levelCheck()
     ccSpcChar* bp = (ccSpcChar*)bodyPtr;
 
     if (!manualSW && bp->actNum != 14) {
-        if (levelOld > bp->base->level) {
+        if (bp->base->level < levelOld) {
             ccAISysMsgSendP(0x10009, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
             result = -1;
         }
-        else if (bp->base->level > levelOld) {
+        else if (levelOld < bp->base->level) {
             ccAISysMsgSendP(0x1000A, -1, bp->CheckSysMsgID(), 0xFFFF, 0, 30, -1, bp);
             result = 1;
         }
@@ -6957,7 +6954,7 @@ ccAISystem::ccAISystem()
 {
     int i;
 
-    time = 1800;
+    time = 0;
     entryNum = 0;
     nextID = 0;
     historyTop = 0;
@@ -7932,7 +7929,7 @@ int ccAI::MessageIndex()
 
     result = bodyPtr->base->id;
 
-    if (result == 1 && saveData->GetTalkNum(1)) {
+    if (result == 1 && saveData->talkNum[1]) {
         result = 18;
     }
 

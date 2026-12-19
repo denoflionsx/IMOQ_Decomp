@@ -640,24 +640,6 @@ void ccBossKyvia02::Main()
         centerDist = ccGetDist(posP, centerPosP);
         centerDirc = ccGetDirc(posP, centerPosP);
 
-        if (stop) {
-            stopCount++;
-            if (stopCount > 60) {
-                stopCount = 0;
-                stop = 0;
-            }
-            moveSpd = 0.0f;
-        }
-        else {
-            stopCount = 0;
-        }
-
-        Think();
-
-        Action();
-
-        Move();
-
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
@@ -688,6 +670,24 @@ void ccBossKyvia02::Main()
                 CinemaFlg = 0;
             }
         }
+
+        if (stop) {
+            stopCount++;
+            if (stopCount > 60) {
+                stopCount = 0;
+                stop = 0;
+            }
+            moveSpd = 0.0f;
+        }
+        else {
+            stopCount = 0;
+        }
+
+        Think();
+
+        Action();
+
+        Move();
 
         if (bossCam && bossCamSW) {
             bossCam->CamMain();

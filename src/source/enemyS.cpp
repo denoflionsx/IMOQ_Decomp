@@ -250,6 +250,7 @@ void ccEnemyS::moveES()
 {
     switch (actNum) {
     case 0:
+#pragma stale_hascall(0, 0, 1, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -262,6 +263,8 @@ void ccEnemyS::moveES()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
+#pragma stale_hascall(0, 0, 0, 1, 1)
 
         switch (eneType) {
         case 0:
@@ -298,9 +301,12 @@ void ccEnemyS::moveES()
         break;
     case 4:
 
+#pragma stale_hascall(1, 0, 0, 1)
+
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
+#pragma stale_hascall(0, 0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
@@ -313,6 +319,7 @@ void ccEnemyS::moveES()
         if (targetFlag) {
             switch (eneId) {
             case 89:
+#pragma stale_hascall(0, 0, 0, 1, 1, 1)
 
                 if (atkCnt < 48 && targetDist > 200.0f) {
                     actFollow(targetDirc, 0.08f, 30.0f, 0.3f, 0.0f);
@@ -330,10 +337,12 @@ void ccEnemyS::moveES()
 
         break;
     case 7:
+#pragma stale_hascall(0, 1)
 
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+#pragma stale_hascall(0, 1)
 
         ccSetDist(&speed, 0.0f, 0.5f);
         break;

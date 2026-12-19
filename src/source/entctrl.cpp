@@ -412,7 +412,6 @@ void ccRegisterEnemyOne(int lid)
     ccRegisterDrain(did);
 }
 
-#pragma dont_inline on
 void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
@@ -420,23 +419,31 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     int* registerTable;
     ccEnemyList* eneList;
     int* eneListP;
+    int eneListEnd;
 
     eneList = &ccEnemyListInfo[lsv][ltp];
+
     eneListP = eneList->list;
-    // The window is clamped to the list instead of repeating its last entry
-    if (lrk + ccRegisterEnemyRange > eneList->num) {
-        lrk = eneList->num - ccRegisterEnemyRange;
-    }
     registerTable = &eneListP[lrk];
+
     for (i = 0; i < ccRegisterEnemyRange; i++) {
         lid = *registerTable;
+
         ccRegisterEnemyOne(lid);
+
         registerTable++;
-        lrk++;
+
+        eneListEnd = eneList->num;
+        ++lrk;
+
+        if (lrk == eneListEnd) {
+            lrk--;
+
+            registerTable--;
+        }
     }
 }
 
-#pragma dont_inline reset
 int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
@@ -451,16 +458,21 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 
     eneList = &ccEnemyListInfo[lsv][ltp];
     eneListP = eneList->list;
-    // Clamped like ccRegisterEnemyList
-    if (lrk + ccRegisterEnemyRange > eneList->num) {
-        lrk = eneList->num - ccRegisterEnemyRange;
-    }
     registerTable = &eneListP[lrk];
-    for (i = 0; i < ccRegisterEnemyRange; i++) {
+
+    for (i = 0; i < 3; i++) {
         lid = *registerTable;
         bParam = &enemyTbl[lid].param.base;
         eneLevel[i] = bParam->level;
+
         registerTable++;
+
+        eneListEnd = eneList->num;
+        lrk++;
+        if (lrk == eneListEnd) {
+            lrk--;
+            registerTable--;
+        }
     }
 
     for (i = 0, ret = 0; i < 3; i++) {
@@ -516,12 +528,12 @@ void ccInitRegisterNpc()
     ccEntry* ent;
     int i;
 
-    for (i = 0; i < 184; i++) {
+    for (i = 0; i < 175; i++) {
         ent = &npcTbl[i].entry;
         ent->exist = 0;
     }
 
-    for (i = 0; i < 24; i++) {
+    for (i = 0; i < 16; i++) {
         ccRegisterNpcTbl[i] = -1;
     }
     ccRegisterNpcNum = 0;
@@ -1785,7 +1797,10 @@ void ccThEntryCtrl(void* data)
     ccEntryEventMng();
     while (1) {
         tsm->Breath(1);
-        entc->routineAllObject();
+        entc->routineEnemy();
+        entc->routineMagicCircle();
+        entc->routineGimmick();
+        entc->routineNpc();
     }
 }
 
@@ -1919,7 +1934,7 @@ void ccThDrainEnemy(void* data)
 
     entd = &enemyTbl[did].entry;
     ccsd = entd->ccsc;
-    wk->cmp1 = new ccClump((ccClumpChunk*)GetChunk(ccs1, "CMP_trall"));
+    wk->cmp1 = new ccClump((ccClumpChunk*)ccs1->GetChunkAdrsF("CMP_trall", 0));
     ccEntryChangeCLUT(ent1, wk->cmp1);
     wk->anm1 = new ccAnm;
     wk->anm1->ApplyClump(wk->cmp1, ccs1);
@@ -1928,7 +1943,7 @@ void ccThDrainEnemy(void* data)
     wk->anm1->SetShadowSw(0);
     if (wk->eflag) {
         ccGetNameBossAnm(ene->anmTbl[6], cname);
-        wk->cmp2 = new ccClump((ccClumpChunk*)GetChunk(ccs2, "CMP_trall"));
+        wk->cmp2 = new ccClump((ccClumpChunk*)ccs2->GetChunkAdrsF("CMP_trall", 0));
         wk->anm2 = new ccAnm;
         wk->anm2->ApplyClump(wk->cmp2, ccs2);
         wk->anm2->SetAnm((ccAnmChunk*)ccs2->GetChunkAdrsF(cname, 0), 0);
@@ -1936,7 +1951,7 @@ void ccThDrainEnemy(void* data)
         wk->anm2->SetShadowSw(0);
     }
 
-    wk->cmpd = new ccClump((ccClumpChunk*)GetChunk(ccsd, "CMP_trall"));
+    wk->cmpd = new ccClump((ccClumpChunk*)ccsd->GetChunkAdrsF("CMP_trall", 0));
     ccEntryChangeCLUT(entd, wk->cmpd);
     wk->anmd = new ccAnm;
     wk->anmd->ApplyClump(wk->cmpd, ccsd);

@@ -51,7 +51,7 @@ public:
     {
         layer = new ccLayer;
         layer->Init(0xFE, sysLayer.view);
-        layer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
+        layer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
         ZERO_VECTOR(pos);
         ZERO_VECTOR(dirc);
     }
@@ -649,6 +649,7 @@ void ccBoss04::OnThinkNeutral()
         ChangeNextPattern();
     }
 }
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
 
 void ccBoss04::OnThinkDmg()
 {
@@ -1314,7 +1315,7 @@ int ccBoss04::OnIceBreak()
             }
 
             ccLayer* revLayer = new ccLayer(1, sysLayer.view);
-            revLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
+            revLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
             m_predInfo.revLayer = revLayer;
 
             m_br = new ccBufferReverce;

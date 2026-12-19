@@ -458,9 +458,6 @@ void ccBoss06::Think()
 
         OnThinkWave();
         break;
-    case 7:
-        OnThinkDashCenter();
-        break;
     case 5:
 
         OnThinkCharm();
@@ -560,8 +557,7 @@ void ccBoss06::Affect()
             ccClearSpcCondition();
 
             ClearCondition();
-            moveSpd = 0.0f;
-            ClearVector(moveVector);
+
             ChangeAction(14, 2, 1);
         }
 
@@ -569,7 +565,7 @@ void ccBoss06::Affect()
             stopCounter = m_stopCounter;
             stopTime = m_stopTime;
 
-            ChangeAction((ccSys->count & 1) ? (unsigned char)1 : (unsigned char)2, 0, 1);
+            ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 1);
 
             m_stopTime = stopTime;
             m_stopCounter = stopCounter;
@@ -664,11 +660,11 @@ void ccBoss06::OnThinkDamage()
     if (!actProccess) {
         actProccess++;
 
-        if (!CheckEpitaph() && (ccSys->count & 1)) {
-            ccSeOn3D(0xF3, pos);
+        if (ccSys->count & 1) {
+            ccSeOn3DNote(0xC2, pos, 0x37);
         }
         else {
-            ccSeOn3D(0xF3, pos);
+            ccSeOn3DNote(0xB3, pos, 0x32);
         }
     }
 
@@ -707,7 +703,7 @@ void ccBoss06::OnThinkChase()
         }
         CalcTargetInfo();
 
-        HideCommandTarget(this);
+        EraseCmndTarget();
 
         moveDirc = targetDirc;
         moveSpd = 100.0f;
@@ -718,19 +714,13 @@ void ccBoss06::OnThinkChase()
 
     case 1:
         if (targetDist < 300.0f || cnt > 300) {
-            ShowCommandTarget(this);
+            EntryCmndTarget();
             ChangeNextPattern();
-            return;
-        }
-        if (!IsValidArea(posP)) {
-            ShowCommandTarget(this);
-            ExecPattern(6, 500, 0, 0);
             return;
         }
         break;
     }
 
-    moveDirc = targetDirc;
     dirc[2] = moveDirc;
 }
 
@@ -967,7 +957,7 @@ void ccBoss06::OnThinkTransfer()
 
     switch (actProccess) {
     case 0:
-        HideCommandTarget(this);
+        EraseCmndTarget();
 
         if (bossBlur) {
             m_orgBlurParamFunc = bossBlur->m_func;
@@ -1003,7 +993,7 @@ void ccBoss06::OnThinkTransfer()
                 bossBlur->Disable();
             }
             else {
-                ShowCommandTarget(this);
+                EntryCmndTarget();
                 ChangeAction(0, 1, 0);
             }
 
@@ -1015,7 +1005,7 @@ void ccBoss06::OnThinkTransfer()
 
     case 3:
         if (bossBlur && bossBlur->m_exit) {
-            ShowCommandTarget(this);
+            EntryCmndTarget();
             ChangeAction(0, 1, 0);
             SetBlurFunc(bossBlur, m_orgBlurParamFunc);
             bossBlur->Enable();
@@ -1030,7 +1020,7 @@ void ccBoss06::OnThinkTransfer()
 void ccBoss06::OnThinkBackDash()
 {
     if (actCount++ == 0) {
-        HideCommandTarget(this);
+        EraseCmndTarget();
         SpdUp(150.0f, 150.0f);
 
         if (!IsValidArea(posP)) {
@@ -1047,7 +1037,7 @@ void ccBoss06::OnThinkBackDash()
     }
     else {
         if (!IsValidArea(posP)) {
-            ShowCommandTarget(this);
+            EntryCmndTarget();
             moveSpd = 0.0f;
             ClearVector(moveVector);
             ChangeAction(0, 1, 0);
@@ -1082,7 +1072,7 @@ void ccBoss06::OnThinkBackDash()
         }
 
         if (actCount > 30) {
-            ShowCommandTarget(this);
+            EntryCmndTarget();
             moveSpd = 0.0f;
             ClearVector(moveVector);
             ChangeAction(0, 3, 0);
@@ -1303,7 +1293,6 @@ void ccBoss06::OnThinkWave()
         anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
         anmw->frameSpd = 0x200;
         actProccess++;
-        ccSeOn3DNote(0xF2, pos, 0x3E);
 
         break;
     case 1:
@@ -1571,14 +1560,6 @@ void ccBoss06::OnThinkEpitaphWave()
         break;
     case 1:
 
-        if (anm->frameNow == 16) {
-            ccSeOn3D(0xDF, pos);
-            break;
-        }
-        if (anm->frameNow == 30) {
-            ccSeOn3D(0xE0, pos);
-            break;
-        }
         if (anm->frameNow < 35) {
             break;
         }

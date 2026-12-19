@@ -206,7 +206,7 @@ ccPlayer::ccPlayer(int listNum)
     skillID = 0;
     skillStatus = 0;
 
-    ZeroVector(diskOffset);
+    *(u_long128*)diskOffset = 0;
 
     sceVu0CopyVector(posP, FZeroPosition);
     sceVu0CopyVector(pos, StartPosOf(SpcListNum));
@@ -250,7 +250,7 @@ ccPlayer::ccPlayer(int listNum)
         if (game->areaPrev == 0) {
             info = worldman->GetEventAreaInfo();
 
-            if (ccCheckGtHack() && gateHackingOutID != -1) {
+            if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
                 ghoFlag = 1;
                 SetActNum(24);
 
@@ -713,6 +713,7 @@ float ccPlayer::PadLeverPower(float p)
 void ccPlayer::AnimCtrl()
 {
     SetTargetDist();
+
     if (skillID == 1 && targetChar && ccCheckTarget(targetChar)) {
         if (!condition.confusion && !condition.charm && !(targetChar->base->type & 0xE0)) {
             ccSkillRequest(this, 0, 0);
@@ -737,7 +738,6 @@ void ccPlayer::AnimCtrl()
             else {
                 SetActNum(0);
             }
-
             restraintSW = 0;
             attack = 0;
             stopFlag = 1;
@@ -759,6 +759,7 @@ void ccPlayer::AnimCtrl()
                 if (actNum < 7) {
                     skillStatus ^= 1;
                     skillStatus |= 2;
+
                     if (attack == 1) {
                         SetActNum(16);
                         attack = 2;
@@ -776,9 +777,12 @@ void ccPlayer::AnimCtrl()
                     stopFlag = 1;
                     runFlag = 0;
                     SetTargetDirc();
+
                     SetArmsEffectColor(skillID);
+
                     ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, 1), targetChar);
                 }
+
                 break;
             default: {
                 int mt = ccGetSkillParam(skillID)->type;
@@ -787,27 +791,25 @@ void ccPlayer::AnimCtrl()
                     SetActNum(17);
                     goto activateSkill;
                 }
-
                 if (mt & 0x200) {
                     SetActNum(18);
                     goto activateSkill;
                 }
-
                 if (mt & 0x400) {
                     SetActNum(19);
                     goto activateSkill;
                 }
-
                 if (mt & 0x800) {
                     SetActNum(20);
                     goto activateSkill;
                 }
-
                 if (mt & 0x1000) {
                     SetActNum(21);
                 activateSkill:
+
                     skillStatus ^= 1;
                     skillStatus |= 2;
+
                     SetActNumOld(-1);
                     atkAnmCnt = 0;
                     anmFlag = 0;
@@ -817,15 +819,23 @@ void ccPlayer::AnimCtrl()
                     stopFlag = 1;
                     runFlag = 0;
                     SetTargetDirc();
+
                     effSkillStart(this, skillID, (skillStatus & 8) ? 1 : 0, 0);
+
                     SetArmsEffectColor(skillID);
+
                     StartArmsEffect(skillID);
                     int st;
 
-                    if (!ai->manualSW && !condition.charm && !condition.confusion && ((st = ccSkillCheckType(skillID)) == 0 || st == 1)) {
-                        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, skillID), targetChar);
+                    if (!ai->manualSW && !condition.charm && !condition.confusion) {
+                        st = ccSkillCheckType(skillID);
+
+                        if (st == 0 || st == 1) {
+                            ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, skillID), targetChar);
+                        }
                     }
                 }
+
                 else if (actNumOld != 24) {
                     SetActNum(24);
                     anmFlag = 0;
@@ -840,6 +850,7 @@ void ccPlayer::AnimCtrl()
     else if (skillStatus & 2) {
         switch (skillID) {
         case 1:
+
             if (!condition.sleep && !condition.paralysis) {
                 if (attack < 3) {
                     if (actNum == 0 || ((actNum == 15 || actNum == 16) && anmFlag)) {
@@ -852,6 +863,7 @@ void ccPlayer::AnimCtrl()
                         ccSkillRequest(this, 0, 0);
                         attack = 0;
                     }
+
                     else if (actNum < 5 && atkAnmCnt >= 50) {
                         attack = 4;
                     }
@@ -870,6 +882,7 @@ void ccPlayer::AnimCtrl()
                             trajectorySW = 1;
                             attack = 2;
                             SetTargetDirc();
+
                             ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, 1), targetChar);
                         }
                     }
@@ -895,11 +908,13 @@ void ccPlayer::AnimCtrl()
     if (checkCameraType() != 1 && !ai->manualSW && !condition.hold && !condition.sleep && !condition.paralysis && !condition.dead && actNum < 4 && game->inBattle != 1) {
         if (++reactCnt > 450) {
             reactCnt = rand() % 60;
+
             switch (actNum) {
             case 0:
                 SetActNum(1);
                 break;
             case 2:
+
                 SetActNum(3);
                 break;
             }
@@ -914,14 +929,13 @@ void ccPlayer::AnimCtrl()
         case 19:
         case 20:
         case 21:
+
             if (moveFlag) {
                 SetActNum(5);
             }
-
             if (stopFlag) {
                 SetActNum(0);
             }
-
             armsEffectSW = 0;
             restraintSW = 0;
             trajectorySW = 0;
@@ -930,34 +944,39 @@ void ccPlayer::AnimCtrl()
         case 16:
         case 17:
         case 18:
+
             if (moveFlag) {
                 SetActNum(5);
             }
-
             if (stopFlag) {
                 SetActNum(0);
             }
-
             restraintSW = 0;
             trajectorySW = 0;
             break;
         case 24:
+
             SetActNum(23);
             break;
         default:
+
             SetActNum(0);
             restraintSW = 0;
             break;
         case 12:
+
             SetActNum(14);
             restraintSW = 1;
             moveFlag = 0;
             trajectorySW = 0;
+
             break;
         case 13:
+
             SetActNum(2);
             SetActNumOld(2);
             restraintSW = 0;
+
             if (!ai->manualSW) {
                 ccEntryCmnd(this);
             }
@@ -967,10 +986,12 @@ void ccPlayer::AnimCtrl()
             }
             break;
         case 1:
+
             SetActNum(2);
             restraintSW = 0;
             break;
         case 3:
+
             SetActNum(4);
             restraintSW = 0;
             break;
@@ -983,11 +1004,11 @@ void ccPlayer::AnimCtrl()
             break;
         }
     }
-
     if (condition.dead == 3 || condition.dead == 4) {
         switch (actNum) {
         case 10: {
             float t;
+
             int FO_TIME = 50;
 
             if (cnt < FO_TIME) {
@@ -1004,18 +1025,21 @@ void ccPlayer::AnimCtrl()
                 t = 0.0f;
                 condition.dead = 4;
                 cnt = 0;
+
                 if (checkPartyAnnihilation()) {
                     dispSW = 0;
                 }
             }
 
             cloak = t;
+
             break;
         }
         case 0:
         case 2:
         case 5:
         case 6:
+
             if (condition.dead == 4 && !ghostFlag) {
                 float t;
                 int FI_TIME = 30;
@@ -1026,6 +1050,7 @@ void ccPlayer::AnimCtrl()
                 }
                 else if (cnt >= FI_TIME) {
                     t = 0.5f;
+
                     restraintSW = 0;
                     cnt = 0;
                     ghostFlag = 1;
@@ -1059,6 +1084,7 @@ void ccPlayer::AnimCtrl()
             restraintSW = 0;
             cnt = 0;
             ghostFlag = 0;
+
             condition.dead = 0;
             ClearArmsEffect();
         }
@@ -1068,6 +1094,7 @@ void ccPlayer::AnimCtrl()
 
     if (stopFlag == 1 && moveFlag == 1) {
         stopFlag = 0;
+
         if (restraintSW) {
             SetActNum(5);
         }
@@ -1124,6 +1151,7 @@ void ccPlayer::AnimCtrl()
     }
 
     anmFlag = anm->AnimateForward();
+
     switch (actNum) {
     case 12: {
         int waitTime = 1;
@@ -1134,6 +1162,7 @@ void ccPlayer::AnimCtrl()
 
         if (actCnt == waitTime) {
             effTransfer(this);
+
             bodyHit.HitDisable();
         }
         else if (actCnt > exitTime) {
@@ -1158,20 +1187,17 @@ void ccPlayer::AnimCtrl()
         int waitTime;
         int startTime;
         int endTime;
-        int anmEndTime;
         float t = 0.0f;
 
         if (worldman->warpFlag) {
             waitTime = 0;
             startTime = 20;
-            endTime = 50;
-            anmEndTime = 60;
+            endTime = 40;
         }
         else {
             waitTime = 30;
             startTime = 50;
             endTime = 70;
-            anmEndTime = 70;
         }
 
         if (actCnt == waitTime) {
@@ -1182,8 +1208,9 @@ void ccPlayer::AnimCtrl()
                 effTransfer(this);
             }
         }
-        else if (actCnt > anmEndTime) {
+        else if (actCnt > endTime) {
             anmFlag = 1;
+
             if (ghostFlag) {
                 t = 0.5f;
             }
@@ -1213,7 +1240,9 @@ void ccPlayer::AnimCtrl()
     }
 
     SetActNumOld(actNum);
+
     anm->NoteProcess();
+
     if (transferLag > 0) {
         transferLag--;
     }

@@ -464,27 +464,28 @@ void Acces_control::SetLength()
     float y;
     float moveY;
     float Len;
-    T = (float)(Numremit << 4) / (float)(WallNumber << 4);
+    moveY = (float)(WallNumber << 4);
+    T = (float)(Numremit << 4) / moveY;
 
-    h = scrsize.hi * T;
-    Temp = h;
-    if (h > scrsize.hi) {
-        Temp = scrsize.hi;
+    h = scrsize.hi;
+    Len = scrsize.hi * T;
+    if (Len > scrsize.hi) {
+        Len = scrsize.hi;
     }
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);
-    scrmask->SetDrawSize(scrsize.wid, Temp);
+    scrmask->SetDrawSize(scrsize.wid, Len);
 
     x = laysize.wid - scrsize.wid;
 
-    h = scrsize.hi - Temp;
-    Len = h / (float)(WallNumber - Numremit);
+    moveY = (float)(WallNumber - Numremit);
+    Temp = (scrsize.hi - Len) / moveY;
     if (MinMax == WallNumber - Numremit) {
-        y = scrsize.y + (scrsize.hi - Temp);
+        y = scrsize.y + (scrsize.hi - Len);
     }
     else {
-        y = scrsize.y + Len * MinMax;
+        y = scrsize.y + Temp * MinMax;
     }
 
     scrmask->SetPos(x, y);

@@ -26,6 +26,30 @@ STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
 LIGHT_INFO eventarea03Light[1] = {
     { 0, "LGT_se2_1lig1" },
 };
+#line 2 "D:\\usr\\RpgUS\\prog\\source\\area03.cpp"
+#include "eetypes.h"
+#include "source/ccSaveData.h"
+#include "source/event.h"
+#include "source/message.h"
+#include "source/mother.h"
+#include "source/sobj.h"
+#include "source/world_man.h"
+#include "system/libcc3d.h"
+#include "system/libccs.h"
+#include "system/libccs2.h"
+#include "system/syslayer.h"
+#include "system/system.h"
+#include "source/camera.h"
+
+#include "source/area03.h"
+#include "source/menu.h"
+#include "source/menuwin.h"
+#include "source/msgtbl.h"
+
+inline int GetGateMark(ccSaveData* sd, int server)
+{
+    return sd->gateListMark[server][1];
+}
 
 EVENTAREA03::EVENTAREA03()
 {
@@ -41,12 +65,13 @@ EVENTAREA03::EVENTAREA03()
 
     cnt = 0;
 
-    flag = saveData->gateListMark[game->GetServer()][1] & 0x800;
+    flag = GetGateMark(saveData, game->server) & 0x800;
 
     ccs = ccStream::GetCCSAdrs("se2_1");
     r = 30;
     g = 30;
     b = 30;
+#pragma stale_hascall(0, 0, 0, 1, 1)
 
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
@@ -194,7 +219,7 @@ void EVENTAREA03::Draw()
         }
 
         if (cnt == 140) {
-            ccMsg->Open(kiteSelfTalk, kiteSelfTalk->GetName(), -1, -1);
+            ccMsg->Open(kiteSelfTalk, 0, -1, -1);
             cnt++;
         }
         if (cnt == 141) {

@@ -127,6 +127,24 @@ static inline void SetVertexColor(FIELD_MESH* m, ccModelDmaColor* c, int x, int 
     c->b = col[2];
 }
 
+static inline void SetVertexHeightFirst(FIELD_MESH* m, ccModelDmaVertex* v, int x, int y)
+{
+    float h;
+
+    h = m->parent->GetHeight(x, y);
+    if (h > m->maxz) {
+        m->maxz = h;
+    }
+
+    if (h < m->minz) {
+        m->minz = h;
+    }
+
+    h = h / m->model->vertexScale;
+    h = 4096.0f * h;
+    v->z = h;
+}
+
 // FAKEMATCH
 #pragma optimization_level 1
 void FIELD_MESH::SetMESH2(int x, int y, int, int)
@@ -144,7 +162,7 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     minz = 5000.0f;
     maxz = -5000.0f;
 
-    SetVertexHeight(this, &vertexData[0], (x << 1), (y << 1) + 1);
+    SetVertexHeightFirst(this, &vertexData[0], (x << 1), (y << 1) + 1);
     SetVertexHeight(this, &vertexData[1], (x << 1), (y << 1));
     SetVertexHeight(this, &vertexData[2], (x << 1) + 1, (y << 1) + 1);
     SetVertexColor(this, &colorData[0], (x << 1), (y << 1) + 1);

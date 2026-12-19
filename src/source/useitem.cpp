@@ -290,10 +290,6 @@ int ccCheckSkillUseful(int sid)
                     sceVu0CopyVector(pos, cmnd->pos);
                     if (ccCheckCameraDeg(pos, 0x1400)) {
                         if (sid == 2 || sid == 3 || sid == 4 || sid == 5) {
-                            if (saveData->eventStatus[40]) {
-                                cmnd = cmnd->cmndSort;
-                                continue;
-                            }
                             if (cmnd->base->type & 0x60) {
                                 ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
                                 if (ep->PPcount == 0) {

@@ -277,6 +277,7 @@ void ccEnemyC::moveEC()
 {
     switch (actNum) {
     case 0:
+#pragma stale_hascall(0, 0, 1, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -285,12 +286,14 @@ void ccEnemyC::moveEC()
         }
         break;
     case 2:
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
+#pragma stale_hascall(0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.0f);
         }
@@ -301,9 +304,12 @@ void ccEnemyC::moveEC()
         break;
     case 4:
 
+#pragma stale_hascall(0, 0, 1, 1)
+
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
+#pragma stale_hascall(0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
@@ -339,6 +345,8 @@ void ccEnemyC::moveECS()
     case 0:
 
         if (targetFlag) {
+#pragma stale_hascall(0, 0, 1, 1)
+
             actSlide(targetDirc, 0.03f, 0.0f, 0.06f, 0.0f);
         }
         break;
@@ -348,11 +356,14 @@ void ccEnemyC::moveECS()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
+#pragma stale_hascall(0, 1, 1, 1)
         actSlide(targetDirc, 0.03f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
 
         if (targetFlag) {
+#pragma stale_hascall(0, 1)
+
             actSlide(targetDirc, 0.09f, maxSpd, 0.28f, 1.0f);
         }
         break;

@@ -258,9 +258,9 @@ ccGusoRace::ccGusoRace()
     flag[2] = raceFlag[2];
 
     modelLayer = new ccLayer(200, sysLayer.view);
-    modelLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
+    modelLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
     hudLayer = new ccLayer(100, sysLayer.view);
-    hudLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
+    hudLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
 
     countCcs = ccStream::GetCCSAdrs("xp_text");
     countAnm = new ccAnm;
@@ -350,7 +350,7 @@ void ccGusoRace::StartRace()
 
     ccPgBgmInit();
     fade = ccMenu->menuFade;
-    fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+    fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNo));
@@ -445,7 +445,7 @@ void ccGusoRace::OpeningDemo()
         case 5:
             if (cnt == 30) {
                 fade = ccMenu->menuFade;
-                fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
             }
             if (cnt > 60) {
                 cnt = 0;
@@ -554,7 +554,7 @@ void ccGusoRace::Main()
     } while (!overFlag);
 
     fade = ccMenu->menuFade;
-    fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+    fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNo));
@@ -606,7 +606,7 @@ void ccGusoRace::Goal()
         break;
     case 1:
         fade = ccMenu->menuFade;
-        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNo));
@@ -751,7 +751,7 @@ void ccGusoRace::TimeOver()
         break;
     case 1:
         fade = ccMenu->menuFade;
-        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        fadeNo = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNo));

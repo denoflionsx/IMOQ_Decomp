@@ -74,7 +74,7 @@ inline void SetMapFrame(ccLayer* l)
 // The enlarged map covers the whole screen.
 inline void SetFullMapFrame(ccLayer* l)
 {
-    l->view->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
 }
 
 ROOTTOWN04::ROOTTOWN04()

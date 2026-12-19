@@ -211,6 +211,8 @@ void ccEnemyK::action()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
+#pragma stale_hascall(0, 0, 0, 1, 0, 1)
+
         switch (eneType) {
         case 0:
         case 1:
@@ -224,6 +226,7 @@ void ccEnemyK::action()
 
         break;
     case 3:
+#pragma stale_hascall(0, 0, 0, 1, 1)
         if (actCnt == 0) {
             anmNum = 7;
         }
@@ -278,6 +281,7 @@ void ccEnemyK::action()
                     dirc[2] = mdirc[2] = targetDirc;
                 }
                 if (atkCnt < 32 && targetDist > 200.0f) {
+#pragma stale_hascall(0, 0, 1, 1)
                     actFollow(targetDirc, 0.08f, 40.0f, 0.3f, 0.0f);
                 }
                 else {

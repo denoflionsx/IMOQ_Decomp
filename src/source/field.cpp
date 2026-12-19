@@ -250,7 +250,6 @@ int FIELD::CheckMount(int x, int y, int x2, int y2)
     return 0;
 }
 
-#pragma opt_common_subs off
 void FIELD::Flat(int x, int y, int w, int h)
 {
     int i;
@@ -258,15 +257,7 @@ void FIELD::Flat(int x, int y, int w, int h)
 
     for (j = y * 2; j < h + y * 2; j++) {
         for (i = x * 2; i < w + x * 2; i++) {
-            int ty = j;
-            int tx = i;
-            if (i >= 80) {
-                tx = i - 80;
-            }
-            if (j >= 80) {
-                ty -= 80;
-            }
-            map[tx][ty] = 0.0f;
+            SetHeight(i, j, 0.0f);
         }
     }
 }

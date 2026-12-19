@@ -74,6 +74,7 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 
     Layer = TempLay;
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 1.0f, Layer);
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
 
     infoLayer = new ccLayer(0x81, 0);
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f, infoLayer);
@@ -957,11 +958,12 @@ void SaveData_control::ResWindow()
     int X;
     int Y;
     int na;
+    X = 0;
 
     info->SetSize(8, 8);
     Y = 0;
 
-    for (X = 0; X < Windowsize.wid; X += 8) {
+    for (; X < Windowsize.wid; X += 8) {
         if (X > 7) {
             info->SetTexPos(8, 31, 1);
         }

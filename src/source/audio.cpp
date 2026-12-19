@@ -96,7 +96,6 @@ int Audio_control::MainAudio_control()
             SimplePlayStream(TempStr->StrNum);
 
             ccWakeAllThread();
-            scFadeDef->Init();
 
             kanji = new ccKanji[Numremit];
             Strkanji = new ccKanji[Numremit];
@@ -136,11 +135,8 @@ int Audio_control::MainAudio_control()
         }
         Wavelist();
     case 3:
-        // FAKEMATCH: prevent MWCC 3.0b38 from jump-threading case 3 past 0x4149b0
-        {
-            int x = Accesmode ? 1 : 2;
-            (void)x;
-        }
+        // FAKEMATCH
+        TempAccesmode = Accesmode;
         break;
     case 6:
 
@@ -338,14 +334,11 @@ void Audio_control::AddWaveList()
             break;
         }
 
-        // The original track at MAX_WAVE_NUM is appended last, after the tracks that follow it.
-        if (checkListNo != MAX_WAVE_NUM) {
-            Flg = BgmOn(saveData, checkListNo);
+        Flg = BgmOn(saveData, checkListNo);
 
-            if (checkListNo < MAX_WAVE_LIST_NUM && Flg) {
-                WaveList.push_back(&Wave[checkListNo]);
-                WaveNumber = WaveList.size();
-            }
+        if (checkListNo < MAX_WAVE_NUM && Flg) {
+            WaveList.push_back(&Wave[checkListNo]);
+            WaveNumber = WaveList.size();
         }
 
         checkListNo++;
@@ -664,11 +657,9 @@ void Audio_control::ChangeWeve()
             bgmLoad->SetParam(1, 0);
             bgmLoad->SetParam(2, NowNum);
             loadFlag = 1;
-            // The radio entry (BGM 51) plays without becoming the desktop BGM.
-            if (NO != 51) {
-                NowNum = NO;
-                SetDtBgm(saveData, NowNum);
-            }
+            NowNum = NO;
+
+            SetDtBgm(saveData, NowNum);
 
             game->enableReset = 0;
         }
@@ -749,19 +740,30 @@ void Audio_control::DrawBack()
 
 void Audio_control::SetLength(int MinMax, int Number)
 {
-    float T = (float)(Numremit << 4) / (float)(Number << 4);
-    float Len = scrsize.hi * T;
-    if (Len > scrsize.hi) {
-        Len = scrsize.hi;
+    float h;
+    float T;
+    float Temp;
+    float x;
+    float y;
+    float moveY;
+    float Len;
+    h = (float)(Number << 4);
+    T = (float)(Numremit << 4) / h;
+
+    h = scrsize.hi;
+    Len = h * T;
+    if (Len > h) {
+        Len = h;
     }
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);
     scrmask->SetDrawSize(scrsize.wid, Len);
 
-    float x = Tmpsize.wid - scrsize.wid - 3.0f;
-    float Temp = (scrsize.hi - Len) / (float)(Number - Numremit);
-    float y;
+    x = Tmpsize.wid - scrsize.wid - 3.0f;
+
+    moveY = (float)(Number - Numremit);
+    Temp = (scrsize.hi - Len) / moveY;
     if (listNO == Number - 1) {
         y = scrsize.y + (scrsize.hi - Len);
     }
@@ -770,6 +772,7 @@ void Audio_control::SetLength(int MinMax, int Number)
     }
 
     scrmask->SetPos(x, y);
+
     scrmask->MakePacket(0, 1);
 }
 void Audio_control::WriteStrList(int listNO, int MinMax)

@@ -7,6 +7,4 @@ VOICE_DATA* evVoiceDataVol4M[1] = { 0 };
 
 VOICE_DATA* evVoiceDataVol4S[1] = { 0 };
 
-VOICE_DATA* evVoiceDataVol4ME[1] = { 0 };
-
-VOICE_DATA* evVoiceDataVol4SE[1] = { 0 };
+VOICE_DATA* evVoiceDataVol4P[1] = { 0 };

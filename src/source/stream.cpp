@@ -78,32 +78,6 @@ ccStreamLoadPlay::ccStreamLoadPlay()
     }
 }
 
-// These were header inlines; retail calls both.
-#pragma auto_inline off // FAKEMATCH: keeps 3.0b38 from inlining AddStream into its callers
-void ccStreamLoadPlay::AddStream(STREAMDATA* d)
-{
-    ccsTbl[ccsNum].adrs = 0;
-    ccsTbl[ccsNum].name = d->name;
-    ccsTbl[ccsNum].type = d->type;
-    ccsTbl[ccsNum].flag = d->flag;
-    ccsTbl[ccsNum].gzip = d->gzip;
-    ccsTbl[ccsNum].ofs = d->ofs;
-    ccsTbl[ccsNum].size = d->size;
-    ccsNum++;
-    ClearStream();
-}
-
-void ccStreamLoadPlay::ClearStream()
-{
-    ccsTbl[ccsNum].name = 0;
-    ccsTbl[ccsNum].type = 0;
-    ccsTbl[ccsNum].flag = 0;
-    ccsTbl[ccsNum].gzip = 0;
-    ccsTbl[ccsNum].ofs = 0;
-    ccsTbl[ccsNum].size = 0;
-}
-#pragma auto_inline reset
-
 void ccStreamLoadPlay::StartThreads()
 {
     tsm0 = ccStartThread((void (*)(void*))ccReadThread, pri + 2, 0x800);
@@ -238,9 +212,8 @@ void ccStreamLoadPlay::ReadThread(ccTscb* tsm)
         }
 
         if (!saveData->parodyFlag) {
-            // Both voice settings read the English files.
             if (!saveData->voice) {
-                lsn = ccCd->fpStreamP[sd->type].lsn + ((binOfs + 0x7FF) >> 11);
+                lsn = ccCd->fpStream[sd->type].lsn + ((binOfs + 0x7FF) >> 11);
             }
             else {
                 lsn = ccCd->fpStreamP[sd->type].lsn + ((binOfs + 0x7FF) >> 11);
@@ -410,7 +383,7 @@ void ccStreamLoadPlay::DecodeThread(ccTscb* tsm)
             }
         }
 
-        sceneFlag = ccsTbl[decodeNum].type == 0 || decodeNum + 1 >= ccsNum ? 0 : 4;
+        sceneFlag = !ccsTbl[decodeNum].type || decodeNum + 1 >= ccsNum ? 0 : 4;
         ccsTbl[decodeNum].adrs->InitScene(&sysLayer, 0);
         ccsTbl[decodeNum].adrs->PlayScene(pri + 1, 0, sceneFlag);
 
@@ -477,7 +450,7 @@ void ccRequestLoadStream(int code)
 {
     ccStreamLoadPlay* slp;
 
-    ccPcmSound::active->Open(saveData->voice);
+    ccPcmSound::active->Open();
 
     strPtr = 0;
 
@@ -506,12 +479,11 @@ ccStreamLoadPlay* ccStreamInit(int code)
     ccCd->cdMode.spindlctrl = 0;
 
     if (!saveData->parodyFlag) {
-        // A single stream table.
         if (!saveData->voice) {
             sdata = streamTbl[code];
         }
         else {
-            sdata = streamTbl[code];
+            sdata = streamTblE[code];
         }
     }
 
@@ -545,8 +517,7 @@ void ccStreamLoadPlay::RequestStrPlay(int param)
     reader.SetStreamBuffer(adrs, 0x8000, 4, ccCheckReadBlock, 0);
     reader2.SetStreamBuffer(adrs2, 0x8000, 4, ccCheckReadBlock, 0);
     searchPreLoad();
-    strtbl = sd;
-    strtbl++;
+    strtbl = sd + 1;
     while (strtbl->name) {
         if (strtbl->flag == 2) {
             strtbl += skip;
@@ -662,7 +633,7 @@ static void ccLoadStreamOnMemReadTh(ccTscb* tsm)
 
     if (!saveData->parodyFlag) {
         if (!saveData->voice) {
-            lsn = ccCd->fpStreamP[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;
+            lsn = ccCd->fpStream[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;
         }
         else {
             lsn = ccCd->fpStreamP[strPtr->sd->type].lsn + (*param + 0x7FF) / 0x800;
@@ -848,7 +819,7 @@ void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea)
 {
     STREAMDATA* sdata;
 
-    ccPcmSound::active->Open(saveData->voice);
+    ccPcmSound::active->Open();
 
     strPtr = 0;
 
@@ -856,7 +827,7 @@ void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea)
         sdata = streamTbl[code];
     }
     else {
-        sdata = streamTbl[code];
+        sdata = streamTblE[code];
     }
 
     ccSnd->strSeInit(code);
@@ -882,6 +853,36 @@ void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea)
     delete strPtr;
 
     strPtr = 0;
+}
+
+static inline STREAMDATA* GetAfterArea(int area, ccGateHackOut*& outTbl, int& offset)
+{
+    STREAMDATA* tbl;
+
+    if (!saveData->voice) {
+        tbl = str7000TblAfter;
+    }
+    else {
+        tbl = str7000TblAfterE;
+    }
+
+    outTbl = str7000Out;
+    while (1) {
+        if (outTbl->areaNum < 0) {
+            offset = 0;
+            break;
+        }
+
+        if (outTbl->areaNum == area) {
+            offset = outTbl->tblNum * 2;
+            break;
+        }
+
+        outTbl++;
+    }
+
+    tbl += offset;
+    return tbl;
 }
 
 void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
@@ -910,44 +911,31 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
         nowtown = str7000TblPre;
     }
     else {
-        nowtown = str7000TblPre;
+        nowtown = str7000TblPreE;
     }
 
     ccsPreRead[0] = *nowtown;
-    if (saveData->crisis == 0) {
-        nowtown = &str7000TblTown[nowArea * 2];
+    if (!saveData->crisis) {
+        if (!saveData->voice) {
+            nowtown = &str7000TblTown[nowArea * 2];
+        }
+        else {
+            nowtown = &str7000TblTownE[nowArea * 2];
+        }
     }
     else {
-        nowtown = &str7000TblTownC[nowArea * 2];
+        if (!saveData->voice) {
+            nowtown = &str7000TblTownC[nowArea * 2];
+        }
+        else {
+            nowtown = &str7000TblTownCE[nowArea * 2];
+        }
     }
 
     ccsPreRead[1] = *nowtown;
     strPtr->gateHackTown = 1;
-    nowtown++;
-    AddStream(nowtown);
-    if (!saveData->voice) {
-        afterEventArea = str7000TblAfter;
-    }
-    else {
-        afterEventArea = str7000TblAfter;
-    }
-
-    outTbl = str7000Out;
-    while (1) {
-        if (outTbl->areaNum < 0) {
-            offset = 0;
-            break;
-        }
-
-        if (outTbl->areaNum == afterArea) {
-            offset = outTbl->tblNum * 2;
-            break;
-        }
-
-        outTbl++;
-    }
-
-    afterEventArea += offset;
+    AddStream(nowtown + 1);
+    afterEventArea = GetAfterArea(afterArea, outTbl, offset);
     ccsPreRead[2] = *afterEventArea;
     ccsPreRead[3].name = 0;
     tsm01 = ccCheckThreadMoving(GetThreadId());
@@ -961,14 +949,12 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
 
     searchPreLoad();
     tsm01->mask = tsm01->mask & ~0x10U;
-    strtbl = sd;
-    strtbl++;
+    strtbl = sd + 1;
     for (; strtbl->name; strtbl++) {
         AddStream(strtbl);
     }
 
-    afterEventArea++;
-    AddStream(afterEventArea);
+    AddStream(afterEventArea + 1);
     saveLayer = ccLayer::active;
     saveDrawEnv = ccDrawEnv::active;
     StartThreads();
@@ -1009,8 +995,6 @@ unsigned int ccGetStreamFrame()
         if (strPtr->frameStart) {
             return strPtr->ccsTbl[strPtr->decodeNum].adrs->frameNow;
         }
-    }
-    else {
         return 0;
     }
     return 0;

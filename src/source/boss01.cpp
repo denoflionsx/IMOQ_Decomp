@@ -544,6 +544,7 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
     case 10:
 
         if (action == 9 || action == 10) {
+#pragma stale_hascall(1)
             targetChar = SelectTarget(*(&patTbl[index++]), 999999.0f);
         }
 
@@ -1391,7 +1392,7 @@ void ccBoss01::OnMagicAtk()
             }
 
             ccLayer* revLayer = new ccLayer(1, sysLayer.view);
-            revLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
+            revLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
             m_revLayer = revLayer;
 
             m_br = new ccBufferReverce;

@@ -459,11 +459,9 @@ void ccBoss07::Affect()
     short hp;
     short mhp;
     short affectType; // Unused
-    ccEffectElement* eff;
-    sceVu0FVECTOR v;
-    sceVu0FVECTOR o;
     mhp = GetMaxHP();
     hp = HP;
+    p0 = GetAffectParam(0);
     if (lockPlayer) {
         return;
     }
@@ -473,7 +471,6 @@ void ccBoss07::Affect()
         }
     }
 
-    p0 = GetAffectParam(0);
     switch (this->affectType) {
     case 13:
 
@@ -486,13 +483,6 @@ void ccBoss07::Affect()
         ((ccBossParam*)personality)->SetPP(-1);
         ((ccBossParam*)personality)->PPcount = 0;
 
-        break;
-    case 1:
-    case 3:
-        if (p0 > 0 && !actNum) {
-            ccSeOn3DNote(0xC3, pos, abs(ccRand() % 5) + 60);
-        }
-        ccBoss::Affect();
         break;
     default:
 
@@ -520,29 +510,13 @@ void ccBoss07::Affect()
         switch (m_defMode) {
         case 0:
             if (ccSkillCheckType(affectParam[1]) == 0) {
-                eff = effResistantShield(this, 0, -1);
-                if (eff) {
-                    sceVu0CopyVector(v, eff->m_scale);
-                    sceVu0ScaleVector(v, v, 0.7f);
-                    sceVu0CopyVector(eff->m_scale, v);
-                    sceVu0CopyVector(o, eff->m_offset);
-                    o[2] += 80.0f;
-                    sceVu0CopyVector(eff->m_offset, o);
-                }
+                effResistantShield(this, 0, -1);
             }
             break;
         case 1:
 
             if (ccSkillCheckType(affectParam[1]) == 1) {
-                eff = effResistantShield(this, 1, -1);
-                if (eff) {
-                    sceVu0CopyVector(v, eff->m_scale);
-                    sceVu0ScaleVector(v, v, 0.7f);
-                    sceVu0CopyVector(eff->m_scale, v);
-                    sceVu0CopyVector(o, eff->m_offset);
-                    o[2] += 80.0f;
-                    sceVu0CopyVector(eff->m_offset, o);
-                }
+                effResistantShield(this, 1, -1);
             }
             break;
         }
@@ -819,12 +793,6 @@ void ccBoss07::OnThinkWave()
     case 1:
 
         frameNow = anm->frameNow;
-        if (frameNow == 6) {
-            ccSeOn3D(0xDF, pos);
-        }
-        else if (frameNow == 35) {
-            ccSeOn3D(0xE0, pos);
-        }
         if (frameNow >= 40) {
             if (frameNow == 40) {
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
@@ -974,7 +942,7 @@ void ccBoss07::OnThinkDashCenter()
 
     switch (actProccess) {
     case 0:
-        HideCommandTarget(this);
+        EraseCmndTarget();
 
         actProccess++;
 
@@ -986,7 +954,7 @@ void ccBoss07::OnThinkDashCenter()
         if ((actCount & 3) == 3) {
             EntryAfterImage(0);
             if (actCount == 3) {
-                ccSeOn3DNote(0x39, pos, 0x37);
+                ccSeOn3D(0x39, pos);
             }
         }
 
@@ -1009,7 +977,7 @@ void ccBoss07::OnThinkDashCenter()
         break;
     case 2:
 
-        ShowCommandTarget(this);
+        EntryCmndTarget();
         ChangeNextPattern();
         break;
     }
@@ -1219,24 +1187,19 @@ void ccBoss07::OnThinkDataDrainAtk()
 
 void ccBoss07::OnThinkSpikeShot()
 {
-    int cnt;
-    cnt = actCount++;
     switch (actProccess) {
     case 0:
-        if (cnt == 0) {
-            targetChar = SelectTarget(0, 999999.0f);
-            if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
-                ExecPattern(2, -1, 0, 0);
-                break;
-            }
-            CalcTargetInfo();
-            ccSeOnNote(0xF5, 0x39);
+        targetChar = SelectTarget(0, 999999.0f);
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
+            ExecPattern(2, -1, 0, 0);
+            break;
         }
-        else if (cnt == 30) {
-            m_effSpike = ccGetBossEffAdrs(ccBossEffSpikeRainCreate(targetChar, this, _SpikeShotCB));
-            actCount = 0;
-            actProccess++;
-        }
+        CalcTargetInfo();
+
+        m_effSpike = ccGetBossEffAdrs(ccBossEffSpikeRainCreate(targetChar, this, _SpikeShotCB));
+
+        actProccess++;
+
         break;
 
     case 1:
@@ -1477,7 +1440,7 @@ void ccBoss07::OnThinkChase()
         moveDirc = targetDirc;
         moveSpd = 100.0f;
 
-        HideCommandTarget(this);
+        EraseCmndTarget();
 
         actProccess++;
 
@@ -1489,28 +1452,20 @@ void ccBoss07::OnThinkChase()
         if ((cnt & 3) == 0) {
             EntryAfterImage(0);
             if (cnt == 0) {
-                ccSeOn3DNote(0x39, pos, 0x37);
+                ccSeOn3D(0x39, pos);
             }
         }
 
         targetDead = 0;
-        if (!ccCheckTarget(targetChar) || targetChar->GetCondition()->dead) {
+        if (!ccCheckTarget(targetChar) || targetChar->condition.dead) {
             targetDead = 1;
         }
 
         if (targetDist <= 150.0f || cnt >= 150 || !IsValidArea(posP) || targetDead) {
             actProccess++;
-            ShowCommandTarget(this);
+            EntryCmndTarget();
             ChangeNextPattern();
-            return;
         }
-        if (!IsValidArea(posP)) {
-            ShowCommandTarget(this);
-            ExecPattern(6, 500, 0, 0);
-            return;
-        }
-        moveDirc = targetDirc;
-        dirc[2] = moveDirc;
         break;
     }
 }
@@ -1654,12 +1609,6 @@ void ccBoss07::OnThinkEpitaphWave()
         break;
     case 1:
 
-        if (anm->frameNow == 11) {
-            ccSeOn3D(0xDF, pos);
-        }
-        else if (anm->frameNow == 25) {
-            ccSeOn3D(0xE0, pos);
-        }
         if (actCount++ >= 29) {
             if (actCount == 30) {
                 ccBossEffWaveShockCreate(pos, dirc, 1.0f);
@@ -1684,7 +1633,6 @@ void ccBoss07::OnThinkEpitaphWave()
 
             if (anmStatus && aws) {
                 ChangeNextPattern();
-                return;
             }
         }
         break;

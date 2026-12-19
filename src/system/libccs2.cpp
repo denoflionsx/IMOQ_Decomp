@@ -2069,19 +2069,15 @@ void ccStream::Decode_Pcm()
     public:
         CCSTRM_PCM setPcm;
     } s;
-    ccPcmSound* pcm;
     int i;
     int j;
+    unsigned int* adrs;
+    ccPcmSound* pcm;
 
     readBuff->ReadStruct(&s, sizeof(s));
+
     state |= 0x80;
     pcm = ccPcmSound::GetActive();
-    if (pcm && s.setPcm.voice != pcm->voice) {
-        for (int k = 0; k < s.setPcm.dataNum * s.setPcm.dataSize; k++) {
-            readBuff->ReadU32();
-        }
-        return;
-    }
 
     if (pcm) {
         pcm->NextData();
@@ -2089,7 +2085,8 @@ void ccStream::Decode_Pcm()
     }
 
     for (i = 0; i < s.setPcm.dataNum; i++) {
-        unsigned int* adrs = 0;
+        adrs = 0;
+
         if (pcm) {
             adrs = (unsigned int*)pcm->GetWriteBlock();
         }
@@ -2106,6 +2103,7 @@ void ccStream::Decode_Pcm()
         }
     }
 }
+
 void ccStream::DecodeFrameSection()
 {
     unsigned int nowf;
@@ -2115,7 +2113,8 @@ void ccStream::DecodeFrameSection()
     noteRoot->DelAll();
     noteRoot = 0;
 
-    if (ctrl & 0x20) {
+    switch (ctrl & 0x20) {
+    default: {
         ctrl &= ~0x20;
         if (frameOffsetTbl) {
             readBuff->SetReadPointer(reinterpret_cast<void*>(frameOffsetTbl[0]));
@@ -2130,8 +2129,8 @@ void ccStream::DecodeFrameSection()
 
         return;
     }
-    {
-        decf = nowf = frameNow;
+    case 0: {
+        nowf = decf = frameNow;
 
         add = 0;
         if (ctrl & 4) {
@@ -2184,7 +2183,7 @@ void ccStream::DecodeFrameSection()
             }
         }
         else {
-            if (nowf < static_cast<unsigned int>(1 - add)) {
+            if (decf < static_cast<unsigned int>(1 - add)) {
                 ctrl |= 1;
                 decf = 1;
             }
@@ -2211,6 +2210,8 @@ void ccStream::DecodeFrameSection()
                 }
             }
         }
+        break;
+    }
     }
 }
 
@@ -2331,19 +2332,12 @@ void ccStream::DecodeF_Pcm()
     } s;
     int i;
     int j;
-    ccPcmSound* pcm;
     unsigned int* adrs;
+    ccPcmSound* pcm;
 
     readBuff->ReadStruct(&s, sizeof(s));
 
     pcm = ccPcmSound::GetActive();
-
-    if (pcm && s.fsetPcm.voice != pcm->voice) {
-        for (i = 0; i < s.fsetPcm.dataNum * s.fsetPcm.dataSize; i++) {
-            readBuff->ReadU32();
-        }
-        return;
-    }
 
     for (i = 0; i < s.fsetPcm.dataNum; i++) {
         adrs = 0;
@@ -3321,6 +3315,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         sceVu0CopyVector(light0->color, s0->color);
         light0->intensity = s0->inten;
         ccSys->spadAdrs = (upointer)s0;
+#pragma stale_hascall(0, 0, 1)
         break;
     }
     case 0x605: {
@@ -3346,6 +3341,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         light1->fallOff = s1->falof;
         light1->fallOff2 = light1->fallOff * light1->fallOff;
         ccSys->spadAdrs = (upointer)s1;
+#pragma stale_hascall(0, 1)
         break;
     }
     case 0x607: {

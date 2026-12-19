@@ -731,8 +731,7 @@ void ccMenuWindow::DispSlideBar(int w, int now, int m)
     SetScale(su, sv);
     MakePacket(13, 1);
 
-    x = 6.0f + x;
-    SetPos(x - 5.0f + now * (su * w + 18) / m, 6.0f + y);
+    SetPos((x = 6.0f + x) - 5.0f + now * (su * w + 18) / m, 6.0f + y);
     MakePacket(29, 1);
 
     SetColor(22);
@@ -748,11 +747,9 @@ void ccMenuWindow::DispSlideBar(int w, int now, int m)
 
 void ccMenuWindow::DispLineH(int h)
 {
-    float y;
+    float x = dx;
+    float y = dy;
     float len;
-    float x;
-    x = dx;
-    y = dy;
     SetType(1);
 
     len = 14.0f * h;
@@ -771,11 +768,9 @@ void ccMenuWindow::DispLineH(int h)
 
 void ccMenuWindow::DispLineV(int v)
 {
-    float x;
+    float x = dx;
+    float y = dy;
     float len;
-    float y;
-    x = dx;
-    y = dy;
     SetType(1);
 
     len = v * 20;
@@ -1305,7 +1300,7 @@ void ccFacePanel::Draw(float x, float y, int a)
     int n0;
     float hsx;
     int hp, mhp, sp, msp;
-    n0 = ccKanjiStrlen(saveData->GetSpcParam(0)->base.name);
+    n0 = ccKanjiStrlen(saveData->spcParam[0].base.name);
 
     win->SetColor(7);
     win->SetAlpha(a);
@@ -1349,7 +1344,7 @@ void ccFacePanel::Draw(float x, float y, int a)
     win->SetTexPos(84, 128, 1);
     win->SetTexelSize(8, 8);
 
-    hp = mhp = saveData->GetSpcParam(0)->maxHP;
+    hp = mhp = saveData->spcParam[0].maxHP;
     n0 = hp * 56 / mhp;
     win->SetDrawSize(n0, 8.0f);
     win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (24.0f + y));
@@ -1363,7 +1358,7 @@ void ccFacePanel::Draw(float x, float y, int a)
         win->MakePacket(0, 1);
     }
 
-    sp = msp = saveData->GetSpcParam(0)->maxSP;
+    sp = msp = saveData->spcParam[0].maxSP;
     n0 = sp * 56 / msp;
     win->SetDrawSize(n0, 8.0f);
     win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (52.0f + y));
@@ -1384,14 +1379,16 @@ void ccFacePanel::Draw(float x, float y, int a)
 
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 38.0f + y);
 
-    font->MakePacketStr("---/---", 0);
+    name = "---/---";
+    font->MakePacketStr(name, 0);
 
     font->SetColor(22);
     font->SetAlpha(a);
 
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 66.0f + y);
 
-    font->MakePacketStr("---/---", 0);
+    name = "---/---";
+    font->MakePacketStr(name, 0);
 
     face->SetColor(7);
     face->SetAlpha(a);

@@ -52,11 +52,6 @@ public:
 }; /* size 0x70 */
 typedef char check_size_ccScFadeTexDL[sizeof(ccScFadeTexDL) == 0x70 ? 1 : -1];
 
-// With integer initializers MWCC does not fold these, so a unit that uses one
-// loads its own copy from .rodata.
-static const float SCREEN_W = 512;
-static const float SCREEN_H = 384;
-
 class ccScFade {
 public:
     /* 0x00 */ int flipFlag;
@@ -67,10 +62,12 @@ public:
     ~ccScFade();
     void Init();
     void SendPacket();
-    int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = SCREEN_H);
-    int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = SCREEN_H);
-    int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = SCREEN_H);
-    int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = 448.0f);
+#pragma stale_hascall(0, 0, 1)
+    int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
+    int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
+    int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
+#pragma stale_hascall(0, 0, 0, 1)
+    int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 448.0f);
     void ContinueFade(int en, int t, int c1);
     int CheckFade(int pn);
     void DeleteFade(int pn);

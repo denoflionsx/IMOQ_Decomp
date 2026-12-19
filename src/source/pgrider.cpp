@@ -175,7 +175,7 @@ static inline char* CharName(ccChar* p)
 
 inline int FadeScreen(int t, int c0, int c1)
 {
-    return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+    return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
 static inline void FadeScreen(int& fd, int t, int c0, int c1)
@@ -184,7 +184,7 @@ static inline void FadeScreen(int& fd, int t, int c0, int c1)
     float y;
 
     y = x = 0.0f;
-    fd = scFadeDef->EntryFade(t, c0, c1, x, y, SCREEN_W, SCREEN_H);
+    fd = scFadeDef->EntryFade(t, c0, c1, x, y, 512.0f, 384.0f);
 }
 
 static void ccThPucciguso(ccTscb* tsm)
@@ -1191,7 +1191,7 @@ void ccPucciguso::CollisionTest()
 {
     posP[2] = pos[2] = ccLandHitCheck(pos, 0x20000001);
 
-    if (game->area && !dneFlag && hitResultNum) {
+    if (!dneFlag && hitResultNum) {
         if (hitResultNearest.face.attlibute & 0x80000) {
             pgR = 0;
             pgDIN = 1;
@@ -1257,6 +1257,12 @@ void ccPucciguso::CameraPosSet()
     cameraSet();
 }
 
+inline float* ccGetWorldPos(ccCoord* c)
+{
+    c->UpdateLWMatrix();
+    return c->lwMatrix[3];
+}
+
 void ccPucciguso::PawSmoke(float d, int mask)
 {
     int c;
@@ -1273,8 +1279,7 @@ void ccPucciguso::PawSmoke(float d, int mask)
     sceVu0RotMatrixZ(m, m, d);
     if (mask & 1) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 fl leg2", 0, 0);
-        op->UpdateLWMatrix();
-        sceVu0CopyVector(p, op->lwMatrix[3]);
+        sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
         s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
@@ -1285,8 +1290,7 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     if (mask & 2) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 fr leg2", 0, 0);
-        op->UpdateLWMatrix();
-        sceVu0CopyVector(p, op->lwMatrix[3]);
+        sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
         s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
@@ -1297,8 +1301,7 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     if (mask & 4) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 rl leg2", 0, 0);
-        op->UpdateLWMatrix();
-        sceVu0CopyVector(p, op->lwMatrix[3]);
+        sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
         s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
@@ -1309,8 +1312,7 @@ void ccPucciguso::PawSmoke(float d, int mask)
 
     if (mask & 8) {
         op = (ccObj*)clumpPG->GetObjAdrsF("OBJ_t0 rr leg2", 0, 0);
-        op->UpdateLWMatrix();
-        sceVu0CopyVector(p, op->lwMatrix[3]);
+        sceVu0CopyVector(p, ccGetWorldPos(op));
         p[3] = 1.0f;
         ZERO_VECTOR(s);
         s[1] = 0.1f * (0.075f * (-1.0f * speed) * (10 - rand() % 5));
@@ -1379,6 +1381,7 @@ void ccPucciguso::DrawPG()
 
     if (transDist != 0) {
         if (game->area == 0) {
+#pragma stale_hascall(0, 1)
             rate = ccGetCameraTransparency(pos, base->width, base->height, 4000.0f, 400.0f, near);
         }
         else {

@@ -63,7 +63,5 @@ extern int camRevLR;
 extern int camRevUD;
 extern CAMERA ecam;
 extern CAMERA tcam;
-extern sceVu0FVECTOR vibrateOffset;
-extern sceVu0FMATRIX vibrateMatrix;
 
 #endif

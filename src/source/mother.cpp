@@ -204,6 +204,8 @@ void ccGame::InitScene()
 
 void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
 {
+    int town2server[8] = { 0, 1, 2, 3, 4, 0, 1, 2 };
+
     townPrev = town;
     if (t >= -1) {
         town = t;
@@ -211,7 +213,9 @@ void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
     }
 
     serverPrev = server;
-    server = town;
+    if (town >= 0) {
+        server = town2server[town];
+    }
 
     fieldPrev = field;
     if (fd >= -1) {
@@ -265,7 +269,7 @@ void ccGame::ChangeArea(int a, int n)
 
 static inline void FadeScreen(int& fn, int t, int c0, int c1)
 {
-    fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+    fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
 }
 
 int ccGame::CheckSceneReplace()
@@ -497,7 +501,7 @@ restart:
                         FlipOff(game);
                         evTscb->mask &= ~2;
                         ccSleepThread(evTscb);
-                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, 512.0f, 384.0f);
                         while (1) {
                             game->fade->SendPacket();
                             fb = font;

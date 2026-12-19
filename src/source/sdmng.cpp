@@ -252,7 +252,6 @@ void ccSaveSys::EndReq()
         ccDeleteThread(tscb);
         tscb = 0;
     }
-    game->pauseFlag = 0;
 }
 
 void ccSaveSys::SlotSelectReq()
@@ -264,7 +263,6 @@ void ccSaveSys::SlotSelectReq()
 
 void ccSaveSys::LoadInfoReq(int pn)
 {
-    game->pauseFlag = 1;
     InitInfo();
 
     proccess = 3;
@@ -1050,7 +1048,6 @@ ccSaveData::ccSaveData()
 {
     char* sdc;
     int i;
-    saveDataEx = new ccSaveDataEx;
     sdc = (char*)this;
     for (i = 0; i < sizeof(ccSaveData); i++) {
         sdc[i] = 0;
@@ -1060,8 +1057,6 @@ ccSaveData::ccSaveData()
 
 ccSaveData::~ccSaveData()
 {
-    delete saveDataEx;
-    saveDataEx = 0;
 }
 
 ccSaveData* saveData;
@@ -1406,8 +1401,8 @@ void ccSaveData::LoadGame()
     ccSpcParamData* s;
     char* nl;
     int j;
-    for (i = 0; i < 21; i++) {
-        base = &GetSpcParam(i)->base;
+    for (i = 0; i < 18; i++) {
+        base = &spcParam[i].base;
         if (i == 0) {
             base->name = plName;
         }
@@ -1430,7 +1425,7 @@ void ccSaveData::LoadGame()
         }
         base->ccsname = nl;
 
-        GetSpcParam(i)->velocity = s->velocity;
+        spcParam[i].velocity = s->velocity;
     }
 
     SetDefaultWord();
@@ -1452,10 +1447,11 @@ void ccSaveData::ConvGame()
     ccSpcParam* d;
     ccItemList* il;
     short* sl;
-    for (i = 1; i < 21; i++) {
+    for (i = 1; i < 18; i++) {
         if (!(partyMemberFlag & (1 << i))) {
             s = &charTbl[i];
-            d = GetSpcParam(i);
+            d = &spcParam[i];
+
             d->base = s->base;
             d->maxHP = s->maxHP;
             d->maxSP = s->maxSP;
@@ -1464,22 +1460,27 @@ void ccSaveData::ConvGame()
             d->velocity = s->velocity;
             d->job = s->job;
             d->friendship = s->friendship;
-            il = GetItemList(i);
+
+            il = itemList[i];
             for (j = 0; j < 40; j++) {
                 il->id = -1;
                 il->category = -1;
                 il->num = 0;
                 il++;
             }
-            sl = GetSkillList(i);
+
+            sl = skillList[i];
             for (j = 0; j < 20; j++) {
                 *sl = -1;
                 sl++;
             }
         }
     }
+
     LoadGame();
+
     saveData->InitTradeItem();
+
     newGameFlag = 2;
 }
 
@@ -1665,16 +1666,16 @@ void ccSaveData::InitSpcParam()
     ccSpcParam* spc;
     ccItemList* il;
     if (newGameFlag == 0 || newGameFlag == 2) {
-        for (i = 1; i < 21; i++) {
-            if (newGameFlag == 0 || !(partyMemberFlag & (1 << i)) || i == 2) {
-                ChangeEquipment(i, ccGetJobWeaponCategory(GetSpcParam(i)->job), -1);
+        for (i = 1; i < 18; i++) {
+            if (newGameFlag == 0 || !(partyMemberFlag & (1 << i))) {
+                ChangeEquipment(i, ccGetJobWeaponCategory(spcParam[i].job), -1);
                 ChangeEquipment(i, 6, -1);
                 ChangeEquipment(i, 7, -1);
                 ChangeEquipment(i, 8, -1);
                 ChangeEquipment(i, 9, -1);
 
                 il1 = spcDefaultItemList[i];
-                spc = GetSpcParam(i); // unused
+
                 for (j = 0; j < 10; j++) {
                     if (il1->category >= 0) {
                         AddItem(i, il1->category, il1->id, il1->num);
@@ -1686,7 +1687,7 @@ void ccSaveData::InitSpcParam()
     }
 
     if (newGameFlag == 0) {
-        spc = GetSpcParam(0);
+        spc = &spcParam[0];
 
         ChangeEquipment(0, ccGetJobWeaponCategory(spc->job), -1);
         ChangeEquipment(0, 6, -1);
@@ -1711,20 +1712,20 @@ void ccSaveData::InitSpcParam()
         if (parodyFlag) {
             switch (volumeNum) {
             default:
-                GetSpcParam(0)->base.level = 1;
-                ccSetLevelParam(GetSpcParam(0), 20);
+                spcParam[0].base.level = 1;
+                ccSetLevelParam(&spcParam[0], 20);
                 break;
             case 2:
-                GetSpcParam(0)->base.level = 30;
-                ccSetLevelParam(GetSpcParam(0), 50);
+                spcParam[0].base.level = 30;
+                ccSetLevelParam(&spcParam[0], 50);
                 break;
             case 3:
-                GetSpcParam(0)->base.level = 50;
-                ccSetLevelParam(GetSpcParam(0), 70);
+                spcParam[0].base.level = 50;
+                ccSetLevelParam(&spcParam[0], 70);
                 break;
             case 4:
-                GetSpcParam(0)->base.level = 70;
-                ccSetLevelParam(GetSpcParam(0), 90);
+                spcParam[0].base.level = 70;
+                ccSetLevelParam(&spcParam[0], 90);
                 break;
             }
             AddItem(0, 15, 0, 50);
@@ -1748,8 +1749,8 @@ void ccSaveData::SetSpcBaseMsg()
     int i;
     ccCharBaseParam* base;
 
-    for (i = 1; i < 21; i++) {
-        base = &GetSpcParam(i)->base;
+    for (i = 1; i < 18; i++) {
+        base = &spcParam[i].base;
         base->msg = spcMsgTbl[i];
     }
 }
@@ -1859,11 +1860,11 @@ void ccSaveData::SetSpcItemTown()
 
 void ccSaveData::InitTradeItem()
 {
-    ccItemList* il;
-    ccTradeList* tl;
-    for (int i = 1; i < 21; i++) {
+    for (int i = 1; i < 18; i++) {
+        ccItemList* il;
+        ccTradeList* tl;
         int j;
-        il = GetSpcTradeList(i - 1);
+        il = spcTradeList[i - 1];
         tl = spcDefTradeList[i - 1];
         for (j = 0; j < 16; j++) {
             *il = tl->lst;
@@ -1872,17 +1873,12 @@ void ccSaveData::InitTradeItem()
         }
     }
 
-    for (int i = 0; i < 54; i++) {
+    for (int i = 0; i < 48; i++) {
+        ccItemList* il;
+        ccTradeList* tl;
         int j;
-        if (i >= 48) {
-            il = saveDataEx->GetNpcTradeList(i - 48);
-            tl = npcDefTradeList[i];
-        }
-        else {
-            il = npcTradeList[i];
-            tl = npcDefTradeList[i];
-        }
-
+        il = npcTradeList[i];
+        tl = npcDefTradeList[i];
         for (j = 0; j < 16; j++) {
             *il = tl->lst;
             tl++;
@@ -1905,13 +1901,11 @@ void ccSaveData::InitTradeItem()
 
 void ccSaveData::SetTradeItemTown()
 {
-    ccItemList* il;
-    ccTradeList* tl;
-    ccItemList* ilt;
-
-    for (int i = 1; i < 21; i++) {
+    for (int i = 1; i < 18; i++) {
+        ccItemList* il;
+        ccTradeList* tl;
         int j;
-        il = GetSpcTradeList(i - 1);
+        il = spcTradeList[i - 1];
         tl = spcDefTradeList[i - 1];
         for (j = 0; j < 16; j++) {
             if (tl->sw) {
@@ -1922,18 +1916,12 @@ void ccSaveData::SetTradeItemTown()
         }
     }
 
-    for (int i = 0; i < 54; i++) {
+    for (int i = 0; i < 48; i++) {
+        ccItemList* il;
+        ccTradeList* tl;
         int j;
-        if (i >= 48) {
-            il = saveDataEx->GetNpcTradeList(i - 48);
-            tl = npcDefTradeList[i];
-        }
-        else {
-            il = npcTradeList[i];
-            tl = npcDefTradeList[i];
-        }
-
-        ilt = il;
+        il = npcTradeList[i];
+        tl = npcDefTradeList[i];
         for (j = 0; j < 15; j++) {
             if (tl->sw) {
                 *il = tl->lst;
@@ -1956,61 +1944,61 @@ void ccSaveData::SetTradeItemTown()
             fe0 = 0;
             switch (ca) {
             case 0:
-                id = GetSpcParam(0)->equipment.weapon;
+                id = spcParam[0].equipment.weapon;
                 fe = feTbl1;
                 fe0 = feTbl1;
                 im = f_limitTbl[game->server + 10];
                 break;
             case 1:
-                id = GetSpcParam(0)->equipment.weapon;
+                id = spcParam[0].equipment.weapon;
                 fe = feTbl2;
                 fe0 = feTbl1;
                 im = f_limitTbl[game->server + 10];
                 break;
             case 3:
-                id = GetSpcParam(0)->equipment.weapon;
+                id = spcParam[0].equipment.weapon;
                 fe = feTbl4;
                 fe0 = feTbl1;
                 im = f_limitTbl[game->server + 10];
                 break;
             case 4:
-                id = GetSpcParam(0)->equipment.weapon;
+                id = spcParam[0].equipment.weapon;
                 fe = feTbl5;
                 fe0 = feTbl1;
                 im = f_limitTbl[game->server + 10];
                 break;
             case 5:
-                id = GetSpcParam(0)->equipment.weapon;
+                id = spcParam[0].equipment.weapon;
                 fe = feTbl6;
                 fe0 = feTbl1;
                 im = f_limitTbl[game->server + 10];
                 break;
             case 2:
-                id = GetSpcParam(0)->equipment.weapon;
+                id = spcParam[0].equipment.weapon;
                 fe = feTbl3;
                 fe0 = feTbl1;
                 im = f_limitTbl[game->server + 15];
                 break;
             case 6:
-                id = GetSpcParam(0)->equipment.head;
+                id = spcParam[0].equipment.head;
                 fe = feTblH;
                 fe0 = feTblH;
                 im = f_limitTbl[game->server + 10];
                 break;
             case 7:
-                id = GetSpcParam(0)->equipment.body;
+                id = spcParam[0].equipment.body;
                 fe = feTblA;
                 fe0 = feTblA;
                 im = f_limitTbl[game->server + 10];
                 break;
             case 8:
-                id = GetSpcParam(0)->equipment.arm;
+                id = spcParam[0].equipment.arm;
                 fe = feTblG;
                 fe0 = feTblG;
                 im = f_limitTbl[game->server + 10];
                 break;
             case 9:
-                id = GetSpcParam(0)->equipment.leg;
+                id = spcParam[0].equipment.leg;
                 fe = feTblB;
                 fe0 = feTblB;
                 im = f_limitTbl[game->server + 10];
@@ -2032,8 +2020,10 @@ void ccSaveData::SetTradeItemTown()
                     }
                 }
                 if (im == 0) {
+                    ccItemList* ilt;
                     int j;
                     im = 0;
+                    ilt = npcTradeList[i];
                     for (j = 0; j < 15; j++) {
                         if (ilt->category == ca && ilt->id == id) {
                             im++;
@@ -2120,7 +2110,7 @@ int ccCheckSkillCount(ccEquipment* eq, int sn, ccSpcParam* d)
 
 int ccSaveData::GetEquipmentNum(int id, int type)
 {
-    ccSpcParam* d = GetSpcParam(id);
+    ccSpcParam* d = &spcParam[id];
     ccEquipment* eq = &d->equipment;
     return ccGetEquipmentNum(eq, type);
 }
@@ -2158,9 +2148,9 @@ int ccGetEquipmentNum(ccEquipment* eq, int type)
 
 void ccSaveData::ChangeEquipment(int id, int type, int e)
 {
-    ccSpcParam* d = GetSpcParam(id);
+    ccSpcParam* d = &spcParam[id];
     ccEquipment* eq = &d->equipment;
-    ccChangeEquipment(eq, GetSkillList(id), type, e, d);
+    ccChangeEquipment(eq, skillList[id], type, e, d);
 }
 
 void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* d)
@@ -2260,7 +2250,7 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
 
 void ccSaveData::AddSkill(int pid, int n)
 {
-    ccAddSkill(GetSkillList(pid), n);
+    ccAddSkill(skillList[pid], n);
 }
 
 void ccAddSkill(short* sl, int n)
@@ -2339,7 +2329,7 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
         impItemList[iid] = n;
     }
     else {
-        il0 = GetItemList(pid);
+        il0 = itemList[pid];
         il1 = 0;
 
         for (int i = 0; i < 40; i++) {
@@ -2368,7 +2358,7 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
             il1->num = in;
         }
 
-        il0 = GetItemList(pid);
+        il0 = itemList[pid];
 
         for (int c = 0; c < 15; c++) {
             ca = addItemCategoryTbl[c][0];
@@ -2419,7 +2409,7 @@ int ccSaveData::GetItemNum(int pid, int ca, int iid)
         ret = impItemList[iid];
     }
     else {
-        il = GetItemList(pid);
+        il = itemList[pid];
         for (i = 0; i < 40; i++) {
             if (il->id == iid && il->category == ca) {
                 ret = il->num;
@@ -2439,7 +2429,7 @@ int ccSaveData::GetItemSlot(int pid)
 
     ret = -1;
 
-    il = GetItemList(pid);
+    il = itemList[pid];
     for (i = 0; i < 40; i++) {
         if (il->id < 0 && il->category < 0) {
             ret = i;
@@ -2484,7 +2474,7 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
         impItemList[iid] = n0;
     }
     else {
-        il = GetItemList(pid);
+        il = itemList[pid];
         for (i = 0; i < 40; i++) {
             if (il->id == iid && il->category == ca) {
                 if (il->num > n) {
@@ -2616,7 +2606,7 @@ void ccSaveData::AddFriendship(int sid, int num)
 {
     int lim[5] = { 1000, 250, 500, 750, 1000 };
     ccSpcParam* d;
-    d = GetSpcParam(sid);
+    d = &spcParam[sid];
     d->friendship += num;
     if (d->friendship < 0) {
         d->friendship = 0;
@@ -2630,7 +2620,7 @@ void ccSaveData::DelSpcTradeList(int pid, int n)
 {
     ccItemList* il;
 
-    il = &GetSpcTradeList(pid)[n];
+    il = &spcTradeList[pid][n];
     il->category = -1;
     il->id = -1;
     il->num = 0;
@@ -2640,7 +2630,7 @@ void ccSaveData::DelNpcTradeList(int pid, int n)
 {
     ccItemList* il;
 
-    il = &GetNpcTradeList(pid)[n];
+    il = &npcTradeList[pid][n];
     il->category = -1;
     il->id = -1;
     il->num = 0;
@@ -2825,12 +2815,7 @@ int ccSaveData::CheckTradeCount(int charType, int id)
 
     ret = -1;
     if (charType & 4) {
-        if (id >= 18) {
-            ret = saveDataEx->pcTradeCount[id - 18];
-        }
-        else {
-            ret = pcTradeCount[id - 1];
-        }
+        ret = pcTradeCount[id - 1];
     }
     else if (charType & 0x18) {
         if (id >= 30 && id < 66) {
@@ -2838,24 +2823,6 @@ int ccSaveData::CheckTradeCount(int charType, int id)
         }
         else if (id >= 66 && id < 80) {
             ret = pcTradeCount[id - 13];
-        }
-        else if (id == 181) {
-            ret = saveDataEx->pcTradeCount[3];
-        }
-        else if (id == 180) {
-            ret = saveDataEx->pcTradeCount[4];
-        }
-        else if (id == 182) {
-            ret = saveDataEx->pcTradeCount[5];
-        }
-        else if (id == 183) {
-            ret = saveDataEx->pcTradeCount[6];
-        }
-        else if (id == 121) {
-            ret = saveDataEx->pcTradeCount[7];
-        }
-        else if (id == 120) {
-            ret = saveDataEx->pcTradeCount[8];
         }
     }
     return ret;
@@ -2903,50 +2870,21 @@ void ccSaveData::AddTradeCount(int charType, int id)
 {
     int idn;
 
+    idn = 0;
     if (charType & 4) {
-        if (id >= 18) {
-            saveDataEx->AddTradeCount(id - 18);
-        }
-        else {
-            pcTradeCount[id - 1]++;
-            if (pcTradeCount[id - 1] > 99) {
-                pcTradeCount[id - 1] = 99;
-            }
-        }
+        idn = id - 1;
     }
     else if (charType & 0x18) {
         if (id >= 30 && id < 66) {
             idn = id - 13;
-            pcTradeCount[idn]++;
-            if (pcTradeCount[idn] > 99) {
-                pcTradeCount[idn] = 99;
-            }
         }
         else if (id >= 66 && id < 80) {
             idn = id - 13;
-            pcTradeCount[idn]++;
-            if (pcTradeCount[idn] > 99) {
-                pcTradeCount[idn] = 99;
-            }
         }
-        else if (id == 181) {
-            saveDataEx->AddTradeCount(3);
-        }
-        else if (id == 180) {
-            saveDataEx->AddTradeCount(4);
-        }
-        else if (id == 182) {
-            saveDataEx->AddTradeCount(5);
-        }
-        else if (id == 183) {
-            saveDataEx->AddTradeCount(6);
-        }
-        else if (id == 121) {
-            saveDataEx->AddTradeCount(7);
-        }
-        else if (id == 120) {
-            saveDataEx->AddTradeCount(8);
-        }
+    }
+    pcTradeCount[idn]++;
+    if (pcTradeCount[idn] > 99) {
+        pcTradeCount[idn] = 99;
     }
 }
 

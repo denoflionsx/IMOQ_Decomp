@@ -389,9 +389,6 @@ void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, 
     dp[3] = 1.0f;
 }
 
-static const int kClipX = (int)((int)(SCREEN_W / 2.0f) + 96.0f);
-static const int kClipY = (int)((int)(SCREEN_H / 2.0f) + 96.0f);
-
 void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
 {
     class S {
@@ -419,8 +416,7 @@ void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
         k = 0;
     }
 
-    if ((abs(s->v1.i32[0] - 0x8000) > (kClipX << 4) && abs(s->v2.i32[0] - 0x8000) > (kClipX << 4))
-        || (abs(s->v1.i32[1] - 0x8000) > (kClipY << 4) && abs(s->v2.i32[1] - 0x8000) > (kClipY << 4))) {
+    if ((abs(s->v1.i32[0] - 0x8000) > 0x1600 && abs(s->v2.i32[0] - 0x8000) > 0x1600) || (abs(s->v1.i32[1] - 0x8000) > 0x1200 && abs(s->v2.i32[1] - 0x8000) > 0x1200)) {
         k = 0;
     }
 
@@ -599,7 +595,7 @@ ccPrimRadiate::~ccPrimRadiate()
 void ccPrimRadiate::init()
 {
     ZERO_VECTOR(pos);
-    ZeroVector(rot);
+    *(u_long128*)rot = 0;
 
     type = info->type;
     pnum = info->pnum;
@@ -729,6 +725,7 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
     if (lgt) {
         lgt->farDownStart = 0.0f;
         lgt->SetFar(1000.0f, 1000000.0f);
+#pragma stale_hascall(0, 1)
 
         lgt->SetColor(col0 & 0xFFFFFF, 1.0f);
     }
@@ -1534,7 +1531,7 @@ static void mov2rot(float* mov, float* rot, float*)
     yd = atan2f(xx, zz) - 1.5707964f;
     ccPiLimit(&yd);
 
-    ZeroVector(lrot);
+    *(u_long128*)lrot = 0;
     lrot[1] = -yd;
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
@@ -1550,7 +1547,7 @@ static void mov2rot(float* mov, float* rot, float*)
 
     zd = atan2f(yy, xx);
 
-    ZeroVector(lrot);
+    *(u_long128*)lrot = 0;
     lrot[2] = -zd;
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
@@ -2638,16 +2635,16 @@ void ccEnemyWeapon::dispCell()
         pnum = 0;
 
         for (i = 0; i < cellNum; i++) {
-            lc = &cell[i];
+            c_cell = &cell[i];
 
-            if (lc->life) {
+            if (c_cell->life) {
                 for (j = 0; j < edgeNum - 1; j++) {
                     pnum++;
                 }
             }
 
             for (j = 0; j < edgeNum; j++) {
-                lv = &lc->vert[j];
+                lv = &c_cell->vert[j];
                 lv->calcFlag = 0;
             }
         }

@@ -590,8 +590,9 @@ void CLOUD::Move()
     case 0:
         pos[0] += speed;
         ccTransPosW2P(lp, pos);
+        l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
 
-        if (sqrtf(lp[0] * lp[0] + lp[1] * lp[1]) > 5000.0f) {
+        if (l > 5000.0f) {
             SetPos();
         }
         break;
@@ -616,8 +617,9 @@ void CLOUD::Move()
     case 3:
         pos[0] += speed;
         ccTransPosW2P(lp, pos);
+        l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
 
-        if (sqrtf(lp[0] * lp[0] + lp[1] * lp[1]) > 3000.0f) {
+        if (l > 3000.0f) {
             SetPos();
         }
         break;

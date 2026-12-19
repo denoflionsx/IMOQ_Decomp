@@ -1,0 +1,21 @@
+#line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\iostream"
+// Partial MSL iostream
+#ifndef MSL_LIB_IOSTREAM
+#define MSL_LIB_IOSTREAM
+
+#include "istream"
+#include "ostream"
+
+namespace std {
+extern istream cin;
+extern ostream cout;
+extern ostream clog;
+extern ostream cerr;
+
+extern wistream wcin;
+extern wostream wcout;
+extern wostream wclog;
+extern wostream wcerr;
+}
+
+#endif

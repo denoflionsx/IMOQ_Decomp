@@ -945,6 +945,7 @@ void ccBoss05::OnThinkEscape()
         break;
     }
 }
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
 
 void ccBoss05::OnThinkDmg()
 {

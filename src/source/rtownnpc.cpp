@@ -1894,7 +1894,7 @@ static void rTownNPCInfluence(ccChar* p)
 void ccAddRtpcWeapon(int id)
 {
     if (id >= 30) {
-        if ((id <= 137 || id >= 159) && (id <= 167 || id >= 180)) {
+        if (id <= 137 || id >= 159) {
             char* ccs;
 
             if (id < 128) {
@@ -1907,11 +1907,6 @@ void ccAddRtpcWeapon(int id)
             else if (id >= 159 && id < 168) {
                 id -= 159;
                 ccs = tvpcWeaponName[id];
-            }
-            // Weapons 180 to 183
-            else if (id >= 180 && id < 184) {
-                id -= 180;
-                ccs = rtpcWeaponNameEx[id];
             }
             else {
                 return;

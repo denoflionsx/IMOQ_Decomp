@@ -3,7 +3,6 @@
 
 #include "eetypes.h"
 #include "source/calc.h"
-#include "source/ccSaveData.h"
 #include "source/fractal.h"
 #include "source/mother.h"
 #include "source/sobj.h"
@@ -50,8 +49,6 @@ EVENTAREAB0::EVENTAREAB0()
     sw[1] = 1;
 
     layerSw = 0;
-    lastStage = 0;
-    lastFloor = 0;
 
     // The same model and light tables serve all eight boss fields.
     // Bytes 6 and 8 select the scene in both the MDL and LGT chunk names.
@@ -147,7 +144,6 @@ EVENTAREAB0::EVENTAREAB0()
         ccs2 = ccStream::GetCCSAdrs("se4_8");
         lastStage = new ccAnm;
         lastStage->SetAnm((ccAnmChunk*)ccs2->GetChunkAdrsF("ANM_se4_8bac1a", 0), 0);
-        lastFloor = new ccClump((ccClumpChunk*)GetChunk(ccs2, "CMP_se4_8f01"));
         break;
     }
 
@@ -192,51 +188,51 @@ EVENTAREAB0::EVENTAREAB0()
     switch (game->field) {
     case 1:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_5bac1a", 0), 0);
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5clo2"));
+        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_5bac1", 0));
+        bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_5clo1", 0));
+        bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_5clo2", 0));
         break;
     case 2:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_3bac1a", 0), 0);
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3clo2"));
+        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_3bac1", 0));
+        bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_3clo1", 0));
+        bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_3clo2", 0));
         break;
     case 3:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_4bac1a", 0), 0);
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4clo2"));
+        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_4bac1", 0));
+        bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_4clo1", 0));
+        bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_4clo2", 0));
         break;
     case 4:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se3_2bac1a", 0), 0);
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2clo2"));
+        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_2bac1", 0));
+        bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_2clo1", 0));
+        bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_2clo2", 0));
         break;
     case 5:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se3_4bac1a", 0), 0);
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4clo2"));
+        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_4bac1", 0));
+        bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_4clo1", 0));
+        bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_4clo2", 0));
         break;
     case 6:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se4_3bac1a", 0), 0);
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3clo2"));
+        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_3bac1", 0));
+        bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_3clo1", 0));
+        bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_3clo2", 0));
         break;
     case 7:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se4_5bac1a", 0), 0);
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5clo2"));
+        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_5bac1", 0));
+        bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_5clo1", 0));
+        bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_5clo2", 0));
         break;
     case 8:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se4_7bac1a", 0), 0);
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7clo2"));
+        bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_7bac1", 0));
+        bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_7clo1", 0));
+        bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_7clo2", 0));
         break;
     }
     bg[0]->SetFogSw(0);
@@ -294,10 +290,6 @@ EVENTAREAB0::EVENTAREAB0()
         }
     }
     stageSW = 0;
-    // Event status 55 resumes the last field in its second stage.
-    if (game->field == 8 && saveData->eventStatus[55]) {
-        NextStage();
-    }
 }
 
 EVENTAREAB0::~EVENTAREAB0()
@@ -306,8 +298,9 @@ EVENTAREAB0::~EVENTAREAB0()
     for (i = 0; i < 54; i++) {
         delete fly[i];
     }
-    delete lastStage;
-    delete lastFloor;
+    if (game->field == 8) {
+        delete lastStage;
+    }
 }
 
 void EVENTAREAB0::DrawBG()
@@ -469,26 +462,9 @@ void EVENTAREAB0::Draw()
     }
     else {
         sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-        worldman->SetActiveLayer(1);
         lastStage->AnimateForward();
         lastStage->SetMatrix_PosRotZYX(pos, rot);
         lastStage->Draw();
-        worldman->SetActiveLayer(4);
-        if (floorSw) {
-            lastFloor->SetMatrix_PosRotZYX(pos, rot);
-            lastFloor->Draw();
-        }
-        worldman->SetActiveLayer(0);
-    }
-}
-
-void EVENTAREAB0::SetFloorSw(int sw)
-{
-    if (sw == 1) {
-        floorSw = 1;
-    }
-    else {
-        floorSw = 0;
     }
 }
 void EVENTAREAB0::NextStage()
@@ -504,11 +480,9 @@ void EVENTAREAB0::NextStage()
             anmArray[i] = 0;
         }
         for (i = lightNum - 1; i > 0; i--) {
-            cc3d->lightGrp.DelGrp(lightList[i]);
+            RemoveLight(lightList[i]);
         }
         stageSW = 1;
-        floorSw = 1;
-        lastFloor->HitEnable();
         lastStage->HitEnable();
         lastStage->SetHitMatrix();
     }

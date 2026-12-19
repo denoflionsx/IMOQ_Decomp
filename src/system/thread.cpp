@@ -92,7 +92,6 @@ ccTscb* ccStartThread(void (*func)(void*), int pri, int size)
     return tscb;
 }
 
-#pragma optimization_level 1
 void ccDeleteThread(ccTscb* tscb)
 {
     if (!(tscb->mask & 1)) {
@@ -329,7 +328,9 @@ void ccThControl(void*)
                     }
                     else if (tscb->del >= 3) {
                         prev->link = tscb->link;
-                        FixTscbEnd(tscb, prev);
+                        if (tscb == tscbEnd->link) {
+                            tscbEnd->link = prev;
+                        }
                         if (tscb->func) {
                             tscb->func(tscb->tmng);
                         }
@@ -342,7 +343,7 @@ void ccThControl(void*)
                 }
 
                 if (tscb->mask & 8) {
-                    tscb->mask = *(volatile int*)&tscb->mask & ~8;
+                    tscb->mask &= ~8;
                     ResumeThread(tscb->tid);
 
                     continue;

@@ -57,17 +57,16 @@ ccSpcChar* ccFellow16Start(int listNum, int cmd)
 void ccThFellow16Delete(void*)
 {
     int num;
+    int del;
     int pf;
-    int recall;
-
     num = fw->SpcListNum;
+
     pf = fw->partyFlag;
-    recall = fw->recallFlag;
 
     delete fw;
     fw = 0;
 
-    if (pf != 1 && !recall) {
+    if ((del = pf) != 1) {
         ccSpcManager.DelSpc(num);
     }
 }

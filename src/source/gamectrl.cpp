@@ -1436,7 +1436,7 @@ int ccCalcTagPos(sceVu0FVECTOR& pos, sceVu0IVECTOR& hv, float* ofs)
     sceVu0RotTransPers(hv, sysLayer.view->world_screen, pos, 0);
 
     if ((unsigned int)hv[2] < 0xFFFFFFF && hv[2] > 0) {
-        hv[0] -= (2048.0f - SCREEN_W / 2.0f) * 16.0f;
+        hv[0] -= (2048.0f - 512.0f / 2.0f) * 16.0f;
         hv[0] /= 16;
         hv[1] -= 0x8000;
         hv[1] += 0xE00;

@@ -132,7 +132,7 @@ void ccFellow::Initialize(char** mtbl)
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = ((ccSpcParam*)personality)->base.width;
-    bodyHit.height = ((ccSpcParam*)personality)->base.height / 1.66f;
+    bodyHit.height = ((ccSpcParam*)personality)->base.height / 2.0f;
     bodyHit.type = 6;
     bodyHit.mask2 = 0x40000001;
 
@@ -156,7 +156,7 @@ void ccFellow::Initialize(char** mtbl)
         if (!game->areaPrev) {
             info = worldman->GetEventAreaInfo();
 
-            if (ccCheckGtHack() && gateHackingOutID != -1) {
+            if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
                 dispSW = 0;
 
                 dispWait = 0x41;
@@ -207,10 +207,7 @@ void ccFellow::Initialize(char** mtbl)
     }
 
     motionTbl = mtbl;
-    {
-        char* name = motionTbl[actNum];
-        anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
-    }
+    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(motionTbl[actNum], 0), 0);
 
     NoteFunc(anm) = ccFellowCheckNote;
 
@@ -847,7 +844,7 @@ void ccFellow::Action()
             case 0:
                 SetActNum(1);
 
-                if (ai && game->GetArea() != 0 && game->inBattle != 1 && ghostFlag == 0) {
+                if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
 
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
@@ -857,7 +854,7 @@ void ccFellow::Action()
 
                 SetActNum(3);
 
-                if (ai && game->GetArea() != 0 && game->inBattle != 1 && ghostFlag == 0) {
+                if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
 
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);

@@ -753,7 +753,7 @@ void ccEnemy::moveEnemy()
         lf = ccHitCheckLM2(ap, bp, 0x40000002);
 
         if (-1.0f != lf) {
-            ZeroVector(mvec);
+            *(u_long128*)mvec = 0;
         }
         else {
             sceVu0SubVector(mvec, hp1, lpos);
@@ -832,6 +832,7 @@ void ccEnemy::moveEnemy()
 
         if (retry) {
             for (i = 0; i < retry; i++) {
+#pragma stale_hascall(0, 0, 0, 1)
                 ccSetDist(&hitSpd, 0.8f, 0.06f);
             }
         }
@@ -980,6 +981,7 @@ void ccEnemy::dispEnemy()
     ccSys->spadAdrs = (upointer)s;
 
     if (ccs2Flag) {
+#pragma stale_hascall(0, 1)
         ltrans = ccGetCameraTransparency(pos, bParam->width, bParam->height, 7000.0f, 600.0f);
 
         ltrans *= setTransparency;
@@ -1159,7 +1161,7 @@ void ccEnemy::defaultThink()
 
         if (atkNum == 4 || atkNum == 5) {
             if (ccSkillRangeCheck(skillParam, targetDist)) {
-                skillTarget->EntryAffect(this, 5, 0, 0, 0);
+                targetPtr->EntryAffect(this, 5, 0, 0, 0);
             }
         }
 
@@ -1252,7 +1254,6 @@ void ccEnemy::interruptThink()
         madFlag = 0;
 
         selectTarget();
-        setAct(0);
     }
 
     if (madFlag) {
@@ -1353,7 +1354,7 @@ void ccEnemy::interruptThink()
 
             saveData->AddEnemyKill(eneId);
 
-            saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
+            saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
         }
 
         break;
@@ -1909,10 +1910,12 @@ unsigned char ccEnemy::selectAttack()
     lper = 0.5f + ccRandF(0.5f);
 
     lpt = 0.0f;
-    for (i = 0; i < skillNum; i++) {
-        if (lsp[i]) {
-            lpt += lsp[i];
+    for (lsi = 0; lsi < skillNum; lsi++) {
+        if (lsp[lsi]) {
+            lpt += lsp[lsi];
             if (lper < lpt) {
+                i = lsi;
+
                 goto found;
             }
         }
@@ -2305,6 +2308,7 @@ void ccEnemy::actEscape(int escType, float escReduce)
     switch (escType) {
     case 0:
     default:
+#pragma stale_hascall(0, 1)
         actMove(crisisDirc, crisisRate / 5.0f * escReduce, crisisDirc, 0.1f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
 
         break;
@@ -2334,6 +2338,7 @@ void ccEnemy::actEscapeX()
         if (selectAttack()) {
             setAct(6);
 
+#pragma stale_hascall(0, 0, 0, 1)
             actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -2343,6 +2348,7 @@ void ccEnemy::actEscapeX()
         return;
     }
 
+#pragma stale_hascall(0, 1)
     escapeParam = 1.1f + ccRandF(0.2f);
 
     crisisParam = 10.0f * crisisRate;
@@ -2373,5 +2379,6 @@ void ccEnemy::actEscapeX()
 
     crisisRaise = 0.2f;
 
+#pragma stale_hascall(0, 1)
     actMove(crisisDirc, crisisRaise, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
 }

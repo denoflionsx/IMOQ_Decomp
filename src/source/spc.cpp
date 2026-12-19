@@ -1821,7 +1821,7 @@ void ccAddRequestFileListSpc()
         }
     }
 
-    if ((game->GetArea() == 1 || (worldman->GetFieldType() == 4 && game->dungeon == 0)) && game->areaPrev == 0) {
+    if ((game->area == 1 || (worldman->GetFieldType() == 4 && game->dungeon == 0)) && game->areaPrev == 0) {
         info = worldman->GetEventAreaInfo();
 
         if (ccCheckGtHack()) {
@@ -1902,30 +1902,6 @@ void ccAddRequestFileListSpc()
 
                 gateHackingOutID = 18;
                 break;
-            case 0x64:
-                gateHackingOutID = 19;
-                break;
-            case 0x65:
-                gateHackingOutID = 20;
-                break;
-            case 0x66:
-                gateHackingOutID = 21;
-                break;
-            case 0x67:
-                gateHackingOutID = 22;
-                break;
-            case 0x68:
-                gateHackingOutID = 23;
-                break;
-            case 0x69:
-                gateHackingOutID = 24;
-                break;
-            case 0x6A:
-                gateHackingOutID = 25;
-                break;
-            case 0x6C:
-                gateHackingOutID = 26;
-                break;
             default:
 
                 gateHackingOutID = -1;
@@ -1994,11 +1970,11 @@ void ccSpcCheckLevelUp()
     if (game->area == 0) {
         return;
     }
-    for (n = 1; n < 21; n++) {
+    for (n = 1; n < 18; n++) {
         if (saveData->IsPartyMember(n)) {
             if (CheckPartyMemberExp(saveData, n)) {
                 if (checkPartyMenberNum(n) == -1) {
-                    p = saveData->GetSpcParam(n);
+                    p = &saveData->spcParam[n];
                     tbl = &LevelUpParamTbl[p->base.id];
                     elm = &p->elm;
 

@@ -61,7 +61,14 @@ def compute_dead_sections(manifest):
             if sec.name in ALLOC_SECS and sec['sh_size'] > 0:
                 raw_sections[(oname, idx)] = (sec.name, target, sec_rels[idx])
 
+    retail = {obj['name'] for obj in objects if obj.get('retail')}
+
     def resolve(target, name, prefer_local=False):
+        # A split object already holds the copies of inline functions that the retail linker kept.
+        for scope in (target, 'main'):
+            for node in global_defs.get((scope, name), ()):
+                if node[0] in retail:
+                    return node
         order = (target, 'main', 'ANY_OVL') if prefer_local else ('main', target, 'ANY_OVL')
         for scope in order:
             cands = global_defs.get((scope, name))
@@ -69,7 +76,6 @@ def compute_dead_sections(manifest):
                 return cands[0]
         return None
 
-    retail = {obj['name'] for obj in objects if obj.get('retail')}
     roots = {node for node in raw_sections if node[0] in retail}
     ep = resolve('main', 'ENTRYPOINT')
     if ep:

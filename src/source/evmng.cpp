@@ -5788,7 +5788,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccScFade* fd = ccMenu->menuFade;
                 // Clears the fades first
                 fd->Init();
-                int fn = fd->EntryFade(eos->cnt, 0, eos->alpha << 24, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                int fn = fd->EntryFade(eos->cnt, 0, eos->alpha << 24, 0.0f, 0.0f, 512.0f, 448.0f);
 
                 eventMng->fadeNum = fn;
             }
@@ -5808,7 +5808,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else {
                     fd->Init();
-                    fn = fd->EntryFade(eos->cnt, eos->alpha << 24, 0, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                    fn = fd->EntryFade(eos->cnt, eos->alpha << 24, 0, 0.0f, 0.0f, 512.0f, 448.0f);
                     eventMng->fadeNum = fn;
                 }
             }
@@ -6193,18 +6193,12 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
 {
     int i;
     ccLayer* msgLayer;
-    if (eventMng->enablePhase >= 4) {
+    i = eventMng->enablePhase;
+    if (i >= 4) {
         i = game->GetStatus();
         if (i == 2 || i == 3) {
-            // The desktop menu may be gone
-            if (!dtMenu) {
-                return;
-            }
             while (dtMenu->CheckMenuType() != -1 && dtMenu->CheckMenuType() != 7) {
                 ccBreathThread(1);
-                if (!dtMenu) {
-                    return;
-                }
             }
             if (dtMenu->menu == -1) {
                 dtMenu->openReqNum = 7;
@@ -6217,7 +6211,6 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
             }
             ccMsg->Close();
             SetExternFlag(dtMenu, 1);
-            ccBreathThread(1);
         }
         else {
             while (ccMenu->CheckMenuType() != -1) {
@@ -6235,6 +6228,7 @@ void ccEvent::DispInfo(char* str0, char* str1, char* str2)
         return;
     }
 
+#pragma stale_hascall(0, 0, 0, 1, 0, 0, 0, 0, 0, 1)
     msgLayer = new ccLayer(242, 0);
     msgLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
     ccInitMenuWindow(msgLayer);
@@ -6981,13 +6975,6 @@ void ccEvent::CamzCtrl()
     };
     ccEvCamz* lzp;
     S* s;
-    sceVu0FVECTOR cp;
-    sceVu0FVECTOR vp;
-    sceVu0FVECTOR vo;
-    sceVu0FVECTOR vd;
-    sceVu0FMATRIX mm;
-    float dz;
-    float dd;
     s = (S*)ccSpadAlloc(sizeof(S));
 
     lzp = &cam.zcam[0];
@@ -7015,30 +7002,6 @@ void ccEvent::CamzCtrl()
     cameraSetPos(s->pos, camID);
 
     sceVu0CopyVector(cam.cp, lzp->now);
-
-    // Apply the camera shake, as cameraSet does for the field camera
-    sceVu0SubVector(vo, activeCamPtr->view, activeCamPtr->pos);
-    vo[2] = 0.0f;
-    dz = atan2(vo[0], -1.0f * vo[1]);
-    sceVu0UnitMatrix(mm);
-    sceVu0RotMatrixZ(mm, mm, dz);
-    sceVu0MulMatrix(mm, mm, vibrateMatrix);
-    sceVu0ApplyMatrix(vo, mm, vibrateOffset);
-    sceVu0ScaleVector(vo, vo, 0.5f);
-    sceVu0SubVector(vd, activeCamPtr->view, activeCamPtr->pos);
-    dd = sqrtf(sceVu0InnerProduct(vd, vd));
-    if (dd < 280.0f) {
-        dd = dd / 280.0f;
-    }
-    else {
-        dd = 1.0f;
-    }
-    sceVu0AddVector(cp, activeCamPtr->pos, vo);
-    sceVu0AddVector(vp, activeCamPtr->view, vo);
-    sceVu0ScaleVector(vo, vo, dd);
-    sceVu0AddVector(vp, vp, vo);
-    cameraSetView(vp, camID);
-    cameraSetPos(cp, camID);
 
     cameraGetRot(s->pos, camID);
     cameraSetRot(s->pos, camID);
@@ -7351,8 +7314,7 @@ void ccStartEvent(int vol, int sf)
     int i;
     int grp;
 
-    // Counts on from the clears already recorded
-    for (i = SaveOf()->clearFlag + 1; i < vol; i++) {
+    for (i = 1; i < vol; i++) {
         SaveOf()->clearFlag++;
     }
     grp = 0;
@@ -7405,12 +7367,9 @@ void ccStartEvent(int vol, int sf)
 
 void ccStartEventConvert()
 {
-    int grp;
+    int grp = 0;
 
     switch (volumeNum) {
-    default:
-        grp = 0;
-        break;
     case 2:
         grp = 100;
         break;
@@ -7650,7 +7609,10 @@ static void eventSub(int grp)
 
     ev = 0;
     for (; ev < 62; ev++) {
-        if (*eot == -1) {
+        // -1 terminates; the empty arm is intentional
+        if (*eot != -1) {
+        }
+        else {
             break;
         }
 
@@ -7692,7 +7654,10 @@ void ccEventFlagSet(int grp)
     eventMng->CheckOpen(eot, grp, -1, 0);
     ev = 0;
     for (; ev < 62; ev++) {
-        if (*eot == -1) {
+        // -1 terminates; the empty arm is intentional
+        if (*eot != -1) {
+        }
+        else {
             break;
         }
 
@@ -8005,14 +7970,15 @@ static void ccEntryRandomNpc()
     }
 }
 
+static inline void AddRegistNpcNum(ccEvent* event, int num)
+{
+    event->registNpcNum += num;
+}
+
 void ccRegisterEventMng(int flag)
 {
     ccInitRegisterAll();
 
-    // Field 126 registers nothing
-    if (game->field == 126) {
-        return;
-    }
     if (flag) {
         ccRegisterRegularGimmick();
         return;
@@ -8097,17 +8063,15 @@ void ccRegisterEventMng(int flag)
         }
     }
 
-    // FAKEMATCH: force ccSpcManager.registryNum load before eventMng
-    int n = *(volatile int*)&ccSpcManager.registryNum;
-    eventMng->registNpcNum += n;
+    AddRegistNpcNum(eventMng, ccSpcManager.registryNum);
 
     ccRegisterRandomNpc(eventMng->registNpcNum);
 }
 
 static void ccRegisterDifficultyEnemy()
 {
-    int lsv;
     int ltp;
+    int lsv;
     int lrk;
 
     switch (game->area) {

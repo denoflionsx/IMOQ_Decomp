@@ -227,6 +227,8 @@ void ccThBoss08b_Main(ccTscb* tscb)
 
         bs_b->Main();
     } while (!bs_b->CheckExit());
+
+    delete bs_b;
 }
 
 inline ccBoss08Root* ccBoss08_b::GetRootTbl()
@@ -294,9 +296,6 @@ ccBoss08_b::ccBoss08_b()
     m_reserveSetupBarrier = 0;
     m_flashBarrierFlag = 0;
     m_barriarAnmStatus = 0;
-    m_barrierTimer = 0;
-    m_barrierWeak = 0;
-    m_barrierTimeUp = 0;
     {
         ENTRYAFTERIMAGE_T& eai = m_eaiRD;
         eai.maxFrame = 20.0f;
@@ -358,10 +357,6 @@ void ccBoss08_b::Main()
     }
     else {
         stopCount = 0;
-    }
-
-    if (CheckActNum() != 14 && m_bBarriar && !m_barrierTimeUp && m_barrierWeak && m_barrierTimer-- <= 0) {
-        m_barrierTimeUp = 1;
     }
 
     Think();
@@ -426,7 +421,6 @@ inline void ccBoss08_b::Slave()
         if (roots->m_quakeTime > 0) {
             roots->m_quakeTime--;
 
-            ZERO_VECTOR(v);
             v[0] = v[1] = 30.0f;
             bossCam->QuakeCam(v);
         }
@@ -455,57 +449,40 @@ void ccBoss08_b::Affect()
     switch (affectType) {
     case 1:
     case 3:
-        // The barrier absorbs the damage it shows as zero
+
+        ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+
         if (m_bBarriar) {
-            signed short dmg = p0;
-            if (dmg != -1) {
-                dmg = 0;
+            m_lifeCounter--;
+            if (m_lifeCounter <= 0) {
+                ChangeAction(14, 2, 4);
+                break;
             }
-            ccEntryFlyFontNew(2, dmg, pos, this, 1.0f, 1.0f);
+
+            HitBarrier();
         }
-        else {
-            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
-        }
+        else if (p0 >= 0) {
+            ccHitMarkDisp(this, GetAffectPerson());
 
-        if (p0 >= 0) {
-            if (m_bBarriar) {
-                m_lifeCounter -= p0;
-                if (m_lifeCounter <= 0) {
-                    m_barrierTimer = -1;
-                    ChangeAction(14, 2, 4);
-                    break;
-                }
+            hp -= p0;
 
-                if (m_lifeCounter < 4000 && !m_barrierWeak) {
-                    ChangeAction(24, 3, 4);
-                    m_barrierWeak = 1;
-                    m_barrierTimer = 3630;
-                }
-
-                HitBarrier();
-            }
-            else if (p0 >= 0) {
-                ccHitMarkDisp(this, GetAffectPerson());
-
-                hp -= p0;
-                ccSeOn3DNote(195, pos, abs(ccRand() % 5) + 60);
-
-                if (hp > 0) {
-                    if (!m_patMode) {
-                        if (hp <= mhp / 2) {
-                            SetPatternMode(1);
-                        }
-                    }
-
-                    if (hp <= mhp / 5 && !m_bBarriar) {
-                        m_reserveSetupBarrier = 1;
-                        m_lifeCounter = HP;
+            if (hp > 0) {
+                if (!m_patMode) {
+                    if (hp <= mhp / 2) {
+                        SetPatternMode(1);
                     }
                 }
 
-                HP = hp;
+                if (hp <= mhp / 5) {
+                    m_reserveSetupBarrier = 1;
+
+                    m_lifeCounter = 50;
+                }
             }
+
+            HP = hp;
         }
+
         break;
     case 7:
     case 9:
@@ -561,14 +538,6 @@ void ccBoss08_b::Think()
         OnThinkDmg();
         break;
 
-    case 7:
-        OnThinkDash();
-        break;
-
-    case 24:
-        OnThinkBarrierCrack();
-        break;
-
     case 3:
         OnThinkWave();
         break;
@@ -617,14 +586,9 @@ void ccBoss08_b::Think()
 
 void ccBoss08_b::ChangeNextPattern()
 {
-    if (m_reserveSetupBarrier && !m_bBarriar) {
+    if (m_reserveSetupBarrier) {
         m_reserveSetupBarrier = 0;
         ExecPattern(19, 0, 0, 0);
-    }
-    else if (m_bBarriar && m_barrierTimeUp) {
-        // The barrier timed out
-        m_barrierTimeUp = 0;
-        ChangeAction(14, 2, 4);
     }
     else {
         ccBoss::ChangeNextPattern();
@@ -753,10 +717,10 @@ int ccBoss08_b::IsValidArea(float* _posP)
     float right;
     float top;
     float bottom;
-    left = centerPosP[0] - 2000.0f;
-    right = 2000.0f + centerPosP[0];
-    top = centerPosP[1] - 2000.0f;
-    bottom = 2000.0f + centerPosP[1];
+    left = centerPosP[0] - 2500.0f;
+    right = 2500.0f + centerPosP[0];
+    top = centerPosP[1] - 2500.0f;
+    bottom = 2500.0f + centerPosP[1];
 
     if (left <= _posP[0] && right >= _posP[0] && top <= _posP[1] && bottom >= _posP[1]) {
         return 1;
@@ -765,7 +729,7 @@ int ccBoss08_b::IsValidArea(float* _posP)
 }
 
 // Event camera for id 3; boss camera free mode for id 2
-inline void ccBoss08_b::OnMagicCamera(float* vp, float* d, float* offset, int id)
+void ccBoss08_b::OnMagicCamera(float* vp, float* d, float* offset, int id)
 {
     sceVu0FMATRIX mat;
     sceVu0FVECTOR cp;
@@ -788,7 +752,7 @@ inline void ccBoss08_b::OnMagicCamera(float* vp, float* d, float* offset, int id
         cameraSetPos(cp, 3);
         cameraSetView(vp, 3);
     }
-    else if (id == 2) {
+    else if (bossCam && id == 2) {
         bossCam->SetMode(5, 0.0f, 0, 0);
         bossCam->SetFreeCamPosView(cp, vp);
     }
@@ -991,24 +955,6 @@ void ccBoss08_b::OnThinkWave()
         }
         break;
     case 1:
-        // Footstep and jump sounds
-        switch (anm->frameNow) {
-        case 7:
-        case 21:
-        case 31:
-        case 37:
-        case 42:
-        case 46:
-            ccSeOn3DNote(172, pos, 63);
-            break;
-        }
-
-        if (anm->frameNow == 59) {
-            ccSeOn3D(223, pos);
-        }
-        else if (anm->frameNow == 101) {
-            ccSeOn3D(224, pos);
-        }
 
         if (anm->frameNow >= 105) {
             if (anm->frameNow == 105) {
@@ -1845,12 +1791,14 @@ void ccBoss08_b::OnThinkRandomDrive()
         if (rnd < 0x80) {
             ChangeAction(0, 1, 0);
         }
+#pragma stale_hascall(0, 0, 1)
         else if (rnd < 0xF0) {
             SpdDown(0.0f, 5.0f);
             ChangeAction(4, 3, 4);
             actCount = 0;
         }
         else {
+#pragma stale_hascall(0, 1)
             SpdDown(0.0f, 5.0f);
             ChangeAction(5, 3, 4);
             actCount = 0;
@@ -1936,7 +1884,6 @@ int ccBoss08_b::_DrawElement()
     int bDraw;
     ccAnm* elmAnm;
     int count;
-    sceVu0FVECTOR d, param;
     sceVu0FVECTOR v;
     tbl = m_elementTbl;
 
@@ -1945,7 +1892,7 @@ int ccBoss08_b::_DrawElement()
     sceVu0CopyVector(tpos, targetPos);
     ccTransPosW2P(tposP, tpos);
 
-    ccDrawEnv::active->SetShadowPacket(worldman->shadow);
+    ccDrawEnv::active->shadowPacket = worldman->shadow;
     ccDrawEnv::active->shadowLength = 3.0f * base->height;
     ccDrawEnv::active->shadowAlpha = 0;
 
@@ -1975,17 +1922,6 @@ int ccBoss08_b::_DrawElement()
                     tbl->status++;
 
                     ccBossSkillDamage(this, targetChar, 29);
-
-                    // A summoning ring on the target
-                    ZERO_VECTOR(param);
-                    ZERO_VECTOR(d);
-                    d[0] = ccRandF(3.1415927f);
-                    d[2] = ccRandF(3.1415927f);
-                    param[0] = 0.5f;
-                    param[1] = 1.0f;
-                    param[3] = 40.0f;
-                    ccBossEffAutoSamonRingCreate(targetPos, d, param, 0xC3);
-                    ccSeOnNote(171, 60);
                 }
 
                 tbl->transparency = t;

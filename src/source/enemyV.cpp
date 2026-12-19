@@ -252,6 +252,8 @@ void ccEnemyV::think()
 
 void ccEnemyV::action()
 {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1)
+
     switch (actNum) {
     case 0:
         if (actCnt == 0) {
@@ -273,11 +275,14 @@ void ccEnemyV::action()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
+#pragma stale_hascall(0, 0, 0, 1)
+
         switch (eneType) {
         case 0:
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
             break;
         case 2:
+#pragma stale_hascall(0, 0, 0, 1, 0, 0, 1, 0, 1, 1)
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.06f, 2.0f);
             break;
         case 1:
@@ -297,6 +302,7 @@ void ccEnemyV::action()
         }
 
         if (targetFlag) {
+#pragma stale_hascall(1, 0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -321,6 +327,7 @@ void ccEnemyV::action()
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
+#pragma stale_hascall(1, 0, 0, 1)
 
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
@@ -353,6 +360,7 @@ void ccEnemyV::action()
                 }
                 break;
             default:
+#pragma stale_hascall(1, 0, 0, 1)
 
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;

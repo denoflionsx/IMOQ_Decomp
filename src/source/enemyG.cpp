@@ -548,6 +548,7 @@ void ccEnemyG::moveEG()
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
         break;
     case 3:
+#pragma stale_hascall(1, 0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
         }
@@ -561,6 +562,7 @@ void ccEnemyG::moveEG()
         actFollow(baseDirc, 0.04f, 0.5f * maxSpd, 0.03f, 1.0f);
         break;
     case 5:
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
         }
@@ -575,9 +577,12 @@ void ccEnemyG::moveEG()
         }
         break;
     case 7:
+#pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+
+#pragma stale_hascall(0, 1)
 
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
@@ -593,6 +598,7 @@ void ccEnemyG::moveEGG()
     float dd;
     switch (actNum) {
     case 0:
+#pragma stale_hascall(0, 0, 1, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -606,6 +612,8 @@ void ccEnemyG::moveEGG()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1, 0, 1)
+
         switch (eneType) {
         case 5:
         default:
@@ -618,6 +626,7 @@ void ccEnemyG::moveEGG()
         }
         break;
     case 3:
+#pragma stale_hascall(0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.0625f, maxSpd, 0.3f, 1.0f);
         }
@@ -655,11 +664,14 @@ void ccEnemyG::moveEGG()
 
         break;
     case 4:
+#pragma stale_hascall(0, 1, 1)
         actFollow(baseDirc, 0.04f, 0.6f * maxSpd, 0.3f, 1.0f);
         break;
     case 5:
 
         if (targetFlag) {
+#pragma stale_hascall(0, 0, 0, 0, 0, 1)
+
             actFollow(targetDirc, 0.05f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -673,9 +685,11 @@ void ccEnemyG::moveEGG()
         }
         break;
     case 7:
+#pragma stale_hascall(0, 1)
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
+#pragma stale_hascall(0, 1)
 
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
@@ -1213,6 +1227,7 @@ void ccEnemyG::moveGold()
     case 0:
 
         if (targetFlag) {
+#pragma stale_hascall(0, 1, 1)
             actFollow(targetDirc, 0.125f, 0.0f, 0.2f, 1.0f);
         }
         else {
@@ -1228,6 +1243,7 @@ void ccEnemyG::moveGold()
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
         break;
     case 3:
+#pragma stale_hascall(0, 0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
         }
@@ -1290,6 +1306,8 @@ void ccEnemyG::moveGold()
         break;
     case 4:
 
+#pragma stale_hascall(1, 0, 0, 1)
+
         actMove(baseDirc, 0.05f, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
 
         break;
@@ -1324,6 +1342,7 @@ void ccEnemyG::moveGold()
         else {
             switch (goldVolume) {
             case 1:
+#pragma stale_hascall(0, 1)
                 ccSetDist(&speed, 0.0f, 0.5f);
                 break;
             case 2:
@@ -1372,6 +1391,7 @@ inline float MulF(float a, float b)
     return a * b;
 }
 
+#pragma opt_lifetimes on
 void ccEnemyG::actEscapeGold(float zoom)
 {
     float lraise;
@@ -1411,6 +1431,8 @@ void ccEnemyG::actEscapeGold(float zoom)
             if (!((eneRand >> 1) & 1)) {
                 lraise = 0.0f;
             }
+            // FAKEMATCH
+            lraise = lraise;
         }
         break;
     }
@@ -1459,7 +1481,9 @@ void ccEnemyG::actEscapeGold(float zoom)
         break;
 
     default:
-        lp = MulF(10.0f * crisisRate, 2.0f);
+        lp = 2.0f;
+
+        lp = 10.0f * crisisRate * lp;
         lp = lp * lp / 400.0f;
 
         crisisSpeed = maxSpd + zoom * (maxSpd * lp);
@@ -1474,7 +1498,9 @@ void ccEnemyG::actEscapeGold(float zoom)
         break;
 
     default:
-        lp = MulF(10.0f * crisisRate, 2.0f);
+        lp = 2.0f;
+
+        lp = 10.0f * crisisRate * lp;
         crisisAccel = lp * lp / 400.0f;
         break;
     }

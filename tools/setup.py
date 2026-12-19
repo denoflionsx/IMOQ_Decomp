@@ -24,6 +24,12 @@ MWCC_TOOLCHAINS = {
         'compiler_hash': '488675890770ef9940a0db12ae2181e729bad55bccd8991e0d370754e4a021b8',
         'recomp': 'tools/toolchain/mwcps2-3.0.1-020123/recomp/mwccps2.exe',
     },
+    '3.0': {
+        'compiler': 'tools/toolchain/mwcps2-3.0-011126/mwccps2.exe',
+        'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0-011126.tar.gz',
+        'archive_hash': 'b83fef398fd765aaeb48576dae0fa0751bf9c1496036d0d878e7a2a0e71c2a7f',
+        'compiler_hash': '0e16a5d6205101f840f85c02664f21cd63b39a0dec2dff417b3a61b4477f0e00',
+    },
     '3.0b38': {
         'compiler': 'tools/toolchain/mwcps2-3.0b38-030307/mwccps2.exe',
         'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b38-030307.tar.gz',

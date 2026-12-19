@@ -771,6 +771,7 @@ void ccCoord::_SetLWMatrix()
         sb $zero, 0x8D($a0); \
         cfc2.ni $t0, $vi2; \
         bnez $t0, child; \
+        nop; \
         nop"
                      :
                      : "r"(this)
@@ -953,13 +954,13 @@ void ccCam::SetMatrix_PosTarget(float* pos, float* view)
     ccSys->spadAdrs = (upointer)s;
 }
 
-// vmm is 12-bit fixed point
-// FAKEMATCH: forces ccCam::~ccCam() emission at its retail text position.
+// FAKEMATCH: forces ccCam::~ccCam() emission at its retail text position
 static void EmitCcCamDtor()
 {
     ccCam cams[2];
 }
 
+// vmm is 12-bit fixed point
 void ccBbox_SetBox(ccBbox* bbox, ccVertexMinMum* vmm, float scale)
 {
     bbox->center[0] = scale / 4096.0f * ((vmm->minx + vmm->maxx) >> 1);
@@ -1616,10 +1617,10 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
 
     if (dup & 0x2000) {
         if (material) {
-            ccMaterial* mat = material;
-            material = new ccMaterial(*mat);
+            data = material;
+            material = new ccMaterial(*(ccMaterial*)data);
             if (dupFlag & 0x2000) {
-                delete mat;
+                delete (ccMaterial*)data;
             }
 
             dupFlag |= 0x2000;
@@ -1633,10 +1634,9 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
 
     if (type & 4) {
         if (dup & 0xF) {
-            void* bone;
-            if (bone = csBoneData) {
+            if (data = csBoneData) {
                 dp1 = (__int128*)ccMalloc(csBoneSize * 16);
-                dp0 = (__int128*)bone;
+                dp0 = (__int128*)data;
 
                 // Retail bug: copies the new, uninitialized buffer over the old
                 for (i = 0; i < csBoneSize; i++) {
@@ -1645,7 +1645,7 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
 
                 csBoneData = dp1;
                 if (dupFlag & 0xF) {
-                    ccFree(bone);
+                    ccFree(data);
                 }
 
                 dupFlag |= 0xF;
@@ -1917,10 +1917,10 @@ void ccModel::SetUV(int u, int v, ccMaterialChunk* check, int mask)
     for (i = 0; i < useMatNum; i++) {
         if (!check || check == useMatTbl[i]->chunk) {
             if (!(mask & 1)) {
-                useMatTbl[i]->u = u - useMatTbl[i]->chunk->cropU;
+                useMatTbl[i]->u = u - (short)useMatTbl[i]->chunk->cropU;
             }
             if (!(mask & 2)) {
-                useMatTbl[i]->v = v - useMatTbl[i]->chunk->cropV;
+                useMatTbl[i]->v = v - (short)useMatTbl[i]->chunk->cropV;
             }
         }
     }
@@ -1974,15 +1974,19 @@ void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     switch (state) {
     case CCRS_ZENABLE:
-        test = ((ulong)test & ~(ulong)0x10000) | ((slong)value << 16);
+        test = (test & ~0x10000) | (value << 16);
+
         break;
+
     case CCRS_ZWRITEENABLE:
         if (!value) {
-            test = ((ulong)test & ~(ulong)0x300F) | 0x1001;
+            test = (test & ~0x300F) | 0x1001;
         }
         else {
-            test = ((ulong)test & ~(ulong)0x300F) | 0x100B;
+            test = (test & ~0x300F) | 0x100B;
         }
+        break;
+    default:
         return;
     }
 }
@@ -2000,7 +2004,7 @@ void ccMorpher::SetTargetNum(int num)
 
 inline float Itof0(int i)
 {
-    float f = 0.0f;
+    float f;
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vitof0.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(f) : "r"(i));
     return f;
@@ -2117,15 +2121,15 @@ void ccMorpher::Modify(ccDrawModelParam* param)
 
             {
                 float frate;
-                ulong lrate = 0;
+                ulong lrate;
 
                 frate = tbl[i].rate;
 
                 // 4.12 fixed-point rate in three halfwords
-                __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni $9, $vf1; dsll $8, $9, 16; or $8, $8, $9; dsll $8, $8, 16; or %0, $8, $9"
+                __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll $8, %0, 16; or $8, $8, %0; dsll $8, $8, 16; or %0, $8, %0"
                                  : "=r"(lrate)
                                  : "r"(frate)
-                                 : "$8", "$9");
+                                 : "$8");
                 s->tbl[i].rate = lrate;
             }
         }
@@ -2319,7 +2323,7 @@ void ccEff::Init(ccEffChunk* chunk, int fogSw)
     flag = chunk->flag;
     tex.Set((ccTexChunk*)chunk->texIndex->chunk);
 
-    prim = ((ulong)fogSw << 5) | 0x54;
+    prim = ((fogSw & 0xFFFF) << 5) | 0x54;
     test = 0x50000;
 
     SetBlendType(chunk->flag & 7);
@@ -2337,7 +2341,9 @@ void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
     switch (state) {
     case CCRS_ZENABLE:
         test = (test & ~0x10000) | ((slong)value << 16);
+
         break;
+
     case CCRS_ZWRITEENABLE:
         if (!value) {
             test = (test & ~0x300F) | 0x1001;
@@ -2345,6 +2351,8 @@ void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
         else {
             test = (test & ~0x300F) | 0x100B;
         }
+        break;
+    default:
         return;
     }
 }
@@ -2379,9 +2387,17 @@ int ccModel::CheckBoundingBox(sceVu0FMATRIX lw)
         if (!_ccCheckBoundingBoxEx((sceVu0FVECTOR*)bbox, ccLayer::active->view, m, (spointer)mc0_CheckBoundingBox >> 3)) {
             return 0;
         }
+
+        return 1;
     }
 
     return 1;
+}
+
+// FAKEMATCH: forces ccModifier::~ccModifier() emission before ccMorpher::~ccMorpher().
+static void EmitCcModifierDtor()
+{
+    ccModifier m;
 }
 
 extern unsigned int mc_DrawEff[];
@@ -2644,7 +2660,7 @@ int ccEffObj::CheckAnimate()
 }
 
 // chunk is shared; coord is per instance
-inline ccObj::ccObj(ccObjChunk* chunk, ccCoordChunk* coord, ccCoord** boneObjTbl, unsigned int boneObjNum)
+inline ccObj::ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
 {
     Init(chunk, boneObjTbl, boneObjNum);
     index = coord->index;
@@ -2721,7 +2737,7 @@ void ccClump::Init(ccClumpChunk* chunk)
             if ((baseIndex = ccGetExternalIndex(objIndex)) != 0) {
                 switch (baseIndex->ccstag) {
                 case 0x100:
-                    objTbl[i] = new ccObj((ccObjChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk, objTbl, objNum);
+                    objTbl[i] = new ccObj((ccCoordChunk*)objIndex->chunk, (ccObjChunk*)baseIndex->chunk, objTbl, objNum);
                     break;
                 case 0xE00:
                     objTbl[i] = new ccEffObj((ccEffChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk);
@@ -3041,24 +3057,22 @@ void ccClump::ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check)
     }
 }
 
-inline slong FogPrim(slong prim, int sw)
+inline int FogPrim(int prim, int sw)
 {
-    return (prim & ~(ulong)0x20) | ((slong)sw << 5);
+    return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
 }
 
 void ccClump::SetFogSw(int sw)
 {
     int i;
-    ccCoord* obj;
 
     for (i = 0; i < objNum; i++) {
-        obj = objTbl[i];
-        switch (obj->ccstag) {
+        switch (objTbl[i]->ccstag) {
         case 0x100:
-            ((ccObj*)obj)->fogSW = sw;
+            ((ccObj*)objTbl[i])->fogSW = sw;
             break;
         case 0xE00:
-            ((ccEffObj*)obj)->eff.prim = FogPrim(((ccEffObj*)obj)->eff.GetPrim(), sw);
+            ((ccEffObj*)objTbl[i])->eff.SetPrim(FogPrim(((ccEffObj*)objTbl[i])->eff.GetPrim(), sw));
             break;
         }
     }
@@ -3080,13 +3094,11 @@ void ccClump::SetShadowSw(int sw)
 void ccClump::SetTransparency(float t)
 {
     int i;
-    ccCoord* obj;
 
     for (i = 0; i < objNum; i++) {
-        obj = objTbl[i];
-        switch (obj->ccstag) {
+        switch (objTbl[i]->ccstag) {
         case 0x100:
-            obj->SetTransparency(t);
+            objTbl[i]->SetTransparency(t);
             break;
         }
     }
@@ -3228,53 +3240,49 @@ void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
 // Unlit-color models mask the fourth component with STMASK
 void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData)
 {
-    int num, sk2, n;
+    int num, sk2, i, n;
     if (!normalData) {
         return;
     }
 
     dp++;
+
     sk2 = ((type & 1) ? 0 : 1) + ((type & 0x400) ? 0 : 1) + 1;
 
-    num = vertexNum;
-    if (num > 0) {
-        // FAKEMATCH: MWCC 3.0b38 CSEs &normalData[i * 48] across the if/else; separate pointer tracks the unlit branch
-        ccModelDmaNormal* nd = normalData;
-        do {
-            n = (num < 48) ? num : 48;
+    for (i = 0, num = vertexNum; num > 0; num -= 48, i++) {
+        n = (num < 48) ? num : 48;
 
-            if (type & 1) {
-                *(u_long128*)&dp[4] = 0;
-                dp[4].id = 0x30;
-                dp[4].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
-                dp[4].next = (_sceDmaTag*)normalData;
-                dp[4].p[0] = 0x05000000;
-                dp[4].p[1] = 0x6E00800A | (n << 16);
-                dp += 5;
-            }
-            else {
-                *(u_long128*)&dp[4] = 0;
-                dp[4].id = 0x10;
-                dp[4].qwc = 0;
-                dp[4].p[0] = 0x20000000;
-                dp[4].p[1] = 0x3F3F3F3F;
+        if (type & 1) {
+            *(u_long128*)&dp[4] = 0;
+            dp[4].id = 0x30;
+            dp[4].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
+            dp[4].next = (_sceDmaTag*)&normalData[i * 48];
+            dp[4].p[0] = 0x05000000;
+            dp[4].p[1] = 0x6E00800A | (n << 16);
+            dp += 5;
+        }
+        else {
+            *(u_long128*)&dp[4] = 0;
+            dp[4].id = 0x10;
+            dp[4].qwc = 0;
+            dp[4].p[0] = 0x20000000;
+            dp[4].p[1] = 0x3F3F3F3F;
 
-                *(u_long128*)&dp[5] = 0;
-                dp[5].id = 0x30;
-                dp[5].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
-                dp[5].next = (_sceDmaTag*)nd;
-                dp[5].p[0] = 0x05000000;
-                dp[5].p[1] = 0x7E008009 | (n << 16);
-                dp += 6;
-            }
-            dp += sk2;
-            num -= 48;
-            normalData += 48;
-            nd += 48;
-        } while (num > 0);
+            *(u_long128*)&dp[5] = 0;
+            dp[5].id = 0x30;
+
+            dp[5].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
+            dp[5].next = (_sceDmaTag*)&normalData[i * 48];
+            dp[5].p[0] = 0x05000000;
+            dp[5].p[1] = 0x7E008009 | (n << 16);
+
+            dp += 6;
+        }
+        dp += sk2;
     }
 }
 
+// Without vertex colors, reuses a default 48-color block
 void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData)
 {
     class colorTbl {
@@ -3424,18 +3432,16 @@ static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int f
 // Steps past payloads, selected by tag ID
 inline void AddPacketAfter(_sceDmaTag* head, _sceDmaTag* tail, _sceDmaTag* tag)
 {
-    _sceDmaTag* t = tag;
-    _sceDmaTag* tl = tail;
-    if ((1 << (t->id >> 4)) & 0x39) {
-        t += t->qwc + 1;
+    if ((1 << (tag->id >> 4)) & 0x39) {
+        tag += tag->qwc + 1;
     }
 
-    if ((1 << (tl->id >> 4)) & 0x39) {
-        tl += tl->qwc + 1;
+    if ((1 << (tail->id >> 4)) & 0x39) {
+        tail += tail->qwc + 1;
     }
 
-    tl->next = t->next;
-    t->next = head;
+    tail->next = tag->next;
+    tag->next = head;
 }
 
 // Packed as u | v << 16
@@ -3706,6 +3712,7 @@ int _ccCheckBoundingBoxEx(sceVu0FVECTOR* vec, ccView* view, sceVu0FMATRIX localS
         nop; \
         nop; \
         nop; \
+        nop; \
         bc2t wait0; \
         nop; \
         nop; \
@@ -3721,11 +3728,11 @@ int _ccCheckBoundingBoxEx(sceVu0FVECTOR* vec, ccView* view, sceVu0FMATRIX localS
         lqc2 $vf18, 0x0(%7); \
         lqc2 $vf19, 0x10(%7); \
         lqc2 $vf20, 0x20(%7); \
-        nop; \
         vcallmsr $vi27; \
         nop; \
         nop; \
         wait1: nop; \
+        nop; \
         nop; \
         nop; \
         nop; \
@@ -3918,9 +3925,6 @@ void ccModel::Draw(ccDrawModelParam* param)
             }
         }
     }
-}
-void ccModifier::Modify(ccDrawModelParam* param)
-{
 }
 
 void ccObj::Draw(float tp)
@@ -4170,12 +4174,11 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
         param->prim |= 0x40;
     }
 
-    dp++;
-    dp->ul128 = 0;
-    dp->dmaTag.id = 0x20;
-    dp->dmaTag.next = &dp[1].dmaTag;
-    LoadUseMaterials(this, param->layer, &dp->dmaTag);
-    dp++;
+    dp[1].ul128 = 0;
+    dp[1].dmaTag.id = 0x20;
+    dp[1].dmaTag.next = &dp[2].dmaTag;
+    LoadUseMaterials(this, param->layer, &dp[1].dmaTag);
+    dp += 2;
     matOld = 0;
     for (i = 0; i < mmatNum; i++) {
         matNow = mmat[i].material;
@@ -4242,9 +4245,3 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
 }
 
 #include "system/shadow.cpp"
-
-// FAKEMATCH: forces ccModifier::~ccModifier() emission before ccMorpher::~ccMorpher().
-static void EmitCcModifierDtor()
-{
-    ccModifier m;
-}

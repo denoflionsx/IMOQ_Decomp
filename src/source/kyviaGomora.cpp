@@ -31,26 +31,6 @@ static char* kyviaGomoraAnmTbl[15] = {
     "ANM_ex0gnut0", "ANM_ex0gdmg0", "ANM_ex0gdmg0", "ANM_ex0gatc0", "ANM_ex0gmag0", 0, 0, 0, 0, 0, 0, "ANM_ex0gnut0", 0, 0, "ANM_ex0gmag0",
 };
 
-static void ccThkyviaGomoraDelete(void* bs)
-{
-    delete (kyviaGomora*)bs;
-}
-
-// Unlinked; retail's records name only its delete callback.
-void ccThkyviaGomora(ccTscb* tscb)
-{
-    kyviaGomora* bs;
-
-    bs = new kyviaGomora;
-    tscb->func = ccThkyviaGomoraDelete;
-    tscb->tmng = bs;
-    tscb->param[1] = (spointer)bs;
-    do {
-        tscb->Breath(1);
-        bs->Main();
-    } while (!bs->CheckExit());
-}
-
 void kyviaGomora::InitData()
 {
     ripusNUM = 0;
@@ -193,7 +173,7 @@ void kyviaGomora::GomoraInit(int kLv)
 
         ccsc = ccStream::GetCCSAdrs("x03");
 
-        MasterList = AllGomoraList_3[0];
+        MasterList = AllGomoraList_1[0];
         KyviaLV = kLv;
         break;
     case 4:
@@ -228,10 +208,6 @@ int kyviaGomora::GetAttribute()
     signed short* List;
 
     List = MasterList[NowListNum];
-    if (!List) {
-        NowListNum = 0;
-        List = MasterList[NowListNum];
-    }
     return List[slaveID];
 }
 
@@ -458,7 +434,7 @@ void kyviaGomora::Affect()
         switch (affectType) {
         case 1:
         case 3:
-            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
+            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
@@ -523,6 +499,7 @@ void kyviaGomora::Affect()
 static inline void ChangeActionAndSlow(ccBoss* boss, int action, int forbid, int anm)
 {
     boss->ChangeAction(action, forbid, anm);
+#pragma stale_hascall(0, 1)
     boss->SpdDown(0.0f, 5.0f);
 }
 
@@ -549,6 +526,7 @@ void kyviaGomora::Action()
             ChangeAction(0, 0, 4);
         }
 
+#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 2:
@@ -928,12 +906,6 @@ void kyviaGomora::ListStepUp(int num)
         }
         break;
 
-    case 3:
-        if (AllGomoraList_3[num]) {
-            MasterList = AllGomoraList_3[num];
-        }
-        break;
-
     case 4:
         if (AllGomoraList_4[num]) {
             MasterList = AllGomoraList_4[num];
@@ -1126,8 +1098,6 @@ void kyviaGomora::CheckCountAtkTime()
     AuraPos[2] += 230.0f;
     if (LifeFlg) {
         switch (actNum) {
-        default:
-            return;
         case 0:
         case 1:
             TimeAuraCount();

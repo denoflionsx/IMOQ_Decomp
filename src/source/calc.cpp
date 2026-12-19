@@ -112,10 +112,7 @@ static unsigned short lastRnd;
 
 signed short ccRandS()
 {
-    unsigned short rnd = lastRnd ^ 0x1100;
-
-    rnd -= 0x6553;
-    lastRnd = rnd << 2 | (slong)(rnd >> 14);
+    lastRnd = (unsigned short)((lastRnd ^ 0x1100) - 0x6553) << 2 | (slong)((unsigned short)((lastRnd ^ 0x1100) - 0x6553) >> 14);
     return lastRnd;
 }
 
@@ -588,8 +585,7 @@ signed short RAD2DEG(float r)
 
     float t;
 
-    t = 3.1415927f + r;
-    t = 32768.0f * t / 3.1415927f - 32768.0f;
+    t = 32768.0f * (3.1415927f + r) / 3.1415927f - 32768.0f;
     result = t;
 
     return result;

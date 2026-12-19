@@ -673,14 +673,6 @@ unsigned char ccPGuso::main()
         return 0;
     }
 
-    if (actNum != 3 && actNum != 7) {
-        sceVu0FVECTOR tp;
-
-        ccTransPosW2M(tp, pos);
-        pos[2] = ccLandHitCheck(tp, 0x20000002);
-        hitAttribute = checkHitResultAttlibute();
-    }
-
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
         sceVu0AddVector(pos, pos, bodyHit.offset);
@@ -1687,11 +1679,6 @@ void ccPGuso::evoActAdult()
             if (anmNow->frameNow == 50) {
                 effEvolvePG(this);
             }
-            // FAKEMATCH: prevent MWCC 3.0b38 from jump-threading bne past the case 2 break
-            {
-                int x = evonum ? 1 : 2;
-                (void)x;
-            }
         }
         break;
     case 3:
@@ -2267,10 +2254,8 @@ static void dogAction2(ccChar* p)
     case 14:
 
         inu->msgNum = 7;
-        inu->actProcess = 1;
         break;
     case 0:
-        inu->actProcess = 2;
         break;
     case 11:
         break;
@@ -2527,6 +2512,7 @@ void ccPGuso::effect()
     }
 }
 
+#pragma stale_hascall(0, 0, 1)
 void ccPGuso::moveCam()
 {
     switch (grow.level) {

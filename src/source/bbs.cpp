@@ -127,6 +127,7 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
     m_ThreadPage.m_sb.Init(62, 329, 18);
     m_MsgPage.m_sbHigh.Init(62, 133, 7);
     m_MsgPage.m_sbLow.Init(225, 165, 10);
+#pragma stale_hascall(0, 0, 0, 0, 1, 0, 1, 0, 1)
 
     m_lpLayer = new ccLayer(127, 0);
     SetFrameOf(m_lpLayer, 0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 0.85714287f);
@@ -225,7 +226,7 @@ void ccThBBSCtrl::_CreateReadTable()
 
     for (i = 0; i < 63; i++) {
         for (k = 0; k < thTbl[i].msgNum; k++) {
-            if (BbsFlagLocal(i, k)) {
+            if (BbsFlag(i, k)) {
                 m_ThreadTbl[m_thNum] = new ccBBSThreadObj;
                 m_ThreadTbl[m_thNum]->Init(&thTbl[i], i);
                 m_thNum++;
@@ -978,7 +979,7 @@ void ccBBSThreadObj::CreateViewTbl()
     }
 
     for (i = 0; i < m_thList->msgNum; i++) {
-        state = BbsFlagLocal(m_logicalindex, i);
+        state = BbsFlag(m_logicalindex, i);
         if (state) {
             if (state == 7) {
                 state = 1;
@@ -1075,8 +1076,8 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
         strcpy(m_timeRankTime[rank], "Time:   ");
         strcpy(m_timeRankName[rank], "Player: ");
 
-        strcat(m_timeRankTime[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][1]);
-        strcat(m_timeRankName[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][0]);
+        strcat(m_timeRankTime[rank], (const char*)SaveOf()->timeIdolRankStr[rank][1]);
+        strcat(m_timeRankName[rank], (const char*)saveData->timeIdolRankStr[rank][0]);
 
         m_sentenceTbl[i] = m_timeRankTime[rank];
         m_sentenceTbl[(int)(i + 1)] = m_timeRankName[rank];
@@ -1188,11 +1189,11 @@ void ccScrollBar::SetRange(int lmin, int lmax)
     m_lmin = lmin;
     m_lmax = lmax;
 
-    if ((lmax = lmax - lmin) <= 0 || lmax < m_nPage) {
+    if ((lmin = lmax - lmin) <= 0 || lmin < m_nPage) {
         m_bLength = m_sLength;
     }
     else {
-        m_bLength = m_nPage * m_sLength / lmax;
+        m_bLength = m_nPage * m_sLength / lmin;
     }
 }
 

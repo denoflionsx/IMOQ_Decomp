@@ -43,30 +43,6 @@ ccStream* xnote_ccs;
 // Unused
 ccFileList skillTempFileList;
 
-// Condition durations in frames. The float initializers keep each one an object
-// in .rodata, which is where retail loads them from.
-const short regeneSPTime = 90.0f * 60;
-const short regeneHPTime = 90.0f * 60;
-const short speedUpTime = 150.0f * 60;
-const short abilityUpTime = 150.0f * 60;
-const short attributeUpTime = 150.0f * 60;
-const short curseTime = 90.0f * 60;
-const short sleepTime = 7.5f * 60;
-const short confusionTime = 5.0f * 60;
-const short charmTime = 5.0f * 60;
-const short poisonTime = 90.0f * 60;
-const short paralysisTime = 7.5f * 60;
-const short speedDownTime = 15.0f * 60;
-const short attributeDownTime = 15.0f * 60;
-const short abilityDownTime = 15.0f * 60;
-const short enemySleepTime = 15.0f * 60;
-const short enemyConfusionTime = 10.0f * 60;
-const short enemyCharmTime = 10.0f * 60;
-const short enemyParalysisTime = 15.0f * 60;
-const short enemySpeedDownTime = 30.0f * 60;
-const short enemyAttributeDownTime = 30.0f * 60;
-const short enemyAbilityDownTime = 30.0f * 60;
-
 void ccThSkill(void* data)
 {
     ccTscb* tsm;
@@ -146,16 +122,6 @@ int ccSkillCostCheck(ccChar* cp, ccSkillParam* param)
     return cp->SP >= param->cost;
 }
 
-int ccSkillMaxCostCheck(ccChar* cp, int id)
-{
-    return ccSkillMaxCostCheck(cp, ccGetSkillParam(id));
-}
-
-int ccSkillMaxCostCheck(ccChar* cp, ccSkillParam* param)
-{
-    return cp->maxSP >= param->cost;
-}
-
 int ccSkillAttributeCheck(int id)
 {
     return ccSkillAttributeCheck(ccGetSkillParam(id));
@@ -196,11 +162,11 @@ int ccSkillAttributeCheck(ccSkillParam* param)
 
 int ccSkillCostConsume(ccChar* cp, ccSkillParam* param)
 {
-    if (param->cost > cp->SP) {
+    if (cp->SP < param->cost) {
         return 0;
     }
 
-    cp->SP = cp->SP - param->cost;
+    cp->SP -= param->cost;
     return 1;
 }
 
@@ -355,7 +321,6 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
 
         if (ccCheckTarget(tp)) {
             sceVu0CopyVector(sp->tPos, tp->pos);
-            sceVu0CopyVector(sp->tStartPos, tp->pos);
             sp->tType = tp->base->type;
 
             if (cp != tp && id != 1 && !(ccGetSkillParam(id)->type & 0x30000) && id != 178 && id != 179 && id != 180 && (type == 0 || type == 2)) {
@@ -796,15 +761,8 @@ int ccSkill::Main()
         }
     }
 
-    else {
-        // FAKEMATCH: a switch gives this body the aligned label retail has
-        switch (ID) {
-        case 0:
-            break;
-        default:
-            endFlag = 1;
-            break;
-        }
+    else if (ID) {
+        endFlag = 1;
     }
 
     if (holdFlag) {
@@ -1070,7 +1028,6 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-            tType = 0xE0;
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1206,7 +1163,6 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-            tType = 0xE0;
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1288,7 +1244,6 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-            tType = 0xE0;
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1598,9 +1553,6 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
             cmnd = cmnd->GetCmndLink();
         }
     }
-    else {
-        result = 0;
-    }
 
     ccSys->spadAdrs = (upointer)s;
 
@@ -1646,7 +1598,6 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-            tType = 0xE0;
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1722,7 +1673,6 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-            tType = 0xE0;
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1749,9 +1699,6 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
 
             cmnd = cmnd->GetCmndLink();
         }
-    }
-    else {
-        result = 0;
     }
 
     ccSys->spadAdrs = (upointer)s;
@@ -1789,7 +1736,6 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-            tType = 0xE0;
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1891,7 +1837,6 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-            tType = 0xE0;
         }
         else {
             ccSys->spadAdrs = (upointer)s;
@@ -1976,7 +1921,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         switch (ID) {
         case 0x9C:
 
-            cp->poison = poisonTime;
+            cp->poison = 0x1518;
             target->conditionNum = 0;
 
             target->EntryAffect(creator, 0x12, 0, ID, 0);
@@ -1990,10 +1935,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             }
 
             if ((charType & 0xE0) != 0) {
-                cp->paralysis = enemyParalysisTime;
+                cp->paralysis = 0x384;
             }
             else {
-                cp->paralysis = paralysisTime;
+                cp->paralysis = 0x1C2;
             }
             target->conditionNum = 1;
 
@@ -2003,10 +1948,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0x9E:
 
             if ((charType & 0xE0) != 0) {
-                cp->speed = enemySpeedDownTime;
+                cp->speed = 0x708;
             }
             else {
-                cp->speed = speedDownTime;
+                cp->speed = 0x384;
             }
             cp->speedValue = 0.5f;
             target->conditionNum = 2;
@@ -2015,7 +1960,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             return;
         case 0xB1:
 
-            cp->speed = speedUpTime;
+            cp->speed = 0x2328;
             cp->speedValue = 1.75f;
 
             target->conditionNum = 0x16;
@@ -2031,10 +1976,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             }
 
             if ((charType & 0xE0) != 0) {
-                cp->charm = enemyCharmTime;
+                cp->charm = 0x258;
             }
             else {
-                cp->charm = charmTime;
+                cp->charm = 0x12C;
             }
             target->conditionNum = 3;
 
@@ -2050,10 +1995,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             }
 
             if ((charType & 0xE0) != 0) {
-                cp->confusion = enemyConfusionTime;
+                cp->confusion = 0x258;
             }
             else {
-                cp->confusion = confusionTime;
+                cp->confusion = 0x12C;
             }
             target->conditionNum = 4;
 
@@ -2069,10 +2014,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             }
 
             if ((charType & 0xE0) != 0) {
-                cp->sleep = enemySleepTime;
+                cp->sleep = 0x384;
             }
             else {
-                cp->sleep = sleepTime;
+                cp->sleep = 0x1C2;
             }
             target->conditionNum = 5;
 
@@ -2081,7 +2026,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
             return;
         case 0xA2:
 
-            cp->curse = curseTime;
+            cp->curse = 0x1518;
             target->conditionNum = 6;
 
             target->EntryAffect(creator, 0x12, 0, ID, 0);
@@ -2089,10 +2034,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xA3:
 
             if ((charType & 0xE0) != 0) {
-                baTime->battleAbility.pAtk = enemyAbilityDownTime;
+                baTime->battleAbility.pAtk = 0x708;
             }
             else {
-                baTime->battleAbility.pAtk = abilityDownTime;
+                baTime->battleAbility.pAtk = 0x384;
             }
             baTemp->battleAbility.pAtk = ccGetSkillParam(ID)->atk;
             target->conditionNum = 7;
@@ -2103,7 +2048,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0x12A:
 
             baTemp->battleAbility.pAtk = ccGetSkillParam(ID)->atk;
-            baTime->battleAbility.pAtk = abilityUpTime;
+            baTime->battleAbility.pAtk = 0x2328;
             target->conditionNum = 0x17;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2111,10 +2056,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xA4:
 
             if ((charType & 0xE0) != 0) {
-                baTime->battleAbility.pDef = enemyAbilityDownTime;
+                baTime->battleAbility.pDef = 0x708;
             }
             else {
-                baTime->battleAbility.pDef = abilityDownTime;
+                baTime->battleAbility.pDef = 0x384;
             }
             baTemp->battleAbility.pDef = ccGetSkillParam(ID)->atk;
             target->conditionNum = 8;
@@ -2125,7 +2070,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0x12B:
 
             baTemp->battleAbility.pDef = ccGetSkillParam(ID)->atk;
-            baTime->battleAbility.pDef = abilityUpTime;
+            baTime->battleAbility.pDef = 0x2328;
             target->conditionNum = 0x18;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2133,10 +2078,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xA5:
 
             if ((charType & 0xE0) != 0) {
-                baTime->battleAbility.pHit = enemyAbilityDownTime;
+                baTime->battleAbility.pHit = 0x708;
             }
             else {
-                baTime->battleAbility.pHit = abilityDownTime;
+                baTime->battleAbility.pHit = 0x384;
             }
             baTemp->battleAbility.pHit = ccGetSkillParam(ID)->hit;
             target->conditionNum = 9;
@@ -2147,7 +2092,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0x12C:
 
             baTemp->battleAbility.pHit = ccGetSkillParam(ID)->hit;
-            baTime->battleAbility.pHit = abilityUpTime;
+            baTime->battleAbility.pHit = 0x2328;
             target->conditionNum = 0x19;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2155,10 +2100,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xA6:
 
             if ((charType & 0xE0) != 0) {
-                baTime->battleAbility.mAtk = enemyAbilityDownTime;
+                baTime->battleAbility.mAtk = 0x708;
             }
             else {
-                baTime->battleAbility.mAtk = abilityDownTime;
+                baTime->battleAbility.mAtk = 0x384;
             }
             baTemp->battleAbility.mAtk = ccGetSkillParam(ID)->atk;
             target->conditionNum = 0xA;
@@ -2169,7 +2114,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0x12D:
 
             baTemp->battleAbility.mAtk = ccGetSkillParam(ID)->atk;
-            baTime->battleAbility.mAtk = abilityUpTime;
+            baTime->battleAbility.mAtk = 0x2328;
             target->conditionNum = 0x1A;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2177,10 +2122,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xA7:
 
             if ((charType & 0xE0) != 0) {
-                baTime->battleAbility.mDef = enemyAbilityDownTime;
+                baTime->battleAbility.mDef = 0x708;
             }
             else {
-                baTime->battleAbility.mDef = abilityDownTime;
+                baTime->battleAbility.mDef = 0x384;
             }
             baTemp->battleAbility.mDef = ccGetSkillParam(ID)->atk;
             target->conditionNum = 0xB;
@@ -2191,7 +2136,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0x12E:
 
             baTemp->battleAbility.mDef = ccGetSkillParam(ID)->atk;
-            baTime->battleAbility.mDef = abilityUpTime;
+            baTime->battleAbility.mDef = 0x2328;
             target->conditionNum = 0x1B;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2199,10 +2144,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xA8:
 
             if ((charType & 0xE0) != 0) {
-                baTime->battleAbility.mHit = enemyAbilityDownTime;
+                baTime->battleAbility.mHit = 0x708;
             }
             else {
-                baTime->battleAbility.mHit = abilityDownTime;
+                baTime->battleAbility.mHit = 0x384;
             }
             baTemp->battleAbility.mHit = ccGetSkillParam(ID)->hit;
             target->conditionNum = 0xC;
@@ -2213,7 +2158,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0x12F:
 
             baTemp->battleAbility.mHit = ccGetSkillParam(ID)->hit;
-            baTime->battleAbility.mHit = abilityUpTime;
+            baTime->battleAbility.mHit = 0x2328;
             target->conditionNum = 0x1C;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2221,10 +2166,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xA9:
 
             if ((charType & 0xE0) != 0) {
-                baTime->attribute.soil = enemyAttributeDownTime;
+                baTime->attribute.soil = 0x708;
             }
             else {
-                baTime->attribute.soil = attributeDownTime;
+                baTime->attribute.soil = 0x384;
             }
             baTemp->attribute.soil = ccGetSkillParam(ID)->attribute.soil;
             target->conditionNum = 0xD;
@@ -2234,7 +2179,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xBB:
 
             baTemp->attribute.soil = ccGetSkillParam(ID)->attribute.soil;
-            baTime->attribute.soil = attributeUpTime;
+            baTime->attribute.soil = 0x2328;
             target->conditionNum = 0x1D;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2242,10 +2187,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xAA:
 
             if ((charType & 0xE0) != 0) {
-                baTime->attribute.water = enemyAttributeDownTime;
+                baTime->attribute.water = 0x708;
             }
             else {
-                baTime->attribute.water = attributeDownTime;
+                baTime->attribute.water = 0x384;
             }
             baTemp->attribute.water = ccGetSkillParam(ID)->attribute.water;
             target->conditionNum = 0xE;
@@ -2255,7 +2200,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xBC:
 
             baTemp->attribute.water = ccGetSkillParam(ID)->attribute.water;
-            baTime->attribute.water = attributeUpTime;
+            baTime->attribute.water = 0x2328;
             target->conditionNum = 0x1E;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2263,10 +2208,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xAB:
 
             if ((charType & 0xE0) != 0) {
-                baTime->attribute.fire = enemyAttributeDownTime;
+                baTime->attribute.fire = 0x708;
             }
             else {
-                baTime->attribute.fire = attributeDownTime;
+                baTime->attribute.fire = 0x384;
             }
             baTemp->attribute.fire = ccGetSkillParam(ID)->attribute.fire;
             target->conditionNum = 0xF;
@@ -2276,7 +2221,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xBD:
 
             baTemp->attribute.fire = ccGetSkillParam(ID)->attribute.fire;
-            baTime->attribute.fire = attributeUpTime;
+            baTime->attribute.fire = 0x2328;
             target->conditionNum = 0x1F;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2284,10 +2229,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xAC:
 
             if ((charType & 0xE0) != 0) {
-                baTime->attribute.wind = enemyAttributeDownTime;
+                baTime->attribute.wind = 0x708;
             }
             else {
-                baTime->attribute.wind = attributeDownTime;
+                baTime->attribute.wind = 0x384;
             }
             baTemp->attribute.wind = ccGetSkillParam(ID)->attribute.wind;
             target->conditionNum = 0x10;
@@ -2297,7 +2242,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xBE:
 
             baTemp->attribute.wind = ccGetSkillParam(ID)->attribute.wind;
-            baTime->attribute.wind = attributeUpTime;
+            baTime->attribute.wind = 0x2328;
             target->conditionNum = 0x20;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2305,10 +2250,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xAD:
 
             if ((charType & 0xE0) != 0) {
-                baTime->attribute.thunder = enemyAttributeDownTime;
+                baTime->attribute.thunder = 0x708;
             }
             else {
-                baTime->attribute.thunder = attributeDownTime;
+                baTime->attribute.thunder = 0x384;
             }
             baTemp->attribute.thunder = ccGetSkillParam(ID)->attribute.thunder;
             target->conditionNum = 0x11;
@@ -2318,7 +2263,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xBF:
 
             baTemp->attribute.thunder = ccGetSkillParam(ID)->attribute.thunder;
-            baTime->attribute.thunder = attributeUpTime;
+            baTime->attribute.thunder = 0x2328;
             target->conditionNum = 0x21;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2326,10 +2271,10 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xAE:
 
             if ((charType & 0xE0) != 0) {
-                baTime->attribute.dark = enemyAttributeDownTime;
+                baTime->attribute.dark = 0x708;
             }
             else {
-                baTime->attribute.dark = attributeDownTime;
+                baTime->attribute.dark = 0x384;
             }
             baTemp->attribute.dark = ccGetSkillParam(ID)->attribute.dark;
             target->conditionNum = 0x12;
@@ -2339,7 +2284,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xC0:
 
             baTemp->attribute.dark = ccGetSkillParam(ID)->attribute.dark;
-            baTime->attribute.dark = attributeUpTime;
+            baTime->attribute.dark = 0x2328;
             target->conditionNum = 0x22;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2347,7 +2292,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xAF:
         case 0x128:
 
-            cp->regeneHP = regeneHPTime;
+            cp->regeneHP = 0x1518;
             target->conditionNum = 0x14;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2355,7 +2300,7 @@ void _ccSkillModifyCondition(ccChar* creator, ccChar* target, int ID)
         case 0xB0:
         case 0x129:
 
-            cp->regeneSP = regeneSPTime;
+            cp->regeneSP = 0x1518;
             target->conditionNum = 0x15;
 
             target->EntryAffect(creator, 0x11, 0, ID, 0);
@@ -2714,26 +2659,31 @@ void ccSkill::TornadoSystem()
     else {
         if (count == 20) {
             ZERO_VECTOR(offset);
-            effSkillTornadeSmoke(tStartPos, offset, param->type & 0xFC, level);
+            effSkillTornadeSmoke(tPos, offset, param->type & 0xFC, level);
         }
         else if (count == START) {
             int sndcode[4] = { 59, 59, 60, 61 };
 
-            ccSeOn3D(sndcode[level - 1], tStartPos);
+            ccSeOn3D(sndcode[level - 1], tPos);
 
-            effSkillTornadeRingsPos(tStartPos, param->type & 0xFC, level);
+            effSkillTornadeRingsPos(tPos, param->type & 0xFC, level);
+
+            if (creator != 0 && (type == 0 || type == 2)) {
+                creator->skillID = 0;
+                creator->skillStatus = 0;
+            }
         }
         else if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
-            if (ccCheckTarget(target) && !target->GetCondition()->dead) {
+            if (ccCheckTarget(target) && !target->condition.dead) {
                 ccSkillDamage(creator, target, acFlag, ID);
             }
             else {
-                ccSkillDamage(creator, tStartPos, tType, ID);
+                ccSkillDamage(creator, tPos, tType, ID);
             }
         }
 
         if (count == BLUR) {
-            if (checkCameraShakeRange(tStartPos)) {
+            if (checkCameraShakeRange(tPos)) {
                 ccMenu->menuNoiz->SetNoizBs(20);
 
                 cameraShake(0, 2, 20, 2);
@@ -2744,10 +2694,6 @@ void ccSkill::TornadoSystem()
             holdFlag = 0;
 
             endFlag = 1;
-            if (creator != 0 && (type == 0 || type == 2)) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
-            }
         }
     }
 }
@@ -2775,17 +2721,18 @@ void ccSkill::FallSystem()
     if (count == 0) {
         if (ccCheckTarget(target)) {
             effMagicAttackSign(target, param->type & 0xFC);
+
             if (param->type & 0x10) {
                 startParticleEffect(target, 38);
             }
         }
         else {
-            if (creator && (type == 0 || type == 2)) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
-            }
-
             endFlag = 1;
+        }
+
+        if (creator && (type == 0 || type == 2)) {
+            creator->skillID = 0;
+            creator->skillStatus = 0;
         }
 
         switch (param->type & 0xFC) {
@@ -2793,12 +2740,15 @@ void ccSkill::FallSystem()
             level = ID - 192;
             break;
         case 16:
+
             level = ID - 224;
             break;
         case 64:
+
             level = ID - 256;
             break;
         case 128:
+
             level = ID - 272;
             break;
         }
@@ -2813,10 +2763,12 @@ void ccSkill::FallSystem()
                 m_effElm->m_skillPtr = this;
             }
         }
+
         else if ((count - TC1) % fsDelay[level - 1] == 0) {
             if (target && ccCheckTarget(target)) {
-                sceVu0CopyVector(p, tStartPos);
+                sceVu0CopyVector(p, tPos);
                 zz = p[2];
+
                 n = rand() >> 3;
                 r = target->base->width;
                 if (r < 200.0f) {
@@ -2833,6 +2785,7 @@ void ccSkill::FallSystem()
                 p[3] = 1.0f;
 
                 p[2] += 500.0f + (zz + target->base->height);
+
                 if (!(p[2] < 900.0f)) {
                     if ((worldman->GetFieldType() == 4 && game->dungeon == 0) || game->area == 2) {
                         p[2] = 890.0f;
@@ -2842,25 +2795,12 @@ void ccSkill::FallSystem()
                 effPtr[effNum] = effMeteoFireBall2(p, target, param->type & 0xFC);
                 effNum++;
                 step++;
-                ccSeOn3D(57, tStartPos);
+
+                ccSeOn3D(57, tPos);
             }
             else {
-                if (count < 120) {
-                    if (creator && (type == 0 || type == 2)) {
-                        creator->skillID = 0;
-                        creator->skillStatus = 0;
-                    }
-                }
-
                 endFlag = 1;
             }
-        }
-    }
-
-    if (count == 120) {
-        if (creator && (type == 0 || type == 2)) {
-            creator->skillID = 0;
-            creator->skillStatus = 0;
         }
     }
 
@@ -2868,35 +2808,25 @@ void ccSkill::FallSystem()
         if (m_effElm) {
             if (m_effElm->m_delFlag) {
                 m_effElm = 0;
-                if (count < 120) {
-                    if (creator && (type == 0 || type == 2)) {
-                        creator->skillID = 0;
-                        creator->skillStatus = 0;
-                    }
-                }
 
                 holdFlag = 0;
                 endFlag = 1;
             }
         }
     }
+
     else if (count > TC1) {
         for (i = 0; i < 8; i++) {
             if (effPtr[i] && effPtr[i]->endFlag) {
                 effPtr[i] = 0;
                 tempCnt--;
-                ccSkillDamage2(creator, target, tStartPos, tType, acFlag, ID);
+
+                ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
             }
         }
 
         if (tempCnt == 0 && step >= FallSystemLevelTbl[level - 1]) {
             holdFlag = 0;
-            if (count < 120) {
-                if (creator && (type == 0 || type == 2)) {
-                    creator->skillID = 0;
-                    creator->skillStatus = 0;
-                }
-            }
 
             endFlag = 1;
         }
@@ -2908,7 +2838,6 @@ void ccSkill::ConvergenceSystem()
     int START = 20;
     int MOVE = 45;
     int FIRE = START + 20;
-    int RELEASE = 93;
     sceVu0FVECTOR tp;
     sceVu0FVECTOR sp;
     int maxFragmentTbl[4] = { 6, 8, 10, 12 };
@@ -2917,11 +2846,13 @@ void ccSkill::ConvergenceSystem()
 
     if (count == 0) {
         effPtr[0] = 0;
+
         if (ccCheckTarget(target)) {
             effMagicAttackSign(target, param->type & 0xFC);
         }
         else {
             endFlag = 1;
+
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
@@ -2952,18 +2883,22 @@ void ccSkill::ConvergenceSystem()
     }
     else if (count == START) {
         if (target && ccCheckTarget(target)) {
-            sceVu0CopyVector(tStartPos, target->pos);
-            sceVu0CopyVector(tStartPos, target->pos);
+            sceVu0CopyVector(tp, target->pos);
+
+            sceVu0CopyVector(tPos, target->pos);
+
             if (level >= 3) {
                 m_effElm = ccConvergenceElementGenerate(this, param->type & 0xFC, level);
             }
             else {
                 effPtr[0] = effSkillChargeObject(target, param->type, level);
-                ccSeOn3D(63, tStartPos);
+
+                ccSeOn3D(63, tPos);
             }
         }
         else {
             endFlag = 1;
+
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
@@ -2972,7 +2907,7 @@ void ccSkill::ConvergenceSystem()
     }
     else if (count == MOVE) {
         if (level < 3) {
-            ccSeOn3D(64, tStartPos);
+            ccSeOn3D(64, tPos);
         }
     }
     else if (count == FIRE) {
@@ -2980,20 +2915,16 @@ void ccSkill::ConvergenceSystem()
         if (level < 3 && effPtr[0]) {
             effPtr[0]->temp[0].i = 1;
         }
+
+        if (creator && (type == 0 || type == 2)) {
+            creator->skillID = 0;
+            creator->skillStatus = 0;
+        }
     }
     else {
         if (level >= 3) {
-            if (count == RELEASE && creator && (type == 0 || type == 2)) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
-            }
-
             if (m_effElm && m_effElm->m_delFlag) {
                 endFlag = 1;
-                if (creator && count < RELEASE && (type == 0 || type == 2)) {
-                    creator->skillID = 0;
-                    creator->skillStatus = 0;
-                }
 
                 if (ccCheckTarget(target)) {
                     ccSkillDamage(creator, target, acFlag, ID);
@@ -3008,6 +2939,7 @@ void ccSkill::ConvergenceSystem()
                     ZeroVector(sp);
                     sp[0] = DEG2RAD(-0x4000);
                     effRadiateSomething(tp, sp, 30.0f, param->type & 0xFC, maxFragmentTbl[level - 1]);
+
                     switch (param->type & 0xFC) {
                     case 8:
                         effSmokeIce(tp, sp, 30.0f, 0.5f, maxSmokeObjTbl[level - 1]);
@@ -3031,13 +2963,15 @@ void ccSkill::ConvergenceSystem()
                     }
 
                     ccSkillDamage(creator, target, acFlag, ID);
-                    if (checkCameraShakeRange(tStartPos)) {
+
+                    if (checkCameraShakeRange(tPos)) {
                         ccMenu->menuNoiz->SetNoizBs(10);
+
                         cameraShake(0, 2, 10, 0);
                     }
 
                     if ((param->type & 0xFC) == 8) {
-                        ccSeOn3DNote(66, tStartPos, 52);
+                        ccSeOn3DNote(66, tPos, 52);
                     }
                     else {
                         effSkillBreakSE(tp, param->type & 0xFC);
@@ -3047,18 +2981,10 @@ void ccSkill::ConvergenceSystem()
                 tempCnt = maxChargeObjTbl[level - 1] + 1;
             }
 
-            if (count == RELEASE && creator && (type == 0 || type == 2)) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
-            }
-
             if (effPtr[0] && effPtr[0]->temp[0].i >= tempCnt) {
                 holdFlag = 0;
+
                 endFlag = 1;
-                if (creator && (type == 0 || type == 2)) {
-                    creator->skillID = 0;
-                    creator->skillStatus = 0;
-                }
             }
         }
     }
@@ -3090,7 +3016,7 @@ static inline void ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos,
 
 void ccSkill::UpheavalSystem()
 {
-    int START = 20, TC1 = START + 15, TC2 = TC1 + 20, TC3 = TC2 + 20, TC4 = TC3 + 20, TS = 2, TE = TS * 3 + 30, RELEASE = 93;
+    int START = 20, TC1 = START + 15, TC2 = TC1 + 20, TC3 = TC2 + 20, TC4 = TC3 + 20, TS = 2, TE = TS * 3 + 30;
     int DAMAGE_DELAY = 14;
     int s = 0;
     int dmg;
@@ -3103,6 +3029,7 @@ void ccSkill::UpheavalSystem()
         }
         else {
             endFlag = 1;
+
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
@@ -3114,12 +3041,15 @@ void ccSkill::UpheavalSystem()
             level = ID - 200;
             break;
         case 8:
+
             level = ID - 216;
             break;
         case 32:
+
             level = ID - 248;
             break;
         case 128:
+
             level = ID - 280;
             break;
         }
@@ -3127,32 +3057,31 @@ void ccSkill::UpheavalSystem()
     else if (count == START) {
         sceVu0FVECTOR pp;
         ccParticleGenerator* gp;
-
         UpheavalGeneratorIndex(param->type & 0xFC, s1);
+
         if (level >= 3) {
             m_effElm = ccUpheavalElementGenerate(this, level);
         }
 
         gp = new ccParticleGenerator(&particleGeneratorTbl[s1], 0, 0, 0, 0);
+
         ZeroVector(pp);
         pp[2] = 40.0f;
         sceVu0CopyVector(gp->offset, pp);
-        sceVu0CopyVector(gp->pos, tStartPos);
+
+        sceVu0CopyVector(gp->pos, tPos);
         startParticleGenerator(gp);
     }
 
     if (level > 0 && (count == TC1 || count == TC1 + TS || count == TC1 + TS + TS || count == TC1 + TS + TS + TS)) {
         s = (count - TC1) / 2 + 1;
     }
-
     if (level >= 2 && (count == TC2 || count == TC2 + TS || count == TC2 + TS + TS || count == TC2 + TS + TS + TS)) {
         s = (count - TC2) / 2 + 5;
     }
-
     if (level >= 3 && (count == TC3 || count == TC3 + TS || count == TC3 + TS + TS || count == TC3 + TS + TS + TS)) {
         s = (count - TC3) / 2 + 9;
     }
-
     if (level >= 4 && (count == TC4 || count == TC4 + TS || count == TC4 + TS + TS || count == TC4 + TS + TS + TS)) {
         s = (count - TC4) / 2 + 13;
     }
@@ -3164,26 +3093,35 @@ void ccSkill::UpheavalSystem()
         float r;
         sceVu0FVECTOR pp;
         sceVu0FVECTOR rr;
+
         short pillarDegTbl[16] = { 0, -32768, 16384, -16384, 24576, -8192, 8192, -24576, -16384, 16384, 0, -32768, 8192, -24576, 24576, -8192 };
 
         switch (param->type & 0xFC) {
         case 4:
             p = s % 4 + 29;
+
             break;
         case 8:
+
             p = s % 4 + 33;
+
             break;
         case 32:
+
             p = s % 4 + 37;
+
             break;
         case 128:
+
             p = 41;
             break;
         }
 
         eff = ccNewEffect(p);
+
         if (eff) {
             eff->lifeTime = 80;
+
             if (s < 5) {
                 r = 150.0f;
             }
@@ -3196,28 +3134,31 @@ void ccSkill::UpheavalSystem()
             else {
                 r = 400.0f;
             }
-
             d = DEG2RAD(pillarDegTbl[s - 1]);
-            sceVu0CopyVector(pp, tStartPos);
+            sceVu0CopyVector(pp, tPos);
             pp[0] += r * cosf(d);
             pp[1] += r * sinf(d);
             sceVu0CopyVector(eff->offset, pp);
+
             ZeroVector(rr);
             rr[2] = DEG2RAD(RAD2DEG(d) + 0x7FFF + 0x4001);
             sceVu0CopyVector(eff->rot, rr);
+
             ((ccClump*)eff->effPtr)->SetFogSw(1);
         }
     }
 
     if ((level < 3 && count == TC1 + DAMAGE_DELAY) || (level == 2 && count == TC2 + DAMAGE_DELAY)) {
-        ccSkillDamage2(creator, target, tStartPos, tType, acFlag, ID, dmg);
-        ccSeOn3DNote(56, tStartPos, 67);
-        if (checkCameraShakeRange(tStartPos)) {
+        ccSkillDamage2(creator, target, tPos, tType, acFlag, ID, dmg);
+
+        ccSeOn3DNote(56, tPos, 67);
+
+        if (checkCameraShakeRange(tPos)) {
             cameraShake(0, 2, 10, 0);
         }
     }
 
-    if (count == RELEASE) {
+    if (count == TC1) {
         if (creator && (type == 0 || type == 2)) {
             creator->skillID = 0;
             creator->skillStatus = 0;
@@ -3226,11 +3167,8 @@ void ccSkill::UpheavalSystem()
 
     if ((level == 1 && count == TC1 + TE) || (level == 2 && count == TC2 + TE) || (level >= 3 && m_effElm && m_effElm->m_delFlag)) {
         holdFlag = 0;
+
         endFlag = 1;
-        if (creator && count < RELEASE && (type == 0 || type == 2)) {
-            creator->skillID = 0;
-            creator->skillStatus = 0;
-        }
     }
 }
 
@@ -3238,33 +3176,30 @@ void ccSkill::SummonsSystem()
 {
     int START = 30;
     int DAMAGE = 52, END = 62;
-    int sp = 0, FREE = 60;
+    int sp = 0, FREE = 150;
     sceVu0FVECTOR vp;
     int s;
 
-    if (count > 0 && level >= 3 && ID != 289 && ID != 290) {
-        FREE = 100;
-    }
-
     if (ID == 289) {
-        DAMAGE = 150;
-        FREE = 100;
+        DAMAGE = FREE;
+
         END = 190;
     }
 
     if (ID == 290) {
         DAMAGE = 115;
-        FREE = 100;
         END = 125;
     }
 
     if (count == 0) {
         if (target && ccCheckTarget(target)) {
-            ccSeOn3D(62, tStartPos);
+            ccSeOn3D(62, tPos);
+
             effMagicAttackSign(target, param->type & 0xFC);
         }
         else {
             endFlag = 1;
+
             if (creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
@@ -3276,21 +3211,27 @@ void ccSkill::SummonsSystem()
             level = ID - 204;
             break;
         case 8:
+
             level = ID - 220;
             break;
         case 16:
+
             level = ID - 236;
             break;
         case 32:
+
             level = ID - 252;
             break;
         case 64:
+
             level = ID - 268;
             break;
         case 128:
+
             level = ID - 284;
             break;
         default:
+
             if (ID >= 291) {
                 level = ID - 290;
             }
@@ -3301,39 +3242,46 @@ void ccSkill::SummonsSystem()
         }
     }
     else if (count == START) {
-        ccSeOn3D(62, tStartPos);
+        ccSeOn3D(62, tPos);
+
         if (ID == 289) {
             sp = 1;
         }
+
         if (ID == 290) {
             sp = 2;
-            sceVu0CopyVector(vp, tStartPos);
+            sceVu0CopyVector(vp, tPos);
+
             if (ccCheckTarget(target)) {
                 vp[2] += 0.5f * target->base->height;
             }
-
             effSBLockon(vp);
         }
 
         effSummonsRing(cPos, param->type & 0xFC, level, sp);
+
         effSummonsElement(cPos, cHeight, cDirc[2], param->type & 0xFC, sp);
+
         if (ID == 289) {
             s = 0;
+
             if (ccCheckTarget(target)) {
                 switch (ccCheckObjectSize(target)) {
                 case 4:
                     s = 0;
                     break;
                 case 3:
+
                     s = 1;
                     break;
                 case 1:
+
                     s = 2;
                     break;
                 }
             }
 
-            effTCDrillMissile(cPos, tStartPos, s);
+            effTCDrillMissile(cPos, tPos, s);
         }
 
         if (level >= 3 && ID != 289 && ID != 290) {
@@ -3356,23 +3304,24 @@ void ccSkill::SummonsSystem()
                 break;
             }
         }
-
         if (level >= 3) {
-            if (count == FREE && ccCheckTarget(creator) && (type == 0 || type == 2)) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
-            }
-
             if (m_effElm) {
                 if (m_effElm->m_delFlag) {
                     holdFlag = 0;
+
+                    if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
+                        creator->skillID = 0;
+                        creator->skillStatus = 0;
+                    }
+
                     endFlag = 1;
                 }
             }
         }
         else {
             if (count == DAMAGE) {
-                ccSkillDamage2(creator, target, tStartPos, tType, acFlag, ID);
+                ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
+
                 if (checkCameraShakeRange(cPos)) {
                     if (level == 1) {
                         cameraShake(0, 2, 20, 0);
@@ -3385,30 +3334,32 @@ void ccSkill::SummonsSystem()
                 }
             }
 
-            if (count == FREE && ccCheckTarget(creator) && (type == 0 || type == 2)) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
-            }
-
             if (count == END) {
                 holdFlag = 0;
+
                 endFlag = 1;
+
+                if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
+                    creator->skillID = 0;
+                    creator->skillStatus = 0;
+                }
             }
         }
     }
     else {
         if (count == DAMAGE) {
-            ccSkillDamage2(creator, target, tStartPos, tType, acFlag, ID);
-        }
-
-        if (count == FREE && ccCheckTarget(creator) && (type == 0 || type == 2)) {
-            creator->skillID = 0;
-            creator->skillStatus = 0;
+            ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
         }
 
         if (count == END) {
             holdFlag = 0;
+
             endFlag = 1;
+
+            if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
+                creator->skillID = 0;
+                creator->skillStatus = 0;
+            }
         }
     }
 }

@@ -867,7 +867,7 @@ void ccChar::ClearCondition(ccEnemyParam* ep)
 
 void ccStoreSpcCondition()
 {
-    for (int i = 0; i < 21; i++) {
+    for (int i = 0; i < 18; i++) {
         int id = ccSpcManager.CheckSpc(i);
         if (id >= 0) {
             ccChar* ch = ccSpcManager.registry[id].charPtr;
@@ -905,11 +905,7 @@ void ccRestoreSpcCondition(ccChar* ch)
     ccStoreCondition* con;
     ccSpcParam* param;
 
-    if (game->area == 1 && game->GetField() == 13 && saveData->eventStatus[39] == 1) {
-        ch->HP = ch->maxHP;
-        ch->SP = ch->maxSP;
-    }
-    else {
+    if (game->area != 1 || game->GetField() != 13 || saveData->eventStatus[39] != 1) {
         if (game->area != 0 && game->areaPrev != -1) {
             con = storeCondition;
 
@@ -929,17 +925,16 @@ void ccRestoreSpcCondition(ccChar* ch)
     }
 }
 
-#pragma opt_propagation off
 void ccClearSpcCondition()
 {
     int i;
     int id;
-    int df;
     ccSpcChar* ch;
     ccCondition* con;
+    int df;
     ccSpcConditionEffectOFF();
 
-    for (i = 0; i < 21; i++) {
+    for (i = 0; i < 18; i++) {
         id = ccSpcManager.CheckSpc(i);
         if (id >= 0) {
             ch = ccSpcManager.GetCharPtr(id);
@@ -2778,7 +2773,7 @@ void ccSetBeffToCondition(ccCondition* d, ccBattleEffect* s)
 
 ccSpcParam* ccGetCharParam(int i)
 {
-    return saveData->GetSpcParam(i);
+    return &saveData->spcParam[i];
 }
 
 ccEnemyParamData* ccGetEnemyParam(int i)

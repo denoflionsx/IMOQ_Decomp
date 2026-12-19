@@ -1977,20 +1977,18 @@ void WORLD::DrawMiniMap()
         xpos[1] = 80;
         ypos[0] = -80;
         ypos[1] = 80;
-        int x0 = xpos[0];
-        if (x0 - subx * 2 >= 0) {
+        if (xpos[0] - subx * 2 >= 0) {
             xpos[1] = -240;
         }
         else {
-            WrapMiniMapOrigin(x0 - subx * 2, xpos[0]);
+            WrapMiniMapOrigin(xpos[0] - subx * 2, xpos[0]);
         }
 
-        int y0 = ypos[0];
-        if (y0 - (suby - 80) * 2 >= 0) {
+        if (ypos[0] - (suby - 80) * 2 >= 0) {
             ypos[1] = -240;
         }
         else {
-            WrapMiniMapOrigin(y0 - (suby - 80) * 2, ypos[0]);
+            WrapMiniMapOrigin(ypos[0] - (suby - 80) * 2, ypos[0]);
         }
 
         DrawHeightOnMiniMap(MiniMapDrawCoordinate(subx) * 2, (MiniMapDrawCoordinate(suby) - 80) * 2, xpos, ypos, alpharate);
@@ -2274,6 +2272,7 @@ void WORLD::SetRainEffect()
 
 inline void SetMapFrame(ccLayer* l)
 {
+#pragma stale_hascall(0, 0, 0, 1, 0, 1, 0, 1)
     l->view->SetFrame(340.0f, 28.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
@@ -2309,6 +2308,7 @@ void WORLD::Init()
     bgNum = worldman->GetBG();
     mountNum = KeyObjNum = dungeonNum = 0;
     flag = 0;
+#pragma stale_hascall(1)
     ofs_x = 0.0f;
     ofs_y = 0.0f;
     mapFlag = 0;
@@ -2593,7 +2593,7 @@ void WORLD::SetSmoke2d(int i)
 {
     smoke2d[i].x = fieldrand(512);
     smoke2d[i].x = -smoke2d[i].x;
-    smoke2d[i].y = fieldrand((u_int)SCREEN_H);
+    smoke2d[i].y = fieldrand(384);
 
     smoke2d[i].speedX = fieldrand(20);
     smoke2d[i].speedX += 20;
@@ -2615,6 +2615,8 @@ static inline int CheckMountSquare(FIELD* f, int x, int y, int half)
 }
 
 // Up to 100 tries; even grid coordinates
+// FAKEMATCH
+#pragma opt_dead_assignments on
 int WORLD::MakeHill(int size)
 {
     int x;
@@ -2631,8 +2633,7 @@ int WORLD::MakeHill(int size)
         x = fieldrand(80 - size);
         y = fieldrand(80 - size);
 
-        int half = size / 2;
-        if (!CheckMountSquare(field, x / 2 * 2 / 2, y / 2 * 2 / 2, half)) {
+        if (!CheckMountSquare(field, x / 2 * 2 / 2, y / 2 * 2 / 2, size / 2)) {
             goto found;
         }
         cnt++;
@@ -2653,6 +2654,7 @@ found:
 
     return 1;
 }
+#pragma opt_dead_assignments reset
 
 void WORLD::Generate()
 {
@@ -2844,13 +2846,13 @@ found:
     if (worldman->GetWeather() == 3) {
         thunder.cnt = 0;
         thunder.eff[0] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu1", 0), 1);
-        thunder.eff[0]->prim = thunder.eff[0]->GetPrim() & ~(ulong)0x20;
+        thunder.eff[0]->SetPrim(thunder.eff[0]->GetPrim() & ~(ulong)0x20);
         thunder.eff[1] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu2", 0), 1);
-        thunder.eff[1]->prim = thunder.eff[1]->GetPrim() & ~(ulong)0x20;
+        thunder.eff[1]->SetPrim(thunder.eff[1]->GetPrim() & ~0x20);
         thunder.eff[2] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu3", 0), 1);
-        thunder.eff[2]->prim = thunder.eff[2]->GetPrim() & ~(ulong)0x20;
+        thunder.eff[2]->SetPrim(thunder.eff[2]->GetPrim() & ~0x20);
         thunder.eff[3] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sfp8thu4", 0), 1);
-        thunder.eff[3]->prim = thunder.eff[3]->GetPrim() & ~(ulong)0x20;
+        thunder.eff[3]->SetPrim(thunder.eff[3]->GetPrim() & ~0x20);
     }
 
     if ((worldman->GetTime() == 2 || isHacked == 3 || saveData->crisis == 1) && worldman->GetFieldType() != 9) {
@@ -2892,24 +2894,14 @@ found:
     }
 
     tex = (ccTexChunk*)ccs->GetChunkAdrsF(fieldminimap[fieldType], 0);
-    if (tex->bltData) {
-        texp = (unsigned char*)tex->bltData->dataAdrs;
-    }
-    else {
-        texp = 0;
-        // FAKEMATCH: align the join label before the minimap loop to 8 bytes in MWCC 3.0b38
-        {
-            int x = fieldType ? 1 : 2;
-            (void)x;
-        }
-    }
+    texp = tex->bltData ? (unsigned char*)tex->bltData->dataAdrs : 0;
 
     for (j = 0; j < 80; j++) {
         k = 79;
         for (i = 0; i < 80; i++) {
             h = field->GetHeight(i, j);
             h *= 0.12402344f;
-            texp[k + ((255 - j) << 8)] = (unsigned char)h + 128;
+            texp[k + ((255 - j) << 8)] = (char)(unsigned char)h + 128;
             k--;
         }
     }
@@ -2943,9 +2935,9 @@ found:
 }
 
 // Truncated to the 16-bit texture offset
-inline slong Ftoi12UV(float f)
+inline unsigned short Ftoi12UV(float f)
 {
-    slong fixed_point = 0;
+    slong fixed_point;
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(fixed_point) : "r"(f));
     return fixed_point;
@@ -2990,8 +2982,7 @@ void WORLD::DrawBG()
             rot3[2] = 3.14f;
         }
 
-        char* name = BgMatName2[fieldType].p[bgNum];
-        mat = (ccMaterial*)bgccs->GetSubstAdrsF(name, 0);
+        mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName2[fieldType].p[bgNum], 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
 
         ccLayer::active = worldman->bgLayer[4];
@@ -3004,8 +2995,7 @@ void WORLD::DrawBG()
         }
     }
     else {
-        char* name = BgMatName[fieldType].p[bgNum];
-        mat = (ccMaterial*)bgccs->GetSubstAdrsF(name, 0);
+        mat = (ccMaterial*)bgccs->GetSubstAdrsF(BgMatName[fieldType].p[bgNum], 0);
         mat->v = Ftoi12(v) - mat->chunk->cropV;
 
         v += 0.003f;
@@ -3200,9 +3190,7 @@ void WORLD::DrawRain()
 
             crot[0] = 0.0f;
             crot[1] = 0.0f;
-            r = fieldrand(157);
-            r /= 100.0f;
-            r -= 0.785f;
+            r = fieldrand(157) / 100.0f - 0.785f;
             if (crot[2] + r < -3.14f || crot[2] + r > 3.14f) {
                 crot[2] = -1.0f * crot[2];
             }
@@ -3280,6 +3268,7 @@ void WORLD::DrawEffect()
     static int sleep = 0;
 
     cameraGetPos(camPos, camID);
+
     if (weather == 2 || weather == 3) {
         DrawRain();
     }
@@ -3289,33 +3278,40 @@ void WORLD::DrawEffect()
             ccTransPosW2P(tmp, firePos[i]);
             ccTransPosP2W(firePos[i], tmp);
             dist = ccGetDist(camPos, firePos[i]);
-            if (dist < 6500.0f && !(ccSys->count & 1)) {
-                sceVu0UnitMatrix(lmat);
-                sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                sceVu0RotMatrixY(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                ClearVector(expSpd);
-                expSpd[0] = 10.0f;
-                sceVu0ApplyMatrix(expSpd, lmat, expSpd);
-                sceVu0CopyVector(expPos, firePos[i]);
-                expPos[0] += expSpd[0];
-                expPos[1] += expSpd[1];
-                expPos[2] += expSpd[2];
-                ClearVector(expSpd);
-                expSpd[0] = 1.0f;
-                sceVu0ApplyMatrix(expSpd, lmat, expSpd);
-                expSpd[2] += 2.5f;
-                effSmoke(expPos, expSpd, 1.0f, 8, 0xD0, 0x200, 0x20);
+
+            if (dist < 6500.0f) {
+                if (!(ccSys->count & 1)) {
+                    sceVu0UnitMatrix(lmat);
+                    sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                    sceVu0RotMatrixY(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                    sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+
+                    ClearVector(expSpd);
+                    expSpd[0] = 10.0f;
+                    sceVu0ApplyMatrix(expSpd, lmat, expSpd);
+                    sceVu0CopyVector(expPos, firePos[i]);
+                    expPos[0] += expSpd[0];
+                    expPos[1] += expSpd[1];
+                    expPos[2] += expSpd[2];
+
+                    ClearVector(expSpd);
+                    expSpd[0] = 1.0f;
+                    sceVu0ApplyMatrix(expSpd, lmat, expSpd);
+
+                    expSpd[2] += 2.5f;
+
+                    effSmoke(expPos, expSpd, 1.0f, 8, 0xD0, 0x200, 0x20);
+                }
             }
         }
     }
 
     DrawSnow();
+
     if (fieldType == 0) {
         for (i = 0; i < 16; i++) {
             snow[i]->Move();
         }
-
         for (i = 0; i < 16; i++) {
             snow[i]->Draw();
         }
@@ -3324,6 +3320,7 @@ void WORLD::DrawEffect()
     if (fieldType == 2 || fieldType == 3 || fieldType == 5 || fieldType == 6) {
         if (smokeSleepTime) {
             smokeSleepTime--;
+
             if (!smokeSleepTime) {
                 smokeActiveTime = fieldrand(300);
                 smokeActiveTime += 150;
@@ -3340,7 +3337,6 @@ void WORLD::DrawEffect()
                 if (smokeAlpha) {
                     smokeAlpha -= 0.005f;
                 }
-
                 if (smokeAlpha <= 0.0f) {
                     smokeSleepTime = fieldrand(300);
                     smokeSleepTime += 150;
@@ -3348,6 +3344,7 @@ void WORLD::DrawEffect()
             }
 
             eff2d->transp = smokeAlpha;
+
             for (i = 0; i < smokeNum; i++) {
                 eff2d->SetDrawSize(512.0f, 512.0f);
                 eff2d->SetTexelSize(0x80, 0x80);
@@ -3355,12 +3352,14 @@ void WORLD::DrawEffect()
                 eff2d->SetCenter(0.0f, 0.0f);
                 eff2d->SetAlpha(0x60);
                 eff2d->MakePacket(0, 1);
+
                 smoke2d[i].x += smoke2d[i].speedX;
                 smoke2d[i].y += smoke2d[i].speedY;
-                if (smoke2d[i].x > SCREEN_W || smoke2d[i].y > SCREEN_H || smoke2d[i].y < -512) {
+
+                if (smoke2d[i].x > 512.0f || smoke2d[i].y > 384.0f || smoke2d[i].y < -512) {
                     smoke2d[i].x = fieldrand(512);
                     smoke2d[i].x = -smoke2d[i].x;
-                    smoke2d[i].y = fieldrand((u_int)SCREEN_H);
+                    smoke2d[i].y = fieldrand(384);
                     smoke2d[i].speedX = fieldrand(20);
                     smoke2d[i].speedX += 20;
                     smoke2d[i].speedY = fieldrand(20);
@@ -3377,17 +3376,12 @@ void WORLD::DrawEffect()
             if (worldman->GetWeather() == 2 || worldman->GetWeather() == 3) {
                 return;
             }
-
             for (i = 0; i < 15; i++) {
                 firefly2[i]->Move();
                 firefly2[i]->Draw();
             }
         }
         else {
-            if (saveData->eventFlag[314] & 0x4000000000000000L) {
-                return;
-            }
-
             for (i = 0; i < 5; i++) {
                 firefly[i]->Move();
                 firefly[i]->Draw();
@@ -3633,11 +3627,14 @@ void WORLD::Draw()
 void WORLD::SetCenter(float x, float y)
 {
     int i, j;
+    float addx, addy;
     ofs_x = x;
     ofs_y = y;
 
     field->mx = x / 600.0f;
     field->my = y / 600.0f;
+    addx = field->mx;
+    addy = field->my; // FAKEMATCH
     for (i = 0; i < 40; i++) {
         for (j = 0; j < 40; j++) {
             chip[i][j]->RelocateMesh(i, j);
@@ -3779,7 +3776,7 @@ void WORLD::SetFood()
 {
     int i;
     int j;
-    unsigned int k;
+    int k;
     ccSubstSearchResult result;
     ccCoord* coord;
     sceVu0FVECTOR pos;

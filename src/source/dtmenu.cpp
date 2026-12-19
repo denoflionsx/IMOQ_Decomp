@@ -560,7 +560,7 @@ void ccDtMenu::SystemMenu()
         ccSys->spadAdrs = (upointer)str;
         if (game->GetStatus() != 1) {
             if (fade == -1) {
-                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
             }
         }
         else {
@@ -1293,10 +1293,12 @@ void ccDtMenu::ScreenMenuDisp()
     font->ctrl |= 0x10;
     font->SetAlpha(alpha);
     font->SetPos(216.0f, 204.0f);
-    font->MakePacketStr("X :", 0);
+    str = "X :";
+    font->MakePacketStr(str, 0);
     font->MakeSignedNum(3, ml->sx / 3 - 16);
     font->SetPos(216.0f, 224.0f);
-    font->MakePacketStr("Y :", 0);
+    str = "Y :";
+    font->MakePacketStr(str, 0);
     font->MakeSignedNum(3, ml->sy - 16);
     font = fontDef;
     menuWindowA->SetColor(10);
@@ -1700,7 +1702,7 @@ void ccDtMenu::FadeMenu()
     switch (proccess) {
     case 0:
         if (fade == -1) {
-            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
         }
 
         menuStatus = 0;
@@ -1708,7 +1710,7 @@ void ccDtMenu::FadeMenu()
         break;
     case 1:
         if (externFlag) {
-            menuFade->ContinueFade(fade, 10, 0);
+            menuFade->ContinueFade(fade, 6, 0);
             proccess++;
         }
         break;

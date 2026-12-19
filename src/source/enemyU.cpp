@@ -460,6 +460,7 @@ void ccEnemyU::moveEU()
 
     switch (actNum) {
     case 0:
+#pragma stale_hascall(0, 0, 0, 1, 0, 1)
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -472,6 +473,8 @@ void ccEnemyU::moveEU()
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1)
 
         switch (eneType) {
         case 0:
@@ -563,6 +566,7 @@ void ccEnemyU::moveEU()
     case 5:
 
         if (targetFlag) {
+#pragma stale_hascall(0, 1)
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }
         else {
@@ -586,6 +590,7 @@ void ccEnemyU::moveEU()
                 }
                 break;
             default:
+#pragma stale_hascall(0, 0, 1)
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             }

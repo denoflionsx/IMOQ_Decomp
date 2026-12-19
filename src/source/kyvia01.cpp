@@ -368,6 +368,7 @@ void ccBossKyvia01::Action()
 
         affectColorCnt = -10;
         if (anmStatus) {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
             affectColorFix = 0;
             affectColor = 0;
             affectColorRate = 0;
@@ -386,9 +387,11 @@ void ccBossKyvia01::Action()
     case 4:
 
         LightAtk();
+#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 5:
+#pragma stale_hascall(0, 1)
 
         MegidFlame();
         SpdDown(0.0f, 5.0f);

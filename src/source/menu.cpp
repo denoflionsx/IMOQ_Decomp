@@ -801,7 +801,7 @@ ccMenuCtrl::ccMenuCtrl()
         protectChar[i] = 0;
     }
 
-    if (game->GetArea() == 0) {
+    if (!game->area) {
         game->areaLevel = 0;
     }
 
@@ -918,7 +918,6 @@ ccMenuCtrl::ccMenuCtrl()
     ccMsg = new ccMessage;
     ccMsg->layer = menuLayer;
     InitMenuList();
-    idolUse = 0;
 }
 
 ccMenuCtrl::~ccMenuCtrl()
@@ -963,7 +962,7 @@ void ccMenuCtrl::InitMenuList()
 {
     int i;
 
-    for (i = 0; i < 93; i++) {
+    for (i = 0; i < 89; i++) {
         INIT_MENU_LIST_ENTRY(menuList[i], menuElementData[i]);
     }
 }
@@ -2763,7 +2762,7 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
     int i;
 
     conIcon->SetTexPos(0, 0, 4);
-    conIcon->SetDrawSize(conIconWidth[0], conIconHeight[0]);
+    conIcon->SetDrawSize(32.0f, 32.0f);
     conIcon->SetTexelSize(32, 32);
     conIcon->SetColor(7);
     conIcon->SetAlpha(a);
@@ -2792,7 +2791,7 @@ void ccMenuCtrl::ConditionIconDisp(ccChar* cmnd, float x, float y, int a)
     for (i = 0; i < 21; i++) {
         n0 = IconNo(i, con, bta, atr);
         if (n0 != -1) {
-            conIcon->SetPos(x + conIconWidth[0] * (n1 % 5), y + (n1 / 5) * -32);
+            conIcon->SetPos(x + (n1 % 5) * 32, y + (n1 / 5) * -32);
             conIcon->MakePacket(n0, 1);
             n1++;
         }
@@ -3549,10 +3548,10 @@ void ccMenuCtrl::ChangeMenu(int m)
     menuWindowPr->InitCursol(1);
 }
 
-// 92 means a menu change is pending
+// 88 means a menu change is pending
 int ccMenuCtrl::CheckMenuType()
 {
-    return menu != menuNext ? 92 : menu;
+    return menu != menuNext ? 88 : menu;
 }
 
 // lim: bit 1 clamps row, bit 0 page; af restarts the help fade
@@ -7130,7 +7129,7 @@ void ccMenuCtrl::ImportantItemMenu()
             }
             if (il->category == 15 && il->id >= 273 && il->id < 281) {
                 plw.pw->pauseSW = 1;
-                fn = menuFade->EntryFade(1, 0x80000000, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                fn = menuFade->EntryFade(1, 0x80000000, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
                 ccMsg->CloseInstant();
                 ccWakeAllThread();
                 Disp();
@@ -8103,7 +8102,7 @@ void ccMenuCtrl::DataDrainMenu()
         float fl;
 
         game->pauseFlag = 1;
-        fn = menuFade->EntryFade(25, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        fn = menuFade->EntryFade(25, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
         waitCount = 0;
         do {
             if (waitCount % 6 == 0) {
@@ -8365,7 +8364,7 @@ void ccMenuCtrl::DataDrainMenu()
         plw.pw->pauseSW = 1;
         plw.pw->noDeathFlag = 1;
         ccSys->SetClearColor(bgcol & 0xFFFFFF);
-        menuFade->EntryFlash(20, 0x70C0A020, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        menuFade->EntryFlash(20, 0x70C0A020, 0.0f, 0.0f, 512.0f, 448.0f);
         ccWakeAllThread();
         Disp();
         ccBreathThread(1);
@@ -8872,7 +8871,7 @@ void ccMenuCtrl::DataDrainMenu()
                 strcat(str, ccKanjiStrSeparate(dataDrainWarn, ml->index + 2));
                 ccMsg->OpenInfo(ccKanjiStrSeparate(dataDrainWarn, 1), str, 0, 0, -1, -1);
                 ccSeOn(79);
-                menuFade->EntryFlash(6, 0x8000FFFF, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                menuFade->EntryFlash(6, 0x8000FFFF, 0.0f, 0.0f, 512.0f, 448.0f);
             }
             else {
                 OpenInfo2(ccKanjiStrSeparate(dataDrainWarn, 1), ccKanjiStrSeparate(dataDrainWarn, 33));
@@ -9061,7 +9060,7 @@ void ccMenuCtrl::StreamMenu()
             sfcol = 0x80FFFFFF;
             sfcnt = 1;
         }
-        fn = menuFade->EntryFade(sfcnt, 0, sfcol, 0.0f, 0.0f, SCREEN_W);
+        fn = menuFade->EntryFade(sfcnt, 0, sfcol, 0.0f, 0.0f, 512.0f);
         do {
             Disp();
             ccBreathThread(1);
@@ -9139,7 +9138,7 @@ void ccMenuCtrl::StreamMenu()
             tsmTarget->param[0] = 0;
         }
         if (streamNum == 0x6A && frame == 390) {
-            scFadeDef->EntryFlash3(1, 4, 1, 0x80FFFFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+            scFadeDef->EntryFlash3(1, 4, 1, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
         }
         if (streamNum == 0x67 && frame == 500) {
             ccLayer::active = menuLayer;
@@ -11751,7 +11750,7 @@ void ccMenuCtrl::GateoutMenu()
             }
             else {
                 menuStatus = 3;
-                fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
                 menuWindow->InitCursol(1);
                 menuWindowPr->InitCursol(1);
                 proccess++;
@@ -11806,7 +11805,7 @@ void ccMenuCtrl::LogoutMenu()
             }
             else {
                 menuStatus = 3;
-                fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
                 menuWindow->InitCursol(1);
                 menuWindowPr->InitCursol(1);
                 proccess++;
@@ -15562,7 +15561,7 @@ void ccMenuCtrl::InuMenu()
 
         if (firstTime) {
             ml->select = 0;
-            fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+            fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
             mapStatus = 3;
             menuStatus = 3;
             cursolOff = 1;
@@ -15682,7 +15681,7 @@ void ccMenuCtrl::InuMenu()
         break;
     case 20:
 
-        fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
         proccess++;
         break;
     case 21:
@@ -16040,7 +16039,7 @@ void ccMenuCtrl::BreedingMenu()
         }
         break;
     case 20:
-        fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        fade = menuFade->EntryFade(10, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
         // Three adult grunties send mail 324 from volume 2 on
         if (volumeNum >= 2 && !saveData->mailList[324]) {
             int n;
@@ -20611,7 +20610,7 @@ void ccMenuCtrl::GateMenu()
         if (firstTime) {
             if (ccCheckTarget(cmndTarget)) {
                 cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
-                menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
             }
         }
         ExtractListNames(this);
@@ -20652,7 +20651,7 @@ void ccMenuCtrl::GateMenu()
         if (i == saveData->assignPADcancel) {
             if (ccCheckTarget(cmndTarget)) {
                 cmndTarget->EntryAffect(plw.pw, 0, 0, 0, 0);
-                menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
             }
             cmndTargetFix = 0;
             CloseMenu();
@@ -23085,7 +23084,7 @@ void ccMenuCtrl::GtHackMenu()
         }
         else if (waitCount > 30) {
             waitCount = 0;
-            menuFade->EntryFlash2(2, 8, 0x1C4040FF, 0.0f, 0.0f, SCREEN_W, 448.0f);
+            menuFade->EntryFlash2(2, 8, 0x1C4040FF, 0.0f, 0.0f, 512.0f, 448.0f);
             ccSeOn(20);
             temp[4]++;
         }
@@ -23109,7 +23108,7 @@ void ccMenuCtrl::GtHackMenu()
             }
 
             if (waitCount == 45) {
-                fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
             }
 
             if (fade >= 0 && !menuFade->CheckFade(fade)) {
@@ -23142,7 +23141,7 @@ void ccMenuCtrl::GtHackMenu()
             ccBreathThread(1);
         }
 
-        menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, 512.0f, 448.0f);
         ccs = ccStream::GetCCSAdrs("xdhhack");
         hm = new ccHackMenu(ccs);
         for (i = 0; i < 55; i++) {
@@ -23151,7 +23150,7 @@ void ccMenuCtrl::GtHackMenu()
             ccBreathThread(1);
         }
 
-        menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, 512.0f, 448.0f);
         hm->crystal = 1;
         for (i = 0; i < 60; i++) {
             hm->Draw();
@@ -23159,7 +23158,7 @@ void ccMenuCtrl::GtHackMenu()
             ccBreathThread(1);
         }
 
-        menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        menuFade->EntryFlash(10, 0x50E0C000, 0.0f, 0.0f, 512.0f, 448.0f);
         hm->frame = 1;
         hm->fontStatus = 1;
         menuStatus = 1;
@@ -23184,7 +23183,7 @@ void ccMenuCtrl::GtHackMenu()
             }
         }
 
-        fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        fade = menuFade->EntryFade(20, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
         menuStatus = 3;
         hm->frame = 1;
         hm->frameAnm->SetAnm(hm->ccs, (char*)anmXdhfram1, 0);
@@ -23208,7 +23207,7 @@ void ccMenuCtrl::GtHackMenu()
         if (d == saveData->assignPADcancel) {
             ccSndGateHack(1);
             ccSys->SetClearColor(bgcol & 0xFFFFFF);
-            fade = menuFade->EntryFade(20, 0x80000000, 0, 0.0f, 0.0f, SCREEN_W, 448.0f);
+            fade = menuFade->EntryFade(20, 0x80000000, 0, 0.0f, 0.0f, 512.0f, 448.0f);
             ccWakeAllThread();
             waitCount = 0;
             for (;;) {
@@ -23662,7 +23661,7 @@ void ccMenuCtrl::GateMenuT()
             ccEvVoiceStop();
             ccSeOn(16);
             cmndTarget->EntryAffect(plw.pw, 11, 0, 0, 0);
-            menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, SCREEN_W, 448.0f);
+            menuFade->EntryFlash(8, 0x3040C0C0, 0.0f, 0.0f, 512.0f, 448.0f);
             menuStatus = 1;
             ExtractListNames(this);
             reverseHead |= 29;
@@ -26124,11 +26123,11 @@ static char* menuFaceCcsList[44] = {
     "TEX_xwin_f13", "xwin_f00",     "TEX_xwin_f14", "xwin_f00",     "TEX_xwin_f15", "xwin_f00",     "TEX_xwin_f16", "xwin_f00",     "TEX_xwin_f17",
     "xwin_f00",     "TEX_xwin_f19", "xwin_f00",     "TEX_xwin_f20", "xwin_f00",     "TEX_xwin_f21", "xwin_f00",     "TEX_xwin_f18",
 };
-// Character 0 uses row 21 until the player colour is chosen
+// Character 0 uses row 18 until the player colour is chosen
 static char** ccCheckMenuFaceName(int num)
 {
     if (num == 0 && !saveData->plcol) {
-        num = 21;
+        num = 18;
     }
     return &menuFaceCcsList[num * 2];
 }
@@ -26143,7 +26142,7 @@ static char** ccCheckMenuFaceNameParty(int num)
     }
 
     if (id == 0 && !saveData->plcol) {
-        id = 21;
+        id = 18;
     }
     return &menuFaceCcsList[id * 2];
 }

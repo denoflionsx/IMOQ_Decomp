@@ -178,13 +178,13 @@ EVENTAREAB8::EVENTAREAB8()
         anmArray[0]->anm->SetHitMatrix();
     }
 
-    bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6bac1"));
+    bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6bac1", 0));
     bg[0]->SetFogSw(0);
-    bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_1"));
+    bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_1", 0));
     bg[1]->SetFogSw(0);
-    bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_2"));
+    bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_2", 0));
     bg[2]->SetFogSw(0);
-    bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6moo1"));
+    bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6moo1", 0));
     bg[3]->SetFogSw(0);
 
     discAnm = new ccAnm;
@@ -277,11 +277,6 @@ EVENTAREAB8::EVENTAREAB8()
     case 11:
         cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera4_4", 0);
         coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy4_4", 0);
-
-        if (game->GetFieldPrev() == game->GetField()) {
-            discAnm->_AnimateFrame(0x92300);
-            discAnm->AnimateForward();
-        }
         break;
     }
 
@@ -298,9 +293,9 @@ EVENTAREAB8::EVENTAREAB8()
     else {
         worldman->SetStartPos(pos2);
 
-        body[0] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit01"));
-        body[1] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit02"));
-        body[2] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit03"));
+        body[0] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit01", 0));
+        body[1] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit02", 0));
+        body[2] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit03", 0));
 
         pos2[0] = -1587.0f;
         pos2[1] = -9111.0f;
@@ -335,7 +330,7 @@ EVENTAREAB8::EVENTAREAB8()
 
     for (i = 0; i < 40; i++) {
         SetFloatRockParam(&rock[i]);
-        rock[i].rock = new ccClump((ccClumpChunk*)GetChunk(ccs, rockname[fieldrand(6)]));
+        rock[i].rock = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(rockname[fieldrand(6)], 0));
     }
 
     effccs = ccStream::GetCCSAdrs("town_z");
@@ -378,22 +373,10 @@ void EVENTAREAB8::DrawBG()
 {
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-    static float v = 1.0f;
-    ccMaterial* mat;
 
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
-
-    // Scroll the cloud texture outside the final field.
-    if (game->field != 12) {
-        v -= 0.003f;
-        if (v < 0.0f) {
-            v = 1.0f;
-        }
-        mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_se1_6clo1", 0);
-        mat->v = Ftoi12(v) - mat->chunk->cropV;
-    }
 
     ccLayer::active = worldman->bgLayer[0];
     bg[0]->SetMatrix_PosRotZYX(pos, rot);

@@ -216,6 +216,7 @@ void Web_control::ResetWebNews()
     KillFlg = 0;
 }
 
+#pragma stale_hascall(1)
 void Web_control::SetData(ccStream* ccsc, ccLayer* layer)
 {
     Layer = layer;
@@ -518,7 +519,8 @@ void Web_control::SetLength()
     float y;
     float moveY;
     float Len;
-    T = static_cast<float>(Numremit << 4) / static_cast<float>(htmlnumber << 4);
+    Len = static_cast<float>(htmlnumber << 4);
+    T = static_cast<float>(Numremit << 4) / Len;
 
     h = scrsize.hi * T;
     Temp = h;
@@ -588,12 +590,13 @@ void Web_control::SetWebLength()
     int moveY;
     breakRemit = Len = 0.0f;
 
-    int mp = MovePoint;
-    float wh = websize.hi;
-    T = mp * (wh / mp) / (float)(Html->hight / mp * mp);
+    Len = Html->hight / MovePoint * MovePoint;
+    T = Div(MovePoint * (websize.hi / MovePoint), Len);
+
+    h = scrweb.hi;
     Temp = scrweb.hi * T;
 
-    if (Html->hight <= wh) {
+    if (Html->hight <= websize.hi) {
         Temp = scrweb.hi;
     }
 

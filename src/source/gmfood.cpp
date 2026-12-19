@@ -127,7 +127,7 @@ ccGimFood::ccGimFood(ccEntry* ent)
 
     ccsc = lccsc = ent->ccsc;
 
-    clump = lclump = new ccClump((ccClumpChunk*)GetChunk(lccsc, "CMP_trall"));
+    clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
 
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
@@ -217,7 +217,7 @@ unsigned char ccGimFood::main()
             break;
         case 1:
 
-            if (actNum != 2 && !compulsionGameOver) {
+            if (actNum != 2) {
                 ccSeOn3D(0xA4, pos);
             }
 

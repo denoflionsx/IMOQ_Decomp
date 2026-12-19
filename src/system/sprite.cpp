@@ -178,7 +178,11 @@ static inline ccDma* PacketTop(ccSprite* s, ccLayer* l)
         }
     }
 
-    return (s->ctrl & 8) ? (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0) : (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
+    if (s->ctrl & 8) {
+        return (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0);
+    }
+
+    return (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
 }
 
 static inline void SendTexTag(ccLayer* l, ccDma* t)
@@ -911,6 +915,20 @@ ccMask::~ccMask()
     }
 }
 
+static inline ccDma* PacketTopS(ccSprite* s, ccLayer* l)
+{
+    if (!s->packet) {
+        s->packet = (ccDma*)l->packetCtrl.GetWork((s->packetSize << 4) + 0x90);
+        if (!s->packet) {
+            goto fail;
+        }
+    }
+
+    return (s->ctrl & 8) ? (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0) : (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
+fail:
+    return 0;
+}
+
 static inline void SendIf(ccSprite* p)
 {
     if (p) {
@@ -918,18 +936,17 @@ static inline void SendIf(ccSprite* p)
     }
 }
 
+// Preserves the packet reloads
+#pragma optimization_level 1
 void ccMask::SendPacketS()
 {
     SendIf(msp);
     if (!packetNum) {
-        ccLayer* l = LayerOf(this);
-
-        if (!packet) {
-            packet = (ccDma*)l->packetCtrl.GetWork((packetSize << 4) + 0x90);
-        }
+        (void)PacketTopS(this, LayerOf(this));
     }
     SendPacket();
 }
+#pragma optimization_level reset
 
 static inline void SetPosOf(ccSprite* s, float x, float y)
 {
@@ -952,11 +969,6 @@ static inline void SetCtrl(ccSprite* s, int on, int bit)
     }
 }
 
-static inline int AlphaOf(ccSprite* s)
-{
-    return (s->color[0][1] >> 32) & 0xFF;
-}
-
 void ccMask::MakePacketS(int code, int t)
 {
     CopyTexTo(msp, this);
@@ -966,7 +978,7 @@ void ccMask::MakePacketS(int code, int t)
     msp->SetDrawSize(sx, sy);
     SetPosOf(msp, dx, dy);
     msp->SetColor(ColorOf(this));
-    msp->SetAlpha(AlphaOf(this));
+    msp->SetAlpha((color[0][1] >> 32) & 0xFF);
     msp->transp = transp;
     msp->rot = rot;
     msp->SetCenter(cx, cy);

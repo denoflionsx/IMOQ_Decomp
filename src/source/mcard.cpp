@@ -545,7 +545,7 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
             while (sceMcSync(1, 0, &result) == 0) {
                 ccBreathThread(1);
             }
-            if (result < size) {
+            if (result < 0) {
                 errorCheck(0, result);
                 errCode = -1;
             }

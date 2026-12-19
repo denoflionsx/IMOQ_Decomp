@@ -23,8 +23,12 @@ BASE_FLAGS = '-c -g -Cpp_exceptions off -RTTI off -enum min -str readonly -Iincl
 PREFIX = 'include/prefix.pch'
 MWCC_DEFAULT = dict(version='3.0.1', flags='-O2,p -inline auto,level=8', prefix=PREFIX)
 MWCC_UNITS = {
-    'mw/': dict(version='3.0b38', prefix=None, flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -pragma "padloop off" -sym off'),
-    'mw/gcc_wrapper': dict(flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
+    'mw/': dict(version='3.0', prefix=None, flags='-O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -pragma "tailcall off" -sym off'),
+    'mw/MWRTTI': dict(flags='-Isrc/msl -O3,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
+    'mw/ExceptionHandler': dict(flags='-O4,p -inline auto,deferred -sdatathreshold 0 -RTTI on -Cpp_exceptions on -wchar_t on -pragma "tailcall off" -sym off'),
+    'mw/gcc_wrapper': dict(version='3.0.1', flags='-O3,p -inline auto -sdatathreshold 0 -lang c++'),
+    'msl/': dict(version='3.0', prefix=None, flags='-Isrc/msl -O4,p -inline auto,level=8 -RTTI on -Cpp_exceptions on -wchar_t on -DNEWLIB_1_8'),
+    'msl/iostream': dict(version='3.0.1'),
     'source/dtmenu': dict(flags='-O2,p -inline auto,level=8 -sym off'),
     'source/mwUtils_PS2': dict(flags='-O2,p -inline auto,level=8 -lang c++'),
     'system/libcc3d': dict(prefix='include/prefix_libcc3d.pch'),
@@ -224,7 +228,7 @@ def configure(clean, linker_profile=None):
                             commands.append({'directory': str(Path.cwd()), 'file': str(src),
                                              'arguments': ['clang' if is_c else 'clang++', '-m32', '-std=gnu89' if is_c else '-std=c++98',
                                                            '-Iinclude', '-Isrc', *unit_defines(gcc), '-fsyntax-only', str(src)]})
-                        patch_args = ['--align-all-rodata']
+                        patch_args = []
                         deps = list(base_deps)
                         if unit in orders:
                             patch_args.append('--order ' + shlex.quote(' '.join(orders[unit])))

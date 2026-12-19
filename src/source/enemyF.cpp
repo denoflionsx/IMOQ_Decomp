@@ -224,6 +224,7 @@ void ccEnemyF::action()
         }
 
         if (!(actCnt & 0xF)) {
+#pragma stale_hascall(0, 0, 1, 1)
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
         actFollow(targetDirc, 0.01f, 0.6f * maxSpd, 0.06f, 1.0f);
@@ -235,6 +236,7 @@ void ccEnemyF::action()
         }
 
         if (targetFlag) {
+#pragma stale_hascall(0, 0, 1)
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -256,9 +258,12 @@ void ccEnemyF::action()
             anmNum = 7;
         }
 
+#pragma stale_hascall(0, 1, 1, 1)
+
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
+#pragma stale_hascall(0, 0, 0, 1)
 
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
@@ -284,6 +289,7 @@ void ccEnemyF::action()
             case 116:
 
                 if (atkCnt < 32 && targetDist > 200.0f) {
+#pragma stale_hascall(1, 0, 0, 1)
                     actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
                 }
                 else {
@@ -291,6 +297,7 @@ void ccEnemyF::action()
                 }
                 break;
             default:
+#pragma stale_hascall(0, 0, 1, 1)
 
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
