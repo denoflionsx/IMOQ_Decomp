@@ -1148,7 +1148,7 @@ STREAMDATA* streamTbl[140] = {
     str9934Tbl,
     str6100Tbl,
     str7000Tbl,
-    str8000Tbl,
+    strdummyTbl,
     str8100Tbl,
     str8200Tbl,
     str8300Tbl,

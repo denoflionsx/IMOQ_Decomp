@@ -58,9 +58,10 @@ short spcOpnCnt = 60;
 short spcCheckInBattleOld;
 short spcBattleCondition;
 
-static ccSpcChar* (*ccSpcStart[18])(int, int) = {
+static ccSpcChar* (*ccSpcStart[21])(int, int) = {
     ccPlayerStart,   ccFellow01Start, ccFellow02Start, ccFellow03Start, ccFellow04Start, ccFellow05Start, ccFellow06Start, ccFellow07Start, ccFellow08Start,
     ccFellow09Start, ccFellow10Start, ccFellow11Start, ccFellow12Start, ccFellow13Start, ccFellow14Start, ccFellow15Start, ccFellow16Start, ccFellow17Start,
+    ccFellow18Start, ccFellow19Start, ccFellow20Start,
 };
 
 // Unused
