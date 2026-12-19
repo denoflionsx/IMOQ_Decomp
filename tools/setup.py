@@ -15,6 +15,12 @@ GCC_296_FRONTENDS = (
     'sce/ee/gcc/lib/gcc-lib/ee/2.96-ee-001003/'
 )
 MWCC_TOOLCHAINS = {
+    '3.0b52': {
+        'compiler': 'tools/toolchain/mwcps2-3.0b52-030722/mwccps2.exe',
+        'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b52-030722.tar.gz',
+        'archive_hash': '5c2f5f96c0a360cc6d4fc866226768f7ab9b290777bcd5cadeeba030b1d596a5',
+        'compiler_hash': '4a9d1289d2b444e240d79dd7f579eb2c0179f15d191fe51c0ac7d387e6de646c',
+    },
     '3.0b38': {
         'compiler': 'tools/toolchain/mwcps2-3.0b38-030307/mwccps2.exe',
         'url': 'https://github.com/decompme/compilers/releases/download/compilers/mwcps2-3.0b38-030307.tar.gz',

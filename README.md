@@ -1,6 +1,6 @@
-# .hack//Quarantine
+# .hack//Quarantine (PAL)
 
-Matching decompilation of the US PlayStation 2 release (`SLUS_205.64`). Builds the main program image and all four overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) and verifies all five outputs against `config/rom.sha1`.
+Matching decompilation of the European PlayStation 2 release (SLES_524.68), English programs (`HACK.04E`). Files listed under `[source]` in `config/layout.toml` are built from source; the rest are cut from the retail programs by `config/split.tsv`. Builds the main program image and all four overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) and verifies all five outputs against `config/rom.sha1`.
 
 ## Build
 
@@ -14,12 +14,12 @@ python3 -m venv .venv
 . .venv/bin/activate
 pip install -r requirements.txt
 python tools/setup.py
-7z e '/path/to/Quarantine.iso' -oiso SLUS_205.64 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
+7z e '/path/to/Quarantine.iso' -oiso HACK.04E PRG_PR/GCMN.PRG PRG_PR/DEMO.PRG PRG_PR/DESKTOP.PRG PRG_PR/TOPPAGE.PRG
 python configure.py
 ninja
 ```
 
-`python configure.py` checks `config/iso.sha1`, extracts font assets from `iso/SLUS_205.64`, and writes `build.ninja` (pass `--clean` for a fresh build).
+`python configure.py` checks `config/iso.sha1`, extracts font assets from `iso/HACK.04E`, and writes `build.ninja` (pass `--clean` for a fresh build).
 
 ## Toolchain Notes
 
