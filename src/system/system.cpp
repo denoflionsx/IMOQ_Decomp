@@ -1,9 +1,13 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
-
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
 
 #pragma optimization_level 4
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
 
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
@@ -641,18 +645,11 @@ void ccSystem::SetScreenModeMain()
 
     tailAdrs = zbuffAdrs * 64;
 
-    int b;
-    int a = 0;
-    if (0 < tailAdrs) {
-        b = 0;
-        do {
-            sceGsSetDefLoadImage(&gs_limage, b, 1, 0, 0, 0, 64, 32);
-            FlushCache(0);
-            sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
-            sceGsSyncPath(0, 0);
-            a += 0x800;
-            b += 32;
-        } while (a < tailAdrs);
+    for (adrs = 0; adrs < tailAdrs; adrs += 0x800) {
+        sceGsSetDefLoadImage(&gs_limage, adrs / 64, 1, 0, 0, 0, 64, 32);
+        FlushCache(0);
+        sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
+        sceGsSyncPath(0, 0);
     }
 
     ccFree(clearBuff);

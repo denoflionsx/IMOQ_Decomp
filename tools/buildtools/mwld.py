@@ -83,6 +83,12 @@ def compute_dead_sections(manifest):
         if sname in ('.ctor', '.vutext', '.vudata', '.vubss'):
             roots.add(node)
 
+    # Pieces of a stripped program carry no relocations, so the names known to be in each unit count as used.
+    keep = {unit: set(names) for unit, names in manifest.get('keep', {}).items()}
+    units = {obj['name']: keep[obj['unit']] for obj in objects if obj['unit'] in keep and not obj.get('retail')}
+    for (_, name), nodes in global_defs.items():
+        roots.update(node for node in nodes if name in units.get(node[0], ()))
+
     visited = set(roots)
     queue = deque(roots)
     while queue:

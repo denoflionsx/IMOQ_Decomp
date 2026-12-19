@@ -183,7 +183,6 @@ public:
 
     void CheckWriteBbs(int& th, int& msg);
     void SetSoundEnv();
-    int SetPgRaceResult(int course, short time, short no);
     int GetItemNum(int pid, int ca, int iid);
     int CheckMail(int num);
     int GetMailStatus(int number) const
@@ -224,20 +223,14 @@ public:
         return partyMemberFlag & (1 << n);
     }
 
-    ccItemList* GetItemList(int n)
-    {
-        return itemList[n];
-    }
+    // Out of line; ids from 18 index a second table
+    ccItemList* GetItemList(int n);
 
-    short* GetSkillList(int n)
-    {
-        return skillList[n];
-    }
+    // Out of line; ids from 18 index a second table
+    short* GetSkillList(int n);
 
-    ccSpcParam* GetSpcParam(int n)
-    {
-        return &spcParam[n];
-    }
+    // Out of line; ids from 18 index a second table
+    ccSpcParam* GetSpcParam(int n);
 
     int GetDrainEvolution()
     {
@@ -279,10 +272,8 @@ public:
         return impItemList;
     }
 
-    ccItemList* GetSpcTradeList(int n)
-    {
-        return spcTradeList[n];
-    }
+    // Out of line; ids from 18 index a second table
+    ccItemList* GetSpcTradeList(int n);
 
     int GetCircleCount()
     {
@@ -314,10 +305,8 @@ public:
         return mapMode[n];
     }
 
-    int GetTalkNum(int id)
-    {
-        return talkNum[id];
-    }
+    // Out of line; ids from 18 index a second table
+    int GetTalkNum(int id);
 
     // Out of line; ids from 18 index a second table
     int GetPartyTime(int id);
@@ -335,10 +324,8 @@ public:
         return webnewsList[id];
     }
 
-    ccItemList* GetNpcTradeList(int n)
-    {
-        return npcTradeList[n];
-    }
+    // Out of line, by character id; GetNpcTradeIndex picks the row, rows from 48 in a second table
+    ccItemList* GetNpcTradeList(int id);
 
     int GetNpcTradeIndex(int id);
 
@@ -362,17 +349,11 @@ public:
 
     // Party members 18 to 20 and six new NPCs live in ccSaveDataEx
     void SetTradeCount(int charType, int id, int n);
+    int SetPgRaceResult(int course, short time, short no);
     void SetTalkNum(int id, int n);
     void SetPartyTime(int id, int t);
     void SetSpcPresent(int id, int n);
-
-    void AddSpcPresent(int id, int n)
-    {
-        spcPresent[id - 1] += n;
-        if (spcPresent[id - 1] > 9999999) {
-            spcPresent[id - 1] = 9999999;
-        }
-    }
+    void AddSpcPresent(int id, int n);
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
@@ -460,6 +441,8 @@ extern ccTradeList npcDefTradeList[][16];
 extern signed short npcTradeRateTbl[][14];
 extern ccTradeList spcDefTradeList[][16];
 extern signed short spcTradeRateTbl[][14];
+extern signed short spcPresentRateTbl[][14];
+extern ccItemList spcPresentExceptList[][16];
 
 inline ccSaveData* SaveOf()
 {
@@ -521,9 +504,5 @@ inline short* SkillListOf(ccSaveData* s, int id)
 {
     return s->GetSkillList(id);
 }
-
-// By party member (calc.cpp): present values per item kind, and the items one especially values, padded with -1.
-extern short spcPresentRateTbl[17][14];
-extern ccItemList spcPresentExceptList[17][16];
 
 #endif

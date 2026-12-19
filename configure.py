@@ -13,7 +13,7 @@ from pathlib import Path
 
 import ninja_syntax
 from tools.buildtools.elf_patcher import CROSS, read_elf
-from tools.buildtools.split import read_split
+from tools.buildtools.split import Program, names_by_unit, read_split
 from tools.setup import DVP_ASSEMBLER, GCC_TOOLCHAINS, JANUARY_LINKER, LINKER, MW_ASSEMBLER, MWCC_TOOLCHAINS, compiler_path
 
 SEGMENT_ALIGNMENT = 0x80
@@ -142,6 +142,7 @@ def configure(clean, linker_profile=None):
     Path('build').mkdir(exist_ok=True)
     main_basename = game['main']
     retail = read_elf(Path('iso', main_basename).read_bytes())
+    symbol_list = game.get('symbols')
     rom_data = retail.get_segment(0).data()
     vubins = {}
     for symbol, font in layout['fonts'].items():
@@ -193,9 +194,9 @@ def configure(clean, linker_profile=None):
         split_units = {piece.unit for piece in read_split(game['split'])} if 'split' in game else set()
         built = set(layout.get('source', {}).get('units', ())) if split_units else None
         if split_units:
-            ninja.rule('split', f'$python -m tools.buildtools.split --split $in --stamp $out iso {main_basename}', description='SPLIT $in', restat=True)
+            ninja.rule('split', f'$python -m tools.buildtools.split --split $in {f"--symbols {symbol_list} " if symbol_list else ""}--stamp $out iso {main_basename}', description='SPLIT $in', restat=True)
             ninja.build('build/split.ok', 'split', game['split'],
-                        implicit=['tools/buildtools/split.py', *(f'iso/{info["basename"]}' for info in targets_meta.values())],
+                        implicit=['tools/buildtools/split.py', *([symbol_list] if symbol_list else []), *(f'iso/{info["basename"]}' for info in targets_meta.values())],
                         implicit_outputs=[f'build/split/{unit}.o' for unit in sorted(split_units)])
 
         base_deps = [CROSS + 'objcopy', 'tools/buildtools/mwcc.py', 'tools/setup.py', PATCHER]
@@ -275,6 +276,8 @@ def configure(clean, linker_profile=None):
             gp_mode=game['gp_mode'],
             linker=linker,
         )
+        if symbol_list:
+            manifest['keep'] = names_by_unit(read_split(game['split']), Program('iso', main_basename, symbol_list))
         write_file('build/link.json', json.dumps(manifest, indent=1) + '\n')
         rom_outputs = [f'build/{info["basename"]}.rom' for info in targets_meta.values()]
         map_outputs = [f'build/{info["basename"]}.map' for info in targets_meta.values()]

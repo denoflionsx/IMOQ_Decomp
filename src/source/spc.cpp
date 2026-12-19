@@ -1123,18 +1123,6 @@ void ccSPC::DelSpc(int listNum)
     registryNum--;
 }
 
-ccStream* ccSPC::LoadBodyCcs(int spcID)
-{
-    if (spcID < 0) {
-        return 0;
-    }
-
-    spcTempFileList.category = 9;
-    spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
-    ccLoadFLAddOne(&spcTempFileList);
-    return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
-}
-
 void ccSPC::DelBodyCcs(int spcID)
 {
     if (spcID >= 0) {
@@ -1366,7 +1354,7 @@ void ccGetStartPositions(int f1, int f2, int f3)
     sp[0].pos[1] = sp[0].yp;
     sp[0].pos[2] = sp[0].zp;
     sp[0].pos[3] = 1.0f;
-    ZeroVector(sp[0].dirc);
+    *(u_long128*)sp[0].dirc = 0;
     sp[0].dirc[2] = sp[0].rot_z;
 
     for (i = 1; i < 5; i++) {
@@ -1377,14 +1365,14 @@ void ccGetStartPositions(int f1, int f2, int f3)
         n = ccPartyManager.CheckMemberID(spcID);
         if (n == -1) {
             ZERO_VECTOR(sp[i].pos);
-            ZeroVector(sp[i].dirc);
+            *(u_long128*)sp[i].dirc = 0;
             continue;
         }
         sp[i].pos[0] = sp[n].xp;
         sp[i].pos[1] = sp[n].yp;
         sp[i].pos[2] = sp[n].zp;
         sp[i].pos[3] = 1.0f;
-        ZeroVector(sp[i].dirc);
+        *(u_long128*)sp[i].dirc = 0;
         sp[i].dirc[2] = sp[n].rot_z;
     }
 }
@@ -1504,7 +1492,7 @@ void ccSPC::Sleep(int playerOnly)
     }
 
     for (i = 0; i < num; i++) {
-        spcID = GetSpcID(i);
+        spcID = registry[i].id;
         if (spcID != -1) {
             pc = registry[i].charPtr;
             if (pc->partyFlag == 1) {
@@ -1535,7 +1523,7 @@ void ccSPC::Wakeup(int playerOnly)
     // The early continue matters: with Infection's nested test, MWCC's optimizer keeps the
     // dead case labels of ResetArmsEffect's switch and no longer turns num into a movn.
     for (i = 0; i < num; i++) {
-        spcID = GetSpcID(i);
+        spcID = registry[i].id;
         if (spcID == -1) {
             continue;
         }
@@ -1695,12 +1683,24 @@ ccChar* ccSpcGetCharPtr(int n)
     return ccSpcManager.registry[n].charPtr;
 }
 
+inline ccStream* LoadBodyCcs(int spcID)
+{
+    if (spcID < 0) {
+        return 0;
+    }
+
+    spcTempFileList.category = 9;
+    spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
+    ccLoadFLAddOne(&spcTempFileList);
+    return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
+}
+
 inline void LoadSpcEquipment(int spcID, int listNum)
 {
     ccSPCRegistry* rp;
 
     rp = &ccSpcManager.registry[listNum];
-    rp->body = ccSpcManager.LoadBodyCcs(spcID);
+    rp->body = LoadBodyCcs(spcID);
     ccSpcManager.ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
     ccSpcManager.ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
     ccSpcManager.ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
@@ -1897,6 +1897,30 @@ void ccAddRequestFileListSpc()
 
                 gateHackingOutID = 18;
                 break;
+            case 0x64:
+                gateHackingOutID = 19;
+                break;
+            case 0x65:
+                gateHackingOutID = 20;
+                break;
+            case 0x66:
+                gateHackingOutID = 21;
+                break;
+            case 0x67:
+                gateHackingOutID = 22;
+                break;
+            case 0x68:
+                gateHackingOutID = 23;
+                break;
+            case 0x69:
+                gateHackingOutID = 24;
+                break;
+            case 0x6A:
+                gateHackingOutID = 25;
+                break;
+            case 0x6C:
+                gateHackingOutID = 26;
+                break;
             default:
 
                 gateHackingOutID = -1;
@@ -1965,11 +1989,11 @@ void ccSpcCheckLevelUp()
     if (game->area == 0) {
         return;
     }
-    for (n = 1; n < 18; n++) {
+    for (n = 1; n < 21; n++) {
         if (saveData->IsPartyMember(n)) {
             if (CheckPartyMemberExp(saveData, n)) {
                 if (checkPartyMenberNum(n) == -1) {
-                    p = &saveData->spcParam[n];
+                    p = saveData->GetSpcParam(n);
                     tbl = &LevelUpParamTbl[p->base.id];
                     elm = &p->elm;
 

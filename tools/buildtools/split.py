@@ -29,7 +29,10 @@ def read_split(path):
 class Program:
     """Symbols, relocations and images of the retail ELF and its overlay files."""
 
-    def __init__(self, directory, main):
+    def __init__(self, directory, main, symbols=None):
+        if symbols:
+            self.read_stripped(directory, main, symbols)
+            return
         blob = Path(directory, main).read_bytes()
         table, = struct.unpack_from('<I', blob, 0x20)
         count, names = struct.unpack_from('<HH', blob, 0x30)
@@ -63,6 +66,20 @@ class Program:
                     address, info = struct.unpack_from('<II', blob, offset)
                     self.relocations[self.targets[header[7]]].append((address, info & 0xff, info >> 8))
         self.gp = next(symbol.value for symbol in self.symbols if symbol.name == '_gp')
+
+    def read_stripped(self, directory, main, symbols):
+        """A stripped program keeps its addresses: the pieces carry no relocations, and their names come from a list."""
+        blob = Path(directory, main).read_bytes()
+        table, = struct.unpack_from('<I', blob, 0x1c)
+        _, offset, base, _, size = struct.unpack_from('<5I', blob, table)
+        self.images = {'main': (base, blob[offset:offset + size])}
+        for path in sorted(Path(directory).glob('*.PRG')):
+            data = path.read_bytes()
+            self.images[path.stem.lower()] = (struct.unpack_from('<I', data, 8)[0], data)
+        rows = [line.split('\t') for line in Path(symbols).read_text().splitlines() if line and not line.startswith('#')]
+        self.symbols = [Symbol(name, int(address, 0), int(size), int(kind), int(bind), 0, target)
+                        for target, address, name, size, kind, bind in rows]
+        self.relocations, self.gp = defaultdict(list), None
 
 
 class Splitter:
@@ -157,6 +174,15 @@ class Splitter:
         return entries
 
 
+def names_by_unit(pieces, program):
+    """The global names that each unit defines in the retail program."""
+    splitter, names = Splitter(program, pieces), defaultdict(list)
+    for symbol, piece in zip(program.symbols, splitter.home):
+        if piece and symbol.bind != STB_LOCAL:
+            names[piece.unit].append(symbol.name)
+    return dict(names)
+
+
 def write_object(pieces, bodies, relocations, symbols):
     order = sorted(symbols, key=lambda number: symbols[number][4] != STB_LOCAL)
     position = {number: index for index, number in enumerate(order, 1)}
@@ -200,12 +226,13 @@ def write_object(pieces, bodies, relocations, symbols):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--split', default='config/split.tsv')
+    parser.add_argument('--symbols', help='names for a stripped program: target, address, name, size, type, binding')
     parser.add_argument('--out', type=Path, default=Path('build/split'))
     parser.add_argument('--stamp', type=Path, help='file to touch once every object is written')
     parser.add_argument('directory')
     parser.add_argument('main')
     args = parser.parse_args()
-    splitter = Splitter(Program(args.directory, args.main), read_split(args.split))
+    splitter = Splitter(Program(args.directory, args.main, args.symbols), read_split(args.split))
     for unit, pieces in splitter.by_unit.items():
         path = args.out / f'{unit}.o'
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -42,22 +42,14 @@ void ccCdInit()
 
     while (!sceCdSearchFile(&ccCd->fpStream[0], "\\STREAM\\STRCMN.BIN;1")) {
     }
-    ccCd->fpStreamP[0] = ccCd->fpStream[0];
+
+    while (!sceCdSearchFile(&ccCd->fpStreamP[0], "\\STREAM\\STRCMNE.BIN;1")) {
+    }
 
     while (!sceCdSearchFile(&ccCd->fpStream[1], "\\STREAM\\STR1.BIN;1")) {
     }
 
-    while (!sceCdSearchFile(&ccCd->fpStream[2], "\\STREAM\\STR2.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStream[5], "\\STREAM\\STRSUB.BIN;1")) {
-    }
-    ccCd->fpStreamP[5] = ccCd->fpStream[5];
-
-    while (!sceCdSearchFile(&ccCd->fpStream[3], "\\STREAM\\STR3.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[3], "\\STREAM\\STR3P.BIN;1")) {
+    while (!sceCdSearchFile(&ccCd->fpStreamP[1], "\\STREAM\\STR1E.BIN;1")) {
     }
 
     sceSifInitRpc(0);

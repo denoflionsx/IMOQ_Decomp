@@ -66,6 +66,7 @@ public:
     ~ccBoss06();
     void OnThinkNeutral();
     void OnThinkDashCenter();
+    void MagicBossCamera(float* vp, float* d, float* offset);
     void OnThinkDamage();
     void OnThinkChase();
     void OnThinkSkill();
@@ -85,11 +86,27 @@ public:
 }; /* size 0x293d0 */
 typedef char check_size_ccBoss06[sizeof(ccBoss06) == 0x293d0 ? 1 : -1];
 
+static inline void HideCommandTarget(ccBoss* bs)
+{
+    bs->EraseCmndTarget();
+    if (ccMenu) {
+        ccMenu->cursolOff = 1;
+    }
+}
+
+static inline void ShowCommandTarget(ccBoss* bs)
+{
+    bs->EntryCmndTarget();
+    if (ccMenu) {
+        ccMenu->cursolOff = 0;
+    }
+}
+
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 98;
     m->streamFlag = 1 << n;
-    m->openReqNum = 0x1048;
+    m->openReqNum = 0x104A;
     m->mode = 0;
     m->firstTime = 1;
 }
@@ -441,6 +458,9 @@ void ccBoss06::Think()
 
         OnThinkWave();
         break;
+    case 7:
+        OnThinkDashCenter();
+        break;
     case 5:
 
         OnThinkCharm();
@@ -540,7 +560,8 @@ void ccBoss06::Affect()
             ccClearSpcCondition();
 
             ClearCondition();
-
+            moveSpd = 0.0f;
+            ClearVector(moveVector);
             ChangeAction(14, 2, 1);
         }
 
@@ -548,7 +569,7 @@ void ccBoss06::Affect()
             stopCounter = m_stopCounter;
             stopTime = m_stopTime;
 
-            ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 1);
+            ChangeAction((ccSys->count & 1) ? (unsigned char)1 : (unsigned char)2, 0, 1);
 
             m_stopTime = stopTime;
             m_stopCounter = stopCounter;
@@ -643,11 +664,11 @@ void ccBoss06::OnThinkDamage()
     if (!actProccess) {
         actProccess++;
 
-        if (ccSys->count & 1) {
-            ccSeOn3DNote(0xC2, pos, 0x37);
+        if (!CheckEpitaph() && (ccSys->count & 1)) {
+            ccSeOn3D(0xF3, pos);
         }
         else {
-            ccSeOn3DNote(0xB3, pos, 0x32);
+            ccSeOn3D(0xF3, pos);
         }
     }
 
@@ -686,7 +707,7 @@ void ccBoss06::OnThinkChase()
         }
         CalcTargetInfo();
 
-        EraseCmndTarget();
+        HideCommandTarget(this);
 
         moveDirc = targetDirc;
         moveSpd = 100.0f;
@@ -697,13 +718,19 @@ void ccBoss06::OnThinkChase()
 
     case 1:
         if (targetDist < 300.0f || cnt > 300) {
-            EntryCmndTarget();
+            ShowCommandTarget(this);
             ChangeNextPattern();
+            return;
+        }
+        if (!IsValidArea(posP)) {
+            ShowCommandTarget(this);
+            ExecPattern(6, 500, 0, 0);
             return;
         }
         break;
     }
 
+    moveDirc = targetDirc;
     dirc[2] = moveDirc;
 }
 
@@ -714,7 +741,7 @@ void ccBoss06::OnThinkDashCenter()
 
     switch (actProccess) {
     case 0:
-        EraseCmndTarget();
+        HideCommandTarget(this);
         actProccess++;
         ccSeOn3D(0xE5, pos);
         break;
@@ -744,14 +771,14 @@ void ccBoss06::OnThinkDashCenter()
         actCount++;
         break;
     case 2:
-        EntryCmndTarget();
+        ShowCommandTarget(this);
         ChangeNextPattern();
         break;
     }
 }
 
 // MagicCamera through the boss camera's free mode.
-inline void MagicCamera(float* vp, float* d, float* offset)
+inline void ccBoss06::MagicBossCamera(float* vp, float* d, float* offset)
 {
     sceVu0FMATRIX mat;
     sceVu0FVECTOR cp;
@@ -768,9 +795,8 @@ inline void MagicCamera(float* vp, float* d, float* offset)
     ccTransPosW2P(vpP, vp);
     sceVu0AddVector(cpP, op, vpP);
     ccTransPosP2W(cp, cpP);
-    changeCamera(3);
-    cameraSetPos(cp, 3);
-    cameraSetView(vp, 3);
+    bossCam->SetMode(5, 0.0f, 0, 0);
+    bossCam->SetFreeCamPosView(cp, vp);
 }
 
 void ccBoss06::OnThinkSkill()
@@ -806,9 +832,9 @@ void ccBoss06::OnThinkSkill()
         ClearVector(offset);
         offset[0] = 1000.0f;
 
-        MagicCamera(vp, d, offset);
+        MagicBossCamera(vp, d, offset);
 
-        EraseCmndTarget();
+        HideCommandTarget(this);
         LockPlayer(1);
         {
             int s[3] = { 0x9D, 0x9E, 0xA0 };
@@ -833,10 +859,10 @@ void ccBoss06::OnThinkSkill()
             m_effStart = 0;
         }
         if (cnt >= 15 && !m_effStart) {
-            EntryCmndTarget();
+            ShowCommandTarget(this);
 
             ccItemSkillCompel(this, targetChar, m_skillID, 0);
-            EraseCmndTarget();
+            HideCommandTarget(this);
 
             actCount = 0;
             actProccess++;
@@ -855,9 +881,9 @@ void ccBoss06::OnThinkSkill()
 
         if (cnt == 15) {
             UnlockPlayer();
-            EntryCmndTarget();
+            ShowCommandTarget(this);
 
-            changeCamera(2);
+            bossCam->SetMode(6, 0.0f, 0, 0);
 
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             if (_g_bossEffManager) {
@@ -941,7 +967,7 @@ void ccBoss06::OnThinkTransfer()
 
     switch (actProccess) {
     case 0:
-        EraseCmndTarget();
+        HideCommandTarget(this);
 
         if (bossBlur) {
             m_orgBlurParamFunc = bossBlur->m_func;
@@ -977,7 +1003,7 @@ void ccBoss06::OnThinkTransfer()
                 bossBlur->Disable();
             }
             else {
-                EntryCmndTarget();
+                ShowCommandTarget(this);
                 ChangeAction(0, 1, 0);
             }
 
@@ -989,7 +1015,7 @@ void ccBoss06::OnThinkTransfer()
 
     case 3:
         if (bossBlur && bossBlur->m_exit) {
-            EntryCmndTarget();
+            ShowCommandTarget(this);
             ChangeAction(0, 1, 0);
             SetBlurFunc(bossBlur, m_orgBlurParamFunc);
             bossBlur->Enable();
@@ -1004,7 +1030,7 @@ void ccBoss06::OnThinkTransfer()
 void ccBoss06::OnThinkBackDash()
 {
     if (actCount++ == 0) {
-        EraseCmndTarget();
+        HideCommandTarget(this);
         SpdUp(150.0f, 150.0f);
 
         if (!IsValidArea(posP)) {
@@ -1021,7 +1047,7 @@ void ccBoss06::OnThinkBackDash()
     }
     else {
         if (!IsValidArea(posP)) {
-            EntryCmndTarget();
+            ShowCommandTarget(this);
             moveSpd = 0.0f;
             ClearVector(moveVector);
             ChangeAction(0, 1, 0);
@@ -1056,7 +1082,7 @@ void ccBoss06::OnThinkBackDash()
         }
 
         if (actCount > 30) {
-            EntryCmndTarget();
+            ShowCommandTarget(this);
             moveSpd = 0.0f;
             ClearVector(moveVector);
             ChangeAction(0, 3, 0);
@@ -1106,7 +1132,7 @@ void ccBoss06::OnThinkLightBall()
         m_lightRot = ccRandF(3.1415927f);
 
         LockPlayer(1);
-        EraseCmndTarget();
+        HideCommandTarget(this);
         if (_g_bossEffManager) {
             _g_bossEffManager->OnCinemaMode(0x15);
         }
@@ -1120,9 +1146,10 @@ void ccBoss06::OnThinkLightBall()
         ClearVector(offset);
         offset[0] = 2000.0f;
         vp[2] += 300.0f;
-        MagicCamera(vp, d, offset);
+        MagicBossCamera(vp, d, offset);
 
         dirc[2] = targetDirc;
+        ccSeOn(0xF2);
 
         actProccess++;
 
@@ -1163,8 +1190,12 @@ void ccBoss06::OnThinkLightBall()
             sceVu0AddVector(p, p, offset);
             ccTransPosP2W(p, p);
             m_light->SetTransMatrix(p);
+            if (anm->frameNow == 20) {
+                ccSeOnNote(0xF6, 0x37);
+            }
 
             if (acs) {
+                ccSeOnNote(0x39, 0x3C);
                 cc3d->DelLightGrp(m_light);
                 delete m_light;
                 m_light = 0;
@@ -1214,7 +1245,7 @@ void ccBoss06::OnThinkLightBall()
             ClearVector(offset);
             offset[0] = 1500.0f;
             offset[2] = 100.0f;
-            MagicCamera(vp, d, offset);
+            MagicBossCamera(vp, d, offset);
             vp[2] += 200.0f;
         }
 
@@ -1229,6 +1260,7 @@ void ccBoss06::OnThinkLightBall()
 
             m_ballPos[2] = 0.0f;
             ccBossEffLightBallShockCreate(m_ballPos);
+            ccSeOnNote(0x23, 0x3C);
 
             actCount = 0;
         }
@@ -1236,7 +1268,7 @@ void ccBoss06::OnThinkLightBall()
     }
     case 3:
         if (actCount++ >= 60 && anmStatus) {
-            changeCamera(2);
+            bossCam->SetMode(6, 0.0f, 0, 0);
             EndStageEffect(m_stageEff, 0x64000000, 15);
             actCount = 0;
             actProccess++;
@@ -1250,7 +1282,7 @@ void ccBoss06::OnThinkLightBall()
             }
 
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
-            EntryCmndTarget();
+            ShowCommandTarget(this);
             UnlockPlayer();
             ChangeNextPattern();
         }
@@ -1271,6 +1303,7 @@ void ccBoss06::OnThinkWave()
         anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
         anmw->frameSpd = 0x200;
         actProccess++;
+        ccSeOn3DNote(0xF2, pos, 0x3E);
 
         break;
     case 1:
@@ -1353,7 +1386,7 @@ void ccBoss06::OnThinkCharm()
         }
 
         LockPlayer(1);
-        EraseCmndTarget();
+        HideCommandTarget(this);
         if (_g_bossEffManager) {
             _g_bossEffManager->OnCinemaMode(0x45);
         }
@@ -1370,7 +1403,7 @@ void ccBoss06::OnThinkCharm()
         offset[0] = 1000.0f;
         offset[2] = 150.0f;
         vp[2] += 200.0f;
-        MagicCamera(vp, d, offset);
+        MagicBossCamera(vp, d, offset);
 
         actProccess++;
 
@@ -1378,6 +1411,15 @@ void ccBoss06::OnThinkCharm()
     }
     case 1:
 
+        if (anm->frameNow == 2) {
+            ccSeOnNote(0xF2, 0x3B);
+        }
+        else if (anm->frameNow == 40) {
+            ccSeOnNote(0xF2, 0x3E);
+        }
+        else if (anm->frameNow == 70) {
+            ccSeOnNote(0xF2, 0x3C);
+        }
         if (anm->frameNow == 95) {
             ccChar* ch;
             int i;
@@ -1404,10 +1446,10 @@ void ccBoss06::OnThinkCharm()
 
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
 
-            changeCamera(2);
+            bossCam->SetMode(6, 0.0f, 0, 0);
 
             UnlockPlayer();
-            EntryCmndTarget();
+            ShowCommandTarget(this);
 
             ChangeNextPattern();
         }
@@ -1529,6 +1571,14 @@ void ccBoss06::OnThinkEpitaphWave()
         break;
     case 1:
 
+        if (anm->frameNow == 16) {
+            ccSeOn3D(0xDF, pos);
+            break;
+        }
+        if (anm->frameNow == 30) {
+            ccSeOn3D(0xE0, pos);
+            break;
+        }
         if (anm->frameNow < 35) {
             break;
         }
@@ -1579,7 +1629,7 @@ void ccBoss06::OnThinkDataDrainAtk()
         CalcTargetInfo();
 
         LockPlayer(0);
-        EraseCmndTarget();
+        HideCommandTarget(this);
         if (_g_bossEffManager) {
             _g_bossEffManager->OnCinemaMode(-1);
         }
@@ -1600,7 +1650,7 @@ void ccBoss06::OnThinkDataDrainAtk()
 
         if (ccMenu->CheckMenuType() == -1) {
             UnlockPlayer();
-            EntryCmndTarget();
+            ShowCommandTarget(this);
 
             if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
                 targetChar->EntryAffect(this, 13, 0, 0, 0);
@@ -1631,7 +1681,7 @@ void ccBoss06::OnThinkMagic()
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
         LockPlayer(1);
-        EraseCmndTarget();
+        HideCommandTarget(this);
         {
             int tbl[4] = { 0xE4, 0xDC, 0xCC, 0x104 };
 
@@ -1651,7 +1701,7 @@ void ccBoss06::OnThinkMagic()
         ClearVector(offset);
         offset[0] = 2000.0f;
 
-        MagicCamera(vp, d, offset);
+        MagicBossCamera(vp, d, offset);
 
         actProccess++;
 
@@ -1697,11 +1747,11 @@ void ccBoss06::OnThinkMagic()
             if (_g_bossEffManager) {
                 _g_bossEffManager->OffCinemaMode();
             }
-            EntryCmndTarget();
+            ShowCommandTarget(this);
 
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             UnlockPlayer();
-            changeCamera(2);
+            bossCam->SetMode(6, 0.0f, 0, 0);
 
             ChangeNextPattern();
         }

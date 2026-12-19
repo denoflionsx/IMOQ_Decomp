@@ -419,28 +419,19 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     int* registerTable;
     ccEnemyList* eneList;
     int* eneListP;
-    int eneListEnd;
 
     eneList = &ccEnemyListInfo[lsv][ltp];
-
     eneListP = eneList->list;
+    // The window is clamped to the list instead of repeating its last entry
+    if (lrk + ccRegisterEnemyRange > eneList->num) {
+        lrk = eneList->num - ccRegisterEnemyRange;
+    }
     registerTable = &eneListP[lrk];
-
     for (i = 0; i < ccRegisterEnemyRange; i++) {
         lid = *registerTable;
-
         ccRegisterEnemyOne(lid);
-
         registerTable++;
-
-        eneListEnd = eneList->num;
-        ++lrk;
-
-        if (lrk == eneListEnd) {
-            lrk--;
-
-            registerTable--;
-        }
+        lrk++;
     }
 }
 
@@ -458,21 +449,16 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 
     eneList = &ccEnemyListInfo[lsv][ltp];
     eneListP = eneList->list;
+    // Clamped like ccRegisterEnemyList
+    if (lrk + ccRegisterEnemyRange > eneList->num) {
+        lrk = eneList->num - ccRegisterEnemyRange;
+    }
     registerTable = &eneListP[lrk];
-
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ccRegisterEnemyRange; i++) {
         lid = *registerTable;
         bParam = &enemyTbl[lid].param.base;
         eneLevel[i] = bParam->level;
-
         registerTable++;
-
-        eneListEnd = eneList->num;
-        lrk++;
-        if (lrk == eneListEnd) {
-            lrk--;
-            registerTable--;
-        }
     }
 
     for (i = 0, ret = 0; i < 3; i++) {
@@ -528,7 +514,7 @@ void ccInitRegisterNpc()
     ccEntry* ent;
     int i;
 
-    for (i = 0; i < 175; i++) {
+    for (i = 0; i < 184; i++) {
         ent = &npcTbl[i].entry;
         ent->exist = 0;
     }
@@ -539,7 +525,7 @@ void ccInitRegisterNpc()
     ccRegisterNpcNum = 0;
 }
 
-int ccRegisterNpc(int lid)
+void ccRegisterNpc(int lid)
 {
     ccEntry* ent;
     int i;
@@ -634,7 +620,7 @@ void ccAddRequestFileListEntry()
         }
     }
 
-    for (i = 0; i < 175; i++) {
+    for (i = 0; i < 0xB8; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccAddFileListOne(&ent->fileList);
@@ -839,7 +825,7 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 
-    for (i = 0; i < 175; i++) {
+    for (i = 0; i < 0xB8; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccGetNameCCS(ent->fileList.name, ccsName);
@@ -1216,16 +1202,6 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
     return entryObject(ep, objNum);
 }
 
-#pragma dont_inline on
-void ccEntryCtrl::routineAllObject()
-{
-    routineEnemy();
-    routineMagicCircle();
-    routineGimmick();
-    routineNpc();
-}
-
-#pragma dont_inline reset
 void ccEntryCtrl::deleteAllObject()
 {
     deleteAllEnemy();

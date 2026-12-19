@@ -96,13 +96,15 @@ public:
     /* 0x50 */ float cHeight;
     /* 0x54 */ short acFlag;
     /* 0x60 */ sceVu0FVECTOR tPos;
-    /* 0x70 */ ccChar* creator;
-    /* 0x74 */ ccChar* target;
-    /* 0x78 */ ccClump* clump;
-    /* 0x7C */ ccStream* nCcs;
-    /* 0x80 */ ccAnm* nTrack;
-    /* 0x84 */ ccEffect* effPtr[8];
-    /* 0xA4 */ class ccEffectElement* m_effElm;
+    // Target position at the start, kept for the tornado
+    /* 0x70 */ sceVu0FVECTOR tStartPos;
+    /* 0x80 */ ccChar* creator;
+    /* 0x84 */ ccChar* target;
+    /* 0x88 */ ccClump* clump;
+    /* 0x8C */ ccStream* nCcs;
+    /* 0x90 */ ccAnm* nTrack;
+    /* 0x94 */ ccEffect* effPtr[8];
+    /* 0xB4 */ class ccEffectElement* m_effElm;
 
     ccSkill(int);
     ~ccSkill();
@@ -136,8 +138,8 @@ public:
     {
         return target;
     }
-}; /* size 0xB0 */
-typedef char check_size_ccSkill[sizeof(ccSkill) == 0xB0 ? 1 : -1];
+}; /* size 0xC0 */
+typedef char check_size_ccSkill[sizeof(ccSkill) == 0xC0 ? 1 : -1];
 
 int ccSkillEntryCheck(ccSkill* ptr);
 

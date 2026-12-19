@@ -38,11 +38,6 @@ void ccEnemyInfluence(ccChar* p)
     }
 }
 
-static inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
-{
-    a->funcNoteProcess = func;
-}
-
 void ccEnemyCheckNote(ccAnmNote* note)
 {
     ccEnemy* ene;
@@ -184,7 +179,7 @@ unsigned char ccEnemy::main()
     if (drainFlag) {
         saveData->AddEnemyKill(eneId);
 
-        saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
+        saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
 
         clearConditionEnemy();
 
@@ -216,6 +211,13 @@ unsigned char ccEnemy::main()
     return 0;
 }
 
+typedef void (*ccNoteFunc)(ccAnmNote*);
+
+inline ccNoteFunc& NoteFunc(ccAnm* a)
+{
+    return a->funcNoteProcess;
+}
+
 void ccEnemy::initEnemyCCS(ccEntry* ent)
 {
     int bid;
@@ -224,7 +226,7 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anmTbl = ent->anm;
 
-    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
 
     ccEntryChangeCLUT(ent, clump);
 
@@ -234,13 +236,13 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, ent->anm[6]), 0);
 
-    SetNoteProcess(anm, ccEnemyCheckNote);
+    NoteFunc(anm) = ccEnemyCheckNote;
 
     bid = ccCheckMiddleBoss(eneId);
     if (bid >= 0) {
         ccsc2 = ent->ccsc2;
 
-        clump2 = new ccClump((ccClumpChunk*)GetChunk(ccsc2, "CMP_trall"));
+        clump2 = new ccClump((ccClumpChunk*)ccsc2->GetChunkAdrsF("CMP_trall", 0));
 
         anm2 = new ccAnm;
         anm2->ApplyClump(clump2, ccsc2);
@@ -428,8 +430,6 @@ inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 }
 
 // Updates base and target direction and distance
-// FAKEMATCH: preserve lbp load order in MWCC 3.0b38
-#pragma opt_propagation off
 void ccEnemy::checkEnemy()
 {
     sceVu0FVECTOR mp;
@@ -490,7 +490,6 @@ void ccEnemy::checkEnemy()
     }
 }
 
-#pragma opt_propagation reset
 void ccEnemy::routineEnemy()
 {
     float lhp;
@@ -1166,7 +1165,7 @@ void ccEnemy::defaultThink()
 
         if (atkNum == 4 || atkNum == 5) {
             if (ccSkillRangeCheck(skillParam, targetDist)) {
-                targetPtr->EntryAffect(this, 5, 0, 0, 0);
+                skillTarget->EntryAffect(this, 5, 0, 0, 0);
             }
         }
 
@@ -1259,6 +1258,7 @@ void ccEnemy::interruptThink()
         madFlag = 0;
 
         selectTarget();
+        setAct(0);
     }
 
     if (madFlag) {

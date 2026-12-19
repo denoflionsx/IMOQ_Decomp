@@ -277,6 +277,11 @@ EVENTAREAB8::EVENTAREAB8()
     case 11:
         cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera4_4", 0);
         coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy4_4", 0);
+
+        if (game->GetFieldPrev() == game->GetField()) {
+            discAnm->_AnimateFrame(0x92300);
+            discAnm->AnimateForward();
+        }
         break;
     }
 
@@ -373,10 +378,22 @@ void EVENTAREAB8::DrawBG()
 {
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+    static float v = 1.0f;
+    ccMaterial* mat;
 
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
+
+    // Scroll the cloud texture outside the final field.
+    if (game->field != 12) {
+        v -= 0.003f;
+        if (v < 0.0f) {
+            v = 1.0f;
+        }
+        mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_se1_6clo1", 0);
+        mat->v = Ftoi12(v) - mat->chunk->cropV;
+    }
 
     ccLayer::active = worldman->bgLayer[0];
     bg[0]->SetMatrix_PosRotZYX(pos, rot);

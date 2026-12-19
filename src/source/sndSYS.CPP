@@ -767,7 +767,7 @@ int ccSndSQLoad(int param)
             sqData = &sqDataTown[worldman->GetTownType()];
         }
         else {
-            sqData = &sqDataTown[worldman->GetTownType() + 5];
+            sqData = &sqDataTown[worldman->GetTownType() + 6];
         }
         ccSnd->battleField = 0;
         ccSnd->playtype = 0;
@@ -804,11 +804,11 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
-        if (game->GetField() == 0x30) {
+        if (game->field == 0x30) {
             ccSnd->playtype = 0;
         }
 
-        else if (game->GetAreaPrev() == 2) {
+        else if (game->areaPrev == 2) {
             ccSnd->playtype = 1;
         }
         break;
@@ -834,19 +834,13 @@ int ccSndSQLoad(int param)
     ccSndCmd3(0x300, ccSnd->playtype);
 
     if (!sqData) {
-        for (i = 0; i < 60; i++) {
-            ccSnd->sqNum = 0;
-            ccBreathThread(1);
-        }
+        ccSnd->sqNum = 0;
         ccPortVolSet(0, hdSynPortVol[0]);
         ccSnd->initAfterLoad();
         return -1;
     }
     if (sqData->ofs == -1) {
-        for (i = 0; i < 60; i++) {
-            ccSnd->sqNum = 0;
-            ccBreathThread(1);
-        }
+        ccSnd->sqNum = 0;
         ccPortVolSet(0, hdSynPortVol[0]);
         ccSnd->initAfterLoad();
         return -1;
@@ -928,7 +922,7 @@ int ccSndSQLoad(int param)
             sq = sqVolTblTown[worldman->GetTownType()];
         }
         else {
-            sq = sqVolTblTown[worldman->GetTownType() + 5];
+            sq = sqVolTblTown[worldman->GetTownType() + 6];
         }
 
         break;
@@ -1261,7 +1255,6 @@ void ccSound::bgmChange()
                             if (playtype != 2) {
                                 ccSqFade(0, 0x100, 30, 1);
                             }
-                            return;
                         }
                     }
                 }
@@ -1277,6 +1270,12 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     unsigned int heapSize;
     int i;
     SQTBL* sq;
+
+    // Wave 0x33 plays as a streamed BGM wave
+    if (wave->NO == 0x33) {
+        ccSndWavInterlude(oldNum);
+        return;
+    }
 
     switch (oldNum) {
     case -1:

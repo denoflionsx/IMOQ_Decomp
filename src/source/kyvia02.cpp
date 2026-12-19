@@ -42,8 +42,7 @@ public:
     /* 0x293C0 */ sceVu0FVECTOR tesDIRC;
     /* 0x293D0 */ sceVu0FVECTOR SndPOS_L;
     /* 0x293E0 */ sceVu0FVECTOR SndPOS_R;
-    /* 0x293F0 */ int MegidWaitCount;
-    /* 0x293F4 */ int AtkPatMode;
+    /* 0x293F0 */ int AtkPatMode;
     /* 0x29400 */ sceVu0FVECTOR LPos;
     /* 0x29410 */ sceVu0FVECTOR LOffset;
     /* 0x29420 */ sceVu0FVECTOR LPoint[6];
@@ -174,7 +173,6 @@ ccBossKyvia02::ccBossKyvia02(int kLv)
     LiveFlg = 1;
     AtkPatMode = 1;
     DmgAnmFlg = 0;
-    MegidWaitCount = 0;
 
     DiscLV = 1;
     DiscMaxLV = 2;
@@ -221,7 +219,7 @@ ccBossKyvia02::ccBossKyvia02(int kLv)
 
     InitBossCamera(450.0f, 1050.0f);
     CamRotX = 0.26f;
-    bossCam->SetXrot(CamRotX);
+    bossCam->Xrot = CamRotX;
     bossCam->SetRotXLimit(0.6f);
     bossCam->SetZrotControlFlag(1);
 
@@ -292,7 +290,6 @@ ccBossKyvia02::~ccBossKyvia02()
 
 void ccBossKyvia02::Action()
 {
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
     float dmyX;
     int Note;
     dmyX = 0.0f;
@@ -385,6 +382,7 @@ void ccBossKyvia02::Action()
 
         affectColorCnt = -10;
         if (anmStatus) {
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
             affectColorFix = 0;
             affectColor = 0;
             affectColorRate = 0;
@@ -393,7 +391,6 @@ void ccBossKyvia02::Action()
                 SlaveCore->kDmgFlg = 0;
             }
         }
-#pragma stale_hascall(0, 1, 0, 0, 0, 1, 0, 0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 3:
@@ -404,9 +401,11 @@ void ccBossKyvia02::Action()
     case 4:
 
         LightAtk();
+#pragma stale_hascall(0, 1)
         SpdDown(0.0f, 5.0f);
         break;
     case 5:
+#pragma stale_hascall(0, 1)
 
         MegidFlame();
         SpdDown(0.0f, 5.0f);
@@ -752,17 +751,7 @@ void ccBossKyvia02::SwitchActionPattern()
 {
     SwitchDeadCheck();
 
-    if (SlaveCore->GetAtkFlag() == 2) {
-        // The last stage holds the player before the final attack
-        if (DiscLV == DiscMaxLV && AtkPatMode == 3) {
-            if (MegidWaitCount++ == 30) {
-                LockPlayer(0);
-            }
-            if (ccMenu->CheckMenuType() != -1) {
-                return;
-            }
-        }
-
+    if (SlaveCore->kAtkFlg == 2) {
         if (!SlaveCore->CoreState) {
             CinemaFlg = 1;
             switch (AtkPatMode) {
@@ -804,7 +793,6 @@ void ccBossKyvia02::SwitchActionPattern()
                     }
                     ChangeAction(5, 0, 4);
                     AtkPatMode++;
-                    MegidWaitCount = 0;
                 }
                 break;
             case 4:
@@ -823,7 +811,7 @@ void ccBossKyvia02::SwitchActionPattern()
 
 void ccBossKyvia02::SwitchDeadCheck()
 {
-    if (SlaveCore->GetAtkFlag() == 2) {
+    if (SlaveCore->kAtkFlg == 2) {
         CheckDmgSmokeEff();
     }
     else if (SlaveCore->kAtkFlg == 1) {
@@ -1529,7 +1517,6 @@ void ccBossKyvia02::MegidFlame()
             if (SlaveCore->GetActNum()) {
                 SlaveCore->SetCoreState(8);
                 actProccess++;
-                actCount = 0;
                 LockPlayer(0);
             }
         }

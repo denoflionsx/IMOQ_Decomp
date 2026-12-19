@@ -322,8 +322,6 @@ public:
 }; /* size 0x260 */
 typedef char check_size_ccAI[sizeof(ccAI) == 0x260 ? 1 : -1];
 
-int ccSkillCheckType(int sid);
-
 class ccAISystem {
 public:
     /* 0x00 */ unsigned int time;
@@ -340,34 +338,8 @@ public:
     int SendMessage(ccAISysMsg* m);
     ccAISysMsg* SearchHistoryMessage(unsigned int n, int t);
     ccAISysMsg* SearchHistoryMessageP(unsigned int n, int p, int t, void* ptr);
-    // A queued skill message for r whose skill has type 2
-    ccAISysMsg* SearchQueuedBuff(unsigned short r)
-    {
-        int i;
-
-        for (i = 0; i < 16; i++) {
-            if (msgBuff[i].state && (msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].receiver == r && ccSkillCheckType(msgBuff[i].param) == 2) {
-                return &msgBuff[i];
-            }
-        }
-
-        return 0;
-    }
-
-    // A queued skill message for r whose skill has type -2
-    ccAISysMsg* SearchQueuedDebuff(unsigned short r)
-    {
-        int i;
-
-        for (i = 0; i < 16; i++) {
-            if (msgBuff[i].state && (msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].receiver == r && ccSkillCheckType(msgBuff[i].param) == -2) {
-                return &msgBuff[i];
-            }
-        }
-
-        return 0;
-    }
-
+    ccAISysMsg* SearchQueuedBuff(unsigned short r);
+    ccAISysMsg* SearchQueuedDebuff(unsigned short r);
     ccAISysMsg* SearchBuffMessage(unsigned short r, int t);
     ccAISysMsg* SearchResurrectMessage(unsigned short s, unsigned short r, int t);
     ccAISysMsg* SearchClassMessageP(unsigned int n, int p, int t);

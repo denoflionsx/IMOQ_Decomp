@@ -1543,6 +1543,12 @@ char* field_c_etcObj[3] = {
     "CMP_sfc4roc3_00",
 };
 
+// FAKEMATCH
+static double DroppedDouble(double a, double b)
+{
+    return a + b;
+}
+
 // Field cell to minimap pixel, across both map halves
 static inline int MiniMapPos(int m, int* pos)
 {
@@ -1946,7 +1952,7 @@ void WORLD::DrawMiniMap()
         minimap->transp = worldman->GetMapAlpha();
         minimap2->transp = worldman->GetMapAlpha();
         kanji->transp = worldman->GetMapAlpha();
-        kanji->SetPos(4.0f, 4.0f);
+        kanji->SetPos(10.0f, 6.0f);
         kanji->SetColor(7);
         if (worldman->fieldMapMode == 1) {
             kanji->Disp(mapmsg[0], -1, 1.0f, 1.0f);
@@ -3262,7 +3268,6 @@ void WORLD::DrawEffect()
     static int sleep = 0;
 
     cameraGetPos(camPos, camID);
-
     if (weather == 2 || weather == 3) {
         DrawRain();
     }
@@ -3272,40 +3277,33 @@ void WORLD::DrawEffect()
             ccTransPosW2P(tmp, firePos[i]);
             ccTransPosP2W(firePos[i], tmp);
             dist = ccGetDist(camPos, firePos[i]);
-
-            if (dist < 6500.0f) {
-                if (!(ccSys->count & 1)) {
-                    sceVu0UnitMatrix(lmat);
-                    sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                    sceVu0RotMatrixY(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                    sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-
-                    ClearVector(expSpd);
-                    expSpd[0] = 10.0f;
-                    sceVu0ApplyMatrix(expSpd, lmat, expSpd);
-                    sceVu0CopyVector(expPos, firePos[i]);
-                    expPos[0] += expSpd[0];
-                    expPos[1] += expSpd[1];
-                    expPos[2] += expSpd[2];
-
-                    ClearVector(expSpd);
-                    expSpd[0] = 1.0f;
-                    sceVu0ApplyMatrix(expSpd, lmat, expSpd);
-
-                    expSpd[2] += 2.5f;
-
-                    effSmoke(expPos, expSpd, 1.0f, 8, 0xD0, 0x200, 0x20);
-                }
+            if (dist < 6500.0f && !(ccSys->count & 1)) {
+                sceVu0UnitMatrix(lmat);
+                sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                sceVu0RotMatrixY(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
+                ClearVector(expSpd);
+                expSpd[0] = 10.0f;
+                sceVu0ApplyMatrix(expSpd, lmat, expSpd);
+                sceVu0CopyVector(expPos, firePos[i]);
+                expPos[0] += expSpd[0];
+                expPos[1] += expSpd[1];
+                expPos[2] += expSpd[2];
+                ClearVector(expSpd);
+                expSpd[0] = 1.0f;
+                sceVu0ApplyMatrix(expSpd, lmat, expSpd);
+                expSpd[2] += 2.5f;
+                effSmoke(expPos, expSpd, 1.0f, 8, 0xD0, 0x200, 0x20);
             }
         }
     }
 
     DrawSnow();
-
     if (fieldType == 0) {
         for (i = 0; i < 16; i++) {
             snow[i]->Move();
         }
+
         for (i = 0; i < 16; i++) {
             snow[i]->Draw();
         }
@@ -3314,7 +3312,6 @@ void WORLD::DrawEffect()
     if (fieldType == 2 || fieldType == 3 || fieldType == 5 || fieldType == 6) {
         if (smokeSleepTime) {
             smokeSleepTime--;
-
             if (!smokeSleepTime) {
                 smokeActiveTime = fieldrand(300);
                 smokeActiveTime += 150;
@@ -3331,6 +3328,7 @@ void WORLD::DrawEffect()
                 if (smokeAlpha) {
                     smokeAlpha -= 0.005f;
                 }
+
                 if (smokeAlpha <= 0.0f) {
                     smokeSleepTime = fieldrand(300);
                     smokeSleepTime += 150;
@@ -3338,7 +3336,6 @@ void WORLD::DrawEffect()
             }
 
             eff2d->transp = smokeAlpha;
-
             for (i = 0; i < smokeNum; i++) {
                 eff2d->SetDrawSize(512.0f, 512.0f);
                 eff2d->SetTexelSize(0x80, 0x80);
@@ -3346,10 +3343,8 @@ void WORLD::DrawEffect()
                 eff2d->SetCenter(0.0f, 0.0f);
                 eff2d->SetAlpha(0x60);
                 eff2d->MakePacket(0, 1);
-
                 smoke2d[i].x += smoke2d[i].speedX;
                 smoke2d[i].y += smoke2d[i].speedY;
-
                 if (smoke2d[i].x > 512.0f || smoke2d[i].y > 384.0f || smoke2d[i].y < -512) {
                     smoke2d[i].x = fieldrand(512);
                     smoke2d[i].x = -smoke2d[i].x;
@@ -3370,12 +3365,17 @@ void WORLD::DrawEffect()
             if (worldman->GetWeather() == 2 || worldman->GetWeather() == 3) {
                 return;
             }
+
             for (i = 0; i < 15; i++) {
                 firefly2[i]->Move();
                 firefly2[i]->Draw();
             }
         }
         else {
+            if (saveData->eventFlag[314] & 0x4000000000000000L) {
+                return;
+            }
+
             for (i = 0; i < 5; i++) {
                 firefly[i]->Move();
                 firefly[i]->Draw();
