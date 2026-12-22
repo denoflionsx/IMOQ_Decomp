@@ -9,14 +9,14 @@ class LENSFLARE;
 
 class EVENTAREA05 : public EVENTAREA {
 public:
-    /* 0x1C4 */ int dirc;
-    /* 0x1D0 */ sceVu0FVECTOR pos;
-    /* 0x1E0 */ int anmFlag;
-    /* 0x1E4 */ int cloudFlag;
-    /* 0x1E8 */ int blk;
-    /* 0x1EC */ LENSFLARE* lensflare;
-    /* 0x1F0 */ CLOUD* cloud[25];
-    /* 0x254 */ ccStream* effccs;
+    /* 0x06C */ int dirc;
+    /* 0x070 */ sceVu0FVECTOR pos;
+    /* 0x080 */ int anmFlag;
+    /* 0x084 */ int cloudFlag;
+    /* 0x088 */ int blk;
+    /* 0x08C */ LENSFLARE* lensflare;
+    /* 0x090 */ CLOUD* cloud[25];
+    /* 0x0F4 */ ccStream* effccs;
 
     EVENTAREA05();
     ~EVENTAREA05();
@@ -25,6 +25,6 @@ public:
     void DrawObj();
     void DrawObj2();
     void DrawFloor();
-}; /* size 0x260 */
+}; /* size 0x100 */
 
 #endif

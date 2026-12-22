@@ -59,58 +59,58 @@ static_assert(sizeof(ccEnemySkill) == 0x10);
 
 class ccEnemy : public ccEntryObj {
 public:
-    /* 0x1D0 */ ccEnemyParam eParam;
-    /* 0x234 */ ccCharBaseParam* bParam;
-    /* 0x238 */ ccCondition* mycon;
-    /* 0x23C */ ccEnemyThinkParam* tParam;
-    /* 0x240 */ ccEnemySkillParam* sParam;
-    /* 0x244 */ int eneId;
-    /* 0x248 */ int race;
-    /* 0x24C */ int raceId;
-    /* 0x250 bit 0 */ unsigned short targetFlag : 1;
-    /* 0x250 bit 1 */ unsigned short actionFlag : 1;
-    /* 0x250 bit 2 */ unsigned short drainFlag : 1;
-    /* 0x250 bit 3 */ unsigned short moveFlag : 2;
-    /* 0x250 bit 5 */ unsigned short madFlag : 1;
-    /* 0x250 bit 6 */ unsigned short virusFlag : 1;
-    /* 0x250 bit 7 */ unsigned short optFlag0 : 1;
-    /* 0x250 bit 8 */ unsigned short optFlag1 : 1;
-    /* 0x252 */ signed short eneType;
-    /* 0x254 */ signed short eneRand;
-    /* 0x256 */ signed short eneSmoke;
-    /* 0x258 */ signed short enePart;
-    /* 0x25A */ signed short actNum;
-    /* 0x25C */ signed short actCnt;
-    /* 0x25E */ signed short atkNum;
-    /* 0x260 */ signed short atkCnt;
-    /* 0x262 */ signed short atkDellay;
-    /* 0x264 */ signed short drainCnt;
-    /* 0x266 */ signed short damageCnt;
-    /* 0x268 */ ccChar* targetPtr;
-    /* 0x26C */ float targetDirc;
-    /* 0x270 */ float targetDist;
-    /* 0x274 */ float crisisRate;
-    /* 0x278 */ float baseDirc;
-    /* 0x27C */ float baseDist;
-    /* 0x280 */ sceVu0FVECTOR bpos;
-    /* 0x290 */ sceVu0FVECTOR mdirc;
-    /* 0x2A0 */ float maxSpd;
-    /* 0x2A4 */ float radCnt;
-    /* 0x2A8 */ int hitCnt;
-    /* 0x2AC */ float hitSpd;
-    /* 0x2B0 */ float speed;
-    /* 0x2B4 */ float yoffs;
-    /* 0x2B8 */ float zoffs;
-    /* 0x2BC */ signed short anmNum;
-    /* 0x2BE */ signed short anmNumOld;
-    /* 0x2C0 */ unsigned short frameNum;
-    /* 0x2C2 */ signed short anmFlag;
-    /* 0x2C4 */ float lifeRate;
-    /* 0x2C8 */ int skillId;
-    /* 0x2CC */ ccSkillParam* skillParam;
-    /* 0x2D0 */ ccChar* skillTarget;
-    /* 0x2D4 */ int skillNum;
-    /* 0x2D8 */ ccEnemySkill skillList[6];
+    /* 0x1BC */ ccEnemyParam eParam;
+    /* 0x220 */ ccCharBaseParam* bParam;
+    /* 0x224 */ ccCondition* mycon;
+    /* 0x228 */ ccEnemyThinkParam* tParam;
+    /* 0x22C */ ccEnemySkillParam* sParam;
+    /* 0x230 */ int eneId;
+    /* 0x234 */ int race;
+    /* 0x238 */ int raceId;
+    /* 0x23C bit 0 */ unsigned short targetFlag : 1;
+    /* 0x23C bit 1 */ unsigned short actionFlag : 1;
+    /* 0x23C bit 2 */ unsigned short drainFlag : 1;
+    /* 0x23C bit 3 */ unsigned short moveFlag : 2;
+    /* 0x23C bit 5 */ unsigned short madFlag : 1;
+    /* 0x23C bit 6 */ unsigned short virusFlag : 1;
+    /* 0x23C bit 7 */ unsigned short optFlag0 : 1;
+    /* 0x23C bit 8 */ unsigned short optFlag1 : 1;
+    /* 0x23E */ signed short eneType;
+    /* 0x240 */ signed short eneRand;
+    /* 0x242 */ signed short eneSmoke;
+    /* 0x244 */ signed short enePart;
+    /* 0x246 */ signed short actNum;
+    /* 0x248 */ signed short actCnt;
+    /* 0x24A */ signed short atkNum;
+    /* 0x24C */ signed short atkCnt;
+    /* 0x24E */ signed short atkDellay;
+    /* 0x250 */ signed short drainCnt;
+    /* 0x252 */ signed short damageCnt;
+    /* 0x254 */ ccChar* targetPtr;
+    /* 0x258 */ float targetDirc;
+    /* 0x25C */ float targetDist;
+    /* 0x260 */ float crisisRate;
+    /* 0x264 */ float baseDirc;
+    /* 0x268 */ float baseDist;
+    /* 0x270 */ sceVu0FVECTOR bpos;
+    /* 0x280 */ sceVu0FVECTOR mdirc;
+    /* 0x290 */ float maxSpd;
+    /* 0x294 */ float radCnt;
+    /* 0x298 */ int hitCnt;
+    /* 0x29C */ float hitSpd;
+    /* 0x2A0 */ float speed;
+    /* 0x2A4 */ float yoffs;
+    /* 0x2A8 */ float zoffs;
+    /* 0x2AC */ signed short anmNum;
+    /* 0x2AE */ signed short anmNumOld;
+    /* 0x2B0 */ unsigned short frameNum;
+    /* 0x2B2 */ signed short anmFlag;
+    /* 0x2B4 */ float lifeRate;
+    /* 0x2B8 */ int skillId;
+    /* 0x2BC */ ccSkillParam* skillParam;
+    /* 0x2C0 */ ccChar* skillTarget;
+    /* 0x2C4 */ int skillNum;
+    /* 0x2C8 */ ccEnemySkill skillList[6];
 
     // Virtuals in vtable order
     ccEnemy();
@@ -170,7 +170,7 @@ public:
     void clearTarget();
     void noteEnemy();
     void clearConditionEnemy();
-}; /* size 0x340 */
+}; /* size 0x330 */
 static_assert(sizeof(ccEnemy) == 0x330);
 
 class ccEnemyWpInfo {
@@ -224,6 +224,6 @@ public:
 }; /* size 0x8 */
 static_assert(sizeof(ccEnemyDustCtrl) == 0x8);
 
-void ccEnemyInfluence(ccChar* ch);
+void ccEnemyInfluence(ccChar* p);
 
 #endif

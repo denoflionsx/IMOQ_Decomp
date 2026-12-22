@@ -80,15 +80,15 @@ extern const char* betterWeaponMessages[];
 extern const char* worseWeaponMessages[];
 extern const char* fellowIsHighLevelMessages[];
 extern const char* walkingTalkMessages[][3];
-extern const char* physicalToleranceMessages[];
-extern const char* magicalToleranceMessages[];
+extern const char* physicGuardMessages[];
+extern const char* magicGuardMessages[];
 extern const char* useItemMessages[];
-extern const char* lastItemMessages[];
-extern const char* noMoreBuffMessages[];
-extern const char* noMoreDebuffMessages[];
-extern const char* pgSearchMessages[];
-extern const char* pgNothingLeftMessages[];
-extern const char* pgAskDestinationMessages[];
-extern const char* pgArrivedMessages[];
+extern const char* useLastItemMessages[];
+extern const char* outOfBuffMessages[];
+extern const char* outOfDebuffMessages[];
+extern const char* pgAutoTravelingStartMessages[];
+extern const char* pgAutoTravelingNotFoundMessages[];
+extern const char* pgAutoTravelingExitMessages[];
+extern const char* pgAutoTravelingArrivalMessages[];
 
 #endif

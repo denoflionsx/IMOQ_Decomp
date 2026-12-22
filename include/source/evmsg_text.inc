@@ -1240,7 +1240,7 @@ static ccEvMsgData evMsgM131p[3] = {
     { 0, 0, "\x82\xA8\x82\xEA\x82\xCC\x95\xEA\x82\xB3\x82\xF1\x82\xBE\x82\xC1\x82\xBD\x82\xC8\x82\xF1\x82\xC4\0\0\0" },
 };
 
-static ccEvMsgData evMsgS101[5] = {
+static ccEvMsgData evMsgS100[5] = {
     { 0, "#0", "Oh yeah, I have to go alone.\0\0\0" },
     { 0, "Stehoney", "Let's play tag. If you win, I'll\0give you a reward. I really doubt\0that will happen though.\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
@@ -1248,7 +1248,7 @@ static ccEvMsgData evMsgS101[5] = {
     { 0, "Stehoney", "But don't get cocky. I'm only an\0apprentice of the Four Gob Kings.\0\0" },
 };
 
-static ccEvMsgData evMsgS102[5] = {
+static ccEvMsgData evMsgS101[5] = {
     { 0, "#0", "Oh yeah, I have to go alone.\0\0\0" },
     { 0, "Jonue", "Try me, \"Jonue the Gobbler,\" one\0of the Four Gob Kings!!\0\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
@@ -1256,7 +1256,7 @@ static ccEvMsgData evMsgS102[5] = {
     { 0, "Jonue", "I can't believe I lost. I can\0down a pizza in twenty seconds.\0How about you?\0" },
 };
 
-static ccEvMsgData evMsgS103[5] = {
+static ccEvMsgData evMsgS102[5] = {
     { 0, "#0", "Hmm, I have to go alone...\0\0\0" },
     { 0, "Zyan", "Playing tag with me is not a\0game anymore.\0\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
@@ -1264,7 +1264,7 @@ static ccEvMsgData evMsgS103[5] = {
     { 0, "Zyan", "Looks like my info wasn't much\0use in a game of tag...\0\0" },
 };
 
-static ccEvMsgData evMsgS104[5] = {
+static ccEvMsgData evMsgS103[5] = {
     { 0, "#0", "Oh yeah, it told me to go alone.\0\0\0" },
     { 0, "Albert", "\"Albert the Early Bird!!!\" I don't\0get up at five for nothing!\0\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
@@ -1272,7 +1272,7 @@ static ccEvMsgData evMsgS104[5] = {
     { 0, "Albert", "Sleep... is... good.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS105[6] = {
+static ccEvMsgData evMsgS104[6] = {
     { 0, "#0", "I keep forgetting that I need \0to go alone...\0\0" },
     { 0, "Martina", "Eeeeek! I'm scared...\0\0\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
@@ -1281,7 +1281,7 @@ static ccEvMsgData evMsgS105[6] = {
     { 0, "Martina", "If you equip all of the #GGoblin#W\0#GSeries#W items, something\0good will happen.\0" },
 };
 
-static ccEvMsgData evMsgS109[10] = {
+static ccEvMsgData evMsgS108[10] = {
     { 0x2, "Sanjuro", "Came here on a tip from the BBS,\0and now look at me.\0\0" },
     { 0x2, "Sanjuro", "All of these Treasure Boxes are\0full of junk. This ain't funny.\0\0" },
     { 0, "Sanjuro", "Hate to say this, but if you're \0looking for a sword as well, \0it's a waste of time.\0" },
@@ -1294,7 +1294,7 @@ static ccEvMsgData evMsgS109[10] = {
     { 0, "#0", "(Sanjuro was looking for this.)\0\0\0" },
 };
 
-static ccEvMsgData evMsgS110[33] = {
+static ccEvMsgData evMsgS109[33] = {
     { 0, "Heril", "You look pretty tough. Please give\0this to Miss Gardenia.\0\0" },
     { 0, 0, "#0 is forced to take\0the #GLove Letter to Gardenia#W.\0It is added in Key Items.\0" },
     { 0, "#0", "No... I don't want it.\0\0\0" },
@@ -1330,7 +1330,7 @@ static ccEvMsgData evMsgS110[33] = {
     { 0, "#0", "(...I should run after her.)\0\0\0" },
 };
 
-static ccEvMsgData evMsgS111[14] = {
+static ccEvMsgData evMsgS110[14] = {
     { 0, "#0", "Oh yeah, Gardenia invited me.\0\0\0" },
     { 0, "#0", "So, what's in here?\0\0\0" },
     { 0, "Gardenia", "Do you think a Hitorishizuka\0would grow here?\0\0" },
@@ -1347,7 +1347,7 @@ static ccEvMsgData evMsgS111[14] = {
     { 0, "Gardenia", "You think too much. Let's go back.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS112[13] = {
+static ccEvMsgData evMsgS111[13] = {
     { 0x2, "Natsume", "I went right into the dungeon\0because I wanted the Spiral Edge,\0but I got scared and ran away.\0" },
     { 0x2, "Natsume", "Come on, Natsume. Be strong!\0That's why you started this game.\0\0" },
     { 0, "Natsume", "Oh... I'm such an idiot...\0\0\0" },
@@ -1363,13 +1363,13 @@ static ccEvMsgData evMsgS112[13] = {
     { 0, "#0", "(Natsume was looking for this.)\0\0\0" },
 };
 
-static ccEvMsgData evMsgS113[3] = {
+static ccEvMsgData evMsgS112[3] = {
     { 0, "#0", "This is the cause of the accident.\0\0\0" },
     { 0, "#0", "This monster turned the airship\0into a living creature.\0\0" },
     { 0, 0, "You now have #GVirus Core T#W!\0It is added to Key Items.\0\0" },
 };
 
-static ccEvMsgData evMsgS114[1] = {
+static ccEvMsgData evMsgS113[1] = {
     { 0, "#0", "Piros would like this.\0\0\0" },
 };
 
@@ -2089,28 +2089,28 @@ static ccEvMsgData evMsgM216p[3] = {
     { 0, 0, "\x94\xDE\x8F\x97\x82\xAA\x81" "A\x82\xA8\x82\xEA\x82\xCC\x95\xEA\x82\xB3\x82\xF1\x82\xBE\x82\xC1\x82\xBD\x82\xC8\x82\xF1\x82\xC4\x81" "c\x81" "c\0\x82\xC1\x82\xC4\x82\xCC\x82\xCD\x81" "A\x91O\x82\xE0\x82\xE2\x82\xC1\x82\xBD\x82\xA9\x81" "B\0\x82\xC6\x82\xC9\x82\xA9\x82\xAD\x81\\\x81\\\x81w\x82\xC2\x82\xC3\x82\xAD\x81x\0" },
 };
 
-static ccEvMsgData evMsgS201[4] = {
+static ccEvMsgData evMsgS200[4] = {
     { 0, "#0", "Oh yeah. I was told to come alone.\0\0\0" },
     { 0, "Stehoney R", "R is for racing, gob!\0\0\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
     { 0, "Stehoney R", "Gwa... How can this be?! R's\0always win. But I guess now\0there's a stronger force... gob.\0" },
 };
 
-static ccEvMsgData evMsgS202[4] = {
+static ccEvMsgData evMsgS201[4] = {
     { 0, "#0", "Oh yeah. I was told to come alone.\0\0\0" },
     { 0, "Jonue R", "Can you keep up with Jonue, gob?\0\0\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
     { 0, "Jonue R", "City folk don't chew their noodles...\0They just slurp 'em up.\0Not good... gob...\0" },
 };
 
-static ccEvMsgData evMsgS203[4] = {
+static ccEvMsgData evMsgS202[4] = {
     { 0, "#0", "Oh yeah. I was told to come alone.\0\0\0" },
     { 0, "Zyan R", "I think it's going well, gob. At\0least up to this point...\0\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
     { 0, "Zyan R", "To defeat me, of all goblins!\0Although I am depressed, I am\0thoroughly impressed... gob...\0" },
 };
 
-static ccEvMsgData evMsgS204[5] = {
+static ccEvMsgData evMsgS203[5] = {
     { 0, "#0", "Oh yeah. I was told to come alone.\0\0\0" },
     { 0, "Albert R", "I've had enough sleep! I shall not\0lose, gob!\0\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
@@ -2118,7 +2118,7 @@ static ccEvMsgData evMsgS204[5] = {
     { 0, "Albert R", "A wicked gob... gob!\0\0\0" },
 };
 
-static ccEvMsgData evMsgS205[7] = {
+static ccEvMsgData evMsgS204[7] = {
     { 0, "#0", "Oh yeah. I was told to come alone.\0\0\0" },
     { 0, "Martina R", "This is how it always turns out!\0I can't take this anymore... \0\0" },
     { 0, 0, "Defeat the golden goblin running\0in the field.\0\0" },
@@ -2128,7 +2128,7 @@ static ccEvMsgData evMsgS205[7] = {
     { 0, "Martina R", "Okay, see you again, gob.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS206[23] = {
+static ccEvMsgData evMsgS205[23] = {
     { 0, "Morgan", "Let's start, already!\0\0\0" },
     { 0, "Nece", "C'mon, make me laugh.\0\0\0" },
     { 0, "Sasaki", "Countin' on ya!\0\0\0" },
@@ -2154,7 +2154,7 @@ static ccEvMsgData evMsgS206[23] = {
     { 0, "#0", "...? \0\0\0" },
 };
 
-static ccEvMsgData evMsgS207[16] = {
+static ccEvMsgData evMsgS206[16] = {
     { 0, "Marlo", "What's it to you?\0\0\0" },
     { 0, "Justice", "Don't call someone anonymously.\0It's against netiquette. Know the\0rules!\0" },
     { 0, "Marlo", "I just wanted to talk about\0something, that's all. What's\0wrong with that?\0" },
@@ -2173,7 +2173,7 @@ static ccEvMsgData evMsgS207[16] = {
     { 0, "#0", "Oh yeah. I was told to come alone.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS208[42] = {
+static ccEvMsgData evMsgS207[42] = {
     { 0, "Rachel", "ANNE has a #GBasin Shield#W and wants\0a #GPaper Cloak#W.\0\0" },
     { 0, "Rachel", "Bate has a #GPlastic Sword#W and\0wants a #GMad Opener#W.\0\0" },
     { 0, "Rachel", "Catherine has a #GMad Opener#W and\0wants a #GBasin Shield#W.\0\0" },
@@ -2218,7 +2218,7 @@ static ccEvMsgData evMsgS208[42] = {
     { 0, "#0", "...?\0\0\0" },
 };
 
-static ccEvMsgData evMsgS210[23] = {
+static ccEvMsgData evMsgS209[23] = {
     { 0, "#0", "They were words Gardenia gave\0me... \0\0" },
     { 0, "#0", "Kinda feels like there's... \0something here... \0\0" },
     { 0, "Gardenia", "There is.\0\0\0" },
@@ -2244,7 +2244,7 @@ static ccEvMsgData evMsgS210[23] = {
     { 0, "#0", "...?\0\0\0" },
 };
 
-static ccEvMsgData evMsgS211[9] = {
+static ccEvMsgData evMsgS210[9] = {
     { 0, "#0", "Hey, this is the area Sanjuro\0wanted to go to!\0\0" },
     { 0, "Sanjuro", "So this is the famous sword!\0Hmm... I want it. \0\0" },
     { 0, "Sanjuro", "Thanks, kid. Here, take this.\0\0\0" },
@@ -2256,7 +2256,7 @@ static ccEvMsgData evMsgS211[9] = {
     { 0, "#0", ":-) I'll give it to you, Sanjuro.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS212[8] = {
+static ccEvMsgData evMsgS211[8] = {
     { 0, "Natsume", "I've looked all over the dungeon,\0but I can't find any monsters\0called #BLevel 10 Vine#W.\0" },
     { 0, "#0", "I think that posting is a hoax...\0\0\0" },
     { 0, "Natsume", "Oh! Really? Yeah, I guess so. =)\0\0\0" },
@@ -2267,7 +2267,7 @@ static ccEvMsgData evMsgS212[8] = {
     { 0, "#0", "!! I've gotta help!\0\0\0" },
 };
 
-static ccEvMsgData evMsgS213[8] = {
+static ccEvMsgData evMsgS212[8] = {
     { 0, "#0", "Moonstone? Oh, is he the guy I've\0met several times in the dungeon?\0\0" },
     { 0, "Moonstone", "It's... #B\x83\xa9 Bottomless Guffawing\0#BRaw One#W.\0\0" },
     { 0, "#0", "I said I'll go with Moonstone.\0\0\0" },
@@ -2278,13 +2278,13 @@ static ccEvMsgData evMsgS213[8] = {
     { 0, "#0", "Let's defeat all the monsters in\0the dungeon!\0\0" },
 };
 
-static ccEvMsgData evMsgS214[3] = {
+static ccEvMsgData evMsgS213[3] = {
     { 0, "#0", "There's something in the back!\0\0\0" },
     { 0, "#0", "What the!? It's acting like the\0boss of this ghost town...\0\0" },
     { 0, "#0", "This is the thing that destroyed\0the city?!\0\0" },
 };
 
-static ccEvMsgData evMsgS215[27] = {
+static ccEvMsgData evMsgS214[27] = {
     { 0, "???", "Oh, hello. Didn't know I had\0company.\0\0" },
     { 0, "Mimiru", "Greetings, I'm Mimiru.\0\0\0" },
     { 0, "Mimiru", "Something wrong?\0\0\0" },
@@ -2314,33 +2314,33 @@ static ccEvMsgData evMsgS215[27] = {
     { 0, "#0", "There's so many types of people...\0\0\0" },
 };
 
-static ccEvMsgData evMsgS216[3] = {
+static ccEvMsgData evMsgS215[3] = {
     { 0, "#0", "They're gone!\0\0\0" },
     { 0, "#0", "I wonder who they were?\0\0\0" },
     { 0, "#0", "I feel like we've met before.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS217[2] = {
+static ccEvMsgData evMsgS216[2] = {
     { 0, "#0", "They're gone...\0\0\0" },
     { 0, "#0", "Wait... could this be a player's\0memory that was left behind in\0\"The World?\"\0" },
 };
 
-static ccEvMsgData evMsgS218[2] = {
+static ccEvMsgData evMsgS217[2] = {
     { 0, "#0", "They're gone.\0\0\0" },
     { 0, "#0", "Is this a player's memory left\0behind in \"The World\" as well? I\0wonder what they're doing now?\0" },
 };
 
-static ccEvMsgData evMsgS219[1] = {
+static ccEvMsgData evMsgS218[1] = {
     { 0, "#0", "Is this a player's memory left\0behind in \"The World\" as well? I\0wonder what they're doing now?\0" },
 };
 
-static ccEvMsgData evMsgM302[3] = {
+static ccEvMsgData evMsgM301[3] = {
     { 0, 0, "Let's read the news.\0\0\0" },
     { 0, 0, "Helba's behind it? That's not\0possible... and Lios knows that\0too...\0" },
     { 0, 0, "Let's read my new e-mail first.\0\0\0" },
 };
 
-static ccEvMsgData evMsgM303[19] = {
+static ccEvMsgData evMsgM302[19] = {
     { 0, "Mistral", "Um... uh...\0\0\0" },
     { 0, "#0", "What?\0\0\0" },
     { 0, "Mistral", "I've been meaning to say this for\0a while, but I couldn't...\0\0" },
@@ -2362,7 +2362,7 @@ static ccEvMsgData evMsgM303[19] = {
     { 0, "#0", "......\0\0\0" },
 };
 
-static ccEvMsgData evMsgM304[15] = {
+static ccEvMsgData evMsgM303[15] = {
     { 0, 0, "Humans have physical limits,\0but the AI has no limits to growth.\0\0" },
     { 0, 0, "I want to know where it will lead.\0I want to see what lies there.\0\0" },
     { 0, 0, "The ultimate AI makes mistakes\0just like humans.\0There is no growth without error.\0" },
@@ -2380,13 +2380,13 @@ static ccEvMsgData evMsgM304[15] = {
     { 0, 0, "Select #YOther Servers#W from the\0Chaos Gate Menu.\0\0" },
 };
 
-static ccEvMsgData evMsgM305[3] = {
+static ccEvMsgData evMsgM304[3] = {
     { 0, "Balmung", "If that is the case, then go\0alone.\0\0" },
     { 0, "#0", "BlackRose... I'll go to #B\x83\xa2 Hidden\0#BForbidden Holy Ground#W.\0\0" },
     { 0, "#0", "(I should go alone...)\0\0\0" },
 };
 
-static ccEvMsgData evMsgM306[10] = {
+static ccEvMsgData evMsgM305[10] = {
     { 0x2, "Wiseman", "If the matter is proceeding as\0written on the \"Epitaph of\0Twilight\"...\0" },
     { 0, "Wiseman", "...then there are five more signs\0before the \"Wave\"...\0\0" },
     { 0, "#0", "If we defeat them...\0\0\0" },
@@ -2399,7 +2399,7 @@ static ccEvMsgData evMsgM306[10] = {
     { 0, "Wiseman", "I'll be in touch.\0\0\0" },
 };
 
-static ccEvMsgData evMsgM307[15] = {
+static ccEvMsgData evMsgM306[15] = {
     { 0, "Tartarga", "Oh, you're here. This is the message\0from Helba.\0\0" },
     { 0, 0, "Little boy, come to #B\x83\xb0 Tested\0#BQuicksilver Valkyrie#W alone.\0\0" },
     { 0x2, "Tartarga", "Oh, and one other thing. Ever since\0that day, there's been a\0troublesome fellow living here.\0" },
@@ -2417,7 +2417,7 @@ static ccEvMsgData evMsgM307[15] = {
     { 0, "#0", "All right, let's go back to town.\0\0\0" },
 };
 
-static ccEvMsgData evMsgM308[12] = {
+static ccEvMsgData evMsgM307[12] = {
     { 0, "Edajima", "I've heard from Mr. Wiseman. Please\0use this!\0\0" },
     { 0, "Edajima", "Um... I... I'm rooting for you, man!\0\0\0" },
     { 0, "Helba", "How is that? Can you hear me?\0\0\0" },
@@ -2432,13 +2432,13 @@ static ccEvMsgData evMsgM308[12] = {
     { 0, "#0", "I'll have to take BlackRose here.\0\0\0" },
 };
 
-static ccEvMsgData evMsgM309[3] = {
+static ccEvMsgData evMsgM308[3] = {
     { 0, 0, "Let's read the news.\0\0\0" },
     { 0x2, 0, "\"Unseen wind of plague, shrieks\0across the border\" - this is what\0it meant.\0" },
     { 0, 0, "The virus refused to remain in\0\"The World\" and began flooding\0our territory - the real world.\0" },
 };
 
-static ccEvMsgData evMsgM310[39] = {
+static ccEvMsgData evMsgM309[39] = {
     { 0, "Balmung", "Making me do all of that for what?\0Look at what happened!\0\0" },
     { 0x2, "Lios", "What are you saying now? You acted\0on your own free will.\0\0" },
     { 0, "Lios", "You're late!\0\0\0" },
@@ -2480,7 +2480,7 @@ static ccEvMsgData evMsgM310[39] = {
     { 0, "#0", "Lios!\0\0\0" },
 };
 
-static ccEvMsgData evMsgM311[31] = {
+static ccEvMsgData evMsgM310[31] = {
     { 0, "#0", "...Piros.\0\0\0" },
     { 0, "Piros", "Hello, he of fair eyes. We meet\0again!\0\0" },
     { 0x2, "Piros", "I have great information. I might\0tell you on the condition that\0you will go with me.\0" },
@@ -2514,7 +2514,7 @@ static ccEvMsgData evMsgM311[31] = {
     { 0, "Piros", "May the stars shine until the end\0of your journeys!'\0\0" },
 };
 
-static ccEvMsgData evMsgM312[50] = {
+static ccEvMsgData evMsgM311[50] = {
     { 0, "BlackRose", "Hey! Balmung sent me an e-mail\0saying he wants to talk...\0\0" },
     { 0x2, "#0", "E-mail? Oh... Balmung is one of us\0now.\0\0" },
     { 0, "BlackRose", "What?! He sided with Lios! He's so\0arrogant, a coward, and -\0\0" },
@@ -2567,7 +2567,7 @@ static ccEvMsgData evMsgM312[50] = {
     { 0, "#0", "...No.\0\0\0" },
 };
 
-static ccEvMsgData evMsgM313[5] = {
+static ccEvMsgData evMsgM312[5] = {
     { 0, 0, "Let's look at the Board.\0\0\0" },
     { 0, "#0", "Helba is one thing, but is Lios\0really going to come?\0\0" },
     { 0, "BlackRose", "The plan is perfect! I'm not a woman\0for nothing.\0\0" },
@@ -2575,7 +2575,7 @@ static ccEvMsgData evMsgM313[5] = {
     { 0, "#0", "BlackRose, BlackRose!\0\0\0" },
 };
 
-static ccEvMsgData evMsgM314[57] = {
+static ccEvMsgData evMsgM313[57] = {
     { 0, "#0", "Oh, I should take BlackRose with\0me.\0\0" },
     { 0, "Lios", "You understand?\0\0\0" },
     { 0, "#0", "I understand. I won't use Data\0Drain in this area... but Lios, you'd\0better keep your promise, too.\0" },
@@ -2635,17 +2635,17 @@ static ccEvMsgData evMsgM314[57] = {
     { 0, "#0", "I should take Balmung too.\0\0\0" },
 };
 
-static ccEvMsgData evMsgM315[1] = {
+static ccEvMsgData evMsgM314[1] = {
     { 0, "#0", "Was the rumor on the Board false?\0I'd better go back.\0\0" },
 };
 
-static ccEvMsgData evMsgM316[3] = {
+static ccEvMsgData evMsgM315[3] = {
     { 0, 0, "#RWave soars and shrouds the eyes.\0#RNo means to fight an omnipresent force,\0#RThe shadowless ones just grieve.\0" },
     { 0, 0, "#RWhy must it be a Wave?\0#RDivide, if it would just...\0#RThen retaliate, we may.\0" },
     { 0, "#0", "Harald...\0\0\0" },
 };
 
-static ccEvMsgData evMsgM317[11] = {
+static ccEvMsgData evMsgM316[11] = {
     { 0, "#0", "There's no one here!\0\0\0" },
     { 0, "Helba", "Let's begin.\0\0\0" },
     { 0x2, "Wiseman", "The general idea is as written on\0the mail.\0\0" },
@@ -2659,13 +2659,13 @@ static ccEvMsgData evMsgM317[11] = {
     { 0, "Wiseman", "That is all. Dismissed!\0\0\0" },
 };
 
-static ccEvMsgData evMsgM318[3] = {
+static ccEvMsgData evMsgM317[3] = {
     { 0, "Elk", "I can't get in touch with Mia at\0all. Have you seen her?\0\0" },
     { 0, "#0", "I haven't either.\0\0\0" },
     { 0, "Elk", "We promised to meet... I'll look a\0little more. Later!\0\0" },
 };
 
-static ccEvMsgData evMsgM319[27] = {
+static ccEvMsgData evMsgM318[27] = {
     { 0, "BlackRose", "This is it.\0\0\0" },
     { 0, "Balmung", "Let's make sure we're prepared\0before we begin.\0\0" },
     { 0, "Lios", "Be on guard.\0\0\0" },
@@ -2695,13 +2695,13 @@ static ccEvMsgData evMsgM319[27] = {
     { 0, "#0", "Oh, BlackRose!\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p02[3] = {
+static ccEvMsgData evMsgM301p[3] = {
     { 0, 0, "\x83j\x83\x85\x81[\x83X\x82\xf0\x8c\xa9\x82\xc4\x82\xdd\x82\xe6\x82\xa4\0\0\0" },
     { 0, 0, "\x82\xd6\x82\xf1\x82\xc8\x82\xcc\x81""c\x81""c\0\x82\xf1\x82\xc8\x82\xed\x82\xaf\x82\xcb\x82\xa5\x82\xb6\x82\xe1\x82\xf1\x81I\0\0" },
     { 0, 0, "\x83\x81\x81[\x83\x8b\x82\xf0\x8c\xa9\x82\xc4\x82\xa8\x82\xad\x82\xa9\x81""c\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p03[19] = {
+static ccEvMsgData evMsgM302p[19] = {
     { 0, "\x83~\x83X\x83g\x83\x89\x83\x8b", "\x82\xa0\x82\xf1\x82\xbd\x81""c\x81""c\0\x82\xa0\x82\xcc\x82\xb3\x82\x9f\x81""c\x81""c\0\0" },
     { 0, "#0", "\x82\xc8\x82\xf1\x82\xbe\x82\xe6\x81H\0\0\0" },
     { 0, "\x83~\x83X\x83g\x83\x89\x83\x8b", "\x91O\x82\xa9\x82\xe7\x8c\xbe\x82\xa8\x82\xa4\x82\xc6\x8ev\x82\xc1\x82\xc4\x82\xbd\x82\xf1\x82\xbe\x82\xaf\x82\xc7\x81""A\0\x82\xc8\x82\xa9\x82\xc8\x82\xa9\x8c\xbe\x82\xa2\x8fo\x82\xb9\x82\xc8\x82\xad\x82\xc4\x82\xcb\x82\xa5\x81""c\x81""c\0\0" },
@@ -2723,7 +2723,7 @@ static ccEvMsgData evMsgM3p03[19] = {
     { 0, "#0", "\x82\xa8\x82\xea\x82\xe6\x82\xa9\x8e\xe5\x90l\x8c\xf6\x82\xc1\x82\xdb\x82\xa2\x82\xb6\x82\xe1\x82\xcb\x82\xa5\x82\xa9\x81""c\x81""c\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p04[15] = {
+static ccEvMsgData evMsgM303p[15] = {
     { 0, 0, "\x82\xa0\x82\xc8\x82\xbd\x82\xcd\x89\xbd\x82\xa9\x82\xc6\x82\xa2\x82\xa4\x82\xc6\x92\xe8\x97\x9d\x82\xe2\x96@\x91\xa5\x81""B\0\x82\xc5\x82\xe0\x81""A\x8f\x97\x82\xcd\x82\xbb\x82\xea\x82\xc5\x82\xcd\x90\xb6\x82\xab\x82\xc4\x82\xa2\x82\xaf\x82\xc8\x82\xa2\x82\xcc\x81""B\0\0" },
     { 0, 0, "\x82\xb2\x82\xdf\x82\xf1\x82\xc8\x82\xb3\x82\xa2\x81""B\x8c\xc0\x8a""E\x82\xc5\x82\xb7\x81""B\0\x8e\x84\x82\xcd\x89\x89\x89\xcc\x82\xcc\x82\xe6\x82\xa4\x82\xc9\x82\xcd\x90\xb6\x82\xab\x82\xe7\x82\xea\x82\xc8\x82\xa2\0\0" },
     { 0, 0, "\x82\xb1\x82\xea\x82\xc5\x82\xe6\x82\xa9\x82\xc1\x82\xbd\x82\xcd\x82\xb8\x81""B\0\x95\xca\x82\xea\x82\xc4\x97\xc7\x82\xa9\x82\xc1\x82\xbd\x82\xcd\x82\xb8\x82\xc8\x82\xcc\x82\xc9\x81""c\x81""c\0\0" },
@@ -2741,13 +2741,13 @@ static ccEvMsgData evMsgM3p04[15] = {
     { 0, 0, "#Y\x83J\x83I\x83X\x83Q\x81[\x83g#W\x83\x81\x83j\x83\x85\x81[\x82\xcc\0#Y\x91\xbc\x82\xcc\x83T\x81[\x83o\x81[\x82\xd6\x93]\x91\x97#W\x82\xc5\x91I\x91\xf0\x82\xc5\x82\xab\x82\xdc\x82\xb7\0\0" },
 };
 
-static ccEvMsgData evMsgM3p05[3] = {
+static ccEvMsgData evMsgM304p[3] = {
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82P\x82i\x82\xcd\x82P\x82O\x82\xcc\x82V\x8f\xe6\x82\x85\x82\x92\x82\x87\x82\xc9\x93\x99\x82\xb5\x82\xa2\x82\xcc\x82\xbe\0\0\0" },
     { 0, "#0", "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y\x81""c\x81""c\0#B\x83\xa2\x89""B\x82\xb3\x82\xea\x82\xb5\x81@\x8b\xd6\x92""f\x82\xcc\x81@\x90\xb9\x88\xe6\x81@#W\x82\xc9\x8ds\x82\xb1\x82\xa4\0\0" },
     { 0, "#0", "\x81i\x82\xb1\x82\xb1\x82\xc9\x82\xcd\x81""A\x82\xda\x82\xad\x82\xaa\x82P\x90l\x82\xc5\x8ds\x82\xa9\x82\xc8\x82\xad\x82\xbf\x82\xe1\x81""c\x81j\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p06[10] = {
+static ccEvMsgData evMsgM305p[10] = {
     { 0x2, "\x83\x8f\x83""C\x83Y\x83}\x83\x93", "\x82\xcd\x82\xbd\x82\xe7\x82\xaf\x81""A\x82\xda\x82\xad\x82\xcc\x8a\xcc\x91\x9f\x81I\0\x89\xf0\x93\xc5\x82\xc9\x82\xcd\x82\xb0\x82\xdf\x81""A\x82\xda\x82\xad\x82\xcc\x8a\xcc\x91\x9f\x81I\0\0" },
     { 0, "\x83\x8f\x83""C\x83Y\x83}\x83\x93", "\x91\xe5\x95\xcf\x82\xc5\x82\xb7\x82\xc8\x81""B\0\x82\xd9\x82\xf1\x82\xc6\x82\xbe\x82\xe6\x82\xa7\0\0" },
     { 0, "#0", "\x83V\x83W\x83~\x81""A\x82\xdc\x82\xbd\x82\xcd\x83""E\x83R\x83\x93\0\0\0" },
@@ -2760,7 +2760,7 @@ static ccEvMsgData evMsgM3p06[10] = {
     { 0, "\x83\x8f\x83""C\x83Y\x83}\x83\x93", "\x82\xb2\x82\xab\x82\xb0\x82\xf1\x82\xe6\x82\xa4\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p07[15] = {
+static ccEvMsgData evMsgM306p[15] = {
     { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x83I\x81[\x81@\x83m\x83H\x83""b\x81I\0\x83\x86\x81[\x82\xbe\x82\xaf\x82\xc6\x82\xcd\x81""B\x82\xaa\x82\xc1\x82\xa9\x82\xe8\x81""A\x83~\x81[\0\0" },
     { 0, 0, "\x82\xda\x82\xa4\x82\xe2\x82\xd6\0#B\x83\xb0\x8e\x8e\x82\xb3\x82\xea\x82\xb5\x81@\x8c\xf5\x91\xac\x82\xcc\x81@\x90\xed\x89\xb3\x8f\x97\0#W\x82\xc9\x88\xea\x90l\x82\xc5\x97\x88\x82\xc8\x82\xb3\x82\xa2\0" },
     { 0x2, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x83r\x83\x8a\x81[\x83u\x81@\x83~\x81[\x81""B\0\x83g\x83\x89\x83X\x83g\x81@\x83~\x81[\x81""B\x83\x84\x83@\x81""B\0\0" },
@@ -2778,7 +2778,7 @@ static ccEvMsgData evMsgM3p07[15] = {
     { 0, "#0", "\x82\xe0\x82\xe7\x82\xa4\x83\x82\x83\x93\x82\xe0\x82\xe7\x82\xc1\x82\xbd\x82\xb5\0\x82\xb3\x82\xc1\x82\xb3\x82\xc6\x8b""A\x82\xe9\x82\xa9\x81""c\0\0" },
 };
 
-static ccEvMsgData evMsgM3p08[12] = {
+static ccEvMsgData evMsgM307p[12] = {
     { 0, "\x83G\x83_\x83W\x83}", "\x83\x8f\x83""C\x83Y\x83}\x83\x93\x82\xb3\x82\xf1\x82\xa9\x82\xe7\x95\xb7\x82\xab\x82\xdc\x82\xb5\x82\xbd\x81""B\0\x82\xc8\x82\xf1\x82\xc6\x82\xc8\x82\xad\x93\xa4\x82\xb2\x94\xd1\0\0" },
     { 0, "\x83G\x83_\x83W\x83}", "\x82\xa0\x82\xcc\x81""c\x81""c\x83I\x83\x8c\x81""c\x81""c\0\x82\xa0\x82\xf1\x82\xbd\x82\xaa\x91\xe5\x8d""D\x82\xab\x82\xbe\x82\x9f\x82\xc1\x81I\0\0" },
     { 0, "\x83w\x83\x8b\x83o", "\x8b\xcb\x94\xa0\x82\xc9\x83\x80\x83J\x83""f\x95S\x95""C\x83N\x83\x82\x90\xe7\x95""C\0\0\0" },
@@ -2793,13 +2793,13 @@ static ccEvMsgData evMsgM3p08[12] = {
     { 0, "#0", "\x82\xb1\x82\xb1\x82\xc9\x82\xcd\0\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y\x82\xf0\x98""A\x82\xea\x82\xc4\x8ds\x82\xa9\x82\xc8\x82\xad\x82\xc1\x82\xbf\x82\xe1\0\0" },
 };
 
-static ccEvMsgData evMsgM3p09[3] = {
+static ccEvMsgData evMsgM308p[3] = {
     { 0, 0, "\x83j\x83\x85\x81[\x83X\x82\xf0\x8c\xa9\x82\xc4\x82\xdd\x82\xe6\x82\xa4\0\0\0" },
     { 0x2, 0, "\x94\xde\x8f\x97\x82\xa2\x82\xc8\x82\xa2\x97\xf0\x81@\x82P\x82S\x94N\x82T\x83\x96\x8c\x8e\0\0\0" },
     { 0, 0, "\x8ev\x82\xa2\x90\xd8\x82\xc1\x82\xc4\x89\x9e\x95\xe5\x82\xb5\x82\xc4\x82\xdd\x82\xdc\x82\xb5\x82\xbd\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p10[39] = {
+static ccEvMsgData evMsgM309p[39] = {
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x83""f\x83""B\x83\x81\x83\x93\x83V\x83\x87\x83\x93\x83X\x83^\x83r\x83\x89\x83""C\x83U\x81[\x82\xaa\0\x83V\x83\x93\x83`\x83\x8c\x81[\x83V\x83\x87\x83\x93\x82\xf0\x8bN\x82\xb1\x82\xb5\x82\xc4\x82\xa2\x82\xe9\x82\xcc\x82\xbe\0\0" },
     { 0x2, "\x83\x8a\x83\x87\x81[\x83X", "\x92m\x82\xc1\x82\xbd\x82\xb1\x82\xc6\x82\xa9\x81""B\0\x82\xdc\x82\xb8\x81""A\x8e\xa9\x95\xaa\x82\xcc\x90\xac\x82\xb7\x82\xd7\x82\xab\x82\xb1\x82\xc6\x82\xf0\x90\xac\x82\xb9\x82\xc1\x81I\0\0" },
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x8a\xe7\x82\xaa\x82\xab\x82\xbd\x82\xc8\x82\xa2\x82\xc1\x81I\0\0\0" },
@@ -2841,7 +2841,7 @@ static ccEvMsgData evMsgM3p10[39] = {
     { 0, "#0", "\x82\xc4\x82\xdf\x82\xa5\x81I\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p11[31] = {
+static ccEvMsgData evMsgM310p[31] = {
     { 0, "#0", "\x81""c\x81""c\x82\xd2\x82\xeb\x82\xb5\0\0\0" },
     { 0, "\x82\xd2\x82\xeb\x82\xb5", "\x82\xe2\x82\x9f\x81""A\x82\xa2\x82\xa2\x96\xda\x82\xf0\x82\xb5\x82\xbd\x8cN\x81""B\x82\xdc\x82\xbd\x89\xef\x82\xc1\x82\xbd\x82\xcb\x81""B\0\0\0" },
     { 0x2, "\x82\xd2\x82\xeb\x82\xb5", "\x8e\xc0\x82\xcd\x81""c\x81""c\x82\xc6\x82\xc1\x82\xc4\x82\xa8\x82\xab\x82\xcc\x8f\xee\x95\xf1\x82\xaa\x82\xa0\x82\xe9\x82\xcc\x82\xbe\x82\xaa\x81""A\0\x88\xea\x8f\x8f\x82\xc9\x96`\x8c\xaf\x82\xb7\x82\xe9\x82\xc6\x82\xa2\x82\xa4\x8f\xf0\x8c\x8f\x95t\x82\xab\x82\xc5\x81""A\0\x8b\xb3\x82\xa6\x82\xc4\x82\xa0\x82\xb0\x82\xc8\x82\xad\x82\xe0\x82\xc8\x82\xa2\x81""B\0" },
@@ -2875,7 +2875,7 @@ static ccEvMsgData evMsgM3p11[31] = {
     { 0, "\x82\xd2\x82\xeb\x82\xb5", "\x97\xb7\x98H\x82\xcc\x89\xca\x82\xc4\x82\xdc\x82\xc5\x82\xe0\x81""A\0\x93\xaa\x8f\xe3\x82\xc9\x90\xaf\x81X\x82\xcc\x8bP\x82\xab\x82\xcc\x82\xa0\x82\xe7\x82\xf1\x82\xb1\x82\xc6\x82\xf0\x81I\0\0" },
 };
 
-static ccEvMsgData evMsgM3p12[50] = {
+static ccEvMsgData evMsgM311p[50] = {
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x81""B\0\x82\xb1\x82\xcc\x82\xdc\x82\xdc\x82\xc5\x82\xcd\x81""c\x81""c\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x82\xcc\0\0" },
     { 0x2, "#0", "\x82\xc7\x82\xa4\x82\xb7\x82\xea\x82\xce\x81""c\x81""c\0\x82\xa2\x82\xaf\x82\xe9\x81H\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa6\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xc1\x81I\x81I\0\x82\xbb\x81""A\x82\xbb\x82\xf1\x82\xc8\x82\xb1\x82\xc6\x81""c\x81""c\0\x82\xa2\x82\xad\x82\xc6\x82\xa9\x82\xa2\x82\xa9\x82\xc8\x82\xa2\x82\xc6\x82\xa9\x82\xb6\x82\xe1\x82\xc8\x82\xad\x82\xc4\x81""c\x81""c\0" },
@@ -2928,7 +2928,7 @@ static ccEvMsgData evMsgM3p12[50] = {
     { 0, "#0", "\x82\xa6\x82\xa6\x82\xc1\x81H\x81@\x82\xa4\x82\xbb\x82\xa7\x81I\x81H\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p13[5] = {
+static ccEvMsgData evMsgM312p[5] = {
     { 0, 0, "\x82""a\x82""a\x82r\x82\xf0\x94`\x82\xa2\x82\xc4\x82\xdd\x82\xe9\x82\xa9\x81""c\0\0\0" },
     { 0, "#0", "\x82\xa8\x82\xea\x81""A\x82\xa0\x82\xea\x82\xa9\x82\xe7\x82\xb8\x82\xc1\x82\xc6\x8dl\x82\xa6\x82\xc4\x82\xbd\x82\xf1\x82\xbe\x82\xaf\x82\xc7\x81""A\0\x83J\x83o\x82\xaa\x96\xb3\x97\x9d\x82\xc8\x82\xe7\x81""A\x83""A\x83i\x83R\x83\x93\x83_\x82\xcc\x8c\xf0\x94\xf6\x82\xc5\x82\xe0\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xce\x82\xa9\x82\xc1\x81I\x81@\x82\xe0\x82\xa4\x94Y\x82\xdc\x82\xc8\x82\xa2\x82\xcc\x82\xc1\x81I\0\x82\xed\x82\xbd\x82\xb5\x82\xc9\x81""A\x82\xdc\x82\xa9\x82\xb9\x82\xc4\0\0" },
@@ -2936,7 +2936,7 @@ static ccEvMsgData evMsgM3p13[5] = {
     { 0, "#0", "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y\x81""c\x81""c\x88\xea\x8f\x8f\x82\xbe\x82\xe6\x81""A\x82\xbe\x82\xe0\x82\xf1\x82\xc8\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p14[57] = {
+static ccEvMsgData evMsgM313p[57] = {
     { 0, "#0", "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y\x81""B\x82\xb9\x82\xc1\x82\xbd\x82\xf1\x81@\x82\xb7\x82\xc4\x82\xa1\x82\xeb\0\0\0" },
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x94g\x8e~\x8f\xea\x92\xca\x82\xe8\x82\xf0\x8d\xb6\x82\xc9\x90\xdc\x82\xea\x82\xe8\x82\xe1\0\0\0" },
     { 0, "#0", "\x82\xa0\x82\xa0\x8d`\x92\xac\x82P\x82R\x94\xd4\x92n\0\0\0" },
@@ -2996,17 +2996,17 @@ static ccEvMsgData evMsgM3p14[57] = {
     { 0, "#0", "\x83o\x83\x8b\x83\x80\x83\x93\x83N\x82\xe0\x98""A\x82\xea\x82\xc4\x8ds\x82\xad\x82\xf1\x82\xbe\x82\xc1\x82\xaf\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p15[1] = {
+static ccEvMsgData evMsgM314p[1] = {
     { 0, "#0", "\x82\xbf\x82\xc1\x81""A\x82""a\x82""a\x82r\x82\xcc\x89\\\x82\xcd\x83""f\x83}\x82\xa9\x82\xe6\x81I\x81H\0\x82\xc6\x82\xc1\x82\xc6\x82\xc6\x8b""A\x82\xe9\x82\xa9\x81""c\0\0" },
 };
 
-static ccEvMsgData evMsgM3p16[3] = {
+static ccEvMsgData evMsgM315p[3] = {
     { 0, 0, "#R\x93V\x82\xf0\x96\x80\x82\xb7\x81g\x94g\x81h\x8e\x8b\x8a""E\x82\xf0\x95\xa2\x82\xa2\x82\xc4\x97]\x82\xe8\x82\xa0\x82\xe8\x81""B\0#R\x95\xd5\x8d\xdd\x82\xb7\x82\xe9\x97\xcd\x82\xc9\x8dR\x82\xb7\x82\xd7\x82\xad\x82\xe0\x82\xc8\x82\xad\x81""A\0#R\x89""e\x82\xc8\x82\xab\x82\xe0\x82\xcc\x82\xbd\x82\xbf\x81""A\x82\xbd\x82\xbe\x92Q\x91\xa7\x82\xb7\x81""B\0" },
     { 0, 0, "#R\x82\xc8\x82\xc9\x82\xe4\x82\xa6\x82\xc9\x81g\x94g\x81h\x82\xc8\x82\xe9\x82\xa9\x81""B\0#R\x82\xb9\x82\xdf\x82\xc4\x94g\x93\x93\x82\xcc\x82\xd0\x82\xc6\x82\xc2\x82\xc6\x82\xe0\x82\xa0\x82\xea\x82\xce\0#R\x88\xea\x96\xee\x95\xf1\x82\xa2\x82\xf1\x82\xe0\x82\xcc\x82\xf0\0" },
     { 0, "#0", "\x82\xc8\x82\xf1\x82\xe2\x82\xcb\x82\xf1\x81""A\x82\xb1\x82\xea\x81""c\x81""c\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p17[11] = {
+static ccEvMsgData evMsgM316p[11] = {
     { 0, "#0", "\x92N\x82\xe0\x82\xa8\x82\xe7\x82\xf1\x82\xbf\x82\xe3\x82\xa4\x82\xcb\x82\xf1\x81I\0\0\0" },
     { 0, "\x83w\x83\x8b\x83o", "\x90\xae\x97\x9d\x82\xb5\x82\xe6\x82\xa4\x81""c\x81""c\x90S\x82\xcc\x92\x86\x82\xcc\x8f\xac\x82\xb3\x82\xab\x92I\x82\xf0\0\0\0" },
     { 0x2, "\x83\x8f\x83""C\x83Y\x83}\x83\x93", "\x8d\x82\x82\xdc\x82\xea\x81I\x81@\x82\xda\x82\xad\x82\xcc\x96\xc6\x89u\x8b@\x94\\\x81I\0\0\0" },
@@ -3020,13 +3020,13 @@ static ccEvMsgData evMsgM3p17[11] = {
     { 0, "\x83\x8f\x83""C\x83Y\x83}\x83\x93", "\x82\xc6\x82\xe8\x82\xa0\x82\xa6\x82\xb8\x81""A\x82\xbb\x82\xf1\x82\xbe\x82\xaf\x81\\\x81\\\x89\xf0\x8eU\x81I\0\0\0" },
 };
 
-static ccEvMsgData evMsgM3p18[3] = {
+static ccEvMsgData evMsgM317p[3] = {
     { 0, "\x83G\x83\x8b\x83N", "\x83~\x83""A\x82\xdd\x82\xe5\x82\xf1\x82\xcc\x93""d\x94g\x82\xaa\x93\xcd\x82\xa9\x82\xc8\x82\xa2\x82\xc1\x82\xd2\x81""B\0\x89""B\x82\xb5\x82\xbd\x82\xc1\x82\xdb\x81H\x81@\x9d""f\x92v\x82\xc1\x82\xbd\x82\xc1\x82\xd8\x81H\0\0" },
     { 0, "#0", "\x82\xb5\x82\xc8\x82\xa2\x82\xb5\x82\xc8\x82\xa2\0\0\0" },
     { 0, "\x83G\x83\x8b\x83N", "\x82\xa8\x82\xa9\x82\xb5\x82\xa2\x82\xc1\x82\xd2\x82\xa1\x81""B\x82\xbb\x82\xb1\x82\xe7\x92\x86\x82\xc9\x81""A\0\x8e\xd7\x88\xab\x82\xc8\x93""d\x94g\x82\xaa\x94\xf2\x82\xd1\x8c\xf0\x82\xc1\x82\xc4\x82\xe9\x82\xc9\x82\xe5\x82\xc9\x82\xe5\0\0" },
 };
 
-static ccEvMsgData evMsgM3p19[27] = {
+static ccEvMsgData evMsgM318p[27] = {
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa4\x82\xdc\x82\xad\x82\xa2\x82\xad\x82\xc6\x82\xa2\x82\xa2\x82\xcb\x81""B\x89\xbd\x82\xe0\x82\xa9\x82\xe0\x81""c\x81""c\0\0\0" },
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x8ds\x82\xab\x92\x85\x82\xad\x90\xe6\x82\xc9\x82\xa0\x82\xe9\x82\xcc\x82\xcd\x89\xbd\x82\xa9\x82\xc8\x81""c\x81H\0\0\0" },
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x8d\xec\x8e\xd2\x82\xd6\x82\xcc\x94\xbd\x8bt\x81\\\x81\\\x8f\xe3\x93\x99\x82\xbe\x82\xba\0\0\0" },
@@ -3056,14 +3056,14 @@ static ccEvMsgData evMsgM3p19[27] = {
     { 0, "#0", "\x82\xa0\x81""A\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y\x81""c\x81I\0\0\0" },
 };
 
-static ccEvMsgData evMsgS301[4] = {
+static ccEvMsgData evMsgS300[4] = {
     { 0, "#0", "Oh, I'm supposed to go alone...\0\0\0" },
     { 0, "Stehoney T", "Stehoney T's \"T\" stands for\0turbo, gob!\0\0" },
     { 0, 0, "Defeat the golden goblins running\0in the field.\0\0" },
     { 0, "Stehoney T", "Uggh... what happens twice... can\0happen three times, gob...\0\0" },
 };
 
-static ccEvMsgData evMsgS302[5] = {
+static ccEvMsgData evMsgS301[5] = {
     { 0, "#0", "Oh, I'm supposed to go alone...\0\0\0" },
     { 0, "Jonue T", "Light weight maximum output! The\0power to weight ratio is F1 level!\0\0" },
     { 0, 0, "Defeat the golden goblins running\0in the field.\0\0" },
@@ -3071,21 +3071,21 @@ static ccEvMsgData evMsgS302[5] = {
     { 0, "Jonue T", "The specs couldn't match the power\0up... gobbbb.\0\0" },
 };
 
-static ccEvMsgData evMsgS303[4] = {
+static ccEvMsgData evMsgS302[4] = {
     { 0, "#0", "Oh, I'm supposed to go alone...\0\0\0" },
     { 0, "Zyan T", "Finally, it's my turn, gob. I knew\0you would come this far, gob.\0\0" },
     { 0, 0, "Defeat the golden goblins running\0in the field.\0\0" },
     { 0, "Zyan T", "I should be getting stronger too,\0gob... You are forever my rival,\0gob... gobbbb.\0" },
 };
 
-static ccEvMsgData evMsgS304[4] = {
+static ccEvMsgData evMsgS303[4] = {
     { 0, "#0", "Oh, I'm supposed to go alone...\0\0\0" },
     { 0, "Albert T", "You've gotten strong, gob. But the\0fight isn't over until the fat lady\0sings, gob!\0" },
     { 0, 0, "Defeat the golden goblins running\0in the field.\0\0" },
     { 0, "Albert T", "I'm on a losing streak, gob... Say\0\"Hi\" to Martina for me... gobbb.\0\0" },
 };
 
-static ccEvMsgData evMsgS305[8] = {
+static ccEvMsgData evMsgS304[8] = {
     { 0, "#0", "Oh, I'm supposed to go alone...\0\0\0" },
     { 0, "Martina T", "I'll show you the real gold goblin\0power, gobbbbbb.\0\0" },
     { 0, 0, "Defeat the golden goblins running\0in the field.\0\0" },
@@ -3096,7 +3096,7 @@ static ccEvMsgData evMsgS305[8] = {
     { 0, "Martina T", "OK, my time is almost over, gob...\0Yeah I know I don't look that way,\0gobbbb...\0" },
 };
 
-static ccEvMsgData evMsgS306[10] = {
+static ccEvMsgData evMsgS305[10] = {
     { 0, "#0", "It's an area that Nuke invited me\0to.\0\0" },
     { 0, "Nuke Usagimaru", "Woah! That one looks strong! Let's\0go!\0\0" },
     { 0, "Nuke Usagimaru", "I see! That's why! I get it now...\0\0\0" },
@@ -3109,7 +3109,7 @@ static ccEvMsgData evMsgS306[10] = {
     { 0, "#0", "......\0\0\0" },
 };
 
-static ccEvMsgData evMsgS307[28] = {
+static ccEvMsgData evMsgS306[28] = {
     { 0, "#0", "If I don't take Marlo, he'll be\0pissed...\0\0" },
     { 0, "Marlo", "So, the monster that I'm looking\0for is really here?\0\0" },
     { 0, "#0", "That's what it said on the Board...\0but why are you looking for that\0monster?\0" },
@@ -3140,7 +3140,7 @@ static ccEvMsgData evMsgS307[28] = {
     { 0, "Marlo", "Heh, we'll see about that!\0\0\0" },
 };
 
-static ccEvMsgData evMsgS308[34] = {
+static ccEvMsgData evMsgS307[34] = {
     { 0, "#0", "I should get Rachel.\0\0\0" },
     { 0, "Kida", "Hey! You guys are the Rachel\0Courier Service?\0\0" },
     { 0, "Rachel", "Yup, that's us!\0\0\0" },
@@ -3177,7 +3177,7 @@ static ccEvMsgData evMsgS308[34] = {
     { 0, 0, "Rachel received #G5000 GP#W.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS310[24] = {
+static ccEvMsgData evMsgS309[24] = {
     { 0, "#0", "I have to go with Gardenia.\0\0\0" },
     { 0, "Gardenia", "If you knew you were going to die\0tomorrow, what would you want to\0do?\0" },
     { 0x2, "#0", "It's not like I haven't thought\0about it before, but... I won't\0know until the time comes.\0" },
@@ -3204,7 +3204,7 @@ static ccEvMsgData evMsgS310[24] = {
     { 0, "#0", "So... why did we come to this area\0again?\0\0" },
 };
 
-static ccEvMsgData evMsgS311[24] = {
+static ccEvMsgData evMsgS310[24] = {
     { 0, "#0", "I promised Sanjuro I'll take him.\0\0\0" },
     { 0, "NPC", "Welcome to the Master Sword Quiz\0Dungeon! There are rooms in this\0dungeon with questions.\0" },
     { 0x2, "NPC", "The answers are related to the\0exit. If you are correct, you will\0go on, but if you are wrong...\0" },
@@ -3231,7 +3231,7 @@ static ccEvMsgData evMsgS311[24] = {
     { 0, 0, "\0\0\0" },
 };
 
-static ccEvMsgData evMsgS312[13] = {
+static ccEvMsgData evMsgS311[13] = {
     { 0, "#0", "I'm supposed to go with Moonstone.\0\0\0" },
     { 0, "Moonstone", "Gott Statue... #GMoon Knife#W...\0\0\0" },
     { 0, "Moonstone", "#GMoon Knife#W... moon... moon...\0\0\0" },
@@ -3247,7 +3247,7 @@ static ccEvMsgData evMsgS312[13] = {
     { 0, "Moonstone", "Yes.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS313[9] = {
+static ccEvMsgData evMsgS312[9] = {
     { 0, "Hybnos", "I saw the post and came. Have you\0seen Terajima Ryoko?\0\0" },
     { 0x2, "PINA", "Terajima Ryoko? That's not me.\0\0\0" },
     { 0, "PINA", "Oh, but I think I saw a female\0player staggering towards the\0lower level...\0" },
@@ -3259,12 +3259,12 @@ static ccEvMsgData evMsgS313[9] = {
     { 0, "Terajima Ryoko", "Thank you very much. Please invite\0me next time. So long.\0\0" },
 };
 
-static ccEvMsgData evMsgS314[2] = {
+static ccEvMsgData evMsgS313[2] = {
     { 0, "#0", "That's the cause of the infection?!\0All right, let's go!\0\0" },
     { 0, "#0", "I've killed the root of the\0infection, so it should be fine\0now.\0" },
 };
 
-static ccEvMsgData evMsgS316[14] = {
+static ccEvMsgData evMsgS315[14] = {
     { 0, "A-20", "I heard that the Golden Grunty was\0here... but all I got was a Crystal\0Stone.\0" },
     { 0, "A-20", "I don't want it, so you can have it.\0\0\0" },
     { 0, "#0", "Are you sure?\0\0\0" },
@@ -3281,11 +3281,11 @@ static ccEvMsgData evMsgS316[14] = {
     { 0, 0, "#0 received a set of\0Grunty Food.\0\0" },
 };
 
-static ccEvMsgData evMsgS317[1] = {
+static ccEvMsgData evMsgS316[1] = {
     { 0, "#0", "I have to take Terajima Ryoko.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS318[8] = {
+static ccEvMsgData evMsgS317[8] = {
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "She vanished...\0\0\0" },
     { 0, "Mimiru", "Is it possible for someone to be\0unable to log out?\0\0" },
@@ -3296,7 +3296,7 @@ static ccEvMsgData evMsgS318[8] = {
     { 0, "Mimiru", "It's fine with me if I know a guy\0is irritating. That way, it's easy\0to just hate his guts and walk away.\0" },
 };
 
-static ccEvMsgData evMsgS319[8] = {
+static ccEvMsgData evMsgS318[8] = {
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "She vanished...\0\0\0" },
     { 0, "BT", "Do you think our much-talked about\0Wavemaster got his hands on the\0Key of the Twilight?\0" },
@@ -3307,7 +3307,7 @@ static ccEvMsgData evMsgS319[8] = {
     { 0, "BT", "There is no need to deny the existence\0of something just because you could not\0find it.\0" },
 };
 
-static ccEvMsgData evMsgS320[9] = {
+static ccEvMsgData evMsgS319[9] = {
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "He vanished...\0\0\0" },
     { 0, "Bear", "Greetings, I'm Bear. I like to do\0that too whenever I'm feeling\0down.\0" },
@@ -3319,7 +3319,7 @@ static ccEvMsgData evMsgS320[9] = {
     { 0, "Bear", "This old man doesn't know what's\0going on anymore.\0\0" },
 };
 
-static ccEvMsgData evMsgS321[9] = {
+static ccEvMsgData evMsgS320[9] = {
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "He vanished...\0\0\0" },
     { 0, "Sora", "First I'll get the treasure... \0Then I'll get you... and then I'll\0get them all.\0" },
@@ -3331,7 +3331,7 @@ static ccEvMsgData evMsgS321[9] = {
     { 0, "Sora", "Just kidding. I'd get scolded if I\0stayed up any later.\0\0" },
 };
 
-static ccEvMsgData evMsgS322[10] = {
+static ccEvMsgData evMsgS321[10] = {
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "He vanished...\0\0\0" },
     { 0, "Crim", "It's been too long! At last, I'm\0back!\0\0" },
@@ -3344,7 +3344,7 @@ static ccEvMsgData evMsgS322[10] = {
     { 0, "Crim", "I finally came back and logged in,\0but it just didn't feel comfortable\0going to Mac Anu.\0" },
 };
 
-static ccEvMsgData evMsgS323[8] = {
+static ccEvMsgData evMsgS322[8] = {
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "He vanished...\0\0\0" },
     { 0, "Silver Knight", "It is not easy to act in the name\0of justice.\0\0" },
@@ -3355,7 +3355,7 @@ static ccEvMsgData evMsgS323[8] = {
     { 0, "Silver Knight", "At this rate, we may be able to avoid\0a panic by saying that it was a bug\0in the test data for the next version.\0" },
 };
 
-static ccEvMsgData evMsgS324[11] = {
+static ccEvMsgData evMsgS323[11] = {
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "She vanished...\0\0\0" },
     { 0, "A-20", "Hey, you look strong - are you\0busy?\0\0" },
@@ -3369,7 +3369,7 @@ static ccEvMsgData evMsgS324[11] = {
     { 0, "A-20", "I get myself stuck in things that\0I shouldn't get involved in. Even\0my parents tell me how stupid am I...\0" },
 };
 
-static ccEvMsgData evMsgS325[11] = {
+static ccEvMsgData evMsgS324[11] = {
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "She vanished...\0\0\0" },
     { 0, "Subaru", "And please... try to refrain from\0going off on your own. This is not\0a time for heroes.\0" },
@@ -3383,7 +3383,7 @@ static ccEvMsgData evMsgS325[11] = {
     { 0, "Subaru", "No... that's... difficult.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS326[10] = {
+static ccEvMsgData evMsgS325[10] = {
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "He vanished...\0\0\0" },
     { 0, "Tsukasa", "You pest...\0\0\0" },
@@ -4028,7 +4028,7 @@ static ccEvMsgData evMsgM415p[30] = {
     { 0, "#0", "To the dungeon!\0\0\0" },
 };
 
-static ccEvMsgData evMsgS401[5] = {
+static ccEvMsgData evMsgS400[5] = {
     { 0, "#0", "I'm supposed to go alone.\0\0\0" },
     { 0, "Stehoney X", "The super-powered up Stehoney X\0will take you on, gob! It's X,\0gob! Doesn't it sound powerful?\0" },
     { 0, 0, "Defeat the golden goblins running\0in the field.\0\0" },
@@ -4036,7 +4036,7 @@ static ccEvMsgData evMsgS401[5] = {
     { 0, "Stehoney X", "......gob.\0............\0............\0" },
 };
 
-static ccEvMsgData evMsgS402[5] = {
+static ccEvMsgData evMsgS401[5] = {
     { 0, "#0", "I'm supposed to go alone.\0\0\0" },
     { 0, "Jonue X", "This is the last battle with\0Jonue, gob...\0\0" },
     { 0, 0, "Defeat the golden goblins running\0in the field.\0\0" },
@@ -4044,14 +4044,14 @@ static ccEvMsgData evMsgS402[5] = {
     { 0, "Jonue X", "Boiled shrimp... for raw food...\0It's boiled, but it's raw... I \0don't get it... gobbbbbb.\0" },
 };
 
-static ccEvMsgData evMsgS403[4] = {
+static ccEvMsgData evMsgS402[4] = {
     { 0, "#0", "I'm supposed to go alone.\0\0\0" },
     { 0, "Zyan X", "No matter who wins, this is the\0last one, gob...\0\0" },
     { 0, 0, "Defeat the golden goblins running\0in the field.\0\0" },
     { 0, "Zyan X", "It was a good fight, gob.  I'm\0glad... to meet you... gobbbb.\0\0" },
 };
 
-static ccEvMsgData evMsgS404[6] = {
+static ccEvMsgData evMsgS403[6] = {
     { 0, "#0", "I'm supposed to go alone.\0\0\0" },
     { 0, "Albert X", "This will be the end, gob!\0\0\0" },
     { 0, 0, "Defeat the golden goblins running\0in the field.\0\0" },
@@ -4060,7 +4060,7 @@ static ccEvMsgData evMsgS404[6] = {
     { 0, "Albert X", "Good luck facing Martina, gob...\0\0\0" },
 };
 
-static ccEvMsgData evMsgS405[8] = {
+static ccEvMsgData evMsgS404[8] = {
     { 0, "#0", "I'm supposed to go alone.\0\0\0" },
     { 0, "Martina X", "The last one to laugh is me,\0Martina X, gob!\0\0" },
     { 0, 0, "Defeat the golden goblins running\0in the field.\0\0" },
@@ -4071,7 +4071,7 @@ static ccEvMsgData evMsgS405[8] = {
     { 0, "Martina X", "Well, it's really really goodbye,\0gob...\0\0" },
 };
 
-static ccEvMsgData evMsgS406[25] = {
+static ccEvMsgData evMsgS405[25] = {
     { 0, "#0", "Moonstone invited me to this area.\0\0\0" },
     { 0, "Aquamarine", "The monsters below here are strong.\0Be careful.\0\0" },
     { 0, "Moonstone", "I said it was great for leveling\0up, but... there is another\0objective.\0" },
@@ -4099,7 +4099,7 @@ static ccEvMsgData evMsgS406[25] = {
     { 0, "Moonstone", "......\0Don't... tell anyone.\0\0" },
 };
 
-static ccEvMsgData evMsgS407[9] = {
+static ccEvMsgData evMsgS406[9] = {
     { 0, "#0", "Marlo invited me.\0\0\0" },
     { 0, "#0", "What's our goal this time? Is it a\0strong monster? Or an item?\0\0" },
     { 0, "Marlo", "Shut up! Just go on ahead!\0\0\0" },
@@ -4111,7 +4111,7 @@ static ccEvMsgData evMsgS407[9] = {
     { 0, "Marlo", "Hurry up and collect the items and\0let's go back.\0\0" },
 };
 
-static ccEvMsgData evMsgS408[33] = {
+static ccEvMsgData evMsgS407[33] = {
     { 0, "#0", "Rachel invited me to this area...\0\0\0" },
     { 0, "Rachel", "The name of the client is #YTaro#W, I\0believe. Let's go look for #YTaro#W!\0\0" },
     { 0, "Rachel", "Hello, it's the Rachel Rescue\0Service.\0\0" },
@@ -4147,7 +4147,7 @@ static ccEvMsgData evMsgS408[33] = {
     { 0, 0, "Rachel received #G5000 GP#W.\0\0\0" },
 };
 
-static ccEvMsgData evMsgS409[17] = {
+static ccEvMsgData evMsgS408[17] = {
     { 0, "Crim", "Hey, I'm Crim, a Long Arm. I'm\0just passing by.\0\0" },
     { 0, "Crim", "Your look is very unusual.\0\0\0" },
     { 0, "Crim", "If you're in some kind of trouble,\0I'll help.\0\0" },
@@ -4167,7 +4167,7 @@ static ccEvMsgData evMsgS409[17] = {
     { 0, "Subaru", "You do not have to pay attention\0to a player talking to himself.\0\0" },
 };
 
-static ccEvMsgData evMsgS410[31] = {
+static ccEvMsgData evMsgS409[31] = {
     { 0, "#0", "I need to bring Terajima Ryoko and\0BlackRose here...\0\0" },
     { 0, "#0", "I need to bring BlackRose here...\0\0\0" },
     { 0, "#0", "I need to bring Terajima Ryoko\0here...\0\0" },
@@ -4201,7 +4201,7 @@ static ccEvMsgData evMsgS410[31] = {
     { 0, 0, "Maybe I should read my mail...\0\0\0" },
 };
 
-static ccEvMsgData evMsgS411[9] = {
+static ccEvMsgData evMsgS410[9] = {
     { 0, "#0", "A cat? Can it be?!\0\0\0" },
     { 0, "Elk", "I also got an e-mail... from Aura.\0\0\0" },
     { 0, "Elk", "Can I go to #B\x83\xb6 Hidden Darkside Holy\0#BGround#W with you?\0\0" },
@@ -4213,7 +4213,7 @@ static ccEvMsgData evMsgS411[9] = {
     { 0, "#0", "Elk?!\0\0\0" },
 };
 
-static ccEvMsgData evMsgS412[1] = {
+static ccEvMsgData evMsgS411[1] = {
     { 0, "Sora", "I'M 0u7! I'M 90in9 2 837R4Y u!\0\0\0" },
 };
 
@@ -4238,8 +4238,8 @@ ccEvMsgData* evMsgTblM1p[50] = {
 };
 
 ccEvMsgData* evMsgTblS1[50] = {
-    evMsgS101, evMsgS102, evMsgS103, evMsgS104, evMsgS105, 0, 0, 0,
-    evMsgS109, evMsgS110, evMsgS111, evMsgS112, evMsgS113, evMsgS114, 0, 0,
+    evMsgS100, evMsgS101, evMsgS102, evMsgS103, evMsgS104, 0, 0, 0,
+    evMsgS108, evMsgS109, evMsgS110, evMsgS111, evMsgS112, evMsgS113, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
@@ -4268,9 +4268,9 @@ ccEvMsgData* evMsgTblM2p[50] = {
 };
 
 ccEvMsgData* evMsgTblS2[50] = {
-    evMsgS201, evMsgS202, evMsgS203, evMsgS204, evMsgS205, evMsgS206, evMsgS207, evMsgS208,
-    0, evMsgS210, evMsgS211, evMsgS212, evMsgS213, evMsgS214, evMsgS215, evMsgS216,
-    evMsgS217, evMsgS218, evMsgS219, 0, 0, 0, 0, 0,
+    evMsgS200, evMsgS201, evMsgS202, evMsgS203, evMsgS204, evMsgS205, evMsgS206, evMsgS207,
+    0, evMsgS209, evMsgS210, evMsgS211, evMsgS212, evMsgS213, evMsgS214, evMsgS215,
+    evMsgS216, evMsgS217, evMsgS218, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
@@ -4278,9 +4278,9 @@ ccEvMsgData* evMsgTblS2[50] = {
 };
 
 ccEvMsgData* evMsgTblM3[50] = {
-    0, evMsgM302, evMsgM303, evMsgM304, evMsgM305, evMsgM306, evMsgM307, evMsgM308,
-    evMsgM309, evMsgM310, evMsgM311, evMsgM312, evMsgM313, evMsgM314, evMsgM315, evMsgM316,
-    evMsgM317, evMsgM318, evMsgM319, 0, 0, 0, 0, 0,
+    0, evMsgM301, evMsgM302, evMsgM303, evMsgM304, evMsgM305, evMsgM306, evMsgM307,
+    evMsgM308, evMsgM309, evMsgM310, evMsgM311, evMsgM312, evMsgM313, evMsgM314, evMsgM315,
+    evMsgM316, evMsgM317, evMsgM318, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
@@ -4288,9 +4288,9 @@ ccEvMsgData* evMsgTblM3[50] = {
 };
 
 ccEvMsgData* evMsgTblM3p[50] = {
-    0, evMsgM3p02, evMsgM3p03, evMsgM3p04, evMsgM3p05, evMsgM3p06, evMsgM3p07, evMsgM3p08,
-    evMsgM3p09, evMsgM3p10, evMsgM3p11, evMsgM3p12, evMsgM3p13, evMsgM3p14, evMsgM3p15, evMsgM3p16,
-    evMsgM3p17, evMsgM3p18, evMsgM3p19, 0, 0, 0, 0, 0,
+    0, evMsgM301p, evMsgM302p, evMsgM303p, evMsgM304p, evMsgM305p, evMsgM306p, evMsgM307p,
+    evMsgM308p, evMsgM309p, evMsgM310p, evMsgM311p, evMsgM312p, evMsgM313p, evMsgM314p, evMsgM315p,
+    evMsgM316p, evMsgM317p, evMsgM318p, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
@@ -4298,10 +4298,10 @@ ccEvMsgData* evMsgTblM3p[50] = {
 };
 
 ccEvMsgData* evMsgTblS3[50] = {
-    evMsgS301, evMsgS302, evMsgS303, evMsgS304, evMsgS305, evMsgS306, evMsgS307, evMsgS308,
-    0, evMsgS310, evMsgS311, evMsgS312, evMsgS313, evMsgS314, 0, evMsgS316,
-    evMsgS317, evMsgS318, evMsgS319, evMsgS320, evMsgS321, evMsgS322, evMsgS323, evMsgS324,
-    evMsgS325, evMsgS326, 0, 0, 0, 0, 0, 0,
+    evMsgS300, evMsgS301, evMsgS302, evMsgS303, evMsgS304, evMsgS305, evMsgS306, evMsgS307,
+    0, evMsgS309, evMsgS310, evMsgS311, evMsgS312, evMsgS313, 0, evMsgS315,
+    evMsgS316, evMsgS317, evMsgS318, evMsgS319, evMsgS320, evMsgS321, evMsgS322, evMsgS323,
+    evMsgS324, evMsgS325, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0,
@@ -4328,8 +4328,8 @@ ccEvMsgData* evMsgTblM4p[50] = {
 };
 
 ccEvMsgData* evMsgTblS4[50] = {
-    evMsgS401, evMsgS402, evMsgS403, evMsgS404, evMsgS405, evMsgS406, evMsgS407, evMsgS408,
-    evMsgS409, evMsgS410, evMsgS411, evMsgS412, 0, 0, 0, 0,
+    evMsgS400, evMsgS401, evMsgS402, evMsgS403, evMsgS404, evMsgS405, evMsgS406, evMsgS407,
+    evMsgS408, evMsgS409, evMsgS410, evMsgS411, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0,

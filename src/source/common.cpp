@@ -105,7 +105,7 @@ namespace {
 constexpr int kTypeSpc = 0x07;   // Kite and the other player characters
 constexpr int kTypeEnemy = 0xE0; // field enemies and bosses
 
-// Frames a debug-mode protect break shows its marker for; the timer is held inside it, so it never runs out
+// Reset the timer while the Protect Break marker is visible.
 constexpr short kDebugBreakHold = 239;
 constexpr short kProtectBreakFrames = 300;
 
@@ -128,8 +128,7 @@ short DebugAffectAmount(ccChar* target, ccChar* source, short type, short amount
     return amount;
 }
 
-// The player can act: no event, text box or menu (Data Drain included) owns the scene. Bosses
-// reset their protect while their scripts run, so the debug break must leave them alone then.
+// Boss scripts reset protection while they have control.
 bool PlayerInControl()
 {
     if (!plw.pw || !ccMenu || ccMenu->forbid || static_cast<ccSpcChar*>(plw.pw)->CheckControlMode()) {
@@ -139,8 +138,6 @@ bool PlayerInControl()
     return menu == -1 || menu == kMenuIdle;
 }
 
-// Debug mode: an enemy that can be protect broken (a drainable enemy, or a boss, with its protect
-// up and Kite holding the bracelet) breaks once the player is in control and stays broken.
 void DebugHoldProtectBreak(ccChar* c, short& count, short& pp, int maxPP, int effectSize)
 {
     if (!saveData->plcol || maxPP < 0 || pp < 0 || c->condition.dead || !PlayerInControl()) {
@@ -1147,6 +1144,32 @@ void ccChar::LevelDown()
     }
 }
 
+// Keep the arithmetic in the caller for register allocation.
+#define APPLY_ELEMENT_DAMAGE(mask, attribute, damage)                   \
+    if (sk->type & (mask)) {                                            \
+        if (sat->attribute) {                                           \
+            d0 = (sat->attribute + bat->attribute) / 10;                \
+            d1 = tat->attribute / 10;                                   \
+            if (d0 <= 0) {                                              \
+                d0 = 1;                                                 \
+            }                                                           \
+            if (d1 <= 0) {                                              \
+                d1 = 1;                                                 \
+            }                                                           \
+            damage = d0 * d0 / (d1 * 2);                                \
+        }                                                               \
+        if (damage < 0) {                                               \
+            damage = 0;                                                 \
+        }                                                               \
+        else if (tat->attribute >= imoq::kMaxStat) {                    \
+            rectemp = damage / 10;                                      \
+            if (rectemp <= 0) {                                         \
+                rectemp = 1;                                            \
+            }                                                           \
+            rec += rectemp;                                             \
+        }                                                               \
+    }
+
 int ccChar::CalcBattleDamage(ccChar* t, int s, float mag, int h)
 {
     return CalcBattleDamage(t, ccGetSkillParam(s), mag, h);
@@ -1369,173 +1392,12 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     dmg = 1;
                 }
 
-                if (sk->type & 0x4) {
-                    if (sat->soil) {
-                        d0 = (sat->soil + bat->soil) / 10;
-                        d1 = tat->soil / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        asodmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (asodmg < 0) {
-                        asodmg = 0;
-                    }
-                    else if (tat->soil >= imoq::kMaxStat) {
-                        rectemp = asodmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
-
-                if (sk->type & 0x8) {
-                    if (sat->water) {
-                        d0 = (sat->water + bat->water) / 10;
-                        d1 = tat->water / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        awadmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (awadmg < 0) {
-                        awadmg = 0;
-                    }
-                    else if (tat->water >= imoq::kMaxStat) {
-                        rectemp = awadmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
-
-                if (sk->type & 0x10) {
-                    if (sat->fire) {
-                        d0 = (sat->fire + bat->fire) / 10;
-                        d1 = tat->fire / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        afidmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (afidmg < 0) {
-                        afidmg = 0;
-                    }
-                    else if (tat->fire >= imoq::kMaxStat) {
-                        rectemp = afidmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
-
-                if (sk->type & 0x20) {
-                    if (sat->wind) {
-                        d0 = (sat->wind + bat->wind) / 10;
-                        d1 = tat->wind / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        awidmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (awidmg < 0) {
-                        awidmg = 0;
-                    }
-                    else if (tat->wind >= imoq::kMaxStat) {
-                        rectemp = awidmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
-
-                if (sk->type & 0x40) {
-                    if (sat->thunder) {
-                        d0 = (sat->thunder + bat->thunder) / 10;
-                        d1 = tat->thunder / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        athdmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (athdmg < 0) {
-                        athdmg = 0;
-                    }
-                    else if (tat->thunder >= imoq::kMaxStat) {
-                        rectemp = athdmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
-
-                if (sk->type & 0x80) {
-                    if (sat->dark) {
-                        d0 = (sat->dark + bat->dark) / 10;
-                        d1 = tat->dark / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        adadmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (adadmg < 0) {
-                        adadmg = 0;
-                    }
-                    else if (tat->dark >= imoq::kMaxStat) {
-                        rectemp = adadmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
+                APPLY_ELEMENT_DAMAGE(0x4, soil, asodmg);
+                APPLY_ELEMENT_DAMAGE(0x8, water, awadmg);
+                APPLY_ELEMENT_DAMAGE(0x10, fire, afidmg);
+                APPLY_ELEMENT_DAMAGE(0x20, wind, awidmg);
+                APPLY_ELEMENT_DAMAGE(0x40, thunder, athdmg);
+                APPLY_ELEMENT_DAMAGE(0x80, dark, adadmg);
 
                 dmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + dmg;
                 dmg = dmg * sk->dmgRate / 100;
@@ -1752,173 +1614,12 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     dmg = 1;
                 }
 
-                if (sk->type & 0x4) {
-                    if (sat->soil) {
-                        d0 = (sat->soil + bat->soil) / 10;
-                        d1 = tat->soil / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        asodmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (asodmg < 0) {
-                        asodmg = 0;
-                    }
-                    else if (tat->soil >= imoq::kMaxStat) {
-                        rectemp = asodmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
-
-                if (sk->type & 0x8) {
-                    if (sat->water) {
-                        d0 = (sat->water + bat->water) / 10;
-                        d1 = tat->water / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        awadmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (awadmg < 0) {
-                        awadmg = 0;
-                    }
-                    else if (tat->water >= imoq::kMaxStat) {
-                        rectemp = awadmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
-
-                if (sk->type & 0x10) {
-                    if (sat->fire) {
-                        d0 = (sat->fire + bat->fire) / 10;
-                        d1 = tat->fire / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        afidmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (afidmg < 0) {
-                        afidmg = 0;
-                    }
-                    else if (tat->fire >= imoq::kMaxStat) {
-                        rectemp = afidmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
-
-                if (sk->type & 0x20) {
-                    if (sat->wind) {
-                        d0 = (sat->wind + bat->wind) / 10;
-                        d1 = tat->wind / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        awidmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (awidmg < 0) {
-                        awidmg = 0;
-                    }
-                    else if (tat->wind >= imoq::kMaxStat) {
-                        rectemp = awidmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
-
-                if (sk->type & 0x40) {
-                    if (sat->thunder) {
-                        d0 = (sat->thunder + bat->thunder) / 10;
-                        d1 = tat->thunder / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        athdmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (athdmg < 0) {
-                        athdmg = 0;
-                    }
-                    else if (tat->thunder >= imoq::kMaxStat) {
-                        rectemp = athdmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
-
-                if (sk->type & 0x80) {
-                    if (sat->dark) {
-                        d0 = (sat->dark + bat->dark) / 10;
-                        d1 = tat->dark / 10;
-                        if (d0 <= 0) {
-                            d0 = 1;
-                        }
-
-                        if (d1 <= 0) {
-                            d1 = 1;
-                        }
-
-                        adadmg = d0 * d0 / (d1 * 2);
-                    }
-
-                    if (adadmg < 0) {
-                        adadmg = 0;
-                    }
-                    else if (tat->dark >= imoq::kMaxStat) {
-                        rectemp = adadmg / 10;
-                        if (rectemp <= 0) {
-                            rectemp = 1;
-                        }
-
-                        rec += rectemp;
-                    }
-                }
+                APPLY_ELEMENT_DAMAGE(0x4, soil, asodmg);
+                APPLY_ELEMENT_DAMAGE(0x8, water, awadmg);
+                APPLY_ELEMENT_DAMAGE(0x10, fire, afidmg);
+                APPLY_ELEMENT_DAMAGE(0x20, wind, awidmg);
+                APPLY_ELEMENT_DAMAGE(0x40, thunder, athdmg);
+                APPLY_ELEMENT_DAMAGE(0x80, dark, adadmg);
 
                 dmg = asodmg + awadmg + afidmg + awidmg + athdmg + adadmg + dmg;
                 dmg = dmg * sk->dmgRate / 100;
@@ -2042,6 +1743,8 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
 
     return dmg;
 }
+
+#undef APPLY_ELEMENT_DAMAGE
 
 void ccChar::DispConditionEffect()
 {
@@ -2866,8 +2569,6 @@ int ccCheckConditionSkillSuccess(ccChar* t, int s)
     }
 
     ret = 1;
-
-    // Unused
 
     charType = t->GetType();
 

@@ -9,15 +9,15 @@
 
 class ccEnemyE : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
-    /* 0x344 */ ccEnemyDustCtrl* dc;
+    /* 0x328 */ ccEnemyWeaponCtrl* wc;
+    /* 0x32C */ ccEnemyDustCtrl* dc;
 
     ccEnemyE(ccEntry* ent);
     void think();
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x330 */
 
 ccChunkName eex1AnmTbl[11] = {
     "ANM_eex1atc0", "", "", "", "", "", "ANM_eex1nut0", "ANM_eex1mov0", "ANM_eex1dmg0", "ANM_eex1dmg1", "ANM_eex1dwn0",

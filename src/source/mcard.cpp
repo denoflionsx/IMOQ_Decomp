@@ -31,8 +31,6 @@ static const char* mcDirName[4] = {
 // ".hack IMOQ" in full-width Shift-JIS for the unified save directory
 static const char* const kUnifiedTitleName = "\x81\x44\x82\x88\x82\x81\x82\x83\x82\x8B\x81\x40\x82\x68\x82\x6C\x82\x6E\x82\x70";
 
-// ".hack INFECTION" etc. in full-width Shift-JIS
-
 static int iconBinTbl[12][2] = {
     { 0x00000, 0x15C0E }, { 0x16000, 0x15C4E }, { 0x2C000, 0x15C0E }, { 0x42000, 0x1584A }, { 0x58000, 0x1588A }, { 0x6E000, 0x1584A },
     { 0x84000, 0x13B9A }, { 0x98000, 0x13BDA }, { 0xAC000, 0x13B9A }, { 0xC0000, 0x13BFA }, { 0xD4000, 0x13C3A }, { 0xE8000, 0x13BFA },
@@ -64,7 +62,7 @@ static sceVu0FVECTOR lightcol[3] = {
 
 static sceVu0FVECTOR ambient = { 0.5f, 0.5f, 0.5f, 0.0f };
 
-sceMcTblGetDir dirTbl[24];
+static sceMcTblGetDir dirTbl[24];
 
 ccMcard* ccMc;
 
@@ -306,8 +304,7 @@ int ccMcard::MakeDir(int portNum, int slot)
 
 static constexpr int kMcNoEntry = -4; // sceMcOpen result for a missing file
 
-// Waits for the command just submitted. sceMcSync returns 1 when it completes, 0 while it runs,
-// and -1 when nothing is pending (a rejected submission), which is reported as failure.
+// sceMcSync returns 0 while busy, 1 on completion and -1 with no pending command.
 static bool McWaitResult(int& result)
 {
     for (;;) {
@@ -328,7 +325,6 @@ static bool McClose(int fd)
     return sceMcClose(fd) == 0 && McWaitResult(result) && result == 0;
 }
 
-// Reads up to `size` bytes; returns the count, ccMcard::kSlotMissing or ccMcard::kSlotError
 static int McReadFile(int portNum, const char* path, void* buf, int size)
 {
     int fd;
@@ -344,7 +340,7 @@ static int McReadFile(int portNum, const char* path, void* buf, int size)
     return read && closed ? bytes : ccMcard::kSlotError;
 }
 
-// Writes the whole buffer (creating or truncating the file); any short count is a failure.
+// Reject short writes.
 static bool McWriteFile(int portNum, const char* path, const void* buf, int size)
 {
     int fd;
@@ -402,7 +398,7 @@ int ccMcard::SlotDelete(int portNum, int fileNum, int file)
     return result == 0 || result == kMcNoEntry ? 0 : -1;
 }
 
-// The slot table: one file named after the save directory. Returns 6 on failure (retail code).
+// The slot table shares the save directory name. Retail returns 6 on failure.
 int ccMcard::SaveSys(int portNum, int slot, void* buf, int size)
 {
     char path[64];

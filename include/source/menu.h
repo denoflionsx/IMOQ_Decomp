@@ -96,10 +96,10 @@ enum MenuId : int {
     kMenuItemBoxT2,
     kMenuTransField,
     kMenuAreaInfo,
-    kMenuGusoRace,
-    kMenuGusoRecord,
-    kMenuRegistNpc,
-    kMenuRegist,
+    kMenuPgRace,
+    kMenuPgRaceRank,
+    kMenuItemComplete,
+    kMenuItemList,
     kMenuIdle,
     kMenuCount,
 };
@@ -191,25 +191,33 @@ public:
     /* 0x112 */ ccEquipment chatEquip[2];
     /* 0x12A */ signed short mailCnt;
     // Adult grunties counted when the menu opens in town
-    /* 0x12C */ signed short pgAdultCnt;
+    /* 0x12C */ signed short pgRaceAdult;
     /* 0x12E */ signed short protect[12];
     /* 0x146 */ signed short protectCnt[12];
     /* 0x160 */ ccChar* protectChar[12];
     /* 0x190 */ int temp[8];
     imoq::Vector<int> drainItem; // reward slots: the target, then one per extra drained enemy
-    /* 0x1F4 */ int drainItemCnt;
+    /* 0x1BC */ int drainItemCnt;
     imoq::Vector<ccChar*> subTarget;
     imoq::Vector<ccChar*> hudTargets;
     imoq::Vector<ccChar*> menuTargets;
     imoq::Vector<ccItemList> importantItems;
     ccChar* dummyTarget;
     // Set while an idol is used from the menu; party chat commands wait for it
-    int idolUse;
+    int boxOpen;
     int itemNum;
     int trapNum;
 
     ccMenuCtrl();
     ~ccMenuCtrl();
+
+    void OpenMenuReq(int n, int m)
+    {
+        openReqNum = n;
+        mode = m;
+        firstTime = 1;
+    }
+
     void InitMenuList();
     void Disp();
     void SetPanelBure(int id, short bure);
@@ -363,13 +371,13 @@ public:
     void TransFieldMenu();
     void AreaInfoMenu();
     // Grunty race entry and records, the item registry and its NPC
-    void GusoRaceMenu();
-    void GusoRaceMenuDisp();
-    void GusoRecordMenu();
-    void GusoRecordMenuDisp();
-    void RegistNpcMenu();
-    void RegistMenu();
-    void RegistMenuDisp();
+    void PgRaceMenu();
+    void PgRaceMenuDisp();
+    void PgRaceRankMenu();
+    void PgRaceRankMenuDisp();
+    void ItemCompleteMenu();
+    void ItemListMenu();
+    void ItemListMenuDisp();
 
     void BackMenu();
 
@@ -396,7 +404,7 @@ public:
     {
         return menuFade;
     }
-}; /* size 0x238 */
+}; /* size 0x200 */
 
 extern ccMenuCtrl* ccMenu;
 

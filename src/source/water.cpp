@@ -1,5 +1,6 @@
 #include "libvu0.h"
 #include "math.h"
+#include "system/fade.h"
 #include "system/libcc3d.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
@@ -45,9 +46,6 @@ struct WaterUVClipScratch {
 
 } // namespace
 
-// The texture window width. Its integer initializer keeps it a loaded object, not a folded literal.
-const float waterWidth = 512;
-
 void waterUVModifi(ccObj* obj)
 {
     WaterUVScratch* s;
@@ -81,13 +79,13 @@ void waterUVModifi(ccObj* obj)
 
             s->u = s->svec[0] / 16;
             s->v = s->svec[1] / 16;
-            s->u -= 2048.0f - waterWidth / 2.0f;
+            s->u -= 2048.0f - LAYER_W / 2.0f;
             s->v -= 1824.0f;
             if (s->u < 0.0f) {
                 s->u = 0.0f;
             }
-            else if (s->u > waterWidth) {
-                s->u = waterWidth;
+            else if (s->u > LAYER_W) {
+                s->u = LAYER_W;
             }
             if (s->v < 0.0f) {
                 s->v = 0.0f;
@@ -96,7 +94,7 @@ void waterUVModifi(ccObj* obj)
                 s->v = 448.0f;
             }
 
-            s->u /= waterWidth;
+            s->u /= LAYER_W;
             s->v /= 448.0f;
 
             s->stData[s->i].s = 256.0f * s->u;
@@ -154,13 +152,13 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
 
         s->u = s->svec[0] / 16;
         s->v = s->svec[1] / 16;
-        s->u -= 2048.0f - waterWidth / 2.0f;
+        s->u -= 2048.0f - LAYER_W / 2.0f;
         s->v -= 1824.0f;
         if (s->u < 0.0f) {
             s->u = 0.0f;
         }
-        else if (s->u > waterWidth) {
-            s->u = waterWidth;
+        else if (s->u > LAYER_W) {
+            s->u = LAYER_W;
         }
         if (s->v < 0.0f) {
             s->v = 0.0f;
@@ -169,7 +167,7 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
             s->v = 448.0f;
         }
 
-        s->u /= waterWidth;
+        s->u /= LAYER_W;
         s->v /= 448.0f;
 
         s->stData[s->i].s = 256.0f * s->u;

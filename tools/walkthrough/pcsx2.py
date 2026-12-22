@@ -23,7 +23,7 @@ def symbols():
     if not ELF.is_file() or not ISO.is_file() or ISO.stat().st_mtime < ELF.stat().st_mtime:
         raise RuntimeError('Build the test ISO with python configure.py --walkthrough and ninja iso')
     table = subprocess.check_output([NM, ELF], text=True)
-    found = {name: int(value, 16) for value, name in re.findall(r'^(\w+) \w (ccTestHook|saveData|saveDataEx)$', table, re.M)}
+    found = {name: int(value, 16) for value, name in re.findall(r'^(\w+) \w (ccTestHook|saveData|saveData4)$', table, re.M)}
     if len(found) != 3:
         raise RuntimeError('Missing walkthrough hooks. Rebuild with python configure.py --walkthrough and ninja iso')
     return found

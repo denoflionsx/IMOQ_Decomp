@@ -17,54 +17,54 @@ class ccTscb;
 
 class ccSpcChar : public ccChar {
 public:
-    /* 0xE0 bit 0 */ unsigned char pauseSW : 1;
-    /* 0xE0 bit 1 */ unsigned char dispSW : 1;
-    /* 0xE0 bit 2 */ unsigned char restraintSW : 1;
-    /* 0xE0 bit 3 */ unsigned char moveFlag : 1;
-    /* 0xE0 bit 4 */ unsigned char stopFlag : 1;
-    /* 0xE0 bit 5 */ unsigned char runFlag : 1;
-    /* 0xE0 bit 6 */ unsigned char ghostFlag : 1;
-    /* 0xE0 bit 7 */ unsigned char noDeathFlag : 1;
-    /* 0xE0 bit 8 */ int weaponChangeSW : 2;
-    /* 0xE1 bit 2 */ unsigned char exitFlag : 1;
-    /* 0xE1 bit 3 */ unsigned char trajectorySW : 1;
-    /* 0xE1 bit 4 */ unsigned char recallFlag : 1;
-    /* 0xE1 bit 5 */ unsigned char lostHeadFlag : 1;
-    /* 0xE0 bit 14 */ int partyFlag : 3;
-    /* 0xE4 */ int armsEffectSW;
-    /* 0xE8 */ int SpcListNum;
-    /* 0xEC */ signed short status;
-    /* 0xEE */ signed short actNum;
-    /* 0xF0 */ signed short actNumOld;
-    /* 0xF2 */ signed short atkAnmCnt;
-    /* 0xF4 */ signed short anmFlag;
-    /* 0xF6 */ signed short deathCnt;
-    /* 0xF8 */ signed short actCnt;
-    /* 0xFA */ signed short reactCnt;
-    /* 0xFC */ signed short stopCnt;
-    /* 0xFE */ signed short attack;
-    /* 0x100 */ signed short transferLag;
-    /* 0x104 */ float speed;
-    /* 0x108 */ float speedRate;
-    /* 0x10C */ float nowSpeed;
-    /* 0x110 */ float cloak;
-    /* 0x114 */ int cnt;
-    /* 0x118 */ int id;
-    /* 0x11C */ int cycle;
-    /* 0x120 */ int consecutiveCnt;
-    /* 0x124 */ int walkRunCnt;
-    /* 0x128 */ ccAI* ai;
-    /* 0x12C */ ccObj* objHandL;
-    /* 0x130 */ ccObj* objHandR;
-    /* 0x134 */ ccStream* ccsWeapon;
-    /* 0x138 */ ccModel* modelWeaponL;
-    /* 0x13C */ ccModel* modelWeaponR;
-    /* 0x140 */ ccDummyPosRotChunk* weaponPos[4];
-    /* 0x150 */ ccLattice* weaponEffL;
-    /* 0x154 */ ccLattice* weaponEffR;
-    /* 0x160 */ sceVu0FVECTOR weaponEffPos[4];
-    /* 0x1A0 */ ccCharHit bodyHit;
-    /* 0x1F0 */ ccTscb* tptr;
+    /* 0xD8 bit 0 */ unsigned char pauseSW : 1;
+    /* 0xD8 bit 1 */ unsigned char dispSW : 1;
+    /* 0xD8 bit 2 */ unsigned char restraintSW : 1;
+    /* 0xD8 bit 3 */ unsigned char moveFlag : 1;
+    /* 0xD8 bit 4 */ unsigned char stopFlag : 1;
+    /* 0xD8 bit 5 */ unsigned char runFlag : 1;
+    /* 0xD8 bit 6 */ unsigned char ghostFlag : 1;
+    /* 0xD8 bit 7 */ unsigned char noDeathFlag : 1;
+    /* 0xD8 bit 8 */ int weaponChangeSW : 2;
+    /* 0xD9 bit 2 */ unsigned char exitFlag : 1;
+    /* 0xD9 bit 3 */ unsigned char trajectorySW : 1;
+    /* 0xD9 bit 4 */ unsigned char recallFlag : 1;
+    /* 0xD9 bit 5 */ unsigned char lostHeadFlag : 1;
+    /* 0xD8 bit 14 */ int partyFlag : 3;
+    /* 0xDC */ int armsEffectSW;
+    /* 0xE0 */ int SpcListNum;
+    /* 0xE4 */ signed short status;
+    /* 0xE6 */ signed short actNum;
+    /* 0xE8 */ signed short actNumOld;
+    /* 0xEA */ signed short atkAnmCnt;
+    /* 0xEC */ signed short anmFlag;
+    /* 0xEE */ signed short deathCnt;
+    /* 0xF0 */ signed short actCnt;
+    /* 0xF2 */ signed short reactCnt;
+    /* 0xF4 */ signed short stopCnt;
+    /* 0xF6 */ signed short attack;
+    /* 0x0F8 */ signed short transferLag;
+    /* 0x0FC */ float speed;
+    /* 0x100 */ float speedRate;
+    /* 0x104 */ float nowSpeed;
+    /* 0x108 */ float cloak;
+    /* 0x10C */ int cnt;
+    /* 0x110 */ int id;
+    /* 0x114 */ int cycle;
+    /* 0x118 */ int consecutiveCnt;
+    /* 0x11C */ int walkRunCnt;
+    /* 0x120 */ ccAI* ai;
+    /* 0x124 */ ccObj* objHandL;
+    /* 0x128 */ ccObj* objHandR;
+    /* 0x12C */ ccStream* ccsWeapon;
+    /* 0x130 */ ccModel* modelWeaponL;
+    /* 0x134 */ ccModel* modelWeaponR;
+    /* 0x138 */ ccDummyPosRotChunk* weaponPos[4];
+    /* 0x148 */ ccLattice* weaponEffL;
+    /* 0x14C */ ccLattice* weaponEffR;
+    /* 0x150 */ sceVu0FVECTOR weaponEffPos[4];
+    /* 0x190 */ ccCharHit bodyHit;
+    /* 0x1E0 */ ccTscb* tptr;
 
     ccSpcChar();
     virtual ~ccSpcChar();
@@ -100,8 +100,7 @@ public:
     void Influence();
     void CheckNote(ccAnmNote* note);
     int UseSkill(int sid, ccChar* tp);
-    /* 0x1F4: vtable pointer */
-}; /* size 0x200 */
+}; /* size 0x1F0 */
 static_assert(sizeof(ccSpcChar) == 0x1f0);
 
 class ccSPCRegistry {
@@ -127,7 +126,7 @@ class ccSPC {
 public:
     // Loaded characters; slots never move and new blocks are added when all are taken
     imoq::BlockPool<ccSPCRegistry> registry{ imoq::kSpcRegistryMax };
-    /* 0xDC */ int registryNum;
+    /* 0x10 */ int registryNum;
 
     // Initialise runs at game start, after the heap is up
     ccSPC() = default;
@@ -136,9 +135,9 @@ public:
     void Initialise();
     int CheckSpc(int spcID);
     int EntrySpc(int spcID);
-    int LoadSpc(int spcID);
+    int AddSpc(int spcID);
     void DelSpc(int listNum);
-    ccStream* LoadBodyCcs(int spcID);
+    ccStream* AddBodyCcs(int spcID);
     void DelBodyCcs(int spcID);
     void DelWeaponCcs(int listNum, int weaponID);
     void ChangeEquip(int category, int listNum, int newEquipID);
@@ -152,8 +151,8 @@ public:
     void SetParty();
     void Reboot();
     void DeleteNoPartyMember();
-    void Wakeup(int playerOnly);
-    void Sleep(int playerOnly);
+    void Wakeup(int p);
+    void Sleep(int p);
     ccSpcChar* GetCharPtr(int n)
     {
         return registry[n].charPtr;
@@ -163,7 +162,7 @@ public:
     {
         return registry[n].id;
     }
-}; /* size 0xe0 */
+}; /* size 0x14 */
 
 extern ccSPC ccSpcManager;
 

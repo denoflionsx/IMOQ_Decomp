@@ -46,7 +46,7 @@ public:
     ccLayer();
     ccLayer(short pri, ccView* v);
     ~ccLayer();
-    void Init(short pri, ccView* v);
+    void Init(short pri, ccView* view);
     void Refresh();
     void OffFlipExcept();
     void OnFlipExcept();

@@ -43,7 +43,7 @@ int getPartyMenberID(int n);
 ccChar* getPartyMenberChar(int n);
 int getPartyMenberNum();
 unsigned char checkPartyAnnihilation();
-int getPartyAliveNum();
+int getPartyAliveMemberNum();
 int checkPartyMenberNum(int n);
 void resignParty(int spcID);
 

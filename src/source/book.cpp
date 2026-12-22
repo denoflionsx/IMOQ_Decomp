@@ -77,7 +77,7 @@ const char* bookEnemySP = "SP    ";
 const char* bookEnemySKILL = "Skill";
 const char* bookEnemyItem = "Items";
 const char* bookNothing = "None";
-const char* bookEnemyUnknown = "Unknown";
+const char* bookUnknown = "Unknown";
 const char* bookEnemyWeak0 = "Data Drain: Unexecutable";
 const char* bookEnemyWeak1 = "Data Drain: Attacks are effective.";
 const char* bookEnemyWeak2 = "Data Drain: Magics are effective.";
@@ -177,7 +177,6 @@ ccMsgData BookItemMsg8 = { 0x100, 0, { 0, "Ryu Book VIII will create an item.", 
 ccMsgData BookItemMsg80 = { 0x100, 0, { 0, "You have raised all types of", "Grunties." } };
 ccMsgData BookItemMsg81 = { 0x100, 0, { 0, "Over ", " Grunty Food obtained." } };
 ccMsgData BookItemMsg81_comp = { 0x100, 0, { 0, "You have obtained all Grunty Food", "varieties." } };
-// Unused
 BOOKITEMDATA bookItemList[188] = {
     { 1, 1 },  { 4, 1 },  { 2, 1 },  { 1, 2 },  { 4, 2 },  { 2, 2 },  { 1, 3 },  { 4, 3 },  { 2, 3 },  { 1, 4 },  { 4, 4 },  { 2, 4 },  { 1, 5 },  { 4, 5 },  { 2, 5 },
     { 1, 6 },  { 4, 6 },  { 2, 6 },  { 1, 7 },  { 4, 7 },  { 2, 7 },  { 1, 8 },  { 4, 8 },  { 2, 8 },  { 1, 9 },  { 4, 9 },  { 2, 9 },  { 1, 10 }, { 4, 10 }, { 2, 10 },
@@ -274,8 +273,8 @@ static void SetCharInfo(CHARINFO* charinfo)
             }
         }
 
-        charinfo->partyTime = saveData->GetPartyTime(i) / 60;
-        charinfo->present = saveData->GetSpcPresent(i);
+        charinfo->partyTime = saveData->CheckPartyTime(i) / 60;
+        charinfo->present = saveData->CheckSpcPresent(i);
         charinfo->friendship = spc->friendship;
         charinfo++;
     }
@@ -358,32 +357,32 @@ static void SetCharInfo(CHARINFO* charinfo)
 
     for (i = 0; i < 6; i++) {
         int iln;
-        int id;
+        int npcid;
 
-        id = 0;
+        npcid = 0;
         if (i == 0) {
-            id = 181;
+            npcid = 181;
         }
         else if (i == 1) {
-            id = 180;
+            npcid = 180;
         }
         else if (i == 2) {
-            id = 182;
+            npcid = 182;
         }
         else if (i == 3) {
-            id = 183;
+            npcid = 183;
         }
         else if (i == 4) {
-            id = 121;
+            npcid = 121;
         }
         else if (i == 5) {
-            id = 120;
+            npcid = 120;
         }
 
-        npc = ccGetNpcParam(id);
+        npc = ccGetNpcParam(npcid);
         imoq::CopyText(charinfo->name, npc->base.name);
-        charinfo->tradeNum = saveData->CheckTradeCount(8, id);
-        charinfo->isOnline = IsNpcOnline(id);
+        charinfo->tradeNum = saveData->CheckTradeCount(8, npcid);
+        charinfo->isOnline = IsNpcOnline(npcid);
         charinfo->isFriend = charinfo->tradeNum;
         if (charinfo->isFriend == 0) {
             charinfo->isFriend = 1;
@@ -398,7 +397,7 @@ static void SetCharInfo(CHARINFO* charinfo)
             charinfo->tradeNum = 9999;
         }
 
-        list = saveData->GetNpcTradeList(id);
+        list = saveData->GetNpcTradeList(npcid);
         iln = 0;
         for (j = 0; j < std::ssize(charinfo->item); j++) {
             ClearItem(&charinfo->item[j]);
@@ -526,7 +525,7 @@ static void RewardFlash(BOOK* b)
     fd = ccMenu->menuFade;
     ccSeOn(0x5E);
     for (j = 0; j < 2; j++) {
-        fd->EntryFlash(5, 0x80FFFFFF, 0.0f, 0.0f, SCREEN_W, 448.0f);
+        fd->EntryFlash(5, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, 448.0f);
         for (i = 0; i < 5; i++) {
             b->Draw();
             ccBreathThread(1);
@@ -652,7 +651,7 @@ BOOK::BOOK(int t)
     type = t;
 
     exit = 0;
-    rewardMsgFlag = 0;
+    puchigusoFlg = 0;
 
     msgDispFlag = 0;
     sel = 0;
@@ -1178,15 +1177,15 @@ extern "C" const char bookFmtStrIntStr[] = "%s%d%s";
 
 void BOOK::GetBook05Item(BOOKITEM* itemtbl, int value, int type, int sel, int num)
 {
-    char str[128];
-    char tmp[128];
+    char s0[128];
+    char s1[128];
 
-    memset(str, 0, 128);
-    memset(tmp, 0, 128);
+    memset(s0, 0, 128);
+    memset(s1, 0, 128);
     if (saveData->hyProccess[type][sel] < num) {
         RewardFlash(this);
-        imoq::FormatText(str, bookFmtStrIntStr, BookItemMsg50.str[1], itemtbl->cnt, BookItemMsg50.str[2]);
-        ccMsg->OpenInfo(str, "", 0, 0, -1, -1);
+        imoq::FormatText(s0, bookFmtStrIntStr, BookItemMsg50.str[1], itemtbl->cnt, BookItemMsg50.str[2]);
+        ccMsg->OpenInfo(s0, "", 0, 0, -1, -1);
         WaitMsg(this);
         OpenMsg(BookItemMsg5.str[1], BookItemMsg5.str[2], 0);
         WaitMsg(this);
@@ -1320,7 +1319,7 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
 
         switch (sel) {
         case 0:
-            rewardMsgFlag = 1;
+            puchigusoFlg = 1;
             ccMsg->Close();
             OpenMsg(BookItemMsg80.str[1], BookItemMsg80.str[2], BookItemMsg80.str[3]);
             WaitMsg(this);
@@ -1369,7 +1368,7 @@ void BOOK::GetBook08Item(BOOKITEM* itemtbl, int value, int type, int sel, int nu
             saveData->hyProccess[type][sel] = num;
         }
 
-        rewardMsgFlag = 0;
+        puchigusoFlg = 0;
     }
 }
 
@@ -3059,7 +3058,7 @@ void BOOK::Disp04()
         msg[10]->SetDrawPos(x, y + 160);
         msg[10]->SetColor(7);
         if (enemyTbl[now].param.base.id == 203 || enemyTbl[now].param.base.id == 204 || enemyTbl[now].param.base.id == 205 || enemyTbl[now].param.base.id == 206) {
-            msg[10]->Disp(bookEnemyUnknown);
+            msg[10]->Disp(bookUnknown);
         }
         else if (enemyTbl[now].skill.mag0) {
             msg[10]->Disp(skillTbl[enemyTbl[now].skill.mag0].name);
@@ -3871,7 +3870,7 @@ void BOOK::Disp08()
         BookHelp82.str[1] = bookBackMsg;
         BookHelp82.str[2] = 0;
         BookHelp82.str[3] = 0;
-        if (rewardMsgFlag != 1) {
+        if (puchigusoFlg != 1) {
             if (!countOver) {
                 ccMsg->DispMsg(&BookHelp82, 0);
                 button->SetPos(71.0f, 372.0f);
@@ -4098,7 +4097,7 @@ void ccThBook(void* data)
         ccBreathThread(1);
     }
 
-    fd->EntryFlash(12, 0x80608080, 0.0f, 0.0f, SCREEN_W, 448.0f);
+    fd->EntryFlash(12, 0x80608080, 0.0f, 0.0f, LAYER_W, 448.0f);
 
     ccDeleteThread(tsmStrm);
 

@@ -27,8 +27,7 @@
 #include "source/menumsg.h"
 #include "imoq/text.h"
 
-// Each page holds up to three NUL-separated lines. Outbreak blanks the "p" pages and translates
-// 02-04; some of those pages carry extra empty lines, which retail literal sizes require.
+// Up to three NUL-separated lines per page.
 const char* epitaphStr00[2] = {
     "#RShunning the field broken by Wave,#W\0"
     "#RThe shadowed girl whispers, #W\0"
@@ -332,7 +331,7 @@ inline void SetBgStatus(ccMenuCtrl* m, short st)
 
 inline void SetWordsOffFlag(ccSound* snd, unsigned char flag)
 {
-    snd->wordsOffFlag = flag;
+    snd->rejectWavFlag = flag;
 }
 
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)

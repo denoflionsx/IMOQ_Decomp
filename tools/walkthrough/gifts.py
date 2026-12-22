@@ -49,9 +49,9 @@ def _tables():
         for i, m in enumerate(rows):
             items[category, i] = (m.group(1), int(m.group(3)), int(m.group(2)))
     trade_src = (ROOT / 'src/source/tradelst.cpp').read_text(encoding='latin-1')
-    rates = [[int(x) for x in r.split(',')] for r in re.findall(r'\{ ([-\d, ]+) \}', _block(trade_src, 'spcTradeRateTbl2['))]
+    rates = [[int(x) for x in r.split(',')] for r in re.findall(r'\{ ([-\d, ]+) \}', _block(trade_src, 'spcPresentRateTbl['))]
     # Quarantine is the last volume. Keep empty rows so member IDs stay aligned.
-    table = _block(trade_src, 'spcTradeLimitList[')
+    table = _block(trade_src, 'spcPresentExceptList[')
     rows = re.findall(r'^\s*\{((?:\s*\{[^{}]+\},?)*\s*)\},\s*$', table, re.M)
     wanted = [{(int(category), int(item)) for item, category in re.findall(r'\{\s*(\d+),\s*(\d+),\s*1\s*\}', row)}
               for row in rows[-len(rates):]]
@@ -89,8 +89,7 @@ def trade_rate(table, category, item_id):
 
 
 class Member:
-    """A party member's state the gift value reads: job, equipment, bag (a snapshot, updated as
-    gifts land)."""
+    """Snapshot of a recipient's inventory and stats for gift planning."""
 
     def __init__(self, member_id, job, equipment, bag, friendship):
         self.id, self.job, self.friendship = member_id, job, friendship
@@ -101,7 +100,7 @@ class Member:
         return {6: self.head, 7: self.body, 8: self.arm, 9: self.leg}.get(category, self.weapon)
 
     def gift_value(self, item):
-        """PresentMenu case 6: the friendship one of `item` adds."""
+        """Estimate friendship gain using PresentMenu case 6."""
         category, item_id = item
         table = RATES[self.id - 1]
         value = price(item) * trade_rate(table, category, item_id) // 10
@@ -127,9 +126,7 @@ class Member:
 
 
 def plan(kite_bag, members, stock):
-    """Greedy: each gift is the one worth most to that member (the cheapest of that worth), from
-    Kite's bag first, else bought from `stock`, until every member reaches FRIENDSHIP_MAX. Returns
-    (purchases {item: count}, gifts [(member id, item)])."""
+    """Maximize friendship per gift, breaking ties by cost. Items in Kite's bag cost nothing."""
     bag = {item: n for item, n in kite_bag.items() if item[0] != KEY_ITEMS}
     purchases, gifts = {}, []
     for member in members:
@@ -142,14 +139,14 @@ def plan(kite_bag, members, stock):
                 bag[item] -= 1
             else:
                 purchases[item] = purchases.get(item, 0) + 1
-            member.bag[item] = member.bag.get(item, 0) + 1  # the gift lands in the member's bag
+            member.bag[item] = member.bag.get(item, 0) + 1
             friendship += tier
             gifts.append((member.id, item))
     return purchases, gifts
 
 
 def present_position(kite_bag_order, item):
-    """PresentMenu's page and row for `item`: SetItemList keeps the bag's own order per page."""
+    """SetItemList preserves bag order within each PresentMenu page."""
     for page, categories in enumerate(PRESENT_PAGES):
         if item[0] in categories:
             rows = [it for it in kite_bag_order if it[0] in categories]
@@ -157,9 +154,6 @@ def present_position(kite_bag_order, item):
     raise ValueError(item)
 
 
-# driving the game
-# The menus: kMenuSpc (a party member's: Talk, Trade, Present), kMenuVender (a shop's: Talk, Buy,
-# Sell), kMenuPresent and kMenuBuy (menu.h order)
 MENU_SPC, MENU_VENDER, MENU_PRESENT, MENU_BUY = 21, 24, 50, 52
 SPC_PRESENT_ROW = 2  # defSpcMenu: Talk, Trade, Present
 VENDER_BUY_ROW = 1  # defVenderMenu: Talk, Buy, Sell
@@ -180,11 +174,11 @@ def _short(s, addr):
 def member_data(s, member, offset, extra_offset, size):
     if member < 18:
         return s.r32(s.save_data) + offset + size * member
-    return s.r32(s.save_data_ex) + extra_offset + size * (member - 18)
+    return s.r32(s.save_data4) + extra_offset + size * (member - 18)
 
 
 def read_bag(s, who=0):
-    """A bag in the running game, in its slot order: [((category, id), count)]."""
+    """Return ((category, id), count) pairs in slot order."""
     base = member_data(s, who, SAVE_ITEMS, 0, BAG_SLOTS * 4)
     out = []
     for k in range(BAG_SLOTS):

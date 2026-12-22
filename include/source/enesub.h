@@ -53,27 +53,27 @@ static_assert(sizeof(ccPrimPacket) == 0x14);
 
 class ccPrimRadiate {
 public:
-    /* 0x00 bit 0 */ unsigned char radFlag : 1;
-    /* 0x00 bit 1 */ unsigned char lgtFlag : 1;
-    /* 0x02 */ signed short type;
-    /* 0x04 */ signed short pnum;
-    /* 0x08 */ float center;
-    /* 0x0C */ float scale;
-    /* 0x10 */ float lscale;
-    /* 0x14 */ float angle;
-    /* 0x18 */ float bank;
-    /* 0x1C */ float alpha;
-    /* 0x20 */ float length;
-    /* 0x24 */ float width;
-    /* 0x28 */ float fzoom;
-    /* 0x2C */ float dpLength;
-    /* 0x30 */ float dpBank;
-    /* 0x34 */ ccChar* user;
-    /* 0x38 */ ccPrimRadInfo* info;
-    /* 0x3C */ ccPrimPart* part;
-    /* 0x40 */ ccPrimPart* partC;
-    /* 0x44 */ ccPrimPacket packet;
-    /* 0x58 */ ccOmniLight* lgt;
+    /* 0x04 bit 0 */ unsigned char radFlag : 1;
+    /* 0x04 bit 1 */ unsigned char lgtFlag : 1;
+    /* 0x06 */ signed short type;
+    /* 0x08 */ signed short pnum;
+    /* 0x0C */ float center;
+    /* 0x10 */ float scale;
+    /* 0x14 */ float lscale;
+    /* 0x18 */ float angle;
+    /* 0x1C */ float bank;
+    /* 0x20 */ float alpha;
+    /* 0x24 */ float length;
+    /* 0x28 */ float width;
+    /* 0x2C */ float fzoom;
+    /* 0x30 */ float dpLength;
+    /* 0x34 */ float dpBank;
+    /* 0x38 */ ccChar* user;
+    /* 0x3C */ ccPrimRadInfo* info;
+    /* 0x40 */ ccPrimPart* part;
+    /* 0x44 */ ccPrimPart* partC;
+    /* 0x48 */ ccPrimPacket packet;
+    /* 0x5C */ ccOmniLight* lgt;
     /* 0x60 */ sceVu0FVECTOR pos;
     /* 0x70 */ sceVu0FVECTOR rot;
     /* 0x80 */ signed short attr;
@@ -82,11 +82,11 @@ public:
     /* 0x86 */ signed short actCnt;
     /* 0x88 */ float param[4];
 
-    ccPrimRadiate(ccPrimRadInfo* info, ccChar* user);
+    ccPrimRadiate(ccPrimRadInfo* inf, ccChar* chr);
     virtual ~ccPrimRadiate();
     void init();
     void setColorRadiate(unsigned int col0, unsigned int col1);
-    void setLight(float* pos);
+    void setLight(float* lp);
     void delLight();
     void create();
     void createPlate(float (*mat0)[4]);
@@ -102,7 +102,6 @@ public:
     virtual void ctrl()
     {
     }
-    /* 0x98: vtable pointer */
 }; /* size 0xa0 */
 static_assert(sizeof(ccPrimRadiate) == 0xa0);
 
@@ -188,7 +187,7 @@ public:
     /* 0x10 */ ccPrimVert vert[4];
 
     void setColorPart(unsigned int c0, unsigned int c1);
-    void setAlphaPart(float a);
+    void setAlphaPart(float rate);
 }; /* size 0xd0 */
 
 class ccEnemyCell {
@@ -228,11 +227,11 @@ public:
     ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op);
     ~ccEnemyWeapon();
     void init(int stype);
-    void initCell(ccEnemyCell* c);
-    void initCellColorHSV(ccEnemyCell* c);
+    void initCell(ccEnemyCell* lc);
+    void initCellColorHSV(ccEnemyCell* lc);
     ccEnemyCell* getNewCell();
     ccEnemyCell* insertCell(ccEnemyCell* lpre, ccEnemyCell* lnext, float t);
-    void makePacketCell(ccPrimVert* lv, int kick);
+    void makePacketCell(ccPrimVert* lv0, int k);
     void getMatrix(float (*mat)[4]);
     void interpolateCell();
     void setEdgeRate();
@@ -240,7 +239,7 @@ public:
     void ctrlCell();
     void dispCell();
     void ctrlRadiate();
-    bool checkWeapon(int ev, int idx);
+    bool checkWeapon(int lact, int latk);
 }; /* size 0x74 */
 
 class ccEnemyDust {
@@ -297,16 +296,16 @@ public:
 
         return false;
     }
-}; /* size 0x48 */
+}; /* size 0x50 */
 
-unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha);
+unsigned int ccFractionalHsv(unsigned int c0, float per0, float per1);
 void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t);
 void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, float alpha);
 int ccCheckDustColor(ccChar* tp);
 void lwmat2lmat(float (*lmat)[4], int type);
 void ccSetMat2Rot(float (*mat)[4], float* rot);
 
-unsigned int hsv2rgb(unsigned int hsv);
+unsigned int hsv2rgb(unsigned int col);
 
 void ccEnemyEffDust(float* lpos, int num, float scale);
 

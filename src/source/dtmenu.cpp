@@ -85,13 +85,6 @@ static void ccThDtMenuDeleteInstant(void* p)
 
 static ccFileList flContMenu = { 5, "XCONTROL.CCS" };
 
-// scePadGetState's result; 0 is a disconnected pad
-static inline int PadConnected(ccPad* pad)
-{
-    int ret = pad->status == 0 ? 0 : 1;
-    return ret;
-}
-
 ccDtMenu::ccDtMenu()
 {
     int i;
@@ -563,7 +556,7 @@ void ccDtMenu::SystemMenu()
         ccSys->spadAdrs = (upointer)str;
         if (game->GetStatus() != 1) {
             if (fade == -1) {
-                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, LAYER_W, 448.0f);
             }
         }
         else {
@@ -1703,7 +1696,7 @@ void ccDtMenu::FadeMenu()
     switch (proccess) {
     case 0:
         if (fade == -1) {
-            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, SCREEN_W, 448.0f);
+            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, LAYER_W, 448.0f);
         }
 
         menuStatus = 0;
@@ -1825,7 +1818,6 @@ void ccDtMenu::SaveSelMenu()
     ccMsg->DispInfo(ccKanjiStrSeparate(str, 0), m1, m2, 0);
 }
 
-// Result bits 0x3000: wait for OK; 0x8000: yes/no prompt
 void ccDtMenu::SaveMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2024,8 +2016,8 @@ void ccDtMenu::SaveMenu()
             saveSys->LoadInfoReq(ml->index);
         }
 
-        // Last result kept in ml->sx; each error sounds once
-        if (status == 0x1C) {
+        // Play the confirmation once per result.
+        if (status == SAVE_WRITE_DONE) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -2034,7 +2026,7 @@ void ccDtMenu::SaveMenu()
                 }
             }
         }
-        else if (status == 0x26) {
+        else if (status == SAVE_DIRECTORY_CREATED) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;
@@ -2043,7 +2035,7 @@ void ccDtMenu::SaveMenu()
                 }
             }
         }
-        else if (status == 0x22) {
+        else if (status == SAVE_CARD_FORMATTED) {
             if (result != ml->sx) {
                 ccSeOn(0x4A);
                 waitCount = 10;

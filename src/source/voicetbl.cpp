@@ -898,7 +898,7 @@ VOICE_DATA fidhellVoiceTblE[4] = {
 
 // English lines in bank file 0x14 that replace party lines 3-5, talk lines 2-3 and
 // present lines 5-9 while spc 1's flag is set.
-VOICE_DATA miaVoiceTblE[10] = {
+VOICE_DATA brokenMiaVoiceTblE[10] = {
     { 0x00000000, 0x00024400 }, { 0x00024800, 0x00049000 }, { 0x0006D800, 0x000AE400 }, { 0x0011C000, 0x00067C00 }, { 0x00184000, 0x0009B800 },
     { 0x0021F800, 0x0007C400 }, { 0x0029C000, 0x00062800 }, { 0x002FE800, 0x0006B000 }, { 0x00369800, 0x0005EC00 }, { 0x003C8800, 0x000ABF46 },
 };

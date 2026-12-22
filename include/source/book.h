@@ -66,23 +66,23 @@ public:
     /* 0x0248 */ int sel;
     /* 0x024C */ CHARINFO charData[77];
     imoq::Vector<ENEMYINFO> enemyData; // one entry per enemy table row
-    /* 0x5100 */ int scrollTop;
-    /* 0x5104 */ int isSubWinOpen;
-    /* 0x5108 */ int now;
-    /* 0x510C */ int wait;
-    /* 0x5110 */ int msgDispFlag;
-    /* 0x5114 */ int countOver;
-    /* 0x5118 */ int checkValue[5];
-    /* 0x512C */ int helpDisp;
-    /* 0x5130 */ SCROLL_INFO scrollInfo;
-    /* 0x5144 */ int keyWait;
-    /* 0x5148 */ int curX;
-    /* 0x514C */ int curY;
-    /* 0x5150 */ int selMax;
-    /* 0x5154 */ int cancelFlag;
+    /* 0x2670 */ int scrollTop;
+    /* 0x2674 */ int isSubWinOpen;
+    /* 0x2678 */ int now;
+    /* 0x267C */ int wait;
+    /* 0x2680 */ int msgDispFlag;
+    /* 0x2684 */ int countOver;
+    /* 0x2688 */ int checkValue[5];
+    /* 0x269C */ int helpDisp;
+    /* 0x26A0 */ SCROLL_INFO scrollInfo;
+    /* 0x26B4 */ int keyWait;
+    /* 0x26B8 */ int curX;
+    /* 0x26BC */ int curY;
+    /* 0x26C0 */ int selMax;
+    /* 0x26C4 */ int cancelFlag;
     // Set while book 8 shows its first reward message
-    /* 0x5158 */ int rewardMsgFlag;
-    /* 0x515C */ int exit;
+    /* 0x26C8 */ int puchigusoFlg;
+    /* 0x26CC */ int exit;
 
     BOOK(int t);
     ~BOOK()
@@ -138,7 +138,7 @@ public:
     void Disp06();
     void Disp07();
     void Disp08();
-}; /* size 0x5160 */
+}; /* size 0x26D0 */
 
 extern BOOK* book;
 

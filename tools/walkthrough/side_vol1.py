@@ -5,7 +5,7 @@ from story_vol1 import DUN_LOIREAG, MAC_ANU, StoryError
 from story_vol2 import dungeon_points
 from story_vol3 import back_in_town, to_town
 
-# Party members met in the sub events (character IDs)
+# Party member IDs.
 SANJURO, NATSUME, GARDENIA = 4, 11, 13
 
 # Chaos Gate word IDs (src/source/world_man.cpp eventAreaInfo)
@@ -16,7 +16,7 @@ TRI_PANSY = (120, 136, 159)  # 33, Θ, built as a dungeon: its events are in dun
 TREASURE_GEM = (121, 137, 160)  # 34, Θ
 MELODY = (122, 296, 146)  # 35
 
-# The Gob Kings' tag (GOB1-1 to GOB1-5): BBS thread 9, post (group - FIRST_GOBLIN), one Δ field each
+# GOB1-1 through GOB1-5 each unlock a Delta field via BBS thread 9.
 GOBLIN_THREAD = 9
 FIRST_GOBLIN = 50
 GOBLIN_FIELDS = {
@@ -32,16 +32,14 @@ GOBLIN_TIMEOUT = 600  # the goblin runs from Kite across the whole field
 
 
 def require(s, *groups):
-    """A chained sub event's header needs the earlier ones complete: fail at once instead of
-    waiting for steps that cannot run."""
+    """Report missing prerequisites before waiting for a locked event."""
     missing = [g for g in groups if not s.done(g)]
     if missing:
         raise StoryError(f'needs sub events {missing} complete first')
 
 
 def arrive(s, town):
-    """Log in, let any main-story arrival scene play, then go to town's server (an area's events
-    check the area as entered from its own server's Chaos Gate)."""
+    """Finish any login scene before switching to the event's server."""
     s.log_in()
     s.play_scene(lambda: False, 'arrival')
     to_town(s, town)
@@ -49,8 +47,7 @@ def arrive(s, town):
 
 
 def bbs_unlock(s, group, thread, post, step=1):
-    """Top page: the sub event's first step posts its BBS thread on arrival; reading the post gives
-    the area's words (step `step`). Back to the desktop afterwards."""
+    """Read the new post to unlock the area, then return to the desktop."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((thread, post))
@@ -63,9 +60,7 @@ def quest_chain(play, unlocks):
 
 
 def goblin(s, group):
-    """The Gob Kings' tag: BBS 9/(group - 50) gives a Δ field; from Mac Anu, alone (any party member
-    makes the event block the words), gate there; a golden goblin appears beside Kite and runs.
-    Catching and defeating it gives the reward."""
+    """Enter each Gob Kings field alone. Party members block the gate."""
     if group != FIRST_GOBLIN:
         require(s, group - 1)
     bbs_unlock(s, group, GOBLIN_THREAD, group - FIRST_GOBLIN, GOBLIN_UNLOCK_STEP)
@@ -77,8 +72,7 @@ def goblin(s, group):
 
 
 def s55(s):
-    """LV UP (after G12): BBS 10/1 gives Discovered Primitive Touchstone; arriving in its field from
-    Mac Anu completes the group."""
+    """LV UP ends on arrival at Discovered Primitive Touchstone."""
     bbs_unlock(s, 55, 10, 1)
     arrive(s, MAC_ANU)
     s.gate(TOUCHSTONE)
@@ -86,10 +80,7 @@ def s55(s):
 
 
 def s58(s):
-    """SANJURO (after G21): BBS 11/4 gives Hideous Destroyer's Far Thunder. Dungeon point 1 (B1
-    room 0): Sanjuro. Point 2 (B3 room 5, the Gott Statue room): the statue holds the Kotetsu Sword;
-    taking it sends Kite back to point 1, where "Give" (the first choice) gives Sanjuro the sword for
-    his address and item (12, 1), and the game returns to Mac Anu."""
+    """SANJURO trades his address and item (12, 1) for the Kotetsu Sword at Hideous Destroyer's Far Thunder."""
     bbs_unlock(s, 58, 11, 4)
     arrive(s, MAC_ANU)
     s.gate(FAR_THUNDER)
@@ -97,9 +88,7 @@ def s58(s):
     s.goto_point(1)
     s.play_scene(lambda: False, 'Sanjuro')
     s.goto_point(2)
-    # The statue's sword is what point 2's step 5 waits for ("no active objects" counts the untaken
-    # item): once Kite has it, "(Sanjuro was looking for this.)" and a room change to point 1 (B1),
-    # where his "Give" (step 6; OK picks "Give", choice 1) sends the game back to Mac Anu
+    # Collecting the statue's sword on B3 returns Kite to Sanjuro on B1. Give is the default choice.
     s.open_statue()
     s.play_scene(lambda: s.done(58), 'the Kotetsu Sword for Sanjuro', timeout=600)
     if not s.done(58):
@@ -110,11 +99,7 @@ def s58(s):
 
 
 def s59(s):
-    """GALDE01 (after G21): BBS 12/10 gives Soft Solitary Tri Pansy (Θ). The area is built as a
-    dungeon; its down stairs lead into dungeon 1, where the events are. Point 1: Heril forces the
-    love letter (key item 58) on Kite. Points 2-4 (the stair rooms of B1-B3): Gardenia runs on.
-    Point 5 (B4 room 2): a scene enemy; once it is beaten, Gardenia takes the letter, gives her
-    address, and the game returns to Dun Loireag."""
+    """GALDE01 starts downstairs in Soft Solitary Tri Pansy. Deliver Heril's letter (key item 58) to Gardenia."""
     bbs_unlock(s, 59, 12, 10)
     arrive(s, DUN_LOIREAG)
     s.gate(TRI_PANSY)
@@ -132,9 +117,7 @@ def s59(s):
 
 
 def s60(s):
-    """GALDE02 (after G24 and S59): the desktop delivers mail 83; reading it gives Beautiful
-    Someone's Treasure Gem (Θ). Party: Gardenia. Field scene, dungeon point 1 (B1 room 0), then
-    point 2 (B3 room 5) once no enemy is left: back to Dun Loireag."""
+    """GALDE02 requires Gardenia at Beautiful Someone's Treasure Gem."""
     require(s, 59)
     s.to_desktop()
     s.read_mail(83)
@@ -147,10 +130,7 @@ def s60(s):
 
 
 def s61(s):
-    """NATSUME (after G17): BBS 11/1 gives Raging Passionate Melody. Dungeon point 1 (B1 room 0):
-    Natsume (her lines when Kite comes near marker 0). Point 2 (B3 room 5): the Gott Statue holds the
-    Spiral Edge. With it, "Give" (the first choice; it can run at once in the statue room) gives
-    her the sword for her address, and the game returns to Mac Anu."""
+    """NATSUME gives her address for the Spiral Edge from the B3 statue at Raging Passionate Melody."""
     bbs_unlock(s, 61, 11, 1)
     arrive(s, MAC_ANU)
     s.gate(MELODY)
@@ -161,8 +141,7 @@ def s61(s):
     s.goto_point(2)
     s.play_scene(lambda: False, 'the statue room')
     s.open_statue()
-    # With the Spiral Edge, Natsume's "Give" (step 5) can run at once, in the statue room; OK picks
-    # "Give" (choice 1) and the game returns to Mac Anu. Otherwise it runs back at point 1.
+    # The Give prompt can appear in the statue room or back at point 1.
     s.play_scene(lambda: s.done(61), 'the Spiral Edge for Natsume', timeout=300)
     if not s.done(61):
         s.goto_point(1)
@@ -171,10 +150,7 @@ def s61(s):
 
 
 def s62(s):
-    """SERVER1 (after the Vol. 1 ending, G31, which delivers mail 84; runs from the Vol. 2 start
-    save): reading mail 84 gives Virus Core T and Hideous Someone's Giant (protected). From Mac Anu,
-    hack its gate; dungeon point 1 (B2 room 3): a magic portal (code 214); once nothing is left,
-    back to Mac Anu."""
+    """SERVER1 runs after conversion to Mutation. Mail 84 gives Virus Core T for Hideous Someone's Giant."""
     s.to_desktop()
     s.read_mail(84)
     s.until('mail 84 read', lambda: s.step_done(62, 1))

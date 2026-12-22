@@ -77,9 +77,9 @@ static_assert(sizeof(ccMcPart) == 0x70);
 
 class ccMagicCircle : public ccGimmick {
 public:
-    /* 0x1E0 */ unsigned char partFlag : 1;
-    /* 0x1E4 */ int partTop;
-    /* 0x1F0 */ ccMcPart mcpart[128];
+    /* 0x1CC */ unsigned char partFlag : 1;
+    /* 0x1D0 */ int partTop;
+    /* 0x1E0 */ ccMcPart mcpart[128];
 
     ccMagicCircle(ccEntry* ent);
 
@@ -110,7 +110,7 @@ public:
     void setPart(int ptype, float (*lmat)[4], int num);
     void createPart();
     virtual unsigned char main();
-}; /* size 0x39f0 */
+}; /* size 0x39e0 */
 static_assert(sizeof(ccMagicCircle) == 0x39e0);
 
 static void ccDestMagicCircle(ccEntryObj* obj);

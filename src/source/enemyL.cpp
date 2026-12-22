@@ -19,28 +19,28 @@
 
 class ccEnemyL : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
-    /* 0x344 */ ccEnemyDustCtrl* dc;
-    /* 0x348 */ ccEnemyBreath* br;
-    /* 0x34C */ int elgType;
-    /* 0x350 */ ccObj* bobj0;
-    /* 0x354 */ ccObj* bobj1;
-    /* 0x358 */ ccModelDmaST* stBuf0;
-    /* 0x35C */ unsigned short surfaceDeg;
-    /* 0x35E */ unsigned short attackType;
-    /* 0x360 */ unsigned short damageDeg;
-    /* 0x362 */ unsigned short damageNum;
-    /* 0x364 */ unsigned short damageCnt;
-    /* 0x366 */ unsigned short damageBlink;
-    /* 0x368 */ float springCnt;
-    /* 0x36C */ float springDec;
-    /* 0x370 */ float springZoom;
-    /* 0x380 */ sceVu0FVECTOR scale;
-    /* 0x390 */ signed short scaleDeg[4];
-    /* 0x398 */ float scaleOfs;
-    /* 0x39C */ unsigned char lgtFlag : 1;
-    /* 0x39E */ signed short lgtDeg;
-    /* 0x3A0 */ ccOmniLight* lgt[2];
+    /* 0x328 */ ccEnemyWeaponCtrl* wc;
+    /* 0x32C */ ccEnemyDustCtrl* dc;
+    /* 0x330 */ ccEnemyBreath* br;
+    /* 0x334 */ int elgType;
+    /* 0x338 */ ccObj* bobj0;
+    /* 0x33C */ ccObj* bobj1;
+    /* 0x340 */ ccModelDmaST* stBuf0;
+    /* 0x344 */ unsigned short surfaceDeg;
+    /* 0x346 */ unsigned short attackType;
+    /* 0x348 */ unsigned short damageDeg;
+    /* 0x34A */ unsigned short damageNum;
+    /* 0x34C */ unsigned short damageCnt;
+    /* 0x34E */ unsigned short damageBlink;
+    /* 0x350 */ float springCnt;
+    /* 0x354 */ float springDec;
+    /* 0x358 */ float springZoom;
+    /* 0x360 */ sceVu0FVECTOR scale;
+    /* 0x370 */ signed short scaleDeg[4];
+    /* 0x378 */ float scaleOfs;
+    /* 0x37C */ unsigned char lgtFlag : 1;
+    /* 0x37E */ signed short lgtDeg;
+    /* 0x380 */ ccOmniLight* lgt[2];
 
     ccEnemyL(ccEntry* ent);
     void think();
@@ -61,7 +61,7 @@ public:
     void dispELG();
     void exclELG();
     void note(ccAnmNote* note);
-}; /* size 0x3b0 */
+}; /* size 0x390 */
 
 ccChunkName elx1AnmTbl[11] = {
     "ANM_elx1atc0", "", "", "", "", "", "ANM_elx1nut0", "ANM_elx1mov0", "ANM_elx1dmg0", "ANM_elx1dmg1", "ANM_elx1dwn0",
@@ -835,25 +835,25 @@ void ccEnemyL::animScale()
 {
     sceVu0FVECTOR scale0;
     sceVu0FVECTOR scale1;
-    float lcv;
     float lzm;
+    float lcv;
     scale0[0] = scale0[1] = scale0[2] = scale0[3] = 1.0f;
     sceVu0CopyVector(scale1, scale0);
-    lcv = 0.12f;
+    lzm = 0.12f;
 
     scaleDeg[0] += 1092;
-    lzm = (float)(lcv * ((1.0 + cos(DEG2RAD(scaleDeg[0]))) / 2.0));
-    scale0[0] = 1.0f + lzm;
+    lcv = (float)(lzm * ((1.0 + cos(DEG2RAD(scaleDeg[0]))) / 2.0));
+    scale0[0] = 1.0f + lcv;
 
     scaleDeg[1] += 1092;
-    lzm = (float)(lcv * ((1.0 + sin(DEG2RAD(scaleDeg[1]))) / 2.0));
-    scale0[1] = 1.0f + lzm;
+    lcv = (float)(lzm * ((1.0 + sin(DEG2RAD(scaleDeg[1]))) / 2.0));
+    scale0[1] = 1.0f + lcv;
 
     scaleDeg[2] += 728;
-    lzm = (float)(lcv * ((1.0 - sin(DEG2RAD(scaleDeg[2]))) / 2.0));
-    scale0[2] = 1.0f + lzm;
+    lcv = (float)(lzm * ((1.0 - sin(DEG2RAD(scaleDeg[2]))) / 2.0));
+    scale0[2] = 1.0f + lcv;
 
-    scaleOfs = lzm;
+    scaleOfs = lcv;
 
     switch (actNum) {
     case 6:

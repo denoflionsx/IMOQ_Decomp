@@ -615,7 +615,7 @@ ccItemList tpcTradeList[imoq::kVolumeCount][24][3][4] = {
 };
 
 // Gift rates
-short spcTradeRateTbl2[imoq::kPartyMemberCount][14] = {
+short spcPresentRateTbl[imoq::kPartyMemberCount][14] = {
     { 10, 10, 13, 7, 10, 6, 8, 10, 4, 10, 4, 4, 4, 4 }, { 10, 9, 13, 7, 10, 6, 8, 10, 4, 10, 4, 4, 4, 4 },   { 10, 9, 13, 7, 10, 6, 8, 10, 4, 10, 4, 4, 4, 4 },
     { 10, 9, 13, 7, 10, 6, 8, 10, 4, 4, 10, 4, 4, 4 },  { 10, 9, 13, 7, 10, 8, 10, 4, 4, 4, 4, 4, 10, 4 },   { 10, 10, 13, 7, 10, 6, 8, 10, 4, 10, 4, 4, 4, 4 },
     { 10, 9, 13, 7, 10, 8, 10, 4, 10, 4, 4, 4, 4, 4 },  { 10, 9, 13, 7, 10, 6, 8, 10, 4, 4, 4, 10, 4, 4 },   { 10, 10, 13, 7, 10, 10, 4, 4, 4, 4, 4, 4, 4, 10 },
@@ -626,7 +626,7 @@ short spcTradeRateTbl2[imoq::kPartyMemberCount][14] = {
 };
 
 // Preferred gifts by volume and party member. Empty slots have zero quantity.
-const ccItemList spcTradeLimitList[imoq::kVolumeCount][imoq::kPartyMemberCount][6] = {
+const ccItemList spcPresentExceptList[imoq::kVolumeCount][imoq::kPartyMemberCount][6] = {
     { // Infection
         { { 10, 14, 1 } },
     },

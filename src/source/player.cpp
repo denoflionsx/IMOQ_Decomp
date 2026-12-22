@@ -8,6 +8,7 @@
 #include "source/ccnavi.h"
 #include "source/ccSaveData.h"
 #include "source/common.h"
+#include "source/condition_time.h"
 #include "source/effect.h"
 #include "source/evmng.h"
 #include "source/gamectrl.h"
@@ -36,20 +37,11 @@
 #include "string.h"
 #include "imoq/text.h"
 
-// Debug mode (IMOQ_DEBUG_MODE): Kite's normal attack reaches its target from any distance.
 #ifdef IMOQ_DEBUG_MODE
 static constexpr bool kDebugMeleeAnyRange = true;
 #else
 static constexpr bool kDebugMeleeAnyRange = false;
 #endif
-
-static const short curseTime = 90.0f * 60;
-static const short sleepTime = 7.5f * 60;
-static const short confusionTime = 5.0f * 60;
-static const short charmTime = 5.0f * 60;
-static const short poisonTime = 90.0f * 60;
-static const short paralysisTime = 7.5f * 60;
-static const short speedDownTime = 15.0f * 60;
 
 PLWORK plw;
 sceVu0FVECTOR spp;
@@ -1154,20 +1146,20 @@ void ccPlayer::AnimCtrl()
         int waitTime;
         int startTime;
         int endTime;
-        int anmEndTime;
+        int endWaitTime;
         float t = 0.0f;
 
         if (worldman->warpFlag) {
             waitTime = 0;
             startTime = 20;
             endTime = 50;
-            anmEndTime = 60;
+            endWaitTime = 60;
         }
         else {
             waitTime = 30;
             startTime = 50;
             endTime = 70;
-            anmEndTime = 70;
+            endWaitTime = 70;
         }
 
         if (actCnt == waitTime) {
@@ -1178,7 +1170,7 @@ void ccPlayer::AnimCtrl()
                 effTransfer(this);
             }
         }
-        else if (actCnt > anmEndTime) {
+        else if (actCnt > endWaitTime) {
             anmFlag = 1;
             if (ghostFlag) {
                 t = 0.5f;
@@ -1315,7 +1307,7 @@ static void Influence(ccChar* p)
                 hp = 0;
             }
 
-            plw.pw->ai->RecordDamage(p0);
+            plw.pw->ai->receiveDamage(p0);
             if (hp > 0 && p->affectType != 1) {
                 break;
             }
@@ -1415,15 +1407,15 @@ static void Influence(ccChar* p)
             effAfterDrain(p, 0);
             effDrainCtrl(p->GetAffectPerson(), p, 0, 5, 3);
             effDrainCtrl(p->GetAffectPerson(), p, 1, 5, 3);
-            cd->poison = poisonTime;
-            cd->paralysis = paralysisTime;
+            cd->poison = POISON_TIME;
+            cd->paralysis = PARALYSIS_TIME;
             p->conditionNum = 1;
-            cd->sleep = sleepTime;
-            cd->confusion = confusionTime;
-            cd->charm = charmTime;
-            cd->speed = speedDownTime;
+            cd->sleep = SLEEP_TIME;
+            cd->confusion = CONFUSION_TIME;
+            cd->charm = CHARM_TIME;
+            cd->speed = SPEED_DOWN_TIME;
             cd->speedValue = 0.5f;
-            cd->curse = curseTime;
+            cd->curse = CURSE_TIME;
             if (hp > p->GetMaxHP() / 2) {
                 hp = p->GetMaxHP() / 2;
             }

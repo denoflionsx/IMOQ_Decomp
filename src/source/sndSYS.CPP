@@ -183,8 +183,8 @@ ccSound::ccSound()
     moviePlayerFlag = 0;
     staffRollFlag = 0;
     voiceCmdBuf[0] = voiceCmdBuf[1] = -1;
-    wordsOffFlag = 0;
-    pgBgmFlag = 0;
+    rejectWavFlag = 0;
+    pgRaceFlag = 0;
 }
 
 static inline void SetOutputMode(ccSound* s, int m)
@@ -781,7 +781,7 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
-        ccSnd->pgBgmFlag = 0;
+        ccSnd->pgRaceFlag = 0;
         break;
     case 1:
         sqData = sqDataDesktop;
@@ -1268,7 +1268,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
 
     // Wave 0x33 plays as a streamed BGM wave
     if (wave->NO == 0x33) {
-        ccSndWavInterlude(oldNum);
+        ccSndRadioPlay(oldNum);
         return;
     }
 

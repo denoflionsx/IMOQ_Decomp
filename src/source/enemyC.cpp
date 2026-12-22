@@ -12,10 +12,10 @@
 
 class ccEnemyC : public ccEnemy {
 public:
-    /* 0x340 */ float driftAngle;
-    /* 0x344 */ float driftBrake;
-    /* 0x348 */ ccEnemyWeaponCtrl* wc;
-    /* 0x34C */ ccEnemyDustCtrl* dc;
+    /* 0x328 */ float driftAngle;
+    /* 0x32C */ float driftBrake;
+    /* 0x330 */ ccEnemyWeaponCtrl* wc;
+    /* 0x334 */ ccEnemyDustCtrl* dc;
 
     ccEnemyC(ccEntry* ent);
     void think();
@@ -24,7 +24,7 @@ public:
     void moveECS();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x340 */
 static_assert(sizeof(ccEnemyC) == 0x340);
 
 ccChunkName ecx1AnmTbl[11] = {

@@ -1,7 +1,7 @@
 #ifndef TESTHOOK_H
 #define TESTHOOK_H
 
-// PCSX2 walkthrough protocol. The driver writes commands and observes game progress.
+// PCSX2 walkthrough protocol.
 namespace imoq {
 
 inline constexpr unsigned int kTestHookMagic = 0x54534554; // "TEST"
@@ -12,7 +12,7 @@ enum class TestBoot : int {
     LoadSlot = 2,
 };
 
-// The PCSX2 driver reads these IDs and the 32-bit fields below directly.
+// The runner reads these command IDs and the 32-bit fields below.
 enum class TestCommand : int {
     None = 0,
     Save = 1,
@@ -66,7 +66,7 @@ struct TestHook {
     int menuPage;
     int playStreams;
     int padTap;
-    TestCommand command; // driver writes arg, then command; the game clears it when done
+    TestCommand command; // Write arg before command. The game clears command on completion.
     int arg;
     int result;
     int seq;

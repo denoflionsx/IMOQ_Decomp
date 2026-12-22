@@ -106,7 +106,7 @@ ccEffect* effSummonsShockWave(float* p, int atr, int lvl);
 ccEffect* effTransferRing(ccChar* t, float offZ);
 ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c);
 
-ccEffect* effDrainCtrl(ccChar*, ccChar*, int, int, int);
+ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num);
 
 ccEffect* effSkillStart(ccChar* tp, int id, int item, int sw);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw);

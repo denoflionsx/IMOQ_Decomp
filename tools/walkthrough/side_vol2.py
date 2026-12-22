@@ -31,37 +31,32 @@ HOLY_GROUND = (1, 14, 27)  # Δ Hidden Forbidden Holy Ground (15); the church is
 GOBLIN_THREAD = 14  # BBS thread of the golden goblin races: post N is GOB-(6 + N)
 GOBLIN_CHALLENGE_STEP = 7  # the goblin's challenge (step 8, its defeat, completes the group)
 
-# Collapsed Pagan Remains' trading circle (G157): who to talk to, in order, and the step that
-# answers each one's "Trade?" prompt (the first choice, "Yes", is the cursor's default)
+# S157 records each trader's ID and the step for accepting the default Yes.
 RACHEL_TRADES = ((101, 15), (98, 19), (100, 23), (99, 27))  # Dick, ANNE, Catherine, Bate
 LOVE_ARCHERY_STEP = 31  # "This must be it. I'll take it to B1." (point 3, nothing active left)
 
 
 def take_idol(s, done, desc):
-    """Use the item statue (Gott Statue) in this statue room, then play on until done()."""
     s.open_statue()
     s.play_scene(done, desc)
 
 
 def town_arrival(s):
-    """Log in, then over to Carmina Gadelica (every Λ area's events name it as the gate's town)."""
+    """Enter Lambda areas from Carmina Gadelica."""
     s.log_in()
     s.player_ready()
     to_town(s, CARMINA_GADELICA)
 
 
 def event_fight(s, group, point, step, desc):
-    """Walk to dungeon event point `point`, beat what its scene brings (a scene enemy or magic
-    portal; the step waits for nothing to be left), then ride the return to town."""
+    """Clear the event room to trigger the return to town."""
     s.goto_point(point)
     s.defeat(lambda: s.step_done(group, step) or s.done(group), desc, timeout=600, point=point)
     s.play_scene(lambda: s.done(group) and back_in_town(s), 'back to town', timeout=600)
 
 
 def golden_goblin(s, group):
-    """GOB-6 to GOB-10: the top page posts the race (BBS 14/N) and its field's words. Alone (the
-    gate refuses while anyone is along), the field's golden goblin challenges Kite; beating it gives
-    the race's reward. The field has no dungeon: the group completes at the next scene change."""
+    """Race alone in GOB-6 through GOB-10. The next scene change finalizes the group."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((GOBLIN_THREAD, group - min(GOBLIN_FIELDS)))
@@ -74,10 +69,7 @@ def golden_goblin(s, group):
 
 
 def s155(s):
-    """NUKE-1. Top page: BBS 15/0 gives Lightless Distant Dead Lands. Alone, its dungeon: point 1
-    (B1) Nuke Usagimaru's talk show and its audience, point 2 (B2) Moonstone (event status 3 + 1,
-    one of the three sightings G162 needs), point 3 (B3) Nuke's battle show: a scene enemy; once it
-    is beaten, Nuke's address and back to Carmina Gadelica."""
+    """NUKE-1 requires Kite alone at Lightless Distant Dead Lands. Point 2 counts toward Moonstone's three sightings."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((15, 0))
@@ -93,9 +85,7 @@ def s155(s):
 
 
 def s156(s):
-    """MARLOWE-1. Top page: BBS 18/0 gives Stalking Silent Footstep. Alone, its dungeon: point 1
-    (B1) Marlo argues with Justice and Peace (talking to them only repeats lines), point 2 (B3)
-    Marlo and a scene enemy; once it is beaten, Marlo's address and back to Carmina Gadelica."""
+    """MARLOWE-1 requires Kite alone at Stalking Silent Footstep. Help Marlo on B3 to get his address."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((18, 0))
@@ -110,11 +100,7 @@ def s156(s):
 
 
 def s157(s):
-    """RACHEL-1. Top page: BBS 16/0 gives Collapsed Pagan Remains. Dungeon point 1 (B1): Rachel's
-    trading circle is one item short. Point 2 (B2): Moonstone (a G162 sighting). Point 3 (B3, the
-    statue room): the Love Archery is the statue's item. Back at point 1, trade it round (Dick,
-    ANNE, Catherine, Bate, answering each "Trade?" with Yes), then talk to Rachel: her address and
-    back to Carmina Gadelica."""
+    """RACHEL-1 starts at Collapsed Pagan Remains. Meet Moonstone on B2 and trade the B3 statue's Love Archery."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((16, 0))
@@ -143,10 +129,7 @@ def s157(s):
 
 
 def s159(s):
-    """GALDE-3. Desktop: mail 119 gives Quiet Oblivious Cabbage. With Gardenia (the gate refuses
-    without her), its dungeon: point 2 (B2) a talk about flowers, point 3 (B2) Moonstone (a G162
-    sighting), point 4 (B3) a strong magic portal; once nothing is left, item (14, 7) and back to
-    Carmina Gadelica. Point 1 (a line of hers) has no room in the dungeon's table."""
+    """GALDE-3 requires Gardenia at Quiet Oblivious Cabbage. Point 1 has no room. Point 3 counts toward S162."""
     s.to_desktop()
     s.read_mail(119)
     s.until('mail 119 read', lambda: s.step_done(159, 1))
@@ -162,10 +145,7 @@ def s159(s):
 
 
 def s160(s):
-    """SANJYURO-3. Desktop: mail 120 gives Bitter Hot-blooded Sand Trap. With Sanjuro (the gate
-    refuses without him), its dungeon: point 1 is the B3 statue room, whose statue holds the
-    Demonic Sword (key item 282). Once nothing is active there, Sanjuro takes the sword and gives
-    item (0, 61); back to Carmina Gadelica."""
+    """SANJYURO-3 requires Sanjuro at Bitter Hot-blooded Sand Trap. Trade the Demonic Sword (key item 282) for item (0, 61)."""
     s.to_desktop()
     s.read_mail(120)
     s.until('mail 120 read', lambda: s.step_done(160, 1))
@@ -176,16 +156,13 @@ def s160(s):
     s.goto_point(1)
     s.leave_floor()
     s.goto_point(1)
-    # The script's take item does not check that Kite holds the sword; if the scene still waits,
-    # the statue's item is what holds it
+    # The script takes the sword unconditionally, but the unclaimed statue item can block the scene.
     if not s.play_scene(lambda: s.done(160) and back_in_town(s), 'Sanjuro and the sword', timeout=600):
         take_idol(s, lambda: s.done(160) and back_in_town(s), 'the Demonic Sword')
 
 
 def s161(s):
-    """NATUME-3. Desktop: mail 121 (Natsume's address is withdrawn) posts BBS 17/0-2; reading 17/0
-    gives Bottomless Hopeless Footstep. Its dungeon: point 1 (B3) Natsume fights a scene enemy;
-    once it is beaten, her talk and back to Carmina Gadelica."""
+    """NATUME-3 withdraws Natsume's address. Rescue her on B3 of Bottomless Hopeless Footstep."""
     s.to_desktop()
     s.read_mail(121)
     s.until('mail 121 read', lambda: s.step_done(161, 1))
@@ -200,11 +177,7 @@ def s161(s):
 
 
 def s162(s):
-    """GETUCHOUSEKI (Moonstone). Opens once Moonstone has been seen three times (event status 3 = 3:
-    G155 point 2, G157 point 2, G159 point 3). Desktop: mail 122 gives his address and Bottomless
-    Guffawing Raw Ore. With Moonstone (the gate refuses without him), its dungeon: open every magic
-    circle on every floor (empty ones included); once the last is done the event runs by itself
-    (or at point 1); back to Carmina Gadelica."""
+    """GETUCHOUSEKI unlocks after sightings in S155, S157 and S159. Bring Moonstone to Bottomless Guffawing Raw Ore."""
     s.to_desktop()
     s.read_mail(122)
     s.until('mail 122 read', lambda: s.step_done(162, 1))
@@ -212,9 +185,7 @@ def s162(s):
     s.invite(MOONSTONE)
     s.gate(RAW_ORE)
     s.play_scene(lambda: s.step_done(162, 5) and s.hook['playerReady'] == 1, 'Moonstone in the field')
-    # The step needs no enemy and no magic circle left at all, and the dungeon holds empty portals
-    # on every floor marked like scene portals (entRoot 0), some in the point rooms, which floor
-    # clearing passes over: open every portal on every floor, top to bottom, then stand at point 1
+    # Open even empty circles (entRoot 0) and circles in event rooms. Normal floor clearing skips them.
     s.enter_dungeon()
     while True:
         s.clear_enemies(desc=f'B{s.floor + 1} portals, empty ones too', timeout=story_vol1.PORTAL_CLEAR_SECONDS,
@@ -225,18 +196,14 @@ def s162(s):
             break  # the bottom floor
         s.until('descend scene', lambda: s.hook['sceneSerial'] != serial and s.hook['playerReady'] == 1)
         s.floor += 1
-    # Once the dungeon's last circle is done ("Dungeon Complete") the event runs by itself
+    # The last circle can trigger the scene before Kite reaches point 1.
     if not s.play_scene(lambda: s.done(162), 'Moonstone satisfied'):
         s.goto_point(1)
         s.play_scene(lambda: s.done(162), 'Moonstone satisfied', timeout=600)
 
 
 def s163(s):
-    """SERVER2. Needs G115 complete and mail 123 (from the Vol. 2 ending) read, so it only starts
-    from a Vol. 3 save. The words open Bitter Fantasy Mirror World as area 66 (Θ, protected); its
-    steps run in area 67, the ghost town, reached only through the area 66 dungeon's B3 room 3 (an
-    event room: walking in changes the area, DUNGEON::GotoNextRoom's -255). There a magic portal
-    brings the town's boss; once nothing is left in the field, item (9, 64) and back to Dun Loireag."""
+    """SERVER2 requires an Outbreak save. Reach the ghost town through Bitter Fantasy Mirror World for item (9, 64)."""
     s.to_desktop()
     s.read_mail(123)
     s.until('mail 123 read', lambda: s.step_done(163, 1))
@@ -257,9 +224,7 @@ def s163(s):
 
 
 def s164(s):
-    """SIGN-01. Top page: BBS 58/0-2 (58/2 gives Rejecting Oblivious Wavemaster). Dun Loireag, its
-    dungeon: point 2 is the arrival room (A-20, lines only), point 1 the B3 statue room: Mimiru;
-    once nothing is active (the statue emptied too), item (2, 94) and back to Dun Loireag."""
+    """SIGN-01 leads to Mimiru on B3 of Rejecting Oblivious Wavemaster for item (2, 94)."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((58, 0), (58, 1), (58, 2))
@@ -271,14 +236,12 @@ def s164(s):
     s.enter_dungeon()
     s.play_scene(lambda: False, 'A-20')
     s.goto_point(1)
-    # Point 1 is the statue room: "no active objects" counts its untaken item, then the floor
+    # Empty the statue before clearing the rest of the floor.
     s.finish_at_point(1, lambda: s.done(164), 'Mimiru')
 
 
 def left_behind_memory(s, group):
-    """SIGN-02 to SIGN-05 (Vol. 2 only): Mac Anu, Hidden Forbidden Holy Ground's church (the
-    field's block 1) plays the next memory's cutscene (streams 127-130); two items and back to Mac
-    Anu."""
+    """SIGN-02 through SIGN-05 play streams 127–130 in the church at Hidden Forbidden Holy Ground during Mutation."""
     s.to_desktop()
     s.log_in()
     s.player_ready()

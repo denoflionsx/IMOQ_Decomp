@@ -35,7 +35,6 @@
 #include "source/constants.h"
 
 static int looptest;
-// Unused
 
 static int seHitAttr(int hitAttr);
 static void ccSndStreamBGM(int param);
@@ -287,7 +286,7 @@ void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw)
 }
 
 // Fades a sequence in from silence
-void ccSqPlayFade(int sqId, unsigned short per, int t)
+void ccSqPlayFadeIn(int sqId, unsigned short per, int t)
 {
     if (sqId < 3) {
         ccSqPlayVol(sqId, 0);
@@ -295,12 +294,12 @@ void ccSqPlayFade(int sqId, unsigned short per, int t)
     }
 }
 
-void ccSqCrossFade(int out, int in, int t)
+void ccSqCrossFade(int sqIdOut, int sqIdIn, int t)
 {
-    ccSqFade(out, 0, t, 3);
-    if (in < 3) {
-        ccSqPlayVol(in, 0);
-        ccSqFade(in, 256, t, 1);
+    ccSqFade(sqIdOut, 0, t, 3);
+    if (sqIdIn < 3) {
+        ccSqPlayVol(sqIdIn, 0);
+        ccSqFade(sqIdIn, 256, t, 1);
     }
 }
 
@@ -529,7 +528,7 @@ static int calcPan(float* pos)
     deg2 = RAD2DEG(deg);
 
     x = viewPos[0] - cpos[0];
-    y = viewPos[1] - cpos[1]; // Unused
+    y = viewPos[1] - cpos[1];
     degCam = atan2f(y, x);
     degCam2 = RAD2DEG(degCam);
     cdeg = deg2 - degCam2;
@@ -563,7 +562,6 @@ void ccSeOnPCStep(ccChar* pc)
     sceVu0FVECTOR pos;
     ccCharBaseParam* bp;
     int hitAttr;
-    // Unused
     hitAttr = pc->GetHitAttribute();
     sceVu0CopyVector(pos, pc->pos);
 
@@ -1109,10 +1107,10 @@ void bgmChurch()
 {
     sceVu0FVECTOR pos1;
     sceVu0FVECTOR pos2;
-    float dist;
+    float xpos;
     unsigned short vol;
     float per;
-    float xpos;
+    float dist;
     int block;
     int volume;
 
@@ -1150,13 +1148,13 @@ void bgmChurch()
         pos2[0] = 0.0f;
 
         pos2[2] = 0.0f;
-        xpos = ccGetDist(pos1, pos2);
-        per = 3500.0f - xpos;
+        dist = ccGetDist(pos1, pos2);
+        per = 3500.0f - dist;
         if (per < 0.0f) {
             per = 0.0f;
         }
-        dist = per / 35.0f;
-        vol = 2.56f * dist;
+        xpos = per / 35.0f;
+        vol = 2.56f * xpos;
         volume = (vol * ccSnd->bgmVol) >> 8;
         if (hdSynPortVol[1] != volume) {
             ccPortVolSet(1, vol);
@@ -1170,7 +1168,7 @@ void bgmBreed()
     sceVu0FVECTOR ppos;
     float dist;
     ccDummyPosRotChunk* dmy;
-    if (ccSnd->pgBgmFlag) {
+    if (ccSnd->pgRaceFlag) {
         return;
     }
     // The sound thread runs on while logging out frees the player and the town
@@ -1462,7 +1460,7 @@ int ccWordsPlay(int code, ccChar* cp)
 {
     ccCharBaseParam* bp;
 
-    if (ccSnd->wordsOffFlag) {
+    if (ccSnd->rejectWavFlag) {
         return -1;
     }
     if (eventMng->puppetShow) {
@@ -1489,7 +1487,7 @@ int ccWordsPlay(int code, ccChar* cp)
 static VOICE_DATA* voiceData[] = {
     voiceKiteTbl,    voiceMiaTbl,   voiceOrkaTbl, voiceMerlawTbl, voiceSunaTbl,   voiceUsagiTbl,   voiceValTbl,
     voiceGettyouTbl, voicePiroTbl,  voiceWaizTbl, voiceElkuTbl,   voiceNatumeTbl, voiceReichelTbl, voiceGaruTbl,
-    voiceRyoukoTbl,  voiceBlackTbl, voiceMistTbl, voiceHerubaTbl, voiceSpc18Tbl,  voiceSpc19Tbl,   voiceSpc20Tbl,
+    voiceRyoukoTbl,  voiceBlackTbl, voiceMistTbl, voiceHerubaTbl, voiceTsukasaTbl,  voiceSubaruTbl,   voiceSoraTbl,
 };
 static_assert(std::size(voiceData) == imoq::kTotalCharacterCount);
 
@@ -1505,7 +1503,7 @@ static_assert(std::size(spcVoiceData) == imoq::kTotalCharacterCount);
 static VOICE_DATA* voiceDataE[] = {
     voiceKiteTblE,    voiceMiaTblE,   voiceOrkaTblE, voiceMerlawTblE, voiceSunaTblE,   voiceUsagiTblE,   voiceValTblE,
     voiceGettyouTblE, voicePiroTblE,  voiceWaizTblE, voiceElkuTblE,   voiceNatumeTblE, voiceReichelTblE, voiceGaruTblE,
-    voiceRyoukoTblE,  voiceBlackTblE, voiceMistTblE, voiceHerubaTblE, voiceSpc18TblE,  voiceSpc19TblE,   voiceSpc20TblE,
+    voiceRyoukoTblE,  voiceBlackTblE, voiceMistTblE, voiceHerubaTblE, voiceTsukasaTblE,  voiceSubaruTblE,   voiceSoraTblE,
 };
 static_assert(std::size(voiceDataE) == imoq::kTotalCharacterCount);
 
@@ -1979,7 +1977,7 @@ void ccEvVoiceStop()
 {
     int i;
 
-    if (ccSnd->pgBgmFlag) {
+    if (ccSnd->pgRaceFlag) {
         return;
     }
     ccSnd->evVoiceFlag = 1;
@@ -1994,7 +1992,7 @@ void ccEvVoiceStop()
 
 void ccVoiceRequest(int id, int mesNum)
 {
-    if (ccSnd->wordsOffFlag) {
+    if (ccSnd->rejectWavFlag) {
         return;
     }
     switch (id) {
@@ -2231,8 +2229,8 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &partyInOutVoiceTbl[mesNum];
             voiceFile = 2;
         }
-        else if (mesNum >= 3 && mesNum < 6 && saveData->GetTalkNum(1)) {
-            vdRequest = &miaVoiceTblE[mesNum - 3];
+        else if (mesNum >= 3 && mesNum < 6 && saveData->CheckTalkNum(1)) {
+            vdRequest = &brokenMiaVoiceTblE[mesNum - 3];
             voiceFile = 20;
         }
         else {
@@ -2250,8 +2248,8 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &spcTalkVoiceTbl[mesNum];
             voiceFile = 3;
         }
-        else if (mesNum >= 2 && mesNum < 4 && saveData->GetTalkNum(1)) {
-            vdRequest = &miaVoiceTblE[mesNum + 1];
+        else if (mesNum >= 2 && mesNum < 4 && saveData->CheckTalkNum(1)) {
+            vdRequest = &brokenMiaVoiceTblE[mesNum + 1];
             voiceFile = 20;
         }
         else {
@@ -2269,8 +2267,8 @@ void ccVoiceRequest(int id, int mesNum)
             vdRequest = &presentVoiceTbl[mesNum];
             voiceFile = 4;
         }
-        else if (mesNum >= 5 && mesNum < 10 && saveData->GetTalkNum(1)) {
-            vdRequest = &miaVoiceTblE[mesNum];
+        else if (mesNum >= 5 && mesNum < 10 && saveData->CheckTalkNum(1)) {
+            vdRequest = &brokenMiaVoiceTblE[mesNum];
             voiceFile = 20;
         }
         else {
@@ -2370,14 +2368,14 @@ void ccPgBgmInit()
     else if (game->area == 0) {
         ccSqFade(0, 0, 8, 3);
         ccSqFade(1, 0, 8, 3);
-        ccSnd->pgBgmFlag = 1;
+        ccSnd->pgRaceFlag = 1;
     }
 }
 
 void ccPgBgmEnd(int param)
 {
-    if (ccSnd->pgBgmFlag) {
-        ccSnd->pgBgmFlag = 0;
+    if (ccSnd->pgRaceFlag) {
+        ccSnd->pgRaceFlag = 0;
         return;
     }
     ccBgmStop();
@@ -2479,11 +2477,11 @@ void ccSndMoviePlayer(int sw, int playNum)
 }
 
 // Plays BGM.BIN wave 7 over silenced sequences until it ends or is cancelled
-void ccSndWavInterlude(int playNum)
+void ccSndRadioPlay(int oldNum)
 {
-    int wait;
+    int time;
 
-    switch (playNum) {
+    switch (oldNum) {
     case 7:
     case 27:
     case 47:
@@ -2498,8 +2496,8 @@ void ccSndWavInterlude(int playNum)
         break;
     }
     ccBgmPlay(7);
-    wait = 60;
-    while (wait--) {
+    time = 60;
+    while (time--) {
         ccBreathThread(1);
     }
     while (1) {
@@ -2509,7 +2507,7 @@ void ccSndWavInterlude(int playNum)
         }
     }
     ccBgmStop();
-    switch (playNum) {
+    switch (oldNum) {
     case 7:
     case 27:
     case 47:

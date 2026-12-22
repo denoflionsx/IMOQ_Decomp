@@ -12,12 +12,12 @@ class kyviaGomora;
 
 class kyviaCore : public ccBoss {
 public:
-    /* 0x29350 */ ccClump* clumpx;
-    /* 0x29354 */ ccClump* clumpw;
-    /* 0x29358 */ ccAnm* anmw;
-    /* 0x2935C */ int Myattribute;
-    /* 0x29360 */ ccParticleGenerator* Aura;
-    /* 0x29364 */ ccParticleGenerator* Aura2;
+    /* 0x2934C */ ccClump* clumpx;
+    /* 0x29350 */ ccClump* clumpw;
+    /* 0x29354 */ ccAnm* anmw;
+    /* 0x29358 */ int Myattribute;
+    /* 0x2935C */ ccParticleGenerator* Aura;
+    /* 0x29360 */ ccParticleGenerator* Aura2;
     /* 0x29370 */ ccParticleForceField ff;
     /* 0x293A0 */ int NO;
     /* 0x293A4 */ int MoveFlg;

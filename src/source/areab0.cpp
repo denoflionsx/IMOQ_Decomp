@@ -74,7 +74,7 @@ EVENTAREAB0::EVENTAREAB0()
 
     layerSw = 0;
     lastStage = 0;
-    lastFloor = 0;
+    lastStage2 = 0;
 
     switch (game->field) {
     case 1:
@@ -111,7 +111,7 @@ EVENTAREAB0::EVENTAREAB0()
         ccs2 = ccStream::GetCCSAdrs("se4_8");
         lastStage = new ccAnm;
         lastStage->SetAnm((ccAnmChunk*)ccs2->GetChunkAdrsF("ANM_se4_8bac1a", 0), 0);
-        lastFloor = new ccClump((ccClumpChunk*)GetChunk(ccs2, "CMP_se4_8f01"));
+        lastStage2 = new ccClump((ccClumpChunk*)GetChunk(ccs2, "CMP_se4_8f01"));
         break;
     }
 
@@ -266,7 +266,7 @@ EVENTAREAB0::~EVENTAREAB0()
         delete fly[i];
     }
     delete lastStage;
-    delete lastFloor;
+    delete lastStage2;
 }
 
 void EVENTAREAB0::DrawBG()
@@ -433,21 +433,21 @@ void EVENTAREAB0::Draw()
         lastStage->SetMatrix_PosRotZYX(pos, rot);
         lastStage->Draw();
         worldman->SetActiveLayer(4);
-        if (floorSw) {
-            lastFloor->SetMatrix_PosRotZYX(pos, rot);
-            lastFloor->Draw();
+        if (dispFlag) {
+            lastStage2->SetMatrix_PosRotZYX(pos, rot);
+            lastStage2->Draw();
         }
         worldman->SetActiveLayer(0);
     }
 }
 
-void EVENTAREAB0::SetFloorSw(int sw)
+void EVENTAREAB0::FloorOnOff(int onOffFlag)
 {
-    if (sw == 1) {
-        floorSw = 1;
+    if (onOffFlag == 1) {
+        dispFlag = 1;
     }
     else {
-        floorSw = 0;
+        dispFlag = 0;
     }
 }
 void EVENTAREAB0::NextStage()
@@ -466,8 +466,8 @@ void EVENTAREAB0::NextStage()
             cc3d->lightGrp.DelGrp(lightList[i]);
         }
         stageSW = 1;
-        floorSw = 1;
-        lastFloor->HitEnable();
+        dispFlag = 1;
+        lastStage2->HitEnable();
         lastStage->HitEnable();
         lastStage->SetHitMatrix();
     }

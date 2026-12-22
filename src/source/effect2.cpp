@@ -25,6 +25,25 @@
 #include <iterator>
 #include "imoq/text.h"
 
+class ccAutoRingElement : public ccDrawElement {
+public:
+    /* 0x188 */ ccRingElement* m_ring;
+    /* 0x18C */ float m_scaleSpd;
+
+    ~ccAutoRingElement();
+    void Draw();
+}; /* size 0x190 */
+
+class ccTornadeObjectCtrlElement : public ccEffectElement {
+public:
+    /* 0x188 */ ccEffectElement* m_element;
+    /* 0x18C */ signed short m_rotSpeed[4];
+    /* 0x194 */ float m_radius;
+
+    ~ccTornadeObjectCtrlElement();
+    void Main();
+}; /* size 0x1A0 */
+
 static inline ccSkillParam* SkillParamOf(ccSkill* s)
 {
     return s->param;
@@ -49,7 +68,7 @@ inline ccDrawElement* ConvergenceElementAt(ccConvergenceElement::ELEMENT_T* elem
 
 inline void SetSpeedRamp(ccAnimateObject* object, float* start, float* end, float frames)
 {
-    ClearVector(object->m_accel);
+    sceVu0UnitVector(object->m_accel);
     sceVu0SubVector(object->m_accel, end, start);
     sceVu0ScaleVector(object->m_accel, object->m_accel, 1.0f / frames);
     sceVu0CopyVector(object->m_startSpeed, start);
@@ -96,7 +115,7 @@ static void ccElementShock(float* _pos, int attr)
     sceVu0FVECTOR pos, offset;
     sceVu0FMATRIX mat;
 
-    ClearVector(dirc);
+    sceVu0UnitVector(dirc);
 
     switch (attr & 0xFC) {
     case 0x10:
@@ -132,7 +151,7 @@ static void ccElementShock(float* _pos, int attr)
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
 
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = 100.0f + ccRandF(300.0f);
 
         sceVu0UnitMatrix(mat);
@@ -285,7 +304,7 @@ void ccAnimateObject::SetScaleAnm(float* ss, float* es, float time)
         sceVu0CopyVector(m_scale, ss);
         m_scaleFlag = 1;
 
-        ClearVector(m_scaleAccel);
+        sceVu0UnitVector(m_scaleAccel);
     }
 }
 
@@ -503,7 +522,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         m_velocity = 10.0f;
 
         for (i = 0; i < m_elmNum; i++) {
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[0] = SPIRAL_RADIUS;
             offset[2] = SPIRAL_HEIGHT;
 
@@ -540,7 +559,6 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
         sceVu0FVECTOR offset;
         sceVu0FMATRIX mat;
 
-        // Unused
         float rad = 0.0f;
         float tan;
         float targetDirc;
@@ -553,7 +571,7 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
             sceVu0CopyVector(sp, m_skillPtr->tPos);
             ccTransPosW2P(spP, sp);
 
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[0] = 100.0 + fabs(ccRandF(400.0f));
             offset[2] = 680.0f;
 
@@ -581,14 +599,14 @@ ccFallElement::ccFallElement(ccSkill* skillPtr, int atr, int level)
             tan = atan2f(spP[2] - epP[2], ccGetDist(spP, epP));
             targetDirc = ccGetDirc(spP, epP);
             sceVu0UnitMatrix(mat);
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[0] = m_velocity;
             sceVu0RotMatrixY(mat, mat, tan);
             sceVu0RotMatrixZ(mat, mat, targetDirc);
             sceVu0RotMatrixZ(mat, mat, -1.5707964f);
             sceVu0ApplyMatrix(elements[i].elm->m_speed, mat, offset);
 
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[0] = 10.0f;
             sceVu0ApplyMatrix(elements[i].elm->m_accel, mat, offset);
 
@@ -635,8 +653,6 @@ void ccFallElement::Main()
     int allEnd;
     sceVu0FVECTOR speed;
 
-    // Unused
-
     switch (m_proccess) {
     case 0:
         allEnd = 1;
@@ -665,7 +681,7 @@ void ccFallElement::Main()
                     ccTransPosP2W(drawElm->m_pos, posP);
                     sceVu0CopyVector(pos, drawElm->m_pos);
                     sceVu0AddVector(drawElm->m_speed, drawElm->m_speed, drawElm->m_accel);
-                    ClearVector(speed);
+                    sceVu0UnitVector(speed);
                     if (ccGetDist3D(speed, drawElm->m_speed) > 200.0f) {
                         sceVu0Normalize(speed, drawElm->m_speed);
                         sceVu0ScaleVector(drawElm->m_speed, speed, 200.0f);
@@ -687,9 +703,10 @@ void ccFallElement::Main()
 
         {
             int DAMAGE[4] = { 0, 10, 20, 30 };
+            const int START = 5;
 
             if (m_attr != 0x8) {
-                if (count == DAMAGE[0] + 5 || count == DAMAGE[1] + 5 || count == DAMAGE[2] + 5 || count == DAMAGE[3] + 5) {
+                if (count == DAMAGE[0] + START || count == DAMAGE[1] + START || count == DAMAGE[2] + START || count == DAMAGE[3] + START) {
                     if (ccSkillEntryCheck(m_skillPtr)) {
                         ccChar* creator;
                         sceVu0FVECTOR tPos;
@@ -733,11 +750,11 @@ void ccFallElement::Shock(float* pos)
 {
     sceVu0FVECTOR r, spd;
     int attr = 0;
-    ClearVector(r);
+    sceVu0UnitVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
 
-    ClearVector(spd);
+    sceVu0UnitVector(spd);
 
     switch (m_attr & 0xFC) {
     case 0x10:
@@ -812,7 +829,7 @@ ccThunderFallElement::ccThunderFallElement(ccSkill* skillPtr, int level)
         for (i = 0; i < m_elmNum; i++) {
             elements[i].elm = new ccThunderElement;
 
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[0] = ccRandF(300.0f);
             offset[2] = 2000.0f;
 
@@ -883,8 +900,9 @@ void ccThunderFallElement::Main()
     }
 
     int DAMAGE[4] = { 0, 10, 20, 30 };
+    const int START = 25;
 
-    if (count == DAMAGE[0] + 25 || count == DAMAGE[1] + 25 || count == DAMAGE[2] + 25 || count == DAMAGE[3] + 25) {
+    if (count == DAMAGE[0] + START || count == DAMAGE[1] + START || count == DAMAGE[2] + START || count == DAMAGE[3] + START) {
         if (ccSkillEntryCheck(m_skillPtr)) {
             ccChar* creator;
             sceVu0FVECTOR tPos;
@@ -926,8 +944,8 @@ void ccThunderFallElement::Shock(float* pos)
     sceVu0FVECTOR spd;
     sceVu0FVECTOR dirc;
     ccEffectElement* eff;
-    ClearVector(dirc);
-    ClearVector(spd);
+    sceVu0UnitVector(dirc);
+    sceVu0UnitVector(spd);
 
     if (m_level == 4) {
         eff = effExplode3(pos, spd, 1.0f, 2);
@@ -1023,7 +1041,7 @@ ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int leve
         ccTransPosW2P(tposP, tpos);
 
         for (i = 0; i < m_elmNum; i++) {
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[0] = 50.0 + fabs(ccRandF(500.0f));
 
             sceVu0CopyVector(offset2, offset);
@@ -1050,7 +1068,7 @@ ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int leve
             elements[i].time = 0.0f;
             elements[i].status = 0;
 
-            ClearVector(dirc);
+            sceVu0UnitVector(dirc);
             dirc[1] = atan2f(spP[2] - tposP[2], ccGetDist(spP, tposP));
             dirc[2] = ccGetDirc(spP, tposP);
             sceVu0CopyVector(elements[i].elm->m_dirc, dirc);
@@ -1063,7 +1081,7 @@ ccConvergenceElement::ccConvergenceElement(ccSkill* skillPtr, int attr, int leve
             elm->SetScaleAnm(0.0f, 2.5f, 30.0f);
             elm->m_scaleAccel[0] = elm->m_scaleAccel[1] = elm->m_scaleAccel[2] = 0.01f;
 
-            ClearVector(elm->m_speed);
+            sceVu0UnitVector(elm->m_speed);
             sceVu0SubVector(elm->m_speed, ep, sp);
             sceVu0ScaleVector(elm->m_speed, elm->m_speed, 0.2f);
             sceVu0CopyVector(elm->m_sp, sp);
@@ -1153,7 +1171,7 @@ void ccConvergenceElement::Main()
                         sceVu0FVECTOR v;
 
                         elements[i].status++;
-                        ClearVector(elm->m_speed);
+                        sceVu0UnitVector(elm->m_speed);
                         sceVu0SubVector(elm->m_speed, m_tPos, elm->m_pos);
                         sceVu0ScaleVector(elm->m_speed, elm->m_speed, 0.1f);
                         sceVu0CopyVector(elm->m_sp, elm->m_pos);
@@ -1256,7 +1274,7 @@ void ccConvergenceElement::Main()
                         sceVu0FVECTOR v;
 
                         elements[i].status++;
-                        ClearVector(elm->m_speed);
+                        sceVu0UnitVector(elm->m_speed);
                         sceVu0SubVector(elm->m_speed, m_tPos, elm->m_pos);
                         sceVu0ScaleVector(elm->m_speed, elm->m_speed, 0.1f);
                         sceVu0CopyVector(elm->m_sp, elm->m_pos);
@@ -1293,7 +1311,7 @@ void ccConvergenceElement::Main()
                         }
 
                         if (ringTex != -1) {
-                            ClearVector(dirc);
+                            sceVu0UnitVector(dirc);
                             dirc[1] = ccRandF(3.1415927f);
                             dirc[2] = ccRandF(3.1415927f);
                             effSummonRingElement(pos, dirc, ringTex);
@@ -1403,7 +1421,7 @@ void ccConvergenceElement::Shock3(float* _pos)
     sceVu0FVECTOR r;
     float v;
 
-    ClearVector(r);
+    sceVu0UnitVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
     v = 45.0f;
@@ -1425,7 +1443,7 @@ void ccConvergenceElement::Shock4(float* _pos)
     sceVu0FVECTOR r;
     float v;
 
-    ClearVector(r);
+    sceVu0UnitVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
     v = 45.0f;
@@ -1436,7 +1454,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         sceVu0FVECTOR spd;
         float s;
 
-        ClearVector(spd);
+        sceVu0UnitVector(spd);
         s = 5.0f;
         eff = effExplode3(_pos, spd, s, 0);
         if (eff) {
@@ -1448,7 +1466,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         ccEffectElement* eff;
         sceVu0FVECTOR spd;
         float s;
-        ClearVector(spd);
+        sceVu0UnitVector(spd);
         s = 5.0f;
         eff = effExplode3(_pos, spd, s, 1);
         if (eff) {
@@ -1462,7 +1480,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         ccEffectElement* eff;
         sceVu0FVECTOR spd;
         float s;
-        ClearVector(spd);
+        sceVu0UnitVector(spd);
         s = 5.0f;
         eff = effExplode3(_pos, spd, s, 3);
         if (eff) {
@@ -1475,7 +1493,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         ccEffectElement* eff;
         sceVu0FVECTOR spd;
         float s;
-        ClearVector(spd);
+        sceVu0UnitVector(spd);
         s = 5.0f;
         eff = effExplode3(_pos, spd, s, 2);
         if (eff) {
@@ -1502,7 +1520,7 @@ void ccConvergenceElement::Shock4(float* _pos)
         ccEffectElement* eff;
         sceVu0FVECTOR spd;
         float s;
-        ClearVector(spd);
+        sceVu0UnitVector(spd);
         s = 5.0f;
         eff = effExplode3(_pos, spd, s, 4);
         if (eff) {
@@ -1824,7 +1842,7 @@ void ccIceUpheavalMngrElement::Delete()
     float v = 45.0f;
     ccEffect* eff;
     sceVu0FVECTOR s;
-    ClearVector(s);
+    sceVu0UnitVector(s);
     for (int i = 0; i < 8; i++) {
         d[1] = 0.7853982f;
         d[2] = ccRandF(3.1415927f);
@@ -2080,8 +2098,8 @@ void ccIceUpheavalMngrElement::_SetupLevel3()
     sceVu0FVECTOR ss;
     sceVu0FVECTOR es;
     int i;
-    ClearVector(ss);
-    ClearVector(es);
+    sceVu0UnitVector(ss);
+    sceVu0UnitVector(es);
 
     es[0] = es[1] = 1.0f;
     es[2] = 5.0f;
@@ -2119,9 +2137,9 @@ void ccIceUpheavalMngrElement::_SetupLevel4()
 
     ccTransPosW2P(posP, m_pos);
 
-    ClearVector(ss);
-    ClearVector(es);
-    ClearVector(accel);
+    sceVu0UnitVector(ss);
+    sceVu0UnitVector(es);
+    sceVu0UnitVector(accel);
     ss[0] = ss[1] = 3.0f;
     ss[2] = 0.01f;
     es[0] = es[1] = 3.0f;
@@ -2136,8 +2154,8 @@ void ccIceUpheavalMngrElement::_SetupLevel4()
 
     elements = m_elements;
 
-    ClearVector(ss);
-    ClearVector(es);
+    sceVu0UnitVector(ss);
+    sceVu0UnitVector(es);
 
     es[0] = es[1] = 1.0f;
     for (i = 0; i < 128; i++) {
@@ -2225,7 +2243,6 @@ void ccTreeUpheavalMngrElement::Main()
 
 void ccTreeUpheavalMngrElement::_Level3()
 {
-    // Unused
 
     int count = m_count++;
     int s;
@@ -2285,7 +2302,7 @@ void ccTreeUpheavalMngrElement::_Level4()
     sceVu0FVECTOR scale;
     sceVu0FVECTOR dirc;
     float t;
-    int cnt; // Unused
+    int cnt;
     sceVu0CopyVector(pos, animate->m_pos);
     sceVu0CopyVector(dirc, animate->m_dirc);
     sceVu0CopyVector(scale, animate->m_scale);
@@ -2344,7 +2361,6 @@ void ccTreeUpheavalMngrElement::_Level4()
         break;
     }
     case 1: {
-        // Unused
 
         int count = m_count++;
         int s;
@@ -2469,7 +2485,7 @@ void ccTreeUpheavalMngrElement::_SetupLevel4()
     animate->SetScaleAnm(0.0f, 5.0f, 15.0f);
     sceVu0CopyVector(animate->m_pos, m_pos);
 
-    ClearVector(m_treeOffset);
+    sceVu0UnitVector(m_treeOffset);
     m_anmRoots = new ccAnm;
     m_anmRoots->SetAnm(ccsc, "ANM_x403", 0);
 
@@ -2516,7 +2532,6 @@ void ccSoilUpheavalMngrElement::Main()
 
 void ccSoilUpheavalMngrElement::_Level3()
 {
-    // Unused
 
     int count = m_count++;
     int s;
@@ -2691,7 +2706,7 @@ ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
             sceVu0CopyVector(spP, tposP);
         }
         else {
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[0] = 100.0 + fabs(ccRandF(500.0f));
 
             sceVu0UnitMatrix(mat);
@@ -2707,7 +2722,7 @@ ccFireSummonElement::ccFireSummonElement(ccSkill* skillPtr, int level)
 
         m_elements[i].interval = i * 5 / 2 + 1;
 
-        ClearVector(dirc);
+        sceVu0UnitVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(sp, dirc, 0xA2);
@@ -2793,7 +2808,7 @@ ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
         for (int i = 0; i < m_elmNum; i++) {
             sceVu0FVECTOR dirc;
 
-            ClearVector(dirc);
+            sceVu0UnitVector(dirc);
             dirc[1] = ccRandF(3.1415927f);
             dirc[2] = ccRandF(3.1415927f);
             effSummonRingElement(sp, dirc, 0xA1);
@@ -2806,7 +2821,7 @@ ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
             sceVu0FVECTOR dirc;
             elm = &elements[i].elm;
 
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[0] = 100.0f + ccRandF(500.0f);
 
             sceVu0UnitMatrix(mat);
@@ -2822,7 +2837,7 @@ ccWaterSummonsElement::ccWaterSummonsElement(ccSkill* skillPtr, int level)
 
             elements[i].interval = i * 5 / 2 + 1;
 
-            ClearVector(dirc);
+            sceVu0UnitVector(dirc);
             dirc[1] = ccRandF(3.1415927f);
             dirc[2] = ccRandF(3.1415927f);
             effSummonRingElement(sp, dirc, 0xA1);
@@ -2877,7 +2892,7 @@ void ccWaterSummonsElement::Level4()
         if (!elements->elm.m_delFlag) {
             if (--elements->interval <= 0) {
                 if (elements->interval == 0) {
-                    ClearVector(r);
+                    sceVu0UnitVector(r);
                     r[0] = DEG2RAD(-0x4000);
                     r[2] = ccRandF(3.1415927f);
                     v = 45.0f;
@@ -2981,7 +2996,7 @@ void ccThunderSummonsElement::_EntryThunder(int num)
 
         radius = abs(ccRandF(500.0f));
 
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = radius;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -3022,7 +3037,6 @@ void ccThunderSummonsElement::_Init()
     sceVu0FVECTOR ep;
     sceVu0FVECTOR epP;
     sceVu0FMATRIX mat;
-    // Unused
     memset(m_smallThunderTbl, 0, sizeof(m_smallThunderTbl));
 
     thunder = m_thunderTbl;
@@ -3035,7 +3049,7 @@ void ccThunderSummonsElement::_Init()
         ccTransPosW2P(spP, m_basePos);
         spP[2] += 2000.0f;
 
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = abs(ccRandF(100.0f));
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -3043,7 +3057,7 @@ void ccThunderSummonsElement::_Init()
         sceVu0AddVector(spP, spP, offset);
         ccTransPosP2W(sp, spP);
 
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = abs(ccRandF(100.0f));
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -3063,7 +3077,7 @@ void ccThunderSummonsElement::_Init()
     for (int i = 0; i < levelCnt[m_level - 1]; i++) {
         sceVu0FVECTOR dirc;
 
-        ClearVector(dirc);
+        sceVu0UnitVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_basePos, dirc, 0xA3);
@@ -3155,7 +3169,7 @@ void ccThunderSummonsElement::Main()
                         if (!stbl->status && thunder->m_status[0]) {
                             sceVu0FVECTOR v;
 
-                            ClearVector(v);
+                            sceVu0UnitVector(v);
                             effExplode3(thunder->m_ep, v, 2.0f, 2);
                             effSummonRingElement(thunder->m_ep, m_dirc, 0xC3);
                             stbl->status++;
@@ -3286,7 +3300,7 @@ ccDarkSummonsElement::ccDarkSummonsElement(ccSkill* skillPtr, int level)
     int ringNum = 16;
     sceVu0FVECTOR dirc;
     for (int i = 0; i < ringNum; i++) {
-        ClearVector(dirc);
+        sceVu0UnitVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_pos, dirc, 0xA5);
@@ -3435,7 +3449,7 @@ void ccDarkSummonsElement::Main()
                 }
 
                 elements->splineTime += 0.03f;
-                ClearVector(dirc);
+                sceVu0UnitVector(dirc);
                 dirc[1] = atan2f(posP[2] - nposP[2], ccGetDist(posP, nposP));
                 dirc[2] = ccGetDirc(posP, nposP);
                 sceVu0CopyVector(elm->m_dirc, dirc);
@@ -3504,7 +3518,7 @@ void ccDarkSummonsElement::Main()
                     ccEffectElement* eff;
                     sceVu0FVECTOR spd;
 
-                    ClearVector(spd);
+                    sceVu0UnitVector(spd);
                     eff = effExplode3(elm->m_ep, spd, 1.0f, 4);
                     if (eff) {
                         eff->SetScaleAnm(1.0f, 3.0f, 15.0f);
@@ -3574,7 +3588,7 @@ void ccDarkSummonsElement::EntryBall(int num)
 
         ccTransPosW2P(posP, m_pos);
 
-        ClearVector(dirc);
+        sceVu0UnitVector(dirc);
         dirc[1] = -1.5707964f;
         dirc[2] = ccRandF(3.1415927f);
 
@@ -3639,20 +3653,20 @@ void ccDarkSummonsElement::EntryBat()
 
         ccTransPosW2P(posP, m_pos);
 
-        ClearVector(dirc);
+        sceVu0UnitVector(dirc);
         dirc[1] = abs(ccRandF(3.1415927f));
         dirc[2] = ccRandF(3.1415927f);
 
         dist = 500.0f + abs(ccRandF(500.0f));
 
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = dist;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrix(mat, mat, dirc);
         sceVu0ApplyMatrix(offset, mat, offset);
         sceVu0AddVector(elements[index].cpP[0], posP, offset);
 
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = dist;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, dirc[2]);
@@ -3719,7 +3733,7 @@ ccSoilSummonsElement::ccSoilSummonsElement(ccSkill* skillPtr, int level)
     m_elements = new ELEMENT_T[m_elmNum];
     elements = m_elements;
     for (i = 0; i < m_elmNum; i++) {
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = 1000.0 + fabs(ccRandF(500.0f));
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixY(mat, mat, -1.0 * fabs(ccRandF(3.1415927f)));
@@ -3739,7 +3753,7 @@ ccSoilSummonsElement::ccSoilSummonsElement(ccSkill* skillPtr, int level)
         elements[i].status = 0;
         elements[i].interval = (i / 2) * 5;
 
-        ClearVector(dirc);
+        sceVu0UnitVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(basePos, dirc, 0xA7);
@@ -3791,7 +3805,7 @@ void ccSoilSummonsElement::Main()
                 radZ = ccGetDirc(posP, epP);
                 speed = ElementSpeedX(elm);
 
-                ClearVector(offset);
+                sceVu0UnitVector(offset);
                 offset[0] = speed;
                 sceVu0UnitMatrix(mat);
                 sceVu0RotMatrixY(mat, mat, radY);
@@ -3807,7 +3821,7 @@ void ccSoilSummonsElement::Main()
                 if (ccGetDist3D(posP, epP) <= 10.0f + speed) {
                     effSummonRingElement(elm->m_pos, elm->m_dirc, 0xC4);
                     if (m_level == 4) {
-                        ClearVector(spd);
+                        sceVu0UnitVector(spd);
                         sceVu0CopyVector(pos, elm->m_pos);
                         pos[0] += ccRandF(100.0f);
                         pos[1] += ccRandF(100.0f);
@@ -3901,7 +3915,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
     ccParticleForceFieldParam* ff;
     sceVu0FVECTOR gpos;
     for (i = 0; i < ringNum[level - 1]; i++) {
-        ClearVector(dirc);
+        sceVu0UnitVector(dirc);
         dirc[1] = ccRandF(3.1415927f);
         dirc[2] = ccRandF(3.1415927f);
         effSummonRingElement(m_pos, dirc, 0xA4);
@@ -3942,7 +3956,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
         for (i = 0; i < 32; i++) {
             elm = &needle[i].elm;
 
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[2] = 500.0 + fabs(ccRandF(500.0f));
             sceVu0AddVector(cpP, spP, offset);
             ccTransPosP2W(needle[i].cp[0], cpP);
@@ -3950,7 +3964,7 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
             elm->m_dirc[1] = atan2f(spP[2] - cpP[2], ccGetDist(spP, cpP));
             elm->m_dirc[2] = ccGetDirc(spP, cpP);
 
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[0] = 1000.0 * (1.0 - fabs(ccRandF(0.5f)));
             sceVu0UnitMatrix(mat);
             sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -3973,13 +3987,13 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
     ROOTS_T* roots = m_rootsTbl;
     float rot = 0.0f;
     for (int i = 0; i < 8; roots++, i++) {
-        sceVu0FVECTOR posP;
+        sceVu0FVECTOR pP;
 
         sceVu0CopyVector(roots->pos, m_pos);
-        ccTransPosW2P(posP, m_pos);
-        posP[0] += 100.0f * cosf(rot);
-        posP[1] += 100.0f * sinf(rot);
-        ccTransPosP2W(roots->pos, posP);
+        ccTransPosW2P(pP, m_pos);
+        pP[0] += 100.0f * cosf(rot);
+        pP[1] += 100.0f * sinf(rot);
+        ccTransPosP2W(roots->pos, pP);
 
         rot += 0.7853982f;
         if (rot > 3.1415927f) {
@@ -4185,7 +4199,7 @@ void ccTreeSummonsElement::Main()
                         needle[i].status++;
                         needle[i].interval = 0;
                         elm->SetFade(1.0f, 0.0f, 15.0f);
-                        ClearVector(dirc);
+                        sceVu0UnitVector(dirc);
                         dirc[1] = ccRandF(3.1415927f);
                         dirc[2] = ccRandF(3.1415927f);
                         effSummonRingElement(elm->m_pos, dirc, 0xC4);
@@ -4276,7 +4290,7 @@ ccGoblinSummonsElement::ccGoblinSummonsElement(ccSkill* skillPtr, int level)
             sceVu0CopyVector(sp, m_tPos);
             ccTransPosW2P(spP, sp);
 
-            ClearVector(offset);
+            sceVu0UnitVector(offset);
             offset[0] = 100.0 + fabs(ccRandF(400.0f));
             offset[2] = 680.0f;
 
@@ -4405,7 +4419,7 @@ void ccGoblinSummonsElement::Main()
                 if (elm->m_pos[2] <= elm->m_ep[2]) {
                     elm->m_delFlag = 1;
                     elm->m_gpTail->pauseFlag = 1;
-                    ClearVector(v);
+                    sceVu0UnitVector(v);
                     effExplode3(elm->m_ep, v, 1.5f, -1);
                     effSkillBreakSE(m_pos, 16);
                     v[0] = DEG2RAD(-0x4000);
@@ -4447,8 +4461,8 @@ void ccGoblinSummonsElement::Main()
             splineTime = elements->splineTime;
             splineTime += elements->splineSpd;
             if (splineTime >= 1.0f) {
-                ClearVector(spd);
-                ClearVector(dirc);
+                sceVu0UnitVector(spd);
+                sceVu0UnitVector(dirc);
                 elements->status = 0;
                 if (i & 1) {
                     eff = effExplode3(elements->ep, spd, 2.0f, -1);
@@ -4520,7 +4534,7 @@ void ccGoblinSummonsElement::_EntryElement(int n)
         if (index == -1) {
             break;
         }
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         sceVu0UnitMatrix(mat);
         offset[0] = 100.0 + fabs(ccRandF(1000.0f));
 
@@ -4532,7 +4546,7 @@ void ccGoblinSummonsElement::_EntryElement(int n)
         ccTransPosP2W(elm->cp[0], cpP);
         ccTransPosP2W(elm->cp[1], cpP);
 
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = fabs(ccRandF(500.0f));
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -5040,8 +5054,6 @@ void ccDarkElement::Draw()
 ccThunderElement::ccThunderElement()
 {
     ccStream* ccscPtcl = ccStream::GetCCSAdrs("particle");
-
-    // Unused
 
     m_bow = new ccClump(ccscPtcl, "CMP_x012");
     m_bow->SetFogSw(0);
@@ -5552,12 +5564,12 @@ static inline void SoilBurst(ccSoilUpheavalElement* e)
 {
     float r[4];
 
-    ClearVector(r);
+    sceVu0UnitVector(r);
     r[0] = DEG2RAD(-0x4000);
     r[2] = ccRandF(3.1415927f);
     effUpheavalFragment(e->m_pos, r, 40.0f, 2, 0);
     effRadiateSomething2(e->m_pos, r, 45.0f, e->m_attr, 4);
-    ClearVector(r);
+    sceVu0UnitVector(r);
     r[0] = DEG2RAD(-0x4000);
     effUpheavalFlash(e->m_pos, r, 40.0f, 6, 0);
     effSummonRingElement(e->m_sp, e->m_dirc, 0xCA);
@@ -5707,7 +5719,7 @@ void ccTreeUpheavalElement::Draw()
             effUpheavalFragment(m_pos, r, 40.0f, 2, 2);
             effRadiateSomething2(m_pos, r, 45.0f, m_attr, 4);
 
-            ClearVector(r);
+            sceVu0UnitVector(r);
             r[0] = DEG2RAD(-0x4000);
             effUpheavalFlash(m_pos, r, 40.0f, 6, 2);
 
@@ -6035,7 +6047,7 @@ void ccEnergyGrowElement::_Entry(int n)
             if (!tbl->status) {
                 rnd = radRnd + fabs(ccRandF(1.0f - radRnd));
 
-                ClearVector(offset);
+                sceVu0UnitVector(offset);
                 offset[0] = radius * rnd;
                 sceVu0UnitMatrix(mat);
                 sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
@@ -6170,7 +6182,7 @@ ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
     float radius = 300.0f;
     m_index = 0;
     for (int i = 0; i < 3; i++) {
-        ClearVector(m_offsets[i]);
+        sceVu0UnitVector(m_offsets[i]);
         m_offsets[i][0] = radius * cosf(r);
         m_offsets[i][1] = radius * sinf(r);
 
@@ -6180,7 +6192,7 @@ ccTornadeElement::ccTornadeElement(ccSkill* skillPtr, int level)
         }
     }
 
-    ClearVector(m_offsets[3]);
+    sceVu0UnitVector(m_offsets[3]);
 }
 
 void ccTornadeElement::Main()
@@ -6219,15 +6231,16 @@ void ccTornadeElement::_Level3()
     int START_2[4] = { 30, 35, 40, 45 };
     int BLUR = START_2[0] + 10;
 
-    int TC1 = START_2[1] + 5;
-    int TC2 = TC1 + 5;
-    int TC3 = TC2 + 5;
-    int TC4 = TC3 + 5;
-    int TC5 = TC4 + 5;
-    int TC6 = TC5 + 5;
-    int TC7 = TC6 + 5;
-    int TC8 = TC7 + 5;
-    int TC9 = TC8 + 5;
+    const int LAG = 5;
+    int TC1 = START_2[1] + LAG;
+    int TC2 = TC1 + LAG;
+    int TC3 = TC2 + LAG;
+    int TC4 = TC3 + LAG;
+    int TC5 = TC4 + LAG;
+    int TC6 = TC5 + LAG;
+    int TC7 = TC6 + LAG;
+    int TC8 = TC7 + LAG;
+    int TC9 = TC8 + LAG;
 
     int count = m_count++;
     sceVu0FVECTOR tPos;
@@ -6274,6 +6287,7 @@ void ccTornadeElement::_Level3()
         index = 2;
     }
     if (index >= 0) {
+        const int level = 2;
         int sndcode[4] = { 0x3A, 0x3B, 0x3C, 0x3D };
         sceVu0FVECTOR p;
 
@@ -6283,7 +6297,7 @@ void ccTornadeElement::_Level3()
 
         ccSeOn3D(sndcode[m_level - 1], p);
 
-        EntryRings(m_index++, m_skillPtr->param, 2);
+        EntryRings(m_index++, m_skillPtr->param, level);
     }
 
     if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
@@ -6316,15 +6330,16 @@ void ccTornadeElement::_Level4()
     int START_2[4] = { 30, 35, 40, 45 };
     int BLUR = START_2[0] + 10;
 
-    int TC1 = START_2[3] + 5;
-    int TC2 = TC1 + 5;
-    int TC3 = TC2 + 5;
-    int TC4 = TC3 + 5;
-    int TC5 = TC4 + 5;
-    int TC6 = TC5 + 5;
-    int TC7 = TC6 + 5;
-    int TC8 = TC7 + 5;
-    int TC9 = TC8 + 5;
+    const int LAG = 5;
+    int TC1 = START_2[3] + LAG;
+    int TC2 = TC1 + LAG;
+    int TC3 = TC2 + LAG;
+    int TC4 = TC3 + LAG;
+    int TC5 = TC4 + LAG;
+    int TC6 = TC5 + LAG;
+    int TC7 = TC6 + LAG;
+    int TC8 = TC7 + LAG;
+    int TC9 = TC8 + LAG;
 
     int count = m_count++;
     sceVu0FVECTOR tPos;
@@ -6486,8 +6501,8 @@ void effThunderShock(float* pos, int type)
         type = 0;
     }
 
-    ClearVector(dirc);
-    ClearVector(spd);
+    sceVu0UnitVector(dirc);
+    sceVu0UnitVector(spd);
 
     effSummonRingElement(pos, dirc, 200);
 
@@ -6614,7 +6629,7 @@ ccThunderBoltElement::ccThunderBoltElement(float* vec, int SetTime, float Ran, i
         DefaultData.RandAngle = RandAngle;
         DefaultData.Mode = Thunder_Mode;
         DefaultData.EFF_SW = flg;
-        ClearVector(DefaultData.OffSet);
+        sceVu0UnitVector(DefaultData.OffSet);
         sceVu0CopyVector(DefaultData.RndPoint, RndPoint);
     }
 
@@ -6667,7 +6682,7 @@ void ccThunderBoltElement::UnitPoint()
 
     for (i = 0; i < Num; i++) {
         sceVu0UnitMatrix(mat);
-        ClearVector(tbl->spot);
+        sceVu0UnitVector(tbl->spot);
 
         sceVu0RotMatrixZ(mat, mat, ccRandF(3.1415927f));
 
@@ -6741,7 +6756,7 @@ void ccThunderBoltElement::Draw()
     range = 0.0011111111f * ModelRange;
 
     for (i = 0; i < num; i++) {
-        ClearVector(tempSpotNew);
+        sceVu0UnitVector(tempSpotNew);
 
         scale = DefaultScale + fabs(ccRandF(RandScale));
 
@@ -6752,7 +6767,7 @@ void ccThunderBoltElement::Draw()
             sceVu0UnitMatrix(Mat);
             sceVu0CopyMatrix(TestMat, Mat);
 
-            ClearVector(NewPos);
+            sceVu0UnitVector(NewPos);
 
             Mat[0][0] = scale;
             Mat[1][1] = range;
@@ -6799,7 +6814,7 @@ void ccThunderBoltElement::Draw()
     }
 }
 
-ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
+ccResistantShieldElement::ccResistantShieldElement(ccChar* target, int type)
 {
     ccStream* ccsc = ccStream::GetCCSAdrs("particle");
 
@@ -6818,7 +6833,7 @@ ccResistantShieldElement::ccResistantShieldElement(ccChar* ch, int type)
         m_anmShield->SetAnm(ccsc, "ANM_x069", 0);
     }
 
-    m_targetChar = ch;
+    m_targetChar = target;
 }
 
 ccResistantShieldElement::~ccResistantShieldElement()
@@ -6860,7 +6875,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, int size)
     int charType = ch->GetType();
     sceVu0FVECTOR scale;
 
-    ClearVector(scale);
+    sceVu0UnitVector(scale);
 
     if (charType & 0x60) {
         float s = 0.0f;
@@ -6939,7 +6954,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
 
     eff = new ccResistantShieldElement(ch, type);
     if (eff && ccEffectElementManager::GetInstance()->Entry(eff)) {
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[1] -= 0.5f * ch->base->width;
         offset[2] = 0.5f * ch->base->height;
         sceVu0CopyVector(eff->m_offset, offset);
@@ -6950,7 +6965,7 @@ ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale)
         sceVu0CopyVector(posP, ch->posP);
         sceVu0CopyVector(tposP, ch->affectPerson->posP);
 
-        ClearVector(dirc);
+        sceVu0UnitVector(dirc);
         dirc[2] = ccGetDirc(posP, tposP);
 
         sceVu0CopyVector(eff->m_dirc, dirc);

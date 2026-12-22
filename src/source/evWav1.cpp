@@ -1,8 +1,7 @@
 #include "source/seWavTbl.h"
 #include "source/voice_data.inc"
 
-// Unified Vol 1 event voice tables (Main from origin/infection, Sub from Quarantine)
-
+// Infection main events and Quarantine side events.
 VOICE_DATA evm101Tbl[3] = {
     { 0, 248216 },
     { 249856, 521216 },

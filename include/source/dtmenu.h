@@ -82,8 +82,8 @@ public:
     /* 0x48 */ ccSprite* menuMask;
     /* 0x4C */ ccNoiz* menuNoiz;
     ccMenuList menuListDt[kDtMenuCount];
-    /* 0x210 */ ccTscb* tscb;
-    /* 0x214 */ int temp[8];
+    /* 0x1F0 */ ccTscb* tscb;
+    /* 0x1F4 */ int temp[8];
 
     void SetDispFlag(short f);
     int CheckMenuType();
@@ -118,7 +118,7 @@ public:
     {
         return openReqNum;
     }
-}; /* size 0x234 */
+}; /* size 0x214 */
 
 extern ccDtMenu* dtMenu;
 

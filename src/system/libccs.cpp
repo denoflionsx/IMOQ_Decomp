@@ -663,16 +663,16 @@ static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, 
 // Groups of 16-bit vertex triples, each padded to a word
 static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& dataPtr, AnimationSlots& slots)
 {
-    unsigned int n;
+    unsigned int mmatNum;
     unsigned int i;
-    unsigned int m;
+    unsigned int vertexNum;
     unsigned int j;
     unsigned int alc = slots.Get(readPtr->ReadU32());
     *((unsigned int*&)dataPtr)++ = alc;
-    n = CopyU32(readPtr, dataPtr);
-    for (i = 0; i < n; i++) {
-        m = CopyU32(readPtr, dataPtr);
-        for (j = 0; j < m; j++) {
+    mmatNum = CopyU32(readPtr, dataPtr);
+    for (i = 0; i < mmatNum; i++) {
+        vertexNum = CopyU32(readPtr, dataPtr);
+        for (j = 0; j < vertexNum; j++) {
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();

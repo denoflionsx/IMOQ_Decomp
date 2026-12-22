@@ -1137,41 +1137,41 @@ int ccNavi::LinkInfo(short* bp, int x, int y)
 
 int ccNavi::MinimumLinkDirc(short* bp, int x, int y)
 {
-    signed short n;
     signed short m;
+    signed short n;
     signed short d;
 
-    m = 0x7FFF;
+    n = 0x7FFF;
     d = -1;
 
     if (y - 1 >= mapY) {
-        n = bp[(y - 1) + (x << 8)];
-        if (n >= 0 && n < m) {
-            m = n;
+        m = bp[(y - 1) + (x << 8)];
+        if (m >= 0 && m < n) {
+            n = m;
             d = 0;
         }
     }
 
     if (x + 1 < mapX + mapS) {
-        n = bp[y + ((x + 1) << 8)];
-        if (n >= 0 && n < m) {
-            m = n;
+        m = bp[y + ((x + 1) << 8)];
+        if (m >= 0 && m < n) {
+            n = m;
             d = 1;
         }
     }
 
     if (y + 1 < mapY + mapS) {
-        n = bp[(y + 1) + (x << 8)];
-        if (n >= 0 && n < m) {
-            m = n;
+        m = bp[(y + 1) + (x << 8)];
+        if (m >= 0 && m < n) {
+            n = m;
             d = 2;
         }
     }
 
     if (x - 1 >= mapX) {
-        n = bp[y + ((x - 1) << 8)];
-        if (n >= 0 && n < m) {
-            m = n;
+        m = bp[y + ((x - 1) << 8)];
+        if (m >= 0 && m < n) {
+            n = m;
             d = 3;
         }
     }

@@ -580,7 +580,7 @@ public:
     /* 0x18 */ ccBufferShade_sc* sd;
     /* 0x1C */ BossSkillName* bsn;
 
-    ccStrEffectCtrl(ccStream* stream);
+    ccStrEffectCtrl(ccStream* l_ccs);
 
     ~ccStrEffectCtrl()
     {
@@ -614,7 +614,7 @@ public:
         }
     }
 
-    void Ctrl();
+    void SetPacket();
 }; /* size 0x20 */
 
 class ccEventObjTbl {
@@ -716,15 +716,15 @@ static_assert(sizeof(ccStrPart) == 0xC);
 // the vptr GCC places at offset 0; a list member here would be read as the object.
 class ccPartCreate : public ccPartList {
 public:
-    /* 0x08 */ int time;
-    /* 0x0C */ int timeEnd;
-    /* 0x10 */ int birthNum1;
-    /* 0x14 */ int birthNum2;
-    /* 0x18 */ int birthCnt1;
-    /* 0x1C */ int birthCnt2;
-    /* 0x20 */ int numCnt;
-    /* 0x24 */ int NumCnt;
-    /* 0x28 */ int maxNum;
+    /* 0x0C */ int time;
+    /* 0x10 */ int timeEnd;
+    /* 0x14 */ int birthNum1;
+    /* 0x18 */ int birthNum2;
+    /* 0x1C */ int birthCnt1;
+    /* 0x20 */ int birthCnt2;
+    /* 0x24 */ int numCnt;
+    /* 0x28 */ int NumCnt;
+    /* 0x2C */ int maxNum;
 
     virtual ~ccPartCreate()
     {
@@ -886,8 +886,8 @@ public:
 
     ccEffPart0580()
     {
-        ClearVector(pos);
-        ClearVector(spd);
+        sceVu0UnitVector(pos);
+        sceVu0UnitVector(spd);
         ZeroVector(acl);
         patNow = 0;
         patNum = 0;
@@ -969,7 +969,7 @@ static void Func_str0581(ccTscb* tscb);
 static void Func_str0610(ccTscb* tscb);
 static void Func_str9001(ccTscb* tscb);
 static void Func_str9000(ccTscb* tscb);
-static void Func_str9203(ccTscb* tscb);
+static void Func_str9003(ccTscb* tscb);
 static void Func_str0710(ccTscb* tscb);
 static void Func_str0770(ccTscb* tscb);
 static void Func_str0780(ccTscb* tscb);
@@ -983,15 +983,13 @@ static void Func_str1050(ccTscb* tscb);
 static void Func_str1070(ccTscb* tscb);
 static void Func_str1090(ccTscb* tscb);
 static void Func_str9204(ccTscb* tscb);
-static void Func_str3010(ccTscb* tscb);
+static void Func_str3000(ccTscb* tscb);
 static void Func_str9902(ccTscb* tscb);
 static void Func_str9903(ccTscb* tscb);
 
 static const float charHeightTbl[18] = { 160.0f, 190.0f, 190.0f, 190.0f, 185.0f, 220.0f, 180.0f, 180.0f, 210.0f,
                                          190.0f, 150.0f, 170.0f, 170.0f, 175.0f, 170.0f, 165.0f, 160.0f, 210.0f };
 ccLayer* strEffLayer;
-extern const float strViewHeight;
-extern const float strViewWidth;
 static sceVu0FVECTOR vecWork[8];
 static int vecWorkCnt;
 
@@ -1036,9 +1034,9 @@ public:
         fontDy = 24;
     }
 
-    void Fade();
-    void SetMes(char* str);
-    void SetMes(char* str, int last);
+    void Ctrl();
+    void SetMes(const char* mes);
+    void SetMes(const char* mes, int lnum);
 
     void SetAlpha(float a)
     {
@@ -1161,7 +1159,7 @@ ccStrMsgLine::~ccStrMsgLine()
 }
 
 // Steps alpha toward alphaEnd and applies it to every line
-void ccStrMsg::Fade()
+void ccStrMsg::Ctrl()
 {
     int i;
 
@@ -1185,12 +1183,12 @@ void ccStrMsg::Fade()
 }
 
 // Splits str at newlines into up to 10 lines of at most 40 bytes
-void ccStrMsg::SetMes(char* str)
+void ccStrMsg::SetMes(const char* mes)
 {
     int i;
-    int len;
+    int mesNum;
     int j;
-    char* s;
+    const char* mesTop;
 
     for (i = 0; i < lineNum; i++) {
         ml[i].mes[0] = 0;
@@ -1198,40 +1196,40 @@ void ccStrMsg::SetMes(char* str)
     lineNum = 0;
 
     for (i = 0; i < std::ssize(ml); i++) {
-        s = str;
-        for (len = 0; *str != '\n' && *str != 0; str++, len++) {
+        mesTop = mes;
+        for (mesNum = 0; *mes != '\n' && *mes != 0; mes++, mesNum++) {
         }
 
-        if (len > 40) {
-            len = 40;
+        if (mesNum > 40) {
+            mesNum = 40;
         }
 
-        for (j = 0; j < len; j++) {
-            ml[i].mes[j] = s[j];
+        for (j = 0; j < mesNum; j++) {
+            ml[i].mes[j] = mesTop[j];
         }
 
         ml[i].mes[j] = 0;
-        ml[i].mesNum = len;
+        ml[i].mesNum = mesNum;
         ml[i].xpos = 0;
         ml[i].ypos = fontDy * i;
-        if (*str == 0) {
+        if (*mes == 0) {
             lineNum = i + 1;
             return;
         }
 
-        str++;
+        mes++;
     }
 
     lineNum = i;
 }
 
 // Takes NUL-separated lines up to line index last
-void ccStrMsg::SetMes(char* str, int last)
+void ccStrMsg::SetMes(const char* mes, int lnum)
 {
     int i;
-    int len;
+    int mesNum;
     int j;
-    char* s;
+    const char* mesTop;
 
     for (i = 0; i < lineNum; i++) {
         ml[i].mes[0] = 0;
@@ -1239,28 +1237,28 @@ void ccStrMsg::SetMes(char* str, int last)
     lineNum = 0;
 
     for (i = 0; i < std::ssize(ml); i++) {
-        s = str;
-        for (len = 0; *str != 0; str++, len++) {
+        mesTop = mes;
+        for (mesNum = 0; *mes != 0; mes++, mesNum++) {
         }
 
-        if (len > 40) {
-            len = 40;
+        if (mesNum > 40) {
+            mesNum = 40;
         }
 
-        for (j = 0; j < len; j++) {
-            ml[i].mes[j] = s[j];
+        for (j = 0; j < mesNum; j++) {
+            ml[i].mes[j] = mesTop[j];
         }
 
         ml[i].mes[j] = 0;
-        ml[i].mesNum = len;
+        ml[i].mesNum = mesNum;
         ml[i].xpos = 0;
         ml[i].ypos = fontDy * i;
-        if (i >= last) {
+        if (i >= lnum) {
             lineNum = i + 1;
             return;
         }
 
-        str++;
+        mes++;
     }
 
     lineNum = i;
@@ -1296,8 +1294,8 @@ public:
 
     void Disp()
     {
-        msg[0]->Fade();
-        msg[1]->Fade();
+        msg[0]->Ctrl();
+        msg[1]->Ctrl();
         msg[0]->Disp();
         msg[1]->Disp();
     }
@@ -1330,7 +1328,7 @@ void ccStrMsgEasy::SetMes(char* str, int frames)
             return;
         }
 
-        msg[msgf]->SetMes((char*)msgTbl[msgCnt].str, 3);
+        msg[msgf]->SetMes(msgTbl[msgCnt].str, 3);
         msgCnt++;
     }
 
@@ -1343,7 +1341,7 @@ void ccStrMsgEasy::SetMes(char* str, int frames)
 // Shows lines 0 to 3 of data in the current message
 void ccStrMsgEasy::SetMes(ccEvMsgData* data, int frames)
 {
-    msg[msgf]->SetMes((char*)data->str, 3);
+    msg[msgf]->SetMes(data->str, 3);
     msg[msgf]->CenterX(256);
     msg[msgf]->CenterY(175);
     msg[msgf]->FadeIn(frames);
@@ -1403,17 +1401,16 @@ found:
     return coord;
 }
 
-extern const BossSkillNameTbl bossSkillNameTbl[7];
-const BossSkillNameTbl bossSkillNameTbl[7] = {
+static const BossSkillNameTbl bossSkillNameTbl[7] = {
     { "xeffect", "TEX_detadrain", 0 }, { "x01", "TEX_kbi_skl", 2 }, { "x02", "TEX_kbi_skl", 2 }, { "x03", "TEX_kbi_skl", 2 },
     { "x04", "TEX_kbi_skl", 2 },       { "x51", "TEX_gol_skl", 1 }, { "x71", "TEX_tal_skl", 1 },
 };
 
 // Both are out of line, after the part classes.
-ccStrEffectCtrl::ccStrEffectCtrl(ccStream* stream)
+ccStrEffectCtrl::ccStrEffectCtrl(ccStream* l_ccs)
 {
-    ccs = stream;
-    layer = new ccLayer(100, stream->defaultLayer->view);
+    ccs = l_ccs;
+    layer = new ccLayer(100, l_ccs->defaultLayer->view);
     rn = new ccRasterNoizeSDM_sc(ccs, layer);
     fd = new ccScFade_sc(ccs, layer);
     bs = new ccBufferSampling_sc(ccs, layer);
@@ -1422,7 +1419,7 @@ ccStrEffectCtrl::ccStrEffectCtrl(ccStream* stream)
     bsn = 0;
 }
 
-void ccStrEffectCtrl::Ctrl()
+void ccStrEffectCtrl::SetPacket()
 {
     bs->Ctrl();
     fd->Ctrl();
@@ -1587,7 +1584,7 @@ static void Func_str8000(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -1658,7 +1655,7 @@ static void Func_str8800(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -1731,7 +1728,7 @@ static void Func_str9001(ccTscb* tscb)
             Func_str9001sub(eventExNoteParam, ectrl, ccs);
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -1762,8 +1759,8 @@ static void Func_str9000(ccTscb* tscb)
 
     view = ccs->defaultLayer->view;
     {
-        float h = strViewHeight;
-        float w = strViewWidth;
+        float h = LAYER_H;
+        float w = LAYER_W;
         float h2 = h - 60.0f;
         float sy = h2 / h;
         SetWideFrame(view, w, h, h2, sy);
@@ -1827,14 +1824,14 @@ static void Func_str9000(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
 
     tscb->Breath(1);
 
-    view->SetFrame(0.0f, 0.0f, strViewWidth, strViewHeight, strViewWidth / 2.0f, strViewHeight / 2.0f, 1.0f, 1.0f);
+    view->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H, LAYER_W / 2.0f, LAYER_H / 2.0f, 1.0f, 1.0f);
 
     delete ectrl;
 
@@ -1844,7 +1841,7 @@ static void Func_str9000(ccTscb* tscb)
     }
 }
 
-static void Func_str9203(ccTscb* tscb)
+static void Func_str9003(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -1878,7 +1875,7 @@ static void Func_str9203(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -1929,7 +1926,7 @@ static void Func_str7100(ccTscb* tscb)
                 break;
             }
         }
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
     tscb->Breath(1);
@@ -1999,7 +1996,7 @@ static void Func_str0001(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
     bs->flag = 0;
@@ -2042,7 +2039,7 @@ static void Func_str0150(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -2121,7 +2118,7 @@ static void Func_str0300(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -2180,7 +2177,7 @@ static void Func_str0240(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -2275,7 +2272,7 @@ static void Func_str0250(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -2367,7 +2364,7 @@ static void Func_str0570(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -2772,7 +2769,7 @@ static void Func_str0580(ccTscb* tscb)
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -2782,7 +2779,7 @@ static void Func_str0580(ccTscb* tscb)
     bs->execTime = 0;
     bs->fadeTime = 0;
 
-    ectrl->Ctrl();
+    ectrl->SetPacket();
 
     tscb->Breath(1);
 
@@ -2790,12 +2787,12 @@ static void Func_str0580(ccTscb* tscb)
     delete evobj;
 
     while (tscb->param[1] != 2) {
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
     for (int i = 0; i < 3; i++) {
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -2928,7 +2925,7 @@ static void Func_str0581(ccTscb* tscb)
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -2970,7 +2967,7 @@ static void Func_str0090(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -3015,7 +3012,7 @@ static void Func_str0301(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -3058,7 +3055,7 @@ static void Func_str0350(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -3108,7 +3105,7 @@ static void Func_str0305(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -3183,7 +3180,7 @@ static void Func_str0110(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -3289,7 +3286,7 @@ static void Func_str0120(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -3308,7 +3305,7 @@ static void Func_str0130(ccTscb* tscb)
     ccStrEffectCtrl* ectrl;
     ccs = (ccStream*)GetParam(tscb, 0);
     view = ccs->defaultLayer[0].view;
-    view->SetFrame(0.0f, 48.0f, strViewWidth, strViewHeight - 96.0f, strViewWidth / 2.0f, strViewHeight / 2.0f, 0.75f, 0.75f);
+    view->SetFrame(0.0f, 48.0f, LAYER_W, LAYER_H - 96.0f, LAYER_W / 2.0f, LAYER_H / 2.0f, 0.75f, 0.75f);
 
     ectrl = new ccStrEffectCtrl(ccs);
     ccScFade_sc* fd = ectrl->fd;
@@ -3326,7 +3323,7 @@ static void Func_str0130(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -3334,7 +3331,7 @@ static void Func_str0130(ccTscb* tscb)
     bs->execTime = 0;
     bs->fadeTime = 0;
 
-    view->SetFrame(0.0f, 0.0f, strViewWidth, strViewHeight, strViewWidth / 2.0f, strViewHeight / 2.0f, 1.0f, 1.0f);
+    view->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H, LAYER_W / 2.0f, LAYER_H / 2.0f, 1.0f, 1.0f);
     tscb->Breath(1);
 
     delete ectrl;
@@ -3386,7 +3383,7 @@ static void Func_str0610(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -3396,19 +3393,14 @@ static void Func_str0610(ccTscb* tscb)
 }
 
 // str0710's closing lines, then their parody-mode versions
-extern const char str0710ClosingLine1[];
-extern const char str0710ClosingLine2[];
-extern const char str0710ClosingParody1[];
-extern const char str0710ClosingParody2[];
-extern const ccEventObjTbl evObjTbl0710[6];
-const char str0710ClosingLine1[] = "We had come so far,\nbut we knew so little...";
-const char str0710ClosingLine2[] = "And now, the true battle is\nabout to begin...";
-const char str0710ClosingParody1[] =
+static const char str0710mes00[] = "We had come so far,\nbut we knew so little...";
+static const char str0710mes01[] = "And now, the true battle is\nabout to begin...";
+static const char str0710mes00p[] =
     "\x82\xA8\x82\xEA\x82\xBD\x82\xBF\x82\xCD\x81\x41\x89\xBD\x82\xE0\x82\xED\x82\xA9\x82\xC1\x82\xBF\x82\xE1\x82\xA2\x82\xC8\x82\xA9\x82\xC1\x82\xBD\x81\x42";
-const char str0710ClosingParody2[] = "\x82\xDC\x82\x9F\x81\x41\x82\xBB\x82\xA4\x82\xA2\x82\xA4\x82\xB1\x82\xC6\x81\x63\x81\x63";
+static const char str0710mes01p[] = "\x82\xDC\x82\x9F\x81\x41\x82\xBB\x82\xA4\x82\xA2\x82\xA4\x82\xB1\x82\xC6\x81\x63\x81\x63";
 
 // The same objects as str0581
-const ccEventObjTbl evObjTbl0710[6] = {
+static const ccEventObjTbl eventObjTbl_0710[6] = {
     { 0, "EXT_t0", 2, &p0580_0 },   { 602, "EXT_t0", 0, &p0580_1 },       { 603, "EXT_t0", 0, &p0580_1 },
     { 604, "EXT_t0", 0, &p0580_1 }, { 607, "OBJ_marker01", 0, &p0580_4 }, { 100000, 0, 0, 0 },
 };
@@ -3426,7 +3418,7 @@ static void Func_str0710(ccTscb* tscb)
     ccBufferSampling_sc* bs;
     ccBufferReverce_sc* br;
     ccBufferShade_sc* sd;
-    ccStrMsg* msg;
+    ccStrMsg* msg2;
     ccStrMsg* msg1;
     ccLayer* msgLayer;
     ccAnmNote* eventExNote;
@@ -3436,7 +3428,7 @@ static void Func_str0710(ccTscb* tscb)
     ccs->defaultLayer[0].view->divZ = 3000.0f;
     ccse = GetSceneStream("str0710e");
     smeff = (ccEffChunk*)ccse->GetChunkAdrsF("EFF_x001", 0);
-    evobj = new ccEventObj(ccs, &evObjTbl0710[0]);
+    evobj = new ccEventObj(ccs, &eventObjTbl_0710[0]);
     part = new ccStrPartGrp;
     ectrl = new ccStrEffectCtrl(ccs);
     rn = ectrl->rn;
@@ -3444,12 +3436,12 @@ static void Func_str0710(ccTscb* tscb)
     bs = ectrl->bs;
     br = ectrl->br;
     sd = ectrl->sd;
-    msg = new ccStrMsg;
+    msg2 = new ccStrMsg;
     msg1 = new ccStrMsg;
     msgLayer = new ccLayer(1000, sysLayer.view);
-    msg->SetLayer(msgLayer);
-    msg->SetAlpha(0.0f);
-    msg->SetColor(2);
+    msg2->SetLayer(msgLayer);
+    msg2->SetAlpha(0.0f);
+    msg2->SetColor(2);
     msg1->SetLayer(msgLayer);
     msg1->SetAlpha(0.0f);
     msg1->SetColor(2);
@@ -3519,18 +3511,18 @@ static void Func_str0710(ccTscb* tscb)
                     break;
                 case 700:
                     do {
-                        msg->SetMes(saveData->parodyFlag == 0 ? (char*)str0710ClosingLine1 : (char*)str0710ClosingParody1);
+                        msg2->SetMes(saveData->parodyFlag == 0 ? str0710mes00 : str0710mes00p);
                     } while (0);
-                    msg->CenterX(256);
-                    msg->CenterY(175);
-                    msg->FadeIn();
+                    msg2->CenterX(256);
+                    msg2->CenterY(175);
+                    msg2->FadeIn();
                     break;
                 case 709:
-                    msg->FadeOut();
+                    msg2->FadeOut();
                     break;
                 case 710:
                     do {
-                        msg1->SetMes(saveData->parodyFlag == 0 ? (char*)str0710ClosingLine2 : (char*)str0710ClosingParody2);
+                        msg1->SetMes(saveData->parodyFlag == 0 ? str0710mes01 : str0710mes01p);
                     } while (0);
                     msg1->CenterX(256);
                     msg1->CenterY(175);
@@ -3573,11 +3565,11 @@ static void Func_str0710(ccTscb* tscb)
 
         ccLayer::active = ccs->defaultLayer;
         part->Ctrl();
-        msg->Fade();
-        msg->Disp();
-        msg1->Fade();
+        msg2->Ctrl();
+        msg2->Disp();
+        msg1->Ctrl();
         msg1->Disp();
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -3586,7 +3578,7 @@ static void Func_str0710(ccTscb* tscb)
     bs->execTime = 0;
     bs->fadeTime = 0;
     tscb->Breath(1);
-    delete msg;
+    delete msg2;
     delete msg1;
     delete msgLayer;
     delete part;
@@ -3617,7 +3609,7 @@ static void Func_str0770(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -3658,7 +3650,7 @@ static void Func_str0780(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -3715,7 +3707,7 @@ static void Func_str0820(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -3762,7 +3754,7 @@ static void Func_str0821(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -3831,7 +3823,7 @@ static void Func_str0880(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -3891,7 +3883,7 @@ static void Func_str0932(ccTscb* tscb)
         }
 
         // ectrl->Ctrl() written out
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -3956,16 +3948,16 @@ static void Func_str1040(ccTscb* tscb)
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 700:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg_31D010[16] : &strMsg_31D170[16], 20);
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[16] : &out_strMsg1040p[16], 20);
                 break;
             case 710:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg_31D010[17] : &strMsg_31D170[17], 20);
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[17] : &out_strMsg1040p[17], 20);
                 break;
             case 720:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg_31D010[18] : &strMsg_31D170[18], 20);
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[18] : &out_strMsg1040p[18], 20);
                 break;
             case 730:
-                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg_31D010[19] : &strMsg_31D170[19], 20);
+                msg->SetMes(saveData->parodyFlag == 0 ? &strMsg1040[19] : &out_strMsg1040p[19], 20);
                 break;
             case 709:
             case 719:
@@ -3992,7 +3984,7 @@ static void Func_str1040(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         msg->Disp();
         tscb->Breath(1);
     }
@@ -4065,7 +4057,7 @@ static void Func_str1041(ccTscb* tscb)
         }
 
         // ectrl->Ctrl() written out
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
@@ -4133,7 +4125,7 @@ static void Func_str1050(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -4144,16 +4136,16 @@ static void Func_str1050(ccTscb* tscb)
 
 class ccObjPartParam1070 {
 public:
-    /* 0x00 */ float radius;
-    /* 0x04 */ float radius2;
-    /* 0x08 */ float ang;
-    /* 0x0C */ float ang2;
-    /* 0x10 */ float angSpd;
-    /* 0x14 */ float angSpd2;
-    /* 0x18 */ float zpos;
-    /* 0x1C */ float zpos2;
-    /* 0x20 */ float zspd;
-    /* 0x24 */ float zspd2;
+    /* 0x00 */ float rr0;
+    /* 0x04 */ float rr1;
+    /* 0x08 */ float roll0;
+    /* 0x0C */ float roll1;
+    /* 0x10 */ float rspd0;
+    /* 0x14 */ float rspd1;
+    /* 0x18 */ float zpos0;
+    /* 0x1C */ float zpos1;
+    /* 0x20 */ float zspd0;
+    /* 0x24 */ float zspd1;
     /* 0x28 */ float yrot;
     /* 0x2C */ float yrot2;
     /* 0x30 */ float zrot;
@@ -4161,7 +4153,7 @@ public:
     /* 0x38 */ ccPartCreateParam create;
 }; /* size 0x44 */
 
-// A part circling the stream origin at radius, angle ang turning by angSpd
+// The part orbits the stream origin at radius rr and angular speed rspd.
 class ccObjPart1070 : public ccStrPart {
 public:
     /* 0x10 */ ccObj obj;
@@ -4170,9 +4162,9 @@ public:
     /* 0xE0 */ sceVu0FVECTOR rot;
     /* 0xF0 */ sceVu0FVECTOR rotspd;
     /* 0x100 */ sceVu0FVECTOR scale;
-    /* 0x110 */ float ang;
-    /* 0x114 */ float angSpd;
-    /* 0x118 */ float radius;
+    /* 0x110 */ float rpos;
+    /* 0x114 */ float rspd;
+    /* 0x118 */ float rr;
 
     virtual ~ccObjPart1070()
     {
@@ -4216,25 +4208,25 @@ public:
 }; /* size 0x44 */
 static_assert(sizeof(ccObjPartCreate1070) == 0x44);
 
-class ccPartScale1070 {
+class Part1070Tbl {
 public:
-    /* 0x00 */ int no;
+    /* 0x00 */ int num;
     /* 0x04 */ float scale;
 }; /* size 0x8 */
 
 int ccObjPart1070::Ctrl()
 {
-    sceVu0FVECTOR v;
+    sceVu0FVECTOR v0;
 
-    ccRotate(ang, angSpd);
-    v[0] = radius * sinf(ang);
-    v[1] = radius * cosf(ang);
-    v[2] = v[3] = 0.0f;
+    ccRotate(rpos, rspd);
+    v0[0] = rr * sinf(rpos);
+    v0[1] = rr * cosf(rpos);
+    v0[2] = v0[3] = 0.0f;
     sceVu0AddVector(pos, pos, spd);
     ccRotate(rot[1], rotspd[1]);
     ccRotate(rot[2], rotspd[2]);
-    sceVu0AddVector(v, v, pos);
-    obj.SetMatrix_PosRotXYZScale(v, rot, scale);
+    sceVu0AddVector(v0, v0, pos);
+    obj.SetMatrix_PosRotXYZScale(v0, rot, scale);
     if (pos[2] > 200.0f && !obj.CheckBoundingBox()) {
         return 1;
     }
@@ -4244,7 +4236,7 @@ int ccObjPart1070::Ctrl()
 }
 
 // Object number and scale of each part
-static const ccPartScale1070 partScaleTbl1070[10] = {
+static const Part1070Tbl part1070Tbl[10] = {
     { 4, 1.5f }, { 5, 0.8f }, { 4, 1.2f }, { 2, 0.6f }, { 4, 0.9f }, { 4, 0.6f }, { 1, 0.4f }, { 0, 0.2f }, { 2, 1.0f }, { 1, 0.7f },
 };
 
@@ -4254,7 +4246,7 @@ int ccObjPartCreate1070::Ctrl()
     int num;
     StrObjPartCreateScratch* s;
     ccObjPart1070* op;
-    float a;
+    float opa;
     int rnum;
 
     if (param) {
@@ -4263,19 +4255,19 @@ int ccObjPartCreate1070::Ctrl()
             s = (StrObjPartCreateScratch*)ccSpadAlloc(sizeof(StrObjPartCreateScratch));
             op = new ccObjPart1070;
             op->Link(&grp->root);
-            op->radius = param->radius + StrRandF(param->radius2);
-            a = param->ang + StrRandF(param->ang2) - 180.0f;
-            if (a > 180.0f) {
-                a -= 360.0f;
+            op->rr = param->rr0 + StrRandF(param->rr1);
+            opa = param->roll0 + StrRandF(param->roll1) - 180.0f;
+            if (opa > 180.0f) {
+                opa -= 360.0f;
             }
-            a *= 0.017453292f;
-            op->ang = a;
-            op->angSpd = (3.1415927f * (param->angSpd + StrRandF(param->angSpd2))) / 180.0f;
-            ClearVector(s->v0);
-            s->v0[2] = param->zpos + StrRandF(param->zpos2);
+            opa *= 0.017453292f;
+            op->rpos = opa;
+            op->rspd = (3.1415927f * (param->rspd0 + StrRandF(param->rspd1))) / 180.0f;
+            sceVu0UnitVector(s->v0);
+            s->v0[2] = param->zpos0 + StrRandF(param->zpos1);
             sceVu0CopyVector(op->pos, s->v0);
             ZeroVector(s->v0);
-            s->v0[2] = param->zspd + StrRandF(param->zspd2);
+            s->v0[2] = param->zspd0 + StrRandF(param->zspd1);
             sceVu0CopyVector(op->spd, s->v0);
 
             ZeroVector(s->v0);
@@ -4288,9 +4280,9 @@ int ccObjPartCreate1070::Ctrl()
             sceVu0CopyVector(op->rotspd, s->v1);
 
             rnum = StrRand(10);
-            s->v0[0] = s->v0[1] = s->v0[2] = partScaleTbl1070[rnum].scale;
+            s->v0[0] = s->v0[1] = s->v0[2] = part1070Tbl[rnum].scale;
             sceVu0CopyVector(op->scale, s->v0);
-            op->obj.Init(chunk[partScaleTbl1070[rnum].no], 0, 0);
+            op->obj.Init(chunk[part1070Tbl[rnum].num], 0, 0);
             ccSys->spadAdrs = (upointer)s;
         }
     }
@@ -4298,13 +4290,13 @@ int ccObjPartCreate1070::Ctrl()
     return time < timeEnd ? 0 : 1;
 }
 
-static ccObjPartParam1070 p1070 = { 2900.0f, 1000.0f, -15.0f, 10.0f, 0.0f, 0.0f, 0.0f, 500.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
-static ccObjPartParam1070 p1070_1 = { 2900.0f, 1000.0f, -15.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 2048, 0, 300 } };
-static ccObjPartParam1070 p1070_2 = { 4000.0f, 2200.0f, 20.0f, 10.0f, 0.0f, 0.0f, 0.0f, 500.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
-static ccObjPartParam1070 p1070_3 = { 4000.0f, 2200.0f, 20.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 2048, 0, 200 } };
-static ccObjPartParam1070 p1070_4 = { 3000.0f, 2000.0f, 150.0f, 120.0f, 0.0f, 1.0f, 1000.0f, 2000.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
-static ccObjPartParam1070 p1070_5 = { 3000.0f, 2000.0f, 120.0f, 120.0f, 0.0f, 1.0f, 500.0f, 1000.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 3072, 0, 200 } };
-static ccObjPartParam1070 p1070_6 = { 1000.0f, 4000.0f, 15.0f, 200.0f, 0.0f, 1.0f, 0.0f, 3000.0f, 10.0f, 30.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 262144, 0, 1 } };
+static ccObjPartParam1070 param1070_1s = { 2900.0f, 1000.0f, -15.0f, 10.0f, 0.0f, 0.0f, 0.0f, 500.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
+static ccObjPartParam1070 param1070_1 = { 2900.0f, 1000.0f, -15.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 2048, 0, 300 } };
+static ccObjPartParam1070 param1070_2s = { 4000.0f, 2200.0f, 20.0f, 10.0f, 0.0f, 0.0f, 0.0f, 500.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
+static ccObjPartParam1070 param1070_2 = { 4000.0f, 2200.0f, 20.0f, 10.0f, 0.0f, 0.0f, 0.0f, 0.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 2048, 0, 200 } };
+static ccObjPartParam1070 param1070_4s = { 3000.0f, 2000.0f, 150.0f, 120.0f, 0.0f, 1.0f, 1000.0f, 2000.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 65536, 0, 1 } };
+static ccObjPartParam1070 param1070_4 = { 3000.0f, 2000.0f, 120.0f, 120.0f, 0.0f, 1.0f, 500.0f, 1000.0f, 20.0f, 50.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 3072, 0, 200 } };
+static ccObjPartParam1070 param1070_5 = { 1000.0f, 4000.0f, 15.0f, 200.0f, 0.0f, 1.0f, 0.0f, 3000.0f, 10.0f, 30.0f, 1.0f, 5.0f, 2.0f, 10.0f, { 262144, 0, 1 } };
 
 static void Func_str1070(ccTscb* tscb)
 {
@@ -4315,51 +4307,51 @@ static void Func_str1070(ccTscb* tscb)
     ccBufferSampling_sc* bs = ectrl->bs;
     ccBufferReverce_sc* br = ectrl->br;
     ccBufferShade_sc* sd = ectrl->sd;
-    ccObjChunk* chunk[8];
-    ccStream* partStream = GetSceneStream("str1070e");
-    const char* objName[6] = { "OBJ_xpart00", "OBJ_xpart01", "OBJ_xpart02", "OBJ_xpart03", "OBJ_xpart04", "OBJ_xpart05" };
-    ccStrPartGrp* grp;
+    ccObjChunk* objChunk[6];
+    ccStream* ccse = GetSceneStream("str1070e");
+    const char* objChunkName[6] = { "OBJ_xpart00", "OBJ_xpart01", "OBJ_xpart02", "OBJ_xpart03", "OBJ_xpart04", "OBJ_xpart05" };
+    ccStrPartGrp* part;
     int i;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
     unsigned int tim;
 
     for (i = 0; i < 6; i++) {
-        chunk[i] = (ccObjChunk*)partStream->GetChunkAdrsF(objName[i], 0);
+        objChunk[i] = (ccObjChunk*)ccse->GetChunkAdrsF(objChunkName[i], 0);
     }
 
-    grp = new ccStrPartGrp;
+    part = new ccStrPartGrp;
     while (!tscb->param[1] && (ccs->state & 0x40)) {
         switch (FrameNow(ccs)) {
         case 260:
-            grp->Clear();
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070);
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_1);
+            part->Clear();
+            ccObjPartCreate1070::Create(part, objChunk, 0, &param1070_1s);
+            ccObjPartCreate1070::Create(part, objChunk, 0, &param1070_1);
             break;
         case 261:
             sd->EnableDepth(2, 7, 500.0f, 2.0f, 64);
             break;
         case 411:
-            grp->Clear();
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_2);
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_3);
+            part->Clear();
+            ccObjPartCreate1070::Create(part, objChunk, 0, &param1070_2s);
+            ccObjPartCreate1070::Create(part, objChunk, 0, &param1070_2);
             break;
         case 505:
             sd->EnableDepth(1, 7, 3100.0f, 1.0f, 80);
-            grp->Clear();
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_4);
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_5);
+            part->Clear();
+            ccObjPartCreate1070::Create(part, objChunk, 0, &param1070_4s);
+            ccObjPartCreate1070::Create(part, objChunk, 0, &param1070_4);
             break;
         case 636:
             sd->EnableDepth(2, 8, 2500.0f, 2.0f, 64);
-            grp->Clear();
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_4);
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_5);
+            part->Clear();
+            ccObjPartCreate1070::Create(part, objChunk, 0, &param1070_4s);
+            ccObjPartCreate1070::Create(part, objChunk, 0, &param1070_4);
             break;
         case 781:
             sd->EnableDepth(2, 8, 8500.0f, 1.3f, 80);
-            grp->Clear();
-            ccObjPartCreate1070::Create(grp, chunk, 0, &p1070_6);
+            part->Clear();
+            ccObjPartCreate1070::Create(part, objChunk, 0, &param1070_5);
             break;
         case 932:
             sd->flag = 0;
@@ -4399,15 +4391,15 @@ static void Func_str1070(ccTscb* tscb)
         }
 
         ccLayer::active = ccs->defaultLayer;
-        grp->Ctrl();
+        part->Ctrl();
         // ectrl->Ctrl() written out; CtrlRn stays
-        ectrl->Ctrl();
+        ectrl->SetPacket();
 
         tscb->Breath(1);
     }
 
     tscb->Breath(1);
-    delete grp;
+    delete part;
     delete ectrl;
     ccDeleteThread(tscb);
 }
@@ -4468,7 +4460,7 @@ static void Func_str1090(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -4491,8 +4483,8 @@ static void Func_str9204(ccTscb* tscb)
     SetEffLayerView(ccs);
     view = ccs->defaultLayer->view;
     {
-        float h = strViewHeight;
-        float w = strViewWidth;
+        float h = LAYER_H;
+        float w = LAYER_W;
         float h2 = h - 60.0f;
         float sy = h2 / h;
         SetWideFrame(view, w, h, h2, sy);
@@ -4527,19 +4519,19 @@ static void Func_str9204(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
     tscb->Breath(1);
-    view->SetFrame(0.0f, 0.0f, strViewWidth, strViewHeight, strViewWidth / 2.0f, strViewHeight / 2.0f, 1.0f, 1.0f);
+    view->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H, LAYER_W / 2.0f, LAYER_H / 2.0f, 1.0f, 1.0f);
     delete ectrl;
     ccDeleteThread(tscb);
 }
 
-static const sceVu0FVECTOR hitRot3010[2] = { { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f } };
-static void Func_str3010(ccTscb* tscb)
+static void Func_str3000(ccTscb* tscb)
 {
+    static const sceVu0FVECTOR hitRot3000[2] = { { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f } };
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
     ccScFade_sc* fd;
@@ -4567,7 +4559,7 @@ static void Func_str3010(ccTscb* tscb)
             switch (eventExNoteParam) {
             case 600:
             case 601:
-                EmitSceneHit(eventExNote, hitRot3010[hitRotCnt++], strEffLayer);
+                EmitSceneHit(eventExNote, hitRot3000[hitRotCnt++], strEffLayer);
                 break;
             case 809:
                 tim = FrameEnd(ccs) - FrameNow(ccs);
@@ -4591,7 +4583,7 @@ static void Func_str3010(ccTscb* tscb)
             bs->Enable(1.005f, 0.0f, (alpha << 24) + 0x808080);
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -4600,7 +4592,7 @@ static void Func_str3010(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1195(ccTscb* tscb)
+static void Func_str1195(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -4623,7 +4615,7 @@ void Func_str1195(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -4632,12 +4624,12 @@ void Func_str1195(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1200(ccTscb* tscb)
+static void Func_str1200(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
     ccScFade_sc* fd;
-    ccStrMsgEasy* msg;
+    ccStrMsgEasy* mes;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
 
@@ -4646,7 +4638,7 @@ void Func_str1200(ccTscb* tscb)
     DisableSceneFog(ccs, fogOffTown3a);
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
-    msg = new ccStrMsgEasy(saveData->parodyFlag == 0 ? strMsg_31D760 : strMsg_31DBA0);
+    mes = new ccStrMsgEasy(saveData->parodyFlag == 0 ? strMsg1200 : strMsg1200p);
     fd->Entry(1, 0, 0x40000000);
     while (!tscb->param[1]) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
@@ -4654,12 +4646,12 @@ void Func_str1200(ccTscb* tscb)
             case 700:
             case 710:
             case 720:
-                msg->SetMes((char*)0, 20);
+                mes->SetMes((char*)0, 20);
                 break;
             case 709:
             case 719:
             case 729:
-                msg->Next();
+                mes->Next();
                 break;
             case 900:
             case 910:
@@ -4681,18 +4673,18 @@ void Func_str1200(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
-        msg->Disp();
+        ectrl->SetPacket();
+        mes->Disp();
         tscb->Breath(1);
     }
 
     tscb->Breath(1);
-    delete msg;
+    delete mes;
     delete ectrl;
     ccDeleteThread(tscb);
 }
 
-void Func_str1210(ccTscb* tscb)
+static void Func_str1210(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -4730,7 +4722,7 @@ void Func_str1210(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -4739,7 +4731,7 @@ void Func_str1210(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1250(ccTscb* tscb)
+static void Func_str1250(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -4769,7 +4761,7 @@ void Func_str1250(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -4784,7 +4776,7 @@ static const sceVu0FVECTOR hitRot1270[4] = {
     { 0.0f, 30.0f, 180.0f, 0.0f },
     { 0.0f, 90.0f, 180.0f, 0.0f },
 };
-void Func_str1270(ccTscb* tscb)
+static void Func_str1270(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -4831,7 +4823,7 @@ void Func_str1270(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -4840,7 +4832,7 @@ void Func_str1270(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1280(ccTscb* tscb)
+static void Func_str1280(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -4851,7 +4843,7 @@ void Func_str1280(ccTscb* tscb)
     sd = ectrl->sd;
     sd->EnableDepth(2, 8, 730.0f, 2.5f, 64);
     while (!tscb->param[1]) {
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -4860,7 +4852,7 @@ void Func_str1280(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1310(ccTscb* tscb)
+static void Func_str1310(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -4903,7 +4895,7 @@ void Func_str1310(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -4912,7 +4904,7 @@ void Func_str1310(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1420(ccTscb* tscb)
+static void Func_str1420(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -4949,7 +4941,7 @@ void Func_str1420(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -4958,13 +4950,13 @@ void Func_str1420(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1430(ccTscb* tscb)
+static void Func_str1430(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
     ccScFade_sc* fd;
     ccBufferSampling_sc* bs;
-    ccStrMsgEasy* msg;
+    ccStrMsgEasy* mes;
     ccAnmNote* eventExNote;
     unsigned int eventExNoteParam;
 
@@ -4973,7 +4965,7 @@ void Func_str1430(ccTscb* tscb)
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
     bs = ectrl->bs;
-    msg = new ccStrMsgEasy(saveData->parodyFlag == 0 ? strMsg_211240 : strMsg_2112A0);
+    mes = new ccStrMsgEasy(saveData->parodyFlag == 0 ? strMsg1430a : strMsg1430ap);
     while (!tscb->param[1]) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -4986,13 +4978,13 @@ void Func_str1430(ccTscb* tscb)
             case 710:
             case 720:
             case 730:
-                msg->SetMes((char*)0, 20);
+                mes->SetMes((char*)0, 20);
                 break;
             case 709:
             case 719:
             case 729:
             case 739:
-                msg->Next();
+                mes->Next();
                 break;
             case 909:
             case 919:
@@ -5015,18 +5007,18 @@ void Func_str1430(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
-        msg->Disp();
+        ectrl->SetPacket();
+        mes->Disp();
         tscb->Breath(1);
     }
 
     tscb->Breath(1);
-    delete msg;
+    delete mes;
     delete ectrl;
     ccDeleteThread(tscb);
 }
 
-void Func_str1460(ccTscb* tscb)
+static void Func_str1460(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -5062,7 +5054,7 @@ void Func_str1460(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5071,7 +5063,7 @@ void Func_str1460(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1492(ccTscb* tscb)
+static void Func_str1492(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -5114,7 +5106,7 @@ void Func_str1492(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5123,7 +5115,7 @@ void Func_str1492(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1500(ccTscb* tscb)
+static void Func_str1500(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -5193,7 +5185,7 @@ void Func_str1500(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5202,7 +5194,7 @@ void Func_str1500(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1610(ccTscb* tscb)
+static void Func_str1610(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -5242,7 +5234,7 @@ void Func_str1610(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5251,7 +5243,7 @@ void Func_str1610(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str1620(ccTscb* tscb)
+static void Func_str1620(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -5286,7 +5278,7 @@ void Func_str1620(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5303,8 +5295,8 @@ static void Func_str9504(ccTscb* tscb)
     }
     ccView* view = ccs->defaultLayer[0].view;
     {
-        float h = strViewHeight;
-        float w = strViewWidth;
+        float h = LAYER_H;
+        float w = LAYER_W;
         float h2 = h - 60.0f;
         float sy = h2 / h;
         SetWideFrame(view, w, h, h2, sy);
@@ -5334,11 +5326,11 @@ static void Func_str9504(ccTscb* tscb)
                 break;
             }
         }
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
     tscb->Breath(1);
-    view->SetFrame(0.0f, 0.0f, strViewWidth, strViewHeight, strViewWidth / 2.0f, strViewHeight / 2.0f, 1.0f, 1.0f);
+    view->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H, LAYER_W / 2.0f, LAYER_H / 2.0f, 1.0f, 1.0f);
     delete ectrl;
     ccDeleteThread(tscb);
 }
@@ -5356,7 +5348,7 @@ void Func_str1800(ccTscb* tscb)
     SetEffLayerView(ccs);
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
-    msg = new ccStrMsgEasy(saveData->parodyFlag == 0 ? &strMsg_2112D0[2] : &strMsg_211A70[2]);
+    msg = new ccStrMsgEasy(saveData->parodyFlag == 0 ? &strMsg1800[2] : &strMsg1800p[2]);
     while (!tscb->param[1]) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -5373,7 +5365,7 @@ void Func_str1800(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         msg->Disp();
         tscb->Breath(1);
     }
@@ -5458,7 +5450,7 @@ void Func_str1930(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5540,7 +5532,7 @@ void Func_str1931(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5575,7 +5567,7 @@ void Func_str1940(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5670,7 +5662,7 @@ void Func_str1980(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5699,7 +5691,7 @@ void Func_str2020(ccTscb* tscb)
     fd = ectrl->fd;
     bs = ectrl->bs;
     br = ectrl->br;
-    msg = new ccStrMsgEasy(saveData->parodyFlag == 0 ? &strMsg_2114D0[20] : &strMsg_211C70[20]);
+    msg = new ccStrMsgEasy(saveData->parodyFlag == 0 ? &strMsg2020[20] : &strMsg2020p[20]);
     flashFlag = 0;
     flashCnt = 1;
     while (!tscb->param[1]) {
@@ -5713,7 +5705,7 @@ void Func_str2020(ccTscb* tscb)
 
         switch (FrameNow(ccs)) {
         case 5200:
-            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, strViewWidth, strViewHeight);
+            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
             break;
         }
 
@@ -5782,7 +5774,7 @@ void Func_str2020(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         msg->Disp();
         tscb->Breath(1);
     }
@@ -5802,12 +5794,12 @@ void Func_str2021(ccTscb* tscb)
 
     ectrl = new ccStrEffectCtrl(ccs);
     scFadeDef->Init();
-    scFadeDef->EntryFade(10, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, strViewWidth, strViewHeight);
+    scFadeDef->EntryFade(10, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
     while (!tscb->param[1]) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5868,7 +5860,7 @@ void Func_str2030(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5943,18 +5935,18 @@ void Func_str2031(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
     eventExTscb2 = tscb;
     while (tscb->param[1] != 2) {
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
     for (i = 0; i < 3; i++) {
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -5988,7 +5980,7 @@ void Func_str2032(ccTscb* tscb)
             break;
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6027,7 +6019,7 @@ void Func_str2060(ccTscb* tscb)
             break;
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6086,7 +6078,7 @@ void Func_str2061(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6110,11 +6102,11 @@ void Func_str2062(ccTscb* tscb)
         switch (FrameNow(ccs)) {
         case 638:
             scFadeDef->Init();
-            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, strViewWidth, strViewHeight);
+            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
             break;
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6136,14 +6128,14 @@ void Func_str2063(ccTscb* tscb)
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
     scFadeDef->Init();
-    scFadeDef->EntryFade(20, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, strViewWidth, strViewHeight);
+    scFadeDef->EntryFade(20, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
     while (!tscb->param[1]) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
             case 899:
                 tim = FrameEnd(ccs) - FrameNow(ccs);
                 scFadeDef->Init();
-                scFadeDef->EntryFade(tim ? tim : 1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, strViewWidth, strViewHeight);
+                scFadeDef->EntryFade(tim ? tim : 1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
                 break;
             case 999:
                 fd->Entry(20, 0xFFFFFF, 0x80FFFFFF);
@@ -6158,7 +6150,7 @@ void Func_str2063(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6177,19 +6169,19 @@ void Func_str2064(ccTscb* tscb)
     SetEffLayerView(ccs);
     ectrl = new ccStrEffectCtrl(ccs);
     scFadeDef->Init();
-    scFadeDef->EntryFade(10, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, strViewWidth, strViewHeight);
+    scFadeDef->EntryFade(10, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
         case 990:
             scFadeDef->Init();
-            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, strViewWidth, strViewHeight);
+            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
             break;
         }
 
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6210,12 +6202,12 @@ void Func_str2065(ccTscb* tscb)
     ectrl = new ccStrEffectCtrl(ccs);
     bs = ectrl->bs;
     scFadeDef->Init();
-    scFadeDef->EntryFade(10, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, strViewWidth, strViewHeight);
+    scFadeDef->EntryFade(10, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
         case 2600:
             scFadeDef->Init();
-            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, strViewWidth, strViewHeight);
+            scFadeDef->EntryFade(1, 0xFFFFFF, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
             break;
         }
 
@@ -6236,7 +6228,7 @@ void Func_str2065(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6258,7 +6250,7 @@ void Func_str2070(ccTscb* tscb)
     ectrl = new ccStrEffectCtrl(ccs);
     fd = ectrl->fd;
     scFadeDef->Init();
-    scFadeDef->EntryFade(60, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, strViewWidth, strViewHeight);
+    scFadeDef->EntryFade(60, 0x80FFFFFF, 0xFFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
     while (!tscb->param[1]) {
         while ((eventExNote = GetEventExNote(eventExNoteParam)) != 0) {
             switch (eventExNoteParam) {
@@ -6275,7 +6267,7 @@ void Func_str2070(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6294,8 +6286,8 @@ void Func_str9705(ccTscb* tscb)
     SetEffLayerView(ccs);
     view = ccs->defaultLayer->view;
     {
-        float h = strViewHeight;
-        float w = strViewWidth;
+        float h = LAYER_H;
+        float w = LAYER_W;
         float h2 = h - 60.0f;
         float sy = h2 / h;
         SetWideFrame(view, w, h, h2, sy);
@@ -6314,12 +6306,12 @@ void Func_str9705(ccTscb* tscb)
             break;
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
     tscb->Breath(1);
-    view->SetFrame(0.0f, 0.0f, strViewWidth, strViewHeight, strViewWidth / 2.0f, strViewHeight / 2.0f, 1.0f, 1.0f);
+    view->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H, LAYER_W / 2.0f, LAYER_H / 2.0f, 1.0f, 1.0f);
     delete ectrl;
     ccDeleteThread(tscb);
 }
@@ -6330,21 +6322,21 @@ static void Func_str9902(ccTscb* tscb)
     ccView* view;
     ccStrEffectCtrl* ectrl;
     ccBufferSampling_sc* bs;
-    int ccsnum;
+    int kyviaNum;
 
     SetEffLayerView(ccs);
     view = ccs->defaultLayer->view;
     {
-        float h = strViewHeight;
-        float w = strViewWidth;
+        float h = LAYER_H;
+        float w = LAYER_W;
         float h2 = h - 60.0f;
         float sy = h2 / h;
         SetWideFrame(view, w, h, h2, sy);
     }
     ectrl = new ccStrEffectCtrl(ccs);
     bs = ectrl->bs;
-    ccsnum = ccs->ccsName[5] - '0';
-    ectrl->bsn = new BossSkillName(&bossSkillNameTbl[ccsnum + 1]);
+    kyviaNum = ccs->ccsName[5] - '0';
+    ectrl->bsn = new BossSkillName(&bossSkillNameTbl[kyviaNum + 1]);
     while (!tscb->param[1]) {
         switch (FrameNow(ccs)) {
         case 13:
@@ -6366,12 +6358,12 @@ static void Func_str9902(ccTscb* tscb)
             break;
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
     tscb->Breath(1);
-    view->SetFrame(0.0f, 0.0f, strViewWidth, strViewHeight, strViewWidth / 2.0f, strViewHeight / 2.0f, 1.0f, 1.0f);
+    view->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H, LAYER_W / 2.0f, LAYER_H / 2.0f, 1.0f, 1.0f);
     delete ectrl;
     ccDeleteThread(tscb);
 }
@@ -6412,7 +6404,7 @@ static void Func_str9903(ccTscb* tscb)
             break;
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6421,7 +6413,7 @@ static void Func_str9903(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str9913(ccTscb* tscb)
+static void Func_str9913(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -6465,7 +6457,7 @@ void Func_str9913(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6474,7 +6466,7 @@ void Func_str9913(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str3001(ccTscb* tscb)
+static void Func_str3001(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -6486,7 +6478,7 @@ void Func_str3001(ccTscb* tscb)
     sd = ectrl->sd;
     sd->EnableDepth(2, 8, 8, 650.0f, 2.6f, 0x34);
     while (!tscb->param[1]) {
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6495,7 +6487,7 @@ void Func_str3001(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str3110(ccTscb* tscb)
+static void Func_str3110(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -6521,7 +6513,7 @@ void Func_str3110(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6530,7 +6522,7 @@ void Func_str3110(ccTscb* tscb)
     ccDeleteThread(tscb);
 }
 
-void Func_str3111(ccTscb* tscb)
+static void Func_str3111(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -6562,7 +6554,7 @@ void Func_str3111(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6572,7 +6564,7 @@ void Func_str3111(ccTscb* tscb)
 }
 
 static const sceVu0FVECTOR hitRot3200[2] = { { 0.0f, 30.0f, 180.0f, 0.0f }, { 0.0f, 30.0f, 0.0f, 0.0f } };
-void Func_str3200(ccTscb* tscb)
+static void Func_str3200(ccTscb* tscb)
 {
     ccStream* ccs = (ccStream*)GetParam(tscb, 0);
     ccStrEffectCtrl* ectrl;
@@ -6667,7 +6659,7 @@ void Func_str3200(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6713,7 +6705,7 @@ void Func_str3340(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6748,7 +6740,7 @@ void Func_str3420(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6783,7 +6775,7 @@ void Func_str3430(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6837,7 +6829,7 @@ void Func_str3440(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6903,7 +6895,7 @@ void Func_str3450(ccTscb* tscb)
             }
         }
 
-        ectrl->Ctrl();
+        ectrl->SetPacket();
         tscb->Breath(1);
     }
 
@@ -6924,30 +6916,30 @@ void Func_str0932(ccTscb* tscb);
 void Func_str1040(ccTscb* tscb);
 void Func_str1041(ccTscb* tscb);
 void Func_str1070(ccTscb* tscb);
-void Func_str1195(ccTscb* tscb);
-void Func_str1200(ccTscb* tscb);
-void Func_str1210(ccTscb* tscb);
-void Func_str1250(ccTscb* tscb);
-void Func_str1270(ccTscb* tscb);
-void Func_str1280(ccTscb* tscb);
-void Func_str1310(ccTscb* tscb);
-void Func_str1420(ccTscb* tscb);
-void Func_str1430(ccTscb* tscb);
-void Func_str1460(ccTscb* tscb);
-void Func_str1492(ccTscb* tscb);
-void Func_str1500(ccTscb* tscb);
-void Func_str1610(ccTscb* tscb);
-void Func_str1620(ccTscb* tscb);
-void Func_str3001(ccTscb* tscb);
-void Func_str3110(ccTscb* tscb);
-void Func_str3111(ccTscb* tscb);
-void Func_str3200(ccTscb* tscb);
+static void Func_str1195(ccTscb* tscb);
+static void Func_str1200(ccTscb* tscb);
+static void Func_str1210(ccTscb* tscb);
+static void Func_str1250(ccTscb* tscb);
+static void Func_str1270(ccTscb* tscb);
+static void Func_str1280(ccTscb* tscb);
+static void Func_str1310(ccTscb* tscb);
+static void Func_str1420(ccTscb* tscb);
+static void Func_str1430(ccTscb* tscb);
+static void Func_str1460(ccTscb* tscb);
+static void Func_str1492(ccTscb* tscb);
+static void Func_str1500(ccTscb* tscb);
+static void Func_str1610(ccTscb* tscb);
+static void Func_str1620(ccTscb* tscb);
+static void Func_str3001(ccTscb* tscb);
+static void Func_str3110(ccTscb* tscb);
+static void Func_str3111(ccTscb* tscb);
+static void Func_str3200(ccTscb* tscb);
 void Func_str7100(ccTscb* tscb);
 void Func_str9000(ccTscb* tscb);
 void Func_str9204(ccTscb* tscb);
 void Func_str9504(ccTscb* tscb);
 void Func_str9902(ccTscb* tscb);
-void Func_str9913(ccTscb* tscb);
+static void Func_str9913(ccTscb* tscb);
 void Func_str1800(ccTscb* tscb);
 void Func_str1930(ccTscb* tscb);
 void Func_str1931(ccTscb* tscb);
@@ -7015,16 +7007,16 @@ static const demoFuncTbl StreamDemoFuncTbl[121] = {
     { "str9301", Func_str9001 },
     { "str9202", Func_str8000 },
     { "str9302", Func_str8000 },
-    { "str9203", Func_str9203 },
-    { "str9303", Func_str9203 },
+    { "str9203", Func_str9003 },
+    { "str9303", Func_str9003 },
     { "str9207", Func_str9000 },
     { "str9304", Func_str9000 },
     { "str9902", Func_str9902 },
     { "str9903", Func_str9903 },
-    { "str3010", Func_str3010 },
-    { "str3020", Func_str3010 },
-    { "str3030", Func_str3010 },
-    { "str3040", Func_str3010 },
+    { "str3010", Func_str3000 },
+    { "str3020", Func_str3000 },
+    { "str3030", Func_str3000 },
+    { "str3040", Func_str3000 },
     { "str1195", Func_str1195 },
     { "str1200", Func_str1200 },
     { "str1210", Func_str1210 },
@@ -7043,8 +7035,8 @@ static const demoFuncTbl StreamDemoFuncTbl[121] = {
     { "str9501", Func_str9001 },
     { "str9402", Func_str8000 },
     { "str9502", Func_str8000 },
-    { "str9403", Func_str9203 },
-    { "str9503", Func_str9203 },
+    { "str9403", Func_str9003 },
+    { "str9503", Func_str9003 },
     { "str9408", Func_str9000 },
     { "str9505", Func_str9000 },
     { "str9504", Func_str9504 },
@@ -7077,8 +7069,8 @@ static const demoFuncTbl StreamDemoFuncTbl[121] = {
     { "str9801", Func_str9001 },
     { "str9602", Func_str8000 },
     { "str9702", Func_str8000 },
-    { "str9603", Func_str9203 },
-    { "str9703", Func_str9203 },
+    { "str9603", Func_str9003 },
+    { "str9703", Func_str9003 },
     { "str9604", Func_str9000 },
     { "str9706", Func_str9000 },
     { "str9824", Func_str9000 },
@@ -7172,6 +7164,3 @@ void ccSetStreamDemoThread(ccStream* ccs)
         eventExTscb->param[1] = 0;
     }
 }
-
-const float strViewHeight = 384.0f;
-const float strViewWidth = 512.0f;

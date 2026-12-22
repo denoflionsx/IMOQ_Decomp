@@ -28,9 +28,20 @@
 #include "source/boss08.h"
 #include <iterator>
 
+enum {
+    BOSS08_ACT_WAVE = 3,
+    BOSS08_ACT_BODYPRESS = 4,
+    BOSS08_ACT_STARDUST = 5,
+    BOSS08_ACT_RANDOMDRIVE = 20,
+    BOSS08B_ACT_SYBLY = 21,
+    BOSS08B_ACT_ROOTDRAIN = 22,
+    BOSS08B_ACT_SETUPBARRIER = 23,
+    BOSS08B_ACT_STREAM = 24,
+};
+
 class ccBoss08Root : public ccBoss {
 public:
-    /* 0x29350 */ int m_quakeTime;
+    /* 0x2934C */ int m_quakeTime;
 
     ccBoss08Root();
     void Think();
@@ -49,7 +60,7 @@ public:
 
     void Order(int order);
     ~ccBoss08Root();
-}; /* size 0x29360 */
+}; /* size 0x29350 */
 static_assert(sizeof(ccBoss08Root) == 0x29350);
 
 class ccBoss08_b : public ccBoss {
@@ -78,12 +89,12 @@ public:
         /* 0x1C */ int proccessCount;
     }; /* size 0x20 */
 
-    /* 0x29350 */ ccAnm* anmw;
-    /* 0x29354 */ ccAnm* m_anmBarrier;
-    /* 0x29358 */ ccObj* m_cmpBarrier;
-    /* 0x2935C */ int m_stageEff;
-    /* 0x29360 */ ccIBossEff* m_effStar;
-    /* 0x29364 */ ccIBossEff* m_bossEff;
+    /* 0x2934C */ ccAnm* anmw;
+    /* 0x29350 */ ccAnm* m_anmBarrier;
+    /* 0x29354 */ ccObj* m_cmpBarrier;
+    /* 0x29358 */ int m_stageEff;
+    /* 0x2935C */ ccIBossEff* m_effStar;
+    /* 0x29360 */ ccIBossEff* m_bossEff;
     /* 0x29370 */ ENTRYAFTERIMAGE_T m_eai;
     /* 0x293C0 */ ENTRYAFTERIMAGE_T m_eaiRD;
 
@@ -100,16 +111,16 @@ public:
     /* 0x29460 */ ENTRYAFTERIMAGE_T m_eaiBodyPress;
     /* 0x294B0 */ int m_rootAnmStatus;
     // The weakened barrier breaks on its own once this timer runs out
-    /* 0x294B4 */ int m_barrierTimer;
-    /* 0x294B8 */ int m_barrierWeak;
-    /* 0x294BC */ int m_barrierTimeUp;
+    /* 0x294B4 */ int m_barriarTime;
+    /* 0x294B8 */ int m_bStream;
+    /* 0x294BC */ int m_bReserveDead;
     /* 0x294C0 */ ccBoss08Root m_rootTbl[5];
-    /* 0xF75A0 */ ccAnm* m_anmRootL;
-    /* 0xF75A4 */ int m_rootIndex;
-    /* 0xF75B0 */ BODYELEMENT_T m_elementTbl[16];
-    /* 0xF8DB0 */ BODYELEMENT_T m_aiElements[16];
-    /* 0xFA5B0 */ int m_bDrawElementsFlag;
-    /* 0xFA5C0 */ RDINFO_T m_rdInfo;
+    /* 0xF7550 */ ccAnm* m_anmRootL;
+    /* 0xF7554 */ int m_rootIndex;
+    /* 0xF7560 */ BODYELEMENT_T m_elementTbl[16];
+    /* 0xF8D60 */ BODYELEMENT_T m_aiElements[16];
+    /* 0xFA560 */ int m_bDrawElementsFlag;
+    /* 0xFA570 */ RDINFO_T m_rdInfo;
 
     ccBoss08_b();
     void Affect();
@@ -131,11 +142,11 @@ public:
     void OnThinkWave();
     void OnThinkStarDust();
     void OnThinkBodyPress();
-    void OnThinkBarrierCrack();
+    void OnThinkStream();
     void OnThinkDie();
     void OnThinkMagic();
     void OnThinkSetupBarrier();
-    void OnThinkDash();
+    void OnThinkDashCenter();
     void OnThinkRandomDrive();
     void _EntryElement();
     int _DrawElement();
@@ -145,15 +156,8 @@ public:
     int EntryRoot();
     ccBoss08Root* GetRootTbl();
 
-    void HitBarrier()
-    {
-        extern const char* boss08DmgBarriar;
-
-        m_anmBarrier->SetAnm(ccsc, (char*)boss08DmgBarriar, 0);
-        m_flashBarrierFlag = 1;
-        ccSeOn3D(99, pos);
-    }
-}; /* size 0xFA5E0 */
+    void HitBarrier();
+}; /* size 0xFA590 */
 
 static inline void HideCommandTarget(ccBoss* bs)
 {
@@ -189,8 +193,8 @@ static void boss08BBlurParamCB(float* s, float* r, unsigned int* abgr)
     *abgr = 0x48808080;
 }
 
-static const char* boss08bAnmTbl[28] = {
-    "ANM_ex8nut2", 0, "ANM_ex8bdmg0", "ANM_ex8act3", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+static const char* boss08bAnmTbl[25] = {
+    "ANM_ex8nut2", 0, "ANM_ex8bdmg0", "ANM_ex8act3",
 };
 
 static const char* boss08RootAnmTblA[19] = {
@@ -201,7 +205,14 @@ static const char* boss08RootAnmTblB[19] = {
     "ANM_ex8nnut3", 0, 0, "ANM_ex8natc3", 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 };
 
-const char* boss08DmgBarriar = "ANM_ex8bdmg0";
+static const char* boss08DmgBarriar = "ANM_ex8bdmg0";
+
+inline void ccBoss08_b::HitBarrier()
+{
+    m_anmBarrier->SetAnm(ccsc, (char*)boss08DmgBarriar, 0);
+    m_flashBarrierFlag = 1;
+    ccSeOn3D(99, pos);
+}
 
 static void ccThBoss08bDelete(void* bs)
 {
@@ -272,7 +283,7 @@ ccBoss08_b::ccBoss08_b()
     m_anmBarrier = new ccAnm;
     m_anmBarrier->SetAnm(ccsc, (char*)boss08DmgBarriar, 0);
 
-    ChangeAction(0, 0, 4);
+    ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
 
     ccEntryCmnd(this);
 
@@ -288,9 +299,9 @@ ccBoss08_b::ccBoss08_b()
     m_reserveSetupBarrier = 0;
     m_flashBarrierFlag = 0;
     m_barriarAnmStatus = 0;
-    m_barrierTimer = 0;
-    m_barrierWeak = 0;
-    m_barrierTimeUp = 0;
+    m_barriarTime = 0;
+    m_bStream = 0;
+    m_bReserveDead = 0;
     {
         ENTRYAFTERIMAGE_T& eai = m_eaiRD;
         eai.maxFrame = 20.0f;
@@ -354,8 +365,8 @@ void ccBoss08_b::Main()
         stopCount = 0;
     }
 
-    if (CheckActNum() != 14 && m_bBarriar && !m_barrierTimeUp && m_barrierWeak && m_barrierTimer-- <= 0) {
-        m_barrierTimeUp = 1;
+    if (CheckActNum() != BOSS_ACT_DEAD && m_bBarriar && !m_bReserveDead && m_bStream && m_barriarTime-- <= 0) {
+        m_bReserveDead = 1;
     }
 
     Think();
@@ -433,7 +444,7 @@ void ccBoss08_b::Affect()
     signed short hp;
     signed short mhp;
     signed short p0;
-    if (!(actNum == 22 && (affectType == 7 || affectType == 9))) {
+    if (!(actNum == BOSS08B_ACT_ROOTDRAIN && (affectType == 7 || affectType == 9))) {
         if (actForbid == 2) {
             return;
         }
@@ -465,15 +476,15 @@ void ccBoss08_b::Affect()
             if (m_bBarriar) {
                 m_lifeCounter -= p0;
                 if (m_lifeCounter <= 0) {
-                    m_barrierTimer = -1;
-                    ChangeAction(14, 2, 4);
+                    m_barriarTime = -1;
+                    ChangeAction(BOSS_ACT_DEAD, 2, 4);
                     break;
                 }
 
-                if (m_lifeCounter < 4000 && !m_barrierWeak) {
-                    ChangeAction(24, 3, 4);
-                    m_barrierWeak = 1;
-                    m_barrierTimer = 3630;
+                if (m_lifeCounter < 4000 && !m_bStream) {
+                    ChangeAction(BOSS08B_ACT_STREAM, 3, 4);
+                    m_bStream = 1;
+                    m_barriarTime = 3630;
                 }
 
                 HitBarrier();
@@ -482,7 +493,8 @@ void ccBoss08_b::Affect()
                 ccHitMarkDisp(this, GetAffectPerson());
 
                 hp -= p0;
-                ccSeOn3DNote(195, pos, abs(ccRand() % 5) + 60);
+                int n = abs(ccRand() % 5) + 60;
+                ccSeOn3DNote(195, pos, n);
 
                 if (hp > 0) {
                     if (!m_patMode) {
@@ -515,7 +527,7 @@ void ccBoss08_b::Affect()
         break;
     case 13:
 
-        ChangeAction(11, 2, 4);
+        ChangeAction(BOSS_ACT_DRAIN, 2, 4);
 
         affectType = 0;
 
@@ -546,65 +558,65 @@ void ccBoss08_b::Affect()
 void ccBoss08_b::Think()
 {
     switch (actNum) {
-    case 0:
+    case BOSS_ACT_NEUTRAL:
         OnThinkNeutral();
         break;
 
-    case 1:
-    case 2:
+    case BOSS_ACT_DMG0:
+    case BOSS_ACT_DMG1:
         OnThinkDmg();
         break;
 
-    case 7:
-        OnThinkDash();
+    case BOSS_ACT_MOV0:
+        OnThinkDashCenter();
         break;
 
-    case 24:
-        OnThinkBarrierCrack();
+    case BOSS08B_ACT_STREAM:
+        OnThinkStream();
         break;
 
-    case 3:
+    case BOSS08_ACT_WAVE:
         OnThinkWave();
         break;
 
-    case 4:
+    case BOSS08_ACT_BODYPRESS:
         OnThinkBodyPress();
         break;
 
-    case 5:
+    case BOSS08_ACT_STARDUST:
         OnThinkStarDust();
         break;
 
-    case 14:
+    case BOSS_ACT_DEAD:
         OnThinkDie();
         break;
 
-    case 20:
+    case BOSS08_ACT_RANDOMDRIVE:
         OnThinkRandomDrive();
         break;
 
-    case 6:
+    case BOSS_ACT_ATK3:
         OnThinkMagic();
         break;
 
-    case 21:
+    case BOSS08B_ACT_SYBLY:
         OnThinkSybly();
         break;
 
-    case 16:
+    case BOSS_ACT_ESCAPE:
         OnThinkEscape();
         break;
 
-    case 22:
+    case BOSS08B_ACT_ROOTDRAIN:
         OnThinkRootDrain();
         break;
 
-    case 23:
+    case BOSS08B_ACT_SETUPBARRIER:
         OnThinkSetupBarrier();
         break;
 
     default:
-        ChangeAction(0, 1, 4);
+        ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
         break;
     }
 }
@@ -615,10 +627,10 @@ void ccBoss08_b::ChangeNextPattern()
         m_reserveSetupBarrier = 0;
         ExecPattern(19, 0, 0, 0);
     }
-    else if (m_bBarriar && m_barrierTimeUp) {
+    else if (m_bBarriar && m_bReserveDead) {
         // The barrier timed out
-        m_barrierTimeUp = 0;
-        ChangeAction(14, 2, 4);
+        m_bReserveDead = 0;
+        ChangeAction(BOSS_ACT_DEAD, 2, 4);
     }
     else {
         ccBoss::ChangeNextPattern();
@@ -663,31 +675,31 @@ int ccBoss08_b::ExecPatternIndex(int* _patTbl, int _index)
 
     switch (pattern) {
     case 19:
-        ChangeAction(23, 3, 4);
+        ChangeAction(BOSS08B_ACT_SETUPBARRIER, 3, 4);
         break;
     case 18:
 
-        ChangeAction(22, 3, 4);
+        ChangeAction(BOSS08B_ACT_ROOTDRAIN, 3, 4);
         break;
     case 17:
 
-        ChangeAction(21, 3, 4);
+        ChangeAction(BOSS08B_ACT_SYBLY, 3, 4);
         break;
     case 15:
 
-        ChangeAction(5, 3, 4);
+        ChangeAction(BOSS08_ACT_STARDUST, 3, 4);
         break;
     case 16:
 
-        ChangeAction(4, 3, 4);
+        ChangeAction(BOSS08_ACT_BODYPRESS, 3, 4);
         break;
     case 14:
 
-        ChangeAction(6, 3, 4);
+        ChangeAction(BOSS_ACT_ATK3, 3, 4);
         break;
     case 1:
 
-        ChangeAction(3, 3, 4);
+        ChangeAction(BOSS08_ACT_WAVE, 3, 4);
         break;
     default:
 
@@ -706,7 +718,7 @@ void ccBoss08_b::ChangeAction(short n, short forbid, int af)
 void ccBoss08_b::PreDrawAnm()
 {
     unsigned char banm;
-    banm = actNum == 4 && actProccess != 0;
+    banm = actNum == BOSS08_ACT_BODYPRESS && actProccess != 0;
 
     if (!(banm & 0xFF)) {
         anmStatus = anm->AnimateForward();
@@ -817,7 +829,7 @@ void ccBoss08_b::OnThinkNeutral()
 
 void ccBoss08_b::OnThinkDmg()
 {
-    ChangeAction(0, 1, 0);
+    ChangeAction(BOSS_ACT_NEUTRAL, 1, 0);
 }
 
 void ccBoss08_b::OnThinkEscape()
@@ -903,7 +915,7 @@ void ccBoss08_b::OnThinkSybly()
         HideCommandTarget(this);
         LockPlayer(1);
         if (_g_bossEffManager) {
-            _g_bossEffManager->OnCinemaModeSkill(157);
+            _g_bossEffManager->OnSkillCinemaMode(157);
         }
 
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
@@ -1467,7 +1479,7 @@ void ccBoss08_b::OnThinkBodyPress()
 }
 
 // The boss speaks when the barrier first weakens
-void ccBoss08_b::OnThinkBarrierCrack()
+void ccBoss08_b::OnThinkStream()
 {
     switch (actProccess) {
     case 0:
@@ -1545,7 +1557,7 @@ void ccBoss08_b::OnThinkMagic()
         HideCommandTarget(this);
         LockPlayer(1);
         if (_g_bossEffManager) {
-            _g_bossEffManager->OnCinemaModeSkill(244);
+            _g_bossEffManager->OnSkillCinemaMode(244);
         }
 
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
@@ -1673,7 +1685,7 @@ void ccBoss08_b::OnThinkSetupBarrier()
 }
 
 // A dash toward dashPos
-void ccBoss08_b::OnThinkDash()
+void ccBoss08_b::OnThinkDashCenter()
 {
     sceVu0FVECTOR tpP;
 
@@ -1832,16 +1844,16 @@ void ccBoss08_b::OnThinkRandomDrive()
         rnd = ccRand() & 0xFF;
 
         if (rnd < 0x80) {
-            ChangeAction(0, 1, 0);
+            ChangeAction(BOSS_ACT_NEUTRAL, 1, 0);
         }
         else if (rnd < 0xF0) {
             SpdDown(0.0f, 5.0f);
-            ChangeAction(4, 3, 4);
+            ChangeAction(BOSS08_ACT_BODYPRESS, 3, 4);
             actCount = 0;
         }
         else {
             SpdDown(0.0f, 5.0f);
-            ChangeAction(5, 3, 4);
+            ChangeAction(BOSS08_ACT_STARDUST, 3, 4);
             actCount = 0;
         }
 
@@ -2474,20 +2486,20 @@ void ccBoss08Root::Order(int order)
 void ccBoss08Root::Think()
 {
     switch (actNum) {
-    case 3:
+    case BOSS_ACT_ATK0:
         if (anmStatus) {
             sceVu0FVECTOR d;
             m_quakeTime = 30;
 
-            ClearVector(d);
+            sceVu0UnitVector(d);
             d[1] = DEG2RAD(-0x4000);
             effRadiateSomething(pos, d, 45.0f, 4, 4);
 
-            ChangeAction(0, 3, 4);
+            ChangeAction(BOSS_ACT_NEUTRAL, 3, 4);
         }
 
         break;
-    case 14: {
+    case BOSS_ACT_DEAD: {
         float t;
 
         t = GetTransparency();

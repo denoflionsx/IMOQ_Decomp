@@ -23,20 +23,20 @@ static_assert(sizeof(FLOATROCK) == 0x40);
 
 class EVENTAREAB8 : public EVENTAREA {
 public:
-    /* 0x1C4 */ int discCnt;
-    /* 0x1C8 */ int move;
-    /* 0x1CC */ ccCam* cam;
-    /* 0x1D0 */ ccStream* effccs;
-    /* 0x1D4 */ ccStream* bodyccs;
-    /* 0x1D8 */ ccClump* body[6];
-    /* 0x1F0 */ ccAnm* bodyanm;
-    /* 0x200 */ FLOATROCK rock[40];
-    /* 0xC00 */ CLOUD* cloud[25];
-    /* 0xC70 */ sceVu0FVECTOR discCenter;
-    /* 0xC80 */ sceVu0FVECTOR discDiff;
-    /* 0xC90 */ sceVu0FVECTOR discPos;
-    /* 0xCA0 */ sceVu0FVECTOR discPrevPos;
-    /* 0xCB0 */ ccAnm* discAnm;
+    /* 0x06C */ int discCnt;
+    /* 0x070 */ int move;
+    /* 0x074 */ ccCam* cam;
+    /* 0x078 */ ccStream* effccs;
+    /* 0x07C */ ccStream* bodyccs;
+    /* 0x080 */ ccClump* body[6];
+    /* 0x098 */ ccAnm* bodyanm;
+    /* 0x0A0 */ FLOATROCK rock[40];
+    /* 0xAA0 */ CLOUD* cloud[25];
+    /* 0xB10 */ sceVu0FVECTOR discCenter;
+    /* 0xB20 */ sceVu0FVECTOR discDiff;
+    /* 0xB30 */ sceVu0FVECTOR discPos;
+    /* 0xB40 */ sceVu0FVECTOR discPrevPos;
+    /* 0xB50 */ ccAnm* discAnm;
 
     EVENTAREAB8();
     ~EVENTAREAB8();
@@ -49,9 +49,9 @@ public:
     int IsMove();
     void HitDisable(int num);
     void HitEnable(int num);
-    void UpdateDisc();
+    void MoveDisc();
     void DrawRock();
-}; /* size 0xcc0 */
+}; /* size 0xb60 */
 
 class ThunderData {
 public:

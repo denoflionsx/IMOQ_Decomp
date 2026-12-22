@@ -206,9 +206,9 @@ void ccLoadDisp::townSetup()
     imoq::CopyText(dest2, townNameTbl[towntype + 1]);
 
     x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
-    y1 = SCREEN_H / 2.0f - 24.0f;
+    y1 = LAYER_H / 2.0f - 24.0f;
     x2 = 256.0f - ccKanjiStrWidth(dest2, 2) / 2.0f;
-    y2 = SCREEN_H / 2.0f + 4.0f;
+    y2 = LAYER_H / 2.0f + 4.0f;
 
     loadType = 0;
 }
@@ -255,9 +255,9 @@ void ccLoadDisp::fieldSetup()
     imoq::AppendText(dest1, strB);
     imoq::AppendText(dest1, " ");
     imoq::AppendText(dest1, strC);
-    x1 = SCREEN_W / 2.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
+    x1 = LAYER_W / 2.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
 
-    y1 = SCREEN_H / 2.0f - 10.0f;
+    y1 = LAYER_H / 2.0f - 10.0f;
 
     loadType = 1;
 }
@@ -299,7 +299,7 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetTexPos(0, 0, 1);
         wakuMask->SetDrawSize(256.0f, 128.0f);
         wakuMask->SetTexelSize(0x100, 0x80);
-        wakuMask->SetPos(SCREEN_W / 2.0f, SCREEN_H / 2.0f);
+        wakuMask->SetPos(LAYER_W / 2.0f, LAYER_H / 2.0f);
         wakuMask->SetCenter(-200.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
         wakuMask->SetAlpha(alpha);
@@ -308,7 +308,7 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetTexPos(0, 0x80, 1);
         wakuMask->SetDrawSize(144.0f, 128.0f);
         wakuMask->SetTexelSize(0x90, 0x80);
-        wakuMask->SetPos(SCREEN_W / 2.0f, SCREEN_H / 2.0f);
+        wakuMask->SetPos(LAYER_W / 2.0f, LAYER_H / 2.0f);
         wakuMask->SetCenter(56.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
         wakuMask->SetAlpha(alpha);

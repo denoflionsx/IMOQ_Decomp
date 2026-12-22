@@ -90,7 +90,7 @@ public:
     /* 0x4C8 */ ccLayer* effLayer;
     /* 0x4CC */ ccLayer* charLayer;
     /* 0x4D0 */ ccLayer* refLayer;
-    /* 0x4D4 */ ccLayer* refLayer2; // Mutation
+    /* 0x4D4 */ ccLayer* cloudLayer; // Mutation
 
     WORLD_MAN();
     int CheckEventArea();
@@ -117,34 +117,34 @@ public:
     void SleepDistantLight();
     void AwakeDistantLight();
     void SetLightDirection(ccDistantLight* light);
-    void SetLightDirc(float* dirc);
+    void SetLightDirection(float* light);
     void SetStartPos(float* pos);
-    void SetTransMode(int mode);
+    void SetTransMode(int m);
     int GetTransMode();
-    void SetTransCenter(float* pos);
-    void GetTransCenter(float* pos);
-    void SetTransDiff(float* diff);
+    void SetTransCenter(float* p);
+    void GetTransCenter(float* p);
+    void SetTransDiff(float* p);
     float GetHeight(float x, float y);
-    void GetCenter(float* center);
-    void SetMapAlpha(float alpha);
+    void GetCenter(float* c);
+    void SetMapAlpha(float a);
     float GetMapAlpha();
     int GetTownType();
     int GetBG();
     void Init();
     void Quit();
-    int CanUsePgRider();
+    int GetDungeonNum();
     void SetEventData();
     void DeleteEvent();
-    void RequestCCS(int type);
-    void GO(int area);
+    void RequestCCS(int f);
+    void GO(int f);
     class EVENTAREA_INFO* GetEventAreaInfo();
-    class EVENTAREA_INFO* GetEventAreaInfo(int field);
+    class EVENTAREA_INFO* GetEventAreaInfo(int n);
     int GetDungeonType();
     WORDPARAM* GetWordParamPtr(int id);
     WORDPARAM* GetWordParamFromEvCode(int evcode, int part);
     int GetWordParamPart(int id);
     int GetWordParamID(const char* str);
-    WORDPARAM* GetWordParamPtr(int type, int index, int id);
+    WORDPARAM* GetWordParamPtr(int type, int part, int id);
     void SimGenerateCode(int w0, int w1, int w2);
     void SetGenerateCode(int w0, int w1, int w2);
     void SetABC();
@@ -152,15 +152,15 @@ public:
     void ChangeMapMode();
     void SetDungeonTypeFromField();
     void SetDungeonTexClut();
-    void Get2DMapInfo(int* mm);
+    void Get2DMapInfo(int* data);
     unsigned char* Get2DMapPtr();
-    void Get2DPos(float* p, float* m);
-    void Get3DPos(float* p, float* m);
+    void Get2DPos(float* pos3d, float* pos2d);
+    void Get3DPos(float* pos3d, float* pos2d);
     void SetPrevRoom(float* pos);
     void GoPrevRoom();
     void SetDungeonMarkerPoint(float* in0, float* in1);
     void GetDungeonMarkerPoint(float* in0, float* in1);
-    void SetCharPosition(float* p0, float* p1, float* p2, float* p3);
+    void SetCharPosition(float* p, float* f0, float* f1, float* f2);
     int ShowMap();
 }; /* size 0x4e0 */
 static_assert(sizeof(WORLD_MAN) == 0x4e0);
@@ -227,7 +227,7 @@ extern unsigned int seed;
 extern int randcnt;
 
 unsigned int fieldrand(unsigned int range);
-int ccCheckEventAreaNum(int w0, int w1, int w2);
+int ccCheckEventAreaNum(int A, int B, int C);
 EVENTAREA_INFO* ccGetEventAreaInfo(int num);
 void MoveTexture(MOVETEX* tex, ccStream* ccs);
 

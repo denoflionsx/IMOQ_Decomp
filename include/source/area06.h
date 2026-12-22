@@ -9,14 +9,14 @@ class ccEff;
 
 class EVENTAREA06 : public EVENTAREA {
 public:
-    /* 0x1C4 */ int dirc;
-    /* 0x1D0 */ sceVu0FVECTOR pos;
-    /* 0x1E0 */ int anmFlag;
-    /* 0x1E4 */ int cloudFlag;
-    /* 0x1E8 */ int blk;
-    /* 0x1EC */ ccEff* LensFlare[6];
-    /* 0x204 */ CLOUD* cloud[25];
-    /* 0x268 */ ccStream* effccs;
+    /* 0x06C */ int dirc;
+    /* 0x070 */ sceVu0FVECTOR pos;
+    /* 0x080 */ int anmFlag;
+    /* 0x084 */ int cloudFlag;
+    /* 0x088 */ int blk;
+    /* 0x08C */ ccEff* LensFlare[6];
+    /* 0x0A4 */ CLOUD* cloud[25];
+    /* 0x108 */ ccStream* effccs;
 
     EVENTAREA06();
     ~EVENTAREA06();
@@ -25,6 +25,6 @@ public:
     void DrawObj();
     void DrawObj2();
     void DrawFloor();
-}; /* size 0x270 */
+}; /* size 0x110 */
 
 #endif

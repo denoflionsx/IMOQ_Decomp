@@ -19,6 +19,22 @@
 #include "system/vucode.h"
 #include <iterator>
 
+class ccDebugCam {
+public:
+    /* 0x00 */ ccCam cam;
+    /* 0x50 */ sceVu0FMATRIX matrix;
+    /* 0x90 */ unsigned char flag;
+    /* 0x91 */ unsigned char type;
+    /* 0x94 */ float spd;
+}; /* size 0xa0 */
+
+class ccNoize : public ccModifier {
+public:
+    /* 0x10 */ float scale;
+
+    ~ccNoize();
+}; /* size 0x14 */
+
 namespace {
 
 struct alignas(16) MatrixScratch {
@@ -3788,9 +3804,6 @@ void ccModel::Draw(ccDrawModelParam* param)
             }
         }
     }
-}
-void ccModifier::Modify(ccDrawModelParam* param)
-{
 }
 
 void ccObj::Draw(float tp)

@@ -44,9 +44,9 @@ extern VOICE_DATA inu2VoiceTblE[];
 extern VOICE_DATA inu3VoiceTblE[];
 extern VOICE_DATA fidhellVoiceTblE[];
 // Mia's English lines (MIAE.BIN) for some party, talk and present voices
-extern VOICE_DATA miaVoiceTblE[];
-extern VOICE_DATA voiceSpc18TblE[];
-extern VOICE_DATA voiceSpc19TblE[];
-extern VOICE_DATA voiceSpc20TblE[];
+extern VOICE_DATA brokenMiaVoiceTblE[];
+extern VOICE_DATA voiceTsukasaTblE[];
+extern VOICE_DATA voiceSubaruTblE[];
+extern VOICE_DATA voiceSoraTblE[];
 
 #endif

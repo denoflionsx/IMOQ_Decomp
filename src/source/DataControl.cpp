@@ -155,6 +155,11 @@ int Data_Control::Slot_Select()
     return 0;
 }
 
+static inline bool NoCard(int result)
+{
+    return (result & 0xFFF) == SAVE_NO_CARD_1 || (result & 0xFFF) == SAVE_NO_CARD_2;
+}
+
 int Data_Control::SlotStateData()
 {
     int pn;
@@ -193,7 +198,7 @@ int Data_Control::SlotStateData()
     if (pn & 0x3000) {
         m_Mask |= 2;
 
-        if (m_tempPN && (pn & 0xFFF) == 0x17) {
+        if (m_tempPN && (pn & 0xFFF) == SAVE_READ_DONE) {
             ccSeOn(0x4A);
             m_tempPN = 0;
         }
@@ -269,7 +274,7 @@ int Data_Control::Data_Select()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADok) {
-            if ((pn & 0xFFF) == 5 || (pn & 0xFFF) == 6) {
+            if (NoCard(pn)) {
                 m_SlotProc = 1;
             }
 
@@ -297,7 +302,7 @@ int Data_Control::Data_Select()
 
     InfoMessage(pn, 0);
 
-    if (pn == 1 || pn == 0x10) {
+    if (pn == 1 || pn == SAVE_SELECT_LOAD) {
         m_DataNO = m_CurNo;
         if (m_ImportVolume) {
             m_infoState = saveSys->GetInfoPrev(m_DataNO);
@@ -375,13 +380,13 @@ void Data_Control::LoadData()
     }
 
     if (pn & 0x3000) {
-        if (m_tempPN && (pn & 0xFFF) == 0x17) {
+        if (m_tempPN && (pn & 0xFFF) == SAVE_READ_DONE) {
             ccSeOn(0x4A);
             m_tempPN = 0;
         }
 
         if (ccSys->pad[0].push & saveData->assignPADok) {
-            if ((pn & 0xFFF) == 0x17) {
+            if ((pn & 0xFFF) == SAVE_READ_DONE) {
                 m_LoadFlg = 1;
             }
             m_tempPN = 1;
@@ -516,14 +521,14 @@ void Data_Control::InfoMessage(int pn, bool FLG)
     const char* str = saveSys->GetMessage(pn);
 
     switch (pn & 0xFFF) {
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x16:
-    case 0x20:
-    case 0x21:
-    case 0x24:
-    case 0x25:
+    case SAVE_READING_1:
+    case SAVE_READING_2:
+    case SAVE_IMPORTING_1:
+    case SAVE_IMPORTING_2:
+    case SAVE_FORMATTING_1:
+    case SAVE_FORMATTING_2:
+    case SAVE_CREATING_DIRECTORY_1:
+    case SAVE_CREATING_DIRECTORY_2:
     case 0x10000:
         m_Mask |= 8;
         m_Mask |= 4;
@@ -602,28 +607,26 @@ void Data_Control::WriteDataList()
     int pn = saveSys->GetResult();
     int n;
 
-    if ((pn & 0xFFF) != 5) {
-        if ((pn & 0xFFF) != 6) {
-            char StrNo[10] = "", StrDataList[12][20] = { "" };
+    if (!NoCard(pn)) {
+        char StrNo[10] = "", StrDataList[12][20] = { "" };
 
-            for (n = 0; n < std::ssize(StrDataList); n++) {
-                dec2sjis(n + 1, StrNo, 2, 2);
-                if (n == m_CurNo) {
-                    imoq::FormatText(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
-                }
-                else {
-                    imoq::FormatText(StrDataList[n], "%s%s", STR_DATA, StrNo);
-                }
-
-                m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
-                m_KanjiData[n].Disp(StrDataList[n], -1, 1.0f, 1.0f);
+        for (n = 0; n < std::ssize(StrDataList); n++) {
+            dec2sjis(n + 1, StrNo, 2, 2);
+            if (n == m_CurNo) {
+                imoq::FormatText(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
+            }
+            else {
+                imoq::FormatText(StrDataList[n], "%s%s", STR_DATA, StrNo);
             }
 
-            m_CurXY.X = Data_X - 14;
-            m_CurXY.Y = Data_Y + m_hi * m_CurNo + 3;
-
-            TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
+            m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
+            m_KanjiData[n].Disp(StrDataList[n], -1, 1.0f, 1.0f);
         }
+
+        m_CurXY.X = Data_X - 14;
+        m_CurXY.Y = Data_Y + m_hi * m_CurNo + 3;
+
+        TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
     }
 }
 

@@ -12,9 +12,9 @@
 
 class ccGimIdol : public ccGimmick {
 public:
-    /* 0x1E0 */ int effsw;
-    /* 0x1E4 */ int idolId;
-    /* 0x1E8 */ ccPrimRadiate* boxRadiate;
+    /* 0x1CC */ int effsw;
+    /* 0x1D0 */ int idolId;
+    /* 0x1D4 */ ccPrimRadiate* boxRadiate;
 
     ccGimIdol(ccEntry* ent);
     unsigned char main();
@@ -33,7 +33,7 @@ public:
     {
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
-}; /* size 0x1f0 */
+}; /* size 0x1e0 */
 static_assert(sizeof(ccGimIdol) == 0x1e0);
 
 const ccChunkName idolAnimTbl[7][3] = {

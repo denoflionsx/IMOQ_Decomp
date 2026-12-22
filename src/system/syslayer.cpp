@@ -453,11 +453,11 @@ void ccBufferSampling::Init()
 
 inline ccView::ccView()
 {
-    ClearVector(clipMin);
-    ClearVector(clipMax);
+    sceVu0UnitVector(clipMin);
+    sceVu0UnitVector(clipMax);
     clipMax[0] = clipMax[1] = 4095.0f;
-    ClearVector(bboxClipMin);
-    ClearVector(bboxClipMax);
+    sceVu0UnitVector(bboxClipMin);
+    sceVu0UnitVector(bboxClipMax);
     bboxClipMax[0] = bboxClipMax[1] = 4095.0f;
     clipMin[3] = bboxClipMin[3] = 32.0f;
     clipMax[3] = bboxClipMax[3] = 1048576.0f;
@@ -470,7 +470,7 @@ inline ccView::ccView()
     fcy = 0.0f;
     zmin = 1.0f;
     zmax = 268435456.0f;
-    SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
+    SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
     next = root;
     root = this;
 }

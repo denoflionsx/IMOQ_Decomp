@@ -1406,7 +1406,6 @@ void MailList_control::ResWindow(RECT* SetSize, int Sety)
 
 void MailList_control::SetLength(int breakRemit)
 {
-    float h;
     float T;
     float Temp;
     float x;
@@ -1414,9 +1413,8 @@ void MailList_control::SetLength(int breakRemit)
     float Len;
     T = static_cast<float>(Numremit << 4) / static_cast<float>(mailnumber << 4);
 
-    h = scrsize.hi * T;
-    Temp = h;
-    if (h > scrsize.hi) {
+    Temp = scrsize.hi * T;
+    if (Temp > scrsize.hi) {
         Temp = scrsize.hi;
     }
 
@@ -1425,8 +1423,8 @@ void MailList_control::SetLength(int breakRemit)
     mask->SetDrawSize(scrsize.wid, Temp);
 
     x = laysize.wid - scrsize.wid - 3.0f;
-    h = scrsize.hi - Temp;
-    Len = h / static_cast<float>(mailnumber - Numremit);
+    Len = scrsize.hi - Temp;
+    Len /= static_cast<float>(mailnumber - Numremit);
     if (mailNO == mailnumber - 1) {
         y = 52.0f + (scrsize.hi - Temp);
     }
@@ -1440,7 +1438,6 @@ void MailList_control::SetLength(int breakRemit)
 
 void MailList_control::SetLength(int pos, int breakRemit, ccMailData* mail)
 {
-    float h;
     float T;
     float Temp;
     float x;
@@ -1448,9 +1445,8 @@ void MailList_control::SetLength(int pos, int breakRemit, ccMailData* mail)
     float Len;
     T = static_cast<float>(Numremit << 4) / static_cast<float>(mail->line << 4);
 
-    h = scrsize.hi * T;
-    Temp = h;
-    if (h > scrsize.hi) {
+    Temp = scrsize.hi * T;
+    if (Temp > scrsize.hi) {
         Temp = scrsize.hi;
     }
 
@@ -1459,8 +1455,8 @@ void MailList_control::SetLength(int pos, int breakRemit, ccMailData* mail)
     mask->SetDrawSize(scrsize.wid, Temp);
 
     x = laysize.wid - scrsize.wid - 3.0f;
-    h = scrsize.hi - Temp;
-    Len = h / static_cast<float>(mail->line - Numremit);
+    Len = scrsize.hi - Temp;
+    Len /= static_cast<float>(mail->line - Numremit);
     if (pos + Numremit >= mail->line) {
         y = 52.0f + (scrsize.hi - Temp);
     }
@@ -1474,7 +1470,6 @@ void MailList_control::SetLength(int pos, int breakRemit, ccMailData* mail)
 
 void MailList_control::SetLength(int pos, int breakRemit, ccReMailData* mail)
 {
-    float h;
     float T;
     float Temp;
     float x;
@@ -1482,9 +1477,8 @@ void MailList_control::SetLength(int pos, int breakRemit, ccReMailData* mail)
     float Len;
     T = static_cast<float>(Numremit << 4) / static_cast<float>(mail->line << 4);
 
-    h = scrsize.hi * T;
-    Temp = h;
-    if (h > scrsize.hi) {
+    Temp = scrsize.hi * T;
+    if (Temp > scrsize.hi) {
         Temp = scrsize.hi;
     }
 
@@ -1494,8 +1488,8 @@ void MailList_control::SetLength(int pos, int breakRemit, ccReMailData* mail)
 
     x = laysize.wid - scrsize.wid - 3.0f;
 
-    h = scrsize.hi - Temp;
-    Len = h / static_cast<float>(mail->line - Numremit);
+    Len = scrsize.hi - Temp;
+    Len /= static_cast<float>(mail->line - Numremit);
     if (pos + Numremit >= mail->line) {
         y = 52.0f + (scrsize.hi - Temp);
     }

@@ -41,11 +41,11 @@ public:
 
 class ccGimSymbol : public ccGimmick {
 public:
-    /* 0x1E0 */ unsigned char fireFlag : 1;
+    /* 0x1CC */ unsigned char fireFlag : 1;
     imoq::Vector<ccSymFire> symFire; // grows when every fire is burning
-    /* 0x6F0 */ sceVu0FVECTOR effPos;
-    /* 0x700 */ unsigned char lgtFlag : 1;
-    /* 0x704 */ ccOmniLight* lgt;
+    /* 0x1E0 */ sceVu0FVECTOR effPos;
+    /* 0x1F0 */ unsigned char lgtFlag : 1;
+    /* 0x1F4 */ ccOmniLight* lgt;
 
     ccGimSymbol(ccEntry* ent);
     void initFire();
@@ -118,7 +118,7 @@ public:
         cc3d->AddLightGrp(lgt);
         lgtFlag = 1;
     }
-}; /* size 0x710 */
+}; /* size 0x200 */
 
 static const int symbolSkillTbl[16] = {
     0x128, 0x128, 0x129, 0x12A, 0x12B, 0x12C, 0x12D, 0x12E, 0x12F, 0xBB, 0xBC, 0xBD, 0xBE, 0xBF, 0xC0, 0x128,

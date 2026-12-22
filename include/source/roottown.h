@@ -14,27 +14,27 @@ class ccStream;
 
 class ROOTTOWN {
 public:
-    /* 0x00 */ int townCode;
-    /* 0x04 */ int cloudFlag;
-    /* 0x08 */ float cx;
-    /* 0x0C */ float cy;
-    /* 0x10 */ ccMask* map[4];
-    /* 0x20 */ int lightNum;
-    /* 0x24 */ imoq::Vector<ccLight*> lightList;
-    /* 0x74 */ ccClump* cbg[3];
-    /* 0x80 */ int mapw;
-    /* 0x84 */ int maph;
-    /* 0x88 */ float stepw;
-    /* 0x8C */ float steph;
-    /* 0x90 */ ccBltGrpChunk* bgTexGrp;
-    /* 0x94 */ ccBltGrpChunk* objTexGrp;
-    /* 0x98 */ ccBltGrpChunk* objTexGrp2;
-    /* 0x9C */ ccBltGrpChunk* floorTexGrp;
-    /* 0xA0 */ ccAnm* lgtAnm;
-    /* 0xA4 */ imoq::Vector<STATICMODEL*> modelArray;
-    /* 0x16C */ imoq::Vector<STATICOBJECT*> anmArray;
-    /* 0x1A8 */ ccStream* ccs;
-    /* 0x1AC */ ccClump* bg;
+    /* 0x04 */ int townCode;
+    /* 0x08 */ int cloudFlag;
+    /* 0x0C */ float cx;
+    /* 0x10 */ float cy;
+    /* 0x14 */ ccMask* map[4];
+    /* 0x24 */ int lightNum;
+    /* 0x28 */ imoq::Vector<ccLight*> lightList;
+    /* 0x34 */ ccClump* cbg[3];
+    /* 0x40 */ int mapw;
+    /* 0x44 */ int maph;
+    /* 0x48 */ float stepw;
+    /* 0x4C */ float steph;
+    /* 0x50 */ ccBltGrpChunk* bgTexGrp;
+    /* 0x54 */ ccBltGrpChunk* objTexGrp;
+    /* 0x58 */ ccBltGrpChunk* objTexGrp2;
+    /* 0x5C */ ccBltGrpChunk* floorTexGrp;
+    /* 0x60 */ ccAnm* lgtAnm;
+    /* 0x64 */ imoq::Vector<STATICMODEL*> modelArray;
+    /* 0x070 */ imoq::Vector<STATICOBJECT*> anmArray;
+    /* 0x07C */ ccStream* ccs;
+    /* 0x080 */ ccClump* bg;
 
     virtual ~ROOTTOWN();
     void SetCenter(float x, float y);
@@ -67,8 +67,7 @@ public:
     virtual void DrawFloor(float*)
     {
     }
-    /* 0x1B0: vtable pointer */
-}; /* size 0x1b4 */
+}; /* size 0x084 */
 
 class ICONPOS {
 public:

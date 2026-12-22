@@ -6,8 +6,8 @@
 
 class ccEnemyZ : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
-    /* 0x344 */ ccEnemyDustCtrl* dc;
+    /* 0x328 */ ccEnemyWeaponCtrl* wc;
+    /* 0x32C */ ccEnemyDustCtrl* dc;
 
     ccEnemyZ(ccEntry* ent);
     void think();
@@ -15,7 +15,7 @@ public:
     void moveEZ();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x330 */
 
 ccChunkName ezx1AnmTbl[11] = {
     "ANM_ezx1atc0", "", "", "", "", "", "ANM_ezx1nut0", "ANM_ezx1mov0", "ANM_ezx1dmg0", "ANM_ezx1dmg1", "ANM_ezx1dwn0",

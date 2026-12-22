@@ -8,10 +8,10 @@ class ccEff;
 
 class EVENTAREA02 : public EVENTAREA {
 public:
-    /* 0x1C4 */ ccEff* LensFlare[6];
-    /* 0x1DC */ ccStream* effccs;
-    /* 0x1E0 */ int blk;
-    /* 0x1E4 */ ccAnm* revAnm;
+    /* 0x06C */ ccEff* LensFlare[6];
+    /* 0x084 */ ccStream* effccs;
+    /* 0x088 */ int blk;
+    /* 0x08C */ ccAnm* revAnm;
 
     EVENTAREA02();
     ~EVENTAREA02();
@@ -22,6 +22,6 @@ public:
     void DrawObj();
     void DrawObj2();
     void DrawFloor();
-}; /* size 0x1e8 */
+}; /* size 0x090 */
 
 #endif

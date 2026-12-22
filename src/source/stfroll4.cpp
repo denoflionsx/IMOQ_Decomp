@@ -229,11 +229,11 @@ void StfRoll4Ctrl::Reset()
     for (auto*& gen : reservedGen) {
         gen = nullptr;
     }
-    ClearVector(anmPos);
-    ClearVector(anmRot);
+    sceVu0UnitVector(anmPos);
+    sceVu0UnitVector(anmRot);
     sceVu0UnitMatrix(workMat);
-    ClearVector(camView);
-    ClearVector(camPos);
+    sceVu0UnitVector(camView);
+    sceVu0UnitVector(camPos);
 }
 
 void StfRoll4Ctrl::Release()
@@ -335,7 +335,7 @@ void StfRoll4Ctrl::Init(int mode)
 void StfRoll4Ctrl::SetSplineRoute(StfRoll4Spline* obj, int type)
 {
     sceVu0FVECTOR pos;
-    ClearVector(pos);
+    sceVu0UnitVector(pos);
     float tbl0[6] = { 50.0f, 80.0f, 90.0f, 70.0f, 60.0f, 60.0f };
     float tbl1[6] = { 60.0f, 80.0f, 90.0f, 45.0f, 100.0f, 50.0f };
     float tbl2[6] = { 30.0f, 60.0f, 50.0f, 45.0f, 20.0f, 50.0f };
@@ -344,7 +344,7 @@ void StfRoll4Ctrl::SetSplineRoute(StfRoll4Spline* obj, int type)
     switch (type) {
     case 0:
         for (i = 0; i < 4; i++) {
-            ClearVector(pos);
+            sceVu0UnitVector(pos);
             if (i != 3) {
                 pos[0] = ccRandF(tbl0[abs(ccRand() % 6)]);
                 pos[1] = ccRandF(tbl1[abs(ccRand() % 6)]);
@@ -359,7 +359,7 @@ void StfRoll4Ctrl::SetSplineRoute(StfRoll4Spline* obj, int type)
 
     case 1:
         for (i = 0; i < 4; i++) {
-            ClearVector(pos);
+            sceVu0UnitVector(pos);
             if (i != 3 && i != 0) {
                 pos[0] = ccRandF(tbl0[abs(ccRand() % 6)]);
                 pos[1] = ccRandF(tbl2[abs(ccRand() % 6)]);
@@ -389,27 +389,27 @@ void StfRoll4Ctrl::SetSplineRoute(StfRoll4Spline* obj, int type)
         pos[2] = 60.0f;
         obj->SetPoint(2, pos);
 
-        ClearVector(pos);
+        sceVu0UnitVector(pos);
         pos[2] = -15.0f;
         pos[1] = -60.0f;
         obj->SetPoint(3, pos);
         break;
 
     case 3:
-        ClearVector(pos);
+        sceVu0UnitVector(pos);
         obj->SetPoint(0, anmPos);
         obj->SetPoint(-1, anmPos);
 
-        ClearVector(pos);
+        sceVu0UnitVector(pos);
         pos[2] = -40.0f;
         sceVu0AddVector(pos, pos, anmPos);
         obj->SetPoint(1, pos);
 
-        ClearVector(pos);
+        sceVu0UnitVector(pos);
         pos[2] = -45.0f;
         obj->SetPoint(2, pos);
 
-        ClearVector(pos);
+        sceVu0UnitVector(pos);
         pos[2] = 420.0f;
         obj->SetPoint(3, pos);
         break;
@@ -507,7 +507,7 @@ void StfRoll4Ctrl::AnmAlphaUpdate()
 void StfRoll4Ctrl::EffectUpdate()
 {
     sceVu0FVECTOR pos;
-    ClearVector(pos);
+    sceVu0UnitVector(pos);
     ccParticleGenerator* gp = 0;
 
     switch (scenePhase) {
@@ -751,7 +751,7 @@ void StfRoll4Ctrl::SceneCheck()
         anmPos[1] = 0.0f;
         scenePhase = 3;
         sceneTimer = 0;
-        ClearVector(anmRot);
+        sceVu0UnitVector(anmRot);
         anmRot[0] = 1.0f;
         break;
 
@@ -762,7 +762,7 @@ void StfRoll4Ctrl::SceneCheck()
         if (anm[1].frameNow >= 339 && anm[1].localtp > 1.0f) {
             scenePhase = 4;
             sceneTimer = 0;
-            ClearVector(anmRot);
+            sceVu0UnitVector(anmRot);
         }
         break;
 
@@ -770,7 +770,7 @@ void StfRoll4Ctrl::SceneCheck()
         if (bookReady != 0) {
             scenePhase = 5;
             sceneTimer = 0;
-            ClearVector(anmRot);
+            sceVu0UnitVector(anmRot);
         }
         break;
 
@@ -966,11 +966,11 @@ void StfRoll4Spline::AddSubGen(ccParticleGenerator* gp)
 void StfRoll4Spline::Reset()
 {
     subGens.clear();
-    ClearVector(pt[0]);
-    ClearVector(pt[1]);
-    ClearVector(pt[2]);
-    ClearVector(pt[3]);
-    ClearVector(curPos);
+    sceVu0UnitVector(pt[0]);
+    sceVu0UnitVector(pt[1]);
+    sceVu0UnitVector(pt[2]);
+    sceVu0UnitVector(pt[3]);
+    sceVu0UnitVector(curPos);
     speed = 0.0f;
     t = 0.0f;
     seg = 0;

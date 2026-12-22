@@ -447,8 +447,8 @@ void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, 
     dp[3] = 1.0f;
 }
 
-static const int kClipX = (int)((int)(SCREEN_W / 2.0f) + 96.0f);
-static const int kClipY = (int)((int)(SCREEN_H / 2.0f) + 96.0f);
+static const int clipAbsW = (int)((int)(LAYER_W / 2.0f) + 96.0f);
+static const int clipAbsH = (int)((int)(LAYER_H / 2.0f) + 96.0f);
 
 void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
 {
@@ -470,8 +470,8 @@ void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
         k = 0;
     }
 
-    if ((abs(s->v1.i32[0] - 0x8000) > (kClipX << 4) && abs(s->v2.i32[0] - 0x8000) > (kClipX << 4))
-        || (abs(s->v1.i32[1] - 0x8000) > (kClipY << 4) && abs(s->v2.i32[1] - 0x8000) > (kClipY << 4))) {
+    if ((abs(s->v1.i32[0] - 0x8000) > (clipAbsW << 4) && abs(s->v2.i32[0] - 0x8000) > (clipAbsW << 4))
+        || (abs(s->v1.i32[1] - 0x8000) > (clipAbsH << 4) && abs(s->v2.i32[1] - 0x8000) > (clipAbsH << 4))) {
         k = 0;
     }
 
@@ -1501,9 +1501,9 @@ static void mov2rot(float* mov, float* rot, float*)
     sceVu0FMATRIX lmat;
     sceVu0FVECTOR lvec;
     sceVu0FVECTOR lrot;
-    float xx;
-    float yy;
-    float zz;
+    float xx1;
+    float yy1;
+    float zz1;
     float xd;
     float yd;
     float zd;
@@ -1520,13 +1520,13 @@ static void mov2rot(float* mov, float* rot, float*)
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
 
-    xx = lvec[0];
-    yy = lvec[1];
-    zz = lvec[2];
+    xx1 = lvec[0];
+    yy1 = lvec[1];
+    zz1 = lvec[2];
 
     xd = 0.0f;
 
-    yd = atan2f(xx, zz) - 1.5707964f;
+    yd = atan2f(xx1, zz1) - 1.5707964f;
     ccPiLimit(&yd);
 
     ZeroVector(lrot);
@@ -1534,25 +1534,25 @@ static void mov2rot(float* mov, float* rot, float*)
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
 
-    lvec[0] = xx;
-    lvec[1] = yy;
-    lvec[2] = zz;
+    lvec[0] = xx1;
+    lvec[1] = yy1;
+    lvec[2] = zz1;
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
-    xx = lvec[0];
-    yy = lvec[1];
-    zz = lvec[2];
+    xx1 = lvec[0];
+    yy1 = lvec[1];
+    zz1 = lvec[2];
 
-    zd = atan2f(yy, xx);
+    zd = atan2f(yy1, xx1);
 
     ZeroVector(lrot);
     lrot[2] = -zd;
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
 
-    lvec[0] = xx;
-    lvec[1] = yy;
-    lvec[2] = zz;
+    lvec[0] = xx1;
+    lvec[1] = yy1;
+    lvec[2] = zz1;
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
 

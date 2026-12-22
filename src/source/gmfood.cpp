@@ -16,18 +16,18 @@
 
 class ccGimFood : public ccGimmick {
 public:
-    /* 0x1E0 */ unsigned char perceive : 1;
-    /* 0x1E4 */ int foodId;
-    /* 0x1F0 */ sceVu0FVECTOR scale;
-    /* 0x200 */ sceVu0FVECTOR roll;
-    /* 0x210 */ float springCnt;
-    /* 0x214 */ float springDec;
-    /* 0x218 */ float springZoom;
-    /* 0x21C */ int rollCnt;
-    /* 0x220 */ int rollStab;
-    /* 0x224 */ int rollDump;
-    /* 0x228 */ signed short deg[4];
-    /* 0x230 */ float initDirc;
+    /* 0x1CC */ unsigned char perceive : 1;
+    /* 0x1D0 */ int foodId;
+    /* 0x1E0 */ sceVu0FVECTOR scale;
+    /* 0x1F0 */ sceVu0FVECTOR roll;
+    /* 0x200 */ float springCnt;
+    /* 0x204 */ float springDec;
+    /* 0x208 */ float springZoom;
+    /* 0x20C */ int rollCnt;
+    /* 0x210 */ int rollStab;
+    /* 0x214 */ int rollDump;
+    /* 0x218 */ signed short deg[4];
+    /* 0x220 */ float initDirc;
 
     ccGimFood(ccEntry* ent);
     void actRolling();
@@ -52,7 +52,7 @@ public:
         roll[0] = ccGetDircChgF(dirc[0], ccRandF(disp), rollDump);
         roll[1] = ccGetDircChgF(dirc[1], ccRandF(disp), rollDump);
     }
-}; /* size 0x240 */
+}; /* size 0x230 */
 static_assert(sizeof(ccGimFood) == 0x230);
 
 const ccChunkName foodAnimTbl[16][1] = {

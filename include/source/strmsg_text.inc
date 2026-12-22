@@ -1,38 +1,6 @@
 // Unified 4-volume cutscene stream subtitle tables
 
-ccEvMsgData strMsg_31D010[29] = {
-    { 0, "Tartarga", "Are you looking for Helba?\0\0\0" },
-    { 0, "#0", "Yes.\0\0\0" },
-    { 0, "Tartarga", "It so happnes I briefly heard from\0her recently. The \"Epitaph of\0Twilight.\"\0" },
-    { 0, "Tartarga", "To sum it up in a nutshell... it\0is a tale.\0\0" },
-    { 0, "#0", "The tale... of an end?\0\0\0" },
-    { 0, "Tartarga", "Indeed.\0\0\0" },
-    { 0, "Tartarga", "However, the texts are scattered.\0Even if found, they are extremely\0difficult to comprehend.\0" },
-    { 0, "Tartarga", "Yes. It'll be a very tricky\0business.\0\0" },
-    { 0, "BlackRose", "Say, uh... There's something\0that's been bothering me.\0\0" },
-    { 0, "BlackRose", "The people around here. They all\0look so different from anybody\0I've seen anywhere else.\0" },
-    { 0, "Tartarga", "This placed was once where all of\0the unsuccessful non-player\0characters drifted.\0" },
-    { 0, "Tartarga", "Then players who considered them\0amusing came up with their own\0variations of failed characters.\0" },
-    { 0, "Tartarga", "Some of them simply don't know\0which category they fall in to.\0\0" },
-    { 0, "Tartarga", "Only their character data remains\0intact and active as they wander\0the network.\0" },
-    { 0, "Tartarga", "Yes... the same fate as Harald.\0\0\0" },
-    { 0, "#0", "Harald?\0\0\0" },
-    { 0, 0, "I must... \0speak with Morganna.\0\0" },
-    { 0, 0, "To go where she is...\0the living flesh poses a hindrance.\0\0" },
-    { 0, 0, "But I must...\0I must go. For our Aura.\0\0" },
-    { 0, 0, "Emma, please give me a little more\0courage.\0\0" },
-    { 0, "#0", "Helba!\0\0\0" },
-    { 0, "Helba", "They're the words of the creator\0of this world - Harald Hoerwick.\0\0" },
-    { 2048, 0, "\0You received #GHarald's Note 2#W.\0\0" },
-    { 0, "Helba", "Well? You wanted to see me?\0\0\0" },
-    { 0, "Tartarga", "Or to elaborate further, it is a\0saga that recounts how the Age of\0the Spirits came to an end.\0" },
-    { 0, "Tartarga", "Sort of a sanctuary for failures.\0\0\0" },
-    { 0, "Tartarga", "Now, the boundary between player\0and non-player characters is quite\0indistinct.\0" },
-    { 0, "Tartarga", "There are maybe even those who have\0lost their bodies on the outside.\0\0" },
-    { 0, "Tartarga", "Mere memories. Faded reminders of\0the individuals they once were.\0\0" },
-};
-
-ccEvMsgData strMsg_31D170[24] = {
+ccEvMsgData out_strMsg1040p[24] = {
     { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x83n\x83@\x83""C\x81""A\x83x\x83""C\x83x\x81[\x81I\0\0\0" },
     { 0, "#0", "\x8fo\x82\xbd\x82\xc8\x81""A\x97""d\x89\xf6\x81""c\x81""c\0\0\0" },
     { 0, "\x83^\x83\x8b\x83^\x83\x8b\x83K", "\x97z\x8b""C\x82\xc8\x97""d\x89\xf6\x81""A\x89\xbd\x82\xa9\x97p\x82\xa9\x82\xa2\x81H\0\x82\xd3\x82\xf1\x81\\\x81\\\x83_\x83W\x83\x83\x83\x8c\x82\xcd\x8d""D\x82\xa9\x82\xf1\x81""B\0\0" },
@@ -59,40 +27,40 @@ ccEvMsgData strMsg_31D170[24] = {
     { 0, "\x83w\x83\x8b\x83o", "\x82\xb1\x82\xf1\x82\xc8\x93\xfb\x81""B\x82""b\x82""f\x82\xc9\x98""f\x82\xed\x82\xb3\x82\xe9\x90\xc2\x82\xa2\x8bG\x90\xdf\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D760[3] = {
+ccEvMsgData strMsg1200[3] = {
     { 2, 0, "Maybe this was a turning point.\0\0\0" },
     { 2, 0, "The relationship between me and\0the game, \"The World,\" has gone\0beyond pure amusement.\0" },
     { 0, 0, "And it was spreading beyond the\0network...\0\0" },
 };
 
-ccEvMsgData strMsg_211240[4] = {
+ccEvMsgData strMsg1430a[4] = {
     { 0, 0, "Like a frenzied horse that is driven,\0An unseen wind of plague shrieks\0across the border.\0" },
     { 0, 0, "Pandemonium, wailing, and stench\0of carnage fills the air.\0\0" },
     { 0, 0, "There is no place to run.\0No hope of escape.\0\0" },
     { 0, 0, "Those who are mourned will never return.\0The hands of time cannot be turned back.\0\0" },
 };
 
-ccEvMsgData strMsg_31DBA0[3] = {
+ccEvMsgData strMsg1200p[3] = {
     { 2, 0, "\x82\xa8\x82\xea\x82\xaa\x83q\x81[\x83\x8d\x81[\x82\xc8\x82\xcc\x82\xc9\x81""c\x81""c\0\x82\xc8\x82\xf1\x82\xa9\x81""A\x89""e\x94\x96\x82\xa2\x82\xe6\x82\xa4\x82\xc8\x8b""C\x82\xaa\x82\xb7\x82\xe9\x81""B\0\0" },
     { 2, 0, "\x82\xb1\x82\xea\x82\xcd\x81""A\x82\xe0\x82\xb5\x82\xa9\x82\xb7\x82\xe9\x82\xc6\x81""A\0\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y\x82\xcc\x95\xa8\x8c\xea\x82\xc8\x82\xcc\x82\xa9\x82\xe0\x82\xb5\x82\xea\x82\xc8\x82\xa2\x81""B\0\0" },
     { 0, 0, "\x82\xbb\x82\xea\x82\xc9\x82\xb5\x82\xc4\x82\xe0\x81\\\x81\\\0\x82\xdc\x81""A\x82\xa2\x82\xa2\x82\xa9\0\0" },
 };
 
 // str1430 plays 700, 710, 730, 720 in sequence.
-ccEvMsgData strMsg_2112A0[4] = {
+ccEvMsgData strMsg1430ap[4] = {
     { 0, 0, "\x82""d\x81`\x81`\x81`\x81`\x82\xc1\x81I\0\x82\xed\x82\xbd\x82\xb5\x82\xaa\x88\xab\x82\xa3\x82\xb2\x82\xb6\x82\xe1\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x82\x9f\x82\x9f\x82\x9f\x81""B\0\0" },
     { 0, 0, "\x93\xa6\x82\xb0\x82\xc4\x82\xa2\x82\xbd\x82\xb1\x82\xc6\x82\xf0\x94""F\x82\xdf\x82\xdc\x82\xb7\x82\xe9\x82\xa3\x82\xa3\x81""B\0\x92\xed\x8eq\x82\xc9\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb9\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x81""B\0\0" },
     { 0, 0, "There is no place to run.\0No hope of escape.\0\0" },
     { 0, 0, "\x82\xa4\x82\xc1\x82\xbb\x81@\x82\xaf\x82\xc1\x82\xaf\x82\xc1\x82\xaf\x81""B\0\x83o\x83""C\x83o\x83""C\x82\xbe\x82\xc9\x82\xa1\x81`\0\0" },
 };
 
-ccEvMsgData strMsg_2112D0[3] = {
+ccEvMsgData strMsg1800[3] = {
     { 0, "Wiseman", "This marks the beginning of the\0counterattack.\0\0" },
     { 0, "#0", "Counterattack? No!\0\0\0" },
     { 0, "#0", "We have just realized\0the true rule of the game\0that Harald created.\0" },
 };
 
-ccEvMsgData strMsg_211300[14] = {
+ccEvMsgData strMsg1930[14] = {
     { 0, "Mia", "Elk... who am I?\0\0\0" },
     { 0, "Elk", "You're Mia, of course!\0\0\0" },
     { 0, "Mia", "I have no memory.\0\0\0" },
@@ -109,7 +77,7 @@ ccEvMsgData strMsg_211300[14] = {
     { 0, "Elk", "Mia!\0\0\0" },
 };
 
-ccEvMsgData strMsg_2113B0[14] = {
+ccEvMsgData strMsg1931[14] = {
     { 0, "Mia", "Elk... who am I?\0\0\0" },
     { 0, "Elk", "You're Mia, of course!\0\0\0" },
     { 0, "Mia", "I have no memory.\0\0\0" },
@@ -126,7 +94,7 @@ ccEvMsgData strMsg_2113B0[14] = {
     { 0, "Elk", "Mia!\0\0\0" },
 };
 
-ccEvMsgData strMsg_211460[6] = {
+ccEvMsgData strMsg1940[6] = {
     { 0, "#0", "Mia...\0\0\0" },
     { 0, "Elk", "Mia... What have you done to Mia?!\0\0\0" },
     { 0, "Mia", "Oh Elk... thank you.\0\0\0" },
@@ -135,12 +103,12 @@ ccEvMsgData strMsg_211460[6] = {
     { 0, "Elk", "Just leave me alone!\0\0\0" },
 };
 
-ccEvMsgData strMsg_2114B0[2] = {
+ccEvMsgData strMsg1980[2] = {
     { 0, "Lios", "What? What is going on?! The\0momentum of the Wave... stopped!\0We can do it!\0" },
     { 0, "Aura", "No! You must run! You can't fight\0Cubia...\0\0" },
 };
 
-ccEvMsgData strMsg_2114D0[31] = {
+ccEvMsgData strMsg2020[31] = {
     { 0, "#0", "This... This is Harald?\0\0\0" },
     { 0, "BlackRose", "What?! Hey, you're nothing but a\0piece of rock!\0\0" },
     { 0, "BlackRose", "You're responsible for the \"Cursed\0Wave,\" aren't you?! All right\0then - fix this thing!\0" },
@@ -174,7 +142,7 @@ ccEvMsgData strMsg_2114D0[31] = {
     { 0, "Harald", "It   is   da   rke st  b efo r  e\0the da  w n.\0\0" },
 };
 
-ccEvMsgData strMsg_211650[20] = {
+ccEvMsgData strMsg2021[20] = {
     { 0, "#0", "This... This is Harald?\0\0\0" },
     { 0, "BlackRose", "What?! Hey, you're nothing but a\0piece of rock!\0\0" },
     { 0, "BlackRose", "You're responsible for the \"Cursed\0Wave,\" aren't you?! All right\0then - fix this thing!\0" },
@@ -197,13 +165,13 @@ ccEvMsgData strMsg_211650[20] = {
     { 0, "#0", "Cubia....\0\0\0" },
 };
 
-ccEvMsgData strMsg_211740[3] = {
+ccEvMsgData strMsg2030[3] = {
     { 0, "BlackRose", "I guess it's not running away.\0\0\0" },
     { 0, "#0", "Fine. Then let's settle this.\0\0\0" },
     { 0, "BlackRose", "For just once, I'll stick with you\0'til the end.\0\0" },
 };
 
-ccEvMsgData strMsg_211770[10] = {
+ccEvMsgData strMsg2031[10] = {
     { 0, "BlackRose", "Do you think we can really defeat\0it?\0\0" },
     { 0, "#0", "......\0\0\0" },
     { 0, "#0", "BlackRose - strike my bracelet!\0\0\0" },
@@ -216,7 +184,7 @@ ccEvMsgData strMsg_211770[10] = {
     { 0, "BlackRose", "Oh, all right! Fine, I'll do it!\0I'll do it, so shut up!\0\0" },
 };
 
-ccEvMsgData strMsg_2117F0[10] = {
+ccEvMsgData strMsg2060[10] = {
     { 0, "Balmung", "No. It's impossible.\0\0\0" },
     { 0, "BlackRose", "No! We'll lose if we give up!\0\0\0" },
     { 0, "#0", "Give Orca back!\0\0\0" },
@@ -229,7 +197,7 @@ ccEvMsgData strMsg_2117F0[10] = {
     { 0, "#0", "Damn you!\0\0\0" },
 };
 
-ccEvMsgData strMsg_211870[7] = {
+ccEvMsgData strMsg2061[7] = {
     { 0, "Helba", "The server!\0\0\0" },
     { 0, "Lios", "What?!\0\0\0" },
     { 0, "Helba", "It's crashing! No! It can't\0sustain...\0\0" },
@@ -239,11 +207,11 @@ ccEvMsgData strMsg_211870[7] = {
     { 0, "#0", "It doesn't matter. Now is the time\0to end this!\0\0" },
 };
 
-ccEvMsgData strMsg_2118C8[1] = {
+ccEvMsgData strMsg2062[1] = {
     { 0, "#0", "We did it.\0\0\0" },
 };
 
-ccEvMsgData strMsg_2118E0[9] = {
+ccEvMsgData strMsg2063[9] = {
     { 0, "#0", "It's Drain Heart!\0\0\0" },
     { 0, "Balmung", "This is it.\0\0\0" },
     { 0, "#0", "Balmung!\0\0\0" },
@@ -255,20 +223,20 @@ ccEvMsgData strMsg_2118E0[9] = {
     { 0, "#0", "......\0\0\0" },
 };
 
-ccEvMsgData strMsg_211950[4] = {
+ccEvMsgData strMsg2064[4] = {
     { 0, "#0", "I won't. I'm not giving up!\0\0\0" },
     { 0, "#0", "Aura...?\0\0\0" },
     { 0, "Aura", "Mother...\0\0\0" },
     { 0, "#0", "Aura!!\0\0\0" },
 };
 
-ccEvMsgData strMsg_211980[3] = {
+ccEvMsgData strMsg2065[3] = {
     { 0, "#0", "Aura...?\0\0\0" },
     { 0, "Aura", "Mother...\0\0\0" },
     { 0, "#0", "Aura!!\0\0\0" },
 };
 
-ccEvMsgData strMsg_2119B0[10] = {
+ccEvMsgData strMsg2070[10] = {
     { 0, "Helba", "Data stabilized. You did it.\0\0\0" },
     { 0, "#0", "I heard... I heard Aura's voice.\0Except she...\0\0" },
     { 0, "Balmung", "She was born. Both her and\0Morganna...\0\0" },
@@ -281,7 +249,7 @@ ccEvMsgData strMsg_2119B0[10] = {
     { 0, "#0", "It's just begun.\0\0\0" },
 };
 
-ccEvMsgData strMsg_211A30[5] = {
+ccEvMsgData strMsg2080[5] = {
     { 0, "Balmung", "It's not working!\0\0\0" },
     { 0, "BlackRose", "What is going on?!\0\0\0" },
     { 0, "Balmung", "Can we do it?!\0\0\0" },
@@ -289,13 +257,13 @@ ccEvMsgData strMsg_211A30[5] = {
     { 0, "#0", "Let's go!\0\0\0" },
 };
 
-ccEvMsgData strMsg_211A70[3] = {
+ccEvMsgData strMsg1800p[3] = {
     { 0, "\x83\x8f\x83""C\x83Y\x83}\x83\x93", "\x82\xb1\x82\xea\x82\xcd\x89\xe4\x81X\x82\xaa\x8e\xa9\x97\xa7\x82\xb7\x82\xe9\x82\xbd\x82\xdf\x82\xcc\x90\xed\x82\xa2\x82\xbe\0\0\0" },
     { 0, "#0", "\x93G\x82\xaa\x83n\x83""b\x83L\x83\x8a\x82\xb5\x82\xbd\x82\xe6\x82\xa4\x82\xbe\x82\xc8\x82\xc1\x81I\0\x8ev\x82\xa2\x82\xc7\x82\xa8\x82\xe8\x82\xc9\x82\xb3\x82\xb9\x82\xe9\x82\xa9\x82\xe6\x82\xc1\x81I\x81I\0\0" },
     { 0, "#0", "\x82\xb1\x82\xf1\x82\xc8\x82\xd3\x82\xb4\x82\xaf\x82\xbd\x98""b\x81\\\x81\\\0\x82\xdf\x82\xbf\x82\xe1\x82\xad\x82\xbf\x82\xe1\x82\xc9\x82\xb5\x82\xc4\x82\xe2\x82\xe9\x82\xba\x82\xc1\x81I\x81I\0\0" },
 };
 
-ccEvMsgData strMsg_211AA0[14] = {
+ccEvMsgData strMsg1930p[14] = {
     { 0, "\x83~\x83""A", "\x97\xec\x82\xaa\x91\x9b\x82\xa2\x82\xc5\x82\xa8\x82\xe9\x81""c\x81""c\0\0\0" },
     { 0, "\x83G\x83\x8b\x83N", "\x82\xbf\x82\xaa\x82\xa4\x82\xc1\x82\xd2\x81""B\x93\xc5\x93""d\x94g\x82\xc1\x82\xd2\x82\xe5\0\0\0" },
     { 0, "\x83~\x83""A", "\x8eq\x82\xc7\x82\xe0\x82\xaa\0\0\0" },
@@ -312,7 +280,7 @@ ccEvMsgData strMsg_211AA0[14] = {
     { 0, "\x83G\x83\x8b\x83N", "\x96{\x93\xfa\x82\xcc\x95\xfa\x91\x97\x82\xcd\x8fI\x97\xb9\x82\xa2\x82\xbd\x82\xb5\x82\xdc\x82\xb5\x82\xbd\x81""c\x81""c\x82\xd2\0\0\0" },
 };
 
-ccEvMsgData strMsg_211B50[14] = {
+ccEvMsgData strMsg1931p[14] = {
     { 0, "\x83~\x83""A", "\x97\xec\x82\xaa\x91\x9b\x82\xa2\x82\xc5\x82\xa8\x82\xe9\x81""c\x81""c\0\0\0" },
     { 0, "\x83G\x83\x8b\x83N", "\x82\xbf\x82\xaa\x82\xa4\x82\xc1\x82\xd2\x81""B\x93\xc5\x93""d\x94g\x82\xc1\x82\xd2\x82\xe5\0\0\0" },
     { 0, "\x83~\x83""A", "\x8eq\x82\xc7\x82\xe0\x82\xaa\0\0\0" },
@@ -329,7 +297,7 @@ ccEvMsgData strMsg_211B50[14] = {
     { 0, "\x83G\x83\x8b\x83N", "\x96{\x93\xfa\x82\xcc\x95\xfa\x91\x97\x82\xcd\x8fI\x97\xb9\x82\xa2\x82\xbd\x82\xb5\x82\xdc\x82\xb5\x82\xbd\x81""c\x81""c\x82\xd2\0\0\0" },
 };
 
-ccEvMsgData strMsg_211C00[6] = {
+ccEvMsgData strMsg1940p[6] = {
     { 0, "#0", "\x82\xa8\x82\xdc\x82\xa6\x81""A\x89\xbd\x8e\xd2\x81""c\x81""c\x81H\0\0\0" },
     { 0, "\x83G\x83\x8b\x83N", "\x82\xd0\x82\xc7\x82\xa2\x93\xc5\x93""d\x94g\x82\xbe\x82\xc1\x82\xd2\x82\xa1\x82\xc1\x81I\0\x82\xc9\x82\xe1\x82\xf1\x82\xc6\x82\xeb\x90\xaf\x90l\x82\xcc\x89""A\x96""d\x82\xbe\x82\xc1\x82\xd5\x82\xd8\x82\xd2\x82\xc1\x81I\0\0" },
     { 0, "\x83~\x83""A", "\x82\xb3\x82\xc1\x82\xab\x81""A\x82\xed\x82\xa9\x82\xc1\x82\xbd\x81""c\x81""c\0\x91\xab\x82\xcc\x8fL\x82\xa2\x93{\x82\xe7\x82\xea\x83J\x83{\x83X\x82\xcd\x81""A\x8e\x84\x82\xcc\x91\xa7\x8eq\x81""c\x81""c\0\0" },
@@ -338,12 +306,12 @@ ccEvMsgData strMsg_211C00[6] = {
     { 0, "\x83G\x83\x8b\x83N", "\x83I\x83\x8b\x83J\x81H\x81@\x92m\x82\xe9\x82\xa9\x82\xc1\x81I\0\0\0" },
 };
 
-ccEvMsgData strMsg_211C50[2] = {
+ccEvMsgData strMsg1980p[2] = {
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x96\xda\x82\xf0\x82\xc2\x82\xd4\x82\xea\x82\xce\x81""A\x82\xdc\x82\xd4\x82\xbd\x82\xcc\x97\xa0\x82\xc9\x81""A\0\x83\x84\x83""c\x82\xe7\x82\xcc\x95\xe6\x82\xaa\x8c\xa9\x82\xa6\x82\xe9\x81""B\0\x82\xa2\x82\xaf\x82\xe9\x82\xbc\x81I\0" },
     { 0, "\x83""A\x83""E\x83\x89", "\x82\xa0\x82\xa9\x82\xf1\x81""c\x81""c\x82\xa0\x82\xa9\x82\xf1\x82\xc4\x81""c\x81""c\0\x82\xa9\x82\xf1\x82\xc9\x82\xf1\x82\xb5\x82\xc4\x82\xe2\x81""c\x81""c\0\0" },
 };
 
-ccEvMsgData strMsg_211C70[31] = {
+ccEvMsgData strMsg2020p[31] = {
     { 0, "#0", "\x8d\xe9\x8b\xca\x82\xa9\x82\xe7\x97\x88\x82\xdc\x82\xb5\x82\xbd\x81""B\x8e\xe5\x90l\x8c\xf6\x82\xc5\x82\xb7\0\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x83""A\x83j\x83\x80\x83X\x81H\0\x82\xa0\x82\xbd\x82\xb5\x82\xcc\x81H\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x83""A\x83j\x83\x80\x83X\x82\xc1\x82\xc4\x81""A\x82\xc8\x82\xf1\x82\xbe\x81H\0\0\0" },
@@ -377,7 +345,7 @@ ccEvMsgData strMsg_211C70[31] = {
     { 0, "\x83n\x83\x8d\x83\x8b\x83h", "\x82\xb1\x82\xb1\x82\xa2\x82\xe7\x82\xd6\x82\xf1\x82\xaa\x8c\xc0\x8a""E\x82\xc5\x82\xb2\x82\xb4\x82\xa2\x82\xdc\x82\xb7\x82\xcc\x82\xbe\x81`\0\0\0" },
 };
 
-ccEvMsgData strMsg_211DF0[20] = {
+ccEvMsgData strMsg2021p[20] = {
     { 0, "#0", "\x8d\xe9\x8b\xca\x82\xa9\x82\xe7\x97\x88\x82\xdc\x82\xb5\x82\xbd\x81""B\x8e\xe5\x90l\x8c\xf6\x82\xc5\x82\xb7\0\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x83""A\x83j\x83\x80\x83X\x81H\0\x82\xa0\x82\xbd\x82\xb5\x82\xcc\x81H\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x83""A\x83j\x83\x80\x83X\x82\xc1\x82\xc4\x81""A\x82\xc8\x82\xf1\x82\xbe\x81H\0\0\0" },
@@ -400,13 +368,13 @@ ccEvMsgData strMsg_211DF0[20] = {
     { 0, "#0", "\x82\xb0\x82\xab\x82\xe5\x81""c\x81""c\0\0\0" },
 };
 
-ccEvMsgData strMsg_211EE0[3] = {
+ccEvMsgData strMsg2030p[3] = {
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x83p\x83\x8a\x83""e\x83""B\x81[\x83`\x83""F\x83""b\x83N\x82\xaa\x81""c\x81""c\0\0\0" },
     { 0, "#0", "\x82\xe0\x82\xa7\x82\xa7\x82\xa7\x82\xa7\x81""A\x83_\x83\x81\x82\xbe\x82\x9f\x82\x9f\x82\x9f\x82\x9f\x81""c\x81""c\0\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x90M\x82\xb6\x82\xc4\x81I\x81@\x82\xa0\x82\xbd\x82\xb5\x82\xcd\x81""A\x82\xa0\x82\xf1\x82\xbd\x82\xaa\0\x81\\\x83\x93\x83R\x82\xb7\x82\xe9\x82\xc6\x82\xb1\x82\xbe\x82\xc1\x82\xc4\x81""A\x8c\xa9\x82\xc4\x82\xe9\x82\xf1\x82\xbe\x82\xa9\x82\xe7\0\0" },
 };
 
-ccEvMsgData strMsg_211F10[10] = {
+ccEvMsgData strMsg2031p[10] = {
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x90\xb6\x83K\x83L\x90H\x82\xd7\x82\xbd\x82\xa2\x81""c\x81""c\0\0\0" },
     { 0, "#0", "\x95\xea\x82\xb3\x82\xf1\x82\xc1\x81I\0\0\0" },
     { 0, "#0", "\x82\xda\x82\xad\x82\xf0\x81\\\x81\\\0\x82\xda\x82\xad\x82\xf0\x94\xb1\x82\xb5\x82\xc4\x82\xc1\x81I\0\0" },
@@ -419,7 +387,7 @@ ccEvMsgData strMsg_211F10[10] = {
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbb\x82\xea\x82\xcd\x8ao\x8c\xe5\x82\xcc\x8f\xe3\x81I\0\x82\xc6\x82\xe0\x82\xc9\x96\xbb\x95{\x96\x82\x93\xb9\x82\xc9\x92\xc4\x82\xbf\x82\xdc\x82\xb5\x82\xe5\x82\xa4\x82\xc1\x81I\x81I\0\0" },
 };
 
-ccEvMsgData strMsg_211F90[10] = {
+ccEvMsgData strMsg2060p[10] = {
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x83Z\x83\x8d\x83g\x83j\x83\x93\x81""E\x83V\x83\x83\x83\x8f\x81[\x82\xc1\x81I\x81I\0\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x81\\\x83_\x83\x8b\x83T\x83X\x81[\x83\x93\x81""E\x83t\x83\x89\x81[\x83""b\x83V\x83\x85\x81I\0\0\0" },
     { 0, "#0", "\x8b""C\x8e\x9d\x82\xbf\x82\xbe\x82\xaf\x89\x9c\x8b`\x88\xc3\x8d\x95\x8bz\x8d\xb0\x97\xd6\x8f\xb6\x94j\x82Q\x81I\0\0\0" },
@@ -432,7 +400,7 @@ ccEvMsgData strMsg_211F90[10] = {
     { 0, "#0", "\x8b""C\x8e\x9d\x82\xbf\x82\xbe\x82\xaf\x90V\x95K\x8e""E\x8bZ\x81""E\x82\xe0\x82\xcc\x82\xb7\x82\xb2\x82\xa2\x82\xba\x81I\0\0\0" },
 };
 
-ccEvMsgData strMsg_212010[7] = {
+ccEvMsgData strMsg2061p[7] = {
     { 0, "\x83w\x83\x8b\x83o", "\x83}\x83\x8a\x81[\x83N\x83\x8f\x83\x93\x83g\x81""E\x83R\x81[\x83N\x83X\x83N\x83\x8a\x83\x85\x81[\x81I\0\0\0" },
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x83t\x83N\x83X\x83P\x81""E\x83L\x81[\x83""b\x83N\x82\xc1\x81I\0\0\0" },
     { 0, "\x83w\x83\x8b\x83o", "\x8c\xf8\x82\xad\x82\xa9\x81""A\x82\xbb\x82\xf1\x82\xc8\x82\xe0\x82\xcc\x81I\0\x83s\x83\x93\x83L\x81[\x81\x95\x83_\x83""C\x83\x93\x81""E\x83S\x81[\x83W\x83\x83\x83X\x81I\0\0" },
@@ -442,11 +410,11 @@ ccEvMsgData strMsg_212010[7] = {
     { 0, "#0", "\x82\xc8\x82\xf1\x82\xbe\x82\xc1\x82\xc4\x82\xa2\x82\xa2\x81""B\0\x82\xdd\x82\xf1\x82\xc8\x82\xc1\x81I\x81@\x91\xe5\x8d""D\x82\xab\x82\xbe\x82\x9f\x81[\x82\xc1\x81I\x81I\0\0" },
 };
 
-ccEvMsgData strMsg_212068[1] = {
+ccEvMsgData strMsg2062p[1] = {
     { 0, "#0", "\x82\xe6\x82\xb5\x81""A\x89\xb7\x90\xf2\x82\xc9\x8ds\x82\xad\x82\xbc\0\0\0" },
 };
 
-ccEvMsgData strMsg_212080[13] = {
+ccEvMsgData strMsg2063p[13] = {
     { 0, "#0", "\x89\x9c\x8b`\x88\xc3\x8d\x95\x8bz\x8d\xb0\x97\xd6\x8f\xb6\x94j\x81""c\x81""c\x81I\x81H\0\0\0" },
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xa8\x82\xa6\x81""c\x81""c\x96\xd1\x82\xaa\x83m\x83h\x82\xc9\x81""c\x81""c\0\0\0" },
     { 0, "#0", "\x83o\x83\x8b\x83\x80\x83\x93\x83N\x81""c\x81I\0\0\0" },
@@ -462,20 +430,20 @@ ccEvMsgData strMsg_212080[13] = {
     { 0, "#0", "\x94\xd3\x82\xb2\x94\xd1\x82\xcd\x83n\x83\x93\x83o\x81[\x83O\x82\xc9\x82\xb5\x82\xc4\x82\xa5\x82\xa5\x82\xa5\x82\xc1\x81I\0\0\0" },
 };
 
-ccEvMsgData strMsg_212120[4] = {
+ccEvMsgData strMsg2064p[4] = {
     { 0, "#0", "\x95\xea\x82\xb3\x82\xf1\x81\\\x81\\\x81@\x88\xea\x8e\xe8\x8a\xd4\x82\xad\x82\xed\x82\xa6\x82\xbd\x83\x8c\x83g\x83\x8b\x83g\x90H\x95i\x81""A\0\x82\xa8\x82\xa2\x82\xb5\x82\xe3\x82\xa4\x82\xb2\x82\xb4\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x82\x9f\x82\x9f\x82\x9f\x82\x9f\x82\x9f\x82\x9f\x82\xc1\x81I\0\0" },
     { 0, "#0", "\x82\xa8\x82\xe8\x82\xe5\x81""c\x81H\0\0\0" },
     { 0, "\x83""A\x83""E\x83\x89", "\x82\xa8\x82\xf1\x82\xc7\x82\xea\x81""c\x81""c\0\0\0" },
     { 0, "#0", "\x94\xd3\x82\xb2\x94\xd1\x82\xcd\x83n\x83\x93\x83o\x81[\x83O\x82\xc9\x82\xb5\x82\xc4\x82\xa5\x82\xa5\x82\xa5\x82\xc1\x81I\0\0\0" },
 };
 
-ccEvMsgData strMsg_212150[3] = {
+ccEvMsgData strMsg2065p[3] = {
     { 0, "#0", "\x82\xa8\x82\xe8\x82\xe5\x81""c\x81H\0\0\0" },
     { 0, "\x83""A\x83""E\x83\x89", "\x82\xa8\x82\xf1\x82\xc7\x82\xea\x81""c\x81""c\0\0\0" },
     { 0, "#0", "\x94\xd3\x82\xb2\x94\xd1\x82\xcd\x83n\x83\x93\x83o\x81[\x83O\x82\xc9\x82\xb5\x82\xc4\x82\xa5\x82\xa5\x82\xa5\x82\xc1\x81I\0\0\0" },
 };
 
-ccEvMsgData strMsg_212180[10] = {
+ccEvMsgData strMsg2070p[10] = {
     { 0, "\x83w\x83\x8b\x83o", "\x8dr\x82\xa2\x8c\xc4\x8bz\x82\xc9\x81@\x8f\xe3\x89\xba\x82\xb7\x82\xe9\x8b\xb9\x81@\x8a\xbe\x82\xb5\x82\xbd\x82\xbd\x82\xe8\0\0\0" },
     { 0, "#0", "\x90\xba\x82\xaa\x95\xb7\x82\xb1\x82\xa6\x82\xbd\x81""c\x81""c\0\x95\xea\x82\xb3\x82\xf1\x81""A\x82\xdc\x82\xbd\x92N\x82\xa9\x8eY\x82\xf1\x82\xbe\x82\xcc\x81H\0\0" },
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x90^\x97\x9d\x81""B\0\x89\xf0\x95\xfa\x82\xb3\x82\xea\x82\xbd\x90V\x82\xbd\x82\xc8\x8e\xa9\x95\xaa\x81\\\x81\\\0\0" },
@@ -488,7 +456,7 @@ ccEvMsgData strMsg_212180[10] = {
     { 0, "#0", "\x82\xa8\x82\xea\x82\xbd\x82\xbf\x82\xcd\x81""A\x90V\x82\xb5\x82\xa2\x97\xb7\x82\xc9\x8fo\x82\xe9\x82\xf1\x82\xbe\x82\xc1\x82\xd2\0\0\0" },
 };
 
-ccEvMsgData strMsg_212200[5] = {
+ccEvMsgData strMsg2080p[5] = {
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x8c\xf8\x82\xa2\x82\xc4\x82\xc8\x82\xa2\x82\xc1\x81""c\x81I\0\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xc7\x82\xa4\x82\xc8\x82\xc1\x82\xc4\x82\xf1\x82\xcc\x82\xe6\x81I\0\0\0" },
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xe2\x82\xea\x82\xe9\x82\xcc\x82\xa9\x81I\0\0\0" },
@@ -496,20 +464,20 @@ ccEvMsgData strMsg_212200[5] = {
     { 0, "#0", "\x8ds\x82\xad\x82\xbc\x81I\0\0\0" },
 };
 
-ccEvMsgData strMsg_212240[4] = {
+ccEvMsgData strMsg3001[4] = {
     { 0, "#0", "That's...\0\0\0" },
     { 0, "#0", "Skeith's... wand?!\0\0\0" },
     { 0, "#0", "?\0\0\0" },
     { 0, "#0", "\"Thank you\"?\0\0\0" },
 };
 
-ccEvMsgData strMsg_212270[3] = {
+ccEvMsgData strMsg3110[3] = {
     { 0, "#0", "Elk?\0\0\0" },
     { 0, "#0", "What are you doing here?\0\0\0" },
     { 0, "Elk", "Um, I... was looking for Mia,\0but...\0\0" },
 };
 
-ccEvMsgData strMsg_2122A0[10] = {
+ccEvMsgData strMsg3111[10] = {
     { 0, "Bear", "Great job. That was a nice fight.\0\0\0" },
     { 0, "#0", "Hm? Orca?!\0\0\0" },
     { 0, "Bear", "No, no, this old man isn't that\0famous. I'm Bear. Nice to meet\0you.\0" },
@@ -522,7 +490,7 @@ ccEvMsgData strMsg_2122A0[10] = {
     { 0, "Elk", "I wasn't able to find Mia here\0either. I'll go look elsewhere.\0\0" },
 };
 
-ccEvMsgData strMsg_212320[13] = {
+ccEvMsgData strMsg3200[13] = {
     { 0, "Terajima Ryoko", "An enemy! Let's get him!\0\0\0" },
     { 0, "#0", "No, wait! Don't rush in so\0recklessly!\0\0" },
     { 0, "Terajima Ryoko", "Take that!\0\0\0" },
@@ -538,7 +506,7 @@ ccEvMsgData strMsg_212320[13] = {
     { 0, "Terajima Ryoko", "Even in a game, I cause trouble\0for other people.\0\0" },
 };
 
-ccEvMsgData strMsg_2123C0[23] = {
+ccEvMsgData strMsg3340[23] = {
     { 0, "BlackRose", "This time we're going right.\0\0\0" },
     { 0, "Terajima Ryoko", "No. We should go left.\0\0\0" },
     { 0, "BlackRose", "Hey you! Cut that out! Right is\0the way to go!\0\0" },
@@ -564,7 +532,7 @@ ccEvMsgData strMsg_2123C0[23] = {
     { 0, "#0", "Hey...\0\0\0" },
 };
 
-ccEvMsgData strMsg_2124E0[6] = {
+ccEvMsgData strMsg3420[6] = {
     { 0, "#0", "...?!\0\0\0" },
     { 0, "Elk", "A cat?!\0\0\0" },
     { 0, "Elk", "Are you...\0\0\0" },
@@ -573,18 +541,18 @@ ccEvMsgData strMsg_2124E0[6] = {
     { 0, "#0", "Let's keep going.\0\0\0" },
 };
 
-ccEvMsgData strMsg_212530[4] = {
+ccEvMsgData strMsg3430[4] = {
     { 0, "#0", "...?!\0\0\0" },
     { 0, "Elk", "Mia?\0\0\0" },
     { 0, "Elk", "Tell me... are you Mia?\0\0\0" },
     { 0, "#0", "Macha?\0\0\0" },
 };
 
-ccEvMsgData strMsg_212560[1] = {
+ccEvMsgData strMsg3440[1] = {
     { 0, "#0", "It's ressurected!\0\0\0" },
 };
 
-ccEvMsgData strMsg_212570[20] = {
+ccEvMsgData strMsg3450[20] = {
     { 0, "Elk", "Mia!\0\0\0" },
     { 0, "#0", "......\0\0\0" },
     { 0, "Elk", "Oh, Mia, I'm so happy that you\0came back!\0\0" },
@@ -1398,7 +1366,7 @@ ccEvMsgData strMsg1090p[2] = {
     { 0, "\x83u\x83\x89\x83" "b\x83N\x83\x8D\x81[\x83Y", "\x8E\x9F\x89\xF1\x81w\x83u\x83\x89\x83" "b\x83N\x83\x8D\x81[\x83Y\x8Ao\x90\xC1\x81I\x81H\x81x\0\0\0\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D2C0[11] = {
+ccEvMsgData strMsg1210[11] = {
     { 0, "Mia", "Oh... it's you...\0\0\0" },
     { 0, "Mia", "There aren't many people here\0today...\0\0" },
     { 0, "Mia", "I get it now! It's because there's\0a festival!\0\0" },
@@ -1412,7 +1380,7 @@ ccEvMsgData strMsg_31D2C0[11] = {
     { 0, "Mia", "Isn't that wonderful?\0\0\0" },
 };
 
-ccEvMsgData strMsg_31DBD0[11] = {
+ccEvMsgData strMsg1210p[11] = {
     { 0, "\x83~\x83""A", "\x83\x86\x81[\x83J\x83\x8a\x82\xcc\x96\xd8\x82\xaa\x8c\xa9\x82\xa6\x82\xe9\x82\xa9\x82\xa2\x81H\0\0\0" },
     { 0, "\x83~\x83""A", "\x82\xc6\x82\xd1\x82\xbe\x82\xb9\x81@\x82\xc6\x82\xd1\x82\xbe\x82\xb9\x81@\x82\xc6\x82\xd1\x83K\x83G\x83\x8b\0\0\0" },
     { 0, "\x83~\x83""A", "\x8e\xd4\x82\xc9\x82\xd0\x82\xa9\x82\xea\x82\xc4\x81@\x82\xd8\x82\xc1\x82\xbf\x82\xe1\x82\xf1\x82\xb1\0\0\0" },
@@ -1426,7 +1394,7 @@ ccEvMsgData strMsg_31DBD0[11] = {
     { 0, "Mia", "Isn't that wonderful?\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D350[16] = {
+ccEvMsgData strMsg1250[16] = {
     { 0, "BlackRose", "Hey, I just sent an e-mail to you.\0Did you get it?\0\0" },
     { 0, "#0", "No, not yet.\0\0\0" },
     { 0, "BlackRose", "Oh, OK. Well... it wasn't really\0anything important.\0\0" },
@@ -1445,7 +1413,7 @@ ccEvMsgData strMsg_31D350[16] = {
     { 0, "BlackRose", "Whining over the situation isn't\0going to help!\0\0" },
 };
 
-ccEvMsgData strMsg_31DC50[16] = {
+ccEvMsgData strMsg1250p[16] = {
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xcc\x81""c\x81""c\x82\xcb\x82\xa5\x81""c\x81""c\x82\xf1\x82\xc6\x81""c\x81""c\0\x83\x81\x81[\x83\x8b\x81""c\x81""c\x8c\xa9\x82\xc4\x82\xad\x82\xea\x82\xbd\x81H\0\0" },
     { 0, "#0", "\x88\xab\x82\xa2\x82\xc8\x81""B\x82\xbb\x82\xf1\x82\xc8\x8b""C\x95\xaa\x82\xb6\x82\xe1\x82\xc8\x82\xa2\x82\xf1\x82\xbe\0\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbb\x82\xc1\x82\xa9\x81""c\x81""c\x82\xbb\x82\xa4\x82\xc8\x82\xf1\x82\xbe\x81""c\x81""c\0\x82\xa0\x82\xcd\x82\xcd\x81""B\x82\xbb\x82\xa9\x82\xbb\x82\xa9\x81""B\x8b""C\x95\xaa\x82\xb6\x82\xe1\x82\xc8\x82\xa2\x82\xa9\x81""c\x81""c\0\0" },
@@ -1464,19 +1432,19 @@ ccEvMsgData strMsg_31DC50[16] = {
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xb7\x82\xb2\x82\xad\x97""E\x8b""C\x82\xa2\x82\xc1\x82\xbd\x82\xf1\x82\xbe\x82\xa9\x82\xe7\x81I\0\x82\xb7\x82\xb2\x82\xad\x92p\x82\xb8\x82\xa9\x82\xb5\x82\xa9\x82\xc1\x82\xbd\x82\xf1\x82\xbe\x82\xa9\x82\xe7\x82\xc1\x81I\0\0" },
 };
 
-ccEvMsgData strMsg_31D410[3] = {
+ccEvMsgData strMsg1270[3] = {
     { 0, "#0", "Run! Balmung!\0\0\0" },
     { 0, "Balmung", "No... it's faster...\0\0\0" },
     { 0, "Balmung", "I can't outrun it!\0\0\0" },
 };
 
-ccEvMsgData strMsg_31DD10[3] = {
+ccEvMsgData strMsg1270p[3] = {
     { 0, "#0", "\x83o\x83\x8b\x83\x80\x83\x93\x83N\x81\\\x81\\\x82\xa8\x82\xdc\x82\xa6\x83o\x83J\x82\xa9\x81H\0\x8f\x9f\x82\xc4\x82\xe9\x91\x8a\x8e\xe8\x82\xb6\x82\xe1\x82\xcb\x82\xa5\x82\xbe\x82\xeb\x82\xa4\x82\xaa\x82\xc1\x81I\0\0" },
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x8f\xb3\x92m\x82\xbe\x82\xc1\x81I\0\x82\xbe\x82\xaa\x81""A\x8e\x84\x82\xcd\x8e\x8e\x82\xb5\x82\xc4\x82\xdd\x82\xbd\x82\xa9\x82\xc1\x82\xbd\x82\xcc\x82\xbe\x81I\0\0" },
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x89\xc8\x8aw\x82\xcc\x97\xcd\x82\xf0\x82\xc1\x81I\x81I\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D440[34] = {
+ccEvMsgData strMsg1280[34] = {
     { 0, "#0", "Are you nuts, fighting it alone?!\0\0\0" },
     { 0, "Balmung", "I couldn't very well ignore the\0thing.\0\0" },
     { 0, "Balmung", "So, why did you help me?\0\0\0" },
@@ -1513,7 +1481,7 @@ ccEvMsgData strMsg_31D440[34] = {
     { 0, "#0", "......\0\0\0" },
 };
 
-ccEvMsgData strMsg_31DD40[34] = {
+ccEvMsgData strMsg1280p[34] = {
     { 0, "#0", "\x82\xc8\x82\xf1\x82\xbe\x82\xe6\x82\xbb\x82\xea\x81H\0\0\0" },
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x90l\x82\xcd\x89\xc8\x8aw\x82\xaa\x82\xb1\x82\xcc\x90\xaf\x82\xf0\x83_\x83\x81\x82\xc9\x82\xb5\x82\xbd\x82\xc6\x82\xa2\x82\xa4\0\0\0" },
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xbe\x82\xaa\x81\\\x81\\\0\x83_\x83\x81\x82\xc9\x82\xc8\x82\xc1\x82\xbd\x90\xaf\x82\xf0\x8b~\x82\xa6\x82\xe9\x82\xcc\x82\xe0\x81""A\0\x82\xdc\x82\xbd\x81""A\x89\xc8\x8aw\x82\xc5\x82\xcd\x82\xc8\x82\xa2\x82\xcc\x82\xa9\x81H\0" },
@@ -1550,7 +1518,7 @@ ccEvMsgData strMsg_31DD40[34] = {
     { 0, "#0", "\x8e\x95\x8cs\x82\xa9\x82\xe7\x8c\x8c\x82\xaa\x8fo\x82\xbb\x82\xa4\x82\xc8\x98""b\x82\xbe\x82\xc8\x81""c\x81""c\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D5E0[32] = {
+ccEvMsgData strMsg1310[32] = {
     { 0, "BlackRose", "Do you want to know something? My\0brother fell unconscious here.\0\0" },
     { 0, "#0", "Oh!\0\0\0" },
     { 0, "BlackRose", "I didn't tell you because... I\0couldn't find the right time.\0Sorry.\0" },
@@ -1585,7 +1553,7 @@ ccEvMsgData strMsg_31D5E0[32] = {
     { 0, "#0", "...who's trying to do something \0about Orca and the disaster.\0\0" },
 };
 
-ccEvMsgData strMsg_31DEE0[32] = {
+ccEvMsgData strMsg1310p[32] = {
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xb2\x82\xdf\x82\xf1\x82\xcb\x81""c\x81""c\0\x82\xa0\x82\xbd\x82\xb5\x81""A\x82\xe0\x82\xa4\x81""A\x82\xb1\x82\xea\x88\xc8\x8f\xe3\x81\\\x81\\\0\0" },
     { 0, "#0", "\x96\xb3\x97\x9d\x8b\xad\x82\xa2\x82\xcd\x82\xb5\x82\xcb\x82\xa5\x82\xe6\0\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xb5\x82\xc4\x82\xb5\x82\xc4\x81""B\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x81""B\0\x8e\x9f\x89\xf1\x81w\x8d\x95\x83o\x83\x89\x82\xcd\x8b\xc5\x82\xc9\x8eU\x82\xc1\x82\xbd\x81I\x81x\0\0" },
@@ -1620,41 +1588,33 @@ ccEvMsgData strMsg_31DEE0[32] = {
     { 0, "#0", "...who's trying to do something \0about Orca and the disaster.\0\0" },
 };
 
-ccEvMsgData out_strMsg_31D760[8] = {
+ccEvMsgData strMsg1420[4] = {
     { 0, "BlackRose", "Whaaah! What the hell? It's a\0mask this time!\0\0" },
     { 0, "Helba", "Launching program. Audio and\0visual communication from this end\0will now cease functioning.\0" },
     { 0, "Helba", "White noise on the screen will\0signal the start of battle. Good\0luck!\0" },
     { 0, "All", "Ready!\0\0\0" },
-    { 0, 0, "Like a frenzied horse that is driven,\0An unseen wind of plague shrieks\0across the border.\0" },
-    { 0, 0, "Pandemonium, wailing, and stench\0of carnage fills the air.\0\0" },
-    { 0, 0, "There is no place to run.\0No hope of escape.\0\0" },
-    { 0, 0, "Those who are mourned will never return.\0The hands of time cannot be turned back.\0\0" },
 };
 
-ccEvMsgData strMsg_31E060[8] = {
+ccEvMsgData strMsg1420p[4] = {
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\x82\xa2\x82\xaf\x82\xdc\x82\xb9\x82\xf1\0\0\0" },
     { 0, "\x83w\x83\x8b\x83o", "\x82\xad\x82\xc2\x82\xad\x82\xc2\x82\xc6\x8e\xcf\x82\xa6\x82\xe9\x93\xf7\x82\xcc\x82\xb2\x82\xc6\0\x94M\x82\xad\x8f_\x82\xe7\x82\xa9\x82\xad\0\0" },
     { 0, "\x83w\x83\x8b\x83o", "\x89\xfa\x82\xdf\x82\xcc\x95R\x82\xf0\x82\xa9\x82\xaf\x82\xe7\x82\xea\x81""A\x97n\x82\xaf\x82\xe6\0\x83`\x83\x83\x81[\x83V\x83\x85\x81[\x81@\x83i\x83x\x82\xcc\x92\x86\0\0" },
     { 0, "\x88\xea\x93\xaf", "\x82\xe6\x82\xc1\x82\xb5\x82\xe1\x81I\0\0\0" },
-    { 0, 0, "\x82""d\x81`\x81`\x81`\x81`\x82\xc1\x81I\0\x82\xed\x82\xbd\x82\xb5\x82\xaa\x88\xab\x82\xa3\x82\xb2\x82\xb6\x82\xe1\x82\xa2\x82\xdc\x82\xb5\x82\xbd\x82\x9f\x82\x9f\x82\x9f\x81""B\0\0" },
-    { 0, 0, "\x93\xa6\x82\xb0\x82\xc4\x82\xa2\x82\xbd\x82\xb1\x82\xc6\x82\xf0\x94""F\x82\xdf\x82\xdc\x82\xb7\x82\xe9\x82\xa3\x82\xa3\x81""B\0\x92\xed\x8eq\x82\xc9\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb9\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x82\xa5\x81""B\0\0" },
-    { 0, 0, "There is no place to run.\0No hope of escape.\0\0" },
-    { 0, 0, "\x82\xa4\x82\xc1\x82\xbb\x81@\x82\xaf\x82\xc1\x82\xaf\x82\xc1\x82\xaf\x81""B\0\x83o\x83""C\x83o\x83""C\x82\xbe\x82\xc9\x82\xa1\x81`\0\0" },
 };
 
-ccEvMsgData strMsg_31D7C0[3] = {
+ccEvMsgData strMsg1430[3] = {
     { 0, "#0", "Oh man, what was that? What does\0it mean?\0\0" },
     { 0, "BlackRose", "Sorry, I don't have a clue... but I\0think this is bad.\0\0" },
     { 0, 0, "\0You now have #GAura's Segment 2#W.\0\0" },
 };
 
-ccEvMsgData strMsg_31E0C0[3] = {
+ccEvMsgData strMsg1430p[3] = {
     { 0, "#0", "\x82\xcd\x82\x9f\x82\xa2\x81""B\x82\xdc\x82\x9f\x82\xbd\x82\xcc\x82\xa7\x81`\x81`\x81""B\0\x83n\x82\x9f\x83i\x83~\x83Y\x82\xa3\x81@\x82\xbd\x82\x9f\x82\xe8\x82\xbd\x82\xe8\x82\xa1\x82\xa1\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xa0\x82\xa0\x81""A\x82\xbb\x82\xf1\x82\xc8\x81""c\x81""c\x82\xc8\x82\xf1\x82\xc4\x82\xb1\x82\xc6\0\x82\xa8\x82\xbb\x82\xeb\x82\xb5\x82\xa2\x81""c\x81""c\0\0" },
     { 0, 0, "\0\x81@\x81@#G\x83""A\x83""E\x83\x89\x82\xcc\x83Z\x83O\x83\x81\x83\x93\x83g\x82Q#W\x82\xf0\x8e\xe8\x82\xc9\x93\xfc\x82\xea\x82\xbd\0\0" },
 };
 
-ccEvMsgData strMsg_31D7F0[20] = {
+ccEvMsgData strMsg1460[20] = {
     { 0, "Elk", "I brought you some Aromatic Grass.\0\0\0" },
     { 0, "Mia", "Wow! Thanks! So much? This must've\0taken a long time.\0\0" },
     { 0, "Elk", "It isn't that much. And by the\0way...\0\0" },
@@ -1677,7 +1637,7 @@ ccEvMsgData strMsg_31D7F0[20] = {
     { 0, "Elk", "Bye bye.\0\0\0" },
 };
 
-ccEvMsgData strMsg_31E0F0[20] = {
+ccEvMsgData strMsg1460p[20] = {
     { 0, "\x83G\x83\x8b\x83N", "\x82\xd2\x81[\x82\xd2\x82\xd2\x81@\x8e\xf3\x90M\x82\xc5\x82\xab\x82\xc4\x82\xdc\x82\xb7\x82\xa9\x81H\x81@\x82\xd2\0\0\0" },
     { 0, "\x83~\x83""A", "\x93{\x82\xe7\x82\xea\x83J\x83{\x83X\x82\xaa\x81""A\x8c\xa9\x82\xa6\x82\xc8\x82\xa2\x81""c\x81""c\0\x82\xc8\x82\xba\x81H\x81@\x82\xda\x82\xad\x81""A\x8e\x80\x82\xca\x82\xcc\x81H\0\0" },
     { 0, "\x83G\x83\x8b\x83N", "\x83~\x83""A\x82\xdd\x82\xe5\x82\xf1\x81""c\x81""c\x88\xab\x82\xa2\x81""B\x88\xab\x82\xa2\x82\xe6\x81""B\x88\xab\x82\xb7\x82\xac\x81""B\0\x97\xc7\x82\xad\x82\xc8\x82\xa2\x93""d\x94g\x81""A\x82\xce\x82\xe8\x82\xce\x82\xe8\x81""B\x82\xa2\x82\xc1\x82\xcf\x82\xa2\x81""B\0\0" },
@@ -1700,7 +1660,7 @@ ccEvMsgData strMsg_31E0F0[20] = {
     { 0, "\x83G\x83\x8b\x83N", "\x96{\x93\xfa\x82\xcc\x95\xfa\x91\x97\x82\xcd\x8fI\x97\xb9\x82\xb5\x82\xdc\x82\xb5\x82\xbd\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D8E0[8] = {
+ccEvMsgData strMsg1492[8] = {
     { 0, "Lios", "Damaged data?\0\0\0" },
     { 0, "#0", "!!\0\0\0" },
     { 0, "Balmung", "What's this?\0\0\0" },
@@ -1711,7 +1671,7 @@ ccEvMsgData strMsg_31D8E0[8] = {
     { 0, "#0", "It's... growing!\0\0\0" },
 };
 
-ccEvMsgData strMsg_31E1E0[8] = {
+ccEvMsgData strMsg1492p[8] = {
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xbd\x82\xdf\x82\xb1\x81""c\x81""c\x82\xc8\x82\xba\x81""A\x82\xb1\x82\xb1\x82\xc9\x81H\0\0\0" },
     { 0, "#0", "\x82\xa0\x82\xd3\x82\xea\x82\xbb\x82\xa4\x82\xbe\x82\xba\x82\xc1\x81""c\x81""c\x81I\0\0\0" },
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82\xa2\x82\xa2\x93\xf5\x82\xa2\x82\xbe\x81""c\x81""c\0\0\0" },
@@ -1722,7 +1682,7 @@ ccEvMsgData strMsg_31E1E0[8] = {
     { 0, "#0", "\x88\xd9\x8b\xb3\x93k\x82\xcc\x8dl\x82\xa6\x82\xe9\x82\xb1\x82\xc6\x82\xcd\x82\xed\x82\xa9\x82\xf1\x82\xcb\x82\xa5\x82\xc1\x81I\0\0\0" },
 };
 
-ccEvMsgData strMsg_31D940[37] = {
+ccEvMsgData strMsg1500[37] = {
     { 0, "Lios", "Are you two planning to contact\0Helba?\0\0" },
     { 0, "Lios", "Well, I don't know what you're both\0up to, but I'm afraid I deleted\0that post. It's no more.\0" },
     { 0, "BlackRose", "Oh yeah?!\0\0\0" },
@@ -1762,7 +1722,7 @@ ccEvMsgData strMsg_31D940[37] = {
     { 0, "Helba", "Did you actually think I would\0pass up something that juicy?\0\0" },
 };
 
-ccEvMsgData strMsg_31E240[37] = {
+ccEvMsgData strMsg1500p[37] = {
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x89\xb4\x82\xc9\x8f\xac\x8d\xd7\x8dH\x82\xaa\x92\xca\x97p\x82\xb7\x82\xe9\x82\xc6\x8ev\x82\xc1\x82\xbd\x82\xe7\x81""A\0\x91\xe5\x8a\xd4\x88\xe1\x82\xa2\x82\xbe\x82\xba\x81""B\0\0" },
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x89\xb4\x82\xcd\x81""A\x93\xc1\x82\xc9\x81""A\x83J\x83\x93\x82\xaa\x89s\x82\xad\x82\xc4\x82\xc8\x81""c\x81""c\0\x82\xa8\x82\xdc\x82\xa6\x82\xcd\x81""A\x82\xab\x82\xc1\x82\xc6\x81""A\x83""A\x83\x93\x83j\x83\x87\x83\x93\x83n\x83Z\x83\x88\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x82\xbb\x82\xa4\x82\xa2\x82\xa4\x82\xa0\x82\xc8\x82\xbd\x82\xcd\x83""A\x83\x93\x83|\x83\x93\x83^\x83\x93\0\0\0" },
@@ -1802,19 +1762,19 @@ ccEvMsgData strMsg_31E240[37] = {
     { 0, "Helba", "Did you actually think I would\0pass up something that juicy?\0\0" },
 };
 
-ccEvMsgData strMsg_31DB00[3] = {
+ccEvMsgData strMsg1610[3] = {
     { 0, "Helba", "The area #B\x83\xb0 Chatting Snaring Twins#W\0is now quarantined. Communication\0will be offline.\0" },
     { 0, "All", "Ready!\0\0\0" },
     { 0, "BlackRose", "Just who designs these freaky\0things anyway?!\0\0" },
 };
 
-ccEvMsgData strMsg_31E3F0[3] = {
+ccEvMsgData strMsg1610p[3] = {
     { 0, "\x83w\x83\x8b\x83o", "\x82\xb3\x82\xcb\x82\xe0\x82\xb1\x82\xb5\x81@\x82\xb7\x82\xab\x82\xbd\x82\xd7\x82\xeb\0\x82\xa6\x82\xaf\x82\xa6\x82\xaf\x82\xe2\x82\x9f\x82\xf1\x82\xc1\x81I\0\0" },
     { 0, "\x88\xea\x93\xaf", "\x82\xc8\x82\xf1\x82\xb6\x82\xe1\x81""A\x82\xbb\x82\xe8\x82\xe1\x81`\x82\xc1\x81I\x81H\0\0\0" },
     { 0, "\x83u\x83\x89\x83""b\x83N\x83\x8d\x81[\x83Y", "\x91o\x8eq\x82\xcc\x96\xba\x81\\\x81\\\x82\xbb\x81""A\x82\xbb\x82\xf1\x82\xc8\x81""B\x82\xa0\x82\xa0\x82\xa0\x82\xa0\0\0\0" },
 };
 
-ccEvMsgData strMsg_31DB30[9] = {
+ccEvMsgData strMsg1620[9] = {
     { 0, "Lios", "All appears to have gone well. An\0investigation will still be needed,\0but...\0" },
     { 0, "Lios", "...I guess you've succeeded, for\0now.\0\0" },
     { 0, "Balmung", "Let us rejoice at our triumph.\0\0\0" },
@@ -1826,7 +1786,7 @@ ccEvMsgData strMsg_31DB30[9] = {
     { 0, "#0", "We have just realized the true\0rule of the game Harald created.\0\0" },
 };
 
-ccEvMsgData strMsg_31E420[9] = {
+ccEvMsgData strMsg1620p[9] = {
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x91\x8b\x82\xf0\x8aJ\x82\xaf\x82\xea\x82\xce\x81\\\x81\\\0\x93\xf1\x90l\x82\xc5\x81@\x94G\x82\xea\x82\xbd\x81@\x83x\x83""C\x83u\x83\x8a\x83""b\x83W\x81""B\0\0" },
     { 0, "\x83\x8a\x83\x87\x81[\x83X", "\x82\xa0\x82\xce\x82\xe6\x81""B\x8dK\x82\xb9\x82\xc9\x82\xc8\x82\xe9\x82\xf1\x82\xbe\x82\xba\0\0\0" },
     { 0, "\x83o\x83\x8b\x83\x80\x83\x93\x83N", "\x82R\x82W\x82O\x82O\x83K\x83""E\x83X\x82\xcc\x8e\xa5\x97\xcd\x82\xaa\x8c\xf8\x82\xa2\x82\xbd\x82\xa9\0\0\0" },

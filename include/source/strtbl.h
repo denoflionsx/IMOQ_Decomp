@@ -18,11 +18,11 @@ public:
     /* 0x02 */ signed short tblNum;
 }; /* size 0x4 */
 
-extern STREAMDATA str7000TblPre[];
+extern STREAMDATA str7000TblPreE[];
 STREAMDATA* ccGetGateHackTown(int town, bool crisis);
 STREAMDATA* ccGetGateHackDestination(int area);
+extern STREAMDATA* streamTblE[];
 extern STREAMDATA* streamTbl[];
-extern STREAMDATA* streamTblJp[];
 
 int ccGetStreamCount();
 // The table for stream code in the given voice language (0 Japanese, 1 English), or 0 if unknown

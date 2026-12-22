@@ -1,8 +1,7 @@
 #include "source/seWavTbl.h"
 #include "source/evWav3.h"
 
-// Unified Vol 3 event voice tables (Main from origin/outbreak, Sub from Quarantine)
-
+// Outbreak main events and Quarantine side events.
 VOICE_DATA evm301Tbl[3] = {
     { 0, 133376 },
     { 135168, 791584 },

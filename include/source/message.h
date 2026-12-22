@@ -62,6 +62,14 @@ public:
     void SetInfo(const char** mc);
     void OpenInfo(const char* m0, const char* m1, const char* m2, const char* m3, int grp, int msgnum);
     void ChangeInfo(const char* m0, const char* m1, const char* m2, char* m3, int grp, int msgnum);
+
+    void ChangeInfoNw(const char* m0, const char* m1, const char* m2, char* m3, int g, int n)
+    {
+        ChangeInfo(m0, m1, m2, m3, g, n);
+        windowStatus = 0;
+        windowAlpha = 0;
+    }
+
     void ChangeEpitaph(const char* m0, const char* m1, const char* m2);
     void DispInfo(const char* m0, const char* m1, const char* m2, const char* m3);
 

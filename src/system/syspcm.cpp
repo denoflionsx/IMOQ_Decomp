@@ -8,7 +8,6 @@ class ccStream;
 
 ccPcmSound sysPcmSound;
 ccPcmSound* ccPcmSound::active = &sysPcmSound;
-// Unused
 unsigned char ccPcmSound::pcmFlag;
 int ccPcmSound::sbuff[16] __attribute__((aligned(64)));
 
@@ -28,7 +27,7 @@ enum {
     PCM_CLOSE = 4,
 };
 
-void ccPcmSound::Open(int voice)
+void ccPcmSound::Open(int rn)
 {
     SemaParam semaParam;
     pcmSetData = 0;
@@ -40,7 +39,7 @@ void ccPcmSound::Open(int voice)
     pcmBuffCntNext = -1;
     pcmErr0 = 0;
     pcmBuff = (char*)ccMemalign(0x80, 0x40000);
-    this->voice = voice;
+    this->readID = rn;
 
     semaParam.initCount = 0;
     semaParam.maxCount = 0;

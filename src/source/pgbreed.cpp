@@ -156,7 +156,7 @@ static ccFileList chibiFileList[4] = {
 };
 
 // The guso race's flag, text and cup
-static ccFileList raceFileList[4] = {
+static ccFileList pgRaceFileList[4] = {
     { 15, "xp_flag.ccs" },
     { 15, "xp_text.ccs" },
     { 15, "xp_cup.ccs" },
@@ -164,11 +164,11 @@ static ccFileList raceFileList[4] = {
 };
 
 // Race targets for adultMain: by course (from 1), then by runner (from 1)
-static sceVu0FVECTOR racePosTbl[5] = {
+static sceVu0FVECTOR pgKizokuNextPos[5] = {
     { 0.0f, 0.0f, 0.0f, 0.0f },        { 1525.75f, -5432.49f, 400.0f, 1.0f }, { 2244.13f, -4440.83f, 447.08f, 1.0f },
     { 0.0f, -3214.27f, 329.0f, 1.0f }, { 216.64f, -3231.09f, 313.72f, 1.0f },
 };
-static sceVu0FVECTOR raceRunPosTbl[9] = {
+static sceVu0FVECTOR pgAdultNextPos[9] = {
     { 0.0f, 0.0f, 0.0f, 0.0f },           { 3034.0f, 1636.14f, 400.0f, 1.0f },    { -2965.56f, -3460.84f, 183.36f, 1.0f },
     { -1000.0f, 5064.22f, 400.0f, 1.0f }, { -2595.72f, -4231.71f, 400.0f, 1.0f }, { 5430.0f, 238.16f, 20.4f, 1.0f },
     { -4586.52f, 7792.39f, 5.61f, 1.0f }, { -1148.31f, 622.57f, 172.48f, 1.0f },  { -1266.63f, -3182.56f, 408.67f, 1.0f },
@@ -184,25 +184,25 @@ void ccAddRequestFileListInu()
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod2.ccs");
         ccAddFileListName(11, "cdogbod3.ccs");
-        ccAddFileList(raceFileList);
+        ccAddFileList(pgRaceFileList);
         break;
     case 2:
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod4.ccs");
         ccAddFileListName(11, "cdogbod5.ccs");
-        ccAddFileList(raceFileList);
+        ccAddFileList(pgRaceFileList);
         break;
     case 3:
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod6.ccs");
         ccAddFileListName(11, "cdogbod7.ccs");
-        ccAddFileList(raceFileList);
+        ccAddFileList(pgRaceFileList);
         break;
     case 4:
         ccAddFileList(chibiFileList);
         ccAddFileListName(11, "cdogbod8.ccs");
         ccAddFileListName(11, "cdogbod9.ccs");
-        ccAddFileList(raceFileList);
+        ccAddFileList(pgRaceFileList);
         break;
     }
 }
@@ -373,7 +373,7 @@ void ccRegisterInu()
         break;
     }
 
-    ccInitGusoRace();
+    ccPgRaceInit();
     if (gp->type[0] && gp->type[1] && gp->type[2]) {
         switch (game->town) {
         case 0:
@@ -399,8 +399,6 @@ extern "C" const char pgTrallClumpName[] = "CMP_trall";
 ccPGuso::ccPGuso(ccEntry* ent)
 {
     ccEntryParam* lep;
-    ccDummyPosChunk* dmy;
-    ccDummyPosRotChunk* start;
 
     lep = ent->ep;
     ccEntryParamCopy(&entParam, lep);
@@ -463,7 +461,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
         markPosRes = markPos;
         markPos++;
 
-        dmy = GetMarker(*markPos);
+        ccDummyPosChunk* dmy = GetMarker(*markPos);
         sceVu0CopyVector(nextPos, dmy->pos);
         dirc[2] = ccGetDirc(pos, nextPos);
         actNum = actNumOld = 3;
@@ -486,7 +484,8 @@ ccPGuso::ccPGuso(ccEntry* ent)
         // Town gusos start at a marker of the adult course
         markPos = markPosTbl[(game->town - 1) * 2 + 1];
         if (inuID > 0x91) {
-            if ((inuID - 0x92) % 2 == 0) {
+            int inuID2 = inuID - 0x92;
+            if (inuID2 % 2 == 0) {
                 markPos += 1;
             }
             else {
@@ -494,9 +493,9 @@ ccPGuso::ccPGuso(ccEntry* ent)
             }
         }
 
-        start = (ccDummyPosRotChunk*)GetMarker(*markPos);
-        sceVu0CopyVector(pos, start->pos);
-        sceVu0CopyVector(dirc, start->rot);
+        ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)GetMarker(*markPos);
+        sceVu0CopyVector(pos, dmy->pos);
+        sceVu0CopyVector(dirc, dmy->rot);
         actNum = actNumOld = 9;
         pgScale = 1.0f;
     }
@@ -775,47 +774,48 @@ void ccPGuso::adultMain()
 {
     ccDummyPosRotChunk* dmy;
     float deg;
-    float d1;
-    float d0;
+    float ndeg;
+    float edeg;
+    float degree;
     unsigned short deg0;
     unsigned short deg1;
-    sceVu0FVECTOR tp;
+    sceVu0FVECTOR cpos;
 
     // The course's host Grunty walks to the start while the race sets up
-    if (ccCheckGusoRace()) {
-        if (gusoRace->course == inuID - 0x91) {
-            switch (gusoRace->sceneStep) {
+    if (ccPgRaceStartCheck()) {
+        if (pgRace->pgNum == inuID - 0x91) {
+            switch (pgRace->adultSw) {
             case 0:
                 break;
             case 1:
-                sceVu0CopyVector(tp, pos);
-                tp[2] += 100.0f;
-                cameraSetView(tp, camID);
+                sceVu0CopyVector(cpos, pos);
+                cpos[2] += 100.0f;
+                cameraSetView(cpos, camID);
                 break;
             case 2:
                 bodyHit.HitDisable();
                 ccDeleteCmnd(this);
-                gusoRace->sceneStep++;
+                pgRace->adultSw++;
                 actCnt = 0;
-                localID = gusoRace->course;
+                localID = pgRace->pgNum;
                 break;
             case 3:
                 if (actCnt++ > 5) {
                     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[1], 0), 0);
-                    gusoRace->sceneStep++;
+                    pgRace->adultSw++;
                     actCnt = 0;
                 }
                 break;
             case 4:
                 if (actCnt++ > 90) {
                     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[2], 0), 0);
-                    gusoRace->sceneStep++;
+                    pgRace->adultSw++;
                     actCnt = 0;
                     if (localID) {
-                        sceVu0CopyVector(nextPos, raceRunPosTbl[localID]);
+                        sceVu0CopyVector(nextPos, pgAdultNextPos[localID]);
                     }
                     else {
-                        sceVu0CopyVector(nextPos, racePosTbl[gusoRace->server]);
+                        sceVu0CopyVector(nextPos, pgKizokuNextPos[pgRace->townNum]);
                     }
                 }
                 break;
@@ -828,9 +828,9 @@ void ccPGuso::adultMain()
                 dirc[2] = DEG2RAD(deg0);
                 pos[0] += 12.0f * sinf(deg);
                 pos[1] -= 12.0f * cosf(deg);
-                sceVu0CopyVector(tp, pos);
-                tp[2] += 100.0f;
-                cameraSetView(tp, camID);
+                sceVu0CopyVector(cpos, pos);
+                cpos[2] += 100.0f;
+                cameraSetView(cpos, camID);
                 break;
             case 6:
                 return;
@@ -853,11 +853,11 @@ void ccPGuso::adultMain()
         case 2:
             // Turn back to the marker's facing
             dmy = (ccDummyPosRotChunk*)GetMarker(*markPos);
-            d0 = RAD2DEG(dmy->rot[2]);
-            d1 = RAD2DEG(dirc[2]);
-            d0 = ccGetDircChg(d1, d0, 0x80);
-            dirc[2] = DEG2RAD(d1 + d0);
-            if (d0 == 0.0f) {
+            edeg = RAD2DEG(dmy->rot[2]);
+            ndeg = RAD2DEG(dirc[2]);
+            degree = ccGetDircChg(ndeg, edeg, 0x80);
+            dirc[2] = DEG2RAD(ndeg + degree);
+            if (degree == 0.0f) {
                 actProcess = 0;
             }
             break;
@@ -1964,8 +1964,6 @@ static void setDog(int id)
 
     townNum = game->town;
 
-    // Unused
-
     if (id > 0x99) {
         int idx = townNum - 1;
         markPos = markPosTbl[idx * 2];
@@ -2056,7 +2054,7 @@ void ccSetChibiGuso()
     if (gp->level == 4) {
         if (gp->type[0] && gp->type[1] && gp->type[2]) {
             for (i = 0; i < 3; i++) {
-                ccSetRaceFlag(i);
+                ccSetPgFlag(i);
             }
 
             return;

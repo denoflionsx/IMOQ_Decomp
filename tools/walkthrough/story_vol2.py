@@ -7,9 +7,7 @@ CARMINA_ITEM_SHOP = 11  # its item shop's target code (type 8)
 
 
 def answer_clear_prompt(s, volume):
-    """A volume's ending stops on the clear-data save prompt. Answer No (the runner keeps its own
-    save after this group instead): the game moves to the next volume, converts the save (that
-    volume's group 100 * (volume - 1)) and plays its opening, ending on the desktop."""
+    """Decline the clear-data save. The runner checkpoints after conversion to the next volume."""
     s.until('the clear-data prompt', lambda: s.hook['dtMenuId'] == CLEAR_PROMPT, 900)
     while s.hook['dtMenuId'] == CLEAR_PROMPT:
         s.tap(s.hook['padCancel'])
@@ -19,8 +17,7 @@ def answer_clear_prompt(s, volume):
 
 
 def answer_final_prompt(s):
-    """The last volume's ending also asks to save the clear data, but there is no next volume: the
-    prompt closes and the desktop carries on in the same volume."""
+    """Dismiss the last clear-data prompt and stay in Quarantine."""
     s.until('the clear-data prompt', lambda: s.hook['dtMenuId'] == CLEAR_PROMPT, 900)
     while s.hook['dtMenuId'] == CLEAR_PROMPT:
         s.tap(s.hook['padCancel'])
@@ -29,15 +26,12 @@ def answer_final_prompt(s):
 
 
 def g100(s):
-    """Vol. 1's clear-data prompt: on to Vol. 2. G101's first step (cutscenes 23/24, mail 25) runs
-    at once."""
+    """Enter Mutation. G101 starts with cutscenes 23 and 24 and mail 25."""
     answer_clear_prompt(s, 2)
 
 
 def g101(s):
-    """Desktop: mail 25. Dun Loireag: BlackRose waits and the event unlocks Chosen Hopeless
-    Nothingness. With her in the party, its dungeon's points 2 to 7; point 7 sends the party back
-    to Dun Loireag, where the bracelet changes (key item 60 to 69) and mails 31/32 arrive."""
+    """Return to Chosen Hopeless Nothingness with BlackRose. The bracelet changes from item 60 to 69."""
     s.to_desktop()
     s.read_mail(25)
     s.log_in()
@@ -56,8 +50,7 @@ def g101(s):
 
 
 def g102(s):
-    """Desktop: mail 32 gives Soaring Sky Bounded Abyss. Arriving in the field sends Kite back to
-    Dun Loireag, where cutscene 27 plays and mail 33 arrives."""
+    """Enter Soaring Sky Bounded Abyss to trigger cutscene 27 and mail 33 in Dun Loireag."""
     s.to_desktop()
     s.read_mail(32)
     s.until('mail 32 read', lambda: s.step_done(102, 3))
@@ -67,8 +60,7 @@ def g102(s):
 
 
 def g103(s):
-    """Desktop: mail 33 opens the Λ server. Carmina Gadelica: the arrival scene, then the item
-    shop (target 8, code 11) gives key item 15 and the gate mark on Dolorous Evil-eyed Widow."""
+    """Open the Lambda server. The Carmina Gadelica shop gives key item 15 and marks Dolorous Evil-eyed Widow."""
     s.to_desktop()
     s.read_mail(33)
     s.until('mail 33 read', lambda: s.step_done(103, 1))
@@ -80,9 +72,7 @@ def g103(s):
 
 
 def g104(s):
-    """Top page: BBS 3/2. Carmina Gadelica: Mia and Elk wait; with both in the party, Dolorous
-    Evil-eyed Widow (protected: the gate hack menu). Dungeon points 2, then 1, where a magic portal
-    brings a Data Bug; once it is drained the party returns to Carmina Gadelica."""
+    """Drain the Data Bug in Dolorous Evil-eyed Widow with Mia and Elk."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((3, 2))
@@ -97,15 +87,12 @@ def g104(s):
     s.leave_floor()
     s.goto_point(1)
     s.play_scene(lambda: s.step_done(104, 11), 'point 1')
-    # The point's portal brings a Data Bug: only a Data Drain beats it
     s.defeat(lambda: s.step_done(104, 12) or s.done(104), 'the Data Bug', point=1)
     s.play_scene(lambda: s.done(104), 'back to Carmina Gadelica')
 
 
 def g105(s):
-    """Top page: BBS 5/3. With a party member (any of them has lines; BlackRose here), Nameless
-    Seeker's Prairie (protected). Dungeon points 2, then 1: Sheraton and a magic portal; once
-    nothing is left, back to Carmina Gadelica and mail 34."""
+    """Any companion can join Sheraton's event at Nameless Seeker's Prairie. Clear the portal for mail 34."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((5, 3))
@@ -120,14 +107,12 @@ def g105(s):
     s.leave_floor()
     s.goto_point(1)
     s.play_scene(lambda: s.step_done(105, 4), 'Sheraton')
-    # Drains what a drain beats, attacks the rest, and opens the point's portal
     s.defeat(lambda: s.step_done(105, 15) or s.done(105), 'the event portal', point=1)
     s.play_scene(lambda: s.done(105), 'back to Carmina Gadelica')
 
 
 def g106(s):
-    """Desktop: mail 34. Logging in to Carmina Gadelica plays a short scene; mails 35/36 and the
-    gate mark on Pulsating Worst Core follow."""
+    """Log in to Carmina Gadelica to mark Pulsating Worst Core and receive mail 35 and 36."""
     s.to_desktop()
     s.read_mail(34)
     s.until('mail 34 read', lambda: s.step_done(106, 3))
@@ -136,10 +121,7 @@ def g106(s):
 
 
 def g107(s):
-    """Desktop: mails 35 and 36. Carmina Gadelica: BlackRose waits (key item 12). With her,
-    Resurrecting Confused Judgment (protected). Dungeon points 4, 1, 2 (cutscenes 28, 29), then 3:
-    a boss; once it is gone, cutscenes 36/38 and back to Carmina Gadelica, where Lios has shut the
-    server down. Gate Out: on the top page only "back" works, which completes the group."""
+    """Defeat the boss at Resurrecting Confused Judgment. After Lios shuts down the server, only Back works."""
     s.to_desktop()
     s.read_mail(35, 36)
     s.until('mail 35 read', lambda: s.step_done(107, 4))
@@ -162,9 +144,7 @@ def g107(s):
 
 
 def g108(s):
-    """Desktop: mail 38. Carmina Gadelica: Mistral asks to come along (six event NPCs there only
-    talk). With her, Merciless Grieving Furnace. Dungeon points 4, 1, then 2: a boss; once it is
-    gone, cutscene 30, Helba (cutscene 49) and back to Carmina Gadelica with item (12, 21)."""
+    """Bring Mistral to Merciless Grieving Furnace for Helba's scene and item (12, 21)."""
     s.to_desktop()
     s.read_mail(38)
     s.until('mail 38 read', lambda: s.step_done(108, 1))
@@ -183,8 +163,7 @@ def g108(s):
 
 
 def dungeon_points(s, points, group, desc):
-    """Enter the field's dungeon and walk its event points in order; the last point's scene sends
-    the party back to town (clearing each floor's portals first)."""
+    """Visit the event points in order. The final scene returns the party to town."""
     s.enter_dungeon()
     for point in points[:-1]:
         s.goto_point(point)
@@ -195,8 +174,7 @@ def dungeon_points(s, points, group, desc):
 
 
 def g109(s):
-    """Desktop: mail 118. With Piros, Shapeless Haunted Holy Ground. Dungeon points 2, then 1: Mia;
-    back to Carmina Gadelica and mail 39."""
+    """Meet Mia at Shapeless Haunted Holy Ground with Piros to trigger mail 39."""
     s.to_desktop()
     s.read_mail(118)
     s.until('mail 118 read', lambda: s.step_done(109, 1))
@@ -208,7 +186,7 @@ def g109(s):
 
 
 def g110(s):
-    """Desktop: mail 39. Top page: BBS 13/2. Carmina Gadelica: BlackRose's scene on arrival."""
+    """Trigger BlackRose's arrival scene in Carmina Gadelica."""
     s.to_desktop()
     s.read_mail(39)
     s.until('mail 39 read', lambda: s.step_done(110, 1))
@@ -220,9 +198,7 @@ def g110(s):
 
 
 def g111(s):
-    """Desktop: mail 41. Carmina Gadelica: the arrival scene. Dying Madness Haunted Land
-    (protected); its events are in the area's dungeon 1: points 2, then 1 (Balmung, key item 43);
-    back to Carmina Gadelica, mails 40/42."""
+    """Meet Balmung at Dying Madness Haunted Land for key item 43 and mail 40 and 42."""
     s.to_desktop()
     s.read_mail(41)
     s.until('mail 41 read', lambda: s.step_done(111, 1))
@@ -230,8 +206,7 @@ def g111(s):
     s.play_scene(lambda: s.step_done(111, 3) and s.hook['playerReady'] == 1, 'Carmina Gadelica')
     s.invite(BLACKROSE)
     s.gate((44, 54, 63))
-    # The area is built as a dungeon: its first part stands in for the field, and its down
-    # stairs lead into dungeon 1, where the events are
+    # Dungeon 0 replaces the field. Events start downstairs in dungeon 1.
     s.leave_floor()
     s.take_stairs(up=False)
     s.floor = 0
@@ -243,8 +218,7 @@ def g111(s):
 
 
 def g112(s):
-    """Desktop: mail 40. With BlackRose, Dazzling Sage's Arctic. Dungeon points 2, then 1:
-    Wiseman; back to Carmina Gadelica, mail 43."""
+    """Find Wiseman with BlackRose at Dazzling Sage's Arctic."""
     s.to_desktop()
     s.read_mail(40)
     s.until('mail 40 read', lambda: s.step_done(112, 1))
@@ -256,10 +230,7 @@ def g112(s):
 
 
 def g113(s):
-    """Desktop: mail 43. With BlackRose, Blooming Promised Walkway (protected). Dungeon points 2,
-    then 1, where a magic portal opens; once nothing is left, key item 62 and back to Carmina
-    Gadelica, where Balmung waits. Then Dazzling Sage's Arctic again: points 2, then 1, where
-    Wiseman takes the item and gives (2, 81). Back to Carmina Gadelica, mails 44/45."""
+    """Take key item 62 from Blooming Promised Walkway to Wiseman at Dazzling Sage's Arctic for item (2, 81)."""
     s.to_desktop()
     s.read_mail(43)
     s.until('mail 43 read', lambda: s.step_done(113, 1))
@@ -281,9 +252,7 @@ def g113(s):
 
 
 def g114(s):
-    """Desktop: mail 44. Top page: BBS 3/5. Carmina Gadelica: BlackRose waits. With her,
-    Scattering Fossil's Milestone. Dungeon points 2, then 1; back to Carmina Gadelica, with
-    Pulsating Worst Core's keywords."""
+    """Visit Scattering Fossil's Milestone with BlackRose to unlock Pulsating Worst Core."""
     s.to_desktop()
     s.read_mail(44)
     s.until('mail 44 read', lambda: s.step_done(114, 1))
@@ -297,16 +266,13 @@ def g114(s):
     dungeon_points(s, (2, 1), 114, 'back to Carmina Gadelica')
 
 
-# Pulsating Truth's Core's event NPCs (type 3): the six who must all be talked to
+# Event NPCs in Pulsating Truth's Core.
 TRUTHS_CORE_NPCS = (105, 140, 107, 103, 106, 104)
 TARGET_NPC = 3
 
 
 def g115(s):
-    """Carmina Gadelica: Balmung, key item 16. With BlackRose, Pulsating Worst Core (protected).
-    Dungeon points 1, 3, then 2, which leads to Pulsating Truth's Core (field 13): talk to all six
-    there, then the boss in field 3. Once it is gone, cutscenes 31-33 and 43 and the game returns to
-    the desktop, where the ending (G116) plays and the game asks to save the clear data."""
+    """Pulsating Worst Core leads to field 13. Speak to all six NPCs to reach the boss in field 3."""
     s.to_desktop()
     s.log_in()
     s.play_scene(lambda: s.step_done(115, 2) and s.hook['playerReady'] == 1, 'Balmung')
@@ -320,13 +286,13 @@ def g115(s):
     s.goto_point(2)
     s.play_scene(lambda: s.step_done(115, 14) and s.hook['playerReady'] == 1, "Pulsating Truth's Core", timeout=600)
     for code in TRUTHS_CORE_NPCS:
-        # Each talk repeats (a later one only replays its lines) and marks its own event status
+        # Each NPC sets a separate flag.
         s.talk(code, TARGET_NPC)
         s.play_scene(lambda: False, f'NPC {code}')
     s.play_scene(lambda: s.step_done(115, 21), 'all six talked to', timeout=600)
     s.defeat(lambda: s.step_done(115, 24), 'the boss', timeout=900)
     s.until('back at the desktop', lambda: s.done(115), 900)
-    # The desktop arrival plays the ending (group 116: cutscenes 45/34/35 and the Vol. 2 clear)
+    # G116 plays cutscenes 45, 34 and 35 on the desktop.
     s.until('the ending', lambda: s.done(116), 900)
 
 

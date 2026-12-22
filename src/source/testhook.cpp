@@ -31,12 +31,12 @@ int Save()
             return -1;
         }
     }
-    return saveSys->WriteSlot() == 0x101C ? kResultOk : -2;
+    return saveSys->WriteSlot() == (0x1000 | SAVE_WRITE_DONE) ? kResultOk : -2;
 }
 
 int ReadNews(int news)
 {
-    // The News app lists delivered items (state 1-2) and marks an opened one read (state 3)
+    // News states 1 and 2 are delivered, 3 is read.
     const int state = saveData->GetWebnewsList(news);
     if (!ccTestHook.desktopIdle || !eventMng->CheckOperate(2, 1) || !eventMng->CheckOperate(21, 1) || state < 1 || state > 3) {
         return 0;
@@ -47,7 +47,7 @@ int ReadNews(int news)
 
 int ReadBbs(int thread, int post)
 {
-    // The BBS marks a post read (state 3) once it has been opened; locked posts are not listed
+    // The BBS hides locked posts and marks opened posts as read (3).
     const int state = ccBbsState(saveData, thread, post);
     if (!ccTestHook.bbsReady || !state || state == 7) {
         return 0;
@@ -84,7 +84,7 @@ int RunCommand(imoq::TestCommand command, int arg)
     case imoq::TestCommand::EventPoint:
         return EventPoint(arg);
     case imoq::TestCommand::LogOut:
-        // Arg 1 is the personal menu's Gate Out, which leaves for the top page
+        // Gate Out returns to the top page.
         game->ChangeRequest(arg == 1 ? 4 : 3, 7);
         return kResultOk;
     default:
@@ -150,7 +150,7 @@ bool ccTestRunBootLoad()
     }
     saveSys->port = 0;
     saveSys->fileNum = 0;
-    if (saveSys->ReadInfo() && saveSys->ReadSlot() == 0x1017) {
+    if (saveSys->ReadInfo() && saveSys->ReadSlot() == (0x1000 | SAVE_READ_DONE)) {
         ccTestHook.result = kResultOk;
         sBootLoad = BootLoad::Loaded;
     }

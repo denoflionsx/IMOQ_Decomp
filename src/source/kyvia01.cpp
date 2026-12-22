@@ -27,10 +27,10 @@
 
 class ccBossKyvia01 : public ccBoss {
 public:
-    /* 0x29350 */ ccClump* clumpx;
-    /* 0x29354 */ ccClump* clumpw;
-    /* 0x29358 */ ccAnm* anmw;
-    /* 0x2935C */ ccAnm* DiscAnm;
+    /* 0x2934C */ ccClump* clumpx;
+    /* 0x29350 */ ccClump* clumpw;
+    /* 0x29354 */ ccAnm* anmw;
+    /* 0x29358 */ ccAnm* DiscAnm;
     /* 0x29360 */ sceVu0FVECTOR DiscPos;
     /* 0x29370 */ signed short DiscLV;
     /* 0x29372 */ signed short DiscMaxLV;
@@ -179,7 +179,7 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
 
     OnCheatHP();
 
-    ClearVector(dirc);
+    sceVu0UnitVector(dirc);
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 400.0f;
@@ -193,7 +193,7 @@ ccBossKyvia01::ccBossKyvia01(int kLv)
 
     anm = new ccAnm;
     anm->SetAnm(ccsc, "ANM_ex01nut0", 0);
-    ChangeAction(0, 0, 4);
+    ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
 
     dmy = (ccDummyPosChunk*)worldman->eventmap->ccs->GetChunkAdrsF("DMY_marker01", 0);
     sceVu0CopyVector(dummypos, dmy->pos);
@@ -279,9 +279,9 @@ void ccBossKyvia01::Action()
     dmyX = 0.0f;
 
     switch (actNum) {
-    case 0:
+    case BOSS_ACT_NEUTRAL:
         break;
-    case 1:
+    case BOSS_ACT_DMG0:
 
         switch (actProccess) {
         case 0:
@@ -295,10 +295,10 @@ void ccBossKyvia01::Action()
                 QuakeVector[2] = 10.0f;
                 bossBlur->SetAbgr(ExARGB);
 
-                ClearVector(LOffset);
-                ClearVector(MoveTransfer);
+                sceVu0UnitVector(LOffset);
+                sceVu0UnitVector(MoveTransfer);
                 sceVu0CopyVector(LOffset, pos);
-                ClearVector(Atk_vec);
+                sceVu0UnitVector(Atk_vec);
                 sceVu0UnitMatrix(Atk_mat);
 
                 LOffset[1] -= 350.0f;
@@ -335,7 +335,7 @@ void ccBossKyvia01::Action()
         case 50:
             if (anmStatus) {
                 bossCam->Xrot = CamRotX;
-                ChangeAction(0, 0, 4);
+                ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
                 DmgAnmFlg = 0;
                 UnlockPlayer();
             }
@@ -347,7 +347,7 @@ void ccBossKyvia01::Action()
         }
         SpdDown(0.0f, 5.0f);
         break;
-    case 2:
+    case BOSS_ACT_DMG1:
 
         switch (actProccess) {
         case 0:
@@ -368,33 +368,33 @@ void ccBossKyvia01::Action()
             affectColorFix = 0;
             affectColor = 0;
             affectColorRate = 0;
-            ChangeAction(0, 0, 4);
+            ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
             if (SlaveCore->kDmgFlg == 4) {
                 SlaveCore->kDmgFlg = 0;
             }
         }
         SpdDown(0.0f, 5.0f);
         break;
-    case 3:
+    case BOSS_ACT_ATK0:
 
         HandAtk();
 
         break;
-    case 4:
+    case BOSS_ACT_ATK1:
 
         LightAtk();
         SpdDown(0.0f, 5.0f);
         break;
-    case 5:
+    case BOSS_ACT_ATK2:
 
         MegidFlame();
         SpdDown(0.0f, 5.0f);
         break;
-    case 11:
-    case 12:
-    case 13:
+    case BOSS_ACT_DRAIN:
+    case BOSS_ACT_EPITAPH:
+    case BOSS_ACT_EPITAPH_ATK:
         break;
-    case 14:
+    case BOSS_ACT_DEAD:
 
         switch (actProccess) {
         case 0:
@@ -479,7 +479,7 @@ void ccBossKyvia01::Action()
         break;
     default:
 
-        ChangeAction(0, 0, 4);
+        ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
         break;
     }
 }
@@ -550,10 +550,10 @@ void ccBossKyvia01::DeadKyviaCam()
 {
     if (actCount == 70) {
         bossBlur->SetAbgr(ExARGB);
-        ClearVector(LOffset);
-        ClearVector(MoveTransfer);
+        sceVu0UnitVector(LOffset);
+        sceVu0UnitVector(MoveTransfer);
         sceVu0CopyVector(LOffset, pos);
-        ClearVector(Atk_vec);
+        sceVu0UnitVector(Atk_vec);
         sceVu0UnitMatrix(Atk_mat);
 
         LOffset[1] -= 350.0f;
@@ -570,10 +570,10 @@ void ccBossKyvia01::DeadKyviaCam()
     }
 
     if (actCount == 150) {
-        ClearVector(LOffset);
-        ClearVector(MoveTransfer);
+        sceVu0UnitVector(LOffset);
+        sceVu0UnitVector(MoveTransfer);
         sceVu0CopyVector(LOffset, pos);
-        ClearVector(Atk_vec);
+        sceVu0UnitVector(Atk_vec);
         sceVu0UnitMatrix(Atk_mat);
 
         LOffset[1] -= 100.0f;
@@ -688,23 +688,23 @@ void ccBossKyvia01::Think()
     CheckDiscMove();
 
     switch (actNum) {
-    case 0:
+    case BOSS_ACT_NEUTRAL:
         SwitchActionPattern();
 
         break;
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 11:
-    case 12:
-    case 13:
-    case 14:
+    case BOSS_ACT_DMG0:
+    case BOSS_ACT_DMG1:
+    case BOSS_ACT_ATK0:
+    case BOSS_ACT_ATK1:
+    case BOSS_ACT_ATK2:
+    case BOSS_ACT_DRAIN:
+    case BOSS_ACT_EPITAPH:
+    case BOSS_ACT_EPITAPH_ATK:
+    case BOSS_ACT_DEAD:
         break;
 
     default:
-        ChangeAction(0, 0, 4);
+        ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
         break;
     }
 }
@@ -722,21 +722,21 @@ void ccBossKyvia01::SwitchActionPattern()
                 if (_g_bossEffManager) {
                     _g_bossEffManager->OnCinemaMode(0x21);
                 }
-                ChangeAction(3, 0, 4);
+                ChangeAction(BOSS_ACT_ATK0, 0, 4);
                 AtkPatMode++;
                 break;
             case 2:
                 if (_g_bossEffManager) {
                     _g_bossEffManager->OnCinemaMode(0x20);
                 }
-                ChangeAction(4, 0, 4);
+                ChangeAction(BOSS_ACT_ATK1, 0, 4);
                 AtkPatMode++;
                 break;
             case 3:
                 if (_g_bossEffManager) {
                     _g_bossEffManager->OnCinemaMode(0x22);
                 }
-                ChangeAction(5, 0, 4);
+                ChangeAction(BOSS_ACT_ATK2, 0, 4);
                 AtkPatMode = 1;
                 break;
             }
@@ -751,15 +751,15 @@ void ccBossKyvia01::SwitchDeadCheck()
         CheckDmgSmokeEff();
     }
     else if (SlaveCore->kAtkFlg == 1) {
-        ChangeAction(1, 0, 4);
+        ChangeAction(BOSS_ACT_DMG0, 0, 4);
         SlaveCore->SetAtkFlag(3);
     }
     else if (SlaveCore->kAtkFlg == 3) {
         SlaveCore->SetAtkFlag(2);
     }
     else if (SlaveCore->kDmgFlg == 4) { // Always true
-        if (actNum != 2 || actNum != 1) {
-            ChangeAction(2, 0, 4);
+        if (actNum != BOSS_ACT_DMG1 || actNum != BOSS_ACT_DMG0) {
+            ChangeAction(BOSS_ACT_DMG1, 0, 4);
         }
         SlaveCore->kDmgFlg = 0;
     }
@@ -768,7 +768,7 @@ void ccBossKyvia01::SwitchDeadCheck()
         if (!checkPartyAnnihilation() && !compulsionGameOver) {
             ccClearSpcCondition();
 
-            ChangeAction(14, 2, 4);
+            ChangeAction(BOSS_ACT_DEAD, 2, 4);
         }
     }
 }
@@ -832,8 +832,8 @@ void ccBossKyvia01::CheckDiscMove()
 
             sceVu0CopyVector(offPos, DiscPos);
 
-            ClearVector(offSet);
-            ClearVector(offSet2);
+            sceVu0UnitVector(offSet);
+            sceVu0UnitVector(offSet2);
             sceVu0UnitMatrix(offMat);
 
             offSet[1] = 1500.0f;
@@ -849,7 +849,7 @@ void ccBossKyvia01::CheckDiscMove()
 
             bossCam->SetFreeCamPosView(offSet, offSet2);
 
-            if (actNum == 0) {
+            if (actNum == BOSS_ACT_NEUTRAL) {
                 unsigned int nowFrame;
                 nowFrame = anm->GetAnmFrameNow();
                 if (nowFrame == 20 || nowFrame == 60) {
@@ -912,7 +912,7 @@ int ccBossKyvia01::CheckDmgSmokeEff()
         return -1;
     }
 
-    ClearVector(DmgOffset);
+    sceVu0UnitVector(DmgOffset);
     sceVu0UnitMatrix(mat);
 
     DmgOffset[1] = -fabs(ccRandF(300.0f));
@@ -1025,7 +1025,7 @@ void ccBossKyvia01::HandAtk()
         break;
     case 4:
         sceVu0UnitMatrix(mat);
-        ClearVector(tmpPOS);
+        sceVu0UnitVector(tmpPOS);
         cameraGetPos(tesPOS, camID);
         cameraGetRot(tesDIRC, camID);
         tmpPOS[0] = -110.0f;
@@ -1046,8 +1046,8 @@ void ccBossKyvia01::HandAtk()
         sceVu0AddVector(tesPOS, tesPOS, tmpPOS);
         anmw->SetMatrix_PosRotZYX(tesPOS, tesDIRC);
         actProccess++;
-        ClearVector(SndPOS_L);
-        ClearVector(SndPOS_R);
+        sceVu0UnitVector(SndPOS_L);
+        sceVu0UnitVector(SndPOS_R);
         SndPOS_L[0] = -500.0f;
         SndPOS_R[0] = 500.0f;
         sceVu0ApplyMatrix(SndPOS_L, mat, SndPOS_L);
@@ -1113,7 +1113,7 @@ void ccBossKyvia01::HandAtk()
         break;
     case 7:
         if (anmStatus && SlaveCore->FadeCheck()) {
-            ChangeAction(0, 1, 4);
+            ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
             UnlockPlayer();
         }
         break;
@@ -1133,8 +1133,8 @@ void ccBossKyvia01::LightAtk()
     switch (actProccess) {
     case 0:
         if (!SlaveCore->CoreState) {
-            ClearVector(LOffset);
-            ClearVector(MoveTransfer);
+            sceVu0UnitVector(LOffset);
+            sceVu0UnitVector(MoveTransfer);
             sceVu0CopyVector(LOffset, pos);
             LOffset[1] -= 350.0f;
             LOffset[2] += 650.0f;
@@ -1142,7 +1142,7 @@ void ccBossKyvia01::LightAtk()
                 SlaveCore->SetCoreState(8);
                 actProccess++;
                 bossCam->SetMode(5, 0.0f, 0, 0);
-                ClearVector(Atk_vec);
+                sceVu0UnitVector(Atk_vec);
                 sceVu0UnitMatrix(Atk_mat);
                 Atk_vec[1] = -350.0f;
                 Z = ccRandF(0.5f);
@@ -1160,7 +1160,7 @@ void ccBossKyvia01::LightAtk()
     case 1:
         if (SlaveCore->CoreState == 6) {
             actProccess++;
-            ClearVector(Atk_vec);
+            sceVu0UnitVector(Atk_vec);
             Atk_vec[1] = -350.0f;
             QuakeVector[0] = 10.0f;
             QuakeVector[1] = 10.0f;
@@ -1342,7 +1342,7 @@ void ccBossKyvia01::LightAtk()
         break;
     case 9:
         if (SlaveCore->FadeCheck()) {
-            ChangeAction(0, 1, 4);
+            ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
             UnlockPlayer();
         }
         break;
@@ -1390,7 +1390,7 @@ void ccBossKyvia01::MegidFlame()
                 sceVu0CopyVector(LOffset, pos);
                 LOffset[1] -= 350.0f;
                 LOffset[2] += 650.0f;
-                ClearVector(Atk_vec);
+                sceVu0UnitVector(Atk_vec);
                 sceVu0UnitMatrix(Atk_mat);
                 Atk_vec[1] = -2600.0f;
                 sceVu0RotMatrixZ(Atk_mat, Atk_mat, ccRandF(0.4f));
@@ -1459,7 +1459,7 @@ void ccBossKyvia01::MegidFlame()
         break;
     case 9:
         if (SlaveCore->FadeCheck()) {
-            ChangeAction(0, 1, 4);
+            ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
             UnlockPlayer();
         }
         break;

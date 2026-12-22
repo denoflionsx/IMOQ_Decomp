@@ -39,11 +39,9 @@ bool ProtectBroken(ccChar* c)
     return false;
 }
 
-// Target of a DataDrain command, held until the drain menu has frozen the world
 ccChar* pendingDrainTarget = 0;
 
-// The player could act through the menus: no menu open or requested (a Data Drain included), none
-// banned. Moves and attacks wait for this, so they never cut into a drain or a scene.
+// Wait for scenes and pending menu requests to finish before moving or attacking.
 bool PlayerFree()
 {
     return plw.pw && ccMenu && !ccMenu->forbid && ccMenu->openReqNum < 0 && (ccMenu->menu < 0 || ccMenu->menu == kMenuIdle);
@@ -69,6 +67,13 @@ ccChar* swingTarget = 0;
 int swingCount = 0;
 constexpr int kDrainAfterSwings = 3;
 
+void RequestMenu(int menu, int mode)
+{
+    ccMenu->openReqNum = menu;
+    ccMenu->mode = mode;
+    ccMenu->firstTime = 1;
+}
+
 // Wait until the drain menu freezes the target before applying affect 13.
 int StartDataDrain()
 {
@@ -90,10 +95,8 @@ int StartDataDrain()
     cmndTargetFix = 1;
     pendingDrainTarget = best;
     ccMenu->itemNum = kBasicDrainSkill;
-    // Mode 0: opening the menu puts the world to sleep
-    ccMenu->openReqNum = kMenuOpenNoWindow | kMenuDataDrain;
-    ccMenu->mode = 0;
-    ccMenu->firstTime = 1;
+    // Mode 0 pauses the world.
+    RequestMenu(kMenuOpenNoWindow | kMenuDataDrain, 0);
     return kResultOk;
 }
 
@@ -125,8 +128,7 @@ bool InPlayersRoom(ccChar* c)
     return here < 0 || there < 0 || here == there;
 }
 
-// The room loaded on the current floor. game->block does not always name it: the stairs leave it 0
-// although the floor's up-stair room is what loads. -1 when none is loaded.
+// Stairs can leave game->block at zero while the up-stair room is loaded.
 int LoadedRoom(DUNGEON* dungeon)
 {
     for (int i = 0; i < dungeon->room.Height(); i++) {
@@ -159,8 +161,7 @@ bool RoomExists(DUNGEON* dungeon, int floor, int room)
     return false;
 }
 
-// Where to put the player in a room just loaded with SetRoom: just inside its nearest door. A
-// room's position is the centre of its bounding square, which a corridor-shaped room may not cover.
+// Spawn inside the nearest door. A corridor's bounding box can have its center outside the room.
 void RoomArrival(DUNGEON* dungeon, int floor, int room, float* out)
 {
     constexpr float kInsideDoor = 300.0f;
@@ -180,9 +181,7 @@ void RoomArrival(DUNGEON* dungeon, int floor, int room, float* out)
     out[2] = centre[2];
 }
 
-// Moves the player to target within the loaded area as walking does (ccPlayer::MapLoopAdjustPos):
-// the world centre moves with the player, since terrain streaming and the freezing of distant
-// objects follow it. The offset is taken in player space, so a wrapping field takes the short way.
+// Terrain streaming and object activity follow the world center. Player space handles field wrapping.
 void MovePlayer(float* target)
 {
     sceVu0FVECTOR offset;
@@ -191,12 +190,10 @@ void MovePlayer(float* target)
     plw.pw->pos[0] += offset[0];
     plw.pw->pos[1] += offset[1];
     plw.pw->W2MPos(plw.pw->pos, plw.pw->pos);
-    // posP is the player's position in player space, which is centred on the player: always zero
-    // for the player itself (the player's update moves pos by it each frame)
+    // Player space is centered on the player.
     ZERO_VECTOR(plw.pw->posP);
 }
 
-// Squared distance from the player in player space (the short way round a wrapping field)
 float DistanceSq(float* pos)
 {
     sceVu0FVECTOR offset;
@@ -204,7 +201,7 @@ float DistanceSq(float* pos)
     return offset[0] * offset[0] + offset[1] * offset[1];
 }
 
-// Unloaded portals have objFlag clear. Check the gimmick state instead.
+// Unloaded portals have objFlag clear regardless of state.
 bool IsClosedPortal(const ccEntryObj* obj)
 {
     constexpr int kPortalGimmick = 15;
@@ -214,8 +211,6 @@ bool IsClosedPortal(const ccEntryObj* obj)
     return obj->entParam.type == 0 && obj->objFlag && !obj->condition.dead;
 }
 
-// Swaps the loaded dungeon room for another on this floor, as GotoNextRoom does (every room loaded
-// on the floor is unloaded first)
 void UnloadFloorRooms(DUNGEON* dungeon)
 {
     for (int i = 0; i < dungeon->room.Height(); i++) {
@@ -287,8 +282,7 @@ template <typename F> void For_Each_Portal(int which, F visit)
     }
 }
 
-// Rooms on the current floor joined by a door: the map's door cells, and each room's exits in the
-// floor's room data (a story dungeon's doors may warp to a room elsewhere on the floor)
+// Include warp doors from the room data as well as ordinary doors on the map.
 imoq::Vector<imoq::Vector<int> > FloorDoors(DUNGEON* dungeon)
 {
     const int rooms = dungeon->NoRoom();
@@ -319,7 +313,6 @@ imoq::Vector<imoq::Vector<int> > FloorDoors(DUNGEON* dungeon)
     return doors;
 }
 
-// Rooms on the current floor holding an event point: entering one starts its scene
 imoq::Vector<bool> EventRooms(DUNGEON* dungeon)
 {
     imoq::Vector<bool> event(dungeon->NoRoom(), false);
@@ -394,8 +387,7 @@ bool GroundAt(float* pos)
     return ccHitCheckLM(top, bottom, 0xFFFFFFFF) != -1.0f;
 }
 
-// Stands the player beside target, close enough for a portal to open or a gimmick to be targeted,
-// on whichever side has ground (one step along an axis can land past a wall, in the void)
+// Choose a nearby position with solid ground.
 void MoveBeside(float* target)
 {
     constexpr float kBeside = 150.0f;
@@ -463,7 +455,7 @@ int GotoPortal(int which)
         return 0;
     }
     if (!PlayerFree()) {
-        return kPortalBusy; // a message or menu is up: try again
+        return kPortalBusy;
     }
     if (game->GetArea() == 2) {
         return GotoDungeonPortal(worldman->dungeon[game->GetDungeon()], which);
@@ -484,11 +476,8 @@ int GotoPortal(int which)
     return kResultOk;
 }
 
-// Story actions (see TestCommand); each mirrors the game's menu for the same choice
-
 int TalkTo(int type, int code)
 {
-    // The action button on the targeted character: an event that registered the target takes it
     ccChar* target = ccCheckTargetTypeId(1 << type, code);
     if (!target || !plw.pw) {
         return 0;
@@ -499,7 +488,7 @@ int TalkTo(int type, int code)
 
 void ThreadPartyAdd(ccTscb* tscb)
 {
-    // As the party menu's join thread: loading the member needs a thread of its own
+    // Loading a party member requires a separate thread.
     tscb->mask |= 0x12;
     tscb->name = "TEST PARTY ADD";
     ccPartyManager.AddMember(tscb->param[1]);
@@ -509,22 +498,20 @@ void ThreadPartyAdd(ccTscb* tscb)
     }
 }
 
-// The join thread of the last Member Address invite. The party menu loads one member at a time;
-// two joins loading at once deadlock the file loader, so another waits until this one is done.
+// Concurrent party joins can deadlock the file loader.
 ccTscb* memberJoin = 0;
 
 int AddMember(int id)
 {
-    // Member Address: an address the player holds, a free party slot, someone not already along
     if (memberJoin) {
         if (memberJoin->param[0]) {
-            return kPortalBusy; // the previous invite is still loading its member
+            return kPortalBusy;
         }
         ccDeleteThread(memberJoin);
         memberJoin = 0;
     }
     if (id > 0 && id < 32 && ccPartyManager.CheckMemberID(id) != -1) {
-        return kResultOk; // already along (a party stays together through a story's return to town)
+        return kResultOk; // Story events can return the party to town intact.
     }
     if (id <= 0 || id >= 32 || !(saveData->partyMemberCall & (1 << id)) || ccPartyManager.GetNum() >= imoq::kActivePartyMax) {
         return 0;
@@ -537,7 +524,6 @@ int AddMember(int id)
 
 constexpr int kChestApproach = 2;
 
-// The menu the action button opens on a gimmick of each type (gamectrl.cpp's action button)
 int GimmickMenu(int type)
 {
     switch (type) {
@@ -556,8 +542,7 @@ int GimmickMenu(int type)
     }
 }
 
-// The action button on `target`: it becomes the held target first, so events see it; when an
-// event takes the action, the previous target comes back. Returns whether the action was free
+// Hold the target while events check the action. Restore the old target if an event consumes it.
 bool PressActionOn(ccChar* target)
 {
     ccChar* const previous = cmndTarget;
@@ -574,7 +559,6 @@ bool PressActionOn(ccChar* target)
 
 int OpenGimmick(int type)
 {
-    // The action button on the nearest unused gimmick of this type (an item box, a dungeon's statue)
     const int menu = GimmickMenu(type);
     if (game->GetStatus() != 5 || !g_entCtrl || menu < 0) {
         return 0;
@@ -599,24 +583,18 @@ int OpenGimmick(int type)
         return 0;
     }
     if (!ccCheckTarget(best)) {
-        // A gimmick becomes a target once the player has been near it: walk up first (result 2)
+        // Approach first to make the gimmick targetable.
         MoveBeside(best->pos);
         return kChestApproach;
     }
-    // Target it (held, or the nearest target, a party member beside Kite, replaces it) before the
-    // action button goes to the events: they see the gimmick, not whoever was targeted
     if (!PressActionOn(best)) {
         return 0;
     }
-    ccMenu->openReqNum = kMenuOpenNoWindow | menu;
-    ccMenu->mode = 1;
-    ccMenu->firstTime = 1;
+    RequestMenu(kMenuOpenNoWindow | menu, 1);
     return kResultOk;
 }
 
-// The action button on a character target (type << 16 | code, as TalkTo): when no event takes it,
-// the menu the player's action button opens (gamectrl.cpp): a party member's (Talk, Trade, Present)
-// or a shop's (Talk, Buy, Sell)
+// Open the member or shop menu if no event consumes the action.
 int ActionButton(int type, int code)
 {
     if (game->GetStatus() != 5 || !plw.pw || !ccMenu) {
@@ -651,13 +629,10 @@ int ActionButton(int type, int code)
     if (!PressActionOn(target)) {
         return 0;
     }
-    ccMenu->openReqNum = menu;
-    ccMenu->mode = mode;
-    ccMenu->firstTime = 1;
+    RequestMenu(menu, mode);
     return kResultOk;
 }
 
-// Whether some town's shop sells this item (category << 16 | id): one the player can buy back
 bool SoldInAShop(int code)
 {
     for (int shop : { 0x400, 0x100, 0x800 }) {
@@ -710,8 +685,7 @@ int MakeRoom(int slots, bool anyEquipment)
     return empty();
 }
 
-// Whether the open pickup window (GetItemMenu) will leave its find: Kite already holds 99 of it
-// (step 10 on), or the bag has no slot for a new kind (step 20 on: the exchange question)
+// The pickup menu refuses a full stack at step 10 and offers an exchange at step 20.
 int ItemWindowRefuses()
 {
     if (!ccMenu || !saveData) {
@@ -735,7 +709,6 @@ int ItemWindowRefuses()
     return num >= 99 || (num <= 0 && saveData->GetItemSlot(0) < 0) ? 1 : 0;
 }
 
-// The party menu's dismiss: member id leaves the party
 int RemoveMember(int id)
 {
     if (game->GetStatus() != 5 || !PlayerFree() || id <= 0) {
@@ -750,13 +723,11 @@ int RemoveMember(int id)
 }
 
 constexpr int kGateHackMenu = 2;
-bool gateHackFill = false; // TestCommand::FillGateHack, for the gate hack menu's loop (ccTestTakeGateHackFill)
+bool gateHackFill = false;
 
 int ChaosGate(int w0, int w1, int w2)
 {
-    // The Chaos Gate menu's word entry: events see the words and may refuse; an unhacked protected
-    // area opens the gate hack menu (result 2: the player confirms it there); otherwise the party
-    // transfers
+    // Events may reject the words. Protected areas require confirmation in the gate hack menu.
     if (game->GetArea() != 0) {
         return 0;
     }
@@ -768,7 +739,7 @@ int ChaosGate(int w0, int w1, int w2)
         EVENTAREA_INFO* info = worldman->GetEventAreaInfo();
         const bool broken = saveData->protectArea[info->code / 32] & (1 << (info->code % 32));
         if (!broken && info->server == game->GetServer() && (info->protect[1] || info->protect[3] || info->protect[5] || info->protect[7])) {
-            // As the gate menu's ChangeMenu(kMenuGtHack): the hack menu transfers with temp's words
+            // The gate hack menu reads the words from temp.
             ccMenu->temp[0] = w0;
             ccMenu->temp[1] = w1;
             ccMenu->temp[2] = w2;
@@ -787,12 +758,10 @@ int ChaosGate(int w0, int w1, int w2)
     return kResultOk;
 }
 
-// WORLD_MAN::GetFieldType of an area built as a dungeon: dungeon 0 stands in for the field
+// Dungeon 0 replaces the field in these areas.
 constexpr int kDungeonField = 4;
 
-// As the stairs do (DUNGEON::GotoNextRoom): hide the minimap through the floor change, and have its
-// next draw repaint the whole texture for the new floor (BlitMiniMap(true)). Without it the old
-// floor's pixels stay, and each floor's map is drawn over the last.
+// Force a full redraw on the new floor so the previous map does not show through.
 void ResetMiniMap(DUNGEON* dungeon)
 {
     dungeon->mapHideFlag = 1;
@@ -806,27 +775,24 @@ int Descend()
     if (!PlayerFree()) {
         return 0;
     }
-    // As DUNGEON::GotoNextRoom from the down-stair room, then the world manager's floor change
     DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
     if (!dungeon || game->GetArea() != 2 || LoadedRoom(dungeon) < 0) {
         return 0;
     }
     if (worldman->GetFieldType() == kDungeonField && game->GetDungeon() == 0) {
-        // An area built as a dungeon (Dying Madness Haunted Land): its down stairs lead into
-        // dungeon 1, as WORLD_MAN::Enter does for them
+        // The stairs from dungeon 0 enter dungeon 1.
         UnloadFloorRooms(dungeon);
         worldman->entryFlag[1] = 0;
         worldman->lastRoom = game->GetBlock();
         game->ChangeScene(2, -2, -2, 1, 0, 0);
         return kResultOk;
     }
-    // The bottom floor has no down-stair room; refuse before unloading anything (maxFloor alone can
-    // count a floor the area's layout does not have)
-    if (dungeon->level + 1 >= dungeon->maxFloor || dungeon->DownRoom[dungeon->level] == dungeon->NoRoom()) {
+    // Some layouts end before maxlevel. Check for stairs before unloading the floor.
+    if (dungeon->level + 1 >= dungeon->maxlevel || dungeon->DownRoom[dungeon->level] == dungeon->NoRoom()) {
         return 0;
     }
     const int level = dungeon->level;
-    UnloadFloorRooms(dungeon); // every room loaded on this floor, not just one
+    UnloadFloorRooms(dungeon);
     sceVu0CopyVector(worldman->position, dungeon->startpos[level + 1][0]);
     dungeon->SetRoom(level + 1, dungeon->UpRoom[level + 1]);
     dungeon->level++;
@@ -835,7 +801,6 @@ int Descend()
     return kResultOk;
 }
 
-// Stands the player on event marker num, where the "near marker" condition looks
 int GotoMarker(int num)
 {
     if (!PlayerFree()) {
@@ -854,13 +819,12 @@ int Ascend()
     if (!PlayerFree()) {
         return 0;
     }
-    // As DUNGEON::GotoNextRoom from the up-stair room, then the world manager's floor change
     DUNGEON* dungeon = worldman->dungeon[game->GetDungeon()];
     if (!dungeon || game->GetArea() != 2 || dungeon->level == 0 || LoadedRoom(dungeon) < 0) {
         return 0;
     }
     const int level = dungeon->level;
-    UnloadFloorRooms(dungeon); // every room loaded on this floor, not just one
+    UnloadFloorRooms(dungeon);
     sceVu0CopyVector(worldman->position, dungeon->startpos[level - 1][1]);
     dungeon->SetRoom(level - 1, dungeon->DownRoom[level - 1]);
     dungeon->level--;
@@ -874,9 +838,8 @@ constexpr int kAttackBusy = 2;
 int Attack()
 {
     if (!PlayerFree()) {
-        return kAttackBusy; // a message or menu is up: try again
+        return kAttackBusy;
     }
-    // The action button on an enemy: a normal attack (skill 1) held on that target
     ccChar* best = 0;
     float bestDist = 0.0f;
     for (ccChar* c = cmndEneRoot; c; c = c->cmndLink) {
@@ -905,15 +868,15 @@ int Attack()
     return kResultOk;
 }
 
-// FinishTutorialMenu, carried out by the menu thread (ccTestMenuFrame)
+// The menu thread processes tutorial requests in ccTestMenuFrame.
 enum class TutorialFinish {
     Idle,
     Requested,
-    Joining, // Orca is being added (the party tutorial's join thread)
+    Joining,
 };
 TutorialFinish tutorialFinish = TutorialFinish::Idle;
 ccTscb* tutorialJoin = 0;
-constexpr int kTutorialPartner = 2; // Orca: the party tutorial invites him (PartyInMenuT faceNum)
+constexpr int kTutorialPartner = 2; // Orca
 
 bool PartyTutorialMenu(int menu)
 {
@@ -951,13 +914,11 @@ constexpr int kLiaFailOverrun = 5;
 
 int ChangeServer(int town)
 {
-    // Chaos Gate "Other Servers" (operation 16): an unlocked town other than this one
     if (game->GetArea() != 0 || town < 0 || town >= 16 || town == game->town || !(saveData->townMoveFlag & (1 << town)) || !eventMng->CheckOperate(16, 0)) {
         return 0;
     }
     ccSpcManager.DeleteNoPartyMember();
-    // As the server menu: while Vol. 4's opening holds event status 51, Lia Fail is its overrun
-    // copy (town 5)
+    // Quarantine starts with the overrun version of Lia Fail.
     if (town == kLiaFail && saveData->eventStatus[51]) {
         town = kLiaFailOverrun;
     }
@@ -965,8 +926,6 @@ int ChangeServer(int town)
     return kResultOk;
 }
 
-// Every frame from the scene loop: once the drain menu is up the world is frozen, and a DataDrain
-// target may hold still
 void ApplyPendingDrain()
 {
     if (doorEnterPending && ++doorEnterAge > kDoorEnterFrames) {
@@ -982,15 +941,13 @@ int RunWorldCommand(imoq::TestCommand command, int arg)
 {
     switch (command) {
     case imoq::TestCommand::EnterDungeon:
-        // Touching the field's door: its dungeon, or in a field built from blocks (Hidden Forbidden
-        // Holy Ground) the other block
+        // In areas such as Hidden Forbidden Holy Ground the entrance leads to a second block.
         if (game->GetArea() != 1 || !plw.pw) {
             return 0;
         }
         worldman->Enter(plw.pw->pos);
         return kResultOk;
     case imoq::TestCommand::GotoRoom: {
-        // Walks room by room through the doors: 2 after each step, 1 once in room arg
         if (!PlayerFree()) {
             return 0;
         }
@@ -1026,7 +983,6 @@ int RunWorldCommand(imoq::TestCommand command, int arg)
     case imoq::TestCommand::RemoveMember:
         return RemoveMember(arg);
     case imoq::TestCommand::FillGateHack:
-        // Carried out by the gate hack menu's own loop, which takes the request
         if (!ccMenu || ccMenu->menu != kMenuGtHack) {
             return 0;
         }
@@ -1069,7 +1025,7 @@ void ccTestMenuFrame()
             tutorialFinish = TutorialFinish::Idle;
         }
         else if (PartyTutorialMenu(ccMenu->menu) && ccPartyManager.CheckMemberID(kTutorialPartner) == -1) {
-            // As PartyInMenuT: the join thread adds Orca, then the menu shows his face and closes
+            // Wait for Orca to join before displaying his portrait.
             tutorialJoin = ccStartThread(reinterpret_cast<void (*)(void*)>(ThreadPartyAdd), 0x22, 0x1000);
             tutorialJoin->SetParam(0, 1);
             tutorialJoin->SetParam(1, kTutorialPartner);

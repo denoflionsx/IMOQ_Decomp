@@ -8,38 +8,38 @@ class ccAnm;
 
 class ccPlayer : public ccSpcChar {
 public:
-    /* 0x200 bit 0 */ unsigned char cameraFlag : 1;
-    /* 0x200 bit 1 */ unsigned char inactiveSW : 1;
-    /* 0x200 bit 2 */ unsigned char installSW : 1;
-    /* 0x204 */ int ctrlType;
-    /* 0x208 */ int progCtrlFlag;
-    /* 0x20C */ float angleL;
-    /* 0x210 */ float speedZ;
-    /* 0x214 */ float speedRate2;
-    /* 0x218 */ float camRotX;
-    /* 0x21C */ float camRotZ;
-    /* 0x220 */ float camDist;
-    /* 0x224 */ float camOfsZ;
-    /* 0x228 */ int camStep;
-    /* 0x22C */ int camRotSpeedX;
-    /* 0x230 */ int camRotSpeedZ;
-    /* 0x234 */ float camDistSpeed;
-    /* 0x238 */ int distTg;
-    /* 0x23C */ float dircTg;
-    /* 0x240 */ sceVu0FVECTOR posView;
-    /* 0x250 */ sceVu0FVECTOR posCam;
-    /* 0x260 */ sceVu0FVECTOR posEye;
-    /* 0x270 */ sceVu0FVECTOR angle;
-    /* 0x280 */ sceVu0FVECTOR* posTarget;
-    /* 0x290 */ sceVu0FVECTOR movePos;
-    /* 0x2A0 */ sceVu0FVECTOR startPos;
-    /* 0x2B0 */ sceVu0FVECTOR goalPos;
-    /* 0x2C0 */ sceVu0FVECTOR offsetPos;
-    /* 0x2D0 */ sceVu0FVECTOR diskOffset;
-    /* 0x2E0 */ ccAnm* skillAnm;
-    /* 0x2E4 */ signed short targetCount;
-    /* 0x2E6 */ signed short actOneTwoCnt;
-    /* 0x2E8 */ signed short stressMeter;
+    /* 0x1E4 bit 0 */ unsigned char cameraFlag : 1;
+    /* 0x1E4 bit 1 */ unsigned char inactiveSW : 1;
+    /* 0x1E4 bit 2 */ unsigned char installSW : 1;
+    /* 0x1E8 */ int ctrlType;
+    /* 0x1EC */ int progCtrlFlag;
+    /* 0x1F0 */ float angleL;
+    /* 0x1F4 */ float speedZ;
+    /* 0x1F8 */ float speedRate2;
+    /* 0x1FC */ float camRotX;
+    /* 0x200 */ float camRotZ;
+    /* 0x204 */ float camDist;
+    /* 0x208 */ float camOfsZ;
+    /* 0x20C */ int camStep;
+    /* 0x210 */ int camRotSpeedX;
+    /* 0x214 */ int camRotSpeedZ;
+    /* 0x218 */ float camDistSpeed;
+    /* 0x21C */ int distTg;
+    /* 0x220 */ float dircTg;
+    /* 0x230 */ sceVu0FVECTOR posView;
+    /* 0x240 */ sceVu0FVECTOR posCam;
+    /* 0x250 */ sceVu0FVECTOR posEye;
+    /* 0x260 */ sceVu0FVECTOR angle;
+    /* 0x270 */ sceVu0FVECTOR* posTarget;
+    /* 0x280 */ sceVu0FVECTOR movePos;
+    /* 0x290 */ sceVu0FVECTOR startPos;
+    /* 0x2A0 */ sceVu0FVECTOR goalPos;
+    /* 0x2B0 */ sceVu0FVECTOR offsetPos;
+    /* 0x2C0 */ sceVu0FVECTOR diskOffset;
+    /* 0x2D0 */ ccAnm* skillAnm;
+    /* 0x2D4 */ signed short targetCount;
+    /* 0x2D6 */ signed short actOneTwoCnt;
+    /* 0x2D8 */ signed short stressMeter;
 
     ccPlayer(int listNum);
     ~ccPlayer();
@@ -63,7 +63,7 @@ public:
     void DamageActuate(int dmg);
     void AttackCancel();
     void BreakSomething(ccChar* tp);
-}; /* size 0x2f0 */
+}; /* size 0x2e0 */
 static_assert(sizeof(ccPlayer) == 0x2e0);
 
 class PLWORK {

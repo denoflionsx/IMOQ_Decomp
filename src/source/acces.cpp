@@ -412,7 +412,6 @@ void Acces_control::PhantomDrawBack()
 
 void Acces_control::SetLength()
 {
-    float h;
     float T;
     float Temp;
     float x;
@@ -420,9 +419,8 @@ void Acces_control::SetLength()
     float Len;
     T = (float)(Numremit << 4) / (float)(WallNumber << 4);
 
-    h = scrsize.hi * T;
-    Temp = h;
-    if (h > scrsize.hi) {
+    Temp = scrsize.hi * T;
+    if (Temp > scrsize.hi) {
         Temp = scrsize.hi;
     }
 
@@ -432,8 +430,8 @@ void Acces_control::SetLength()
 
     x = laysize.wid - scrsize.wid;
 
-    h = scrsize.hi - Temp;
-    Len = h / (float)(WallNumber - Numremit);
+    Len = scrsize.hi - Temp;
+    Len /= (float)(WallNumber - Numremit);
     if (MinMax == WallNumber - Numremit) {
         y = scrsize.y + (scrsize.hi - Temp);
     }

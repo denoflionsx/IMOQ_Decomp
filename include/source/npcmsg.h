@@ -77,12 +77,12 @@ extern ccEvMsgData chibiMsg[];
 extern ccEvMsgData chibiMsgB[];
 
 // Town message tables of the later story characters and of a new merchant
-extern ccEvMsgData* bearMsg[];
-extern ccEvMsgData* mimiruMsg[];
-extern ccEvMsgData* crimMsg[];
-extern ccEvMsgData* a20Msg[];
-extern ccEvMsgData* kazMsg[];
-extern ccEvMsgData* siegMsg[];
-extern ccEvMsgData* registMsg[imoq::kServerCount];
+extern ccEvMsgData* pcMsgExt40[];
+extern ccEvMsgData* pcMsgExt41[];
+extern ccEvMsgData* pcMsgExt42[];
+extern ccEvMsgData* pcMsgExt43[];
+extern ccEvMsgData* pcMsgExt44[];
+extern ccEvMsgData* pcMsgExt45[];
+extern ccEvMsgData* itemCompleteMsg[imoq::kServerCount];
 
 #endif

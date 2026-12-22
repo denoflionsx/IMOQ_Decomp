@@ -614,16 +614,9 @@ static inline void ChangeMessage2(ccMessage* message, ccMsgData* m, const char* 
     message->Change(m, name, grp, msgnum);
 }
 
-static inline void ChangeInfoInstantImpl(ccMessage* message, const char* m0, const char* m1, const char* m2, char* name, int grp, int msgnum)
-{
-    message->ChangeInfo(m0, m1, m2, name, grp, msgnum);
-    message->windowStatus = 0;
-    message->windowAlpha = 0;
-}
-
 static inline void ChangeInfoInstant(ccMessage* message, const char* m0, const char* m1, const char* m2, int grp, int msgnum)
 {
-    ChangeInfoInstantImpl(message, m0, m1, m2, 0, grp, msgnum);
+    message->ChangeInfoNw(m0, m1, m2, 0, grp, msgnum);
 }
 
 static inline void ClearOperateState(ccEvent* event)
@@ -714,34 +707,19 @@ static inline void RequestDtMenu(ccDtMenu* menu, int request)
     menu->openReqNum = request;
 }
 
-static inline void SetRotSpeedImpl(ccAI* ai, short sp)
-{
-    ai->gRotSp = sp;
-}
-
 static inline void SetRotSpeed(ccAI* ai, short sp)
 {
-    SetRotSpeedImpl(ai, sp);
-}
-
-static inline void SetGoalDegImpl(ccAI* ai, unsigned short d)
-{
-    ai->gDeg = d;
+    ai->ChangeRotSp(sp);
 }
 
 static inline void SetGoalDeg(ccAI* ai, unsigned short d)
 {
-    SetGoalDegImpl(ai, d);
-}
-
-static inline void ClearManualSWImpl(ccAI* ai)
-{
-    ai->manualSW = 0;
+    ai->ChangeDircZ(d);
 }
 
 static inline void ClearManualSW(ccAI* ai)
 {
-    ClearManualSWImpl(ai);
+    ai->NormalMode();
 }
 
 static inline void SetBbs3(ccSaveData* sd, int v, int th, int msg)
@@ -760,16 +738,9 @@ static inline void ClearEventFlag(ccSaveData*, int grp, int num)
     ccSetEventBit(grp, num, false);
 }
 
-static inline void RequestMenuImpl(ccMenuCtrl* menu, short request, short mode)
-{
-    menu->openReqNum = request;
-    menu->mode = mode;
-    menu->firstTime = 1;
-}
-
 static inline void RequestMenu(ccMenuCtrl* menu, int request, int mode)
 {
-    RequestMenuImpl(menu, request, mode);
+    menu->OpenMenuReq(request, mode);
 }
 
 inline void SetTargetForbid(short f, ccMenuCtrl* m)
@@ -1283,7 +1254,6 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
     int onum0;
     int onum1;
     int tag;
-    ccEvItem* eos_p;
 
     ret = 0;
     onum0 = 0;
@@ -1504,27 +1474,27 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 12: {
-            eos_p = (ccEvItem*)eot;
+            ccEvAreaCode* eos = (ccEvAreaCode*)eot;
 
             eot += sizeof(ccEvAreaCode) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
-                EVENTAREA_INFO* info = worldman->GetEventAreaInfo(((ccEvAreaCode*)eos_p)->code);
-                WORDPARAM* a = worldman->GetWordParamFromEvCode(((ccEvAreaCode*)eos_p)->code, 0);
-                WORDPARAM* b = worldman->GetWordParamFromEvCode(((ccEvAreaCode*)eos_p)->code, 1);
-                WORDPARAM* c = worldman->GetWordParamFromEvCode(((ccEvAreaCode*)eos_p)->code, 2);
+                EVENTAREA_INFO* info = worldman->GetEventAreaInfo(eos->code);
+                WORDPARAM* a = worldman->GetWordParamFromEvCode(eos->code, 0);
+                WORDPARAM* b = worldman->GetWordParamFromEvCode(eos->code, 1);
+                WORDPARAM* c = worldman->GetWordParamFromEvCode(eos->code, 2);
                 if (areaCodeSet[0] >= 0 && areaCodeSet[1] >= 0 && areaCodeSet[2] >= 0) {
                     if (info->server == game->GetServer()) {
                         if (areaCodeSet[0] == a->ID && areaCodeSet[1] == b->ID && areaCodeSet[2] == c->ID) {
-                            if (!((ccEvAreaCode*)eos_p)->except) {
+                            if (!eos->except) {
                                 onum1++;
                             }
                         }
-                        else if (((ccEvAreaCode*)eos_p)->except == 1) {
+                        else if (eos->except == 1) {
                             onum1++;
                         }
                     }
-                    else if (((ccEvAreaCode*)eos_p)->except == 1) {
+                    else if (eos->except == 1) {
                         onum1++;
                     }
                 }
@@ -1532,7 +1502,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 13: {
-            eos_p = (ccEvItem*)eot;
+            ccEvTarget* eos = (ccEvTarget*)eot;
 
             eot += sizeof(ccEvTarget) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
@@ -1541,7 +1511,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     if (ccCheckTarget(operateTarget)) {
                         ccCharBaseParam* bp = operateTarget->GetBaseParam();
 
-                        if ((bp->type & (1 << ((ccEvTarget*)eos_p)->type)) && bp->id == ((ccEvTarget*)eos_p)->code) {
+                        if ((bp->type & (1 << eos->type)) && bp->id == eos->code) {
                             onum1++;
                         }
                     }
@@ -1579,7 +1549,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 15: {
-            eos_p = (ccEvItem*)eot;
+            ccEvMarker* eos = (ccEvMarker*)eot;
 
             eot += sizeof(ccEvMarker) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
@@ -1590,7 +1560,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
 
                 switch (game->GetArea()) {
                 case 0: {
-                    ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[((ccEvMarker*)eos_p)->marker]);
+                    ccDummyPosRotChunk* dmy = EventMarker(markerEvTbl[eos->marker]);
 
                     sceVu0CopyVector(pos, dmy->pos);
                     break;
@@ -1600,7 +1570,7 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     for (int i = 0; i < std::ssize(evPos); i++) {
                         ccEvPos* ep = this->GetEvPos(i);
 
-                        if (ep->posnum == ((ccEvMarker*)eos_p)->marker) {
+                        if (ep->posnum == eos->marker) {
                             sceVu0CopyVector(pos, ep->pos);
                             break;
                         }
@@ -1611,8 +1581,8 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                 ccTransPosW2P(posP, pos);
                 sceVu0CopyVector(posPl, plw.pw->posP);
                 float dist = ccGetDist(posP, posPl);
-                float bounds = 10.0f * ((ccEvMarker*)eos_p)->bounds;
-                switch (((ccEvMarker*)eos_p)->comp) {
+                float bounds = 10.0f * eos->bounds;
+                switch (eos->comp) {
                 case 0:
                     if (bounds == dist) {
                         onum1++;
@@ -1956,26 +1926,26 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
             break;
         }
         case 33: {
-            eos_p = (ccEvItem*)eot;
+            ccEvItem* eos = (ccEvItem*)eot;
 
             eot += sizeof(ccEvItem) / sizeof(signed short);
             if (lv > 0 && onum0 == onum1) {
                 onum0++;
                 ccItemList* il;
                 int ret = 0;
-                if (static_cast<int>(eos_p->num) == 0 && (eos_p->comp == 2 || eos_p->comp == 0)) {
-                    il = saveData->GetItemList(eos_p->code);
+                if (static_cast<int>(eos->num) == 0 && (eos->comp == 2 || eos->comp == 0)) {
+                    il = saveData->GetItemList(eos->code);
                     for (i = 0; i < 40; il++, i++) {
-                        if (il->category == eos_p->category && il->id == eos_p->id) {
+                        if (il->category == eos->category && il->id == eos->id) {
                             ret++;
                             break;
                         }
                     }
 
-                    if (eos_p->code == 0 && ret == 0) {
+                    if (eos->code == 0 && ret == 0) {
                         char* imp = saveData->GetImpItemList();
 
-                        if (eos_p->category == 15 && imp[eos_p->id] > 0) {
+                        if (eos->category == 15 && imp[eos->id] > 0) {
                             break;
                         }
                     }
@@ -1985,22 +1955,22 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                     }
                 }
                 else {
-                    il = saveData->GetItemList(eos_p->code);
+                    il = saveData->GetItemList(eos->code);
                     for (i = 0; i < 40; il++, i++) {
-                        if (il->category == eos_p->category && il->id == eos_p->id) {
-                            switch (eos_p->comp) {
+                        if (il->category == eos->category && il->id == eos->id) {
+                            switch (eos->comp) {
                             case 0:
-                                if (il->num == static_cast<int>(eos_p->num)) {
+                                if (il->num == static_cast<int>(eos->num)) {
                                     ret++;
                                 }
                                 break;
                             case 1:
-                                if (il->num >= static_cast<int>(eos_p->num)) {
+                                if (il->num >= static_cast<int>(eos->num)) {
                                     ret++;
                                 }
                                 break;
                             case 2:
-                                if (il->num <= static_cast<int>(eos_p->num)) {
+                                if (il->num <= static_cast<int>(eos->num)) {
                                     ret++;
                                 }
                                 break;
@@ -2009,24 +1979,24 @@ int ccEvent::CheckOpen(signed short*& eot, int grp, int ev, int lv)
                         }
                     }
 
-                    if (eos_p->code == 0 && ret == 0) {
+                    if (eos->code == 0 && ret == 0) {
                         char* imp = saveData->GetImpItemList();
 
-                        if (eos_p->category == 15) {
-                            if (imp[eos_p->id] > 0) {
-                                switch (eos_p->comp) {
+                        if (eos->category == 15) {
+                            if (imp[eos->id] > 0) {
+                                switch (eos->comp) {
                                 case 0:
-                                    if (imp[eos_p->id] == static_cast<int>(eos_p->num)) {
+                                    if (imp[eos->id] == static_cast<int>(eos->num)) {
                                         ret++;
                                     }
                                     break;
                                 case 1:
-                                    if (imp[eos_p->id] >= static_cast<int>(eos_p->num)) {
+                                    if (imp[eos->id] >= static_cast<int>(eos->num)) {
                                         ret++;
                                     }
                                     break;
                                 case 2:
-                                    if (imp[eos_p->id] <= static_cast<int>(eos_p->num)) {
+                                    if (imp[eos->id] <= static_cast<int>(eos->num)) {
                                         ret++;
                                     }
                                     break;
@@ -5149,12 +5119,12 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
 
             eot = (signed short*)(eos + 1);
             if (lv > 1) {
-                int type = 0;
+                int nn = 0;
 
                 if (eos->num > 0 && eos->num < 4) {
-                    type = eos->num + 2;
+                    nn = eos->num + 2;
                 }
-                SetInterNoiz(ccMenu, type);
+                SetInterNoiz(ccMenu, nn);
             }
             break;
         }
@@ -5786,7 +5756,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 ccScFade* fd = ccMenu->menuFade;
                 // Clears the fades first
                 fd->Init();
-                int fn = fd->EntryFade(eos->cnt, 0, eos->alpha << 24, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                int fn = fd->EntryFade(eos->cnt, 0, eos->alpha << 24, 0.0f, 0.0f, LAYER_W, 448.0f);
 
                 eventMng->fadeNum = fn;
             }
@@ -5806,7 +5776,7 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 }
                 else {
                     fd->Init();
-                    fn = fd->EntryFade(eos->cnt, eos->alpha << 24, 0, 0.0f, 0.0f, SCREEN_W, 448.0f);
+                    fn = fd->EntryFade(eos->cnt, eos->alpha << 24, 0, 0.0f, 0.0f, LAYER_W, 448.0f);
                     eventMng->fadeNum = fn;
                 }
             }
@@ -6092,15 +6062,15 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
         // Mail 324 once one town has raised three adult Grunties
         case 0xa8: {
             if (lv > 1 && !saveData->GetMailStatus(324)) {
-                for (int town = 1; town < 5; town++) {
-                    int n = 0;
+                for (int tn = 1; tn < 5; tn++) {
+                    int pn = 0;
 
                     for (int type = 0; type < 3; type++) {
-                        if (ccPgAdultCheck(town, type) >= 0) {
-                            n++;
+                        if (ccPgAdultCheck(tn, type) >= 0) {
+                            pn++;
                         }
                     }
-                    if (n >= 3) {
+                    if (pn >= 3) {
                         saveData->NewMail(324);
                         break;
                     }
@@ -7495,7 +7465,7 @@ void ccThEvent(ccTscb* tscb)
                 continue;
             }
             // The Grunty race holds events too
-            if (gusoRace) {
+            if (pgRace) {
                 continue;
             }
         }
@@ -7503,8 +7473,8 @@ void ccThEvent(ccTscb* tscb)
             for (int i = 1; i < 3; i++) {
                 int id = ccPartyManager.GetMemberID(i);
                 if (id > 0) {
-                    saveData->UpdatePartyTime(id);
-                    if (saveData->GetPartyTime(id) % 7560 == 0) {
+                    saveData->AddPartyTime(id);
+                    if (saveData->CheckPartyTime(id) % 7560 == 0) {
                         saveData->AddFriendship(id, 1);
                     }
                 }
@@ -7789,7 +7759,7 @@ void ccEntryEventMng()
                 }
                 // Event NPCs place themselves
                 else if (ent->param == -1) {
-                    ccSetEventRtownPC(ent->code);
+                    ccSetRtownSIGN(ent->code);
                 }
                 else {
                     ch = ccSetRtownPC(ent->code, -1);
@@ -8252,7 +8222,7 @@ static void ccRegisterRegularNpc()
 static void ccRegisterRandomNpc(int entNum)
 {
     // NPCs for the extra random slots, unlocked by event flags
-    static int extraNpc[6] = { 180, 181, 183, 182, 120, 121 };
+    static int npcIDtbl[6] = { 180, 181, 183, 182, 120, 121 };
 
     if (game->area == 0) {
         for (int i = 0; i < std::ssize(eventMng->registNpc); i++) {
@@ -8309,7 +8279,7 @@ static void ccRegisterRandomNpc(int entNum)
                     if (!list[id]) {
                         list[id] = 1;
                         if (id > 49) {
-                            id = extraNpc[id - 50];
+                            id = npcIDtbl[id - 50];
                         }
                         else {
                             id += 30;

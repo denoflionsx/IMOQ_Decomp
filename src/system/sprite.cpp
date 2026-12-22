@@ -11,6 +11,14 @@
 #include "system/font.h"
 #include "system/sysdl.h"
 
+class ccSpriteZbuf {
+public:
+    /* 0x00 */ sceDmaTag nextTag;
+    /* 0x10 */ sceGifTag giftag;
+    /* 0x20 */ sceGsZbuf zbuf;
+    /* 0x28 */ slong zbufaddr;
+}; /* size 0x30 */
+
 class ccChunkIndex;
 class ccBltGrpChunk;
 

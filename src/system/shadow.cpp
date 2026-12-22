@@ -930,7 +930,7 @@ void ccShadowModel::Draw(ccDrawModelParam* param)
     sceVu0MulMatrix(s->m1, s->m1, s->m0);
     sceVu0ApplyMatrix(s->sv, s->m1, s->sv);
     if (shd->type == 3) {
-        ClearVector(s->sv);
+        sceVu0UnitVector(s->sv);
     }
     else {
         sceVu0ScaleVector(s->sv, s->sv, ccDrawEnv::active->shadowLength);
@@ -1090,7 +1090,7 @@ ccShadowPacket* ccShadowPacket::root;
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
 {
     gss_Packet* pk;
-    short w0;
+    short w;
     short h;
     short tbw0;
 
@@ -1110,9 +1110,9 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x51000008;
 
-    w0 = 1 << tw;
+    w = 1 << tw;
     h = 1 << th;
-    tbw0 = w0 < 64 ? 1 : w0 / 64;
+    tbw0 = w < 64 ? 1 : w / 64;
 
     ((ulong*)&pk->gif0.g0Tag)[1] = 0xEEEEEEEEEEEEEEEE;
     ((ulong*)&pk->gif0.g0Tag)[0] = 0x8007 | ((ulong)0x10000000 << 32);
@@ -1129,9 +1129,9 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     pk->gif0.g0.zbufa = 0x4F;
     *(ulong*)&pk->gif0.g0.fba = 0;
     pk->gif0.g0.fbaa = 0x4B;
-    *(ulong*)&pk->gif0.g0.xyoffset = (slong)(0x8000 - w0 * 8) | ((slong)(0x8000 - h * 8) << 32);
+    *(ulong*)&pk->gif0.g0.xyoffset = (slong)(0x8000 - w * 8) | ((slong)(0x8000 - h * 8) << 32);
     pk->gif0.g0.xyoffseta = 0x19;
-    *(ulong*)&pk->gif0.g0.scissor = ((slong)(w0 - 1) << 16) | ((slong)(h - 1) << 48);
+    *(ulong*)&pk->gif0.g0.scissor = ((slong)(w - 1) << 16) | ((slong)(h - 1) << 48);
     pk->gif0.g0.scissora = 0x41;
     *(ulong*)&pk->gif0.g0.rgbaq = ((ulong)0x8000 << 16) | 0x10 | ((ulong)0x3F800000 << 32);
     pk->gif0.g0.rgbaqa = 1;
@@ -1154,7 +1154,7 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     short sbp0;
     short spsm;
     short sbw0;
-    short w0;
+    short w;
     short h;
     short tbw0;
 
@@ -1185,9 +1185,9 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     layer->view->GetScreenClip(spos);
     layer->view->GetWindowPos(wpos);
 
-    w0 = 1 << tw;
+    w = 1 << tw;
     h = 1 << th;
-    tbw0 = w0 < 64 ? 1 : w0 / 64;
+    tbw0 = w < 64 ? 1 : w / 64;
 
     ((ulong*)&pk->gif0.g0Tag)[1] = 0xEEEEEEEEEEEEEEEE;
     ((ulong*)&pk->gif0.g0Tag)[0] = 0x800F | ((ulong)0x118B4000 << 32);
@@ -1214,7 +1214,7 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->gif0.g1[0].texflusha = 0x3F;
     *(ulong*)&pk->gif0.g1[0].tex0 = ((slong)sbp0 | ((slong)sbw0 << 14) | ((slong)spsm << 20)) | (0x64000000 | ((slong)6 << 32));
     pk->gif0.g1[0].tex0a = 7;
-    *(ulong*)&pk->gif0.g1[0].scissor = ((slong)(w0 - 1) << 16) | ((slong)(h - 1) << 48);
+    *(ulong*)&pk->gif0.g1[0].scissor = ((slong)(w - 1) << 16) | ((slong)(h - 1) << 48);
     pk->gif0.g1[0].scissora = 0x41;
     *(ulong*)&pk->gif0.g1[0].uv0 = wpos[0] | ((slong)wpos[1] << 16);
     pk->gif0.g1[0].uv0a = 3;
@@ -1222,7 +1222,7 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->gif0.g1[0].xyz0a = 0xD;
     *(ulong*)&pk->gif0.g1[0].uv1 = wpos[2] | ((slong)wpos[3] << 16);
     pk->gif0.g1[0].uv1a = 3;
-    *(ulong*)&pk->gif0.g1[0].xyz1 = (w0 << 4) | ((slong)(h << 4) << 16);
+    *(ulong*)&pk->gif0.g1[0].xyz1 = (w << 4) | ((slong)(h << 4) << 16);
     pk->gif0.g1[0].xyz1a = 5;
 }
 
@@ -1240,7 +1240,7 @@ static inline void SetFillTag(sceGifTag* tag, int alpha)
 static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int color, int alpha, unsigned int mask)
 {
     ftb_Packet* pk;
-    short w0;
+    short w;
     short h;
     short tbw0;
 
@@ -1258,8 +1258,8 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x5100000B;
     h = 1 << th;
-    w0 = 1 << tw;
-    tbw0 = w0 < 64 ? 1 : w0 >> 6;
+    w = 1 << tw;
+    tbw0 = w < 64 ? 1 : w >> 6;
     SetFillTag(&pk->gif0.g0Tag, alpha);
     *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
     pk->gif0.g0.framea = 0x4D;
@@ -1275,11 +1275,11 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->gif0.g0.alphaa = 0x43;
     *(ulong*)&pk->gif0.g0.rgbaq = color | ((ulong)0x3F800000 << 32);
     pk->gif0.g0.rgbaqa = 1;
-    *(ulong*)&pk->gif0.g0.scissor = ((slong)(w0 - 1) << 16) | ((slong)(h - 1) << 48);
+    *(ulong*)&pk->gif0.g0.scissor = ((slong)(w - 1) << 16) | ((slong)(h - 1) << 48);
     pk->gif0.g0.scissora = 0x41;
     *(ulong*)&pk->gif0.g0.xyz0 = 0;
     pk->gif0.g0.xyz0a = 0xD;
-    *(ulong*)&pk->gif0.g0.xyz1 = (w0 << 4) | ((slong)(h << 4) << 16);
+    *(ulong*)&pk->gif0.g0.xyz1 = (w << 4) | ((slong)(h << 4) << 16);
     pk->gif0.g0.xyz1a = 5;
 }
 
@@ -1299,7 +1299,7 @@ void ccShadowPacket::TransShadowTex(int flag)
     short tbw0;
     sceVu0IVECTOR spos;
     int i;
-    int base;
+    int n;
     int zurex;
     int zurey;
 
@@ -1365,9 +1365,9 @@ void ccShadowPacket::TransShadowTex(int flag)
             pk->gif0.f1.sp[i].uv1a = 3;
             pk->gif0.f1.sp[i].xyz1a = 5;
 
-            base = num * (num - 1) / 2;
-            zurex = zureTbl[i + base][0] * ctrl >> 4;
-            zurey = zureTbl[i + base][1] * ctrl >> 4;
+            n = num * (num - 1) / 2;
+            zurex = zureTbl[i + n][0] * ctrl >> 4;
+            zurey = zureTbl[i + n][1] * ctrl >> 4;
             *(ulong*)&pk->gif0.f1.sp[i].clamp = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
             *(ulong*)&pk->gif0.f1.sp[i].xyz0 = SCE_GS_SET_XYZ(spos[0] + zurex, spos[1] + zurex, 0);
             *(ulong*)&pk->gif0.f1.sp[i].xyz1 = SCE_GS_SET_XYZ(spos[2] + zurey, spos[3] + zurey, 0);
@@ -1457,7 +1457,7 @@ void ccShadowPacket::SetShadowPacket()
 {
     Spad01* s;
     ccShadowPacketList* pl;
-    int flag;
+    int f;
     if (!plistRoot) {
         return;
     }
@@ -1475,12 +1475,12 @@ void ccShadowPacket::SetShadowPacket()
         TransFrameBuffer(&layer, zbuffAdrs, 0x30, buffTw, buffTh, 1, 0);
     }
     else {
-        flag = plistNum < 2 && plistRoot->alpha == 0x80 ? 0 : 1;
+        f = plistNum < 2 && plistRoot->alpha == 0x80 ? 0 : 1;
 
-        TransShadowTex(flag);
+        TransShadowTex(f);
 
         for (pl = plistRoot; pl; pl = pl->next) {
-            if (flag) {
+            if (f) {
                 FillShadowBuff(pl->alpha);
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, 2, 0xFF000000);
             }

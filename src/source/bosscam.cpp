@@ -70,7 +70,7 @@ void ccBossCam::CamMain()
             sceVu0UnitMatrix(Mat);
             sceVu0RotMatrixZ(Mat, Mat, CamRot[2]);
             ZERO_VECTOR(TtempPos);
-            TtempPos[2] = ZOffset * (1.0 - Renp);
+            TtempPos[2] = MaxZRenge * (1.0 - Renp);
 
             sceVu0RotMatrixZ(Mat, Mat, TempZrot);
             sceVu0ApplyMatrix(tempPos, Mat, MoveTransfer);
@@ -495,7 +495,7 @@ ccBossCam::ccBossCam(float* pos, sceVu0FVECTOR* view)
     RemitRotMax = 0x500;
     RemitRot = 0x500;
     MaxRenge = 1000.0f;
-    ZOffset = 0.0f;
+    MaxZRenge = 0.0f;
     ExTransfer = 0.0f;
     QuakeFlg = 0;
     InitLock = 1;

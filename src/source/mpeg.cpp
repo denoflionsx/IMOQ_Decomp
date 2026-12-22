@@ -29,6 +29,14 @@
 #include "imoq/text.h"
 #include <iterator>
 
+typedef union {
+    u_long128 q;
+    ulong l[2];
+    unsigned int i[4];
+    unsigned short s[8];
+    unsigned char c[16];
+} QWORD;
+
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 #define UncAddr(a) ((upointer)(a) | 0x20000000)
 
@@ -220,7 +228,7 @@ int mpegError(sceMpeg*, sceMpegCbDataError*, void*);
 int mpegNodata(sceMpeg*, sceMpegCbData*, void*);
 int mpegStopDMA(sceMpeg*, sceMpegCbData*, void*);
 int mpegRestartDMA(sceMpeg*, sceMpegCbData*, void*);
-int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp*, void*);
+int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp* cbts, void*);
 static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
 static void iopGetArea(int* pd0, int* d0, int* pd1, int* d1, AudioDec* ad, int pos);
 static int sendToIOP2area(int pd0, int d0, int pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);

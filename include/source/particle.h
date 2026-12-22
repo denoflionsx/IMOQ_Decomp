@@ -102,11 +102,11 @@ public:
     /* 0xF4 */ unsigned int sn;
 
     ccParticleGenerator(
-        ccParticleGeneratorParam* gen,
-        ccParticleForceFieldParam* ff0,
-        ccParticleForceFieldParam* ff1,
-        ccParticleForceFieldParam* ff2,
-        ccParticleForceFieldParam* ff3
+        ccParticleGeneratorParam* p,
+        ccParticleForceFieldParam* f1,
+        ccParticleForceFieldParam* f2,
+        ccParticleForceFieldParam* f3,
+        ccParticleForceFieldParam* f4
     );
     void ParticleKill();
     ~ccParticleGenerator();
@@ -164,7 +164,7 @@ public:
     /* 0xA4 */ signed short ofstD;
     /* 0xA6 */ signed short ofstR;
 
-    void Setup(ccParticleGenerator* gp, int t, int x, int flag);
+    void Setup(ccParticleGenerator* genPtr, int pTex, int patNum, int distCheck);
     void Main();
     void MainStr();
 }; /* size 0xb0 */
@@ -181,13 +181,13 @@ public:
     /* 0x18 */ unsigned int effSN;
     /* 0x1C */ signed int now;
 
-    ccConditionEffect(ccChar* cp, int now);
+    ccConditionEffect(ccChar* cp, int num);
     ~ccConditionEffect();
 }; /* size 0x20 */
 
 class ccParticleEffectParam {
 public:
-    /* 0x00 */ signed short sync[4];
+    /* 0x00 */ signed short sync[4]; // 2 adds head height, 3 adds half.
     /* 0x08 */ signed short geneNum[4];
     /* 0x10 */ float offset[4];
 }; /* size 0x20 */
@@ -201,7 +201,7 @@ public:
 
 void ccThParticle(void* data);
 void ccParticleHitMark(float* pos);
-void ccParticleHeal(ccChar* cp, int);
+void ccParticleHeal(ccChar* target, int);
 void ccParticleAttributeCritical(ccChar* target);
 void startParticleEffect(ccChar* cp, int num);
 void startParticleEffect2(float (*s)[4], float (*e)[4], int num, int* sw);
@@ -274,10 +274,10 @@ extern ccParticleForceFieldParam g_transEffFF[];
 extern ccParticleGeneratorParam g_transEffGen[];
 extern ccParticleForceFieldParam g_transformFF[];
 extern ccParticleGeneratorParam g_transformGen[];
-extern ccParticleGeneratorParam g_energyGrow2Gen[];
-extern ccParticleForceFieldParam g_energyGrow2FF[];
-extern ccParticleGeneratorParam g_teraLaserGen[];
-extern ccParticleForceFieldParam g_teraLaserFF[];
+extern ccParticleGeneratorParam g_laserEnergyGen[];
+extern ccParticleForceFieldParam g_laserEnergyFF[];
+extern ccParticleGeneratorParam g_laserShockGen[];
+extern ccParticleForceFieldParam g_laserShockFF[];
 extern ccParticleEffectParam particleEffectTbl[];
 extern ccParticleForceFieldParam particleForceFieldTbl[];
 extern ccParticleParam particleTbl[];

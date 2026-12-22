@@ -3,36 +3,35 @@ import time
 
 from pcsx2 import wait
 
-MENU_IDLE_IDS = (0xFFFFFFFF, 92)  # no menu, kMenuIdle (menuId reads unsigned)
-QUIET_FRAMES = 60  # frames the player must be free before a group logs out
-SCENE_OVER_FRAMES = 180  # frames free to act after which a scene is taken to be over
-STREAM_SLACK = 900  # seconds added to every wait when cutscene streams play (--play-streams)
-ROOM_STEP = 2  # goto_portal's result when it walked into the next room toward a portal
-PORTAL_BUSY = 3  # goto_portal's result while a message or menu is up
-ALL_PORTALS, SCENE_PORTALS = 1, 2  # goto_portal's arg (0: the area's own; a scene's portal waits for its story)
-PORTALS_IN_EVENT_ROOMS = 8  # goto_portal flag: also walk into rooms that start an event
-EVERY_CIRCLE = 16  # goto_portal flag: every magic circle not yet finished, loaded or not
+MENU_IDLE_IDS = (0xFFFFFFFF, 92)  # Unsigned -1 or kMenuIdle.
+QUIET_FRAMES = 60  # Free frames before logout.
+SCENE_OVER_FRAMES = 180  # Free frames before ending a scene.
+STREAM_SLACK = 900  # Extra seconds for --play-streams.
+ROOM_STEP = 2  # Entered the next room.
+PORTAL_BUSY = 3  # Message or menu open.
+ALL_PORTALS, SCENE_PORTALS = 1, 2  # Default 0 excludes story portals.
+PORTALS_IN_EVENT_ROOMS = 8  # Include rooms that trigger events.
+EVERY_CIRCLE = 16  # Include unloaded magic circles.
 MENU_DATA_DRAIN = 66  # kMenuDataDrain
 MENU_ITEM_BOX = 32  # kMenuItemBox
-MENU_GET_ITEM = 29  # kMenuGetItem: a pickup's window, or with 40 kinds held, "Exchange with a current item?"
-MENU_REPLACE_ITEM = 30  # kMenuReplaceItem: the exchange's item list and confirmation
-AREA_BAG_SLOTS = 30  # empty bag slots gate() leaves before an area (of 40): drops are picked up, not declined
-MAKE_ROOM_EQUIPMENT = 0x10000  # make_room may throw away equipment no shop sells too (never a story's item)
-MAKE_ROOM_ASK = 0x20000  # make_room only answers whether the open pickup window leaves its find
-BAG_SLOTS_FOR_A_PICKUP = 4  # empty bag slots make_room leaves before a statue or a treasure box
+MENU_GET_ITEM = 29  # Pickup or exchange prompt.
+MENU_REPLACE_ITEM = 30  # Exchange list and confirmation.
+AREA_BAG_SLOTS = 30  # Reserve space for drops before entering an area.
+MAKE_ROOM_EQUIPMENT = 0x10000  # Also discard equipment unavailable in shops.
+MAKE_ROOM_ASK = 0x20000  # Query pickup capacity without discarding items.
+BAG_SLOTS_FOR_A_PICKUP = 4
 CHEST_APPROACH = 2
 GIMMICK_ITEM_BOX = 0x4000
-GIMMICK_ITEM_IDOL = 0x100000  # base->type of a dungeon's Gott Statue (the action button opens kMenuItemIdol)
+GIMMICK_ITEM_IDOL = 0x100000  # Gott Statue.
 MENU_GATE_HACK = 62  # kMenuGtHack
-STRAY_MENUS = (21, 22, 28)  # kMenuSpc, kMenuPc: talking to a party member; kMenuGate: a gate object (G310's after-boss scene). Opened by a stray confirm tap
-GATE_HACK_MENU = 2  # chaos_gate's result when the words open the gate hack menu
-ATTACK_BUSY = 2  # attack's result while an enemy is there but Kite is still in his last attack
-PORTAL_CLEAR_SECONDS = 600  # a big late-game field holds over a dozen portals
-MAX_EROSION = 100  # the bracelet's erosion at which a drain can roll a forced game over
-PORTAL_SPAWN_FRAMES = 150  # longest a portal takes from the player's arrival to its enemies appearing
+STRAY_MENUS = (21, 22, 28)  # kMenuSpc, kMenuPc, kMenuGate.
+GATE_HACK_MENU = 2  # chaos_gate returned a protected area.
+ATTACK_BUSY = 2  # Target found, previous attack still in progress.
+PORTAL_CLEAR_SECONDS = 600
+MAX_EROSION = 100
+PORTAL_SPAWN_FRAMES = 150
 COMPLETE = 1 << 62
-# Bit 63: finished, pending. Scripts end with "set event flag -1"; the event manager turns every
-# pending group complete (bit 62) at its next refresh (a scene change), which opens the next group.
+# The next scene change promotes FINISHED to COMPLETE and unlocks the next group.
 FINISHED = 1 << 63
 EVENT_FLAGS = 0x54F8  # ccSaveData::eventFlag
 SCENE_TITLE, SCENE_DESKTOP, SCENE_TOPPAGE, SCENE_WORLD = 2, 3, 4, 6
@@ -61,12 +60,11 @@ class Story:
         self.hook = hook
         self.r32 = hook.read
         self.save_data = addresses['saveData']
-        self.save_data_ex = addresses['saveDataEx']
+        self.save_data4 = addresses['saveData4']
         self.slack = STREAM_SLACK if args.play_streams else 0
         self.all_portals = args.all_portals
         self.floor = 0
 
-    # -- state
     def word(self, group):
         base = self.r32(self.save_data) + EVENT_FLAGS + 8 * group
         return self.r32(base) | self.r32(base + 4) << 32
@@ -79,8 +77,7 @@ class Story:
         return self.save_byte(LAST_TOWN)
 
     def return_to_town(self, town):
-        """Make `town` the one logging in lands in again (after a sidequest elsewhere): log in, change
-        server, and back to the desktop."""
+        """Restore the login town after a sidequest on another server."""
         if self.last_town() == town:
             return
         self.to_desktop()
@@ -133,7 +130,7 @@ class Story:
         return bool(self.word(group) >> step & 1)
 
     def until(self, desc, cond, timeout=None):
-        """Wait for cond, finishing any tutorial menu a scene opens meanwhile (as a player would)."""
+        """Handle tutorial menus while waiting for cond."""
         def check():
             self.check_alive()
             self.finish_tutorial_menu()
@@ -142,15 +139,12 @@ class Story:
             raise StoryError(f'timed out: {desc} (menu {self.hook["menuId"]})')
 
     def check_alive(self):
-        """A party wipe resets the save and returns to the title (scene 2), which the test boot then
-        turns into a new game: stop at once instead of playing on in a fresh save. Story runs need
-        the walkthrough build, where the party takes no damage."""
+        """Stop at the title screen before the test boot starts a fresh game."""
         if self.hook['scene'] == SCENE_TITLE:
             raise StoryError('game over: back at the title')
 
     def finish_tutorial_menu(self):
-        """Close an open tutorial menu (75-85), or back out of a party member's menu that a confirm
-        tap opened (confirm is also the action button); returns whether one was closed."""
+        """Handle tutorials, pickups and menus opened by a stray confirm press."""
         menu = self.hook['menuId']
         if menu in STRAY_MENUS:
             self.hook['padTap'] = self.hook['padCancel']
@@ -160,18 +154,13 @@ class Story:
                 return True
             return False
         if menu in (MENU_GET_ITEM, MENU_REPLACE_ITEM):  # open over a statue even while the player counts as ready
-            # A pickup's window. With 40 kinds held it asks to exchange, taking only OK (GetItemMenu
-            # case 21): Cancel, then OK, leaves a battle drop, as a player keeping their bag would
-            # (statues and treasure boxes get room first: make_room). In the plain window Down does
-            # nothing and OK closes it. Not tap(): until() calls back in here
+            # Down declines an exchange and does nothing in a normal pickup window.
+            # Set padTap directly because tap() calls until(), which handles menus here.
             buttons = (PAD_DOWN, self.hook['padOk'])
-            # (make_room's ask flag throws nothing away: whether the window will leave its find,
-            # a bag with no slot for a new kind or 99 of it held already)
+            # A full bag or a stack of 99 leaves the drop behind.
             declined = self.cmd('make_room', MAKE_ROOM_ASK) == 1
             if menu == MENU_REPLACE_ITEM:
-                # (the exchange's list itself, opened by a tap the question took. Cancel
-                # there asks "Throw away <the find>?" with Yes first: Cancel, then OK leaves the drop.
-                # Down, then OK answered No and went back to the list, round and round)
+                # Cancel opens the discard prompt with Yes selected. Down would return to the list.
                 buttons = (self.hook['padCancel'], self.hook['padOk'])
             for button in buttons:
                 self.hook['padTap'] = button
@@ -192,7 +181,6 @@ class Story:
         if not wait('', lambda: self.hook['frames'] > start + frames, 30, self.hook):
             raise StoryError('game frames stopped advancing')
 
-    # -- commands
     def cmd(self, name, arg=0, need=None):
         seq = self.hook['seq']
         self.hook['arg'] = arg
@@ -212,7 +200,6 @@ class Story:
     def desktop_idle(self):
         self.until('desktop idle', lambda: self.hook['scene'] == SCENE_DESKTOP and self.hook['desktopIdle'] == 1)
 
-    # -- story actions
     def read_mail(self, *mails):
         self.desktop_idle()
         for m in mails:
@@ -243,13 +230,12 @@ class Story:
         self.bbs_page(0)
 
     def top_page(self):
-        """Desktop: launch The World and wait for the top page menu."""
         self.desktop_idle()
         self.hook['desktopLaunch'] = 1
         self.until('top page', lambda: self.hook['scene'] == SCENE_TOPPAGE and self.hook['toppageMode'] == TOPPAGE_MENU, 20)
 
     def gate_out(self):
-        """The World: Gate Out to the top page (story scenes may wait there)."""
+        """Return to the top page to trigger pending scenes."""
         self.player_ready()
         self.cmd('log_out', GATE_OUT_TO_TOPPAGE, need=1)
         self.until('top page', lambda: self.hook['scene'] == SCENE_TOPPAGE and self.hook['toppageMode'] == TOPPAGE_MENU, 20)
@@ -275,15 +261,13 @@ class Story:
         self.until('login', lambda: self.hook['scene'] == SCENE_WORLD, 30)
 
     def tap(self, buttons):
-        """Press buttons for exactly one frame (the game clears padTap), then let a frame release them."""
+        """The game clears padTap after one frame. Allow time for release."""
         self.hook['padTap'] = buttons
         self.until('', lambda: self.hook['padTap'] == 0, 10)
         self.settle(2)
 
     def tutorial_menus(self, done, desc, timeout=120, confirm_when_locked=False):
-        """Story scenes open tutorial menus and wait for the player; finish each as a player would.
-        With confirm_when_locked, also press OK while the player cannot act (scripted fights wait for
-        attacks on a held target; prompts wait for OK)."""
+        """Confirm during scripted attacks and prompts when confirm_when_locked is set."""
         end = time.monotonic() + timeout + self.slack
         while not done():
             if time.monotonic() > end:
@@ -303,11 +287,9 @@ class Story:
         self.desktop_idle()
 
     def to_desktop(self):
-        """From The World or the top page, log out to the desktop (a no-op there already)."""
         if self.hook['scene'] != SCENE_DESKTOP:
             if self.hook['scene'] == SCENE_WORLD:
-                # as a player does it: the menu's Gate Out, then the top page's way back (the hook's
-                # log_out goes straight to the desktop, past what the top page does)
+                # Direct logout skips top-page events.
                 self.gate_out()
                 self.top_page_back()
             else:
@@ -315,20 +297,17 @@ class Story:
         self.desktop_idle()
 
     def goto_marker(self, num):
-        """Walk onto event marker num (scenes that start when Kite comes near a spot)."""
         self.player_ready()
         self.cmd('goto_marker', num, need=1)
 
     def change_server(self, town):
-        """Chaos Gate "Other Servers": go to town's server."""
         self.player_ready()
         serial = self.hook['sceneSerial']
         self.cmd('change_server', town, need=1)
         self.until(f'server {town}', lambda: self.hook['sceneSerial'] != serial and self.hook['scene'] == SCENE_WORLD)
 
     def open_chest(self):
-        """Open the nearest treasure box in this room (the action button's item box menu) and wait for
-        the menu to close."""
+        """Open the nearest chest in the current room."""
         self.player_ready()
         self.make_room()
         self.until('a treasure box', lambda: self.cmd('open_gimmick', GIMMICK_ITEM_BOX) == 1, 30)  # 2: walked up to it first
@@ -337,39 +316,33 @@ class Story:
                             'the treasure box', confirm_when_locked=True)
 
     def make_room(self):
-        """Before a statue or a treasure box: throw bag items away (consumables first) so what it holds
-        fits, as a player with 40 kinds would in the item menu."""
+        """Free bag slots by discarding the cheapest items sold in shops."""
         self.cmd('make_room', BAG_SLOTS_FOR_A_PICKUP)
 
     def open_statue(self):
-        """Take the items from the room's Gott Statue (an item idol: the action button opens its menu,
-        one window per item, OK through each)."""
+        """Collect each item from the room's Gott Statue."""
         self.player_ready()
         self.make_room()
         self.until('a statue', lambda: self.cmd('open_gimmick', GIMMICK_ITEM_IDOL) == 1, 30)  # 2: walked up first
         self.statue_menu()
 
     def statue_menu(self):
-        """The statue's menu has been asked for: OK through its item windows until it closes."""
         wait('', lambda: self.hook['menuId'] not in MENU_IDLE_IDS, 10, self.hook)
         self.tutorial_menus(lambda: self.hook['menuId'] in MENU_IDLE_IDS and self.hook['playerReady'] == 1,
                             'the statue', confirm_when_locked=True)
 
     def take_statue(self):
-        """Empty this room's Gott Statue if it has one (an untaken item counts as an active object);
-        returns whether there was one."""
+        """Return whether the room had an unopened Gott Statue."""
         self.make_room()
         statue = self.cmd('open_gimmick', GIMMICK_ITEM_IDOL)
         if statue == 1:
-            self.statue_menu()  # the check itself opened it
+            self.statue_menu()
         elif statue == CHEST_APPROACH:
             self.open_statue()
         return statue in (1, CHEST_APPROACH)
 
     def finish_at_point(self, point, done, desc, timeout=600):
-        """At a dungeon event point whose step waits for "no active objects": play its scene until
-        done(); if it does not come, take the room's statue item (an untaken one counts as active),
-        then clear the floor (its portals count too) and step back onto the point."""
+        """Unclaimed statue items and active portals can block a dungeon event."""
         if self.play_scene(done, desc, timeout=timeout):
             return True
         if self.take_statue() and self.play_scene(done, desc, timeout=timeout):
@@ -379,15 +352,13 @@ class Story:
         return self.play_scene(done, desc, timeout=timeout)
 
     def hack_gate(self, words):
-        """A protected area: the words open the gate hack menu; fill the gauge with the cores it needs
-        (as the D-pad does), Execute, and OK through any lines until the party transfers."""
+        """Require a protected area and spend virus cores to enter it."""
         self.player_ready()
         serial = self.hook['sceneSerial']
         self.cmd('chaos_gate', words[0] | words[1] << 10 | words[2] << 20, need=GATE_HACK_MENU)
         self.finish_gate_hack(serial)
 
     def finish_gate_hack(self, serial):
-        """The gate hack menu is open: fill the gauge, Execute, OK through lines until the transfer."""
         self.until('the gate hack menu', lambda: self.cmd('fill_gate_hack') == 1, 60)
         end = time.monotonic() + 300 + self.slack
         while self.hook['sceneSerial'] == serial:
@@ -399,8 +370,7 @@ class Story:
         self.floor = 0
 
     def invite(self, *members):
-        """Member Address invites, one at a time (each join loads its member; the hook reports busy
-        until it has), then wait for the last join to finish."""
+        """Wait for each party member to load before inviting the next."""
         for member in members:
             self.player_ready()
             self.until(f'invite {member}', lambda: self.cmd('add_member', member) == 1, 60)  # busy: retried
@@ -412,15 +382,11 @@ class Story:
         self.until(f'talk to {code}', lambda: (finished and finished()) or self.cmd('talk_to', type_ << 16 | code) == 1, 30)
 
     def gate(self, words, clear_bag=True):
-        """Chaos Gate words: the party transfers, or for a protected area the gate hack menu opens
-        and is filled and confirmed (hack_gate). First the bag is cleared to AREA_BAG_SLOTS empty
-        slots, as a player tidies up before a long area: with a full bag every battle drop asks to
-        exchange, and declining takes several windows (clear_bag=False keeps what was just bought)."""
+        """Enter an area, hacking the gate if needed. Set clear_bag=False to keep purchases."""
         w0, w1, w2 = words
         self.player_ready()
         if clear_bag:
-            # (with equipment: by Vol. 4 a bag of unsold equipment drops left 2 slots of 30, and
-            # most drops were left)
+            # By Vol. 4, equipment drops alone can fill most of the bag.
             self.cmd('make_room', AREA_BAG_SLOTS | MAKE_ROOM_EQUIPMENT)
         serial = self.hook['sceneSerial']
         result = self.cmd('chaos_gate', w0 | w1 << 10 | w2 << 20)
@@ -433,8 +399,7 @@ class Story:
         self.floor = 0
 
     def enter_dungeon(self, timeout=180):
-        """Enter the field's dungeon. Story scenes in the field may open tutorial menus first, and a
-        request made while one is up is dropped, so finish them and ask again until the scene changes."""
+        """Retry entry when a field tutorial consumes the request."""
         self.player_ready()
         if self.all_portals:
             self.clear_enemies(desc='field portals', timeout=PORTAL_CLEAR_SECONDS)
@@ -454,8 +419,6 @@ class Story:
         self.floor = 0
 
     def take_stairs(self, up):
-        """Walk room by room to this floor's stair room and take the stairs (the game's own floor
-        change)."""
         name = 'ascend' if up else 'descend'
         while True:
             self.player_ready()
@@ -469,7 +432,6 @@ class Story:
                 return
 
     def goto_point(self, num, *, if_present=False):
-        """Walk to dungeon event point num: down the stairs to its floor, then into its room."""
         self.player_ready()
         where = self.cmd('event_point', num)
         if where < 0:
@@ -482,9 +444,7 @@ class Story:
         print(f'  event point {num} (B{floor + 1} room {room}): {time.monotonic() - start:.1f}s')
 
     def goto_room(self, room, floor=None):
-        """Walk to dungeon room `room` on `floor` (this one by default): portals cleared, the stairs to
-        its floor, then room by room through the doors. Stops early where a door leads out of the
-        dungeon (Skeith's arena, Mirror World's B3 room 3)."""
+        """Follow doors to the target room. Some exits lead straight to a boss arena."""
         while floor is not None and self.floor != floor:
             self.leave_floor()
             up = self.floor > floor
@@ -502,25 +462,21 @@ class Story:
             if result != ROOM_STEP:
                 if steps:  # the last door led out of the dungeon
                     return
-                # (just after a floor change, at a high frame rate, the hook can find the
-                # player not yet free or the floor not yet its own; a refusal stands after a while)
+                # The hook can report the previous floor briefly after a transition.
                 refused_until = refused_until or time.monotonic() + 10 + self.slack
                 if time.monotonic() < refused_until:
                     time.sleep(0.04)
                     continue
                 raise StoryError(f'goto_room({room}) refused ({result})')
             steps += 1
-            # A room's scene may end the dungeon (a change to the desktop) instead of handing back control
+            # An event can send Kite directly to the desktop.
             self.until(f'door toward room {room}', lambda: self.hook['sceneSerial'] != serial and
                        (self.hook['playerReady'] == 1 or self.hook['scene'] != SCENE_WORLD))
             if self.hook['scene'] != SCENE_WORLD:
                 return
 
     def defeat(self, until, desc, timeout=300, point=None):
-        """Boss and Data Bug fights: attack the nearest enemy, Data Drain one that outlasts a few
-        swings (a Data Bug cannot be beaten otherwise), step onto a lit floor glyph (Cubia's last
-        form), and with no enemy in sight open the magic portal a scene brings it in, until
-        `until()`."""
+        """Fight until the event advances, draining surviving targets and triggering Cubia's glyphs."""
         end = time.monotonic() + timeout + self.slack
         drains = attacks = glyphs = 0
         while not until():
@@ -530,19 +486,18 @@ class Story:
             if self.finish_tutorial_menu() or self.hook['playerReady'] != 1:
                 time.sleep(0.02)
                 continue
-            # The hook drains only an enemy that has outlasted a few swings (a Data Bug, or a boss
-            # whose story needs the drain): the debug build kills a normal one with the first
+            # The hook can drain a surviving target after three swings and a Protect Break.
             if self.drain(until):
                 drains += 1
             elif self.cmd('attack') in (1, ATTACK_BUSY):
                 attacks += 1
                 time.sleep(0.04)
             elif self.cmd('goto_glyph') == 1:
-                # Cubia's last form: a lit floor glyph calls its next core once Kite stands on it
+                # Standing on a lit glyph summons Cubia's next core.
                 glyphs += 1
                 self.settle(60)
             else:
-                # Scenes often bring the enemy in a magic portal, which opens when Kite comes near
+                # Approach the portal to spawn the next enemy.
                 serial = self.hook['sceneSerial']
                 portal = self.cmd('goto_portal', SCENE_PORTALS)
                 if portal == PORTAL_BUSY:
@@ -553,8 +508,7 @@ class Story:
                 elif portal:
                     self.wait_for_enemy()
                 elif point is not None and not until():
-                    # Chasing an enemy can carry Kite through a door; the scene's condition is checked in
-                    # the event point's room (the scene may also have ended the dungeon meanwhile)
+                    # Chasing enemies can cross a door. Event checks run in the original room.
                     self.goto_point(point, if_present=True)
                     self.settle(60)
                 else:
@@ -562,15 +516,12 @@ class Story:
         print(f'  {desc}: {drains} drains, {attacks} attacks' + (f', {glyphs} glyphs' if glyphs else ''))
 
     def drain(self, until=lambda: False):
-        """Data Drain the enemy the last attacks were held on once it has outlasted a few swings, as a
-        player does to beat a Data Bug (attacks cannot). Returns whether a drain started. Each drain
-        raises the bracelet's erosion; at its maximum a drain can end the game (a forced game over
-        that wipes the save), so the runner refuses then: normal kills bring it back down."""
+        """Drain surviving targets. At maximum erosion a drain can end the game."""
         if self.hook['erosion'] >= MAX_EROSION:
             raise StoryError(f'erosion at {self.hook["erosion"]}: a drain now could end the game')
         if self.cmd('data_drain') != 1:
             return False
-        # The drain menu opens on the menu thread's next frame; act again only once it closed
+        # The drain menu opens on the next menu frame.
         if not wait('drain menu open', lambda: self.hook['menuId'] == MENU_DATA_DRAIN, 10, self.hook):
             raise StoryError('Data Drain menu did not open')
         self.until('drain finished', lambda: self.hook['menuId'] != MENU_DATA_DRAIN and (self.hook['playerReady'] == 1 or until()), 120)
@@ -578,8 +529,7 @@ class Story:
         return True
 
     def wait_for_enemy(self):
-        """A portal opens about 50 frames after the player arrives, then its enemies appear: wait for
-        one to attack before moving on (an item portal brings none). Returns whether one attacked."""
+        """Try to attack as the portal opens. Item portals spawn no enemies."""
         start = self.hook['frames']
         while self.hook['frames'] < start + PORTAL_SPAWN_FRAMES:
             if self.hook['playerReady'] == 1 and self.cmd('attack') in (1, ATTACK_BUSY):
@@ -588,16 +538,13 @@ class Story:
         return False
 
     def leave_floor(self):
-        """Finish the floor before taking stairs or triggering its exit scene."""
         self.player_ready()
         if self.all_portals:
             self.clear_enemies(desc=f'B{self.floor + 1} portals', timeout=PORTAL_CLEAR_SECONDS)
 
     def clear_enemies(self, ready=lambda: True, desc='enemies cleared', timeout=180, scene=False, event_rooms=False):
-        # event_rooms: a quest that needs every portal: into event rooms too, and every unfinished circle
-        """Fight until no enemy or active magic portal is left (once `ready()`): attack the nearest
-        enemy, draining one that outlasts a few swings; with none, open the next portal (in a
-        dungeon, walking room to room through the doors, rooms that start an event last)."""
+        # Some quests require every circle, including those in event rooms.
+        """Clear enemies and portals, visiting rooms that trigger events last."""
         end = time.monotonic() + timeout + self.slack
         portals = attacks = 0
         while True:
@@ -620,7 +567,7 @@ class Story:
                 time.sleep(0.03)
             elif portal == ROOM_STEP:
                 self.until('door toward a portal', lambda: self.hook['sceneSerial'] != serial and self.hook['playerReady'] == 1)
-                # Rooms are small: arriving can bring Kite within a portal's opening range
+                # Arriving in a small room can open the next portal.
                 if self.wait_for_enemy():
                     attacks += 1
             elif portal:
@@ -632,35 +579,29 @@ class Story:
                 return
 
 
-# scenarios: one per main event group
-
 def g1(s):
-    """Opening (desktop): read Orca's and the operator's first mails."""
+    """Read the opening messages from Orca and the operator."""
     s.read_mail(4, 5)
 
 
-# Tutorial menus scenes open and wait on (MenuId in include/source/menu.h)
-# 75 personal, 76 party, 77 invite, 78 Chaos Gate, 79 gate words, 80 personal (skills), 81 skill,
-# 82 target, 83 chat, 84/85 item box
+# MenuId entries kMenuPersonalT through kMenuItemBoxT2.
 TUTORIAL_MENUS = tuple(range(75, 86))
 
 
 def g2(s):
-    """Log in to Mac Anu: Orca gives his address, Kite invites him (the party tutorial menu), and
-    Orca takes him to Aqua Field (the Chaos Gate tutorial menu)."""
+    """Invite Orca in Mac Anu and follow him to Aqua Field."""
     s.log_in()
     s.tutorial_menus(lambda: s.done(2), 'Orca\'s party and gate tutorial')
 
 
 def g3(s):
-    """Aqua Field with Orca: the camera, map, battle (a held portal enemy), skill and chat tutorials
-    run on arrival. The group sets no finished flag of its own; G4's ending completes it."""
+    """G4 sets the completion flag for Orca's field tutorials."""
     s.tutorial_menus(lambda: s.step_done(3, 5), 'Orca\'s field tutorials', timeout=300, confirm_when_locked=True)
     s.player_ready()
 
 
 def g4(s):
-    """Aqua Field's dungeon: the tutorial rooms, the trap room's portal, the statue; Orca is drained."""
+    """Clear the trap room and reach the statue before Orca is drained."""
     s.enter_dungeon()
     for point in (1, 6, 4, 2):
         s.goto_point(point)
@@ -674,8 +615,7 @@ def g4(s):
 
 
 def g10(s):
-    """Kite's friend is hospitalized (desktop): read mail 6; on the top page read BBS thread 2 post 0;
-    back at the desktop read the unreadable mail 7; one more top page visit completes the group."""
+    """Revisit the top page after the unreadable message about Kite's friend."""
     s.read_mail(6)
     s.top_page()
     s.read_bbs((2, 0))
@@ -685,9 +625,7 @@ def g10(s):
 
 
 def g11(s):
-    """Mac Anu: at the Chaos Gate BlackRose asks for help ("Yes, by all means", the first choice). Invite her, gate to
-    Hidden Forbidden Holy Ground and enter the church (the field's block 1): the book scene gives
-    Kite the bracelet and returns to Mac Anu."""
+    """Accept BlackRose's request and obtain the bracelet at Hidden Forbidden Holy Ground."""
     s.log_in()
     s.tutorial_menus(lambda: s.hook['playerReady'] == 1, 'arrival scene', confirm_when_locked=True)
     s.talk(GATE, TARGET_GATE)  # she only brushes Kite off when talked to; she calls out at the gate
@@ -702,7 +640,6 @@ def g11(s):
 
 
 def g12(s):
-    """Back home (desktop): read mails 8 and 9, then BBS thread 2 post 1 on the top page."""
     s.to_desktop()
     s.read_mail(8, 9)
     s.top_page()
@@ -710,16 +647,14 @@ def g12(s):
 
 
 def g13(s):
-    """Mac Anu: walking into the alley (marker 31) starts the scene with Mia and Elk (cutscene 13)."""
+    """Trigger Mia and Elk's alley scene in Mac Anu (cutscene 13)."""
     s.log_in()
     s.goto_marker(31)
     s.tutorial_menus(lambda: s.done(13), 'the alley scene', timeout=300, confirm_when_locked=True)
 
 
 def g14(s):
-    """Top page: BBS 3/0 and 5/0 give Sea of Sand and Twin Hills. Expansive Haunted Sea of Sand's
-    dungeon: the administrator's notice (point 1), then the first Data Bug (point 2), drained with
-    Mistral's help; the game returns to Mac Anu."""
+    """Find the administrator's notice and drain the first Data Bug with Mistral at Expansive Haunted Sea of Sand."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((3, 0), (5, 0))
@@ -734,8 +669,7 @@ def g14(s):
 
 
 def g15(s):
-    """Mac Anu: Piros asks for help and gives Indiscreet Gluttonous Pilgrimage. In its dungeon, point 2,
-    then point 1: a Data Bug, drained with Piros; the game returns to Mac Anu."""
+    """Help Piros drain a Data Bug at Indiscreet Gluttonous Pilgrimage."""
     s.log_in()
     s.tutorial_menus(lambda: s.step_done(15, 2), 'Piros\'s request', confirm_when_locked=True)
     s.gate((117, 133, 156))
@@ -748,7 +682,7 @@ def g15(s):
 
 
 def g16(s):
-    """Desktop: mails 10 and 11. Mac Anu: using a shop (the item shop here) gives the Book of Law."""
+    """Using a Mac Anu shop grants the Book of Law."""
     s.to_desktop()
     s.read_mail(10, 11)
     s.until('mail 11 read', lambda: s.step_done(16, 4))
@@ -758,9 +692,7 @@ def g16(s):
 
 
 def g17(s):
-    """Desktop: mail 12 gives Boundless Corrupted Fort Walls, entered alone. Dungeon point 1, then
-    point 4: near marker 1 a Data Bug appears; once drained, Mia and Elk arrive and the game returns
-    to Mac Anu."""
+    """Enter Boundless Corrupted Fort Walls alone. Draining the Data Bug summons Mia and Elk."""
     s.to_desktop()
     s.read_mail(12)
     s.log_in()
@@ -775,10 +707,7 @@ def g17(s):
 
 
 def g18(s):
-    """Mac Anu: Mia and Elk give their addresses; with both in the party, the Chaos Gate starts Mia's
-    gate hacking lesson. Closed Oblivious Twin Hills' words open the gate hack menu, which takes the
-    party there once confirmed. Dungeon points 2, then 1: a Data Bug. Back in Mac Anu, the
-    top page's BBS thread 5 posts 1 and 2 complete the group."""
+    """Learn gate hacking from Mia at Closed Oblivious Twin Hills. The BBS replies finish the event."""
     words = (4, 17, 30)
     s.log_in()
     s.tutorial_menus(lambda: s.hook['playerReady'] == 1, 'Mia and Elk', confirm_when_locked=True)
@@ -799,15 +728,13 @@ def g18(s):
 
 
 def g19(s):
-    """Mac Anu: arriving plays cutscene 16 and gives key item 14."""
+    """Arriving in Mac Anu triggers cutscene 16 and grants key item 14."""
     s.log_in()
     s.tutorial_menus(lambda: s.done(19), 'the arrival scene', confirm_when_locked=True)
 
 
 def g20(s):
-    """Top page: BBS 3/1, 4/2 and 6/0; desktop: mails 13 and 14 open the Theta server. From Mac Anu
-    to Dun Loireag, where BlackRose waits and joins. Quiet Eternal White Devil's dungeon, points 2
-    and 1: nobody is there, and the game returns to Dun Loireag."""
+    """Unlock the Theta server and search Quiet Eternal White Devil with BlackRose."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((3, 1), (4, 2), (6, 0))
@@ -828,9 +755,7 @@ def g20(s):
 
 
 def g21(s):
-    """Back to Mac Anu: Mia and Elk, then Elk asks for help. Party: Kite and Elk only. Plenteous
-    Smiling Hypha's dungeon, points 1 and 2: Mia, and a portal (code 235) to clear; the game returns
-    to Mac Anu."""
+    """Only Elk can join Kite to find Mia at Plenteous Smiling Hypha (portal 235)."""
     s.log_in()  # at Dun Loireag, where G20 ended
     s.change_server(MAC_ANU)
     s.tutorial_menus(lambda: s.step_done(21, 4) and s.hook['playerReady'] == 1, 'Mia and Elk', confirm_when_locked=True)
@@ -848,9 +773,7 @@ def g21(s):
 
 
 def g22(s):
-    """Top page visit, then Mac Anu: Mia gives Piros the potion, and he needs a cure. Party: Piros.
-    Putrid Hot-blooded Scaffold's dungeon: a remedy chest at each of points 1-4 (B1-B4); Piros takes
-    each remedy as Kite picks it up, and recovers once he has all four. Then out to the desktop."""
+    """Collect four remedies for Piros, one per floor of Putrid Hot-blooded Scaffold."""
     s.to_desktop()
     s.top_page()
     s.until('the top page step', lambda: s.step_done(22, 1))
@@ -861,7 +784,7 @@ def g22(s):
     s.enter_dungeon()
     for point in range(1, 5):
         s.goto_point(point)
-        # The remedy's room may hold other boxes: open them until Piros has the remedy
+        # Only one chest in each room holds the remedy.
         while not s.step_done(22, 20 + point):
             s.open_chest()
             s.settle(30)
@@ -876,10 +799,7 @@ def g22(s):
 
 
 def g23(s):
-    """Top page: BBS 4/3-5 and 7/0 bring mail 15, which gives Cursed Despaired Paradise. Dun
-    Loireag: BlackRose joins. The area is protected and Kite lacks the virus cores: the words open
-    the gate hack menu, which he cancels (a player would hold too few cores to fill it; the debug
-    build's refill would let the hack through). Mail 16 follows."""
+    """Cancel the hack at Cursed Despaired Paradise to trigger mail 16. Debug mode supplies the missing cores."""
     words = (8, 21, 34)
     s.to_desktop()
     s.top_page()
@@ -889,7 +809,7 @@ def g23(s):
     s.until('Paradise\'s keywords', lambda: s.step_done(23, 2))
     s.log_in()
     s.player_ready()
-    s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
+    s.cmd('change_server', DUN_LOIREAG)
     s.tutorial_menus(lambda: s.step_done(23, 5) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
     s.invite(BLACKROSE)
     s.settle()  # let the event update the gate restrictions
@@ -906,15 +826,13 @@ def g23(s):
 
 
 def g24(s):
-    """Desktop: mail 16. Dun Loireag: Mistral gives key item 61 and Collapsed Momentary Spiral's
-    keywords; it is protected, so its words open the gate hack menu. Party: Mistral. Dungeon point 1, then point 2: a portal (code
-    224) whose Data Bug is drained; the game returns to Dun Loireag."""
+    """Mistral gives key item 61 and opens Collapsed Momentary Spiral (portal 224)."""
     s.to_desktop()
     s.read_mail(16)
     s.until('mail 16 read', lambda: s.step_done(24, 3))
     s.log_in()
     s.player_ready()
-    s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
+    s.cmd('change_server', DUN_LOIREAG)
     s.tutorial_menus(lambda: s.step_done(24, 6) and s.hook['playerReady'] == 1, 'Mistral', confirm_when_locked=True)
     s.invite(MISTRAL)
     s.hack_gate((7, 20, 33))
@@ -927,15 +845,13 @@ def g24(s):
 
 
 def g25(s):
-    """Desktop: mail 17. Dun Loireag: BlackRose joins. Cursed Despaired Paradise is still protected:
-    hack its gate. Dungeon point 2 (point 1 if the group is not done by then): the Aura scene, key
-    items 48 and 42; the game returns to Dun Loireag."""
+    """Return to Cursed Despaired Paradise with BlackRose for Aura's scene and key items 48 and 42."""
     s.to_desktop()
     s.read_mail(17)
     s.until('mail 17 read', lambda: s.step_done(25, 1))
     s.log_in()
     s.player_ready()
-    s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
+    s.cmd('change_server', DUN_LOIREAG)
     s.tutorial_menus(lambda: s.step_done(25, 8) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
     s.invite(BLACKROSE)
     s.hack_gate((8, 21, 34))
@@ -947,9 +863,7 @@ def g25(s):
 
 
 def g26(s):
-    """Top page: BBS 6/1-4 bring mail 18; mail 18 posts BBS 8/0, which gives Aqua Field back. From
-    Mac Anu, Aqua Field: Bob gives Buried Pagan Fiery Sands and item (12, 15), and the game returns
-    to Mac Anu."""
+    """Reopen Aqua Field via the BBS. Bob gives Buried Pagan Fiery Sands and item (12, 15)."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((6, 1), (6, 2), (6, 3), (6, 4))
@@ -961,17 +875,16 @@ def g26(s):
     s.until('Aqua Field\'s keywords', lambda: s.step_done(26, 3))
     s.log_in()
     s.player_ready()
-    s.cmd('change_server', MAC_ANU)  # refused when already on Mac Anu's server
+    s.cmd('change_server', MAC_ANU)
     s.gate((0, 13, 26))
     s.tutorial_menus(lambda: s.done(26), 'Bob', timeout=300, confirm_when_locked=True)
 
 
 def g27(s):
-    """From Mac Anu, Buried Pagan Fiery Sands' dungeon, points 2 then 1: Linda gives Lonely Silent
-    Great Seal, and the game returns to Mac Anu."""
+    """Find Linda at Buried Pagan Fiery Sands to unlock Lonely Silent Great Seal."""
     s.log_in()
     s.player_ready()
-    s.cmd('change_server', MAC_ANU)  # refused when already on Mac Anu's server
+    s.cmd('change_server', MAC_ANU)
     s.gate((9, 22, 35))
     s.enter_dungeon()
     s.goto_point(2)
@@ -981,11 +894,10 @@ def g27(s):
 
 
 def g28(s):
-    """From Mac Anu, Lonely Silent Great Seal's dungeon, points 2 then 1: the gouged room, key item
-    47; mail 19 follows, and the game returns to Mac Anu."""
+    """Take key item 47 from the gouged room at Lonely Silent Great Seal to trigger mail 19."""
     s.log_in()
     s.player_ready()
-    s.cmd('change_server', MAC_ANU)  # refused when already on Mac Anu's server
+    s.cmd('change_server', MAC_ANU)
     s.gate((10, 23, 36))
     s.enter_dungeon()
     s.goto_point(2)
@@ -995,14 +907,13 @@ def g28(s):
 
 
 def g29(s):
-    """Desktop: mail 19 gives Great Distant Fertile Land. Dun Loireag: BlackRose joins. The
-    dungeon's points 2 then 1: Meg; the game returns to Dun Loireag."""
+    """Find Meg with BlackRose at Great Distant Fertile Land."""
     s.to_desktop()
     s.read_mail(19)
     s.until('mail 19 read', lambda: s.step_done(29, 3))
     s.log_in()
     s.player_ready()
-    s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
+    s.cmd('change_server', DUN_LOIREAG)
     s.tutorial_menus(lambda: s.step_done(29, 6) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
     s.invite(BLACKROSE)
     s.gate((11, 24, 37))
@@ -1014,10 +925,7 @@ def g29(s):
 
 
 def g30(s):
-    """Top page: BBS 6/5-6. Desktop: mail 20, then on the next arrival mails 21/22 (mail 21 gives
-    Chosen Hopeless Nothingness). Dun Loireag: BlackRose insists on coming. The dungeon's point 2
-    (the bracelet shines), then point 1: Skeith, defeated and drained; the game returns to the
-    desktop."""
+    """Mail 21 opens Chosen Hopeless Nothingness. Bring BlackRose and drain Skeith."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((6, 5), (6, 6))
@@ -1031,7 +939,7 @@ def g30(s):
     s.until('Nothingness\'s keywords', lambda: s.step_done(30, 8))
     s.log_in()
     s.player_ready()
-    s.cmd('change_server', DUN_LOIREAG)  # refused when already on Dun Loireag's server
+    s.cmd('change_server', DUN_LOIREAG)
     s.tutorial_menus(lambda: s.step_done(30, 11) and s.hook['playerReady'] == 1, 'BlackRose', confirm_when_locked=True)
     s.invite(BLACKROSE)
     s.gate((12, 25, 38))
@@ -1041,15 +949,12 @@ def g30(s):
     s.goto_point(1)
     s.defeat(lambda: s.done(30) or s.step_done(30, 22), 'Skeith', timeout=600)
     s.until('back at the desktop', lambda: s.done(30), 300)
-    # The desktop arrival plays the ending (group 31: cutscene 15, the ending text, the Vol. 1 clear)
-    # (no taps: the test boot advances its text, and taps could cut into cutscene 15)
+    # The hook advances G31's ending text. An extra tap can skip cutscene 15.
     s.until('the ending', lambda: s.done(31), 900)
 
 
 SCENARIOS = {1: g1, 2: g2, 3: g3, 4: g4, 10: g10, 11: g11, 12: g12, 13: g13, 14: g14, 15: g15, 16: g16, 17: g17, 18: g18, 19: g19, 20: g20, 21: g21, 22: g22, 23: g23, 24: g24, 25: g25, 26: g26, 27: g27, 28: g28, 29: g29, 30: g30}
-# Groups whose scenario ends before the group's own flag: the condition that marks the scenario done
+# G3 ends before its completion flag is set.
 SCENARIO_DONE = {3: lambda s: s.step_done(3, 5)}
-# Groups that end in Aqua Field mid-tutorial: the next group's scenes play on that same arrival, so
-# they do not log out (a player cannot save there either). Every other group ends on the desktop and
-# the next starts from it.
+# The Aqua Field tutorials continue without a desktop save.
 CONTINUES_IN_FIELD = (2, 3)

@@ -3078,19 +3078,19 @@ VOICE_DATA voiceHerubaTbl[] = {
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceSpc18Tbl[] = {
+VOICE_DATA voiceTsukasaTbl[] = {
     { 0x0, 104336 },
     { 0x19800, 104336 },
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceSpc19Tbl[] = {
+VOICE_DATA voiceSubaruTbl[] = {
     { 0x0, 133354 },
     { 0x21000, 79740 },
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceSpc20Tbl[] = {
+VOICE_DATA voiceSoraTbl[] = {
     { 0x0, 82080 },
     { 0x14800, 96444 },
     { 0x0, 0 },
@@ -6174,7 +6174,7 @@ VOICE_DATA voiceHerubaTblE[] = {
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceSpc18TblE[] = {
+VOICE_DATA voiceTsukasaTblE[] = {
     { 0x0, 51838 },
     { 0xD000, 60478 },
     { 0x1C000, 77758 },
@@ -6323,7 +6323,7 @@ VOICE_DATA voiceSpc18TblE[] = {
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceSpc19TblE[] = {
+VOICE_DATA voiceSubaruTblE[] = {
     { 0x0, 89278 },
     { 0x16000, 130978 },
     { 0x36000, 71998 },
@@ -6499,7 +6499,7 @@ VOICE_DATA voiceSpc19TblE[] = {
     { 0x0, 0 },
 };
 
-VOICE_DATA voiceSpc20TblE[] = {
+VOICE_DATA voiceSoraTblE[] = {
     { 0x0, 103678 },
     { 0x19800, 105098 },
     { 0x33800, 68610 },

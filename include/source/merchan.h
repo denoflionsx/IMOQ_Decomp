@@ -7,27 +7,27 @@
 
 class ccMerchan : public ccGimmick {
 public:
-    /* 0x1E0 */ sceVu0FVECTOR defaultDirc;
-    /* 0x1F0 */ int npcID;
-    /* 0x1F4 */ int actNum;
-    /* 0x1F8 */ int actProcess;
-    /* 0x1FC */ int anmOld;
-    /* 0x200 */ signed short bodyHitFlag;
-    /* 0x202 */ signed short bodyHitCnt;
-    /* 0x204 */ const char** anmTbl;
-    /* 0x208 */ float transrate;
+    /* 0x1D0 */ sceVu0FVECTOR defaultDirc;
+    /* 0x1E0 */ int npcID;
+    /* 0x1E4 */ int actNum;
+    /* 0x1E8 */ int actProcess;
+    /* 0x1EC */ int anmOld;
+    /* 0x1F0 */ signed short bodyHitFlag;
+    /* 0x1F2 */ signed short bodyHitCnt;
+    /* 0x1F4 */ const char** anmTbl;
+    /* 0x1F8 */ float transrate;
 
     ccMerchan(ccEntry* ent);
     unsigned char main();
     void breederAct();
     int sysopeAct();
-    int eventAct();
+    int itemAct();
 
     void ChangeAnm(const char* name)
     {
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
-}; /* size 0x210 */
+}; /* size 0x200 */
 static_assert(sizeof(ccMerchan) == 0x200);
 
 extern sceVu0FVECTOR breederCamPos[];

@@ -1,4 +1,4 @@
-// Every game unit is compiled against the precompiled form of this file.
+#include "version.h"
 #include "eetypes.h"
 #include "eeregs.h"
 #include "eestruct.h"

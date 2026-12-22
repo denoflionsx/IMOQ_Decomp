@@ -839,6 +839,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         int i;
         int k;
         int vcnt;
+        int dcnt;
 
         s->vertexNum = mmat->vertexNum;
         s->sc = model->vertexScale / 256.0f;
@@ -886,17 +887,17 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         vd32 = s->data;
         vcnt = s->vertexNum;
         while (vcnt > 0) {
-            k = vcnt > 82 ? 82 : vcnt;
+            dcnt = vcnt > 82 ? 82 : vcnt;
             d32 = vd32 + 8;
-            vd32 += ccMmatPacketSize(k);
-            vcnt -= k;
+            vd32 += ccMmatPacketSize(dcnt);
+            vcnt -= dcnt;
 
             *d32++ = 0x05000000;
             *d32++ = 0x20000000;
             *d32++ = 0x40404040;
-            *d32++ = 0x7800C001 | (k << 16);
+            *d32++ = 0x7800C001 | (dcnt << 16);
 
-            for (i = 0; i < k; i++) {
+            for (i = 0; i < dcnt; i++) {
                 s->vi0[0] = readBuff->ReadS16();
                 s->vi0[1] = readBuff->ReadS16();
                 s->vi0[2] = readBuff->ReadS16();
@@ -933,14 +934,14 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         vd32 = s->data;
         vcnt = s->vertexNum;
         while (vcnt > 0) {
-            k = vcnt > 82 ? 82 : vcnt;
-            d32 = vd32 + 8 + (k * 3 + 4);
+            dcnt = vcnt > 82 ? 82 : vcnt;
+            d32 = vd32 + 8 + (dcnt * 3 + 4);
 
-            vd32 += ccMmatPacketSize(k);
-            vcnt -= k;
+            vd32 += ccMmatPacketSize(dcnt);
+            vcnt -= dcnt;
 
-            *d32++ = 0x6E008002 | (k << 16);
-            for (i = 0; i < k; i++) {
+            *d32++ = 0x6E008002 | (dcnt << 16);
+            for (i = 0; i < dcnt; i++) {
                 *d32++ = readBuff->ReadU32();
             }
         }
@@ -948,18 +949,18 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         vd32 = s->data;
         vcnt = s->vertexNum;
         while (vcnt > 0) {
-            k = vcnt > 82 ? 82 : vcnt;
-            d32 = vd32 + 8 + (k * 3 + 4) + (k + 1);
+            dcnt = vcnt > 82 ? 82 : vcnt;
+            d32 = vd32 + 8 + (dcnt * 3 + 4) + (dcnt + 1);
 
-            vd32 += ccMmatPacketSize(k);
-            vcnt -= k;
+            vd32 += ccMmatPacketSize(dcnt);
+            vcnt -= dcnt;
 
             *d32++ = 0x05000001;
             *d32++ = 0x20000000;
             *d32++ = 0x50505050;
-            *d32++ = 0x7500C003 | (k << 16);
+            *d32++ = 0x7500C003 | (dcnt << 16);
 
-            for (i = 0; i < k; i++) {
+            for (i = 0; i < dcnt; i++) {
                 *d32++ = (readBuff->ReadU32() & 0x0FFF0FFF) * 16;
             }
         }
@@ -968,11 +969,11 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         vd32 = s->data;
         vcnt = s->vertexNum;
         while (vcnt > 0) {
-            k = vcnt > 82 ? 82 : vcnt;
-            d32 = vd32 + 8 + (k * 3 + 4) + (k + 1) + (k + 4);
+            dcnt = vcnt > 82 ? 82 : vcnt;
+            d32 = vd32 + 8 + (dcnt * 3 + 4) + (dcnt + 1) + (dcnt + 4);
 
-            vd32 += ccMmatPacketSize(k);
-            vcnt -= k;
+            vd32 += ccMmatPacketSize(dcnt);
+            vcnt -= dcnt;
 
             *d32++ = 0x11000000;
             *d32++ = 0x14000000 | s->calAdrs;
@@ -2150,8 +2151,8 @@ void ccStream::Decode_Pcm()
     readBuff->ReadStruct(&s, sizeof(s));
     state |= 0x80;
     pcm = ccPcmSound::GetActive();
-    if (pcm && s.setPcm.voice != pcm->voice) {
-        for (int k = 0; k < static_cast<int>(s.setPcm.dataNum * s.setPcm.dataSize); k++) {
+    if (pcm && s.setPcm.readID != pcm->readID) {
+        for (int i = 0; i < static_cast<int>(s.setPcm.dataNum * s.setPcm.dataSize); i++) {
             readBuff->ReadU32();
         }
         return;
@@ -2409,7 +2410,7 @@ void ccStream::DecodeF_Pcm()
 
     pcm = ccPcmSound::GetActive();
 
-    if (pcm && s.fsetPcm.voice != pcm->voice) {
+    if (pcm && s.fsetPcm.readID != pcm->readID) {
         for (i = 0; i < static_cast<int>(s.fsetPcm.dataNum * s.fsetPcm.dataSize); i++) {
             readBuff->ReadU32();
         }

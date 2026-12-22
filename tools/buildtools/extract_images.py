@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract the bootable PS2 main ELF and MWo3 overlay .PRG binaries from the linked super-ELF."""
+"""Split the linked ELF into the boot program and MWo3 overlays."""
 import argparse
 import struct
 import subprocess
@@ -9,72 +9,70 @@ MWO3_MAGIC = 0x336F574D
 EE_RAM_LIMIT = 0x01FFE000  # 32 MB minus top kernel/stack margin used by ccHeap::InitFirst
 PT_LOAD = 1
 SHT_SYMTAB = 2
+SHT_NOBITS = 8
+
+
+def check_elf32(raw: bytes):
+    if len(raw) < 52 or raw[:6] != b'\x7fELF\x01\x01':
+        raise ValueError('expected a 32-bit little-endian ELF')
 
 
 def read_first_load_segment(raw: bytes) -> bytes:
-    """Return the file payload of the first PT_LOAD segment from a 32-bit LE ELF."""
-    if raw[:6] != b'\x7fELF\x01\x01':
-        raise ValueError('expected a 32-bit little-endian ELF')
-    e_phoff, _, _, _, e_phentsize, e_phnum = struct.unpack_from('<IIIHHH', raw, 28)
-    for i in range(e_phnum):
-        p_type, p_offset, _, _, p_filesz = struct.unpack_from('<5I', raw, e_phoff + i * e_phentsize)
-        if p_type == PT_LOAD:
-            return raw[p_offset:p_offset + p_filesz]
+    check_elf32(raw)
+    offset, stride, count = struct.unpack_from('<I10xHH', raw, 28)
+    for index in range(count):
+        kind, start, size = struct.unpack_from('<II8xI', raw, offset + index * stride)
+        if kind == PT_LOAD:
+            if start + size > len(raw):
+                raise ValueError('truncated PT_LOAD segment')
+            return raw[start:start + size]
     raise ValueError('ELF has no PT_LOAD segment')
 
 
 def parse_elf32(raw: bytes):
-    """Parse entry point, named sections, and symbol table from a 32-bit LE ELF."""
-    if raw[:6] != b'\x7fELF\x01\x01':
-        raise ValueError('expected a 32-bit little-endian ELF')
-    e_entry, _, e_shoff, _, _, _, _, e_shentsize, e_shnum, e_shstrndx = struct.unpack_from('<IIIIHHHHHH', raw, 24)
+    check_elf32(raw)
+    entry, offset, stride, count, names = struct.unpack_from('<I4xI10xHHH', raw, 24)
+    headers = [struct.unpack_from('<10I', raw, offset + index * stride) for index in range(count)]
 
-    sh_headers = [
-        struct.unpack_from('<10I', raw, e_shoff + i * e_shentsize)
-        for i in range(e_shnum)
-    ]
-    shstr_off = sh_headers[e_shstrndx][4]
-    shstr_sz = sh_headers[e_shstrndx][5]
-    shstrtab = raw[shstr_off:shstr_off + shstr_sz]
+    def contents(index):
+        header = headers[index]
+        start, size = header[4:6]
+        if header[1] == SHT_NOBITS:
+            return b''
+        if start + size > len(raw):
+            raise ValueError(f'truncated ELF section {index}')
+        return raw[start:start + size]
 
-    def cstr(table: bytes, off: int) -> str:
-        end = table.find(b'\x00', off)
-        return table[off:end if end >= 0 else len(table)].decode('ascii', errors='replace')
+    def cstr(table, offset):
+        end = table.index(b'\0', offset)
+        return table[offset:end].decode('ascii', errors='replace')
 
+    labels = contents(names)
     sections = {}
-    syms = {}
-    for sh_name, sh_type, _, sh_addr, sh_offset, sh_size, sh_link, _, _, sh_entsize in sh_headers:
-        name = cstr(shstrtab, sh_name)
-        sections[name] = {
-            'sh_addr': sh_addr,
-            'sh_offset': sh_offset,
-            'sh_size': sh_size,
-            'data': raw[sh_offset:sh_offset + sh_size] if sh_type != 8 else b'',
-        }
-        if sh_type == SHT_SYMTAB and sh_entsize >= 16:
-            str_off = sh_headers[sh_link][4]
-            str_sz = sh_headers[sh_link][5]
-            strtab = raw[str_off:str_off + str_sz]
-            for off in range(sh_offset, sh_offset + sh_size, sh_entsize):
-                st_name, st_value = struct.unpack_from('<II', raw, off)
-                if st_name:
-                    sym_name = cstr(strtab, st_name)
-                    if sym_name:
-                        syms[sym_name] = st_value
-
-    return e_entry, sections, syms
+    symbols = {}
+    for index, (label, kind, _, address, start, size, link, _, _, step) in enumerate(headers):
+        data = contents(index)
+        sections[cstr(labels, label)] = {'sh_addr': address, 'sh_offset': start, 'sh_size': size, 'data': data}
+        if kind == SHT_SYMTAB and step >= 16:
+            strings = contents(link)
+            for pos in range(0, size, step):
+                name, value = struct.unpack_from('<II', data, pos)
+                if name and (symbol := cstr(strings, name)):
+                    symbols[symbol] = value
+    return entry, sections, symbols
 
 
 def extract_images(full_elf: Path, main_elf: Path, data_dir: Path, objcopy: str, overlays: list[str]):
-    raw = full_elf.read_bytes()
-    e_entry, sections, syms = parse_elf32(raw)
+    e_entry, sections, syms = parse_elf32(full_elf.read_bytes())
 
     data_dir.mkdir(parents=True, exist_ok=True)
     main_sec = sections.get('.main')
     if main_sec is None:
         raise SystemExit(f'{full_elf}: missing .main section')
 
-    end_addr = syms.get('_end', 0)
+    if '_end' not in syms:
+        raise SystemExit(f'{full_elf}: missing symbol _end')
+    end_addr = syms['_end']
     stack_size = syms.get('_stack_size', 0x8000)
     free_heap = EE_RAM_LIMIT - (end_addr + stack_size + 0x2000)
 
@@ -94,15 +92,12 @@ def extract_images(full_elf: Path, main_elf: Path, data_dir: Path, objcopy: str,
         if bss_start is None:
             raise SystemExit(f'{full_elf}: missing symbol _{name}_bss_start')
         file_size = bss_start - sec_addr
-        sec_bytes = sec['data']
-        if file_size > len(sec_bytes):
-            # Pad with zeros if trailing init/data was SHT_NOBITS-adjacent
-            prg_bytes = sec_bytes + b'\x00' * (file_size - len(sec_bytes))
-        else:
-            prg_bytes = sec_bytes[:file_size]
+        data = sec['data']
+        if len(data) < 0x40 or not 0x40 <= file_size <= EE_RAM_LIMIT:
+            raise SystemExit(f'.{name}: invalid overlay size {file_size}')
 
-        magic, ovl_id, addr, sz_text, sz_data, sz_bss, init_start, init_end = struct.unpack_from('<8I', prg_bytes, 0)
-        ovl_name = prg_bytes[0x20:0x40].split(b'\x00', 1)[0].decode('ascii', errors='replace')
+        magic, ovl_id, addr, sz_text, sz_data, sz_bss, init_start, init_end = struct.unpack_from('<8I', data)
+        ovl_name = data[0x20:0x40].split(b'\0', 1)[0].decode('ascii', errors='replace')
         if magic != MWO3_MAGIC:
             raise SystemExit(f'.{name}: bad overlay magic 0x{magic:08X} (expected 0x{MWO3_MAGIC:08X})')
         if addr != sec_addr:
@@ -114,17 +109,16 @@ def extract_images(full_elf: Path, main_elf: Path, data_dir: Path, objcopy: str,
             )
 
         out_path = data_dir / f'{name.upper()}.PRG'
-        out_path.write_bytes(prg_bytes)
+        # Fill any alignment gap before BSS.
+        out_path.write_bytes(data[:file_size].ljust(file_size, b'\0'))
         print(f'  Overlay {out_path.name:11s}: id={ovl_id} addr=0x{addr:08X} '
               f'file=0x{file_size:X} (text=0x{sz_text:X} data=0x{sz_data:X} bss=0x{sz_bss:X}) '
               f'ctors={(init_end - init_start) // 4} ({ovl_name})')
 
-    # Produce the clean single-segment bootable PS2 main ELF (without overlapping overlay or DVP meta sections).
     cmd = [objcopy, '--strip-debug', '--remove-section=.DVP.overlay*']
     for name in overlays:
         cmd.extend(['--remove-section', f'.{name}'])
-    cmd.extend([str(full_elf), str(main_elf)])
-    subprocess.run(cmd, check=True)
+    subprocess.run([*cmd, full_elf, main_elf], check=True)
     print(f'Wrote bootable PS2 ELF: {main_elf} ({main_elf.stat().st_size:,} bytes)')
 
 

@@ -1,9 +1,9 @@
 // Town characters and their entries
 
-ccChar* ccEntryRtownMerchant(ccEntry* entry);
-ccChar* ccEntryRtownPC(ccEntry* entry);
-ccChar* ccEntryDog(ccEntry* entry);
-ccChar* ccEntryChibiGuso(ccEntry* entry);
+ccChar* ccEntryRtownMerchant(ccEntry* ent);
+ccChar* ccEntryRtownPC(ccEntry* ent);
+ccChar* ccEntryDog(ccEntry* ent);
+ccChar* ccEntryChibiGuso(ccEntry* ent);
 
 ccNpcTable npcTbl[184] = {
     { { { "Weapon Shop", "EQUIPSHOP", 256, 0, 0, 0, 0, 180.0f, 100.0f, weaponMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR1.CCS" } } },
@@ -126,8 +126,8 @@ ccNpcTable npcTbl[184] = {
     { { { "Jiro", "EVPC40", 8, 117, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "TEX_cbu2bodyv2", { 10, "CTBU2.CCS" } } },
     { { { "Hanako", "EVPC41", 8, 118, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "TEX_ctu2bodyv1", { 10, "CTTU2.CCS" } } },
     { { { "JJ", "EVPC42", 8, 119, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "TEX_cla1bod1v1", { 10, "CTLA1.CCS" } } },
-    { { { "Sieg", "EVPC43", 8, 120, 0, 0, 0, 180.0f, 45.0f, siegMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CTBUZ.CCS" } } },
-    { { { "Kazu", "EVPC44", 8, 121, 0, 0, 0, 180.0f, 45.0f, kazMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CTWMK.CCS" } } },
+    { { { "Sieg", "EVPC43", 8, 120, 0, 0, 0, 180.0f, 45.0f, pcMsgExt45 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CTBUZ.CCS" } } },
+    { { { "Kazu", "EVPC44", 8, 121, 0, 0, 0, 180.0f, 45.0f, pcMsgExt44 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CTWMK.CCS" } } },
     { { { "Tsukune", "EVPC45", 8, 122, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CTBU4.CCS" } } },
     { { { "Martini", "EVPC46", 8, 123, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "TEX_ch_k1bodyv1", { 10, "CTH_K.CCS" } } },
     { { { "Anchovy", "EVPC47", 8, 124, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "TEX_ctu3bod1v5", { 10, "CTTU3.CCS" } } },
@@ -166,14 +166,14 @@ ccNpcTable npcTbl[184] = {
     { { { "Grunty the Kid 2", "CHIBI4", 16777216, 157, 0, 0, 0, 100.0f, 50.0f, chibiMsgB } }, { 0, ccEntryChibiGuso, 1, 0, 0, 0, 0, "", { 11, "CDOGBODB.CCS" } } },
     { { { "NPC", "NPC", 16, 158, 0, 0, 0, 180.0f, 45.0f, sysopeMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR2.CCS" } } },
     { { { "Tsukasa", "TVPC0", 8, 159, 0, 0, 0, 180.0f, 45.0f, sysopeMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_WM1.CCS" } } },
-    { { { "Mimiru", "TVPC1", 8, 160, 0, 0, 0, 180.0f, 45.0f, mimiruMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_HB1.CCS" } } },
-    { { { "Bear", "TVPC2", 8, 161, 0, 0, 0, 180.0f, 45.0f, bearMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_BU4.CCS" } } },
+    { { { "Mimiru", "TVPC1", 8, 160, 0, 0, 0, 180.0f, 45.0f, pcMsgExt41 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_HB1.CCS" } } },
+    { { { "Bear", "TVPC2", 8, 161, 0, 0, 0, 180.0f, 45.0f, pcMsgExt40 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_BU4.CCS" } } },
     { { { "Subaru", "TVPC3", 8, 162, 0, 0, 0, 180.0f, 45.0f, sysopeMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_HA2.CCS" } } },
-    { { { "Crim", "TVPC4", 8, 163, 0, 0, 0, 180.0f, 45.0f, crimMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_LA1.CCS" } } },
+    { { { "Crim", "TVPC4", 8, 163, 0, 0, 0, 180.0f, 45.0f, pcMsgExt42 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_LA1.CCS" } } },
     { { { "Silver Knight", "TVPC5", 8, 164, 0, 0, 0, 180.0f, 45.0f, sysopeMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_BU2.CCS" } } },
     { { { "BT", "TVPC6", 8, 165, 0, 0, 0, 180.0f, 45.0f, sysopeMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_WM3.CCS" } } },
     { { { "Sora", "TVPC7", 8, 166, 0, 0, 0, 180.0f, 45.0f, sysopeMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_TU3.CCS" } } },
-    { { { "A-20", "TVPC8", 8, 167, 0, 0, 0, 180.0f, 45.0f, a20Msg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_TU2.CCS" } } },
+    { { { "A-20", "TVPC8", 8, 167, 0, 0, 0, 180.0f, 45.0f, pcMsgExt43 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_TU2.CCS" } } },
     { { { "Piros", "EVSPC08", 8, 168, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CHA1BODY.CCS" } } },
     { { { "Natsume", "EVSPC11", 8, 169, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CTU2BODY.CCS" } } },
     { { { "Rachel", "EVSPC12", 8, 170, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CBU5BODY.CCS" } } },
@@ -181,13 +181,13 @@ ccNpcTable npcTbl[184] = {
     { { { "Terajima Ryoko", "EVSPC14", 8, 172, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CHA2BODY.CCS" } } },
     { { { "BlackRose", "EVSPC15", 8, 173, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CHB1BODY.CCS" } } },
     { { { "Helba", "EVSPC17", 8, 174, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CWM2BODY.CCS" } } },
-    { { { "Event NPC", "ITEMCOMPLETE", 268435456, 175, 0, 0, 0, 180.0f, 100.0f, registMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR1.CCS" } } },
-    { { { "Event NPC", "ITEMCOMPLETE", 268435456, 176, 0, 0, 0, 180.0f, 100.0f, registMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR2.CCS" } } },
-    { { { "Event NPC", "ITEMCOMPLETE", 268435456, 177, 0, 0, 0, 180.0f, 100.0f, registMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR3.CCS" } } },
-    { { { "Event NPC", "ITEMCOMPLETE", 268435456, 178, 0, 0, 0, 180.0f, 100.0f, registMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR4.CCS" } } },
-    { { { "Event NPC", "ITEMCOMPLETE", 268435456, 179, 0, 0, 0, 180.0f, 100.0f, registMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR2.CCS" } } },
-    { { { "Mimiru", "SIGNPC1", 8, 180, 0, 0, 0, 180.0f, 45.0f, mimiruMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_HB1.CCS" } } },
-    { { { "Bear", "SIGNPC2", 8, 181, 0, 0, 0, 180.0f, 45.0f, bearMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_BU4.CCS" } } },
-    { { { "Crim", "SIGNPC4", 8, 182, 0, 0, 0, 180.0f, 45.0f, crimMsg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_LA1.CCS" } } },
-    { { { "A-20", "SIGNPC8", 8, 183, 0, 0, 0, 180.0f, 45.0f, a20Msg } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_TU2.CCS" } } },
+    { { { "Event NPC", "ITEMCOMPLETE", 268435456, 175, 0, 0, 0, 180.0f, 100.0f, itemCompleteMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR1.CCS" } } },
+    { { { "Event NPC", "ITEMCOMPLETE", 268435456, 176, 0, 0, 0, 180.0f, 100.0f, itemCompleteMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR2.CCS" } } },
+    { { { "Event NPC", "ITEMCOMPLETE", 268435456, 177, 0, 0, 0, 180.0f, 100.0f, itemCompleteMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR3.CCS" } } },
+    { { { "Event NPC", "ITEMCOMPLETE", 268435456, 178, 0, 0, 0, 180.0f, 100.0f, itemCompleteMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR4.CCS" } } },
+    { { { "Event NPC", "ITEMCOMPLETE", 268435456, 179, 0, 0, 0, 180.0f, 100.0f, itemCompleteMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR2.CCS" } } },
+    { { { "Mimiru", "SIGNPC1", 8, 180, 0, 0, 0, 180.0f, 45.0f, pcMsgExt41 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_HB1.CCS" } } },
+    { { { "Bear", "SIGNPC2", 8, 181, 0, 0, 0, 180.0f, 45.0f, pcMsgExt40 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_BU4.CCS" } } },
+    { { { "Crim", "SIGNPC4", 8, 182, 0, 0, 0, 180.0f, 45.0f, pcMsgExt42 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_LA1.CCS" } } },
+    { { { "A-20", "SIGNPC8", 8, 183, 0, 0, 0, 180.0f, 45.0f, pcMsgExt43 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "CSIG_TU2.CCS" } } },
 };

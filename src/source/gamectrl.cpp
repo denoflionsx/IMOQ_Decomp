@@ -104,7 +104,7 @@ static int ccCheckTargetRange(ccChar* cmnd);
 static int Int2StrFF(char* str, int r, int k);
 
 static void ccSortCmnd(ccChar* cmnd);
-ccChar* ccSelectTarget(int f);
+static ccChar* ccSelectTarget(int f);
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim);
 
 inline void ResetInBattle(ccGame* g)
@@ -222,7 +222,7 @@ void ccThGameCtrl(ccTscb* tsm)
             ccSndGameOver();
             {
                 ccTscb* tscbG;
-                int cnt;
+                int wcnt;
                 int i;
                 ccSpcChar* ch;
                 int df;
@@ -231,9 +231,9 @@ void ccThGameCtrl(ccTscb* tsm)
 
                 SetStatus(6, game);
 
-                cnt = 0;
+                wcnt = 0;
                 while (tscbG->param[0] <= 0) {
-                    if (cnt++ == 20) {
+                    if (wcnt++ == 20) {
                         compulsionGameOver = 2;
                     }
                     for (i = 0; i < 5; i++) {
@@ -611,7 +611,7 @@ void ccThGameCtrl(ccTscb* tsm)
                                 cmndNum = 5;
                             }
                             else if (fn & 0x10000000) {
-                                OpenMenu(ccMenu, kMenuRegistNpc, 1);
+                                OpenMenu(ccMenu, kMenuItemComplete, 1);
                                 pl->pauseSW = 1;
                                 cmndNum = 5;
                             }
@@ -728,7 +728,7 @@ inline ccSpcChar* SpcCharOf(ccChar* c)
 }
 
 // Enemies, objects, then party; f widens the arc; 2 cycles
-ccChar* ccSelectTarget(int f)
+static ccChar* ccSelectTarget(int f)
 {
     ccCondition* con;
     ccChar* ct1[8];
@@ -801,10 +801,10 @@ ccChar* ccSelectTarget(int f)
             }
 
             {
-                int sum = ci1 + ci2;
-                if (f == 2 && sum) {
+                int cn = ci1 + ci2;
+                if (f == 2 && cn) {
                     cmndTargetPriNum++;
-                    if (cmndTargetPriNum >= sum) {
+                    if (cmndTargetPriNum >= cn) {
                         cmndTargetPriNum = 0;
                     }
                 }
@@ -1448,7 +1448,7 @@ int ccCalcTagPos(sceVu0FVECTOR& pos, sceVu0IVECTOR& hv, float* ofs)
     sceVu0RotTransPers(hv, sysLayer.view->world_screen, pos, 0);
 
     if ((unsigned int)hv[2] < 0xFFFFFFF && hv[2] > 0) {
-        hv[0] -= (2048.0f - SCREEN_W / 2.0f) * 16.0f;
+        hv[0] -= (2048.0f - LAYER_W / 2.0f) * 16.0f;
         hv[0] /= 16;
         hv[1] -= 0x8000;
         hv[1] += 0xE00;

@@ -492,7 +492,6 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
 
 void Web_control::SetLength()
 {
-    float h;
     float T;
     float Temp;
     float x;
@@ -501,9 +500,8 @@ void Web_control::SetLength()
     float Len;
     T = static_cast<float>(Numremit << 4) / static_cast<float>(htmlnumber << 4);
 
-    h = scrsize.hi * T;
-    Temp = h;
-    if (h > scrsize.hi) {
+    Temp = scrsize.hi * T;
+    if (Temp > scrsize.hi) {
         Temp = scrsize.hi;
     }
 

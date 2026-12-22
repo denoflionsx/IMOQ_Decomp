@@ -27,15 +27,14 @@ public:
     int ReadSys(int portNum, int slot, void* buf, int size, int vol);
     int CheckPort(int portNum, int slot, bool check_space = true);
 
-    // Files of a save slot: the base save (dhdataNN) and its extension (dhextNN). SlotRead returns
-    // the byte count, kSlotMissing when the file does not exist, or kSlotError; SlotWrite (which
-    // requires the whole buffer to be written) and SlotDelete return 0 on success. `vol` selects a
-    // volume's save directory; only the unified directory has extension files.
+    // Only the unified directory pairs dhdataNN with dhextNN.
     static constexpr int kSlotBase = 0;
     static constexpr int kSlotExt = 1;
     static constexpr int kSlotMissing = -2;
     static constexpr int kSlotError = -1;
+    // Reads return a byte count, kSlotMissing or kSlotError.
     int SlotRead(int portNum, int fileNum, int file, void* buf, int size, int vol = 4);
+    // Writes and deletes return zero on success. Deleting a missing file succeeds.
     int SlotWrite(int portNum, int fileNum, int file, const void* buf, int size);
     int SlotDelete(int portNum, int fileNum, int file);
     void errorCheck(int, int);

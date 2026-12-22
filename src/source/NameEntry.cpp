@@ -14,6 +14,31 @@
 #include <iterator>
 #include "imoq/text.h"
 
+// Action labels follow the handlers in Main.
+enum {
+    ACT_SET_START_INFO_MSG,
+    ACT_PLAY_START_INFO_MSG,
+    ACT_SET_HIRA,
+    ACT_PLAY_HIRA,
+    ACT_SET_KANA,
+    ACT_PLAY_KANA,
+    ACT_SET_EIGO,
+    ACT_PLAY_EIGO,
+    ACT_SET_KIGOU,
+    ACT_PLAY_KIGOU,
+    ACT_SET_KANJI,
+    ACT_PLAY_KANJI,
+    ACT_SET_NAME_ONE,
+    ACT_PLAY_NAME_ONE,
+    ACT_SET_NAME_TWO,
+    ACT_PLAY_NAME_TWO,
+    ACT_SET_NAME_THREE,
+    ACT_PLAY_NAME_THREE,
+    ACT_SET_INFO_MSG,
+    ACT_PLAY_INFO_MSG,
+    ACT_SET_SAVE_DATA,
+};
+
 int NameEntry_Control::Main()
 {
     if (saveData->newGameFlag) {
@@ -23,87 +48,87 @@ int NameEntry_Control::Main()
     ChangeACT();
 
     switch (m_MainAct) {
-    case 0:
+    case ACT_SET_START_INFO_MSG:
         SetStartInfoMsg();
         break;
 
-    case 1:
+    case ACT_PLAY_START_INFO_MSG:
         PlayStartInfoMsg();
         break;
 
-    case 2:
+    case ACT_SET_HIRA:
         SetHira();
         break;
 
-    case 3:
+    case ACT_PLAY_HIRA:
         PlayHira();
         break;
 
-    case 4:
+    case ACT_SET_KANA:
         SetKana();
         break;
 
-    case 5:
+    case ACT_PLAY_KANA:
         PlayKana();
         break;
 
-    case 6:
+    case ACT_SET_EIGO:
         SetEigo();
         break;
 
-    case 7:
+    case ACT_PLAY_EIGO:
         PlayEigo();
         break;
 
-    case 8:
+    case ACT_SET_KIGOU:
         SetKigou();
         break;
 
-    case 9:
+    case ACT_PLAY_KIGOU:
         PlayKigou();
         break;
 
-    case 10:
+    case ACT_SET_KANJI:
         SetKanji();
         break;
 
-    case 11:
+    case ACT_PLAY_KANJI:
         PlayKanji();
         break;
 
-    case 12:
+    case ACT_SET_NAME_ONE:
         SetNameOne();
         break;
 
-    case 13:
+    case ACT_PLAY_NAME_ONE:
         PlayNameOne();
         break;
 
-    case 14:
+    case ACT_SET_NAME_TWO:
         SetNameTwo();
         break;
 
-    case 15:
+    case ACT_PLAY_NAME_TWO:
         PlayNameTwo();
         break;
 
-    case 16:
+    case ACT_SET_NAME_THREE:
         SetNameThree();
         break;
 
-    case 17:
+    case ACT_PLAY_NAME_THREE:
         PlayNameThree();
         break;
 
-    case 18:
+    case ACT_SET_INFO_MSG:
         SetInfoMsg();
         break;
 
-    case 19:
+    case ACT_PLAY_INFO_MSG:
         PlayInfoMsg();
         break;
 
-    case 20:
+    case ACT_SET_SAVE_DATA:
         SetSaveData();
         return 1;
     }
@@ -578,7 +603,7 @@ void NameEntry_Control::SelName()
 
     if (m_SW == 1 && m_CurAct == 0) {
         if (m_NowMode != 4) {
-            if (m_MainAct == 11) {
+            if (m_MainAct == ACT_PLAY_KANJI) {
                 return;
             }
 
@@ -974,15 +999,15 @@ void NameEntry_Control::KanjiDraw()
     AffName = 0;
     DmyMain = m_MainAct;
     switch (m_MainAct) {
-    case 12:
-    case 14:
-    case 16:
+    case ACT_SET_NAME_ONE:
+    case ACT_SET_NAME_TWO:
+    case ACT_SET_NAME_THREE:
         DmyMain = m_TempMainAct;
         break;
     }
 
     switch (DmyMain) {
-    case 3:
+    case ACT_PLAY_HIRA:
         NameFlg = 1;
         EntEndFlg = 1;
         MsgFlg = 1;
@@ -1027,7 +1052,7 @@ void NameEntry_Control::KanjiDraw()
             }
         }
         break;
-    case 5:
+    case ACT_PLAY_KANA:
         NameFlg = 1;
         EntEndFlg = 1;
         MsgFlg = 1;
@@ -1072,7 +1097,7 @@ void NameEntry_Control::KanjiDraw()
             }
         }
         break;
-    case 7:
+    case ACT_PLAY_EIGO:
         NameFlg = 1;
         EntEndFlg = 1;
         MsgFlg = 1;
@@ -1097,7 +1122,7 @@ void NameEntry_Control::KanjiDraw()
             }
         }
         break;
-    case 9:
+    case ACT_PLAY_KIGOU:
         NameFlg = 1;
         EntEndFlg = 1;
         MsgFlg = 1;
@@ -1142,7 +1167,7 @@ void NameEntry_Control::KanjiDraw()
             }
         }
         break;
-    case 11:
+    case ACT_PLAY_KANJI:
         if (m_KanjiFlg == 0) {
             NameFlg = 1;
             EntEndFlg = 1;
@@ -1221,17 +1246,17 @@ void NameEntry_Control::KanjiDraw()
             }
         }
         break;
-    case 13:
+    case ACT_PLAY_NAME_ONE:
         m_Info[0].SetDrawPos(m_InfoPos.X - 35, m_InfoPos.Y + 7);
         m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
         break;
-    case 15:
+    case ACT_PLAY_NAME_TWO:
         m_Info[0].SetDrawPos(m_InfoPos.X - 21, m_InfoPos.Y);
         m_Info[0].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 0));
         m_Info[1].SetDrawPos(m_InfoPos.X - 21, m_InfoPos.Y + 20);
         m_Info[1].Disp(ccKanjiStrSeparate(InfoMsg[m_InfoCount], 1));
         break;
-    case 17:
+    case ACT_PLAY_NAME_THREE:
         AffName = 1;
         m_NameInfo[0].SetDrawPos(m_NameInfoPos.X, m_NameInfoPos.Y);
         m_NameInfo[0].Disp(STR_ENTRY_NAME);
@@ -1246,8 +1271,8 @@ void NameEntry_Control::KanjiDraw()
         m_Info[3].SetDrawPos(m_F_AffPos.X + 80, m_F_AffPos.Y + 90);
         m_Info[3].Disp(STR_NO_J);
         break;
-    case 1:
-    case 19:
+    case ACT_PLAY_START_INFO_MSG:
+    case ACT_PLAY_INFO_MSG:
         switch (m_InfoCount) {
         case 0:
             m_Info[0].SetDrawPos(m_InfoPos.X + 18, m_InfoPos.Y);
@@ -1503,13 +1528,13 @@ void NameEntry_Control::JudgmentProcess()
 
     if (m_Play_Lock == 1 && m_Tlans_Act == 3) {
         if (m_Q_Act == 0) {
-            m_MainAct = 12;
+            m_MainAct = ACT_SET_NAME_ONE;
         }
         if (m_Q_Act == 1) {
-            m_MainAct = 14;
+            m_MainAct = ACT_SET_NAME_TWO;
         }
         if (m_Q_Act == 2) {
-            m_MainAct = 16;
+            m_MainAct = ACT_SET_NAME_THREE;
         }
         m_Play_Lock = 0;
     }
@@ -1597,7 +1622,7 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
 void NameEntry_Control::SetBufBlock()
 {
     switch (m_MainAct) {
-    case 3:
+    case ACT_PLAY_HIRA:
         m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5 + (m_CurPos.X / 5);
         ARRAY_ASSIGN(m_Blockbuf[0], HiraBlock[m_NO]);
 
@@ -1606,7 +1631,7 @@ void NameEntry_Control::SetBufBlock()
         }
         break;
 
-    case 5:
+    case ACT_PLAY_KANA:
         m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5 + (m_CurPos.X / 5);
         ARRAY_ASSIGN(m_Blockbuf[0], KanaBlock[m_NO]);
         if (m_CurAct == 0) {
@@ -1614,7 +1639,7 @@ void NameEntry_Control::SetBufBlock()
         }
         break;
 
-    case 7:
+    case ACT_PLAY_EIGO:
         m_NO = m_CurPos.X / 5 + m_CurPos.Y * 3;
         ARRAY_ASSIGN(m_Blockbuf[0], EigoBlock[m_NO]);
         if (m_CurAct == 0) {
@@ -1622,7 +1647,7 @@ void NameEntry_Control::SetBufBlock()
         }
         break;
 
-    case 9:
+    case ACT_PLAY_KIGOU:
         m_NO = m_CurPos.X / 5 + m_CurPos.Y * 3;
         ARRAY_ASSIGN(m_Blockbuf[0], KigouBlock[m_NO]);
         if (m_CurAct == 0) {
@@ -1630,7 +1655,7 @@ void NameEntry_Control::SetBufBlock()
         }
         break;
 
-    case 11:
+    case ACT_PLAY_KANJI:
         if (m_KanjiFlg == 0) {
             m_NO = m_CurPos.Y + (m_CurPos.X / 5) * 5;
             ARRAY_ASSIGN(m_Blockbuf[0], KanjiBlock[m_NO]);
@@ -1748,7 +1773,7 @@ void NameEntry_Control::Init()
     m_NameNum = NameCount(this, m_SurName);
 
     m_KanjiLayer = new ccLayer(131, 0);
-    m_MainAct = 0;
+    m_MainAct = ACT_SET_START_INFO_MSG;
     ReserveACT = -1;
 
     m_menu = new ccKanji;
@@ -2156,7 +2181,7 @@ void NameEntry_Control::PlayNameTwo()
 void NameEntry_Control::SetNameThree()
 {
     m_TmpWinAct = m_WinAct;
-    m_MainAct = 0x11;
+    m_MainAct = ACT_PLAY_NAME_THREE;
     m_WinAct = 3;
     m_CurAct = 4;
     m_dialog = 0;
@@ -2206,7 +2231,7 @@ void NameEntry_Control::PlayNameThree()
         switch (m_NameFlg) {
         case 1:
             m_NameNum = 0;
-            m_MainAct = 0x12;
+            m_MainAct = ACT_SET_INFO_MSG;
 
             imoq::AppendText(m_TrueGameName, m_TempName);
             return;
@@ -2222,7 +2247,7 @@ void NameEntry_Control::PlayNameThree()
 
 void NameEntry_Control::SetStartInfoMsg()
 {
-    m_MainAct = 1;
+    m_MainAct = ACT_PLAY_START_INFO_MSG;
 }
 
 void NameEntry_Control::PlayStartInfoMsg()
@@ -2243,7 +2268,7 @@ void NameEntry_Control::PlayStartInfoMsg()
 
     if (1 < m_InfoCount) {
         m_Tlans_Act = 2;
-        m_MainAct = 6;
+        m_MainAct = ACT_SET_EIGO;
         m_WinAct = 1;
         m_CurAct = 0;
         m_Max.X = 0xE;
@@ -2256,7 +2281,7 @@ void NameEntry_Control::PlayStartInfoMsg()
 void NameEntry_Control::SetInfoMsg()
 {
     m_CurAct = 5;
-    m_MainAct = 0x13;
+    m_MainAct = ACT_PLAY_INFO_MSG;
     m_WinAct = 0;
 }
 
@@ -2277,7 +2302,7 @@ void NameEntry_Control::PlayInfoMsg()
     }
 
     if (4 < m_InfoCount) {
-        m_MainAct = 0x14;
+        m_MainAct = ACT_SET_SAVE_DATA;
     }
 }
 
@@ -2285,19 +2310,19 @@ inline void NameEntry_Control::SetReserveACT()
 {
     switch (m_NowMode) {
     case 0:
-        ReserveACT = 2;
+        ReserveACT = ACT_SET_HIRA;
         break;
     case 1:
-        ReserveACT = 4;
+        ReserveACT = ACT_SET_KANA;
         break;
     case 2:
-        ReserveACT = 6;
+        ReserveACT = ACT_SET_EIGO;
         break;
     case 3:
-        ReserveACT = 8;
+        ReserveACT = ACT_SET_KIGOU;
         break;
     case 4:
-        ReserveACT = 0xA;
+        ReserveACT = ACT_SET_KANJI;
         break;
     case 5:
         break;
@@ -2312,7 +2337,7 @@ void NameEntry_Control::SetKana()
         m_ALL_Lock = 0;
     }
 
-    m_MainAct = 5;
+    m_MainAct = ACT_PLAY_KANA;
 
     m_Max.X = 0xE;
     m_Max.Y = 5;
@@ -2329,7 +2354,7 @@ void NameEntry_Control::PlayKana()
 
 void NameEntry_Control::SetHira()
 {
-    m_MainAct = 3;
+    m_MainAct = ACT_PLAY_HIRA;
 
     if (m_ALL_Lock != 0) {
         m_ALL_Lock = 0;
@@ -2354,7 +2379,7 @@ void NameEntry_Control::SetEigo()
         m_ALL_Lock = 0;
     }
 
-    m_MainAct = 7;
+    m_MainAct = ACT_PLAY_EIGO;
 
     m_Max.X = 0xE;
     m_Max.Y = 5;
@@ -2375,7 +2400,7 @@ void NameEntry_Control::SetKanji()
         m_ALL_Lock = 0;
     }
 
-    m_MainAct = 0xB;
+    m_MainAct = ACT_PLAY_KANJI;
 
     m_Max.X = 9;
     m_Max.Y = 4;
@@ -2478,7 +2503,7 @@ void NameEntry_Control::SetKigou()
         m_ALL_Lock = 0;
     }
 
-    m_MainAct = 9;
+    m_MainAct = ACT_PLAY_KIGOU;
 
     m_Max.X = 0xC;
     m_Max.Y = 4;

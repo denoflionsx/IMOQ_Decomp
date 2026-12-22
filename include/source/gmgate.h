@@ -7,18 +7,18 @@ class ccEntry;
 
 class ccChgate : public ccGimmick {
 public:
-    /* 0x1E0 */ ccClump* clump1;
-    /* 0x1E4 */ ccAnm* anm1;
-    /* 0x1E8 */ unsigned char anm1end;
-    /* 0x1EC */ int gateSw;
-    /* 0x1F0 */ int seCnt;
-    /* 0x200 */ sceVu0FVECTOR gatePos;
-    /* 0x210 */ sceVu0FVECTOR gateDirc;
+    /* 0x1CC */ ccClump* clump1;
+    /* 0x1D0 */ ccAnm* anm1;
+    /* 0x1D4 */ unsigned char anm1end;
+    /* 0x1D8 */ int gateSw;
+    /* 0x1DC */ int seCnt;
+    /* 0x1E0 */ sceVu0FVECTOR gatePos;
+    /* 0x1F0 */ sceVu0FVECTOR gateDirc;
 
     ccChgate(ccEntry* ent);
     unsigned char main();
     void gateAnm();
-}; /* size 0x220 */
+}; /* size 0x200 */
 
 void ccSetChaosGate();
 ccChar* ccEntryGimGate(ccEntry* ent);

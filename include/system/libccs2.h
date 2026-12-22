@@ -75,21 +75,21 @@ public:
     ccAnm();
     ~ccAnm();
     void DeleteAnmIndex();
-    void ResetAnmCtrlWork(ccAnmCtrlWork*);
-    void InitAnmCtrlWork(class ccAnmCtrl*, ccAnmIndex*);
-    void SetAnmCtrlWork(ccAnmCtrlWork*, int);
-    void HitEnable(int);
+    void ResetAnmCtrlWork(ccAnmCtrlWork* wp);
+    void InitAnmCtrlWork(class ccAnmCtrl* c, ccAnmIndex* anmIndex);
+    void SetAnmCtrlWork(ccAnmCtrlWork* wp, int time);
+    void HitEnable(int type);
     void HitDisable();
-    void ChangeClut(class ccClutChunk*, class ccClutChunk*);
-    void SetUV(int, int, class ccMaterialChunk*, int);
+    void ChangeClut(class ccClutChunk* clut1, class ccClutChunk* clut2);
+    void SetUV(int u, int v, class ccMaterialChunk* check, int mask);
     void SetLightEnv(ccAnmOption opt);
     void* GetSubstAdrsF(const char* name, bool f);
     void GetSubstAdrs(const char* name, ccSubstSearchResult* result);
     void GetAmbient(float* amb);
     void ApplyClump(ccClump* clump, ccStream* ccsc);
     void SetBlendType(unsigned char type);
-    void SetAnm(ccAnmChunk* chunk, unsigned int f);
-    void SetAnm(ccStream* ccs, const char* name, unsigned int f);
+    void SetAnm(ccAnmChunk* l_anmChunk, unsigned int f);
+    void SetAnm(ccStream* ccsc, const char* name, unsigned int chgframe);
     void SetHitMatrix();
     void HitEnable();
     void SetFogSw(int sw);
@@ -98,7 +98,7 @@ public:
     int _AnimateFrame(unsigned int frame);
     void NoteProcess();
     void Draw();
-    void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
+    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
 
     int AnimateForward()
     {
@@ -172,7 +172,7 @@ public:
     unsigned char type;
     unsigned char bitNum;
     unsigned char trackType;
-    unsigned char voice;
+    unsigned char readID;
     unsigned int dataNum;
     unsigned int dataSize;
 }; /* size 0x10 */
@@ -180,7 +180,7 @@ public:
 class CCSTRM_FSET_PCM {
 public:
     unsigned int myID;
-    unsigned char voice;
+    unsigned char readID;
     unsigned int dataNum;
     unsigned int dataSize;
 }; /* size 0x10 */

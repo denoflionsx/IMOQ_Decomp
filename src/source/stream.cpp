@@ -49,15 +49,15 @@ static signed short ccCheckReadBlock()
     return 0;
 }
 
-void ccStreamLoadPlay::AddStream(STREAMDATA* d)
+void ccStreamLoadPlay::AddCCS(STREAMDATA* data)
 {
     ccStreamLoadTbl entry {};
-    entry.name = d->name;
-    entry.type = d->type;
-    entry.flag = d->flag;
-    entry.gzip = d->gzip;
-    entry.ofs = d->ofs;
-    entry.size = d->size;
+    entry.name = data->name;
+    entry.type = data->type;
+    entry.flag = data->flag;
+    entry.gzip = data->gzip;
+    entry.ofs = data->ofs;
+    entry.size = data->size;
     ccsTbl.push_back(entry);
 }
 
@@ -482,14 +482,14 @@ void ccStreamLoadPlay::RequestStrPlay(int param)
     while (strtbl->name) {
         if (strtbl->flag == 2) {
             strtbl += param;
-            AddStream(strtbl);
+            AddCCS(strtbl);
             strtbl++;
             while (strtbl->flag == 4) {
                 strtbl++;
             }
         }
         else if (strtbl->flag != 0x10) {
-            AddStream(strtbl);
+            AddCCS(strtbl);
             strtbl++;
         }
         else {
@@ -738,12 +738,12 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
 
     STREAMDATA* nowtown = ccGetGateHackTown(nowArea, saveData->crisis);
     STREAMDATA* afterEventArea = ccGetGateHackDestination(afterArea);
-    AddStream(nowtown + 1);
+    AddCCS(nowtown + 1);
 
     tsm01 = ccCheckThreadMoving(GetThreadId());
     tsm01->mask |= 0x10;
     binOfs = sd->ofs;
-    ccLoadStreamOnMem(str7000TblPre);
+    ccLoadStreamOnMem(str7000TblPreE);
     gateHackTown = onmTbl.size();
     ccLoadStreamOnMem(nowtown);
     ccLoadStreamOnMem(afterEventArea);
@@ -753,11 +753,11 @@ void ccStreamLoadPlay::RequestStrPlayGH(int nowArea, int afterArea)
     strtbl = sd;
     strtbl++;
     for (; strtbl->name; strtbl++) {
-        AddStream(strtbl);
+        AddCCS(strtbl);
     }
 
     afterEventArea++;
-    AddStream(afterEventArea);
+    AddCCS(afterEventArea);
     saveLayer = ccLayer::active;
     saveDrawEnv = ccDrawEnv::active;
     StartThreads();

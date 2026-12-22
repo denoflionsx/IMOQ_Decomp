@@ -974,7 +974,7 @@ void ccEnemy::dispEnemy()
 
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(-0x4000));
-    ClearVector(lofs);
+    sceVu0UnitVector(lofs);
     lofs[0] = yoffs;
     sceVu0ApplyMatrix(lofs, lmat, lofs);
 
@@ -1396,7 +1396,6 @@ void ccEnemy::entryDrainEnemy()
     short dc;
     lid = ccGetDrainId(eneId);
 
-    // Unused
     ccEntryParamCopy(&ep, &entParam);
 
     sceVu0CopyVector(ep.pos, pos);
@@ -2252,8 +2251,8 @@ void ccEnemy::actEscape(int escType, float escReduce)
 {
     float crisisDirc;
     float crisisSpeed;
-    float crisisRaise;
     float escapeParam;
+    float crisisRaise;
     float lp;
 
     if (tParam->atkRangeA < 100.0f) {
@@ -2269,11 +2268,11 @@ void ccEnemy::actEscape(int escType, float escReduce)
         escReduce /= 1.5f;
     }
 
-    crisisRaise = 1.0f;
+    escapeParam = 1.0f;
 
-    escapeParam = 10.0f * crisisRate;
-    escapeParam = crisisRaise * (escapeParam * escapeParam) / 100.0f;
-    crisisSpeed = maxSpd + maxSpd * escapeParam;
+    crisisRaise = 10.0f * crisisRate;
+    crisisRaise = escapeParam * (crisisRaise * crisisRaise) / 100.0f;
+    crisisSpeed = maxSpd + maxSpd * crisisRaise;
 
     crisisDirc = ccPiLimit(3.1415927f + targetDirc);
 
@@ -2320,8 +2319,8 @@ void ccEnemy::actEscapeX()
 {
     float crisisDirc;
     float crisisSpeed;
-    float crisisParam;
     float crisisRaise;
+    float crisisParam;
     float escapeParam;
     float lp;
 
@@ -2340,9 +2339,9 @@ void ccEnemy::actEscapeX()
 
     escapeParam = 1.1f + ccRandF(0.2f);
 
-    crisisParam = 10.0f * crisisRate;
-    crisisParam = escapeParam * (crisisParam * crisisParam) / 100.0f;
-    crisisSpeed = maxSpd + maxSpd * crisisParam;
+    crisisRaise = 10.0f * crisisRate;
+    crisisRaise = escapeParam * (crisisRaise * crisisRaise) / 100.0f;
+    crisisSpeed = maxSpd + maxSpd * crisisRaise;
 
     crisisDirc = ccPiLimit(3.1415927f + targetDirc);
 
@@ -2366,7 +2365,7 @@ void ccEnemy::actEscapeX()
 
     crisisDirc = ccPiLimit(crisisDirc + lp);
 
-    crisisRaise = 0.2f;
+    crisisParam = 0.2f;
 
-    actMove(crisisDirc, crisisRaise, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
+    actMove(crisisDirc, crisisParam, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
 }

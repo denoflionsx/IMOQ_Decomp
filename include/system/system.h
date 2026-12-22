@@ -15,19 +15,18 @@ class ccFBSwapTbl;
 
 class ccSysMenuItem {
 public:
-    /* 0x00 */ ccSysMenuItem* next;
-    /* 0x04 */ const char* name;
-    /* 0x08 */ signed short x;
-    /* 0x0A */ signed short y;
-    /* 0x0C */ unsigned int event;
-    /* 0x10 */ signed short status;
+    /* 0x04 */ ccSysMenuItem* next;
+    /* 0x08 */ const char* name;
+    /* 0x0C */ signed short x;
+    /* 0x0E */ signed short y;
+    /* 0x10 */ unsigned int event;
+    /* 0x14 */ signed short status;
 
     ccSysMenuItem();
     static unsigned int activeCol;
     static unsigned int normalCol;
     static unsigned int resetEvent;
     virtual int MenuFunc();
-    /* 0x14: vtable pointer */
 }; /* size 0x18 */
 static_assert(sizeof(ccSysMenuItem) == 0x18);
 
@@ -63,11 +62,11 @@ static_assert(sizeof(ccSysMenuItemPush) == 0x1c);
 
 class ccSysMenuItemOnOff : public ccSysMenuItem {
 public:
-    /* 0x18 */ unsigned char sw;
+    /* 0x16 */ unsigned char sw;
 
     ccSysMenuItemOnOff();
     int MenuFunc();
-}; /* size 0x1c */
+}; /* size 0x18 */
 
 class ccSysMenuItemSel : public ccSysMenuItem {
 public:
@@ -125,6 +124,11 @@ public:
     void Read();
 }; /* size 0x74 */
 static_assert(sizeof(ccPad) == 0x74);
+
+static inline int PadConnected(ccPad* pad)
+{
+    return pad->status != 0;
+}
 
 class ccFBTex {
 public:
@@ -206,53 +210,53 @@ public:
     /* 0x50 */ ccSysSubMenu systemMenu;
     /* 0x78 */ ccSysMenuItemPush memmapMenuItem;
     /* 0x94 */ ccSysMenuItemOnOff loadMenuItem;
-    /* 0xB0 */ ccSysMenuItemOnOff stillMenuItem;
-    /* 0xCC */ ccSysMenuItemSel memMenuItem;
-    /* 0xF0 */ ccSysSubMenu modelMenu;
-    /* 0x118 */ ccSysMenuItemOnOff bboxMenuItem;
-    /* 0x134 */ ccDrawPacket* sysPacket;
-    /* 0x140 */ ccLayer debugLayer;
-    /* 0x180 */ ccLayer stillLayer;
-    /* 0x1C0 */ _sceDmaTag* sendTagDMAOld;
-    /* 0x1C4 */ _sceDmaTag* sendTagDMA1;
-    /* 0x1C8 */ _sceDmaTag* rootTagDMA1;
-    /* 0x1D0 */ sceDmaTag rootTagBuff[2][4];
-    /* 0x250 */ unsigned char stillFlag;
-    /* 0x251 */ unsigned char pMeterSW;
-    /* 0x252 */ unsigned char memStatusSW;
-    /* 0x253 */ unsigned char pad0[2];
-    /* 0x258 */ unsigned int spadCallAdrs;
-    /* 0x25C */ upointer spadAdrs;
-    /* 0x260 */ upointer spadWork;
-    /* 0x264 */ unsigned char spadSw;
-    /* 0x268 */ ccPad pad[2];
-    /* 0x350 */ int padfd;
-    /* 0x354 */ unsigned int tick;
-    /* 0x358 */ unsigned int count;
-    /* 0x35C */ ccFrameBuffer frameBuffer;
-    /* 0xBA8 */ unsigned int texBase;
-    /* 0xBAC */ unsigned int fbuffAdrs[2];
-    /* 0xBB4 */ unsigned int zbuffAdrs;
-    /* 0xBB8 */ unsigned int sbuffAdrs;
-    /* 0xBBC */ unsigned int buffEndAdrs;
-    /* 0xBC0 */ unsigned char fbuffType;
-    /* 0xBC1 */ unsigned char zbuffType;
-    /* 0xBC2 */ unsigned char sbuffType;
-    /* 0xBC3 */ unsigned char zbuffSw;
-    /* 0xBC4 */ unsigned char sbuffSw;
-    /* 0xBC5 */ unsigned char field;
-    /* 0xBC6 */ char pad1[2];
-    /* 0xBC8 */ ulong zbuf_1;
-    /* 0xBD0 */ unsigned short changeScreen_w;
-    /* 0xBD2 */ unsigned short changeScreen_h;
-    /* 0xBD4 */ signed char changeScreen_hf;
-    /* 0xBD5 */ unsigned char vblankMode;
-    /* 0xBD6 */ unsigned char harfMode;
-    /* 0xBD7 */ unsigned char noendThreadCnt;
-    /* 0xBD8 */ unsigned char page;
-    /* 0xBE0 */ sceGsDBuff db;
-    /* 0xE10 */ ccFSAAInfo fsaaInfo[2];
-    /* 0xE30 */ ccDrawPacket stillDL;
+    /* 0xAC */ ccSysMenuItemOnOff stillMenuItem;
+    /* 0xC4 */ ccSysMenuItemSel memMenuItem;
+    /* 0xE8 */ ccSysSubMenu modelMenu;
+    /* 0x110 */ ccSysMenuItemOnOff bboxMenuItem;
+    /* 0x128 */ ccDrawPacket* sysPacket;
+    /* 0x130 */ ccLayer debugLayer;
+    /* 0x170 */ ccLayer stillLayer;
+    /* 0x1B0 */ _sceDmaTag* sendTagDMAOld;
+    /* 0x1B4 */ _sceDmaTag* sendTagDMA1;
+    /* 0x1B8 */ _sceDmaTag* rootTagDMA1;
+    /* 0x1C0 */ sceDmaTag rootTagBuff[2][4];
+    /* 0x240 */ unsigned char stillFlag;
+    /* 0x241 */ unsigned char pMeterSW;
+    /* 0x242 */ unsigned char memStatusSW;
+    /* 0x243 */ unsigned char pad0[2];
+    /* 0x248 */ unsigned int spadCallAdrs;
+    /* 0x24C */ upointer spadAdrs;
+    /* 0x250 */ upointer spadWork;
+    /* 0x254 */ unsigned char spadSw;
+    /* 0x258 */ ccPad pad[2];
+    /* 0x340 */ int padfd;
+    /* 0x344 */ unsigned int tick;
+    /* 0x348 */ unsigned int count;
+    /* 0x34C */ ccFrameBuffer frameBuffer;
+    /* 0xB98 */ unsigned int texBase;
+    /* 0xB9C */ unsigned int fbuffAdrs[2];
+    /* 0xBA4 */ unsigned int zbuffAdrs;
+    /* 0xBA8 */ unsigned int sbuffAdrs;
+    /* 0xBAC */ unsigned int buffEndAdrs;
+    /* 0xBB0 */ unsigned char fbuffType;
+    /* 0xBB1 */ unsigned char zbuffType;
+    /* 0xBB2 */ unsigned char sbuffType;
+    /* 0xBB3 */ unsigned char zbuffSw;
+    /* 0xBB4 */ unsigned char sbuffSw;
+    /* 0xBB5 */ unsigned char field;
+    /* 0xBB6 */ char pad1[2];
+    /* 0xBB8 */ ulong zbuf_1;
+    /* 0xBC0 */ unsigned short changeScreen_w;
+    /* 0xBC2 */ unsigned short changeScreen_h;
+    /* 0xBC4 */ signed char changeScreen_hf;
+    /* 0xBC5 */ unsigned char vblankMode;
+    /* 0xBC6 */ unsigned char harfMode;
+    /* 0xBC7 */ unsigned char noendThreadCnt;
+    /* 0xBC8 */ unsigned char page;
+    /* 0xBD0 */ sceGsDBuff db;
+    /* 0xE00 */ ccFSAAInfo fsaaInfo[2];
+    /* 0xE20 */ ccDrawPacket stillDL;
 
     void Ctrl();
     void Init();
@@ -270,7 +274,7 @@ public:
         bgColor = c;
         *(ulong*)&db.clear0.rgbaq = *(ulong*)&db.clear1.rgbaq = (ulong)(bgColor | 0x80000000) | ((ulong)0x3F800000 << 32);
     }
-}; /* size 0xe40 */
+}; /* size 0xe30 */
 
 extern ccSystem* ccSys;
 extern sceVu0FVECTOR ccDefAmbientColor;

@@ -17,21 +17,21 @@
 
 class ccEnemyG : public ccEnemy {
 public:
-    /* 0x340 bit 0 */ unsigned short goldFlag : 1;
-    /* 0x340 bit 1 */ unsigned short goldPreHold : 1;
-    /* 0x340 bit 2 */ unsigned short goldDisHold : 2;
-    /* 0x342 */ short goldVolume;
-    /* 0x344 */ short goldType;
-    /* 0x346 */ short goldCnt;
-    /* 0x348 */ short goldParam[4];
-    /* 0x350 */ float goldDirc;
-    /* 0x354 */ float goldRotate;
-    /* 0x358 */ float goldSpeed;
-    /* 0x35C */ float goldAccel;
-    /* 0x360 */ sceVu0FVECTOR goldEscPos;
-    /* 0x370 */ int goldEscCnt;
-    /* 0x374 */ ccEnemyWeaponCtrl* wc;
-    /* 0x378 */ ccEnemyDustCtrl* dc;
+    /* 0x328 bit 0 */ unsigned short goldFlag : 1;
+    /* 0x328 bit 1 */ unsigned short goldPreHold : 1;
+    /* 0x328 bit 2 */ unsigned short goldDisHold : 2;
+    /* 0x32A */ short goldVolume;
+    /* 0x32C */ short goldType;
+    /* 0x32E */ short goldCnt;
+    /* 0x330 */ short goldParam[4];
+    /* 0x338 */ float goldDirc;
+    /* 0x33C */ float goldRotate;
+    /* 0x340 */ float goldSpeed;
+    /* 0x344 */ float goldAccel;
+    /* 0x350 */ sceVu0FVECTOR goldEscPos;
+    /* 0x360 */ int goldEscCnt;
+    /* 0x364 */ ccEnemyWeaponCtrl* wc;
+    /* 0x368 */ ccEnemyDustCtrl* dc;
 
     ccEnemyG(ccEntry* ent);
     unsigned char freeze();
@@ -43,10 +43,10 @@ public:
     void setActGold(int act);
     void thinkGold();
     void moveGold();
-    void actEscapeGold(float spd);
+    void actEscapeGold(float zoom);
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x380 */
+}; /* size 0x370 */
 static_assert(sizeof(ccEnemyG) == 0x370);
 
 static const float sPi = 3.1415927f;

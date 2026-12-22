@@ -30,7 +30,7 @@ public:
     /* 0x0D4 */ int HiRange;
     /* 0x0D8 */ float MaxRenge;
     // CamMain raises CamPos by this height, scaled by 1 - Renp.
-    /* 0x0DC */ float ZOffset;
+    /* 0x0DC */ float MaxZRenge;
     /* 0x0E0 */ float Xrot;
     /* 0x0E4 */ signed short deg;
     /* 0x0E6 */ signed short memDircZ;

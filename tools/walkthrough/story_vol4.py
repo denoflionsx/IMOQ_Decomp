@@ -7,15 +7,12 @@ LIA_FAIL = 4  # the Ω server's town
 
 
 def g300(s):
-    """Vol. 3's clear-data prompt: on to Vol. 4. G301's first step (cutscenes 77/78, mails
-    74/75/372) runs at once."""
+    """Enter Quarantine. G301 starts with cutscenes 77 and 78 and mail 74, 75 and 372."""
     answer_clear_prompt(s, 4)
 
 
 def g301(s):
-    """Desktop: only the mailer works until mails 74 and 75 are read; they open Lia Fail. Fort
-    Ouph: Elk asks about Mia. Lia Fail is overrun (Helba, BlackRose, Balmung) until Helba warps
-    everyone to the real Lia Fail, where Wiseman joins them; the group completes at once."""
+    """Mail 74 and 75 unlock Lia Fail. Helba transfers the party to the real town."""
     s.to_desktop()
     s.read_mail(74, 75)
     s.until('mails 74 and 75 read', lambda: s.step_done(301, 4))
@@ -27,8 +24,7 @@ def g301(s):
 
 
 def g302(s):
-    """Lia Fail: Bigoted Snowflake's Capsule (protected). Dungeon point 1: a scene enemy; once it
-    is beaten, back to Lia Fail, mail 82."""
+    """Defeat the enemy at Bigoted Snowflake's Capsule to trigger mail 82."""
     s.to_desktop()
     s.log_in()
     to_town(s, LIA_FAIL)
@@ -41,8 +37,7 @@ def g302(s):
 
 
 def g303(s):
-    """Desktop: The World stays locked until news 28 is read. Lia Fail: BlackRose and an NPC;
-    talking to the NPC opens Screaming Wind Sand's Fate Castle."""
+    """News 28 unlocks The World. The Lia Fail NPC opens Screaming Wind Sand's Fate Castle."""
     s.to_desktop()
     s.read_news(28)
     s.until('news 28 read', lambda: s.step_done(303, 3))
@@ -54,8 +49,7 @@ def g303(s):
 
 
 def g304(s):
-    """Fort Ouph. With BlackRose, Screaming Wind Sand's Fate Castle (protected). Dungeon points 1-6;
-    point 6: key item 46, back to Fort Ouph, where Elk sends mail 249."""
+    """Visit Screaming Wind Sand's Fate Castle with BlackRose for key item 46 and Elk's mail 249."""
     s.to_desktop()
     s.log_in()
     to_town(s, FORT_OUPH)
@@ -66,8 +60,7 @@ def g304(s):
 
 
 def g305(s):
-    """Desktop: mail 249 opens Unmatched Worst Abyss. Fort Ouph, with Piros: dungeon point 1, an
-    NPC; item (10, 20), mail 76, back to Fort Ouph."""
+    """Meet the NPC at Unmatched Worst Abyss with Piros for item (10, 20) and mail 76."""
     s.to_desktop()
     s.read_mail(249)
     s.until('mail 249 read', lambda: s.step_done(305, 0))
@@ -80,9 +73,7 @@ def g305(s):
 
 
 def g306(s):
-    """Desktop: mail 76. Lia Fail: Helba gives key item 12 and opens Cruel Vindictive Scars; the
-    scene reloads the town. Cruel Vindictive Scars (protected): dungeon point 3 opens Graceful
-    Tempting Fallen Angel and sends Kite back to Lia Fail."""
+    """Helba gives key item 12. Point 3 in Cruel Vindictive Scars opens Graceful Tempting Fallen Angel."""
     s.to_desktop()
     s.read_mail(76)
     s.until('mail 76 read', lambda: s.step_done(306, 1))
@@ -94,8 +85,7 @@ def g306(s):
 
 
 def g307(s):
-    """Fort Ouph: Graceful Tempting Fallen Angel (protected). Dungeon point 1 leads to field 6: a
-    boss, cutscenes 79/80/95; once it is gone, back to Fort Ouph, cutscenes 97/81."""
+    """Point 1 at Graceful Tempting Fallen Angel leads to the boss in field 6."""
     s.to_desktop()
     s.log_in()
     to_town(s, FORT_OUPH)
@@ -108,8 +98,7 @@ def g307(s):
 
 
 def g308(s):
-    """Lia Fail: Cruel Vindictive Scars again. Dungeon points 2, then 3, which leads to field 11: a
-    boss, cutscene 82; once it is gone, cutscene 109 and back to Lia Fail."""
+    """Revisit Cruel Vindictive Scars. Point 3 now leads to the boss in field 11."""
     s.to_desktop()
     s.log_in()
     to_town(s, LIA_FAIL)
@@ -125,8 +114,7 @@ def g308(s):
 
 
 def g309(s):
-    """Lia Fail: Helba and the others; the arrival scene runs on, reloads the town and completes
-    the group."""
+    """Returning to Lia Fail after G308 triggers Helba's scene and reloads the town."""
     s.to_desktop()
     s.log_in()
     to_town(s, LIA_FAIL)
@@ -134,9 +122,7 @@ def g309(s):
 
 
 def g310(s):
-    """Lia Fail. With BlackRose, Cruel Vindictive Scars a third time. Dungeon point 4 leads to
-    field 7: a boss, cutscene 99; once it is gone, cutscene 101 and back to Lia Fail, mails
-    77/78/79."""
+    """Bring BlackRose to Cruel Vindictive Scars. Point 4 leads to the boss in field 7."""
     s.to_desktop()
     s.log_in()
     to_town(s, LIA_FAIL)
@@ -150,8 +136,7 @@ def g310(s):
     s.play_scene(lambda: s.done(310), 'back to Lia Fail', timeout=600)
 
 
-# G311's four areas: words, whether it is built as a dungeon (events in dungeon 1), and the step
-# whose flag marks its portal cleared
+# Each area lists gate words, whether it starts in a dungeon, and the portal clear step.
 G311_AREAS = (
     ((92, 101, 110), True, 10),  # Splendid Emerald Nobleman
     ((93, 102, 111), False, 13),  # Dreaming Moonlit Gravestone
@@ -161,9 +146,7 @@ G311_AREAS = (
 
 
 def g311(s):
-    """Desktop: mails 77 and 79. Top page: BBS 27/0-3 open four Ω areas. In each, dungeon point 1
-    brings a magic portal; no scene sends Kite back, so he Gates Out after each one. The group
-    completes once all four are cleared."""
+    """Clear all four Omega portals from BBS 27. Use Gate Out after each fight."""
     s.to_desktop()
     s.read_mail(77, 79)
     s.until('mails 77 and 79 read', lambda: s.step_done(311, 1) and s.step_done(311, 2))
@@ -190,9 +173,7 @@ def g311(s):
 
 
 def g312(s):
-    """Mac Anu: BlackRose. With her, Reincarnated Purgatorial Altar (protected): point 1, on B10, is
-    the room whose door leads out of the dungeon to field 12: Cubia's last form, cutscenes 83/84,
-    its floor glyphs and cores; once it is gone, Helba in field 11 (cutscene 86), then Lia Fail."""
+    """Follow the B10 exit at Reincarnated Purgatorial Altar to Cubia's last form in field 12, then Helba in field 11."""
     s.to_desktop()
     s.log_in()
     to_town(s, MAC_ANU)
@@ -207,10 +188,7 @@ def g312(s):
 
 
 def g313(s):
-    """Lia Fail. With BlackRose and Balmung, talk to BlackRose: "Are you ready?" Yes (the first
-    choice). The town reloads with everyone, then field 8: the final boss, in two rounds; the game
-    returns to the desktop, where the ending (G314) plays and asks to save the clear data. There is
-    no next volume: the prompt closes and the desktop carries on."""
+    """Answer Yes to BlackRose with Balmung present. Both rounds of the final boss take place in field 8."""
     s.to_desktop()
     s.log_in()
     to_town(s, LIA_FAIL)
@@ -220,18 +198,17 @@ def g313(s):
     s.play_scene(lambda: s.step_done(313, 10), '"Are you ready?"')  # confirm taps choose Yes
     s.defeat(lambda: s.step_done(313, 21), 'the final boss', timeout=1200)
     s.until('back at the desktop', lambda: s.done(313), 900)
-    # The desktop arrival plays the ending (group 314: cutscenes 89-93, Mac Anu, the Vol. 4 clear)
+    # G314 plays cutscenes 89 through 93 and the Mac Anu epilogue.
     s.until('the ending', lambda: s.done(314), 900)
     answer_final_prompt(s)
 
 
-# Mac Anu's epilogue NPCs to talk to before Orca: four event NPCs (type 3), then BlackRose
+# Speak to these event NPCs before BlackRose and Orca.
 EPILOGUE_NPCS = (135, 133, 131, 134)
 
 
 def g315(s):
-    """Desktop: only the mailer works until mail 81 is read; it opens Aqua Field. Mac Anu: talk to
-    four NPCs and BlackRose, then Orca. With Orca, Aqua Field: dungeon point 3, back to Mac Anu."""
+    """Mail 81 reopens Aqua Field. Talk to four NPCs and BlackRose before inviting Orca."""
     s.to_desktop()
     s.read_mail(81)
     s.until('mail 81 read', lambda: s.step_done(315, 3))
@@ -251,14 +228,14 @@ def g315(s):
 
 
 def g316(s):
-    """Optional post-game reward: read mail 329."""
+    """Claim the optional reward from mail 329."""
     s.to_desktop()
     s.read_mail(329)
     s.until('mail 329 read', lambda: s.done(316))
 
 
 def g317(s):
-    """Optional post-game reward: read mail 328."""
+    """Claim the optional reward from mail 328."""
     s.to_desktop()
     s.read_mail(328)
     s.until('mail 328 read', lambda: s.done(317))

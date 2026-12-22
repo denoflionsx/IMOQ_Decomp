@@ -82,8 +82,8 @@ class ccStreamReader : public ccRingBufferTh {
 public:
     ccStreamReader();
     ~ccStreamReader();
-    void SetStreamBuffer(void* adrs, int bsize, short bnum, short (*check)(), short flag);
-    void SetDataAdrs(void* adrs);
+    void SetStreamBuffer(void* blockAdrs, int blockSize, short blockNum, short (*check)(), short flag);
+    void SetDataAdrs(void* dataAdrs);
 }; /* size 0x40 */
 static_assert(sizeof(ccStreamReader) == 0x40);
 

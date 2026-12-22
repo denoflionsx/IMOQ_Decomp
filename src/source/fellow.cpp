@@ -3,6 +3,7 @@
 #include "source/menu.h"
 #include "source/mother.h"
 #include "source/common.h"
+#include "source/condition_time.h"
 #include "source/gamectrl.h"
 #include "source/calc.h"
 #include "source/skillparam.h"
@@ -33,18 +34,7 @@
 #include "imoq/text.h"
 #include "source/constants.h"
 
-// Status durations in frames for fellows restored with a condition.
-constexpr short curseTime = 5400;
-constexpr short sleepTime = 450;
-constexpr short confusionTime = 300;
-constexpr short charmTime = 300;
-constexpr short poisonTime = 5400;
-constexpr short paralysisTime = 450;
-constexpr short speedTime = 900;
-
 ccFellow* nowFellowPtr;
-
-// Partial; see spc.cpp
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
@@ -432,7 +422,7 @@ void ccFellow::Influence()
             hp = 0;
         }
 
-        ai->RecordDamage(p0);
+        ai->receiveDamage(p0);
         if (condition.dead) {
             break;
         }
@@ -589,15 +579,15 @@ void ccFellow::Influence()
         effAfterDrain(this, 0);
         effDrainCtrl(affectPerson, this, 0, 5, 3);
         effDrainCtrl(affectPerson, this, 1, 5, 3);
-        cd->poison = poisonTime;
-        cd->paralysis = paralysisTime;
+        cd->poison = POISON_TIME;
+        cd->paralysis = PARALYSIS_TIME;
         conditionNum = 1;
-        cd->sleep = sleepTime;
-        cd->confusion = confusionTime;
-        cd->charm = charmTime;
-        cd->speed = speedTime;
+        cd->sleep = SLEEP_TIME;
+        cd->confusion = CONFUSION_TIME;
+        cd->charm = CHARM_TIME;
+        cd->speed = SPEED_DOWN_TIME;
         cd->speedValue = 0.5f;
-        cd->curse = curseTime;
+        cd->curse = CURSE_TIME;
         if (hp > GetMaxHP() / 2) {
             hp = GetMaxHP() / 2;
         }
@@ -611,7 +601,7 @@ void ccFellow::Influence()
         }
         break;
     case 0:
-        ai->InterruptTalk();
+        ai->EndOfTalk();
         break;
     }
 

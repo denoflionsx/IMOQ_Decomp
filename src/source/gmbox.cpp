@@ -18,7 +18,7 @@
 
 class ccGimBox : public ccGimmick {
 public:
-    /* 0x1E0 */ ccPrimRadiate* boxRadiate;
+    /* 0x1CC */ ccPrimRadiate* boxRadiate;
 
     ccGimBox(ccEntry* ent);
     void breakObject();
@@ -27,7 +27,7 @@ public:
     unsigned char objectMain();
     unsigned char virusMain();
     unsigned char main();
-}; /* size 0x1f0 */
+}; /* size 0x1d0 */
 
 const ccChunkName tboxAnimTbl[4] = { "ANM_xgbbox00", "ANM_xgbbox01", "ANM_xgbbox02", "ANM_xgbbox03" };
 

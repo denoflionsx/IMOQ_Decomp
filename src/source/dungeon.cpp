@@ -2820,8 +2820,8 @@ GIMMICKDATA D0891_gim[7] = {
     { 3, 2, 14953, 9093, 2, 0, 0, 1 },  { 3, 2, 14953, 9609, 2, 1, 0, 0 },  { 3, 2, 15375, 9656, 2, 2, 0, 0 }, { 3, 2, 14484, 9703, 2, 3, 0, 0 },
     { 2, 6, 19500, 21093, 0, 0, 0, 3 }, { 2, 8, 25593, 15093, 0, 0, 0, 3 }, { 1, 4, 6750, 6046, 0, 0, 0, 2 },
 };
-DUNGEON_ATTRB D0901;
-ROOMDATA D0901_room[34] = {
+DUNGEON_ATTRB D0921;
+ROOMDATA D0921_room[34] = {
     { 0, 0, 19, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 2, 20, 20, 20, 0 },     { 0, 1, 15, 28, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0, 3, 20, 20, 2, 0 },
     { 0, 2, 19, 28, 0, 0, 0, 0, 0, 14, 0, 0, 0, 0, 20, 0, 1, 7, 0 },        { 0, 3, 13, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 10, 1, 20, 20, 0 },
     { 0, 4, 21, 20, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 11, 7, 20, 20, 0 },       { 0, 6, 15, 8, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 20, 10, 20, 20, 0 },
@@ -2840,9 +2840,9 @@ ROOMDATA D0901_room[34] = {
     { 3, 4, 8, 9, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 5, 3, 7, 2, 0 },           { 3, 5, 8, 1, 0, 1, 0, 0, 0, 10, 0, 0, 0, 0, 20, 4, 20, 1, 0 },
     { 3, 6, 16, 17, 5, 1, 0, 0, 0, 4, 0, 0, 0, 0, 2, 20, 3, 20, 0 },        { 3, 7, 4, 11, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 20, 20, 20, 4, 0 },
 };
-GIMMICKDATA D0901_gim[2] = { { 3, 7, 4546, 9796, 3, 4, 0, 2 }, { 2, 6, 10453, 5250, 0, 0, 0, 1 } };
-DUNGEON_ATTRB D0911;
-ROOMDATA D0911_room[43] = {
+GIMMICKDATA D0921_gim[2] = { { 3, 7, 4546, 9796, 3, 4, 0, 2 }, { 2, 6, 10453, 5250, 0, 0, 0, 1 } };
+DUNGEON_ATTRB D0931;
+ROOMDATA D0931_room[43] = {
     { 0, 0, 16, 32, 12, 0, 0, 0, 0, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 14, 24, 0, 1, 0, 0, 0, 15, 0, 0, 0, 0, 4, 0, 3, 2, 0 },
     { 0, 2, 22, 24, 0, 1, 0, 0, 0, 5, 0, 0, 0, 0, 5, 20, 1, 20, 0 },    { 0, 3, 6, 24, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 6, 20, 20, 1, 0 },
     { 0, 4, 14, 16, 5, 1, 0, 0, 0, 15, 0, 0, 0, 0, 8, 1, 6, 5, 0 },     { 0, 5, 22, 16, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 9, 2, 4, 20, 0 },
@@ -2866,7 +2866,7 @@ ROOMDATA D0911_room[43] = {
     { 3, 7, 24, 1, 5, 1, 0, 0, 0, 6, 0, 0, 0, 0, 20, 4, 8, 20, 0 },     { 3, 8, 16, 1, 0, 1, 0, 0, 0, 14, 0, 0, 0, 0, 20, 2, 6, 7, 0 },
     { 3, 9, 8, 17, 0, 1, 0, 0, 0, 9, 0, 0, 0, 0, 5, 20, 20, 1, 0 },
 };
-GIMMICKDATA D0911_gim[1] = { { 3, 0, 8484, 21656, 2, 0, 0, 0 } };
+GIMMICKDATA D0931_gim[1] = { { 3, 0, 8484, 21656, 2, 0, 0, 0 } };
 DUNGEON_ATTRB D120;
 ROOMDATA D120_room[25] = {
     { 0, 0, 17, 12, 12, 0, 0, 0, 2, 17, 0, 0, 0, 0, 1, 20, 20, 20, 0 }, { 0, 1, 15, 4, 2, 1, 2, 0, 0, 14, 0, 0, 0, 0, 20, 0, 4, 5, 0 },
@@ -3145,7 +3145,7 @@ EDITDUNGEON EditDungeon[90] = {
     { 114, 0, (ROOMDATA*)D0861_room, 30, (GIMMICKDATA*)D0861_gim, 7 },  { 115, 0, (ROOMDATA*)D0871_room, 31, (GIMMICKDATA*)D0871_gim, 18 },
     { 116, 0, (ROOMDATA*)D0881_room, 41, (GIMMICKDATA*)D0881_gim, 7 },  { 122, 0, (ROOMDATA*)D122_room, 27, (GIMMICKDATA*)D122_gim, 4 },
     { 124, 0, (ROOMDATA*)D124_room, 41, (GIMMICKDATA*)D124_gim, 2 },    { 125, 0, (ROOMDATA*)D125_room, 149, (GIMMICKDATA*)D125_gim, 8 },
-    { 118, 0, (ROOMDATA*)D0901_room, 34, (GIMMICKDATA*)D0901_gim, 2 },  { 119, 0, (ROOMDATA*)D0911_room, 43, (GIMMICKDATA*)D0911_gim, 1 },
+    { 118, 0, (ROOMDATA*)D0921_room, 34, (GIMMICKDATA*)D0921_gim, 2 },  { 119, 0, (ROOMDATA*)D0931_room, 43, (GIMMICKDATA*)D0931_gim, 1 },
 };
 
 class KUJIRA_SMOKE {
@@ -3818,11 +3818,11 @@ DUNGEON::DUNGEON(int c)
     lakeFlag = 0;
     isEventArea = worldman->GetEventAreaNumber();
     // Size the per-floor and per-room tables to cover the edit data (event dungeons)
-    maxFloor = imoq::kDungeonFloors;
+    maxlevel = imoq::kDungeonFloors;
     roomsPerFloor = imoq::kDungeonRoomsPerFloor;
     if (const EDITDUNGEON* layout = FindEditDungeon(worldman->eventAreaNumber, c)) {
         for (i = 0; i < layout->roomnum; ++i) {
-            maxFloor = std::max(maxFloor, layout->roomname[i].floor + 1);
+            maxlevel = std::max(maxlevel, layout->roomname[i].floor + 1);
             roomsPerFloor = std::max(roomsPerFloor, layout->roomname[i].index + 1);
         }
     }
@@ -3834,26 +3834,26 @@ DUNGEON::DUNGEON(int c)
     layoutCells = imoq::kDungeonLayoutCells;
     mapPixels = static_cast<int>(Extent()) / kMapPixelUnits;
     realmap.clear();
-    realmap.resize(maxFloor);
+    realmap.resize(maxlevel);
     smallmap.clear();
-    smallmap.resize(maxFloor);
-    for (i = 0; i < maxFloor; ++i) {
+    smallmap.resize(maxlevel);
+    for (i = 0; i < maxlevel; ++i) {
         realmap[i].Resize(layoutCells, layoutCells);
         smallmap[i].Resize(mapPixels, mapPixels);
     }
-    animIdx.Resize(maxFloor, roomsPerFloor);
-    minimap.Resize(maxFloor, roomsPerFloor);
+    animIdx.Resize(maxlevel, roomsPerFloor);
+    minimap.Resize(maxlevel, roomsPerFloor);
     roomdata.clear();
-    roomdata.resize(maxFloor * roomsPerFloor);
-    startpos.Resize(maxFloor, 2);
-    rotate.Resize(maxFloor, roomsPerFloor);
-    pos.Resize(maxFloor, roomsPerFloor);
-    room.Resize(maxFloor, roomsPerFloor);
-    flag.Resize(maxFloor, roomsPerFloor);
+    roomdata.resize(maxlevel * roomsPerFloor);
+    startpos.Resize(maxlevel, 2);
+    rotate.Resize(maxlevel, roomsPerFloor);
+    pos.Resize(maxlevel, roomsPerFloor);
+    room.Resize(maxlevel, roomsPerFloor);
+    flag.Resize(maxlevel, roomsPerFloor);
     UpRoom.clear();
-    UpRoom.resize(maxFloor, NoRoom());
+    UpRoom.resize(maxlevel, NoRoom());
     DownRoom.clear();
-    DownRoom.resize(maxFloor, NoRoom());
+    DownRoom.resize(maxlevel, NoRoom());
     if (isEventArea && worldman->GetFieldType() == 4 && !c) {
         isEventArea = 0;
     }
@@ -4066,7 +4066,7 @@ DUNGEON::DUNGEON(int c)
     map3 = new ccMask(50, 5);
     SetMaskLayer(map3, worldman->mapLayer);
     map3->SetTex("xallow0", "TEX_xallow0", 1);
-    for (i = 0; i < maxFloor; ++i) {
+    for (i = 0; i < maxlevel; ++i) {
         for (j = 0; j < roomsPerFloor; ++j) {
             animIdx[i][j].info = 0;
             flag[i][j] = 0;
@@ -4075,12 +4075,12 @@ DUNGEON::DUNGEON(int c)
         }
     }
 
-    for (k = 0; k < maxFloor; ++k) {
+    for (k = 0; k < maxlevel; ++k) {
         realmap[k].Fill({ 0, static_cast<unsigned short>(NoRoom()), static_cast<unsigned short>(NoRoom()) });
     }
 
     for (i = 0; i < std::ssize(roomdata); ++i) {
-        roomdata[i].floor = maxFloor;
+        roomdata[i].floor = maxlevel;
     }
 
     c = code;
@@ -4236,7 +4236,7 @@ DUNGEON::~DUNGEON()
     if (directLight) {
         cc3d->lightGrp.DelGrp(directLight);
     }
-    for (i = 0; i < maxFloor; i++) {
+    for (i = 0; i < maxlevel; i++) {
         for (j = 0; j < room.Height(); j++) {
             delete room[i][j];
         }
@@ -5414,8 +5414,6 @@ void DUNGEON::EntryBreakObjectMain(const char* name, int gimID)
 
     room[level][idx]->GetSubstAdrs(name, &result);
 
-    // Never read
-
     for (i = 0; i < std::ssize(result.entries); i++) {
         coord = (ccCoord*)result.entries[i].adrs;
         coord->UpdateLWMatrix();
@@ -5508,13 +5506,13 @@ void DUNGEON::MakeFloor()
     int j;
     int k;
     int roomNum = 0;
-    int result;
     int d;
+    int result;
     int flag = 1;
 
     if (isEventArea) {
         UpRoom[level] = 0;
-        if (level != maxFloor - 1) {
+        if (level != maxlevel - 1) {
             for (i = 0; i < std::ssize(roomdata); i++) {
                 if (roomdata[i].floor == level && (roomdata[i].dirc & 32)) {
                     DownRoom[level] = roomdata[i].index;
@@ -5671,9 +5669,9 @@ generated:
     if (level != worldman->dungeonLevelNum - 1) {
         while (flag) {
             for (i = 0; i < floorRoomNum; i++) {
-                result = foot[i]->CheckDirection(level, realmap);
-                d = result;
-                if ((d == 1 || d == 2 || d == 4 || d == 8) && fieldrand(100) > 90) {
+                d = foot[i]->CheckDirection(level, realmap);
+                result = d;
+                if ((result == 1 || result == 2 || result == 4 || result == 8) && fieldrand(100) > 90) {
                     if (UpRoom[level] != i) {
                         DownRoom[level] = i;
                         flag = 0;
@@ -5836,10 +5834,10 @@ generated:
 
 void DUNGEON::Generate()
 {
-    int k = maxFloor;
+    int k = maxlevel;
 
     if (isEventArea) {
-        for (level = 0; level < maxFloor; level++) {
+        for (level = 0; level < maxlevel; level++) {
             MakeRealMap();
         }
     }
@@ -6441,7 +6439,7 @@ void DUNGEON::ClearRoom()
 {
     int i, j;
 
-    for (i = 0; i < maxFloor; i++) {
+    for (i = 0; i < maxlevel; i++) {
         for (j = 0; j < roomsPerFloor; j++) {
             DeleteRoom(i, j);
         }
@@ -6595,32 +6593,30 @@ ROOMLIGHT::~ROOMLIGHT()
     delete light;
 }
 
-// Retail: j and coord are set but never read
-
-static void SetupRoomLight(ROOMLIGHT* roomlight, ccStream* stream, unsigned int color, ccCoord* coord, const char* name, float x, float y, float z)
+void ROOMLIGHT::AddEffect(ccStream* ccs, unsigned int color, ccCoord* coord, const char* name, float x, float y, float z)
 {
-    sceVu0FVECTOR ofs;
+    sceVu0FVECTOR add;
     sceVu0FVECTOR p;
 
-    ofs[0] = x;
-    ofs[1] = y;
-    ofs[2] = z;
-    ofs[3] = 0.0f;
-    roomlight->eff = new ccEff((ccEffChunk*)stream->GetChunkAdrsF(name, 0), 1);
-    OffPrim(roomlight->eff, 0x20);
+    add[0] = x;
+    add[1] = y;
+    add[2] = z;
+    add[3] = 0.0f;
+    eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF(name, 0), 1);
+    OffPrim(eff, 0x20);
     coord->UpdateLWMatrix();
     sceVu0CopyVector(p, coord->lwMatrix[3]);
-    sceVu0ApplyMatrix(roomlight->effPos, coord->lwMatrix, ofs);
-    sceVu0AddVector(roomlight->effPos, roomlight->effPos, p);
-    roomlight->patNum = fieldrand(roomlight->eff->patNum);
-    roomlight->use = 1;
-    roomlight->light = new ccOmniLight;
-    ccSetColor(roomlight->light->color, color, 1.0f);
-    SetFarDownStart(roomlight->light, 100.0f);
-    SetFarDown(roomlight->light, 250.0f);
+    sceVu0ApplyMatrix(effPos, coord->lwMatrix, add);
+    sceVu0AddVector(effPos, effPos, p);
+    patNum = fieldrand(eff->patNum);
+    use = 1;
+    light = new ccOmniLight;
+    ccSetColor(light->color, color, 1.0f);
+    SetFarDownStart(light, 100.0f);
+    SetFarDown(light, 250.0f);
 
-    roomlight->light->SetTransMatrix(p);
-    AddLight(roomlight->light);
+    light->SetTransMatrix(p);
+    AddLight(light);
 }
 
 void DUNGEON::SetLight(int lvl, int idx)
@@ -6651,7 +6647,7 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight.push_back(new ROOMLIGHT);
             color = 0xE6FAFA;
 
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lel0_", 0.0f, -2.35f, 310.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lel0_", 0.0f, -2.35f, 310.0f);
             cnt++;
             break;
         case 1:
@@ -6660,7 +6656,7 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight.push_back(new ROOMLIGHT);
             color = 0xE6FAFA;
 
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lel0_", 0.0f, -0.35f, 310.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lel0_", 0.0f, -0.35f, 310.0f);
             cnt++;
             break;
         case 2:
@@ -6669,7 +6665,7 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight.push_back(new ROOMLIGHT);
             color = 0x96B4FA;
 
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 0.0f, 175.0f, 215.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 0.0f, 175.0f, 215.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", 0.0f, 175.0f, 215.0f);
             cnt++;
             break;
@@ -6679,7 +6675,7 @@ void DUNGEON::SetLight(int lvl, int idx)
             roomlight.push_back(new ROOMLIGHT);
             color = 0x6EC3E1;
 
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", 0.0f, 64.0f, 416.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", 0.0f, 64.0f, 416.0f);
             cnt++;
             break;
         }
@@ -6695,7 +6691,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight.push_back(new ROOMLIGHT);
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0let0_", 0.0f, 0.0f, 90.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0let0_", 0.0f, 0.0f, 90.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0let1_", 0.0f, 0.0f, 90.0f);
             cnt++;
             break;
@@ -6704,13 +6700,13 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight.push_back(new ROOMLIGHT);
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 45.0f, 0.0f, 205.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 45.0f, 0.0f, 205.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", 45.0f, 0.0f, 205.0f);
             cnt++;
 
             roomlight.push_back(new ROOMLIGHT);
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", -45.0f, 0.0f, 205.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", -45.0f, 0.0f, 205.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", -45.0f, 0.0f, 205.0f);
             cnt++;
             break;
@@ -6719,7 +6715,7 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight.push_back(new ROOMLIGHT);
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 0.0f, 10.0f, 215.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 0.0f, 10.0f, 215.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", 0.0f, 10.0f, 215.0f);
             cnt++;
             break;
@@ -6728,17 +6724,17 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight.push_back(new ROOMLIGHT);
             color = 0xE6FAFA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", 0.0f, 0.0f, 400.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", 0.0f, 0.0f, 400.0f);
             cnt++;
 
             roomlight.push_back(new ROOMLIGHT);
             color = 0xE6FAFA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", 100.0f, 0.0f, 275.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", 100.0f, 0.0f, 275.0f);
             cnt++;
 
             roomlight.push_back(new ROOMLIGHT);
             color = 0xE6FAFA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", -100.0f, 0.0f, 200.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0leb0_", -100.0f, 0.0f, 200.0f);
             cnt++;
             break;
         }
@@ -6754,13 +6750,13 @@ void DUNGEON::SetLight(int lvl, int idx)
 
             roomlight.push_back(new ROOMLIGHT);
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 200.0f, 310.0f, 215.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", 200.0f, 310.0f, 215.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", 200.0f, 310.0f, 215.0f);
             cnt++;
 
             roomlight.push_back(new ROOMLIGHT);
             color = 0x96B4FA;
-            SetupRoomLight(roomlight[cnt], ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", -200.0f, 310.0f, 215.0f);
+            roomlight[cnt]->AddEffect(ccs, color, (ccCoord*)result.entries[i].adrs, "EFF_0lec0_", -200.0f, 310.0f, 215.0f);
             SetupRoomLightSecondary(roomlight[cnt], ccs, (ccCoord*)result.entries[i].adrs, "EFF_0lec1_", -200.0f, 310.0f, 215.0f);
             cnt++;
             break;
@@ -7737,10 +7733,10 @@ int DUNGEON::GotoNextRoom(float* nxt, float* now)
             {
                 // The room light now only sets the world light direction
                 ccDistantLight* light = (ccDistantLight*)room[level][next]->GetSubstAdrsF("LGT_se4_2lig1", false);
-                sceVu0FVECTOR dirc = { 0.0f, 1.0995574f, 0.7853982f, 0.0f };
+                sceVu0FVECTOR lrot = { 0.0f, 1.0995574f, 0.7853982f, 0.0f };
 
-                light->GetDirc(dirc);
-                worldman->SetLightDirc(dirc);
+                light->GetDirc(lrot);
+                worldman->SetLightDirection(lrot);
             }
 
             coord = (ccCoord*)room[level][next]->GetSubstAdrsF("OBJ_user_point", false);
@@ -7905,16 +7901,11 @@ enter:
     return next & 0xFF;
 }
 
-#define SET_TEXTURE_DATA(dst, tex)                                                                                                                                       \
-    (dst) = (tex)->bltData ? (unsigned char*)(tex)->bltData->dataAdrs : nullptr;
-
-// Copies the explored minimap pixels into TEX_xdsmap02, mirrored in x, inside its margin. The
-// texture's own size bounds the copy, so a larger texture shows a larger map.
+// Mirror explored pixels within the texture margins.
 void DUNGEON::BlitMiniMap(bool fillEmpty)
 {
     ccTexChunk* tex = (ccTexChunk*)ccs->GetChunkAdrsF("TEX_xdsmap02", 0);
-    unsigned char* texp;
-    SET_TEXTURE_DATA(texp, tex)
+    unsigned char* texp = tex->bltData ? reinterpret_cast<unsigned char*>(tex->bltData->dataAdrs) : nullptr;
     if (!texp) {
         return;
     }

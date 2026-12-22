@@ -7,13 +7,12 @@ public:
     /* 0x4 */ const char* name;
 }; /* size 0x8 */
 
-// DATA.BIN entry; flag is the decompressed size when gzipped
 class FILEDATA {
 public:
     /* 0x00 */ char fn[32];
     /* 0x20 */ int ofs;
     /* 0x24 */ int size;
-    /* 0x28 */ int flag;
+    /* 0x28 */ int flag; // Unpacked size, or zero for an uncompressed entry.
 }; /* size 0x2c */
 static_assert(sizeof(FILEDATA) == 0x2C);
 

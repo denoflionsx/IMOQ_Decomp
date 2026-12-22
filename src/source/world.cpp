@@ -2622,7 +2622,7 @@ void WORLD::SetSmoke2d(int i)
 {
     smoke2d[i].x = fieldrand(512);
     smoke2d[i].x = -smoke2d[i].x;
-    smoke2d[i].y = fieldrand((u_int)SCREEN_H);
+    smoke2d[i].y = fieldrand((u_int)LAYER_H);
 
     smoke2d[i].speedX = fieldrand(20);
     smoke2d[i].speedX += 20;
@@ -3308,14 +3308,14 @@ void WORLD::DrawEffect()
                 sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
                 sceVu0RotMatrixY(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
                 sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                ClearVector(expSpd);
+                sceVu0UnitVector(expSpd);
                 expSpd[0] = 10.0f;
                 sceVu0ApplyMatrix(expSpd, lmat, expSpd);
                 sceVu0CopyVector(expPos, firePos[i]);
                 expPos[0] += expSpd[0];
                 expPos[1] += expSpd[1];
                 expPos[2] += expSpd[2];
-                ClearVector(expSpd);
+                sceVu0UnitVector(expSpd);
                 expSpd[0] = 1.0f;
                 sceVu0ApplyMatrix(expSpd, lmat, expSpd);
                 expSpd[2] += 2.5f;
@@ -3371,10 +3371,10 @@ void WORLD::DrawEffect()
                 eff2d->MakePacket(0, 1);
                 smoke2d[i].x += smoke2d[i].speedX;
                 smoke2d[i].y += smoke2d[i].speedY;
-                if (smoke2d[i].x > SCREEN_W || smoke2d[i].y > SCREEN_H || smoke2d[i].y < -512) {
+                if (smoke2d[i].x > LAYER_W || smoke2d[i].y > LAYER_H || smoke2d[i].y < -512) {
                     smoke2d[i].x = fieldrand(512);
                     smoke2d[i].x = -smoke2d[i].x;
-                    smoke2d[i].y = fieldrand((u_int)SCREEN_H);
+                    smoke2d[i].y = fieldrand((u_int)LAYER_H);
                     smoke2d[i].speedX = fieldrand(20);
                     smoke2d[i].speedX += 20;
                     smoke2d[i].speedY = fieldrand(20);

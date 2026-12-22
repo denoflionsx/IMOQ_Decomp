@@ -7,8 +7,8 @@
 
 class ccEnemyU : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
-    /* 0x344 */ ccEnemyDustCtrl* dc;
+    /* 0x328 */ ccEnemyWeaponCtrl* wc;
+    /* 0x32C */ ccEnemyDustCtrl* dc;
 
     ccEnemyU(ccEntry* ent);
     void think();
@@ -16,7 +16,7 @@ public:
     void moveEU();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x330 */
 
 ccChunkName eux1AnmTbl[11] = {
     "ANM_eux1atc0", "", "", "", "", "", "ANM_eux1nut0", "ANM_eux1nut0", "ANM_eux1dmg0", "ANM_eux1dmg0", "ANM_eux1dwn0",

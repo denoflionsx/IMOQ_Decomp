@@ -303,14 +303,14 @@ void Audio_control::DelData()
 
 void Audio_control::AddWaveList()
 {
-    for (int i = 0; i < MAX_WAVE_LIST_NUM; ++i) {
-        // The original track at MAX_WAVE_NUM is appended last, after the tracks that follow it.
-        if (i != MAX_WAVE_NUM && BgmOn(saveData, i)) {
+    for (int i = 0; i < MAX_WAVE_NUM; ++i) {
+        // The original track at Default_WAVE_NUM is appended last, after the tracks that follow it.
+        if (i != Default_WAVE_NUM && BgmOn(saveData, i)) {
             WaveList.push_back(&Wave[i]);
         }
     }
 
-    WaveList.push_back(&Wave[MAX_WAVE_NUM]);
+    WaveList.push_back(&Wave[Default_WAVE_NUM]);
     WaveNumber = WaveList.size();
 }
 
@@ -632,23 +632,23 @@ void Audio_control::DrawBack()
 void Audio_control::SetLength(int MinMax, int Number)
 {
     float T = (float)(Numremit << 4) / (float)(Number << 4);
-    float Len = scrsize.hi * T;
-    if (Len > scrsize.hi) {
-        Len = scrsize.hi;
+    float Temp = scrsize.hi * T;
+    if (Temp > scrsize.hi) {
+        Temp = scrsize.hi;
     }
 
     scrmask->SetTexPos(0, 23, 1);
     scrmask->SetTexelSize(7, 7);
-    scrmask->SetDrawSize(scrsize.wid, Len);
+    scrmask->SetDrawSize(scrsize.wid, Temp);
 
     float x = Tmpsize.wid - scrsize.wid - 3.0f;
-    float Temp = (scrsize.hi - Len) / (float)(Number - Numremit);
+    float Len = (scrsize.hi - Temp) / (float)(Number - Numremit);
     float y;
     if (listNO == Number - 1) {
-        y = scrsize.y + (scrsize.hi - Len);
+        y = scrsize.y + (scrsize.hi - Temp);
     }
     else {
-        y = scrsize.y + Temp * MinMax;
+        y = scrsize.y + Len * MinMax;
     }
 
     scrmask->SetPos(x, y);

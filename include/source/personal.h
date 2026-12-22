@@ -77,7 +77,7 @@ public:
     /* 0x18 */ ccChar* bodyPtr;
     /* 0x1C */ ccChar* targetPtr;
     /* 0x20 */ ccChar* targetPtrCCmd;
-    /* 0x24 */ ccChar* targetPtrAtkCmd;
+    /* 0x24 */ ccChar* targetPtrAssign;
     /* 0x28 */ char chatText[80];
     /* 0x78 */ short remoteCmd;
     /* 0x7A */ short chatCmd;
@@ -96,8 +96,8 @@ public:
     /* 0x95 */ char dmgMsgCnt;
     /* 0x96 */ short actDummy;
     /* 0x98 */ short actSkill;
-    /* 0x9A */ short maxDamage;
-    /* 0x9C */ short maxDamageCmd;
+    /* 0x9A */ short damageMax;
+    /* 0x9C */ short damageMax2;
     /* 0x9E */ short lastMarker;
     /* 0xA0 */ short noMoveCnt;
     /* 0xA2 */ unsigned short gDeg;
@@ -121,6 +121,22 @@ public:
     /* 0x160 */ ccAIEntry sysMsg;
 
     ccAI(int spcID);
+
+    void ChangeRotSp(short n)
+    {
+        gRotSp = n;
+    }
+
+    void ChangeDircZ(unsigned short d)
+    {
+        gDeg = d;
+    }
+
+    void NormalMode()
+    {
+        manualSW = 0;
+    }
+
     void Imprint(int spcID);
     int Brains();
     int ActInField();
@@ -150,10 +166,10 @@ public:
     void ChatCommand();
     int CureSPC(ccChar* target, int sid);
     int CureOtherSPC(int sid);
-    int CureOnlyCharmConfusionOtherSPC(int danger);
-    int CureOnlyParalysisSleepOtherSPC(int danger);
+    int CureOnlyCharmConfusionOtherSPC(int sw);
+    int CureOnlyParalysisSleepOtherSPC(int sw);
     int CurePoisonSPC();
-    int CurePoisonCurseSPC(int danger);
+    int CurePoisonSanityCurseSPC(int sw);
     int ChatCommandDeBuffPlz();
     int ChatCommandBuffPlz();
     void ChatMessage(const char* message, const char* temp, const char* arg1, const char* arg2);
@@ -188,7 +204,7 @@ public:
     int UseSkill(int sid, ccChar* target);
     int UseItem(int iid, ccChar* target);
     void ChangeMode(int n, int f);
-    int CheckNeedHealing(ccChar* tp, float rate);
+    int CheckNeedHealingByRate(ccChar* tp, float rate);
     int CheckConditionMinus(ccChar* p, int n);
     int CheckFrontObstacle(float d);
     int CheckFrontObstacleF(float* goal);
@@ -201,7 +217,7 @@ public:
     void ChatMessageStandbyAccept();
     int MessageIndex();
     void ChatMessageAccept();
-    void ChatMessageUseSkillAccept();
+    void ChatMessageSkillAttackAccept();
     void ChatMessageNotUseSkillAccept();
     void ChatMessageBuffAccept();
     void ChatMessageDebuffAccept();
@@ -255,18 +271,18 @@ public:
     void ChatMessageFellowIsHighLevel(const char* tname);
     void ChatMessageGratsLevelUp(ccChar* tp);
     void ChatMessageWalkingTalk();
-    void ChatMessagePhysicalTolerance();
-    void ChatMessageMagicalTolerance();
+    void ChatMessagePhysicGuard();
+    void ChatMessageMagicGuard();
     void ChatMessageUseItem(int iid);
-    void ChatMessageLastItem(int iid);
-    void ChatMessageNoMoreBuff();
-    void ChatMessageNoMoreDebuff();
+    void ChatMessageUseLastItem(int iid);
+    void ChatMessageOutOfBuff();
+    void ChatMessageOutOfDebuff();
     int Reconnoiter();
     void ChangeStrategyCMD(int n);
     void ChangeStrategy(int n);
     int CheckTargetConditionBySkill(ccChar* tp, int sid);
-    int DebuffForUnusedEnemy(int sid, int mode);
-    int BuffForUnusedFellow(int sid, int mode);
+    int DebuffForUnusedEnemy(int sid, int sw);
+    int BuffForUnusedFellow(int sid, int sw);
     int SelectAttackSkill(ccChar* tp);
     int CheckSkillMask();
     ccChar* CheckSkillOtherSPC(int sid);
@@ -277,17 +293,17 @@ public:
     int CheckSchedule();
     int SysMsgFromMeToMe(int n, ccChar* tp, int t, int p, ccChar* pp);
     int ChatCommandHealPlz();
-    int ResurrectSPC(int danger);
-    int HealSPC(ccChar* target, float rate, int danger);
+    int ResurrectSPC(int sw);
+    int HealSPC(ccChar* target, float rate, int sw);
     int HealPlzNormalMode();
     int HealPlzBattleMode();
     int CheckGoalBeaconPos(float* p);
     float CheckEyeLineToTarget(ccChar* tp);
-    void RecordDamage(int dmg);
-    int CheckPartyDanger();
-    int DebuffByPriority();
-    int BuffByPriority();
-    void InterruptTalk();
+    void receiveDamage(int dmg);
+    int EmergencyCheck();
+    int CheckDeBuff();
+    int CheckBuff();
+    void EndOfTalk();
     void SetLevelOld(int level)
     {
         levelOld = level;
@@ -333,7 +349,7 @@ public:
     /* 0x06 */ short historyTop;
     /* 0x08 */ short nextID;
     imoq::BlockPool<ccAISysMsg> msgBuff{ 16 }; // grows in blocks; free messages have state 0
-    /* 0x18C */ ccAISysMsg msgHistory[16];
+    /* 0x01C */ ccAISysMsg msgHistory[16];
     imoq::Vector<ccAIEntry*> entry; // AI-driven characters; grows as characters are added
     imoq::Vector<ccAI*> entryAI;
 
@@ -342,11 +358,11 @@ public:
     int SendMessage(ccAISysMsg* m);
     ccAISysMsg* SearchHistoryMessage(int n, int t);
     ccAISysMsg* SearchHistoryMessageP(int n, int p, int t, void* ptr);
-    ccAISysMsg* SearchQueuedBuff(unsigned short r);
-    ccAISysMsg* SearchQueuedDebuff(unsigned short r);
-    ccAISysMsg* SearchBuffMessage(unsigned short r, int t);
-    ccAISysMsg* SearchResurrectMessage(unsigned short s, unsigned short r, int t);
-    ccAISysMsg* SearchClassMessageP(unsigned int n, int p, int t);
+    ccAISysMsg* SearchDelayMessageBuff(unsigned short r);
+    ccAISysMsg* SearchDelayMessageDebuff(unsigned short r);
+    ccAISysMsg* SearchMessageBuff(unsigned short r, int t);
+    ccAISysMsg* SearchMessageResurrect(unsigned short tid, unsigned short rid, int t);
+    ccAISysMsg* SearchMessageUseSomething(int n, int p, int t);
     int CalcEstimateDamage(ccChar* p, int t);
     int DeleteDelayMessage(int n, unsigned short s, unsigned short r);
 
@@ -479,7 +495,7 @@ public:
             }
         }
     }
-}; /* size 0x334 */
+}; /* size 0x1B4 */
 
 extern ccAISystem* ccAISys;
 
@@ -487,11 +503,11 @@ extern int SelectAttackSkillResult;
 
 int ccAISysMsgSend(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime);
 int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
-int ccSkillDamageValue(ccChar* ch, ccChar* tg, int sid);
+int ccSkillDamageValue(ccChar* cp, ccChar* tp, int sid);
 
 ccChar* ccAISysMsgCheckEntryChar(int n);
-ccAISysMsg* ccAISysMsgSearchQueuedBuff(unsigned short r);
-ccAISysMsg* ccAISysMsgSearchQueuedDebuff(unsigned short r);
+ccAISysMsg* ccAISysMsgSearchDelayBuff(unsigned short r);
+ccAISysMsg* ccAISysMsgSearchDelayDebuff(unsigned short r);
 ccAISysMsg* ccAISysMsgSearchBuff(unsigned short r, int t);
 int ccAISysMsgEntry(ccAI* a, ccAIEntry* p);
 int ccAISysMsgReceiveTail(ccAIEntry* receiver, ccAISysMsg* message);
@@ -499,10 +515,10 @@ int ccAISysMsgReceiveTop(ccAIEntry* receiver, ccAISysMsg* message);
 void ccAISysMsgWithdrawal(int id);
 void ccThAISystem(void* data);
 void ccThAISystemDelete(void*);
-int itemHealPoint(int iid);
+int ccCheckItemRecoveryValue(int iid);
 const char* getAttributeStr(int atype, int sw);
-int getExdefense(ccChar* tp, int sid);
+int ccCheckResist(ccChar* tp, int sid);
 
-int ccAISysMsgDeleteDelay(unsigned int name, unsigned short receiver, unsigned short priority);
+int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r);
 
 #endif

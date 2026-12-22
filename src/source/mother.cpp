@@ -14,9 +14,6 @@
 
 #include "mwUtils_PS2.h"
 
-// Current active volume (1 = Infection, 2 = Mutation, 3 = Outbreak, 4 = Quarantine)
-int volumeNum = 1;
-
 #include "source/camera.h"
 #include "source/ccSaveData.h"
 #include "source/desktop.h"
@@ -52,6 +49,7 @@ int volumeNum = 1;
 // The LCF's table: main's address, then the overlays'
 extern void* _overlay_group_addresses[];
 
+int volumeNum = 1;
 unsigned char ResetOpFlg;
 void* overlay_loadaddr_1 = _overlay_group_addresses[1];
 void* overlay_loadaddr_2 = _overlay_group_addresses[2];
@@ -270,7 +268,7 @@ void ccGame::ChangeArea(int a, int n)
 
 static inline void FadeScreen(int& fn, int t, int c0, int c1)
 {
-    fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+    fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, LAYER_W, LAYER_H);
 }
 
 int ccGame::CheckSceneReplace()
@@ -415,12 +413,6 @@ static void ccThMotherDelete(void* data)
     delete eventMng;
 }
 
-// In character cells
-static inline int PadConnected(ccPad* p)
-{
-    return p->status == 0 ? 0 : 1;
-}
-
 void ccThMother(void* data)
 {
     ccTscb* tsm;
@@ -531,7 +523,7 @@ restart:
                         FlipOff(game);
                         evTscb->mask &= ~2;
                         ccSleepThread(evTscb);
-                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+                        fn = game->fade->EntryFade(1, 0, 0x58000000, 0.0f, 0.0f, LAYER_W, LAYER_H);
                         while (1) {
                             game->fade->SendPacket();
                             fb = font;

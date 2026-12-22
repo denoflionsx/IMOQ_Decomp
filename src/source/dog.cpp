@@ -21,23 +21,23 @@
 
 class ccDog : public ccGimmick {
 public:
-    /* 0x1E0 */ sceVu0FVECTOR nextPos;
-    /* 0x1F0 */ sceVu0FVECTOR oldPos;
-    /* 0x200 */ int inuID;
-    /* 0x204 */ int actNum;
-    /* 0x208 */ int actNumOld;
-    /* 0x20C */ int actChange;
-    /* 0x210 */ int actProcess;
-    /* 0x214 */ int actCnt;
-    /* 0x218 */ signed short bodyHitFlag;
-    /* 0x21A */ signed short bodyHitCnt;
-    /* 0x21C */ signed short posCnt;
-    /* 0x220 */ float dist;
-    /* 0x224 */ float speed;
-    /* 0x228 */ const char** markPos;
-    /* 0x22C */ const char** markPosRes;
-    /* 0x230 */ const char** markPosOld;
-    /* 0x234 */ const char** anmTbl;
+    /* 0x1D0 */ sceVu0FVECTOR nextPos;
+    /* 0x1E0 */ sceVu0FVECTOR oldPos;
+    /* 0x1F0 */ int inuID;
+    /* 0x1F4 */ int actNum;
+    /* 0x1F8 */ int actNumOld;
+    /* 0x1FC */ int actChange;
+    /* 0x200 */ int actProcess;
+    /* 0x204 */ int actCnt;
+    /* 0x208 */ signed short bodyHitFlag;
+    /* 0x20A */ signed short bodyHitCnt;
+    /* 0x20C */ signed short posCnt;
+    /* 0x210 */ float dist;
+    /* 0x214 */ float speed;
+    /* 0x218 */ const char** markPos;
+    /* 0x21C */ const char** markPosRes;
+    /* 0x220 */ const char** markPosOld;
+    /* 0x224 */ const char** anmTbl;
 
     static int inuNum;
 
@@ -50,7 +50,7 @@ public:
     {
         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(name, 0), 0);
     }
-}; /* size 0x240 */
+}; /* size 0x230 */
 static_assert(sizeof(ccDog) == 0x230);
 
 static const char* inuAnmTbl[4] = { "ANM_cdg1nut0", "ANM_cdg1nut1", "ANM_cdg1run0", "ANM_cdg1wal0" };

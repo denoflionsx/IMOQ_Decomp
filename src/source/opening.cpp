@@ -21,8 +21,6 @@
 #include "source/namemsg.h"
 #include "source/vector.h"
 
-// Stores VU0's zero register
-
 static inline void SetParodyFlag(ccSaveData* data)
 {
     data->parodyFlag = 1;
@@ -863,7 +861,7 @@ void ccOpening_Control::Delete()
 }
 
 // The title menu gains a fourth entry from volume 2 on; clear is unused
-void ccOpening_Control::SetMaxCur(int clear)
+void ccOpening_Control::ChackClFLG(int flg)
 {
     switch (m_NowVol) {
     case 1:

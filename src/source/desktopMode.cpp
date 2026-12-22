@@ -168,7 +168,7 @@ void Desktop_control::SelectMode()
 
 inline int FadeScreen(int t, int c0, int c1)
 {
-    return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+    return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, LAYER_W, LAYER_H);
 }
 
 void Desktop_control::ChooseMode()

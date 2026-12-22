@@ -209,7 +209,7 @@ void EVENTAREA03::Draw()
     }
 }
 
-EVENTAREA03B::EVENTAREA03B()
+EVENTAREA08::EVENTAREA08()
 {
     int i;
     lgtAnm = 0;
@@ -220,11 +220,11 @@ EVENTAREA03B::EVENTAREA03B()
     }
 }
 
-EVENTAREA03B::~EVENTAREA03B()
+EVENTAREA08::~EVENTAREA08()
 {
 }
 
-void EVENTAREA03B::Draw()
+void EVENTAREA08::Draw()
 {
     SetPanelStatus(3, ccMenu);
 }

@@ -27,24 +27,24 @@ public:
 
 class ccGimEtc : public ccGimmick {
 public:
-    /* 0x1E0 */ int effsw;
-    /* 0x1E4 bit 0 */ unsigned char spiritFlag : 1;
-    /* 0x1E4 bit 1 */ unsigned char spiritType : 1;
-    /* 0x1F0 */ sceVu0FVECTOR scale;
-    /* 0x200 */ sceVu0FVECTOR vpos;
-    /* 0x210 */ float radCnt;
-    /* 0x214 */ float windowOfs;
-    /* 0x220 */ sceVu0FVECTOR scale0;
-    /* 0x230 */ int bounceCnt;
-    /* 0x234 */ signed short bounceDeg[4];
-    /* 0x23C */ float bounceOfs;
-    /* 0x240 */ sceVu0FVECTOR scale1;
-    /* 0x250 */ float springCnt;
-    /* 0x254 */ float springDec;
-    /* 0x258 */ float springZoom;
-    /* 0x25C bit 0 */ unsigned char lgtFlag : 1;
-    /* 0x260 */ ccOmniLight* lgt[2];
-    /* 0x268 */ ccPrimRadiate* gimRad;
+    /* 0x1CC */ int effsw;
+    /* 0x1D0 bit 0 */ unsigned char spiritFlag : 1;
+    /* 0x1D0 bit 1 */ unsigned char spiritType : 1;
+    /* 0x1E0 */ sceVu0FVECTOR scale;
+    /* 0x1F0 */ sceVu0FVECTOR vpos;
+    /* 0x200 */ float radCnt;
+    /* 0x204 */ float windowOfs;
+    /* 0x210 */ sceVu0FVECTOR scale0;
+    /* 0x220 */ int bounceCnt;
+    /* 0x224 */ signed short bounceDeg[4];
+    /* 0x22C */ float bounceOfs;
+    /* 0x230 */ sceVu0FVECTOR scale1;
+    /* 0x240 */ float springCnt;
+    /* 0x244 */ float springDec;
+    /* 0x248 */ float springZoom;
+    /* 0x24C bit 0 */ unsigned char lgtFlag : 1;
+    /* 0x250 */ ccOmniLight* lgt[2];
+    /* 0x258 */ ccPrimRadiate* gimRad;
 
     ccGimEtc(ccEntry* ent);
     unsigned char ctrlWarning();
@@ -74,7 +74,7 @@ public:
         springZoom = zoom / springCnt;
         springDec = springCnt / dec;
     }
-}; /* size 0x270 */
+}; /* size 0x260 */
 static_assert(sizeof(ccGimEtc) == 0x260);
 
 static void ccDestGimEtc(ccEntryObj* obj);
@@ -482,7 +482,7 @@ unsigned char ccGimEtc::ctrlFountain()
             break;
         case 10:
 
-            scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+            scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
 
             break;
         case 60:
@@ -683,7 +683,7 @@ unsigned char ccGimEtc::ctrlFountain()
 
             break;
         case 90:
-            scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, SCREEN_W, SCREEN_H);
+            scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
 
             actNum++;
             actCnt = 0;

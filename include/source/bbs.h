@@ -61,15 +61,15 @@ public:
     /* 0x20 */ ccScrollBar m_sbHigh;
     /* 0x40 */ ccAnm m_Anm;
     /* 0x150 */ ccKanji m_kNoMsg;
-    /* 0x238 */ ccKanji m_kThread;
-    /* 0x320 */ ccKanji* m_kTitleTbl[7];
-    /* 0x33C */ ccKanji* m_kMsgTbl[10];
-    /* 0x364 */ int index;
-    /* 0x368 */ int thStart;
-    /* 0x36C */ int thExtra;
-    /* 0x370 */ int iDrawState;
-    /* 0x374 */ int msgStart;
-    /* 0x378 */ int msgLast;
+    /* 0x230 */ ccKanji m_kThread;
+    /* 0x310 */ ccKanji* m_kTitleTbl[7];
+    /* 0x32C */ ccKanji* m_kMsgTbl[10];
+    /* 0x354 */ int index;
+    /* 0x358 */ int thStart;
+    /* 0x35C */ int thExtra;
+    /* 0x360 */ int iDrawState;
+    /* 0x364 */ int msgStart;
+    /* 0x368 */ int msgLast;
 
     ccMsgPage()
     {
@@ -90,22 +90,22 @@ public:
         msgStart = 0;
         msgLast = 0;
     }
-}; /* size 0x380 */
+}; /* size 0x370 */
 
 class ccWriteMsgPage {
 public:
     /* 0x00 */ ccBBSThreadObj* thObj;
     /* 0x04 */ ccBBSMsgObj* msgObj;
     /* 0x08 */ ccKanji kNewMsg;
-    /* 0xF0 */ int thIndex;
-    /* 0xF4 */ int msgIndex;
-    /* 0xF8 */ int frameCnt;
-    /* 0xFC */ int lineIndex;
-    /* 0x100 */ int strCnt;
-    /* 0x104 */ int noColLength;
-    /* 0x108 */ int bDrawEnd;
-    /* 0x10C */ int startLine;
-    /* 0x110 */ int bWrite;
+    /* 0xE8 */ int thIndex;
+    /* 0xEC */ int msgIndex;
+    /* 0xF0 */ int frameCnt;
+    /* 0xF4 */ int lineIndex;
+    /* 0x0F8 */ int strCnt;
+    /* 0x0FC */ int noColLength;
+    /* 0x100 */ int bDrawEnd;
+    /* 0x104 */ int startLine;
+    /* 0x108 */ int bWrite;
 
     ccWriteMsgPage()
     {
@@ -121,7 +121,7 @@ public:
         startLine = 0;
         bWrite = 0;
     }
-}; /* size 0x118 */
+}; /* size 0x110 */
 
 class ccScrollMark {
 public:
@@ -172,7 +172,7 @@ public:
     void DrawMessagePage();
     void SelectMessage();
     void ShowMessage();
-}; /* size 0x850 */
+}; /* size 0x640 */
 
 class ccBBSMsgObj {
 public:
@@ -206,8 +206,8 @@ public:
     /* 0x00 */ int m_logicalindex;
     /* 0x04 */ ccBBSThreadList* m_thList;
     imoq::Vector<ccBBSMsgObj*> m_msgTbl; // visible posts, m_maxVisibles of them
-    /* 0x208 */ int m_maxVisibles;
-    /* 0x20C */ int m_read;
+    /* 0x014 */ int m_maxVisibles;
+    /* 0x018 */ int m_read;
 
     ccBBSThreadObj();
     ~ccBBSThreadObj();
@@ -218,6 +218,6 @@ public:
     {
         return m_logicalindex;
     }
-}; /* size 0x210 */
+}; /* size 0x01C */
 
 #endif

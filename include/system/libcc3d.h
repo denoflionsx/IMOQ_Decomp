@@ -45,21 +45,17 @@ class ccView;
 
 class ccModifier {
 public:
-    /* 0x00 */ ccModifier* next;
-    /* 0x04 */ ccModifier* back;
-    /* 0x08 */ unsigned short type;
+    /* 0x04 */ ccModifier* next;
+    /* 0x08 */ ccModifier* back;
+    /* 0x0C */ unsigned short type;
 
     virtual ~ccModifier()
     {
     }
 
-#ifdef LIBCC3D_IMPL
-    virtual void Modify(ccDrawModelParam* param);
-#else
     virtual void Modify(ccDrawModelParam* param)
     {
     }
-#endif
 }; /* size 0x10 */
 
 class ccCoord {
@@ -136,8 +132,8 @@ public:
     ccCoord* GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result);
 
     void Duplicate(unsigned int dup);
-    void ChangeClut(ccClutChunk* clut, ccMaterialChunk* mater);
-    void ChangeTex(ccTexChunk* tex, ccMaterialChunk* mater);
+    void ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check);
+    void ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check);
     void SetTransparency(float t);
     void SetHitMatrix(ccCoord* coord);
     void HitEnable();
@@ -145,7 +141,7 @@ public:
     void SetParent();
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void HitEnable(int type);
-    void SetHitMatrix(sceVu0FMATRIX m);
+    void SetHitMatrix(sceVu0FMATRIX lwMatrix);
     void SetShadowSw(int sw);
 }; /* size 0xa0 */
 static_assert(sizeof(ccClump) == 0xa0);
@@ -155,7 +151,7 @@ public:
     /* 0x00 */ ccLight* begin;
     /* 0x04 */ ccLight* end;
 
-    void AddNext(ccLight* prev, ccLight* light);
+    void AddNext(ccLight* l1, ccLight* l2);
     void AddGrp(ccLight* light);
     void DelGrp(ccLight* light);
 }; /* size 0x8 */
@@ -278,12 +274,12 @@ static_assert(sizeof(ccLightSetInfo) == 0x30);
 
 class ccLight : public ccCoord {
 public:
-    /* 0x90 */ ccLightChunk* chunk;
-    /* 0x94 */ signed short type;
-    /* 0x96 */ signed char priority;
-    /* 0x98 */ ccLight* next;
-    /* 0x9C */ ccLight* before;
-    /* 0xA0 */ ccLightGrp* grpRoot;
+    /* 0xA0 */ ccLightChunk* chunk;
+    /* 0xA4 */ signed short type;
+    /* 0xA6 */ signed char priority;
+    /* 0xA8 */ ccLight* next;
+    /* 0xAC */ ccLight* before;
+    /* 0xB0 */ ccLightGrp* grpRoot;
 
     ccLight* GetNext()
     {
@@ -291,18 +287,17 @@ public:
     }
 
     ccLight(short typ, signed char pri);
-    ccLight(ccLightChunk* c, signed char pri);
+    ccLight(ccLightChunk* chunk, signed char pri);
     virtual ~ccLight();
     virtual int CheckRange(ccLightSetInfo*, float*)
     {
         return 0;
     }
-    /* 0xA4: vtable pointer */
-}; /* size 0xb0 */
+}; /* size 0xc0 */
 
 class ccDistantLight : public ccLight {
 public:
-    /* 0xB0 */ float intensity;
+    /* 0xB4 */ float intensity;
     /* 0xC0 */ sceVu0FVECTOR color;
     /* 0xD0 */ sceVu0FVECTOR dirc;
 
@@ -319,7 +314,7 @@ public:
         Init(c);
     }
 
-    int CheckRange(ccLightSetInfo* info, float* pos);
+    int CheckRange(ccLightSetInfo* setInfo, float* pos);
     void CalcDirc();
     void SetIntensity(float value)
     {
@@ -337,11 +332,11 @@ extern ccDistantLight defaultDistantLight;
 
 class ccOmniLight : public ccLight {
 public:
-    /* 0xB0 */ sceVu0FVECTOR color;
-    /* 0xC0 */ float intensity;
-    /* 0xC4 */ float farDownStart;
-    /* 0xC8 */ float farDownEnd;
-    /* 0xCC */ float farDownEnd2;
+    /* 0xC0 */ sceVu0FVECTOR color;
+    /* 0xD0 */ float intensity;
+    /* 0xD4 */ float farDownStart;
+    /* 0xD8 */ float farDownEnd;
+    /* 0xDC */ float farDownEnd2;
 
     ccOmniLight()
         : ccLight(4, 1)
@@ -360,10 +355,10 @@ public:
     }
 
     void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* info, float* pos);
+    int CheckRange(ccLightSetInfo* setInfo, float* checkPos);
     void SetFar(float e, float e2);
     void SetColor(unsigned int col, float rate);
-}; /* size 0xd0 */
+}; /* size 0xe0 */
 
 class ccLightChunk : public ccChunkBasis {
 public:
@@ -379,23 +374,23 @@ public:
         Init(c);
     }
 
-    /* 0xB0 */ sceVu0FMATRIX matrix;
-    /* 0xF0 */ sceVu0FMATRIX invertMatrix;
-    /* 0x130 */ sceVu0FVECTOR color;
-    /* 0x140 */ float intensity;
-    /* 0x144 */ float farDownStart;
-    /* 0x148 */ float farDownEnd;
-    /* 0x14C */ float hotSpot;
-    /* 0x150 */ float fallOff;
-    /* 0x154 */ float fallOff2;
+    /* 0xC0 */ sceVu0FMATRIX matrix;
+    /* 0x100 */ sceVu0FMATRIX invertMatrix;
+    /* 0x140 */ sceVu0FVECTOR color;
+    /* 0x150 */ float intensity;
+    /* 0x154 */ float farDownStart;
+    /* 0x158 */ float farDownEnd;
+    /* 0x15C */ float hotSpot;
+    /* 0x160 */ float fallOff;
+    /* 0x164 */ float fallOff2;
 
     ~ccDirectLight()
     {
     }
 
     void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* info, float* pos);
-}; /* size 0x160 */
+    int CheckRange(ccLightSetInfo* setInfo, float* checkPos);
+}; /* size 0x170 */
 
 class ccSpotLight : public ccLight {
 public:
@@ -405,24 +400,24 @@ public:
         Init(c);
     }
 
-    /* 0xB0 */ sceVu0FMATRIX matrix;
-    /* 0xF0 */ sceVu0FMATRIX invertMatrix;
-    /* 0x130 */ sceVu0FVECTOR color;
-    /* 0x140 */ float intensity;
-    /* 0x144 */ float farDownStart;
-    /* 0x148 */ float farDownEnd;
-    /* 0x14C */ float hotSpot;
-    /* 0x150 */ float fallOff;
-    /* 0x154 */ float hotSpotTan;
-    /* 0x158 */ float fallOffTan;
+    /* 0xC0 */ sceVu0FMATRIX matrix;
+    /* 0x100 */ sceVu0FMATRIX invertMatrix;
+    /* 0x140 */ sceVu0FVECTOR color;
+    /* 0x150 */ float intensity;
+    /* 0x154 */ float farDownStart;
+    /* 0x158 */ float farDownEnd;
+    /* 0x15C */ float hotSpot;
+    /* 0x160 */ float fallOff;
+    /* 0x164 */ float hotSpotTan;
+    /* 0x168 */ float fallOffTan;
 
     ~ccSpotLight()
     {
     }
 
     void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* info, float* pos);
-}; /* size 0x160 */
+    int CheckRange(ccLightSetInfo* setInfo, float* checkPos);
+}; /* size 0x170 */
 
 extern float lightVector[4];
 
@@ -604,7 +599,7 @@ public:
     int CheckBoundingBox();
     ~ccObj();
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
-    void Draw(float t);
+    void Draw(float tp);
     ccObj()
     {
     }
@@ -752,7 +747,7 @@ public:
     void SetBltData(ccTexChunkDesc* desc);
     void DelBltData();
     void SetBuffAdrs(short* buffAdrs);
-    void SetBuffAdrs(ccBuffPos* pos);
+    void SetBuffAdrs(ccBuffPos* buffPos);
 }; /* size 0x48 */
 static_assert(sizeof(ccTexChunk) == 0x48);
 
@@ -874,7 +869,7 @@ public:
     }
 
     ccEff(class ccStream* stream, const char* name, int n);
-    void Init(ccEffChunk* chunk, int n);
+    void Init(ccEffChunk* chunk, int fogSw);
     int GetPrim()
     {
         return prim;
@@ -885,14 +880,14 @@ public:
         prim = value;
     }
 
-    void Draw(float* pos, unsigned short frame);
-    void Draw(unsigned short frame);
-    void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
+    void Draw(float* pos, unsigned short patNum);
+    void Draw(unsigned short patNum);
+    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
     ccEff()
     {
     }
 
-    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk);
     void SetBlendType(int type);
     int GetPatNum()
     {
@@ -996,7 +991,7 @@ public:
 class ccCamChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccCamChunk* next;
-}; /* size 0x10 */
+}; /* size 0x0C */
 
 class ccVertexMinMum {
 public:
@@ -1052,8 +1047,8 @@ public:
 
 class ccMorpher : public ccModifier {
 public:
-    /* 0x10 */ unsigned short targetNum;
-    /* 0x14 */ ccMorphTarget targetTbl[16];
+    /* 0x0E */ unsigned short targetNum;
+    /* 0x10 */ ccMorphTarget targetTbl[16];
 
     ccMorpher()
     {
@@ -1064,7 +1059,7 @@ public:
     void SetTarget(ccModel* model, float rate, int num);
     void SetTargetNum(int num);
     void Modify(ccDrawModelParam* param);
-}; /* size 0x94 */
+}; /* size 0x90 */
 
 // Derived world transparency waits for the next recalculation
 inline void ccCoord::SetTransparency(float t)

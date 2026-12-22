@@ -7,6 +7,17 @@
 #include "system/system.h"
 #include <iterator>
 
+class ccSysMenuItemSelect : public ccSysMenuItem {
+public:
+    /* 0x16 */ unsigned char sel;
+    /* 0x17 */ unsigned char selMax;
+    /* 0x18 */ char** selName;
+    /* 0x1C */ int* value;
+
+    ccSysMenuItemSelect();
+    int MenuFunc();
+}; /* size 0x20 */
+
 namespace {
 
 struct alignas(16) HitLineScratch {

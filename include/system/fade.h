@@ -51,8 +51,8 @@ public:
 }; /* size 0x70 */
 static_assert(sizeof(ccScFadeTexDL) == 0x70);
 
-constexpr float SCREEN_W = 512.0f;
-constexpr float SCREEN_H = 384.0f;
+constexpr float LAYER_W = 512.0f;
+constexpr float LAYER_H = 384.0f;
 
 class ccScFade {
 public:
@@ -64,10 +64,10 @@ public:
     ~ccScFade();
     void Init();
     void SendPacket();
-    int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = SCREEN_H);
-    int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = SCREEN_H);
-    int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = SCREEN_H);
-    int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = SCREEN_W, float sy = 448.0f);
+    int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = LAYER_H);
+    int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = LAYER_H);
+    int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = LAYER_H);
+    int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = 448.0f);
     void ContinueFade(int en, int t, int c1);
     int CheckFade(int pn);
     void DeleteFade(int pn);

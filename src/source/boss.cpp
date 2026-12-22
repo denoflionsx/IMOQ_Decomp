@@ -37,6 +37,15 @@
 
 #include "source/skillparam.h"
 
+class ccDispDrainBoss {
+public:
+    /* 0x00 */ int eflag;
+    /* 0x04 */ ccClump* cmp;
+    /* 0x08 */ ccAnm* anm;
+    /* 0x0C */ ccClump* cmpd;
+    /* 0x10 */ ccAnm* anmd;
+}; /* size 0x14 */
+
 namespace {
 
 struct BossSkillDamageScratch {
@@ -157,8 +166,8 @@ ccBossAfterImageEx::ccBossAfterImageEx()
 {
     m_bDrawing = 0;
     m_mngr = 0;
-    ClearVector(m_pos);
-    ClearVector(m_dirc);
+    sceVu0UnitVector(m_pos);
+    sceVu0UnitVector(m_dirc);
     memset(&m_eai, 0, sizeof(ENTRYAFTERIMAGE_T));
 }
 
@@ -211,8 +220,8 @@ void ccBossAfterImageEx::Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_
 void ccBossAfterImageEx::Release()
 {
     m_bDrawing = 0;
-    ClearVector(m_pos);
-    ClearVector(m_dirc);
+    sceVu0UnitVector(m_pos);
+    sceVu0UnitVector(m_dirc);
     memset(&m_eai, 0, sizeof(ENTRYAFTERIMAGE_T));
 }
 
@@ -330,7 +339,7 @@ int ccBossAfterImageEx::Draw()
 
 ccBoss::ccBoss()
 {
-    ClearVector(targetPos);
+    sceVu0UnitVector(targetPos);
 
     moveSpd = 0.0f;
     moveVector[0] = 0.0f;
@@ -338,7 +347,7 @@ ccBoss::ccBoss()
     moveVector[2] = 0.0f;
     moveVector[3] = 0.0f;
 
-    actNum = 0;
+    actNum = BOSS_ACT_NEUTRAL;
     actProccess = 0;
     actCount = 0;
     actForbid = 0;
@@ -398,8 +407,8 @@ ccBoss::ccBoss()
     m_bEraseTarget = 0;
     m_bBodyHitOnErase = 0;
 
-    ClearVector(actPos);
-    ClearVector(actDirc);
+    sceVu0UnitVector(actPos);
+    sceVu0UnitVector(actDirc);
 
     bReserveForbidMenu = 0;
     bReserveForbidChatExcept = 0;
@@ -569,7 +578,7 @@ void ccBoss::Affect()
 
                     ClearCondition();
 
-                    ChangeAction(14, 2, 4);
+                    ChangeAction(BOSS_ACT_DEAD, 2, 4);
                 }
                 else if (affectType == 1) {
                     ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
@@ -593,7 +602,7 @@ void ccBoss::Affect()
         break;
     case 13:
 
-        ChangeAction(11, 2, 4);
+        ChangeAction(BOSS_ACT_DRAIN, 2, 4);
 
         affectType = 0;
 
@@ -632,7 +641,7 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
     pattern = patTbl[index++];
 
     moveSpd = 0.0f;
-    ClearVector(moveVector);
+    sceVu0UnitVector(moveVector);
 
     if (pattern == -1) {
         pattern = patTbl[0];
@@ -653,37 +662,37 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
         SetStopTime(st);
 
         if (!CheckEpitaph()) {
-            ChangeAction(0, 3, 4);
+            ChangeAction(BOSS_ACT_NEUTRAL, 3, 4);
         }
         else {
-            ChangeAction(12, 3, 4);
+            ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
         }
 
         break;
     }
     case 4:
 
-        ChangeAction(18, 3, 4);
+        ChangeAction(BOSS_ACT_CHASE, 3, 4);
 
         break;
     case 3:
 
-        ChangeAction(16, 3, 4);
+        ChangeAction(BOSS_ACT_ESCAPE, 3, 4);
         break;
     case 7:
 
-        ChangeAction(8, 3, 4);
+        ChangeAction(BOSS_ACT_MOV1, 3, 4);
         break;
     case 5:
 
-        ChangeAction(17, 3, 4);
+        ChangeAction(BOSS_ACT_RETURN, 3, 4);
         break;
     case 6: {
         sceVu0FVECTOR tp;
         sceVu0FMATRIX mat;
         sceVu0FVECTOR offset;
 
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = patTbl[index++];
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, centerDirc);
@@ -693,17 +702,17 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
         ccTransPosP2W(tp, tp);
         sceVu0CopyVector(dashPos, tp);
         sceVu0CopyVector(dashPrevPos, pos);
-        ChangeAction(7, 3, 1);
+        ChangeAction(BOSS_ACT_MOV0, 3, 1);
 
         break;
     }
     case 8:
 
         if (!CheckEpitaph()) {
-            ChangeAction(0, 3, 4);
+            ChangeAction(BOSS_ACT_NEUTRAL, 3, 4);
         }
         else {
-            ChangeAction(12, 3, 4);
+            ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
         }
 
         break;
@@ -771,10 +780,10 @@ int ccBoss::ExecPatternIndex(int* patTbl, int index)
     default:
 
         if (!CheckEpitaph()) {
-            ChangeAction(0, 1, 4);
+            ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
         }
         else {
-            ChangeAction(12, 3, 4);
+            ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
         }
         break;
     }
@@ -799,13 +808,13 @@ void ccBoss::ChangeNextPattern()
     }
 
     moveSpd = 0.0f;
-    ClearVector(moveVector);
+    sceVu0UnitVector(moveVector);
 
     if (!CheckEpitaph()) {
-        ChangeAction(0, 1, 4);
+        ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
     }
     else {
-        ChangeAction(12, 3, 4);
+        ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
     }
 
     patIndex = ExecPatternIndex(tbl, patIndex);
@@ -841,7 +850,7 @@ void ccBoss::ChangeAction(short n, short forbid, int af)
         actCount = 0;
         if (af && actAnmTbl[actNum]) {
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
-            if (!epitaph && actNum == 12) {
+            if (!epitaph && actNum == BOSS_ACT_EPITAPH) {
                 epitaph = 1;
             }
         }
@@ -1036,7 +1045,7 @@ static inline void InitAfterImageManager(ccBossAfterImageManager* mngr, ccChar* 
     mngr->maxAfterImgs = 256;
     mngr->bInitialized = 1;
     mngr->m_shadowLength = owner->base->height + 2.0f * owner->base->height;
-    ClearVector(mngr->m_shadowVector);
+    sceVu0UnitVector(mngr->m_shadowVector);
     mngr->m_setPreDrawCB = 0;
 }
 
@@ -1077,9 +1086,9 @@ void ccBoss::DrawAfterImages()
     }
 }
 
-void ccBoss::SetPreDrawCBAfterImage(ccPreDrawCB cb)
+void ccBoss::SetPreDrawAfterImageCB(ccPreDrawCB func)
 {
-    m_aiMngr.m_setPreDrawCB = cb;
+    m_aiMngr.m_setPreDrawCB = func;
 }
 
 void ccBoss::SetBlendTypeAfterImage(unsigned char t)
@@ -1401,7 +1410,7 @@ void ccBoss::InitBossCamera(float height, float depth)
 {
     sceVu0FVECTOR v;
 
-    ClearVector(v);
+    sceVu0UnitVector(v);
 
     v[2] = height;
     v[1] = depth;
@@ -1486,7 +1495,7 @@ void ccBoss::InitStageEffect()
     scStageFade = new ccScFade;
 
     stageLayer->Init(2, sysLayer.view);
-    SetStageFrame(stageLayer, SCREEN_W, SCREEN_H);
+    SetStageFrame(stageLayer, LAYER_W, LAYER_H);
     scStageFade->Init();
     scStageFade->SetDrawLayer(stageLayer);
     useStageEff = 1;
@@ -1522,7 +1531,7 @@ void ccBoss::CalcEffectCameraPos(float* tpos, float d, float* p)
 
     tdirc = ccGetDirc(tposP, centerPosP);
 
-    ClearVector(offset);
+    sceVu0UnitVector(offset);
     offset[0] = d;
 
     sceVu0UnitMatrix(mat);
@@ -1560,7 +1569,7 @@ ccIBossEff* ccBoss::BeginDeadEffect(float dist, float height)
     sceVu0FVECTOR offset;
     sceVu0FVECTOR cp;
     sceVu0FMATRIX mat;
-    ClearVector(offset);
+    sceVu0UnitVector(offset);
     sceVu0UnitMatrix(mat);
 
     offset[0] = dist;

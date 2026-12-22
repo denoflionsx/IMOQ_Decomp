@@ -8,9 +8,9 @@
 
 class ccEnemyH : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
-    /* 0x344 */ ccEnemyDustCtrl* dc;
-    /* 0x348 */ ccEnemyBreath* br[2];
+    /* 0x328 */ ccEnemyWeaponCtrl* wc;
+    /* 0x32C */ ccEnemyDustCtrl* dc;
+    /* 0x330 */ ccEnemyBreath* br[2];
 
     ccEnemyH(ccEntry* ent);
     void think();
@@ -19,7 +19,7 @@ public:
     void exclusive();
     void exclEHK();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x340 */
 static_assert(sizeof(ccEnemyH) == 0x340);
 
 ccChunkName ehx1AnmTbl[11] = {

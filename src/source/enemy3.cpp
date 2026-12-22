@@ -5,7 +5,7 @@
 
 class ccEnemy3 : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
+    /* 0x328 */ ccEnemyWeaponCtrl* wc;
 
     ccEnemy3(ccEntry* ent);
     void think();
@@ -13,7 +13,7 @@ public:
     void moveE3();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x330 */
 
 ccChunkName e3x1AnmTbl[11] = {
     "ANM_e3x1atc0", "", "", "", "", "", "ANM_e3x1nut0", "ANM_e3x1mov0", "ANM_e3x1dmg0", "ANM_e3x1dmg0", "ANM_e3x1dwn0",

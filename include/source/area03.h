@@ -6,8 +6,8 @@
 
 class EVENTAREA03 : public EVENTAREA {
 public:
-    /* 0x1C4 */ int cnt;
-    /* 0x1C8 */ int flag;
+    /* 0x06C */ int cnt;
+    /* 0x070 */ int flag;
 
     EVENTAREA03();
     ~EVENTAREA03();
@@ -16,14 +16,14 @@ public:
     void DrawObj();
     void DrawObj2();
     void DrawFloor();
-}; /* size 0x1cc */
+}; /* size 0x074 */
 
 // Event room 0x7E. It loads no scenery; drawing only sets the menu panel status.
-class EVENTAREA03B : public EVENTAREA {
+class EVENTAREA08 : public EVENTAREA {
 public:
-    EVENTAREA03B();
-    ~EVENTAREA03B();
+    EVENTAREA08();
+    ~EVENTAREA08();
     virtual void Draw();
-}; /* size 0x1c4 */
+}; /* size 0x06c */
 
 #endif

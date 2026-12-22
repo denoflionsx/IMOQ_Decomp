@@ -362,6 +362,7 @@ gcmn = [
     "source/fetbl",
     "source/trapitemlist",
     "source/town06",
+    "source/gmflag",
     "source/pgrace",
     "source/stfroll4",
     "source/srdata4",

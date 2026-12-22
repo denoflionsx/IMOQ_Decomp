@@ -60,4 +60,4 @@ WaveData Wave[] = {
     { DESKTOP_MEDIA_END, -1, -1, -1, "\0", 0 },
 };
 
-int MAX_WAVE_LIST_NUM = static_cast<int>(std::size(Wave)) - 1;
+int MAX_WAVE_NUM = static_cast<int>(std::size(Wave)) - 1;

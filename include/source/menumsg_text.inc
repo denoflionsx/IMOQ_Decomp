@@ -423,7 +423,7 @@ const char* trapDischargeStr = "Disarmed trap.\0\0";
 
 const char* puccigusoCallWarnStr = "There are no Grunties you can\0call in this server.\0\0";
 
-const char* puccigusoSelectStr = "Please select the Grunty you would\0like to call.\0\0";
+const char* puccigusoCallHelpStr = "Please select the Grunty you would\0like to call.\0\0";
 
 const char* installWarnStr = "#RINSTALLATION ERROR#W\0Character data overwrite is\0forbidden.\0";
 
@@ -442,7 +442,7 @@ const char* newMailStr = "You have new mail.";
 
 const char* kyviaStatusStr = "Physical Tol.\0Magic Tol.\0Earth Tol.\0Water Tol.\0Fire Tol.\0Wood Tol.\0Thunder Tol.\0Darkness Tol.\0Supreme Defense\0";
 
-const char* raceMenuHelp[8] = {
+const char* pgRaceMenuHelp[8] = {
     "It costs 100GP to participate.\0Proceed?\0\0",
     "I await for your returning\0challenge.\0\0",
     "Unfortunately you do not have\0enough money to participate. I\0await for you to challenge again.\0",
@@ -453,25 +453,25 @@ const char* raceMenuHelp[8] = {
     "The current record is\0:\0:\0",
 };
 
-const char* dialogContinue = "Continue        Quit            ";
+const char* dialogPgRace = "Continue        Quit            ";
 
-const char* raceMenuStr[4] = {
+const char* pgRaceStatusStr[4] = {
     "Rankings        1st Place       2nd Place       3rd Place       ",
     ":",
     "Speed           Acceleration    Turning         ",
     "\x81~ \x81\xA2 \x81\x9B %9%A        ",
 };
 
-const char* registMenuTag = "Weapons         Armors          Items           Key Items       ";
+const char* itemCompleteMenuStr = "Weapons         Armors          Items           Key Items       ";
 
-const char* registMenuHelp[4] = {
+const char* itemCompleteMenuHelp[4] = {
     "There are no items you can\0register.\0\0",
     " items were registered to the\0list from your possession.\0\0",
     " items were registered to the\0list from Elf's Haven.\0\0",
     "Number of items registered:\0#Y more items need to be registered\0to complete the list.\0",
 };
 
-const char* registMenuSubTag[4] = {
+const char* itemCompleteMenuTag[4] = {
     "Twin Blade      \0Blademaster     \0Heavy Blade     \0Heavy Axeman    \0Long Arm        \0Wavemaster      ",
     "Head            \0Body            \0Hand            \0Leg             \0                \0                ",
     "Items           \0Scrolls         \0Treasure        \0                \0                \0                ",

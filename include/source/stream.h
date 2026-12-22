@@ -16,7 +16,7 @@ class ccStreamLoadPlay;
 extern ccStreamLoadPlay* strPtr;
 
 int ccGetStreamCode();
-void ccThExecuteStream(ccTscb* tsm);
+void ccThExecuteStream(ccTscb* tscb);
 ccStream* ccGetStreamAdrs();
 
 class ccStreamLoadTbl {
@@ -109,7 +109,7 @@ public:
         return readNum == ccsTbl.size() && decodeNum == ccsTbl.size();
     }
 
-    void AddStream(STREAMDATA* d);
+    void AddCCS(STREAMDATA* data);
     void OpenBuffers();
     void FinishPlayback(ccLayer* layer, ccDrawEnv* drawEnv);
 

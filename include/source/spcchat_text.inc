@@ -1897,7 +1897,7 @@ const char* walkingTalkMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "Diss ease fan, #0,", "R zair eni allow ma tick glass?", "Heh 4eh phe..." },
 };
 
-const char* physicalToleranceMessages[SpcChatRowCount] = {
+const char* physicGuardMessages[SpcChatRowCount] = {
     0,
     "I see. Physical attacks won't work.",
     "Physical tolerance, this is gonna be tough.",
@@ -1922,7 +1922,7 @@ const char* physicalToleranceMessages[SpcChatRowCount] = {
     "Ai c. Fiscal at tack Z want war k.",
 };
 
-const char* magicalToleranceMessages[SpcChatRowCount] = {
+const char* magicGuardMessages[SpcChatRowCount] = {
     0,
     "I see. Magic attacks won't work.",
     "Magical tolerance, this is gonna be tough.",
@@ -1972,7 +1972,7 @@ const char* useItemMessages[SpcChatRowCount] = {
     "Airu you z #a...",
 };
 
-const char* lastItemMessages[SpcChatRowCount] = {
+const char* useLastItemMessages[SpcChatRowCount] = {
     0,
     "That's the last #a.",
     "This is the last #a...",
@@ -1997,7 +1997,7 @@ const char* lastItemMessages[SpcChatRowCount] = {
     "Zatz zah rust #a.",
 };
 
-const char* noMoreBuffMessages[SpcChatRowCount] = {
+const char* outOfBuffMessages[SpcChatRowCount] = {
     0,
     "That was the only strengthening skill I had.",
     "Sorry, I don't have the other ones.",
@@ -2022,7 +2022,7 @@ const char* noMoreBuffMessages[SpcChatRowCount] = {
     "Diss izza on Lee stren thinning eye halv.",
 };
 
-const char* noMoreDebuffMessages[SpcChatRowCount] = {
+const char* outOfDebuffMessages[SpcChatRowCount] = {
     0,
     "That was the only weakening skill I had.",
     "Sorry, I don't have the other ones.",
@@ -2049,7 +2049,7 @@ const char* noMoreDebuffMessages[SpcChatRowCount] = {
 
 // The Peco Grunty guide's lines, one per breed
 
-const char* pgSearchMessages[9] = {
+const char* pgAutoTravelingStartMessages[9] = {
     "Mon ami! I smell #a this way!",
     "I think the dungeon is this way, clang!",
     "There are magic portals this way, ribbit!",
@@ -2061,7 +2061,7 @@ const char* pgSearchMessages[9] = {
     "I sense magic portals this way.",
 };
 
-const char* pgNothingLeftMessages[9] = {
+const char* pgAutoTravelingNotFoundMessages[9] = {
     "I don't smell anything more, mon ami!",
     "There are no dungeon here, clang!",
     "No more magic portals, ribbit.",
@@ -2073,7 +2073,7 @@ const char* pgNothingLeftMessages[9] = {
     "Don't feel any magic portals any more.",
 };
 
-const char* pgAskDestinationMessages[9] = {
+const char* pgAutoTravelingExitMessages[9] = {
     "Tell me where you want to go, mon ami!",
     "Master, where do you want to go, clang!",
     "Master, tell me where you want to go, ribbit.",
@@ -2085,7 +2085,7 @@ const char* pgAskDestinationMessages[9] = {
     "Heh heh heh... tell me where to go.",
 };
 
-const char* pgArrivedMessages[9] = {
+const char* pgAutoTravelingArrivalMessages[9] = {
     "I can smell #a close by, mon ami!",
     "We seem to be close to the dungeon, clang!",
     "Master, we're at a Magic Portal, ribbit.",

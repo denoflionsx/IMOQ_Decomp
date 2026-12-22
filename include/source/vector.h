@@ -6,7 +6,7 @@
 // Stores vf0: (0, 0, 0, 1)
 #define ZERO_VECTOR(v) __asm__ volatile("sqc2 $vf0, 0x0(%0)" : : "r"(v) : "memory")
 
-inline void ClearVector(float* v)
+inline void sceVu0UnitVector(float* v)
 {
     ZERO_VECTOR(v);
 }

@@ -28,31 +28,30 @@ public:
 
 class ccEntryObj : public ccChar {
 public:
-    /* 0xE0 */ unsigned char objFlag : 1;
-    /* 0xE0 */ unsigned char initFlag : 1;
-    /* 0xE0 */ unsigned char freezeFlag : 1;
-    /* 0xE0 */ unsigned char affectFlag : 1;
-    /* 0xE0 */ unsigned char dispSW : 1;
-    /* 0xE0 */ unsigned char destFlag : 1;
-    /* 0xE0 */ unsigned char cmndFlag : 1;
-    /* 0xE0 */ unsigned char ccs2Flag : 1;
-    /* 0xE4 */ float plDist;
-    /* 0xE8 */ float plDirc;
-    /* 0xEC */ int alpha;
-    /* 0xF0 */ signed short fadeFlag;
-    /* 0xF2 */ signed short fadeCnt;
-    /* 0xF4 */ signed short grotDeg;
-    /* 0xF6 */ signed short grotSpd;
-    /* 0x100 */ ccEntryParam entParam;
-    /* 0x160 */ ccCharHit bodyHit;
-    /* 0x1B0 */ ccChunkName* anmTbl;
-    /* 0x1B4 */ ccStream* ccsc2;
-    /* 0x1B8 */ ccClump* clump2;
-    /* 0x1BC */ ccAnm* anm2;
-    /* 0x1C0 */ ccEntryObj* pre;
-    /* 0x1C4 */ ccEntryObj* next;
-    /* 0x1C8 */ void (*destFunc)(ccEntryObj*);
-    /* 0x1CC: vtable pointer */
+    /* 0xD8 */ unsigned char objFlag : 1;
+    /* 0xD8 */ unsigned char initFlag : 1;
+    /* 0xD8 */ unsigned char freezeFlag : 1;
+    /* 0xD8 */ unsigned char affectFlag : 1;
+    /* 0xD8 */ unsigned char dispSW : 1;
+    /* 0xD8 */ unsigned char destFlag : 1;
+    /* 0xD8 */ unsigned char cmndFlag : 1;
+    /* 0xD8 */ unsigned char ccs2Flag : 1;
+    /* 0xDC */ float plDist;
+    /* 0xE0 */ float plDirc;
+    /* 0xE4 */ int alpha;
+    /* 0xE8 */ signed short fadeFlag;
+    /* 0xEA */ signed short fadeCnt;
+    /* 0xEC */ signed short grotDeg;
+    /* 0xEE */ signed short grotSpd;
+    /* 0x0F0 */ ccEntryParam entParam;
+    /* 0x150 */ ccCharHit bodyHit;
+    /* 0x1A0 */ ccChunkName* anmTbl;
+    /* 0x1A4 */ ccStream* ccsc2;
+    /* 0x1A8 */ ccClump* clump2;
+    /* 0x1AC */ ccAnm* anm2;
+    /* 0x1B0 */ ccEntryObj* pre;
+    /* 0x1B4 */ ccEntryObj* next;
+    /* 0x1B8 */ void (*destFunc)(ccEntryObj*);
 
     ccEntryObj();
     virtual ~ccEntryObj();
@@ -63,7 +62,7 @@ public:
 
     void routine();
     void deleteCmnd(int flg);
-}; /* size 0x1d0 */
+}; /* size 0x1c0 */
 
 class ccEntry {
 public:
@@ -117,25 +116,25 @@ public:
     void entryEnemyObject(ccEntryObj* obj);
     unsigned char entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret);
     void initEntryCCS();
-    void initObject(ccEntryObj* obj);
-    ccEntryObj* entryEnemy(ccEntryParam* ep);
-    ccEntryObj* entryGimmick(ccEntryParam* ep);
-    ccEntryObj* entryNpc(ccEntryParam* ep);
+    void initObject(ccEntryObj* lobj);
+    ccEntryObj* entryEnemy(ccEntryParam* param);
+    ccEntryObj* entryGimmick(ccEntryParam* param);
+    ccEntryObj* entryNpc(ccEntryParam* param);
     void restoreEntry();
     ccEntryObj* entryMagicCircle(ccEntryParam* param);
-    void routineAllObject();
+    void ctrlAllObject();
     void deleteAllObject();
-    void deleteEnemy(ccEntryObj* obj);
-    void routineEnemy();
+    void deleteEnemy(ccEntryObj* en);
+    void ctrlAllEnemy();
     void deleteAllEnemy();
-    void deleteMagicCircle(ccEntryObj* obj);
-    void routineMagicCircle();
+    void deleteMagicCircle(ccEntryObj* mc);
+    void ctrlAllMagicCircle();
     void deleteAllMagicCircle();
-    void deleteGimmick(ccEntryObj* obj);
-    void routineGimmick();
+    void deleteGimmick(ccEntryObj* gim);
+    void ctrlAllGimmick();
     void deleteAllGimmick();
-    void deleteNpc(ccEntryObj* obj);
-    void routineNpc();
+    void deleteNpc(ccEntryObj* npc);
+    void ctrlAllNpc();
     void deleteAllNpc();
 }; /* size 0x40 */
 static_assert(sizeof(ccEntryCtrl) == 0x40);

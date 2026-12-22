@@ -9,12 +9,12 @@ class LENSFLARE;
 
 class ROOTTOWN04 : public ROOTTOWN {
 public:
-    /* 0x1B4 */ ccLayer* mapBaseLayer;
-    /* 0x1B8 */ ccLayer* fullMapLayer;
-    /* 0x1BC */ LENSFLARE* lensflare;
-    /* 0x1C0 */ ccStream* effccs;
-    /* 0x1C4 */ CLOUD* cloud[25];
-    /* 0x228 */ ccClump* bg2[5];
+    /* 0x084 */ ccLayer* mapLayer2;
+    /* 0x088 */ ccLayer* flagLayer;
+    /* 0x08C */ LENSFLARE* lensflare;
+    /* 0x090 */ ccStream* effccs;
+    /* 0x094 */ CLOUD* cloud[25];
+    /* 0x0F8 */ ccClump* bg2[5];
 
     ROOTTOWN04();
     ~ROOTTOWN04();
@@ -24,6 +24,6 @@ public:
     void DrawObj2();
     void DrawFloor();
     void DrawMap();
-}; /* size 0x23C */
+}; /* size 0x10C */
 
 #endif

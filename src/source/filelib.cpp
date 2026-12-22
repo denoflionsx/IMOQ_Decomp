@@ -340,7 +340,7 @@ static void LoadSceneFiles(ccTscb* tsm)
             ccLoadDispInit();
         }
         if (ccSnd) {
-            ccSnd->wordsOffFlag = 1;
+            ccSnd->rejectWavFlag = 1;
         }
     }
 
@@ -397,7 +397,7 @@ static void LoadSceneFiles(ccTscb* tsm)
 
     g_loadedList = g_sceneList;
     if (ccSnd) {
-        ccSnd->wordsOffFlag = 0;
+        ccSnd->rejectWavFlag = 0;
     }
 }
 

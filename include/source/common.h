@@ -174,11 +174,11 @@ static_assert(sizeof(ccGimmickParam) == 0x24);
 
 class ccChar {
 public:
-    /* 0x00 */ ccCharBaseParam* base;
-    /* 0x04 */ void* personality;
-    /* 0x08 */ ccCondition condition;
-    /* 0x2C */ void* conditionEffect;
-    /* 0x30 */ int conditionNum;
+    /* 0x04 */ ccCharBaseParam* base;
+    /* 0x08 */ void* personality;
+    /* 0x0C */ ccCondition condition;
+    /* 0x30 */ void* conditionEffect;
+    /* 0x34 */ int conditionNum;
     /* 0x40 */ sceVu0FVECTOR pos;
     /* 0x50 */ sceVu0FVECTOR posP;
     /* 0x60 */ sceVu0FVECTOR dirc;
@@ -222,6 +222,12 @@ public:
     // non-polymorphic base, GCC put the derived classes' vtable pointer first and the ccChar part
     // 16 bytes in, so those round trips read the wrong fields.
     virtual ~ccChar();
+
+    sceVu0FVECTOR* CheckPosPtr()
+    {
+        return &pos;
+    }
+
     ccCharBaseParam* GetBaseParam()
     {
         return base;
@@ -247,7 +253,7 @@ public:
     void SetBaseParam(ccSpcParam* b);
     void SetBaseParam(ccGimmickParam* b);
     void SetBaseParam(ccNpcParam* b);
-    void SetBaseParam(ccBossParamData* b, ccBossParam* p);
+    void SetBaseParam(ccBossParamData* d, ccBossParam* b);
     int Draw();
     int CalcBattleDamage(ccChar* t, int s, float mag, int h);
     int CalcBattleDamage(ccChar* t, class ccSkillParam* sk, float mag, int h);
@@ -413,10 +419,10 @@ void ccHitMarkDisp(ccChar* v, ccChar* p);
 int ccCheckConditionSkillSuccess(ccChar* t, int s);
 void ccSetLevelParam(ccSpcParam* p, int lvs);
 
-void ccClearParamElement(ccCharParamElement*);
-void ccMulAttribute(ccAttribute*, ccAttribute*, int);
-void ccMulBattleAbility(ccBattleAbility*, ccBattleAbility*, int);
-void ccStoreSpcConditionOne(ccChar*);
+void ccClearParamElement(ccCharParamElement* p);
+void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m);
+void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m);
+void ccStoreSpcConditionOne(ccChar* ch);
 
 ccEquipmentParam* ccGetEquipParam(int type, int i);
 ccEquipmentParam* ccGetEquipParam(int i);

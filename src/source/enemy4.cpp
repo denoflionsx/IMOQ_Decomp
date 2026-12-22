@@ -7,7 +7,7 @@
 
 class ccEnemy4 : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
+    /* 0x328 */ ccEnemyWeaponCtrl* wc;
 
     ccEnemy4(ccEntry* ent);
     void think();
@@ -15,7 +15,7 @@ public:
     void moveE4();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x330 */
 
 ccChunkName e4x1AnmTbl[11] = {
     "ANM_e4x1atc0", "ANM_e4x1atc1", "", "", "", "", "ANM_e4x1nut0", "ANM_e4x1mov0", "ANM_e4x1dmg0", "ANM_e4x1dmg0", "ANM_e4x1dwn0",

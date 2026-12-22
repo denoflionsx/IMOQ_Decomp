@@ -1,17 +1,16 @@
 #ifndef SPC_H
 #define SPC_H
 
-#ifndef COMMON_H
 #include "source/common.h"
-#endif
 
 ccChar* inviteSpc(int spcID);
 void disbandSpc(int spcID);
 void ccSpcMessageOpenTrapBox();
-void ccSpcSleep(int playerOnly);
-void ccSpcWakeup(int playerOnly);
-ccChar* ccSpcGetCharPtr(int i);
+void ccSpcSleep(int p);
+void ccSpcWakeup(int p);
+ccChar* ccSpcGetCharPtr(int n);
 
+// SetCharPosition reads and writes the first five floats.
 class STPOS {
 public:
     /* 0x00 */ float type;

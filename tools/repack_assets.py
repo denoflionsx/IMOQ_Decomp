@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""
-Repack DATA.BIN and build the Japanese cutscene banks for the .hack//IMOQ 4-in-1 Super-ROM:
-  1. Recompress all 1,072 DATA.BIN entries from retail gzip into Standard LZ4 Frame
-     (32 KiB independent LZ4-HC blocks, magic 0x184D2204).
-  2. Build the Japanese Vol. 1 and Vol. 2 cutscene banks (build/STREAM/STR1.BIN and
-     STR2.BIN): each stream is the English stream from Quarantine with its voice chunks
-     replaced by Infection's/Mutation's Japanese ones (legacy 12-byte 0x2201 PCM headers
-     upgraded to the 16-byte voice=0 format), gzipped like retail. The English and native
-     dual-audio banks ship as the retail files, so every cutscene streams at its retail
-     data rate (real hardware reading over USB cannot sustain more).
-  3. Write the matching catalogs to <build-dir>/include/source/{datatbl_offsets,datatbl_files,
-     strtbl_files}.inc. The bank offsets depend on the host's zlib, so these are build outputs;
-     the copies checked in under include/source serve ELF-only builds without the discs.
-"""
-
+"""Repack DATA.BIN as LZ4 frames and rebuild the Japanese Vol. 1 and 2 cutscene banks."""
 from __future__ import annotations
 
 import argparse
@@ -21,25 +7,30 @@ import ctypes
 import gzip
 import json
 import os
-import platform
 import shutil
 import struct
 import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+
+if __package__:
+    from .build_iso import SECTOR_SIZE, IsoExtent, retail_files
+else:
+    from build_iso import SECTOR_SIZE, IsoExtent, retail_files
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "tools"))
-from build_iso import DEFAULT_ISOS, IsoExtent, parse_iso9660_files  # noqa: E402
-
-SECTOR = 2048
 
 
-def align_sector(n: int) -> int:
-    return (n + SECTOR - 1) & ~(SECTOR - 1)
+def align_sector(size: int) -> int:
+    return (size + SECTOR_SIZE - 1) & -SECTOR_SIZE
+
+
+def write_blob(output, data: bytes) -> None:
+    output.write(data)
+    output.write(bytes(align_sector(len(data)) - len(data)))
 
 
 def write_if_changed(path: Path, content: str) -> None:
@@ -48,23 +39,18 @@ def write_if_changed(path: Path, content: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
-# ---------------------------------------------------------------------------
-# Native LZ4-HC shared library loader (auto-compiles tools/lz4_hc.c)
-# ---------------------------------------------------------------------------
-
 def load_lz4_lib(build_dir: Path) -> ctypes.CDLL:
     src = ROOT / "tools/lz4_hc.c"
-    ext = ".dll" if platform.system() == "Windows" else ".so"
+    ext = ".dll" if sys.platform == "win32" else ".so"
     out = build_dir / "tools" / f"lz4_hc{ext}"
     out.parent.mkdir(parents=True, exist_ok=True)
 
-    need_build = (not out.is_file()) or (src.stat().st_mtime > out.stat().st_mtime)
-    if need_build:
+    if not out.is_file() or src.stat().st_mtime_ns > out.stat().st_mtime_ns:
         cc = shutil.which("clang") or shutil.which("gcc")
         if not cc:
             raise RuntimeError("Need clang or gcc on PATH to build tools/lz4_hc.c")
         cmd = [cc, "-O3", "-shared"]
-        if platform.system() != "Windows":
+        if sys.platform != "win32":
             cmd.append("-fPIC")
         cmd.extend([str(src), "-o", str(out)])
         print(f"Building native LZ4-HC compressor: {' '.join(cmd)}")
@@ -87,7 +73,6 @@ def lz4_compress_and_verify(lib: ctypes.CDLL, raw: bytes, max_chain: int = 64) -
         raise RuntimeError(f"lz4_frame_compress failed on {n_raw} bytes")
     comp = out_buf.raw[:n_comp]
 
-    # Round-trip verification on every single asset
     ver_buf = ctypes.create_string_buffer(n_raw)
     n_dec = lib.lz4_frame_decompress(comp, n_comp, ver_buf, n_raw)
     if n_dec != n_raw or ver_buf.raw != raw:
@@ -95,17 +80,8 @@ def lz4_compress_and_verify(lib: ctypes.CDLL, raw: bytes, max_chain: int = 64) -
     return comp
 
 
-# ---------------------------------------------------------------------------
-# CCS Dual-Audio Stream Parser & Muxer (Vol 1/2 JP + EN -> Quarantine Dual)
-# ---------------------------------------------------------------------------
-
 def parse_stream_ccs(dec: bytes, legacy_pcm: bool = False) -> dict:
-    """
-    Parse a streaming animation+PCM CCS file (flag & 64).
-    legacy_pcm=True for Infection (STR1.BIN) and Mutation (STR2.BIN), where 0x2201
-    uses the 12-byte CCSTRM_FSET_PCM header (myID, u16 dataNum, pad2, u32 dataSize)
-    instead of Outbreak/Quarantine's 16-byte header (myID, u8 voice, pad3, u32 dataNum, u32 dataSize).
-    """
+    """Vol. 1 and 2 use a 12-byte 0x2201 header. Later volumes add a voice selector and widen dataNum."""
     n = len(dec)
     pos = 0
 
@@ -129,7 +105,7 @@ def parse_stream_ccs(dec: bytes, legacy_pcm: bool = False) -> dict:
         t, hi, wc = struct.unpack_from("<HHI", dec, pos)
         if t == 0x2200 and hi in (0x0000, 0xCCCC):
             chunk = dec[pos : pos + 8 + wc * 4]
-            my_id, ptype, bnum, ttype, voice, dnum, dsz = struct.unpack_from("<IBBBBII", chunk, 8)
+            voice, dnum, dsz = struct.unpack_from("<7xBII", chunk, 8)
             assert wc == 4 + dnum * dsz, f"0x2200 size mismatch: wc={wc}, 4+{dnum}*{dsz}"
             setup_pcms.append((voice, chunk))
             pos += 8 + wc * 4
@@ -138,7 +114,7 @@ def parse_stream_ccs(dec: bytes, legacy_pcm: bool = False) -> dict:
 
     setup_rest_start = pos
 
-    # Locate 0x0005 (wcnt=1) immediately followed by 0xFF01_CCCC (wcnt=1)
+    # Find the stream marker immediately preceding the first frame.
     frame_start = -1
     search_pos = setup_rest_start
     while True:
@@ -179,10 +155,10 @@ def parse_stream_ccs(dec: bytes, legacy_pcm: bool = False) -> dict:
             assert cur is not None
             if t == 0x2201:
                 if legacy_pcm:
-                    my_id, dnum, dsz = struct.unpack_from("<IHxxI", chunk, 8)
+                    dnum, dsz = struct.unpack_from("<4xHxxI", chunk, 8)
                     assert wc == 3 + dnum * dsz
                 else:
-                    my_id, voice, dnum, dsz = struct.unpack_from("<IBxxxII", chunk, 8)
+                    dnum, dsz = struct.unpack_from("<8xII", chunk, 8)
                     assert wc == 4 + dnum * dsz
             cur[2].append((t, chunk))
 
@@ -199,14 +175,13 @@ def parse_stream_ccs(dec: bytes, legacy_pcm: bool = False) -> dict:
 
 
 def upgrade_legacy_pcm_setup(chunk: bytes) -> bytes:
-    """Ensure 0x2200 setup PCM chunk has voice=0 (Japanese)."""
     buf = bytearray(chunk)
-    buf[8 + 7] = 0  # CCSTRM_PCM::voice = 0
+    buf[15] = 0  # CCSTRM_PCM::voice for Japanese audio
     return bytes(buf)
 
 
 def upgrade_legacy_pcm_frame(chunk: bytes) -> bytes:
-    """Upgrade Vol 1/2 12-byte 0x2201 CCSTRM_FSET_PCM chunk to Quarantine 16-byte format (voice=0)."""
+    """Convert legacy PCM frames to Quarantine format with voice 0."""
     tag, hi, wc = struct.unpack_from("<HHI", chunk, 0)
     assert tag == 0x2201
     my_id, dnum, dsz = struct.unpack_from("<IHxxI", chunk, 8)
@@ -219,22 +194,17 @@ def upgrade_legacy_pcm_frame(chunk: bytes) -> bytes:
 
 
 def japanese_voice_ccs(en_dec: bytes, jp_dec: bytes) -> bytes:
-    """
-    The English (Quarantine, voice=1) stream with its voice replaced by the Japanese
-    (Infection/Mutation) one: setup and per-frame PCM chunks come from the Japanese stream,
-    upgraded to the 16-byte voice=0 format; everything else is the English stream's.
-    Only one language's audio is in the result, keeping the retail data rate.
-    """
-    ep = parse_stream_ccs(en_dec, legacy_pcm=False)
+    """Keep Quarantine animation and replace the PCM chunks with one Japanese voice track."""
+    ep = parse_stream_ccs(en_dec)
     jp = parse_stream_ccs(jp_dec, legacy_pcm=True)
 
-    jp_frame_pcms: Dict[int, List[bytes]] = {}
+    jp_frame_pcms: dict[int, list[bytes]] = {}
     for fnum, _fhdr, clist in jp["frames"]:
         pcms = [upgrade_legacy_pcm_frame(ch) for t, ch in clist if t == 0x2201]
         if pcms:
             jp_frame_pcms[fnum] = pcms
 
-    parts: List[bytes] = [ep["hdr"], ep["idx"], ep["setup_mk"]]
+    parts: list[bytes] = [ep["hdr"], ep["idx"], ep["setup_mk"]]
     parts += [upgrade_legacy_pcm_setup(ch) for _v, ch in jp["setup_pcms"]]
     parts.append(ep["setup_rest"])
     parts.append(ep["frame_mk"])
@@ -250,7 +220,7 @@ def japanese_voice_ccs(en_dec: bytes, jp_dec: bytes) -> bytes:
     assert used_jp_frames == set(jp_frame_pcms), f"Dropped JP PCM frames: {set(jp_frame_pcms) - used_jp_frames}"
 
     out = b"".join(parts)
-    vp = parse_stream_ccs(out, legacy_pcm=False)
+    vp = parse_stream_ccs(out)
     assert all(v == 0 for v, _ in vp["setup_pcms"]), "English setup PCM left in a Japanese stream"
     for _f, _h, clist in vp["frames"]:
         for t, ch in clist:
@@ -259,116 +229,60 @@ def japanese_voice_ccs(en_dec: bytes, jp_dec: bytes) -> bytes:
     return out
 
 
-# ---------------------------------------------------------------------------
-# Repack DATA/DATA.BIN
-# ---------------------------------------------------------------------------
-
-def repack_data_bin(
-    manifest: dict,
-    q_iso: Path,
-    q_map: Dict[str, IsoExtent],
-    build_dir: Path,
-    lib: ctypes.CDLL,
-    workers: int,
-    table_dir: Path,
-) -> None:
+def repack_data_bin(manifest: dict, data_ext: IsoExtent, build_dir: Path, lib: ctypes.CDLL, workers: int, table_dir: Path) -> None:
     t0 = time.monotonic()
-    data_ext = q_map["DATA/DATA.BIN"]
     db = manifest["data_bin"]
-    retail_offsets: List[int] = db["category_offsets"]
-    cats: List[dict] = db["categories"]
+    categories = db["categories"]
+    count = sum(1 for cat in categories for row in cat["rows"] if row[0])
+    print(f"[1/2] Repacking DATA/DATA.BIN ({count} entries -> LZ4-HC 32 KiB) using {workers} threads...")
 
-    # Read all raw retail entries first (sequential disk reads)
-    tasks: List[Tuple[int, int, str, bytes, bool]] = []
-    orig_total = 0
-    with q_iso.open("rb") as f:
-        for ci, cat in enumerate(cats):
-            base = retail_offsets[ci]
-            for ri, row in enumerate(cat["rows"]):
-                name, ofs, sz, uncomp = row
-                if not name:
-                    continue
-                orig_total += sz
-                f.seek(data_ext.lba * SECTOR + base + ofs)
-                raw_disk = f.read(sz)
-                is_gz = raw_disk[:2] == b"\x1f\x8b" and uncomp > 0
-                tasks.append((ci, ri, name, raw_disk, is_gz))
+    def read_rows(source, base, rows):
+        for name, offset, size, unpacked in rows:
+            if not name:
+                yield "", b"", 0
+                continue
+            yield name, data_ext.read_from(source, base + offset, size), unpacked
 
-    def process_one(item: Tuple[int, int, str, bytes, bool]) -> Tuple[int, int, bytes, int]:
-        ci, ri, _name, raw_disk, is_gz = item
-        if not is_gz:
-            return ci, ri, raw_disk, 0
-        dec = gzip.decompress(raw_disk)
-        comp = lz4_compress_and_verify(lib, dec, max_chain=64)
-        return ci, ri, comp, len(dec)
+    def compress(row):
+        name, data, unpacked = row
+        if unpacked > 0 and data.startswith(b"\x1f\x8b"):
+            raw = gzip.decompress(data)
+            return name, lz4_compress_and_verify(lib, raw), len(raw) or unpacked
+        return row
 
-    print(f"[1/2] Repacking DATA/DATA.BIN ({len(tasks)} entries -> LZ4-HC 32 KiB) using {workers} threads...")
-    results: Dict[Tuple[int, int], Tuple[bytes, int]] = {}
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        for ci, ri, comp, dec_len in ex.map(process_one, tasks):
-            results[(ci, ri)] = (comp, dec_len)
-
-    # Write build/DATA/DATA.BIN + generate datatbl_offsets.inc & datatbl_files.inc
     out_bin = build_dir / "DATA/DATA.BIN"
     out_bin.parent.mkdir(parents=True, exist_ok=True)
-    new_cat_offsets: List[int] = []
-    new_cats_rows: List[Tuple[str, List[Tuple[str, int, int, int]]]] = []
-    cur_pos = 0
+    new_cat_offsets = []
+    files = ["// DATA.BIN files per category: name, offset, packed (LZ4-HC) and unpacked size\n\n"]
 
-    with out_bin.open("wb") as out:
-        for ci, cat in enumerate(cats):
-            cur_pos = align_sector(cur_pos)
-            if out.tell() < cur_pos:
-                out.write(b"\x00" * (cur_pos - out.tell()))
-            cat_base = cur_pos
-            new_cat_offsets.append(cat_base)
-            out_rows: List[Tuple[str, int, int, int]] = []
-            for ri, row in enumerate(cat["rows"]):
-                name, _ofs, _sz, orig_uncomp = row
-                if not name:
-                    out_rows.append(("", 0, 0, 0))
-                    continue
-                comp, dec_len = results[(ci, ri)]
-                rel_ofs = cur_pos - cat_base
-                out.write(comp)
-                cur_pos += len(comp)
-                padded = align_sector(cur_pos)
-                if padded > cur_pos:
-                    out.write(b"\x00" * (padded - cur_pos))
-                    cur_pos = padded
-                out_rows.append((name, rel_ofs, len(comp), dec_len if dec_len else orig_uncomp))
-            new_cats_rows.append((cat["name"], out_rows))
-    new_cat_offsets.append(0)  # category 19 = direct files
+    # Read sequentially and compress one category at a time. map keeps catalog order.
+    with data_ext.iso_path.open("rb") as source, out_bin.open("wb") as out, ThreadPoolExecutor(max_workers=workers) as pool:
+        for index, category in enumerate(categories):
+            base = out.tell()
+            new_cat_offsets.append(base)
+            rows = category["rows"]
+            files.append(f"FILEDATA {category['name']}[{len(rows)}] = {{\n")
+            entries = read_rows(source, db["category_offsets"][index], rows)
+            for name, blob, unpacked in pool.map(compress, entries):
+                offset = out.tell() - base if name else 0
+                files.append(f'    {{ "{name}", 0x{offset:X}, {len(blob)}, {unpacked} }},\n')
+                write_blob(out, blob)
+            files.append("};\n\n")
+    new_cat_offsets.append(0)  # Category 19 loads standalone files.
 
-    # Write <build-dir>/include/source/datatbl_offsets.inc
     ofs_lines = ["// DATA.BIN category offsets (LZ4-HC 32 KiB repacked)\n"]
     for i in range(0, len(new_cat_offsets), 10):
         chunk = ", ".join(f"0x{x:08X}" for x in new_cat_offsets[i : i + 10])
         ofs_lines.append(chunk + ",\n")
     write_if_changed(table_dir / "datatbl_offsets.inc", "".join(ofs_lines))
 
-    # Write <build-dir>/include/source/datatbl_files.inc
-    f_lines = ["// DATA.BIN files per category: name, offset, packed (LZ4-HC) and unpacked size\n\n"]
-    for cname, rows in new_cats_rows:
-        f_lines.append(f"FILEDATA {cname}[{len(rows)}] = {{\n")
-        for name, rel_ofs, sz, uncomp in rows:
-            f_lines.append(f'    {{ "{name}", 0x{rel_ofs:X}, {sz}, {uncomp} }},\n')
-        f_lines.append("};\n\n")
-    write_if_changed(table_dir / "datatbl_files.inc", "".join(f_lines))
+    write_if_changed(table_dir / "datatbl_files.inc", "".join(files))
 
-    elapsed = time.monotonic() - t0
-    print(
-        f"  Wrote {out_bin.relative_to(ROOT)}: {out_bin.stat().st_size / 1048576:.2f} MiB "
-        f"(was {data_ext.size / 1048576:.2f} MiB gzip, delta {(out_bin.stat().st_size - data_ext.size) / 1048576:+.2f} MiB) in {elapsed:.1f}s"
-    )
+    size = out_bin.stat().st_size
+    print(f"  Wrote {out_bin} ({size / 1048576:.2f} MiB, delta {(size - data_ext.size) / 1048576:+.2f} MiB) in {time.monotonic() - t0:.1f}s")
 
 
-# ---------------------------------------------------------------------------
-# Cutscene banks: retail English/dual-audio banks + built Japanese Vol 1/2 banks
-# ---------------------------------------------------------------------------
-
-# Bank number (STREAMDATA header type, ccCd->fpStreamP index) -> retail source of that bank.
-# Banks 0-5 ship as the retail files (tools/build_iso.py); the catalog keeps their retail offsets.
+# ccCd::fpStreamP slots 0-5 retain the retail bank offsets.
 RETAIL_BANKS = {
     0: ("quarantine", "STREAM/STRCMNE.BIN"),
     1: ("quarantine", "STREAM/STR1E.BIN"),
@@ -378,85 +292,78 @@ RETAIL_BANKS = {
     5: ("quarantine", "STREAM/STRSUBE.BIN"),
 }
 
-# Japanese Vol 1/2 banks built here: bank -> (English bank, stream IDs, Japanese source, output)
+# Slots 6 and 7 combine English animation with Japanese audio.
 JAPANESE_BANKS = {
-    6: (1, range(0, 21), "infection", "STREAM/STR1.BIN", "STR1.BIN"),
-    7: (2, range(21, 50), "mutation", "STREAM/STR2.BIN", "STR2.BIN"),
+    6: (1, range(0, 21), "infection", "STREAM/STR1.BIN"),
+    7: (2, range(21, 50), "mutation", "STREAM/STR2.BIN"),
 }
 
-STR7000_CHILDREN = {"str7000TblPre", "str7000TblTown", "str7000TblTownC", "str7000TblAfter"}
+STR7000_CHILDREN = {"str7000TblPreE", "str7000TblTownE", "str7000TblTownCE", "str7000TblAfterE"}
 
 
-def stream_rows(arr: dict) -> List[Tuple[int, list]]:
-    """(row index, row) for the sub-stream rows of a table that hold data."""
-    return [(ri, r) for ri, r in enumerate(arr["rows"]) if ri > 0 and r[0] and r[2] > 0]
-
-
-def table_base(arr: dict) -> int:
-    return (arr["rows"][0][1] + 0x7FF) // 0x800 * SECTOR
+def stream_rows(arr: dict) -> list[list]:
+    return [row for row in arr["rows"][1:] if row[0] and row[2] > 0]
 
 
 def sub_offset(arr: dict, row: list) -> int:
-    return table_base(arr) + (row[1] + 0x7FF) // 0x800 * SECTOR
+    return align_sector(arr["rows"][0][1]) + align_sector(row[1])
 
 
-def check_retail_banks(arrs: Dict[str, dict], iso_paths, iso_maps) -> int:
-    """Every compressed sub-stream row of a retail-bank table must start a gzip member."""
+def check_retail_banks(arrs: dict[str, dict], iso_maps) -> int:
+    """Check gzip signatures at the catalog offsets of unchanged retail banks."""
     checked = 0
     handles = {}
-    try:
-        for arr in arrs.values():
-            if arr["name"].startswith(("jpV1_", "jpV2_")) or arr["name"] in STR7000_CHILDREN:
+    with ExitStack() as stack:
+        for name, arr in arrs.items():
+            if name.startswith(("jpV1_", "jpV2_")) or name in STR7000_CHILDREN:
                 continue
             bank = arr["rows"][0][3]
             if bank not in RETAIL_BANKS:
                 continue
-            iso_k, rel = RETAIL_BANKS[bank]
-            ext = iso_maps[iso_k][rel]
-            f = handles.setdefault(iso_k, iso_paths[iso_k].open("rb"))
-            for _ri, r in stream_rows(arr):
-                if r[5] <= 0:
+            game, rel = RETAIL_BANKS[bank]
+            ext = iso_maps[game][rel]
+            if game not in handles:
+                handles[game] = stack.enter_context(ext.iso_path.open("rb"))
+            source = handles[game]
+            for row in stream_rows(arr):
+                if row[5] <= 0:
                     continue
-                ofs = sub_offset(arr, r)
-                assert ofs + r[2] <= ext.size, f"{arr['name']} row {r[0]} past the end of {rel}"
-                f.seek(ext.lba * SECTOR + ofs)
-                assert f.read(2) == b"\x1f\x8b", f"{arr['name']} row {r[0]} is not a gzip member in {rel}"
+                offset = sub_offset(arr, row)
+                assert offset + row[2] <= ext.size, f"{name} row {row[0]} past the end of {rel}"
+                assert ext.read_from(source, offset, 2) == b"\x1f\x8b", f"{name} row {row[0]} is not a gzip member in {rel}"
                 checked += 1
-    finally:
-        for f in handles.values():
-            f.close()
     return checked
 
 
 def repack_stream_bins(
     manifest: dict,
-    iso_paths: Dict[str, Path],
-    iso_maps: Dict[str, Dict[str, IsoExtent]],
+    iso_maps: dict[str, dict[str, IsoExtent]],
     build_dir: Path,
     workers: int,
     table_dir: Path,
 ) -> None:
     t0 = time.monotonic()
     sb = manifest["stream_bins"]
-    en_tbl: List[str] = sb["streamTbl"]
-    jp_tbl: List[str] = sb["streamTblJp"]
-    arrs: Dict[str, dict] = {a["name"]: a for a in sb["arrays"]}
+    en_tbl: list[str] = sb["streamTblE"]
+    jp_tbl: list[str] = sb["streamTbl"]
+    arrs: dict[str, dict] = {a["name"]: a for a in sb["arrays"]}
 
-    checked = check_retail_banks(arrs, iso_paths, iso_maps)
+    checked = check_retail_banks(arrs, iso_maps)
     print(f"[2/2] Retail cutscene banks: {checked} sub-streams start gzip members at their catalog offsets")
 
     out_dir = build_dir / "STREAM"
     out_dir.mkdir(parents=True, exist_ok=True)
-    jp_arrays: Dict[str, List[tuple]] = {}  # Japanese table name -> rebuilt rows
+    jp_arrays: dict[str, list[tuple]] = {}  # Japanese table name -> rebuilt rows
 
-    for bank, (en_bank, ids, jp_iso_k, jp_rel, out_name) in JAPANESE_BANKS.items():
+    for bank, (en_bank, ids, jp_iso_k, jp_rel) in JAPANESE_BANKS.items():
+        out_name = Path(jp_rel).name
         bt0 = time.monotonic()
         en_iso_k, en_rel = RETAIL_BANKS[en_bank]
         en_ext = iso_maps[en_iso_k][en_rel]
         jp_ext = iso_maps[jp_iso_k][jp_rel]
 
-        # Sub-streams to write, deduplicated by their English source (tables share title parts)
-        jobs: Dict[Tuple[int, int], Optional[Tuple[int, int, int]]] = {}  # (en_ofs, en_size) -> JP (ofs, size, gz) or None
+        # Several titles share a sub-stream. Copy each English extent once.
+        jobs: dict[tuple[int, int], tuple[int, int] | None] = {}
         tables = []
         for idx in ids:
             en_arr, jp_name = arrs[en_tbl[idx]], jp_tbl[idx]
@@ -465,42 +372,35 @@ def repack_stream_bins(
             jp_arr = arrs[jp_name]
             en_subs, jp_subs = stream_rows(en_arr), stream_rows(jp_arr)
             assert len(en_subs) == len(jp_subs), f"Sub count mismatch at {en_arr['name']} vs {jp_name}"
-            for (_ei, er), (_ji, jr) in zip(en_subs, jp_subs):
+            for er, jr in zip(en_subs, jp_subs, strict=True):
                 key = (sub_offset(en_arr, er), er[2])
                 voiced = (er[4] & 64) != 0 and er[5] > 0
-                jobs.setdefault(key, (sub_offset(jp_arr, jr), jr[2], jr[5]) if voiced else None)
+                jobs.setdefault(key, (sub_offset(jp_arr, jr), jr[2]) if voiced else None)
             tables.append((jp_name, en_arr))
 
         def build(item):
-            (en_ofs, en_size), jp = item
-            with iso_paths[en_iso_k].open("rb") as f:
-                f.seek(en_ext.lba * SECTOR + en_ofs)
-                en_raw = f.read(en_size)
-            if jp is None:
-                return en_raw, None  # no voice: the English sub-stream as is
-            with iso_paths[jp_iso_k].open("rb") as f:
-                f.seek(jp_ext.lba * SECTOR + jp[0])
-                jp_raw = f.read(jp[1])
+            english, japanese = item
+            en_raw = en_ext.read(*english)
+            if japanese is None:
+                return en_raw, None
+            jp_raw = jp_ext.read(*japanese)
             dec = japanese_voice_ccs(gzip.decompress(en_raw), gzip.decompress(jp_raw))
             return gzip.compress(dec, compresslevel=9, mtime=0), len(dec)
 
-        new_loc: Dict[Tuple[int, int], Tuple[int, int, Optional[int]]] = {}
+        new_loc: dict[tuple[int, int], tuple[int, int, int | None]] = {}
         items = sorted(jobs.items())
         with (out_dir / out_name).open("wb") as out, ThreadPoolExecutor(max_workers=workers) as ex:
-            for (key, _jp), (blob, dec_len) in zip(items, ex.map(build, items)):
+            for (key, _jp), (blob, dec_len) in zip(items, ex.map(build, items), strict=True):
                 ofs = out.tell()
-                out.write(blob)
-                out.write(b"\0" * (align_sector(len(blob)) - len(blob)))
+                write_blob(out, blob)
                 new_loc[key] = (ofs, len(blob), dec_len)
 
         for jp_name, en_arr in tables:
             rows = en_arr["rows"]
-            offsets = [new_loc[(sub_offset(en_arr, r), r[2])][0] for _ri, r in stream_rows(en_arr)]
-            base = min(offsets)
+            base = min(new_loc[sub_offset(en_arr, row), row[2]][0] for row in stream_rows(en_arr))
             hdr = rows[0]
             new_rows = [(hdr[0], base, hdr[2], bank, hdr[4], hdr[5])]
-            for ri in range(1, len(rows)):
-                r = rows[ri]
+            for r in rows[1:]:
                 if r[0] and r[2] > 0:
                     ofs, size, dec_len = new_loc[(sub_offset(en_arr, r), r[2])]
                     new_rows.append((r[0], ofs - base, size, r[3], r[4], r[5] if dec_len is None else dec_len))
@@ -511,7 +411,7 @@ def repack_stream_bins(
         size = (out_dir / out_name).stat().st_size
         print(f"  STREAM/{out_name:9s}: {len(items):3d} subs -> {size / 1048576:6.1f} MiB (retail {jp_rel} {jp_ext.size / 1048576:.1f} MiB) [{time.monotonic() - bt0:.1f}s]")
 
-    out_lines: List[str] = [
+    out_lines: list[str] = [
         "// Cutscene stream tables: banks 0-5 are the retail files (retail offsets), banks 6-7 the\n",
         "// Japanese Vol 1/2 banks built by tools/repack_assets.py\n",
         sb["str7000Out_src"],
@@ -524,7 +424,7 @@ def repack_stream_bins(
                 continue
             rows = jp_arrays[aname]
         else:
-            rows = [tuple(r) for r in arr["rows"]]
+            rows = arr["rows"]
         qual = "static " if arr["static"] else ""
         out_lines.append(f"{qual}STREAMDATA {aname}[{len(rows)}] = {{\n")
         for r in rows:
@@ -546,18 +446,12 @@ def main() -> int:
     root_dir = args.root.resolve()
     build_dir = args.build_dir.resolve()
     manifest = json.loads((root_dir / "config/retail_tables.json").read_text(encoding="utf-8"))
-    iso_paths = {k: root_dir / v for k, v in DEFAULT_ISOS.items()}
-    for name, p in iso_paths.items():
-        if not p.is_file():
-            raise FileNotFoundError(f"Missing retail {name} ISO: {p}")
-    iso_maps = {k: parse_iso9660_files(p) for k, p in iso_paths.items()}
-
+    iso_maps = retail_files(root_dir)
     lib = load_lz4_lib(build_dir)
     table_dir = build_dir / "include/source"
     table_dir.mkdir(parents=True, exist_ok=True)
-    repack_data_bin(manifest, iso_paths["quarantine"], iso_maps["quarantine"], build_dir, lib, args.workers, table_dir)
-    repack_stream_bins(manifest, iso_paths, iso_maps, build_dir, args.workers, table_dir)
-    print("Asset repacking complete! Now run `ninja` and `ninja iso`.")
+    repack_data_bin(manifest, iso_maps["quarantine"]["DATA/DATA.BIN"], build_dir, lib, args.workers, table_dir)
+    repack_stream_bins(manifest, iso_maps, build_dir, args.workers, table_dir)
     return 0
 
 

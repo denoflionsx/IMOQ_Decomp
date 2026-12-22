@@ -7,12 +7,9 @@
 
 ccSaveExtension saveExt;
 
-// Runtime shared storage: retail plItemList slots first, then extension slots.
 static imoq::Vector<ccItemList> sharedStorage;
-// Runtime key item quantities: retail impItemList entries first, then extension entries.
 static imoq::Vector<char> keyItemCounts;
 
-// Key item catalog size, known once the GCMN overlay (which holds the item tables) is loaded
 static int keyItemCatalog = 0;
 
 static int KeyItemSlots()
@@ -32,7 +29,6 @@ void ccSetKeyItemCatalogSize(int count)
 }
 
 static constexpr unsigned int kMagic = 0x58514D49; // "IMQX"
-// The only format this build reads: any other version (none exist outside testing) is rejected
 static constexpr unsigned int kVersion = 8;
 static constexpr int kMaxEnemyKills = 99;
 
@@ -106,7 +102,7 @@ void ccSaveExtension::Clear()
     keyItems.clear();
 }
 
-// Layout: magic, version, then counted sections in version order.
+// Magic and version precede the counted sections.
 int ccSaveExtension::Write(unsigned char* out, int capacity) const
 {
     Writer w(out, capacity);
@@ -538,7 +534,7 @@ void ccSyncExtensionToSave()
     for (int i = 0; i < retail; i++) {
         saveData->plItemList[i] = sharedStorage[i];
     }
-    // Keep extension slots up to the last occupied one
+    // Omit trailing empty slots.
     int last = imoq::kSharedStorageSlots - 1;
     while (last >= retail && sharedStorage[last].id < 0) {
         last--;

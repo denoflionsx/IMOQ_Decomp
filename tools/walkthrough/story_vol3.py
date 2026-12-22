@@ -7,9 +7,7 @@ BALMUNG = 6
 
 
 def to_town(s, town):
-    """Chaos Gate "Other Servers" to town's server, unless Kite is already there (the gate refuses
-    the server it is on). Area events check the area as entered from its own server's gate, so a
-    group changes server before gating too."""
+    """Area events require entry from the area's own server. The gate refuses the current server."""
     s.player_ready()
     serial = s.hook['sceneSerial']
     if s.cmd('change_server', town) == 1:
@@ -17,14 +15,12 @@ def to_town(s, town):
 
 
 def g200(s):
-    """Vol. 2's clear-data prompt: on to Vol. 3. G201's first step (cutscenes 52/53, mails 48/323)
-    runs at once."""
+    """Enter Outbreak. G201 starts with cutscenes 52 and 53 and mail 48 and 323."""
     answer_clear_prompt(s, 3)
 
 
 def g201(s):
-    """Desktop: The World stays locked until news 19 is read. Logging in plays cutscene 54 (mail
-    50)."""
+    """News 19 unlocks The World. Login triggers cutscene 54 and mail 50."""
     s.to_desktop()
     s.read_news(19)
     s.until('news 19 read', lambda: s.step_done(201, 2))
@@ -33,8 +29,7 @@ def g201(s):
 
 
 def g202(s):
-    """Desktop: mail 50. Mac Anu: Mistral waits; the scene moves Kite to Carmina Gadelica, cutscene
-    55, mails 51/52."""
+    """Meet Mistral in Mac Anu to reach Carmina Gadelica and trigger cutscene 55."""
     s.to_desktop()
     s.read_mail(50)
     s.until('mail 50 read', lambda: s.step_done(202, 2))
@@ -44,9 +39,7 @@ def g202(s):
 
 
 def g203(s):
-    """Desktop: mails 52 and 51. Top page: BBS 8/7 opens Fort Ouph and Chatting Snaring Twins
-    (protected). Dungeon points 1-4, then 5: Balmung and a scene enemy; once it is beaten, cutscene
-    56; point 6: cutscene 57, key item 44, back to Fort Ouph, mail 53."""
+    """BBS 8/7 opens Fort Ouph and Chatting Snaring Twins. Help Balmung to obtain key item 44."""
     s.to_desktop()
     s.read_mail(52, 51)
     s.until('mails 51 and 52 read', lambda: s.step_done(203, 1) and s.step_done(203, 2))
@@ -64,7 +57,7 @@ def g203(s):
     s.goto_point(5)
     s.play_scene(lambda: s.step_done(203, 13), 'Balmung')
     s.defeat(lambda: s.step_done(203, 14) or s.done(203), 'the scene enemy', point=5)
-    # Balmung can carry the party on to point 6's scene, which ends the group
+    # Balmung can advance directly to the final scene at point 6.
     s.play_scene(lambda: s.done(203), 'after the fight')
     if not s.done(203):
         s.leave_floor()  # point 6's scene ends the dungeon
@@ -73,8 +66,7 @@ def g203(s):
 
 
 def g204(s):
-    """Desktop: mail 53. Mac Anu, alone: Hidden Forbidden Holy Ground. Entering the cathedral plays
-    cutscene 58 and sends Kite back to Mac Anu (mail 54)."""
+    """Enter the cathedral at Hidden Forbidden Holy Ground alone for cutscene 58 and mail 54."""
     s.to_desktop()
     s.read_mail(53)
     s.until('mail 53 read', lambda: s.step_done(204, 1))
@@ -88,7 +80,7 @@ def g204(s):
 
 
 def g205(s):
-    """Desktop: mail 54 (its reply is optional). Fort Ouph: Wiseman gives key item 14 and mail 64."""
+    """Wiseman gives key item 14 and sends mail 64. Replying to mail 54 is optional."""
     s.to_desktop()
     s.read_mail(54)
     s.until('mail 54 read', lambda: s.step_done(205, 2))
@@ -98,15 +90,11 @@ def g205(s):
 
 
 def back_in_town(s):
-    """True once a story's return to town has handed control back."""
     return s.hook['scene'] == SCENE_WORLD and s.hook['playerReady'] == 1
 
 
 def g206(s):
-    """Desktop: mail 64 opens Pulsating Truth's Core. There, a scene enemy at marker 1; once it is
-    beaten, item (12, 6) and back to Carmina Gadelica. Fort Ouph, alone: Tested Quicksilver
-    Valkyrie, built as a dungeon: its down stairs lead into dungeon 1, where point 1 has Helba and
-    a magic portal; once nothing is left, back to Fort Ouph, mails 61/65."""
+    """Clear Pulsating Truth's Core, then meet Helba alone in dungeon 1 of Tested Quicksilver Valkyrie."""
     s.to_desktop()
     s.read_mail(64)
     s.until('mail 64 read', lambda: s.step_done(206, 1))
@@ -128,9 +116,7 @@ def g206(s):
 
 
 def g207(s):
-    """Desktop: mail 61. Fort Ouph: key item 14. With BlackRose, Turbulent Distrusting Ice Wall
-    (protected). Dungeon point 1; its room leads out to field 4: a boss, cutscenes 66/59; once it
-    is gone, back to Fort Ouph, cutscene 60."""
+    """Take BlackRose to Turbulent Distrusting Ice Wall. Point 1 leads to the boss in field 4."""
     s.to_desktop()
     s.read_mail(61)
     s.until('mail 61 read', lambda: s.step_done(207, 1))
@@ -147,8 +133,7 @@ def g207(s):
 
 
 def g208(s):
-    """Desktop: The World stays locked until news 20, 21 and 22 are read. Logging in plays
-    cutscene 61 (mail 66)."""
+    """News 20 through 22 unlock The World. Login triggers cutscene 61 and mail 66."""
     s.to_desktop()
     s.read_news(20, 21, 22)
     s.until('the news read', lambda: s.step_done(208, 3))
@@ -157,9 +142,7 @@ def g208(s):
 
 
 def g209(s):
-    """Desktop: mail 66. Fort Ouph: Balmung waits at marker 7; walking up to him gives key item 15
-    and opens Rising Implacable Sipping Bug (protected). With him, dungeon point 1, then 2: a scene
-    enemy; once it is beaten, back to Fort Ouph."""
+    """Approach Balmung at marker 7 for key item 15 and access to Rising Implacable Sipping Bug."""
     s.to_desktop()
     s.read_mail(66)
     s.until('mail 66 read', lambda: s.step_done(209, 1))
@@ -180,8 +163,7 @@ def g209(s):
 
 
 def g210(s):
-    """Fort Ouph: Piros waits. With him, Dying Windmill's Neigh: dungeon point 1 sends Kite back to
-    Fort Ouph with mail 72, and reading it on the desktop completes the group."""
+    """Visit Dying Windmill's Neigh with Piros and read mail 72 to finish."""
     s.to_desktop()
     s.log_in()
     to_town(s, FORT_OUPH)
@@ -198,9 +180,7 @@ def g210(s):
 
 
 def g211(s):
-    """Fort Ouph, then Carmina Gadelica: Balmung and BlackRose make up. With both, Merciless
-    Grieving Furnace: the room with point 2 has a door out of the dungeon to field 10, where a boss
-    waits (cutscene 62); once it is gone, cutscene 74 and back to Carmina Gadelica, mail 67."""
+    """Bring Balmung and BlackRose to Merciless Grieving Furnace. Point 2 leads to the boss in field 10."""
     s.to_desktop()
     s.log_in()
     to_town(s, FORT_OUPH)
@@ -217,9 +197,7 @@ def g211(s):
 
 
 def g212(s):
-    """Desktop: mail 67. Top page: logging in stays locked until BBS 19/8 is read. Carmina
-    Gadelica: BlackRose. With her, Pulsating Truth's Core: the arrival scene sends Kite back to
-    Carmina Gadelica, cutscene 63, and opens Sorrowful Sweltering Arena."""
+    """BBS 19/8 unlocks login. Visit Pulsating Truth's Core with BlackRose to open Sorrowful Sweltering Arena."""
     s.to_desktop()
     s.read_mail(67)
     s.until('mail 67 read', lambda: s.step_done(212, 1))
@@ -235,8 +213,7 @@ def g212(s):
 
 
 def g213(s):
-    """Fort Ouph. With BlackRose, Sorrowful Sweltering Arena. Dungeon point 1: Helba and scene
-    enemies; once they are beaten, back to Fort Ouph, mail 68."""
+    """Help Helba at Sorrowful Sweltering Arena to trigger mail 68."""
     s.to_desktop()
     s.log_in()
     to_town(s, FORT_OUPH)
@@ -251,8 +228,7 @@ def g213(s):
 
 
 def g214(s):
-    """Top page: BBS 23/1 opens Fleeting Fallow Chaos (protected). Dungeon point 1 spawns a magic
-    portal; once nothing is left, back to Fort Ouph."""
+    """BBS 23/1 opens Fleeting Fallow Chaos. Clear the portal at point 1."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((23, 1))
@@ -268,8 +244,7 @@ def g214(s):
 
 
 def g215(s):
-    """Top page: BBS 3/6 opens Resonating False Grasslands (protected). Dungeon point 1: key item
-    45, back to Fort Ouph, mail 69."""
+    """Visit Resonating False Grasslands for key item 45 and mail 69."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((3, 6))
@@ -281,8 +256,7 @@ def g215(s):
 
 
 def g216(s):
-    """Desktop: mail 69. Carmina Gadelica, then Pulsating Truth's Core: Balmung, Wiseman, BlackRose
-    and Helba; the scene sends Kite back to Carmina Gadelica."""
+    """Return to Pulsating Truth's Core for the meeting with Balmung, Wiseman, BlackRose and Helba."""
     s.to_desktop()
     s.read_mail(69)
     s.until('mail 69 read', lambda: s.step_done(216, 1))
@@ -294,7 +268,7 @@ def g216(s):
 
 
 def g217(s):
-    """Top page: BBS 22/1-3. Carmina Gadelica: Elk's scene (mails 70/321)."""
+    """Trigger Elk's scene in Carmina Gadelica for mail 70 and 321."""
     s.to_desktop()
     s.top_page()
     s.read_bbs((22, 1), (22, 2), (22, 3))
@@ -305,10 +279,7 @@ def g217(s):
 
 
 def g218(s):
-    """Desktop: mail 70. Pulsating Truth's Core: the scene sends Kite back to Carmina Gadelica.
-    Fort Ouph, with BlackRose: Chatting Snaring Twins. Dungeon points 1, then 5, whose scene moves
-    to field 5: a boss, cutscene 64; once it is gone the game returns to the desktop, where the
-    ending (G219) plays and the game asks to save the clear data."""
+    """Visit Pulsating Truth's Core, then Chatting Snaring Twins with BlackRose. Point 5 leads to the boss in field 5."""
     s.to_desktop()
     s.read_mail(70)
     s.until('mail 70 read', lambda: s.step_done(218, 1))
@@ -326,7 +297,7 @@ def g218(s):
     s.goto_point(5)
     s.defeat(lambda: s.done(218), 'the boss', timeout=900, point=5)
     s.until('back at the desktop', lambda: s.done(218), 900)
-    # The desktop arrival plays the ending (group 219: cutscenes 70/65 and the Vol. 3 clear)
+    # G219 plays cutscenes 70 and 65 on the desktop.
     s.until('the ending', lambda: s.done(219), 900)
 
 

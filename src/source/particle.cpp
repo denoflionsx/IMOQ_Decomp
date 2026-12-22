@@ -53,9 +53,9 @@ public:
     signed short strFlag;
     signed int particleSearch;
 
-    ccParticleCtrl(int strFlag);
+    ccParticleCtrl(int n);
     ~ccParticleCtrl();
-    void InitParticleCtrl(int strFlag);
+    void InitParticleCtrl(int sw);
     void FreeParticleCtrl();
     void Main();
     ccParticle* GenerateParticle();
@@ -76,7 +76,7 @@ public:
         return 0;
     }
 
-    void DelGenerator(ccParticleGenerator* gp);
+    void DelGenerator(ccParticleGenerator* p);
     void AddGenerator(ccParticleGenerator* gp)
     {
         gp->next = 0;
@@ -96,8 +96,6 @@ public:
 // Particle pools for gameplay and streamed cutscenes; they grow in blocks of this many.
 static imoq::BlockPool<ccParticle> particles(2000);
 static imoq::BlockPool<ccParticle> particlesStr(150);
-
-// Sync 2: head height; 3: half height
 
 static ccParticleCtrl* particleSystem;
 static ccParticleCtrl* particleSystemStr;
@@ -721,7 +719,7 @@ int ccParticleForceField::Calc(void* p)
                 sceVu0RotMatrixX(mm, mm, tt[0]);
                 sceVu0RotMatrixZ(mm, mm, tt[2]);
 
-                ClearVector(tt);
+                sceVu0UnitVector(tt);
                 tt[0] = 0.01f * (p2->ofstR * (gp->param ? gp->param->gRadius : 0.0f));
                 tt[1] = -0.01f * (f1 * p2->ofstD);
 
@@ -915,7 +913,7 @@ void* ccParticleGenerator::Generate()
     switch (param->rType) {
     case 0:
         if (param->pSync) {
-            ClearVector(pp->pos);
+            sceVu0UnitVector(pp->pos);
         }
         else {
             sceVu0CopyVector(pp->pos, pos);

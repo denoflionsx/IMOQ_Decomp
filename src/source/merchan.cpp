@@ -45,7 +45,7 @@ sceVu0FVECTOR breederCamView[4] = {
 };
 
 static void breederInfluence(ccChar* p);
-static void eventInfluence(ccChar* p);
+static void itemInfluence(ccChar* p);
 
 void ccRegisterMerchant()
 {
@@ -339,7 +339,7 @@ ccMerchan::ccMerchan(ccEntry* ent)
     case 0xB2:
     case 0xB3:
         bodyHit.HitEnable();
-        affectFunc = eventInfluence;
+        affectFunc = itemInfluence;
         break;
     default:
         bodyHit.HitDisable();
@@ -364,7 +364,7 @@ unsigned char ccMerchan::main()
 {
     int camFlag;
     float l;
-    int hitFlag = 0;
+    int npcType = 0;
     ccTransPosW2P(posP, pos);
 
     l = sqrt(posP[0] * posP[0] + posP[1] * posP[1] + posP[2] * posP[2]);
@@ -379,28 +379,28 @@ unsigned char ccMerchan::main()
     case 22:
     case 28:
         breederAct();
-        hitFlag = 1;
+        npcType = 1;
         break;
     case 0x1D:
     case 0x9E:
         if (sysopeAct()) {
             return 1;
         }
-        hitFlag = 1;
+        npcType = 1;
         break;
     case 0xAF:
     case 0xB0:
     case 0xB1:
     case 0xB2:
     case 0xB3:
-        if (eventAct()) {
+        if (itemAct()) {
             return 1;
         }
-        hitFlag = 1;
+        npcType = 1;
         break;
     }
 
-    if (hitFlag) {
+    if (npcType) {
         sceVu0CopyVector(bodyHit.pos, pos);
         if (bodyHit.CollisionDetection()) {
             bodyHitFlag = 1;
@@ -617,7 +617,7 @@ static void breederInfluence(ccChar* p)
     }
 }
 
-static void eventInfluence(ccChar* p)
+static void itemInfluence(ccChar* p)
 {
     ccMerchan* mp;
 
@@ -640,7 +640,7 @@ static void eventInfluence(ccChar* p)
 
 // The event merchants act like the breeders until event status 52
 // clears, then fade out and leave.
-int ccMerchan::eventAct()
+int ccMerchan::itemAct()
 {
     if (!saveData->eventStatus[52] && actNum != 3) {
         actNum = 3;

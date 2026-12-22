@@ -395,18 +395,18 @@ ccParticleForceFieldParam g_generateEyeFF[1] = {
 };
 
 // parameters of two new boss effects that start with the energy charge.
-ccParticleGeneratorParam g_energyGrow2Gen[1] = {
+ccParticleGeneratorParam g_laserEnergyGen[1] = {
     { 0, 2, 4, 0, 0, 1, 0, -1, 50.0f, 40, 116, 0, 16384, 5.0f, 30.0f, 0.3f, 0.0f, 0.8f, -32768, 16384, 256, 256, { -1, -1, -1, -1 } },
 };
 
-ccParticleForceFieldParam g_energyGrow2FF[1] = {
+ccParticleForceFieldParam g_laserEnergyFF[1] = {
     { 0, 0, 6, 0, 150.0f, { 1.0f, 5.0f, 40.0f, 1.0f } },
 };
 
-ccParticleGeneratorParam g_teraLaserGen[1] = {
+ccParticleGeneratorParam g_laserShockGen[1] = {
     { 0, 2, 4, 1, 1, 1, 8, 45, 200.0f, 30, 109, 0, 16384, 5.0f, 200.0f, 0.3f, 0.0f, 0.8f, -32768, 16384, 256, 256, { -1, -1, -1, -1 } },
 };
 
-ccParticleForceFieldParam g_teraLaserFF[1] = {
+ccParticleForceFieldParam g_laserShockFF[1] = {
     { 0, 0, 6, 0, 150.0f, { 6.0f, 15.0f, 40.0f, 1.0f } },
 };

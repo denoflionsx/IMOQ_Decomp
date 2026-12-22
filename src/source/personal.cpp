@@ -140,7 +140,7 @@ int SkillDamageValueAttributeCritical;
 int SkillDamageValueAttributeGuard;
 // Candidates of the last buff or debuff target search, latest first: five fellows or 32 enemies,
 // each list ended by a cleared entry
-static ccChar* unusedTargets[33];
+ccChar* SBUF_Buff[33];
 
 static inline void SetMoveRun(ccAI* a, int f)
 {
@@ -297,7 +297,7 @@ ccAI::ccAI(int spcID)
     bodyPtr = 0;
     targetPtr = 0;
     targetPtrCCmd = 0;
-    targetPtrAtkCmd = 0;
+    targetPtrAssign = 0;
 
     chatText[0] = 0;
 
@@ -324,8 +324,8 @@ ccAI::ccAI(int spcID)
     actDummy = 0;
 
     actSkill = 1;
-    maxDamage = 0;
-    maxDamageCmd = 0;
+    damageMax = 0;
+    damageMax2 = 0;
 
     lastMarker = 0;
     noMoveCnt = 0;
@@ -2214,7 +2214,7 @@ void ccAI::FollowPlayer()
 
         dd = DEG2RAD(angle + fpAngleOffset[checkPartyMenberNum(bp->base->id)]);
 
-        ClearVector(tp);
+        sceVu0UnitVector(tp);
         tp[0] += 200.0f * sinf(dd);
         tp[1] -= 200.0f * cosf(dd);
 
@@ -3100,8 +3100,8 @@ int ccAI::ChatCommandFulfilCheck()
             goto deny;
         }
 
-        if (BuffByPriority() == -1 && !ccAISysMsgSearchQueuedBuff(sysMsg.id)) {
-            ChatMessageNoMoreBuff();
+        if (CheckBuff() == -1 && !ccAISysMsgSearchDelayBuff(sysMsg.id)) {
+            ChatMessageOutOfBuff();
             goto cancel;
         }
 
@@ -3118,8 +3118,8 @@ int ccAI::ChatCommandFulfilCheck()
             goto deny;
         }
 
-        if (DebuffByPriority() == -1 && !ccAISysMsgSearchQueuedDebuff(sysMsg.id)) {
-            ChatMessageNoMoreDebuff();
+        if (CheckDeBuff() == -1 && !ccAISysMsgSearchDelayDebuff(sysMsg.id)) {
+            ChatMessageOutOfDebuff();
             goto cancel;
         }
 
@@ -3210,7 +3210,7 @@ void ccAI::ChatCommand()
                 case 19:
                     break;
                 case 11:
-                    targetPtrAtkCmd = targetPtrCCmd;
+                    targetPtrAssign = targetPtrCCmd;
 
                     if (((ccSpcParam*)bodyPtr->personality)->job == 5) {
                         skillMask = 2;
@@ -3310,8 +3310,8 @@ void ccAI::ChatCommand()
             battleFlag = 0;
         }
 
-        maxDamage = 0;
-        maxDamageCmd = 0;
+        damageMax = 0;
+        damageMax2 = 0;
     }
 }
 
@@ -3557,7 +3557,7 @@ int ccAI::CureOtherSPC(int sid)
 }
 
 // Returns 1 if it acts itself
-int ccAI::CureOnlyCharmConfusionOtherSPC(int danger)
+int ccAI::CureOnlyCharmConfusionOtherSPC(int sw)
 {
     int c;
     int i;
@@ -3600,7 +3600,7 @@ int ccAI::CureOnlyCharmConfusionOtherSPC(int danger)
                             continue;
                         }
                         if (!CheckSolution(nm, tp)) {
-                            if (!danger) {
+                            if (!sw) {
                                 if (CheckSkillList(r) && ccSkillCostCheck(bodyPtr, r)) {
                                     SysMsgFromMeToMe(nm, tp, GetFirstTime() ? 30 : 1, 0, 0);
 
@@ -3745,7 +3745,7 @@ int ccAI::CureOnlyCharmConfusionOtherSPC(int danger)
     return 0;
 }
 
-int ccAI::CureOnlyParalysisSleepOtherSPC(int danger)
+int ccAI::CureOnlyParalysisSleepOtherSPC(int sw)
 {
     int c;
     int i;
@@ -3788,7 +3788,7 @@ int ccAI::CureOnlyParalysisSleepOtherSPC(int danger)
                             continue;
                         }
                         if (!CheckSolution(nm, tp)) {
-                            if (!danger) {
+                            if (!sw) {
                                 if (CheckSkillList(r) && ccSkillCostCheck(bodyPtr, r)) {
                                     SysMsgFromMeToMe(nm, tp, GetFirstTime() ? 30 : 1, 0, 0);
 
@@ -4030,11 +4030,11 @@ int ccAI::CurePoisonSPC()
     return 1;
 }
 
-int ccAI::CurePoisonCurseSPC(int danger)
+int ccAI::CurePoisonSanityCurseSPC(int sw)
 {
-    int i;
-    int nm;
-    int nmItem;
+    int n;
+    int st;
+    int it;
     int nm2;
     int sid;
     int iid;
@@ -4058,8 +4058,8 @@ int ccAI::CurePoisonCurseSPC(int danger)
         }
     }
     else {
-        for (i = 0; i < 3; i++) {
-            cp = (ccSpcChar*)getPartyMenberChar(i);
+        for (n = 0; n < 3; n++) {
+            cp = (ccSpcChar*)getPartyMenberChar(n);
             if (cp) {
                 if (cp->partyFlag > 0) {
                     cd = cp->GetCondition();
@@ -4090,21 +4090,21 @@ int ccAI::CurePoisonCurseSPC(int danger)
     cd = tp->GetCondition();
     if (tp->condition.poison) {
         sid = ccSkillRecoveryCheck(156);
-        nm = 0x30000;
-        nmItem = 0x90000;
+        st = 0x30000;
+        it = 0x90000;
     }
     else if (cd->curse) {
         sid = ccSkillRecoveryCheck(162);
-        nm = 0x40000;
-        nmItem = 0xA0000;
+        st = 0x40000;
+        it = 0xA0000;
     }
     else {
         return 0;
     }
 
-    if (!danger) {
+    if (!sw) {
         if (CheckSkillList(sid) && ccSkillCostCheck(bodyPtr, sid)) {
-            SysMsgFromMeToMe(nm, tp, GetFirstTime() ? 30 : 1, 0, 0);
+            SysMsgFromMeToMe(st, tp, GetFirstTime() ? 30 : 1, 0, 0);
 
             if (firstTime) {
                 firstTime = 0;
@@ -4125,10 +4125,10 @@ int ccAI::CurePoisonCurseSPC(int danger)
                     if (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1)) {
                         nm2 = tp->CheckSysMsgID();
                         if (checkSkillOtherSPCFlag != -1) {
-                            nm2 |= nmItem;
+                            nm2 |= it;
                         }
                         else {
-                            nm2 |= nm;
+                            nm2 |= st;
                         }
                         ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, GetFirstTime() ? 30 : 1, checkSkillOtherSPCFlag, 0);
                         return 0;
@@ -4137,7 +4137,7 @@ int ccAI::CurePoisonCurseSPC(int danger)
             }
         }
 
-        SysMsgFromMeToMe(nmItem, tp, GetFirstTime() ? 30 : 1, iid, 0);
+        SysMsgFromMeToMe(it, tp, GetFirstTime() ? 30 : 1, iid, 0);
 
         if (firstTime) {
             firstTime = 0;
@@ -4155,10 +4155,10 @@ int ccAI::CurePoisonCurseSPC(int danger)
                         if (checkSkillOtherSPCFlag == -1 || ((rand() >> 3) & 1)) {
                             nm2 = tp->CheckSysMsgID();
                             if (checkSkillOtherSPCFlag != -1) {
-                                nm2 |= nmItem;
+                                nm2 |= it;
                             }
                             else {
-                                nm2 |= nm;
+                                nm2 |= st;
                             }
                             ccAISysMsgSendP(nm2, -1, ((ccSpcChar*)bodyPtr)->CheckSysMsgID(), op->CheckSysMsgID(), 0, GetFirstTime() ? 30 : 1, checkSkillOtherSPCFlag, 0);
                             return 0;
@@ -4167,7 +4167,7 @@ int ccAI::CurePoisonCurseSPC(int danger)
                 }
             }
 
-            SysMsgFromMeToMe(nmItem, tp, GetFirstTime() ? 30 : 1, iid, 0);
+            SysMsgFromMeToMe(it, tp, GetFirstTime() ? 30 : 1, iid, 0);
 
             if (firstTime) {
                 firstTime = 0;
@@ -4177,7 +4177,7 @@ int ccAI::CurePoisonCurseSPC(int danger)
         }
 
         if (CheckSkillList(sid) && ccSkillCostCheck(bodyPtr, sid)) {
-            SysMsgFromMeToMe(nm, tp, GetFirstTime() ? 30 : 1, 0, 0);
+            SysMsgFromMeToMe(st, tp, GetFirstTime() ? 30 : 1, 0, 0);
 
             if (firstTime) {
                 firstTime = 0;
@@ -4200,7 +4200,7 @@ int ccAI::ChatCommandDeBuffPlz()
     int debuffSkillMax;
     short* myTbl;
     ccCondition* cd;
-    ccChar* bp;
+    ccSpcChar* bp;
 
     if (!(skillMask & 8)) {
         return 0;
@@ -4212,7 +4212,7 @@ int ccAI::ChatCommandDeBuffPlz()
         }
     }
 
-    bp = bodyPtr;
+    bp = static_cast<ccSpcChar*>(bodyPtr);
     cd = bp->GetCondition();
     if (bp->condition.confusion || cd->sleep || cd->charm || cd->paralysis || cd->dead) {
         return 0;
@@ -4222,7 +4222,7 @@ int ccAI::ChatCommandDeBuffPlz()
         return 0;
     }
 
-    if (!((ccSpcChar*)bp)->CheckAction(6) && !((ccSpcChar*)bp)->CheckAction(7)) {
+    if (!bp->CheckAction(6) && !bp->CheckAction(7)) {
         return 0;
     }
 
@@ -4281,7 +4281,7 @@ int ccAI::ChatCommandDeBuffPlz()
     }
 
     if (game->inBattle != 1) {
-        if (DebuffByPriority() != -1) {
+        if (CheckDeBuff() != -1) {
             return 0;
         }
 
@@ -4302,7 +4302,7 @@ int ccAI::ChatCommandDeBuffPlz()
             }
         }
 
-        ChatMessageNoMoreDebuff();
+        ChatMessageOutOfDebuff();
     }
 
     return 0;
@@ -4319,7 +4319,7 @@ int ccAI::ChatCommandBuffPlz()
     int result;
     short* myTbl;
     ccCondition* cd;
-    ccChar* bp;
+    ccSpcChar* bp;
     result = 0;
 
     if (!(skillMask & 16)) {
@@ -4332,7 +4332,7 @@ int ccAI::ChatCommandBuffPlz()
         }
     }
 
-    bp = bodyPtr;
+    bp = static_cast<ccSpcChar*>(bodyPtr);
     cd = bp->GetCondition();
     if (bp->condition.confusion || cd->sleep || cd->charm || cd->paralysis || cd->dead) {
         return 0;
@@ -4342,7 +4342,7 @@ int ccAI::ChatCommandBuffPlz()
         return 0;
     }
 
-    if (!((ccSpcChar*)bp)->CheckAction(6) && !((ccSpcChar*)bp)->CheckAction(7)) {
+    if (!bp->CheckAction(6) && !bp->CheckAction(7)) {
         return 0;
     }
 
@@ -4408,7 +4408,7 @@ int ccAI::ChatCommandBuffPlz()
     }
 
     if (game->inBattle != 1) {
-        if (BuffByPriority() != -1) {
+        if (CheckBuff() != -1) {
             return 0;
         }
 
@@ -4429,7 +4429,7 @@ int ccAI::ChatCommandBuffPlz()
             chatCmdFlag = 0;
         }
 
-        ChatMessageNoMoreBuff();
+        ChatMessageOutOfBuff();
     }
 
 done:
@@ -4612,11 +4612,11 @@ void ccAI::AffectMessages(int words, ccChar* pp, int sid)
 void ccAI::AttackTarget(ccChar* target)
 {
     ccSpcChar* bp;
-    ccCondition* cd;
+    ccCondition* cp;
     sceVu0FVECTOR a;
 
     bp = (ccSpcChar*)bodyPtr;
-    cd = bp->GetCondition();
+    cp = bp->GetCondition();
 
     if (!bp->condition.confusion && !bp->condition.charm) {
         if (targetPtr && (TypeOf(targetPtr) & 0x0700000F)) {
@@ -4638,7 +4638,7 @@ void ccAI::AttackTarget(ccChar* target)
         }
     }
 
-    if (bp->partyFlag == 1 && !cd->charm && !cd->confusion) {
+    if (bp->partyFlag == 1 && !cp->charm && !cp->confusion) {
         if (goBackFlag) {
             return;
         }
@@ -4698,12 +4698,12 @@ void ccAI::AttackTarget(ccChar* target)
 ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
 {
     ccChar* rp;
-    ccChar* bp;
-    ccCondition* cd;
+    ccSpcChar* bp;
+    ccCondition* cp;
 
-    bp = bodyPtr;
-    cd = bp->GetCondition();
-    if (((ccSpcChar*)bp)->partyFlag == 1) {
+    bp = static_cast<ccSpcChar*>(bodyPtr);
+    cp = bp->GetCondition();
+    if (bp->partyFlag == 1) {
         switch (strategy) {
         case 0:
         case 3:
@@ -4716,7 +4716,7 @@ ccChar* ccAI::SearchTarget(int targetType, int forceFlag)
                 int myType = bp->GetBaseParam()->type;
                 int rpType = rp->GetBaseParam()->type;
                 if (rpType & myType) {
-                    if (!cd->charm && !cd->confusion) {
+                    if (!cp->charm && !cp->confusion) {
                         rp = 0;
                     }
                     else if (rp == bp) {
@@ -4760,8 +4760,8 @@ ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
     ccChar* ret;
     ccCondition* cp;
     float zOfst;
-    float range;
-    int boss;
+    float chkRange;
+    int eventBossEntryFlag;
     s = (AITargetSearchScratch*)ccSpadAlloc(sizeof(AITargetSearchScratch));
 
     ret = 0;
@@ -4826,16 +4826,16 @@ ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
     }
 
     if (chatCmdFlag == 2 && chatCmd == 0xE && strategy == 6) {
-        range = 2000.0f;
+        chkRange = 2000.0f;
     }
     else {
-        range = param->cautionRange;
+        chkRange = param->cautionRange;
     }
 
     if (targetType & 0xE0) {
         cmnd = cmndEneRoot;
         if (cmnd) {
-            boss = CheckBossEntry(0) ? 1 : 0;
+            eventBossEntryFlag = CheckBossEntry(0) ? 1 : 0;
 
             while (cmnd) {
                 if ((targetType & cmnd->base->type) && cmnd != bodyPtr) {
@@ -4856,7 +4856,7 @@ ccChar* ccAI::SearchTargetNear(int targetType, int forceFlag)
                         s->posP1[3] = 1.0f;
                         s->dist = sqrtf(sceVu0InnerProduct(s->posP1, s->posP1));
 
-                        if (boss || forceFlag || s->dist < range) {
+                        if (eventBossEntryFlag || forceFlag || s->dist < chkRange) {
                             if (s->distm >= s->dist || s->distm < 0.0f) {
                                 ret = cmnd;
                                 s->distm = s->dist;
@@ -5013,8 +5013,8 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
 
     s = (AITargetSearchScratch*)ccSpadAlloc(sizeof(AITargetSearchScratch));
     ret = 0;
-    unusedTargets[0] = 0;
-    unusedTargets[32] = 0;
+    SBUF_Buff[0] = 0;
+    SBUF_Buff[32] = 0;
     sceVu0CopyVector(s->posP0, bodyPtr->posP);
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
     zOfst = 0.8f * bodyPtr->base->height;
@@ -5043,10 +5043,10 @@ ccChar* ccAI::SearchDebuffUnusedEnemy(int sid)
                     if (s->dist < param->cautionRange) {
                         if (s->distm >= s->dist || s->distm < 0.0f) {
                             for (i = 31; i > 0; i--) {
-                                unusedTargets[i] = unusedTargets[i - 1];
+                                SBUF_Buff[i] = SBUF_Buff[i - 1];
                             }
 
-                            unusedTargets[0] = cmnd;
+                            SBUF_Buff[0] = cmnd;
                             ret = cmnd;
                             s->distm = s->dist;
                         }
@@ -5071,8 +5071,8 @@ ccChar* ccAI::SearchBuffUnusedFellow(int sid)
 
     s = (AITargetSearchScratch*)ccSpadAlloc(sizeof(AITargetSearchScratch));
     ret = 0;
-    unusedTargets[0] = 0;
-    unusedTargets[5] = 0;
+    SBUF_Buff[0] = 0;
+    SBUF_Buff[5] = 0;
     sceVu0CopyVector(s->posP0, bodyPtr->posP);
     sceVu0CopyVector(s->posW0, bodyPtr->pos);
     zOfst = 0.8f * bodyPtr->base->height;
@@ -5091,10 +5091,10 @@ ccChar* ccAI::SearchBuffUnusedFellow(int sid)
                     if (s->dist < param->cautionRange) {
                         if (s->distm >= s->dist || s->distm < 0.0f) {
                             for (i = 4; i > 0; i--) {
-                                unusedTargets[i] = unusedTargets[i - 1];
+                                SBUF_Buff[i] = SBUF_Buff[i - 1];
                             }
 
-                            unusedTargets[0] = cmnd;
+                            SBUF_Buff[0] = cmnd;
                             ret = cmnd;
                             s->distm = s->dist;
                         }
@@ -5199,7 +5199,7 @@ int ccAI::CheckDebuffSkillListNum()
 int ccAI::CheckHealHpSkill()
 {
     int i;
-    int sid;
+    int j;
     int chp;
     int result;
     ccSkillList sl;
@@ -5209,12 +5209,12 @@ int ccAI::CheckHealHpSkill()
 
     for (i = 0; i < std::ssize(sl); i++) {
         if (sl[i] != -1) {
-            sid = sl[i];
+            j = sl[i];
 
-            if ((unsigned int)(sid - 150) <= 4 || sid == 155) {
-                if (ccSkillCostCheck(bodyPtr, sid)) {
+            if ((unsigned int)(j - 150) <= 4 || j == 155) {
+                if (ccSkillCostCheck(bodyPtr, j)) {
                     // Heal tiers: 150 and 153 heal 150, 151 and 154 heal 400, 152 and 155 heal fully
-                    switch (sid) {
+                    switch (j) {
                     case 150:
                     case 153:
                         chp = 150;
@@ -5264,7 +5264,7 @@ int ccAI::CheckHealParty(float rate)
                 m |= 1;
             }
 
-            if (!pp->condition.dead && CheckNeedHealing(pp, rate)) {
+            if (!pp->condition.dead && CheckNeedHealingByRate(pp, rate)) {
                 m |= 2;
             }
 
@@ -5611,17 +5611,17 @@ int ccAI::SearchItemListBySkill(int n)
 {
     ccItemList* il;
     int i;
-    int result;
+    int m;
 
     il = saveData->GetItemList(bodyPtr->base->id);
 
     for (i = 0; i < 40; i++) {
         if (CheckUsableItem(il[i].category << 16)) {
             if (il[i].id != -1 && il[i].num) {
-                result = (il[i].category << 16) | il[i].id;
+                m = (il[i].category << 16) | il[i].id;
 
-                if (n == ccGetItemParam(result)->skillID) {
-                    return result;
+                if (n == ccGetItemParam(m)->skillID) {
+                    return m;
                 }
             }
         }
@@ -5780,9 +5780,9 @@ int ccAI::UseSkill(int sid, ccChar* target)
 {
     int result = 0;
     ccSpcChar* bp = (ccSpcChar*)bodyPtr;
-    ccCondition* cd = bp->GetCondition();
+    ccCondition* cp = bp->GetCondition();
 
-    if (bodyPtr->condition.sleep || cd->paralysis || cd->charm || cd->confusion) {
+    if (bodyPtr->condition.sleep || cp->paralysis || cp->charm || cp->confusion) {
         return -1;
     }
 
@@ -5865,7 +5865,7 @@ int ccAI::UseItem(int iid, ccChar* target)
     int i;
     int c;
     int result;
-    int num;
+    int n;
     ccSpcChar* bp;
     ccCondition* cp;
     result = 0;
@@ -5883,7 +5883,7 @@ int ccAI::UseItem(int iid, ccChar* target)
             goto cancel;
         }
 
-        if (!(num = CheckItemList(iid))) {
+        if (!(n = CheckItemList(iid))) {
             goto cancel;
         }
 
@@ -5899,8 +5899,8 @@ int ccAI::UseItem(int iid, ccChar* target)
 
         ConsumeItemList(iid);
 
-        if (num == 1) {
-            ChatMessageLastItem(iid);
+        if (n == 1) {
+            ChatMessageUseLastItem(iid);
         }
         else {
             ChatMessageUseItem(iid);
@@ -5993,7 +5993,7 @@ void ccAI::ChangeMode(int n, int f)
 }
 
 // Below full HP, or below healRate percent in battle
-int ccAI::CheckNeedHealing(ccChar* tp, float rate)
+int ccAI::CheckNeedHealingByRate(ccChar* tp, float rate)
 {
     int result;
     int n;
@@ -6003,7 +6003,8 @@ int ccAI::CheckNeedHealing(ccChar* tp, float rate)
         tp = bodyPtr;
     }
 
-    if (tp->condition.dead != 0 && tp->condition.dead != 5) {
+    ccCondition* cd = tp->GetCondition();
+    if (cd->dead != 0 && cd->dead != 5) {
         return 0;
     }
 
@@ -6610,7 +6611,6 @@ int ccAI::ReadSysMsg()
     int of;
     int result;
     ccChar* tp;
-    int sid;
 
     of = 0;
     result = 0;
@@ -6769,7 +6769,8 @@ int ccAI::ReadSysMsg()
             if (!ocarinaUseFlag) {
                 n = m->name & 0xFFFF;
                 tp = ccAISysMsgCheckEntryChar(n);
-                if ((tp->condition.dead == 0 || tp->condition.dead == 5) && tp->HP != tp->GetMaxHP()) {
+                int dead = tp->condition.dead;
+                if ((dead == 0 || dead == 5) && tp->HP != tp->GetMaxHP()) {
                     result = UseSkill(SearchHealSkill(tp), tp);
                     if (result == -1) {
                         ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
@@ -6784,7 +6785,8 @@ int ccAI::ReadSysMsg()
             if (!ocarinaUseFlag) {
                 n = m->name & 0xFFFF;
                 tp = ccAISysMsgCheckEntryChar(n);
-                if ((tp->condition.dead == 0 || tp->condition.dead == 5) && CheckConditionMinus(tp, -1)) {
+                int dead = tp->condition.dead;
+                if ((dead == 0 || dead == 5) && CheckConditionMinus(tp, -1)) {
                     result = UseSkill(0xB2, tp);
                     if (result == -1) {
                         ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
@@ -6799,7 +6801,8 @@ int ccAI::ReadSysMsg()
             if (!ocarinaUseFlag) {
                 n = m->name & 0xFFFF;
                 tp = ccAISysMsgCheckEntryChar(n);
-                if ((tp->condition.dead == 0 || tp->condition.dead == 5) && CheckConditionMinus(tp, -2)) {
+                int dead = tp->condition.dead;
+                if ((dead == 0 || dead == 5) && CheckConditionMinus(tp, -2)) {
                     result = UseSkill(0xB3, tp);
                     if (result == -1) {
                         ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
@@ -6814,7 +6817,8 @@ int ccAI::ReadSysMsg()
             if (!ocarinaUseFlag) {
                 n = m->name & 0xFFFF;
                 tp = ccAISysMsgCheckEntryChar(n);
-                if (tp->condition.dead == 2 || tp->condition.dead == 3 || tp->condition.dead == 4) {
+                int dead;
+                if ((dead = tp->condition.dead) == 2 || dead == 3 || dead == 4) {
                     result = UseSkill(0xB4, tp);
                     if (result == -1) {
                         ccAISysMsgSend(m->name, m->state, m->sender, m->receiver, m->priority, 45);
@@ -6830,13 +6834,17 @@ int ccAI::ReadSysMsg()
                 tp = (ccChar*)m->pointer;
                 // Skip targets the skill cannot help
                 if (m->param == 0xB4) {
-                    if (tp->condition.dead != 2 && tp->condition.dead != 3 && tp->condition.dead != 4) {
+                    int dead = tp->condition.dead;
+                    if (dead != 2 && dead != 3 && dead != 4) {
                         break;
                     }
                 }
-                else if ((tp->condition.dead != 0 && tp->condition.dead != 5) || ((ccGetSkillParam(m->param)->type & 0x40000) && tp->HP == tp->GetMaxHP())
-                         || (m->param == 0xB2 && !CheckConditionMinus(tp, -1)) || (m->param == 0xB3 && !CheckConditionMinus(tp, -2))) {
-                    break;
+                else {
+                    int dead = tp->condition.dead;
+                    if ((dead != 0 && dead != 5) || ((ccGetSkillParam(m->param)->type & 0x40000) && tp->HP == tp->GetMaxHP())
+                        || (m->param == 0xB2 && !CheckConditionMinus(tp, -1)) || (m->param == 0xB3 && !CheckConditionMinus(tp, -2))) {
+                        break;
+                    }
                 }
 
                 result = UseSkill(m->param, tp);
@@ -6862,15 +6870,20 @@ int ccAI::ReadSysMsg()
             if (!ocarinaUseFlag) {
                 tp = (ccChar*)m->pointer;
                 if (ccGetItemParam(m->param)->skillID == 0xB4) {
-                    if (tp->condition.dead != 2 && tp->condition.dead != 3 && tp->condition.dead != 4) {
+                    int dead = tp->condition.dead;
+                    if (dead != 2 && dead != 3 && dead != 4) {
                         break;
                     }
                 }
-                else if ((tp->condition.dead != 0 && tp->condition.dead != 5)
-                         || ((sid = ccGetItemParam(m->param)->skillID) != -1 && (ccGetSkillParam(sid)->type & 0x40000) && tp->HP == tp->GetMaxHP())
-                         || (ccGetItemParam(m->param)->skillID == 0xB2 && !CheckConditionMinus(tp, -1))
-                         || (ccGetItemParam(m->param)->skillID == 0xB3 && !CheckConditionMinus(tp, -2))) {
-                    break;
+                else {
+                    int s;
+                    int dead = tp->condition.dead;
+                    if ((dead != 0 && dead != 5)
+                        || ((s = ccGetItemParam(m->param)->skillID) != -1 && (ccGetSkillParam(s)->type & 0x40000) && tp->HP == tp->GetMaxHP())
+                        || (ccGetItemParam(m->param)->skillID == 0xB2 && !CheckConditionMinus(tp, -1))
+                        || (ccGetItemParam(m->param)->skillID == 0xB3 && !CheckConditionMinus(tp, -2))) {
+                        break;
+                    }
                 }
 
                 result = UseItem(m->param, tp);
@@ -6896,13 +6909,17 @@ int ccAI::ReadSysMsg()
                 n = m->name & 0xFFFF;
                 tp = ccAISysMsgCheckEntryChar(n);
                 if ((m->name & 0xFFFF0000) == 0xB0000) {
-                    if (tp->condition.dead != 2 && tp->condition.dead != 3 && tp->condition.dead != 4) {
+                    int dead = tp->condition.dead;
+                    if (dead != 2 && dead != 3 && dead != 4) {
                         break;
                     }
                 }
-                else if ((tp->condition.dead != 0 && tp->condition.dead != 5) || ((m->name & 0xFFFF0000) == 0x80000 && tp->HP == tp->GetMaxHP())
-                         || ((m->name & 0xFFFF0000) == 0x90000 && !CheckConditionMinus(tp, -1)) || ((m->name & 0xFFFF0000) == 0xA0000 && !CheckConditionMinus(tp, -2))) {
-                    break;
+                else {
+                    int dead = tp->condition.dead;
+                    if ((dead != 0 && dead != 5) || ((m->name & 0xFFFF0000) == 0x80000 && tp->HP == tp->GetMaxHP())
+                        || ((m->name & 0xFFFF0000) == 0x90000 && !CheckConditionMinus(tp, -1)) || ((m->name & 0xFFFF0000) == 0xA0000 && !CheckConditionMinus(tp, -2))) {
+                        break;
+                    }
                 }
 
                 result = UseItem(m->param, tp);
@@ -6957,7 +6974,7 @@ int ccAI::ReadSysMsg2()
             battleFlag = 0;
         }
 
-        maxDamage = 0;
+        damageMax = 0;
     }
 
     return result;
@@ -7191,10 +7208,10 @@ ccAISysMsg* ccAISystem::SearchHistoryMessageP(int n, int p, int t, void* ptr)
 }
 
 // A queued skill or item message for r whose skill has type 2
-ccAISysMsg* ccAISystem::SearchQueuedBuff(unsigned short r)
+ccAISysMsg* ccAISystem::SearchDelayMessageBuff(unsigned short r)
 {
     int i;
-    int s;
+    int sid;
 
     for (i = 0; i < std::ssize(msgBuff); i++) {
         if (msgBuff[i].state) {
@@ -7203,11 +7220,11 @@ ccAISysMsg* ccAISystem::SearchQueuedBuff(unsigned short r)
             }
 
             if ((msgBuff[i].name & 0xFFFF0000) == 0x70000 && msgBuff[i].receiver == r) {
-                if ((s = ccGetItemParam(msgBuff[i].param)->skillID) == -1) {
+                if ((sid = ccGetItemParam(msgBuff[i].param)->skillID) == -1) {
                     continue;
                 }
 
-                if (ccSkillCheckType(s) == 2) {
+                if (ccSkillCheckType(sid) == 2) {
                     return &msgBuff[i];
                 }
             }
@@ -7218,10 +7235,10 @@ ccAISysMsg* ccAISystem::SearchQueuedBuff(unsigned short r)
 }
 
 // A queued skill or item message for r whose skill has type -2
-ccAISysMsg* ccAISystem::SearchQueuedDebuff(unsigned short r)
+ccAISysMsg* ccAISystem::SearchDelayMessageDebuff(unsigned short r)
 {
     int i;
-    int s;
+    int sid;
 
     for (i = 0; i < std::ssize(msgBuff); i++) {
         if (msgBuff[i].state) {
@@ -7230,11 +7247,11 @@ ccAISysMsg* ccAISystem::SearchQueuedDebuff(unsigned short r)
             }
 
             if ((msgBuff[i].name & 0xFFFF0000) == 0x70000 && msgBuff[i].receiver == r) {
-                if ((s = ccGetItemParam(msgBuff[i].param)->skillID) == -1) {
+                if ((sid = ccGetItemParam(msgBuff[i].param)->skillID) == -1) {
                     continue;
                 }
 
-                if (ccSkillCheckType(s) == -2) {
+                if (ccSkillCheckType(sid) == -2) {
                     return &msgBuff[i];
                 }
             }
@@ -7244,11 +7261,9 @@ ccAISysMsg* ccAISystem::SearchQueuedDebuff(unsigned short r)
     return 0;
 }
 
-// As SearchQueuedBuff, then through the history (the last t ticks, or all for -1)
-ccAISysMsg* ccAISystem::SearchBuffMessage(unsigned short r, int t)
+// As SearchDelayMessageBuff, then through the history (the last t ticks, or all for -1)
+ccAISysMsg* ccAISystem::SearchMessageBuff(unsigned short r, int t)
 {
-    int s;
-
     for (int i = 0; i < std::ssize(msgBuff); i++) {
         if (msgBuff[i].state) {
             if ((msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].receiver == r && ccSkillCheckType(msgBuff[i].param) == 2) {
@@ -7256,11 +7271,12 @@ ccAISysMsg* ccAISystem::SearchBuffMessage(unsigned short r, int t)
             }
 
             if ((msgBuff[i].name & 0xFFFF0000) == 0x70000 && msgBuff[i].receiver == r) {
-                if ((s = ccGetItemParam(msgBuff[i].param)->skillID) == -1) {
+                int sid = ccGetItemParam(msgBuff[i].param)->skillID;
+                if (sid == -1) {
                     continue;
                 }
 
-                if (ccSkillCheckType(s) == 2) {
+                if (ccSkillCheckType(sid) == 2) {
                     return &msgBuff[i];
                 }
             }
@@ -7274,11 +7290,12 @@ ccAISysMsg* ccAISystem::SearchBuffMessage(unsigned short r, int t)
             }
 
             if ((msgHistory[i].name & 0xFFFF0000) == 0x70000 && msgHistory[i].receiver == r) {
-                if ((s = ccGetItemParam(msgHistory[i].param)->skillID) == -1) {
+                int sid = ccGetItemParam(msgHistory[i].param)->skillID;
+                if (sid == -1) {
                     continue;
                 }
 
-                if (ccSkillCheckType(s) == 2) {
+                if (ccSkillCheckType(sid) == 2) {
                     return &msgHistory[i];
                 }
             }
@@ -7302,11 +7319,12 @@ ccAISysMsg* ccAISystem::SearchBuffMessage(unsigned short r, int t)
             }
 
             if ((msgHistory[i].name & 0xFFFF0000) == 0x70000 && msgHistory[i].receiver == r) {
-                if ((s = ccGetItemParam(msgHistory[i].param)->skillID) == -1) {
+                int sid = ccGetItemParam(msgHistory[i].param)->skillID;
+                if (sid == -1) {
                     continue;
                 }
 
-                if (ccSkillCheckType(s) == 2) {
+                if (ccSkillCheckType(sid) == 2) {
                     return &msgHistory[i];
                 }
             }
@@ -7322,25 +7340,25 @@ ccAISysMsg* ccAISystem::SearchBuffMessage(unsigned short r, int t)
     return 0;
 }
 
-ccAISysMsg* ccAISystem::SearchResurrectMessage(unsigned short s, unsigned short r, int t)
+ccAISysMsg* ccAISystem::SearchMessageResurrect(unsigned short tid, unsigned short rid, int t)
 {
     for (int i = 0; i < std::ssize(msgBuff); i++) {
         if (msgBuff[i].state) {
-            if ((msgBuff[i].name & 0xFFFF0000) == 0x50000 && (s == 0xFFFF || (msgBuff[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgBuff[i].receiver == r)) {
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x50000 && (tid == 0xFFFF || (msgBuff[i].name & 0xFFFF) == tid) && (rid == 0xFFFF || msgBuff[i].receiver == rid)) {
                 return &msgBuff[i];
             }
 
-            if ((msgBuff[i].name & 0xFFFF0000) == 0xB0000 && (s == 0xFFFF || (msgBuff[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgBuff[i].receiver == r)) {
+            if ((msgBuff[i].name & 0xFFFF0000) == 0xB0000 && (tid == 0xFFFF || (msgBuff[i].name & 0xFFFF) == tid) && (rid == 0xFFFF || msgBuff[i].receiver == rid)) {
                 return &msgBuff[i];
             }
 
-            if ((msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].param == 180 && (s == 0xFFFF || (msgBuff[i].name & 0xFFFF) == s)
-                && (r == 0xFFFF || msgBuff[i].receiver == r)) {
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x60000 && msgBuff[i].param == 180 && (tid == 0xFFFF || (msgBuff[i].name & 0xFFFF) == tid)
+                && (rid == 0xFFFF || msgBuff[i].receiver == rid)) {
                 return &msgBuff[i];
             }
 
-            if ((msgBuff[i].name & 0xFFFF0000) == 0x70000 && ccGetItemParam(msgBuff[i].param)->skillID == 180 && (s == 0xFFFF || (msgBuff[i].name & 0xFFFF) == s)
-                && (r == 0xFFFF || msgBuff[i].receiver == r)) {
+            if ((msgBuff[i].name & 0xFFFF0000) == 0x70000 && ccGetItemParam(msgBuff[i].param)->skillID == 180 && (tid == 0xFFFF || (msgBuff[i].name & 0xFFFF) == tid)
+                && (rid == 0xFFFF || msgBuff[i].receiver == rid)) {
                 return &msgBuff[i];
             }
         }
@@ -7348,21 +7366,21 @@ ccAISysMsg* ccAISystem::SearchResurrectMessage(unsigned short s, unsigned short 
 
     if (t == -1) {
         for (int i = 0; i < std::ssize(msgHistory); i++) {
-            if ((msgHistory[i].name & 0xFFFF0000) == 0x50000 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x50000 && (tid == 0xFFFF || (msgHistory[i].name & 0xFFFF) == tid) && (rid == 0xFFFF || msgHistory[i].receiver == rid)) {
                 return &msgHistory[i];
             }
 
-            if ((msgHistory[i].name & 0xFFFF0000) == 0xB0000 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0xB0000 && (tid == 0xFFFF || (msgHistory[i].name & 0xFFFF) == tid) && (rid == 0xFFFF || msgHistory[i].receiver == rid)) {
                 return &msgHistory[i];
             }
 
-            if ((msgHistory[i].name & 0xFFFF0000) == 0x60000 && msgHistory[i].param == 180 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s)
-                && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x60000 && msgHistory[i].param == 180 && (tid == 0xFFFF || (msgHistory[i].name & 0xFFFF) == tid)
+                && (rid == 0xFFFF || msgHistory[i].receiver == rid)) {
                 return &msgHistory[i];
             }
 
-            if ((msgHistory[i].name & 0xFFFF0000) == 0x70000 && ccGetItemParam(msgHistory[i].param)->skillID == 180 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s)
-                && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x70000 && ccGetItemParam(msgHistory[i].param)->skillID == 180 && (tid == 0xFFFF || (msgHistory[i].name & 0xFFFF) == tid)
+                && (rid == 0xFFFF || msgHistory[i].receiver == rid)) {
                 return &msgHistory[i];
             }
         }
@@ -7380,21 +7398,21 @@ ccAISysMsg* ccAISystem::SearchResurrectMessage(unsigned short s, unsigned short 
         c = 0;
 
         while (msgHistory[i].deliveryTime >= e) {
-            if ((msgHistory[i].name & 0xFFFF0000) == 0x50000 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x50000 && (tid == 0xFFFF || (msgHistory[i].name & 0xFFFF) == tid) && (rid == 0xFFFF || msgHistory[i].receiver == rid)) {
                 return &msgHistory[i];
             }
 
-            if ((msgHistory[i].name & 0xFFFF0000) == 0xB0000 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s) && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0xB0000 && (tid == 0xFFFF || (msgHistory[i].name & 0xFFFF) == tid) && (rid == 0xFFFF || msgHistory[i].receiver == rid)) {
                 return &msgHistory[i];
             }
 
-            if ((msgHistory[i].name & 0xFFFF0000) == 0x60000 && msgHistory[i].param == 180 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s)
-                && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x60000 && msgHistory[i].param == 180 && (tid == 0xFFFF || (msgHistory[i].name & 0xFFFF) == tid)
+                && (rid == 0xFFFF || msgHistory[i].receiver == rid)) {
                 return &msgHistory[i];
             }
 
-            if ((msgHistory[i].name & 0xFFFF0000) == 0x70000 && ccGetItemParam(msgHistory[i].param)->skillID == 180 && (s == 0xFFFF || (msgHistory[i].name & 0xFFFF) == s)
-                && (r == 0xFFFF || msgHistory[i].receiver == r)) {
+            if ((msgHistory[i].name & 0xFFFF0000) == 0x70000 && ccGetItemParam(msgHistory[i].param)->skillID == 180 && (tid == 0xFFFF || (msgHistory[i].name & 0xFFFF) == tid)
+                && (rid == 0xFFFF || msgHistory[i].receiver == rid)) {
                 return &msgHistory[i];
             }
             if (--i < 0) {
@@ -7410,17 +7428,17 @@ ccAISysMsg* ccAISystem::SearchResurrectMessage(unsigned short s, unsigned short 
 }
 
 // A queued or delivered message of class n (name's high 16 bits) with parameter p
-ccAISysMsg* ccAISystem::SearchClassMessageP(unsigned int n, int p, int t)
+ccAISysMsg* ccAISystem::SearchMessageUseSomething(int n, int p, int t)
 {
     for (int i = 0; i < std::ssize(msgBuff); i++) {
-        if (msgBuff[i].state && (msgBuff[i].name & 0xFFFF0000) == n && msgBuff[i].param == p) {
+        if (msgBuff[i].state && (msgBuff[i].name & 0xFFFF0000) == static_cast<unsigned int>(n) && msgBuff[i].param == p) {
             return &msgBuff[i];
         }
     }
 
     if (t == -1) {
         for (int i = 0; i < std::ssize(msgHistory); i++) {
-            if ((msgHistory[i].name & 0xFFFF0000) == n && msgHistory[i].param == p) {
+            if ((msgHistory[i].name & 0xFFFF0000) == static_cast<unsigned int>(n) && msgHistory[i].param == p) {
                 return &msgHistory[i];
             }
         }
@@ -7438,7 +7456,7 @@ ccAISysMsg* ccAISystem::SearchClassMessageP(unsigned int n, int p, int t)
         c = 0;
 
         while (msgHistory[i].deliveryTime >= e) {
-            if ((msgHistory[i].name & 0xFFFF0000) == n && msgHistory[i].param == p) {
+            if ((msgHistory[i].name & 0xFFFF0000) == static_cast<unsigned int>(n) && msgHistory[i].param == p) {
                 return &msgHistory[i];
             }
             if (--i < 0) {
@@ -7644,19 +7662,19 @@ ccChar* ccAISysMsgCheckEntryChar(int n)
     return ccAISys->CheckEntryChar(n);
 }
 
-ccAISysMsg* ccAISysMsgSearchQueuedBuff(unsigned short r)
+ccAISysMsg* ccAISysMsgSearchDelayBuff(unsigned short r)
 {
-    return ccAISys->SearchQueuedBuff(r);
+    return ccAISys->SearchDelayMessageBuff(r);
 }
 
-ccAISysMsg* ccAISysMsgSearchQueuedDebuff(unsigned short r)
+ccAISysMsg* ccAISysMsgSearchDelayDebuff(unsigned short r)
 {
-    return ccAISys->SearchQueuedDebuff(r);
+    return ccAISys->SearchDelayMessageDebuff(r);
 }
 
 ccAISysMsg* ccAISysMsgSearchBuff(unsigned short r, int t)
 {
-    return ccAISys->SearchBuffMessage(r, t);
+    return ccAISys->SearchMessageBuff(r, t);
 }
 
 int ccAISysMsgDeleteDelay(unsigned int n, unsigned short s, unsigned short r)
@@ -7689,13 +7707,13 @@ int ccAI::ChatCommandExecute()
     }
     switch (chatCmd) {
     case 11:
-        if (targetPtr != targetPtrAtkCmd || mode != 3) {
+        if (targetPtr != targetPtrAssign || mode != 3) {
             if (bp->skillID == 1) {
                 StopNormalAttack();
             }
             if (!bp->skillID) {
                 targetFlag = 1;
-                targetPtr = targetPtrAtkCmd;
+                targetPtr = targetPtrAssign;
                 if (bp->CheckAction(0)) {
                     bp->targetChar = targetPtr;
                 }
@@ -7825,10 +7843,10 @@ int ccAI::ChatCommandExecute()
         if (bp->skillID == 1) {
             StopNormalAttack();
         }
-        if (!ccMenu->idolUse && ccMenu->CheckMenuType() == -1 && !bp->skillID && bp->CheckAction(0)) {
+        if (!ccMenu->boxOpen && ccMenu->CheckMenuType() == -1 && !bp->skillID && bp->CheckAction(0)) {
             ccUseItemRequest(bodyPtr, bodyPtr, 0xD0001, 0);
             if (!ConsumeItemList(0xD0001)) {
-                ChatMessageLastItem(0xD0001);
+                ChatMessageUseLastItem(0xD0001);
             }
             else {
                 ChatMessageUseOcarina();
@@ -7940,7 +7958,7 @@ int ccAI::MessageIndex()
 
     result = bodyPtr->base->id;
 
-    if (result == 1 && saveData->GetTalkNum(1)) {
+    if (result == 1 && saveData->CheckTalkNum(1)) {
         result = 21;
     }
 
@@ -7973,7 +7991,7 @@ void ccAI::ChatMessageAccept()
     }
 }
 
-void ccAI::ChatMessageUseSkillAccept()
+void ccAI::ChatMessageSkillAttackAccept()
 {
     ccSpcChar* bp;
 
@@ -8508,7 +8526,7 @@ void ccAI::ChatMessageChatCmdAccept(int cmd)
     case 0:
     case 13:
     case 14:
-        ChatMessageUseSkillAccept();
+        ChatMessageSkillAttackAccept();
         break;
 
     case 15:
@@ -8595,7 +8613,7 @@ void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
     int fatal;
     int small;
     int max;
-    int def;
+    int n;
     bp = (ccSpcChar*)bodyPtr;
 
     if (dmg < 0) {
@@ -8607,19 +8625,19 @@ void ccAI::ChatMessageAttack(ccChar* tp, int dmg, int sid)
 
     if (bp->partyFlag == 1) {
         if (dmg == 0) {
-            def = getExdefense(tp, sid);
+            n = ccCheckResist(tp, sid);
 
-            if (def & 1) {
-                ChatMessagePhysicalTolerance();
+            if (n & 1) {
+                ChatMessagePhysicGuard();
                 return;
             }
 
-            if (def & 2) {
-                ChatMessageMagicalTolerance();
+            if (n & 2) {
+                ChatMessageMagicGuard();
                 return;
             }
 
-            if (def && atkMsgCnt >= 0) {
+            if (n && atkMsgCnt >= 0) {
                 ChatMessageAttributeGuard(ccSkillAttributeCheck(sid));
 
                 atkMsgCnt = -3;
@@ -9044,67 +9062,67 @@ void ccAI::ChatMessageWalkingTalk()
     }
 }
 
-void ccAI::ChatMessagePhysicalTolerance()
+void ccAI::ChatMessagePhysicGuard()
 {
     ccSpcChar* bp;
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
-        ChatMessage(physicalToleranceMessages[MessageIndex()], 0, 0, 0);
+        ChatMessage(physicGuardMessages[MessageIndex()], 0, 0, 0);
     }
 }
 
-void ccAI::ChatMessageMagicalTolerance()
+void ccAI::ChatMessageMagicGuard()
 {
     ccSpcChar* bp;
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
-        ChatMessage(magicalToleranceMessages[MessageIndex()], 0, 0, 0);
+        ChatMessage(magicGuardMessages[MessageIndex()], 0, 0, 0);
     }
 }
 
 void ccAI::ChatMessageUseItem(int iid)
 {
     ccSpcChar* bp;
-    const char* iname;
+    ccItemParam* ip;
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
-        iname = ccGetItemParam(iid)->name;
-        ChatMessage(useItemMessages[MessageIndex()], 0, iname, 0);
+        ip = ccGetItemParam(iid);
+        ChatMessage(useItemMessages[MessageIndex()], 0, ip->name, 0);
     }
 }
 
-void ccAI::ChatMessageLastItem(int iid)
+void ccAI::ChatMessageUseLastItem(int iid)
 {
     ccSpcChar* bp;
-    const char* iname;
+    ccItemParam* ip;
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
-        iname = ccGetItemParam(iid)->name;
-        ChatMessage(lastItemMessages[MessageIndex()], 0, iname, 0);
+        ip = ccGetItemParam(iid);
+        ChatMessage(useLastItemMessages[MessageIndex()], 0, ip->name, 0);
     }
 }
 
-void ccAI::ChatMessageNoMoreBuff()
-{
-    ccSpcChar* bp;
-
-    bp = (ccSpcChar*)bodyPtr;
-    if (bp->partyFlag == 1) {
-        ChatMessage(noMoreBuffMessages[MessageIndex()], 0, 0, 0);
-    }
-}
-
-void ccAI::ChatMessageNoMoreDebuff()
+void ccAI::ChatMessageOutOfBuff()
 {
     ccSpcChar* bp;
 
     bp = (ccSpcChar*)bodyPtr;
     if (bp->partyFlag == 1) {
-        ChatMessage(noMoreDebuffMessages[MessageIndex()], 0, 0, 0);
+        ChatMessage(outOfBuffMessages[MessageIndex()], 0, 0, 0);
+    }
+}
+
+void ccAI::ChatMessageOutOfDebuff()
+{
+    ccSpcChar* bp;
+
+    bp = (ccSpcChar*)bodyPtr;
+    if (bp->partyFlag == 1) {
+        ChatMessage(outOfDebuffMessages[MessageIndex()], 0, 0, 0);
     }
 }
 
@@ -9160,7 +9178,7 @@ int ccAI::Reconnoiter()
             }
         }
         else if (strategy == 4) {
-            if (targetPtr != targetPtrAtkCmd || mode != 3) {
+            if (targetPtr != targetPtrAssign || mode != 3) {
                 if (bp->skillID == 1) {
                     StopNormalAttack();
                 }
@@ -9168,7 +9186,7 @@ int ccAI::Reconnoiter()
                 if (!bp->skillID) {
                     followSW = 0;
                     targetFlag = 1;
-                    targetPtr = targetPtrAtkCmd;
+                    targetPtr = targetPtrAssign;
 
                     if (bp->CheckAction(0)) {
                         bp->targetChar = targetPtr;
@@ -9337,19 +9355,19 @@ int ccAI::CheckTargetConditionBySkill(ccChar* tp, int sid)
 }
 
 // By skill or item, on the nearest enemy without sid
-int ccAI::DebuffForUnusedEnemy(int sid, int mode)
+int ccAI::DebuffForUnusedEnemy(int sid, int sw)
 {
     int si;
     int iid;
     int nm;
     int m;
-    int j;
+    int nn;
     ccChar* p;
     si = 0;
-    j = 0;
+    nn = 0;
     p = 0;
 
-    if (CheckSkillList(sid) && ((mode == 2 && ccSkillMaxCostCheck(bodyPtr, sid)) || ccSkillCostCheck(bodyPtr, sid))) {
+    if (CheckSkillList(sid) && ((sw == 2 && ccSkillCostCheckMax(bodyPtr, sid)) || ccSkillCostCheck(bodyPtr, sid))) {
         si = 1;
     }
 
@@ -9359,10 +9377,10 @@ int ccAI::DebuffForUnusedEnemy(int sid, int mode)
     }
 
     if (ccGetSkillParam(sid)->type & 0x6000) {
-        if (ccAISys->SearchClassMessageP(0x60000, sid, 90)) {
+        if (ccAISys->SearchMessageUseSomething(0x60000, sid, 90)) {
             return 0;
         }
-        if (iid != -1 && ccAISys->SearchClassMessageP(0x70000, iid, 90)) {
+        if (iid != -1 && ccAISys->SearchMessageUseSomething(0x70000, iid, 90)) {
             return 0;
         }
     }
@@ -9373,13 +9391,13 @@ int ccAI::DebuffForUnusedEnemy(int sid, int mode)
             p = SearchDebuffUnusedEnemy(sid);
         }
         else {
-            p = unusedTargets[++j];
+            p = SBUF_Buff[++nn];
         }
         if (!p) {
             return 0;
         }
 
-        if (mode) {
+        if (sw) {
             return 1;
         }
 
@@ -9405,19 +9423,19 @@ int ccAI::DebuffForUnusedEnemy(int sid, int mode)
     return 0;
 }
 
-int ccAI::BuffForUnusedFellow(int sid, int mode)
+int ccAI::BuffForUnusedFellow(int sid, int sw)
 {
     int si;
     int iid;
     int nm;
     int m;
-    int j;
+    int nn;
     ccChar* p;
     si = 0;
-    j = 0;
+    nn = 0;
     p = 0;
 
-    if (CheckSkillList(sid) && ((mode == 2 && ccSkillMaxCostCheck(bodyPtr, sid)) || ccSkillCostCheck(bodyPtr, sid))) {
+    if (CheckSkillList(sid) && ((sw == 2 && ccSkillCostCheckMax(bodyPtr, sid)) || ccSkillCostCheck(bodyPtr, sid))) {
         si = 1;
     }
 
@@ -9427,10 +9445,10 @@ int ccAI::BuffForUnusedFellow(int sid, int mode)
     }
 
     if (ccGetSkillParam(sid)->type & 0x6000) {
-        if (ccAISys->SearchClassMessageP(0x60000, sid, 90)) {
+        if (ccAISys->SearchMessageUseSomething(0x60000, sid, 90)) {
             return 0;
         }
-        if (iid != -1 && ccAISys->SearchClassMessageP(0x70000, iid, 90)) {
+        if (iid != -1 && ccAISys->SearchMessageUseSomething(0x70000, iid, 90)) {
             return 0;
         }
     }
@@ -9441,13 +9459,13 @@ int ccAI::BuffForUnusedFellow(int sid, int mode)
             p = SearchBuffUnusedFellow(sid);
         }
         else {
-            p = unusedTargets[++j];
+            p = SBUF_Buff[++nn];
         }
         if (!p) {
             return 0;
         }
 
-        if (mode) {
+        if (sw) {
             return 1;
         }
 
@@ -10160,7 +10178,7 @@ int ccAI::CheckSolution(int n, ccChar* tp)
 
     case 0x50000:
     case 0xB0000:
-        return ccAISys->SearchResurrectMessage(c, 0xFFFF, 90) != 0;
+        return ccAISys->SearchMessageResurrect(c, 0xFFFF, 90) != 0;
 
     default:
         return 0;
@@ -10258,7 +10276,7 @@ int ccAI::ChatCommandHealPlz()
         }
     }
 
-    ccChar* bp = bodyPtr;
+    ccSpcChar* bp = static_cast<ccSpcChar*>(bodyPtr);
     ccCondition* cd = bp->GetCondition();
     if (bp->condition.confusion || cd->sleep || cd->charm || cd->paralysis || cd->dead) {
         return 0;
@@ -10268,7 +10286,7 @@ int ccAI::ChatCommandHealPlz()
         return result;
     }
 
-    if (!((ccSpcChar*)bp)->CheckAction(6) && !((ccSpcChar*)bp)->CheckAction(7)) {
+    if (!bp->CheckAction(6) && !bp->CheckAction(7)) {
         return 0;
     }
 
@@ -10306,7 +10324,7 @@ int ccAI::ChatCommandHealPlz()
 }
 
 // Returns 1 if it acts itself
-int ccAI::ResurrectSPC(int danger)
+int ccAI::ResurrectSPC(int sw)
 {
     int i;
     int nm;
@@ -10333,7 +10351,7 @@ int ccAI::ResurrectSPC(int danger)
                 cd = &tp->condition;
                 if (cd->dead != 0 && cd->dead != 5) {
                     if (!CheckSolution(0x50000, tp)) {
-                        if (!danger) {
+                        if (!sw) {
                             if (sid == 1) {
                                 SysMsgFromMeToMe(0x50000, tp, GetFirstTime() ? 30 : 1, 0, 0);
 
@@ -10432,7 +10450,7 @@ int ccAI::ResurrectSPC(int danger)
 }
 
 // Null target: lowest HP under rate%; 1 if it acts itself
-int ccAI::HealSPC(ccChar* target, float rate, int danger)
+int ccAI::HealSPC(ccChar* target, float rate, int sw)
 {
     int i;
     int nm;
@@ -10440,7 +10458,7 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
     int mhp;
     int msp;
     int bf;
-    int dmg;
+    int thp;
     ccSpcChar* tp;
     ccSpcChar* cp;
     ccSpcChar* op;
@@ -10498,14 +10516,14 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
         return 0;
     }
 
-    dmg = tp->GetMaxHP() - tp->GetHP();
+    thp = tp->GetMaxHP() - tp->GetHP();
 
     // A heal skill is tried before an item unless in danger. mhp now holds
     // the skill's recovery.
-    if (!danger) {
+    if (!sw) {
         mhp = CheckHealHpSkill();
         if (mhp) {
-            if (!selfFlag && mhp < dmg && game->inBattle != 1) {
+            if (!selfFlag && mhp < thp && game->inBattle != 1) {
                 op = (ccSpcChar*)CheckHealSkillOtherSPC(mhp);
                 if (op) {
                     if (checkHealSkillOtherSPCFlag == -1 && ((rand() >> 3) & 1)) {
@@ -10525,14 +10543,14 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
             return 1;
         }
 
-        iid = SearchItemListByHeal(dmg);
+        iid = SearchItemListByHeal(thp);
         if (iid == -1) {
             return 0;
         }
 
         if (!selfFlag) {
             if (game->inBattle != 1) {
-                op = (ccSpcChar*)CheckHealSkillOtherSPC(itemHealPoint(iid));
+                op = (ccSpcChar*)CheckHealSkillOtherSPC(ccCheckItemRecoveryValue(iid));
                 if (op) {
                     if (checkHealSkillOtherSPCFlag == -1 || (rand() >> 3)) {
                         nm = tp->CheckSysMsgID();
@@ -10558,11 +10576,11 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
         return 1;
     }
     else {
-        iid = SearchItemListByHeal(dmg);
+        iid = SearchItemListByHeal(thp);
         if (iid != -1) {
             if (!selfFlag) {
                 if (game->inBattle != 1) {
-                    op = (ccSpcChar*)CheckHealSkillOtherSPC(itemHealPoint(iid));
+                    op = (ccSpcChar*)CheckHealSkillOtherSPC(ccCheckItemRecoveryValue(iid));
                     if (op) {
                         if (checkHealSkillOtherSPCFlag == -1 || (rand() >> 3)) {
                             nm = tp->CheckSysMsgID();
@@ -10599,7 +10617,7 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
 
         mhp = CheckHealHpSkill();
         if (mhp) {
-            if (!selfFlag && mhp < dmg && game->inBattle != 1) {
+            if (!selfFlag && mhp < thp && game->inBattle != 1) {
                 op = (ccSpcChar*)CheckHealSkillOtherSPC(mhp);
                 if (op) {
                     if (checkHealSkillOtherSPCFlag == -1 && ((rand() >> 3) & 1)) {
@@ -10626,23 +10644,23 @@ int ccAI::HealSPC(ccChar* target, float rate, int danger)
 // Out of battle; returns 1 if a recovery started
 int ccAI::HealPlzNormalMode()
 {
-    int danger;
+    int eFlag;
 
-    danger = 0;
-    if (CheckPartyDanger() == 1) {
-        danger = 1;
+    eFlag = 0;
+    if (EmergencyCheck() == 1) {
+        eFlag = 1;
     }
 
-    if (CureOnlyCharmConfusionOtherSPC(danger)) {
+    if (CureOnlyCharmConfusionOtherSPC(eFlag)) {
         return 1;
     }
-    if (ResurrectSPC(danger)) {
+    if (ResurrectSPC(eFlag)) {
         return 1;
     }
-    if (CurePoisonCurseSPC(danger)) {
+    if (CurePoisonSanityCurseSPC(eFlag)) {
         return 1;
     }
-    if (HealSPC(0, 100.0f, danger)) {
+    if (HealSPC(0, 100.0f, eFlag)) {
         return 1;
     }
     if (CureOnlyParalysisSleepOtherSPC(0)) {
@@ -10663,23 +10681,23 @@ int ccAI::HealPlzNormalMode()
 
 int ccAI::HealPlzBattleMode()
 {
-    int danger;
+    int eFlag;
 
-    danger = 0;
-    if (CheckPartyDanger() == 1) {
-        danger = 1;
+    eFlag = 0;
+    if (EmergencyCheck() == 1) {
+        eFlag = 1;
     }
 
-    if (ResurrectSPC(danger)) {
+    if (ResurrectSPC(eFlag)) {
         return 1;
     }
-    if (CureOnlyCharmConfusionOtherSPC(danger)) {
+    if (CureOnlyCharmConfusionOtherSPC(eFlag)) {
         return 1;
     }
-    if (CureOnlyParalysisSleepOtherSPC(danger)) {
+    if (CureOnlyParalysisSleepOtherSPC(eFlag)) {
         return 1;
     }
-    if (HealSPC(0, chatCmdFlag == 2 ? 100.0f : 33.333f, danger)) {
+    if (HealSPC(0, chatCmdFlag == 2 ? 100.0f : 33.333f, eFlag)) {
         return 1;
     }
     if (CurePoisonSPC()) {
@@ -10743,53 +10761,53 @@ float ccAI::CheckEyeLineToTarget(ccChar* tp)
 }
 
 // Keeps the largest hit taken, capped at half the body's maximum HP
-void ccAI::RecordDamage(int dmg)
+void ccAI::receiveDamage(int dmg)
 {
     if (bodyPtr->GetMaxHP() / 2 < dmg) {
         dmg = bodyPtr->GetMaxHP() / 2;
     }
 
-    if (maxDamage < dmg) {
-        maxDamage = dmg;
+    if (damageMax < dmg) {
+        damageMax = dmg;
     }
 
-    if (maxDamageCmd < dmg) {
-        maxDamageCmd = dmg;
+    if (damageMax2 < dmg) {
+        damageMax2 = dmg;
     }
 }
 
 // -1 if this body cannot act, 1 if it is alone or most of the party is down or badly hurt
-int ccAI::CheckPartyDanger()
+int ccAI::EmergencyCheck()
 {
     ccCondition* cd;
-    ccChar* p;
+    ccSpcChar* p;
     int i;
-    int unable;
-    int hurt;
-    int num;
+    int n;
+    int h;
+    int m;
 
     cd = bodyPtr->GetCondition();
-    num = getPartyMenberNum();
+    m = getPartyMenberNum();
     if ((cd->dead != 0 && cd->dead != 5) || cd->sleep || cd->confusion || cd->charm || cd->paralysis) {
         return -1;
     }
 
-    if (getPartyAliveNum() != 1) {
-        for (i = 0, hurt = 0, unable = 0; i < 3; i++) {
-            if ((p = getPartyMenberChar(i)) && p != bodyPtr) {
+    if (getPartyAliveMemberNum() != 1) {
+        for (i = 0, h = 0, n = 0; i < 3; i++) {
+            if ((p = static_cast<ccSpcChar*>(getPartyMenberChar(i))) && p != bodyPtr) {
                 cd = p->GetCondition();
                 if ((DeadOf(p) != 0 && DeadOf(p) != 5) || cd->sleep || cd->confusion || cd->charm || cd->paralysis) {
-                    unable++;
+                    n++;
                 }
 
                 int hp;
-                if (((ccSpcChar*)p)->ai->maxDamage >= (hp = p->HP) || hp <= p->maxHP / 10) {
-                    hurt++;
+                if (p->ai->damageMax >= (hp = p->HP) || hp <= p->maxHP / 10) {
+                    h++;
                 }
             }
         }
 
-        if (unable < num - 1 && hurt < num - 1) {
+        if (n < m - 1 && h < m - 1) {
             return 0;
         }
     }
@@ -10798,7 +10816,7 @@ int ccAI::CheckPartyDanger()
 }
 
 // Tries the character's debuff priority list; 0 without debuff skills or items, -1 if none applied
-int ccAI::DebuffByPriority()
+int ccAI::CheckDeBuff()
 {
     int i;
     int j;
@@ -10847,7 +10865,7 @@ int ccAI::DebuffByPriority()
 }
 
 // Tries the character's buff priority list; 0 without buff skills or items, -1 if none applied
-int ccAI::BuffByPriority()
+int ccAI::CheckBuff()
 {
     int i;
     int j;
@@ -10895,7 +10913,7 @@ int ccAI::BuffByPriority()
     return -1;
 }
 
-void ccAI::InterruptTalk()
+void ccAI::EndOfTalk()
 {
     talkFlag = 0;
     actTime = 90;
@@ -10906,30 +10924,30 @@ void ccAI::InterruptTalk()
 }
 
 // HP restored by a healing item's skill
-int itemHealPoint(int iid)
+int ccCheckItemRecoveryValue(int iid)
 {
-    int point;
+    int result;
 
-    point = 0;
+    result = 0;
     switch (ccGetItemParam(iid)->skillID) {
     case 150:
     case 153:
-        point = 150;
+        result = 150;
         break;
     case 151:
     case 154:
-        point = 400;
+        result = 400;
         break;
     case 152:
     case 155:
-        point = imoq::kMaxHP;
+        result = imoq::kMaxHP;
         break;
     case 295:
-        point = 800;
+        result = 800;
         break;
     }
 
-    return point;
+    return result;
 }
 
 const char* getAttributeStr(int atype, int sw)
@@ -10959,11 +10977,11 @@ const char* getAttributeStr(int atype, int sw)
 }
 
 // Bits of the target's special defenses that hold against the skill (-1: normal attack)
-int getExdefense(ccChar* tp, int sid)
+int ccCheckResist(ccChar* tp, int sid)
 {
     int result;
     int type;
-    int exdef;
+    int adef;
     ccBattleAbility* tbt;
     ccAttribute* tat;
     ccAttribute* tatElm;
@@ -10979,52 +10997,52 @@ int getExdefense(ccChar* tp, int sid)
         tbtElm = &ccGetEnemyParam(tp->base->id)->elm.battleAbility;
         tat = &((ccEnemyParam*)tp->personality)->real.attribute;
         tatElm = &ccGetEnemyParam(tp->base->id)->elm.attribute;
-        exdef = ccGetEnemyParam(tp->base->id)->Exdefense;
+        adef = ccGetEnemyParam(tp->base->id)->Exdefense;
     }
     else if (tp->base->type & 0x80) {
         tbt = &((ccBossParam*)tp->personality)->real.battleAbility;
         tbtElm = &ccGetBossParam(tp->base->id)->elm.battleAbility;
         tat = &((ccBossParam*)tp->personality)->real.attribute;
         tatElm = &ccGetBossParam(tp->base->id)->elm.attribute;
-        exdef = ccGetBossParam(tp->base->id)->Exdefense;
+        adef = ccGetBossParam(tp->base->id)->Exdefense;
     }
     else {
         return 0;
     }
 
     if (sid == -1) {
-        if ((exdef & 1) && tbt->pDef >= tbtElm->pDef) {
+        if ((adef & 1) && tbt->pDef >= tbtElm->pDef) {
             result |= 1;
         }
-        if ((exdef & 2) && tbt->mDef >= tbtElm->mDef) {
+        if ((adef & 2) && tbt->mDef >= tbtElm->mDef) {
             result |= 2;
         }
-        if ((exdef & 0x4) && tat->soil >= tatElm->soil) {
+        if ((adef & 0x4) && tat->soil >= tatElm->soil) {
             result |= 0x4;
         }
-        if ((exdef & 0x8) && tat->water >= tatElm->water) {
+        if ((adef & 0x8) && tat->water >= tatElm->water) {
             result |= 0x8;
         }
-        if ((exdef & 0x10) && tat->fire >= tatElm->fire) {
+        if ((adef & 0x10) && tat->fire >= tatElm->fire) {
             result |= 0x10;
         }
-        if ((exdef & 0x20) && tat->wind >= tatElm->wind) {
+        if ((adef & 0x20) && tat->wind >= tatElm->wind) {
             result |= 0x20;
         }
-        if ((exdef & 0x40) && tat->thunder >= tatElm->thunder) {
+        if ((adef & 0x40) && tat->thunder >= tatElm->thunder) {
             result |= 0x40;
         }
-        if ((exdef & 0x80) && tat->dark >= tatElm->dark) {
+        if ((adef & 0x80) && tat->dark >= tatElm->dark) {
             result |= 0x80;
         }
     }
     else {
         type = ccGetSkillParam(sid)->type;
         if (!(type & 0x70000) && ccCheckTarget(tp) && (tp->base->type & 0xE0)) {
-            if ((exdef & 1) && (type & 1) && tbt->pDef >= tbtElm->pDef) {
+            if ((adef & 1) && (type & 1) && tbt->pDef >= tbtElm->pDef) {
                 result |= 1;
             }
-            if ((exdef & 2) && (type & 2) && tbt->mDef >= tbtElm->mDef) {
+            if ((adef & 2) && (type & 2) && tbt->mDef >= tbtElm->mDef) {
                 result |= 2;
             }
 
@@ -11035,22 +11053,22 @@ int getExdefense(ccChar* tp, int sid)
                 return result;
             }
 
-            if ((exdef & 0x4) && (type & 0x4) && tat->soil >= tatElm->soil) {
+            if ((adef & 0x4) && (type & 0x4) && tat->soil >= tatElm->soil) {
                 result |= 0x4;
             }
-            if ((exdef & 0x8) && (type & 0x8) && tat->water >= tatElm->water) {
+            if ((adef & 0x8) && (type & 0x8) && tat->water >= tatElm->water) {
                 result |= 0x8;
             }
-            if ((exdef & 0x10) && (type & 0x10) && tat->fire >= tatElm->fire) {
+            if ((adef & 0x10) && (type & 0x10) && tat->fire >= tatElm->fire) {
                 result |= 0x10;
             }
-            if ((exdef & 0x20) && (type & 0x20) && tat->wind >= tatElm->wind) {
+            if ((adef & 0x20) && (type & 0x20) && tat->wind >= tatElm->wind) {
                 result |= 0x20;
             }
-            if ((exdef & 0x40) && (type & 0x40) && tat->thunder >= tatElm->thunder) {
+            if ((adef & 0x40) && (type & 0x40) && tat->thunder >= tatElm->thunder) {
                 result |= 0x40;
             }
-            if ((exdef & 0x80) && (type & 0x80) && tat->dark >= tatElm->dark) {
+            if ((adef & 0x80) && (type & 0x80) && tat->dark >= tatElm->dark) {
                 result |= 0x80;
             }
         }

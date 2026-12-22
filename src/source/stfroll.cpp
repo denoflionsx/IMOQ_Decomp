@@ -24,16 +24,16 @@ public:
     /* 0x000 */ ccSRData* data;
     /* 0x004 */ LINKELEMENT_T* next;
     /* 0x008 */ ccKanji kanji;
-    /* 0x0F0 */ ccKanji kanjiBack;
-    /* 0x1D8 */ int x;
-    /* 0x1DC */ int y;
-    /* 0x1E0 */ char convertBuffer[45];
+    /* 0x0E8 */ ccKanji kanjiBack;
+    /* 0x1C8 */ int x;
+    /* 0x1CC */ int y;
+    /* 0x1D0 */ char convertBuffer[45];
 
     LINKELEMENT_T* Next()
     {
         return next;
     }
-}; /* size 0x210 */
+}; /* size 0x200 */
 
 inline void SetKanjiTransp(ccSprite* k, float t)
 {

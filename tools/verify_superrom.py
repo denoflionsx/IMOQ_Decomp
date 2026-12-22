@@ -1,22 +1,5 @@
 #!/usr/bin/env python3
-"""
-Exhaustive end-to-end verification suite for the .hack//IMOQ 4-in-1 Super-ROM.
-
-Verifies:
-  1. Bootable PS2 ELF (build/SLUS_205.64) + full linked ELF (build/IMOQ_full.elf)
-  2. All 4 MWo3 overlay binaries (build/DATA/{GCMN,DEMO,DESKTOP,TOPPAGE}.PRG)
-  3. ECMA-119 ISO9660 compliance and PS2 DVD-9 structure of build/IMOQ.iso
-  4. Byte-exact match of every built file inside the ISO vs build/
-     (SLUS_205.64, 4 DATA/*.PRG overlays, DATA/DATA.BIN, and the Japanese STREAM/STR1.BIN, STR2.BIN)
-  5. Complete presence of every disc file across all 4 volumes; the 6 retail cutscene banks
-     byte-identical to the retail discs
-  6. DATA.BIN offsets and LZ4 Frames; cutscene tables in bounds of all 8 STREAM banks as gzip
-     members, the voice language of each bank (English, Japanese, or both), and the Japanese
-     banks' data rate within retail's
-  7. All 16 VOICE/VOICE_E banks + Vol 1-4 dialogue & subtitle tables
-  8. Modern C++20 codebase cleanliness audit
-"""
-
+"""Verify the IMOQ program, overlays, disc layout, asset banks and source tree."""
 from __future__ import annotations
 
 import ctypes
@@ -27,32 +10,30 @@ import struct
 import subprocess
 import sys
 from pathlib import Path
-from typing import Dict, List, Tuple
+
+if __package__:
+    from .build_iso import DEFAULT_ISOS, DVD9_MAX_SECTORS, SECTOR_SIZE, IsoExtent, collect_sources, parse_iso9660_files
+    from .repack_assets import load_lz4_lib, parse_stream_ccs
+    from .setup import EE_TARGET, toolchain_exe
+else:
+    from build_iso import DEFAULT_ISOS, DVD9_MAX_SECTORS, SECTOR_SIZE, IsoExtent, collect_sources, parse_iso9660_files
+    from repack_assets import load_lz4_lib, parse_stream_ccs
+    from setup import EE_TARGET, toolchain_exe
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 ISO_PATH = BUILD / "IMOQ.iso"
+QUARANTINE_ISO = ROOT / DEFAULT_ISOS["quarantine"]
+LZ4_MAGIC = b"\x04\x22\x4d\x18"
+MAX_STREAM_KBPS = 880  # Retail peaks near 864 KiB/s.
 
 
 def catalog(name: str) -> Path:
-    """The DATA/STREAM catalog the ELF was built with: repack's copy when configure.py saw all
-    four discs (as it does for an ISO build), else the checked-in one."""
+    """Use the generated catalogs for disc builds and the checked-in ones for ELF-only builds."""
     built = BUILD / "include/source" / name
     if built.is_file() and all((ROOT / disc).is_file() for disc in DEFAULT_ISOS.values()):
         return built
     return ROOT / "include/source" / name
-
-
-SECTOR_SIZE = 2048
-LZ4_MAGIC = b"\x04\x22\x4d\x18"
-MAX_STREAM_KBPS = 880  # retail peak cutscene data rate (~864 KB/s of playback) plus margin
-
-sys.path.insert(0, str(ROOT / "tools"))
-from build_iso import DEFAULT_ISOS, IsoExtent, collect_sources, parse_iso9660_files  # noqa: E402
-from repack_assets import load_lz4_lib, parse_stream_ccs  # noqa: E402
-from setup import toolchain_exe  # noqa: E402
-
-QUARANTINE_ISO = ROOT / DEFAULT_ISOS["quarantine"]
 
 
 class CheckRunner:
@@ -70,32 +51,21 @@ class CheckRunner:
 
     def summary(self) -> int:
         print(f"\n=== VERIFICATION SUMMARY: {self.passed} passed, {self.failed} failed ===")
-        return 0 if self.failed == 0 else 1
+        return int(self.failed != 0)
 
 
 def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        while chunk := f.read(1024 * 1024):
-            h.update(chunk)
-    return h.hexdigest()
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
 
 
 def sha256_extent(ext: IsoExtent) -> str:
     h = hashlib.sha256()
     with ext.iso_path.open("rb") as f:
-        f.seek(ext.lba * SECTOR_SIZE)
-        rem = ext.size
-        while rem > 0:
-            chunk = f.read(min(1024 * 1024, rem))
-            h.update(chunk)
-            rem -= len(chunk)
+        chunk = 1024 * 1024
+        for offset in range(0, ext.size, chunk):
+            h.update(ext.read_from(f, offset, min(chunk, ext.size - offset)))
     return h.hexdigest()
-
-
-def read_extent_slice(f, ext: IsoExtent, offset: int, length: int) -> bytes:
-    f.seek(ext.lba * SECTOR_SIZE + offset)
-    return f.read(length)
 
 
 def lz4_decompress(lib: ctypes.CDLL, comp: bytes, expected_len: int) -> bytes:
@@ -106,16 +76,26 @@ def lz4_decompress(lib: ctypes.CDLL, comp: bytes, expected_len: int) -> bytes:
     return buf.raw
 
 
+def symbols(path: Path) -> dict[str, tuple[int, str]]:
+    nm = ROOT / toolchain_exe(EE_TARGET + "-nm")
+    result = {}
+    for line in subprocess.check_output([nm, path], text=True).splitlines():
+        fields = line.split()
+        if len(fields) == 3:
+            address, section, name = fields
+            result[name] = int(address, 16), section
+    return result
+
+
 def verify_elf_and_overlays(r: CheckRunner) -> None:
     print("\n[1/5] Verifying PS2 Boot ELF & Overlays...")
     boot_elf = BUILD / "SLUS_205.64"
     full_elf = BUILD / "IMOQ_full.elf"
-    r.check(boot_elf.is_file(), f"Boot ELF exists: {boot_elf.name} ({boot_elf.stat().st_size:,} B)")
+    r.check(boot_elf.is_file(), f"Boot ELF exists: {boot_elf.name}")
     r.check(full_elf.is_file(), f"Full ELF exists: {full_elf.name}")
 
     raw = boot_elf.read_bytes()
-    e_ident = raw[:16]
-    r.check(e_ident[:4] == b"\x7fELF" and e_ident[4] == 1 and e_ident[5] == 1, "ELF32 little-endian header valid")
+    r.check(len(raw) >= 52 and raw[:6] == b"\x7fELF\x01\x01", "ELF32 little-endian header valid")
     e_type, e_machine, _ver, e_entry, e_phoff, _shoff, _flags, _ehsz, e_phentsize, e_phnum = struct.unpack_from(
         "<HHIIIIIHHH", raw, 16
     )
@@ -133,32 +113,26 @@ def verify_elf_and_overlays(r: CheckRunner) -> None:
     if loads:
         p_off, p_vaddr, p_filesz, p_memsz, p_flags, p_align = loads[0]
         r.check(
-            p_vaddr == 0x00100000 and p_off == 0x80 and p_align == 0x80 and (p_flags & 2) != 0,
+            p_vaddr == 0x00100000 and p_off == 0x80 and p_align == 0x80 and (p_flags & 2) != 0
+            and 0 < p_filesz <= p_memsz and p_off + p_filesz <= len(raw),
             f"PT_LOAD vaddr=0x{p_vaddr:08X} off=0x{p_off:X} filesz=0x{p_filesz:X} memsz=0x{p_memsz:X} flags=0x{p_flags:X}",
         )
 
-    nm_bin = ROOT / toolchain_exe("mips64r5900el-ps2-elf-nm")
-    nm_out = subprocess.check_output([str(nm_bin), str(full_elf)], text=True)
-    syms: Dict[str, Tuple[int, str]] = {}
-    for line in nm_out.splitlines():
-        parts = line.split()
-        if len(parts) == 3:
-            syms[parts[2]] = (int(parts[0], 16), parts[1])
-
+    syms = symbols(full_elf)
     end_addr = syms.get("_end", (0, ""))[0]
     free_mib = (0x02000000 - end_addr) / (1024 * 1024)
-    r.check(0 < end_addr < 0x00800000, f"Static _end=0x{end_addr:08X} ({free_mib:.2f} MiB free ccHeap out of 32 MiB)")
+    r.check(0 < end_addr < 0x00800000, f"Static _end=0x{end_addr:08X} ({free_mib:.2f} MiB left before stack and heap reservations)")
 
-    mother_nm = subprocess.check_output([str(nm_bin), str(BUILD / "obj/src/source/mother.cpp.o")], text=True)
-    vol_sec = next((p[1] for l in mother_nm.splitlines() for p in [l.split()] if len(p) == 3 and p[2] == "volumeNum"), "?")
-    r.check("volumeNum" in syms and vol_sec in ("D", "G", "B", "S"), f"volumeNum is mutable .data (mother.cpp.o sec='{vol_sec}')")
+    mother = symbols(BUILD / "obj/src/source/mother.cpp.o")
+    vol_sec = mother.get("volumeNum", (0, "?"))[1]
+    r.check("volumeNum" in syms and vol_sec in ("D", "G", "B", "S"), f"volumeNum is writable (mother.cpp.o sec='{vol_sec}')")
 
     for req_sym in [
         "ccInitDL_dsmS",
         "ccInitDL_dsmE",
         "mc03m_DrawModel0",
         "mc_DrawShadow1",
-        "streamTbl",
+        "streamTblE",
         "_ZN8ccUngzip14DecodeLz4FrameEv",
         "charTblVol",
         "evMsgTblM1",
@@ -179,31 +153,30 @@ def verify_elf_and_overlays(r: CheckRunner) -> None:
         vu_len = vu_end - vu_start
         built_vu = raw[0x80 + (vu_start - 0x00100000) : 0x80 + (vu_end - 0x00100000)]
         q_files = parse_iso9660_files(QUARANTINE_ISO)
-        with QUARANTINE_ISO.open("rb") as qf:
-            q_elf = read_extent_slice(qf, q_files["SLUS_205.64"], 0, q_files["SLUS_205.64"].size)
-        r.check(built_vu in q_elf and vu_len == 15120, f"VU1 microcode bit-exact match vs retail ({vu_len} bytes)")
+        q_elf = q_files["SLUS_205.64"].read()
+        r.check(len(built_vu) == vu_len == 15120 and built_vu in q_elf, f"VU1 microcode bit-exact match vs retail ({vu_len} bytes)")
 
     ovl_addr = None
     for idx, name in enumerate(["GCMN.PRG", "DEMO.PRG", "DESKTOP.PRG", "TOPPAGE.PRG"], 1):
         p = BUILD / "DATA" / name
-        r.check(p.is_file(), f"Overlay exists: DATA/{name} ({p.stat().st_size:,} B)")
-        hdr = p.read_bytes()[:0x40]
-        magic = hdr[:4]
+        r.check(p.is_file(), f"Overlay exists: DATA/{name}")
+        with p.open("rb") as overlay:
+            hdr = overlay.read(0x40)
         ov_id, addr, sz_text, sz_data, sz_bss, init_start, init_end = struct.unpack_from("<7I", hdr, 4)
         if ovl_addr is None:
             ovl_addr = addr
         r.check(
-            magic == b"MWo3" and ov_id == idx and addr == ovl_addr and (0x40 + sz_text + sz_data) == p.stat().st_size,
+            len(hdr) == 0x40 and hdr[:4] == b"MWo3" and ov_id == idx and addr == ovl_addr and 0x40 + sz_text + sz_data == p.stat().st_size,
             f"DATA/{name}: MWo3 valid (id={ov_id}, addr=0x{addr:08X}, text=0x{sz_text:X}, data=0x{sz_data:X}, bss=0x{sz_bss:X}, ctors={(init_end - init_start)//4})",
         )
 
 
-def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
+def verify_iso_structure(r: CheckRunner) -> dict[str, IsoExtent]:
     print("\n[2/5] Verifying ISO9660 Structure & Boot/Built Files...")
     r.check(ISO_PATH.is_file(), f"Super-ROM ISO exists: {ISO_PATH.name}")
     iso_size = ISO_PATH.stat().st_size
     r.check(iso_size % SECTOR_SIZE == 0, f"ISO size is sector-aligned ({iso_size:,} bytes = {iso_size // SECTOR_SIZE:,} sectors)")
-    r.check(iso_size // SECTOR_SIZE <= 4_173_824, f"Fits on PS2 DVD-9 ({iso_size / 1e9:.2f} GB / {iso_size / (1024**3):.2f} GiB <= 8.54 GB)")
+    r.check(iso_size // SECTOR_SIZE <= DVD9_MAX_SECTORS, f"Fits on PS2 DVD-9 ({iso_size / 1e9:.2f} GB / {iso_size / (1024**3):.2f} GiB <= 8.54 GB)")
 
     with ISO_PATH.open("rb") as f:
         f.seek(16 * SECTOR_SIZE)
@@ -227,10 +200,9 @@ def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
 
         def check_dir(lba: int, sz: int) -> None:
             nonlocal sorted_ok, boundary_ok, version_ok
-            f.seek(lba * SECTOR_SIZE)
-            data = f.read(sz)
+            data = IsoExtent(ISO_PATH, lba, sz).read_from(f, 0, sz)
             pos = 0
-            names: List[bytes] = []
+            names: list[bytes] = []
             while pos < sz:
                 rec_len = data[pos]
                 if rec_len == 0:
@@ -249,10 +221,9 @@ def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
                 names.append(fid)
                 if flags & 0x02:
                     check_dir(ext_lba, ext_sz)
-                else:
-                    if not fid.endswith(b";1"):
-                        version_ok = False
-            if names != sorted(names):
+                elif not fid.endswith(b";1"):
+                    version_ok = False
+            if names != sorted(set(names)):
                 sorted_ok = False
 
         check_dir(root_lba, root_sz)
@@ -263,8 +234,6 @@ def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
     iso_files = parse_iso9660_files(ISO_PATH)
     sources = collect_sources(ROOT, BUILD)
     r.check(set(iso_files) == {src.iso_rel_path for src in sources}, f"ISO contains the {len(sources)} files in the disc manifest")
-    # Cutscene banks taken from the retail discs must be the retail files, so their catalog offsets
-    # and data rates are retail's
     retail_streams = [src for src in sources if src.iso_rel_path.startswith("STREAM/") and src.iso_extent]
     stream_mismatch = [src.iso_rel_path for src in retail_streams if sha256_extent(iso_files[src.iso_rel_path]) != sha256_extent(src.iso_extent)]
     r.check(
@@ -272,8 +241,7 @@ def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
         f"{len(retail_streams)} retail cutscene banks are byte-identical to the retail discs (mismatch={stream_mismatch})",
     )
 
-    with ISO_PATH.open("rb") as f:
-        syscnf = read_extent_slice(f, iso_files["SYSTEM.CNF"], 0, iso_files["SYSTEM.CNF"].size).decode("ascii", errors="replace")
+    syscnf = iso_files["SYSTEM.CNF"].read().decode("ascii", errors="replace")
     r.check("BOOT2 = cdrom0:\\SLUS_205.64;1" in syscnf, "SYSTEM.CNF boots cdrom0:\\SLUS_205.64;1")
 
     for src in sources:
@@ -283,60 +251,28 @@ def verify_iso_structure(r: CheckRunner) -> Dict[str, IsoExtent]:
             r.check(bool(matches), f"ISO {src.iso_rel_path} matches {src.disk_path.name} byte-for-byte")
 
     required_assets = [
-        "IOPRP243.IMG",
-        "OUTSIDE.BIN",
-        "DATA/DATA.BIN",
-        "DATA/SNDDATA.BIN",
-        "DATA/ICON.BIN",
-        "DATA/KFED.BIN",
-        "DATA/KFAED.BIN",
-        "PSS/LOGO_B.PSS",
-        "PSS/LOGO_C.PSS",
-        "PSS/LOGO_H.PSS",
-        "PSS/OPENING.PSS",
-        "PSS/OPENING2.PSS",
-        "PSS/OPENING3.PSS",
-        "PSS/OPENING4.PSS",
-        "STREAM/STRCMNE.BIN",
-        "STREAM/STRSUBE.BIN",
-        "STREAM/STR1E.BIN",
-        "STREAM/STR2E.BIN",
-        "STREAM/STR3E.BIN",
-        "STREAM/STR4E.BIN",
-        "STREAM/STR1.BIN",
-        "STREAM/STR2.BIN",
-        "VOICE/BGM.BIN",
-        "VOICE/BOSSTALK.BIN",
-        "VOICE/EVVOL1.BIN",
-        "VOICE/EVVOL1S.BIN",
-        "VOICE/EVVOL2.BIN",
-        "VOICE/EVVOL2S.BIN",
-        "VOICE/EVVOL3.BIN",
-        "VOICE/EVVOL3S.BIN",
-        "VOICE/EVVOL4.BIN",
-        "VOICE/EVVOL4S.BIN",
-        "VOICE_E/BSTALK_E.BIN",
-        "VOICE_E/MIAE.BIN",
-        "VOICE_E/EVVOL1_E.BIN",
-        "VOICE_E/EVVOL1SE.BIN",
-        "VOICE_E/EVVOL2_E.BIN",
-        "VOICE_E/EVVOL2SE.BIN",
-        "VOICE_E/EVVOL3_E.BIN",
-        "VOICE_E/EVVOL3SE.BIN",
-        "VOICE_E/EVVOL4_E.BIN",
-        "VOICE_E/EVVOL4SE.BIN",
+        "IOPRP243.IMG", "OUTSIDE.BIN", "DATA/DATA.BIN", "DATA/SNDDATA.BIN", "DATA/ICON.BIN", "DATA/KFED.BIN", "DATA/KFAED.BIN",
+        "PSS/LOGO_B.PSS", "PSS/LOGO_C.PSS", "PSS/LOGO_H.PSS",
+        "PSS/OPENING.PSS", "PSS/OPENING2.PSS", "PSS/OPENING3.PSS", "PSS/OPENING4.PSS",
+        "STREAM/STRCMNE.BIN", "STREAM/STRSUBE.BIN", "STREAM/STR1E.BIN", "STREAM/STR2E.BIN",
+        "STREAM/STR3E.BIN", "STREAM/STR4E.BIN", "STREAM/STR1.BIN", "STREAM/STR2.BIN",
+        "VOICE/BGM.BIN", "VOICE/BOSSTALK.BIN", "VOICE_E/BSTALK_E.BIN", "VOICE_E/MIAE.BIN",
     ]
+    for volume in range(1, 5):
+        required_assets += [
+            f"VOICE/EVVOL{volume}.BIN", f"VOICE/EVVOL{volume}S.BIN",
+            f"VOICE_E/EVVOL{volume}_E.BIN", f"VOICE_E/EVVOL{volume}SE.BIN",
+        ]
     missing = [a for a in required_assets if a not in iso_files]
     r.check(len(missing) == 0, f"All {len(required_assets)} critical 4-volume assets present (missing={missing})")
     return iso_files
 
 
-def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> None:
+def verify_data_and_streams(r: CheckRunner, iso_files: dict[str, IsoExtent]) -> None:
     print("\n[3/5] Verifying LZ4-HC DATA.BIN & the cutscene STREAM/*.BIN banks...")
     lib = load_lz4_lib(BUILD)
 
     with ISO_PATH.open("rb") as f:
-        # 1. DATA.BIN all 1,072 entries across 19 categories
         dt_src = catalog("datatbl_files.inc").read_text(encoding="utf-8")
         dt_ofs_src = catalog("datatbl_offsets.inc").read_text(encoding="utf-8")
         cat_offsets = [int(x, 0) for x in re.findall(r"0x[0-9A-Fa-f]+", dt_ofs_src)]
@@ -358,11 +294,11 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
                     dt_oob += 1
                     continue
                 if uncomp > 0:
-                    hdr = read_extent_slice(f, data_ext, abs_ofs, 4)
+                    hdr = data_ext.read_from(f, abs_ofs, 4)
                     if hdr != LZ4_MAGIC:
                         dt_bad_lz4 += 1
                     elif name.upper() in key_ccs:
-                        dec = lz4_decompress(lib, read_extent_slice(f, data_ext, abs_ofs, sz), uncomp)
+                        dec = lz4_decompress(lib, data_ext.read_from(f, abs_ofs, sz), uncomp)
                         if struct.unpack_from("<I", dec, 0)[0] == 0xCCCC0001:
                             key_ccs_ok.add(name.upper())
         r.check(
@@ -371,27 +307,26 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
         )
         r.check(key_ccs_ok == key_ccs, f"All 8 Vol 1-4 title/credits CCS archives LZ4-decompressed with valid 0xCCCC0001 magic ({len(key_ccs_ok)}/8)")
 
-        # 2. Cutscene stream tables: retail banks 0-5 + Japanese Vol 1/2 banks 6-7 + str7000 Gate Hacking tables
         st_inc = catalog("strtbl_files.inc").read_text(encoding="utf-8")
         st_cpp = (ROOT / "src/source/strtbl.cpp").read_text(encoding="utf-8")
         sd_pat = re.compile(r"^(?:static\s+)?STREAMDATA\s+(\w+)\s*\[[^\]]*\]\s*=\s*\{(.*?)\n\};", re.M | re.S)
         row_pat = re.compile(
             r'\{\s*(?:"([^"]*)"|0)\s*,\s*(-?0x[0-9A-Fa-f]+|-?\d+)\s*,\s*(-?0x[0-9A-Fa-f]+|-?\d+)\s*,\s*(-?\d+)\s*,\s*(-?0x[0-9A-Fa-f]+|-?\d+)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*\}'
         )
-        arrs: Dict[str, List[Tuple[str, int, int, int, int, int]]] = {}
+        arrs: dict[str, list[tuple[str, int, int, int, int, int]]] = {}
         for m in sd_pat.finditer(st_inc):
             arrs[m.group(1)] = [
-                (rm.group(1) or "", int(rm.group(2), 0), int(rm.group(3), 0), int(rm.group(4), 0), int(rm.group(5), 0), int(rm.group(6), 0))
+                (rm.group(1) or "", *(int(value, 0) for value in rm.groups()[1:]))
                 for rm in row_pat.finditer(m.group(2))
             ]
 
-        def table_names(var: str) -> List[str]:
+        def table_names(var: str) -> list[str]:
             m_tbl = re.search(var + r"\[\d*\]\s*=\s*\{(.*?)\};", st_cpp, re.S)
             assert m_tbl, var
             return [x.strip() for x in m_tbl.group(1).split(",") if x.strip()]
 
-        en_tbl = table_names(r"STREAMDATA\*\s+streamTbl")
-        jp_tbl = table_names(r"STREAMDATA\*\s+streamTblJp")
+        en_tbl = table_names(r"STREAMDATA\*\s+streamTblE")
+        jp_tbl = table_names(r"STREAMDATA\*\s+streamTbl")
         jp_names = [n for n in jp_tbl if n != "0"]
         r.check(len(en_tbl) >= 140 and all(name in arrs for name in en_tbl), f"All retail stream IDs present and all {len(en_tbl)} stream records defined")
         r.check(
@@ -410,55 +345,50 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
             7: iso_files["STREAM/STR2.BIN"],
         }
 
-        def sub_location(table: str, sub) -> Tuple[IsoExtent, int]:
+        def sub_location(table: str, sub) -> tuple[IsoExtent, int]:
             hdr = arrs[table][0]
             return fp_map[hdr[3]], ((hdr[1] + 0x7FF) // 0x800 + (sub[1] + 0x7FF) // 0x800) * SECTOR_SIZE
 
         def read_sub(table: str, sub) -> bytes:
             ext, byte_ofs = sub_location(table, sub)
-            return gzip.decompress(read_extent_slice(f, ext, byte_ofs, sub[2]))
+            return gzip.decompress(ext.read_from(f, byte_ofs, sub[2]))
+
+        oob = bad_gz = 0
+
+        def check_rows(table, rows):
+            nonlocal oob, bad_gz
+            checked = 0
+            for row in rows:
+                if not row[0] or row[2] <= 0:
+                    continue
+                checked += 1
+                ext, offset = sub_location(table, row)
+                if offset < 0 or offset + row[2] > ext.size:
+                    oob += 1
+                elif row[5] > 0 and ext.read_from(f, offset, 2) != b"\x1f\x8b":
+                    bad_gz += 1
+            return checked
 
         checked = 0
-        oob = 0
-        bad_gz = 0
         for name in en_tbl + jp_names:
             rows = arrs[name]
             if not rows or rows[0][3] not in fp_map:
+                oob += 1
                 continue
-            for sub in rows[1:]:
-                if not sub[0] or sub[2] <= 0:
-                    continue
-                checked += 1
-                ext, byte_ofs = sub_location(name, sub)
-                if byte_ofs + sub[2] > ext.size:
-                    oob += 1
-                elif sub[5] > 0 and read_extent_slice(f, ext, byte_ofs, 2) != b"\x1f\x8b":
-                    bad_gz += 1
+            checked += check_rows(name, rows[1:])
 
-        # Also check str7000TblPre/Town/TownC/After inside STRCMNE.BIN
-        gh_base_sec = (arrs["str_str7000E_319C40"][0][1] + 0x7FF) // 0x800
-        gh_ext = fp_map[0]
-        gh_checked = 0
-        for tname in ("str7000TblPre", "str7000TblTown", "str7000TblTownC", "str7000TblAfter"):
-            for sub_name, sub_ofs, sub_sz, _st, _fl, sub_gz in arrs[tname]:
-                if not sub_name or sub_sz <= 0:
-                    continue
-                gh_checked += 1
-                byte_ofs = (gh_base_sec + (sub_ofs + 0x7FF) // 0x800) * SECTOR_SIZE
-                if byte_ofs + sub_sz > gh_ext.size:
-                    oob += 1
-                elif sub_gz > 0 and read_extent_slice(f, gh_ext, byte_ofs, 2) != b"\x1f\x8b":
-                    bad_gz += 1
-
+        # Gate Hacking subtables share the base of str7000TblE in STRCMNE.BIN.
+        assert arrs["str7000TblE"][0][3] == 0
+        children = ("str7000TblPreE", "str7000TblTownE", "str7000TblTownCE", "str7000TblAfterE")
+        gh_checked = sum(check_rows("str7000TblE", arrs[name]) for name in children)
         r.check(
             oob == 0 and bad_gz == 0 and checked > 300 and gh_checked == 75,
             f"All 8 STREAM/*.BIN banks: {checked} cutscene + {gh_checked} Gate Hacking sub-streams in-bounds gzip members (oob={oob}, bad={bad_gz})",
         )
 
-        # Voice languages per bank: English banks carry voice=1 only, Japanese banks voice=0 only,
-        # and the native dual-audio banks both
-        def voices(table: str, row_i: int) -> Tuple[set, set, int]:
-            parsed = parse_stream_ccs(read_sub(table, arrs[table][row_i]), legacy_pcm=False)
+        # Voice 0 is Japanese, 1 is English. Dual-audio streams carry both.
+        def voices(table: str, row_i: int) -> tuple[set, set, int]:
+            parsed = parse_stream_ccs(read_sub(table, arrs[table][row_i]))
             setup_v = {v for v, _ in parsed["setup_pcms"]}
             frame_v = {ch[8 + 4] for _, _, cl in parsed["frames"] for t, ch in cl if t == 0x2201}
             return setup_v, frame_v, len(parsed["frames"])
@@ -478,15 +408,13 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
             setup_v, frame_v, frames = voices(sname, row_i)
             r.check(setup_v == want and frame_v == want, f"{label}: voice {sorted(want)} only (setup={sorted(setup_v)}, frames={sorted(frame_v)}, {frames} frames)")
 
-        # The built Japanese banks must stream at retail data rates: the slowest retail medium the
-        # game is played from (OPL over the PS2's USB 1.1 ports) cannot sustain more. Retail's peak
-        # is Outbreak's dual-audio STR3E.BIN at ~864 KB/s of playback.
+        # Check the rebuilt banks against the retail peak with a small margin.
         worst = (0.0, "")
         for name in jp_names:
             for sub in arrs[name][1:]:
                 if not sub[0] or sub[2] <= 0 or not sub[4] & 64:
                     continue
-                parsed = parse_stream_ccs(read_sub(name, sub), legacy_pcm=False)
+                parsed = parse_stream_ccs(read_sub(name, sub))
                 frames = max((fr[0] for fr in parsed["frames"] if fr[0] != 0xFFFFFFFF), default=0) + 1
                 if frames >= 60:
                     rate = sub[2] / (frames / 60) / 1024
@@ -494,7 +422,7 @@ def verify_data_and_streams(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> 
         r.check(worst[0] <= MAX_STREAM_KBPS, f"Japanese cutscene banks stream at retail rates (peak {worst[0]:.0f} KB/s in {worst[1]}, limit {MAX_STREAM_KBPS})")
 
 
-def verify_voice_banks_and_dialogue(r: CheckRunner, iso_files: Dict[str, IsoExtent]) -> None:
+def verify_voice_banks_and_dialogue(r: CheckRunner, iso_files: dict[str, IsoExtent]) -> None:
     print("\n[4/5] Verifying All 4 Volumes' Voice Banks, Dialogue, & Subtitles...")
     vd_pat = re.compile(r"VOICE_DATA\s+(\w+)\s*\[[^\]]*\]\s*=\s*\{(.*?)\};", re.S)
     pair_pat = re.compile(r"\{\s*(-?\d+)\s*,\s*(-?\d+)\s*\}")
@@ -539,36 +467,51 @@ def verify_voice_banks_and_dialogue(r: CheckRunner, iso_files: Dict[str, IsoExte
         r.check(nz >= 10, f"evStrMsgTbl {label} subtitles populated ({nz} cutscenes)")
 
 
-def verify_codebase_cleanliness(r: CheckRunner) -> None:
-    print("\n[5/5] Verifying Modern C++20 Codebase Cleanliness...")
-    for pat, label in [
-        ("#line ", "#line directives"),
-        ("__MWERKS__", "__MWERKS__ guards"),
-        ("DroppedDouble", "DroppedDouble stubs"),
-        ("#pragma ", "obsolete MWCC #pragmas"),
-        ("FAKEMATCH", "legacy FAKEMATCH comments"),
-    ]:
-        out = subprocess.run(
-            ["git", "grep", "-l", pat, "src/source/", "src/system/", "include/"],
-            cwd=ROOT,
-            capture_output=True,
-            text=True,
-        ).stdout.splitlines()
-        r.check(len(out) == 0, f"Zero {label} in game sources/headers (found {len(out)}: {out[:3]})")
+def function_local_types(text: str):
+    # Only executable scopes make a type local. Nested types retain their class scope.
+    ignored = r"""//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'"""
+    code = re.sub(ignored, lambda m: "\n" * m[0].count("\n"), text, flags=re.S)
+    tokens = re.compile(r"\b(?:struct|class|union)\s+\w+\s*(?:final\s*)?(?::[^;{}]*)?\{|\bnamespace\s*[\w:]*\s*\{|[{}]")
+    scopes = []
+    for token in tokens.finditer(code):
+        if token[0] == "}":
+            if scopes:
+                scopes.pop()
+            continue
+        if token[0].startswith(("struct", "class", "union")) and any(scopes):
+            yield code.count("\n", 0, token.start()) + 1
+        scopes.append(token[0] == "{")
 
+
+def verify_codebase_cleanliness(r: CheckRunner) -> None:
+    print("\n[5/5] Checking game sources and headers...")
+    checks = {
+        "#line ": "#line directives",
+        "__MWERKS__": "__MWERKS__ guards",
+        "DroppedDouble": "DroppedDouble stubs",
+        "#pragma ": "obsolete MWCC pragmas",
+        "FAKEMATCH": "legacy FAKEMATCH comments",
+    }
+    matches = {pattern: [] for pattern in checks}
     local_defs = []
-    pat = re.compile(r"^[ \t]+(?:struct|class)\s+\w+\s*(?::[^{]*)?\{")
-    for sub in ["src/source", "src/system"]:
-        for p in sorted((ROOT / sub).glob("*.cpp")):
-            txt = p.read_text(encoding="utf-8", errors="replace")
-            lines = txt.splitlines()
-            brace_depth = 0
-            for idx, line in enumerate(lines, 1):
-                if brace_depth >= 1 and pat.match(line):
-                    if not re.match(r"^    class\s+(?:BODYELEMENT_T|RDINFO_T)\b", line):
-                        local_defs.append(f"{p.relative_to(ROOT)}:{idx}: {line.strip()}")
-                brace_depth += line.count("{") - line.count("}")
-    r.check(len(local_defs) == 0, f"Zero function-local struct/class definitions in src/source & src/system (found {len(local_defs)}: {local_defs[:5]})")
+    for directory in ("src/source", "src/system", "include"):
+        for path in sorted((ROOT / directory).rglob("*")):
+            if not path.is_file():
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            relative = path.relative_to(ROOT)
+            for pattern in checks:
+                if pattern in text:
+                    matches[pattern].append(str(relative))
+            if directory != "include" and path.suffix == ".cpp":
+                lines = text.splitlines()
+                for number in function_local_types(text):
+                    local_defs.append(f"{relative}:{number}: {lines[number - 1].strip()}")
+
+    for pattern, label in checks.items():
+        found = matches[pattern]
+        r.check(not found, f"Zero {label} in game sources and headers (found {len(found)}: {found[:3]})")
+    r.check(not local_defs, f"Zero function-local types in game sources (found {len(local_defs)}: {local_defs[:5]})")
 
 
 def main() -> int:
@@ -582,4 +525,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except (OSError, EOFError, ValueError, struct.error) as error:
+        sys.exit(f"Verification failed: {error}")

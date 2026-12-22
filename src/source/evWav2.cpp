@@ -1,7 +1,6 @@
 #include "source/seWavTbl.h"
 
-// Unified Vol 2 event voice tables (Main from origin/mutation, Sub from Quarantine)
-
+// Mutation main events and Quarantine side events.
 VOICE_DATA evm201Tbl[24] = {
     { 0, 1295872 },      { 1296384, 211968 }, { -1, -1 },          { 1540096, 665472 }, { 2205696, 228480 }, { 2435072, 230688 },
     { 2666496, 227072 }, { 2893824, 197760 }, { 3092480, 200368 }, { 3293184, 349504 }, { 3643392, 273280 }, { 3917824, 405632 },

@@ -49,17 +49,17 @@ static_assert(sizeof(RANDDRIVEINFO) == 0x40);
 
 class ccBoss01 : public ccBoss {
 public:
-    /* 0x29350 */ ccClump* m_clumpx;
-    /* 0x29354 */ ccClump* m_clumpw;
-    /* 0x29358 */ ccAnm* m_anmw;
-    /* 0x2935C */ ccLattice* m_lattice;
-    /* 0x29360 */ ccDummyPosChunk* m_dmyW0;
-    /* 0x29364 */ ccDummyPosChunk* m_dmyW1;
-    /* 0x29368 */ ccObj* m_objDmyParent;
-    /* 0x2936C */ ccEffect* m_effAfterDD;
-    /* 0x29370 */ ccIBossEff* m_effForce;
-    /* 0x29374 */ ccIBossEff* m_effIceBreak;
-    /* 0x29378 */ ccIBossEff* m_effDead;
+    /* 0x2934C */ ccClump* m_clumpx;
+    /* 0x29350 */ ccClump* m_clumpw;
+    /* 0x29354 */ ccAnm* m_anmw;
+    /* 0x29358 */ ccLattice* m_lattice;
+    /* 0x2935C */ ccDummyPosChunk* m_dmyW0;
+    /* 0x29360 */ ccDummyPosChunk* m_dmyW1;
+    /* 0x29364 */ ccObj* m_objDmyParent;
+    /* 0x29368 */ ccEffect* m_effAfterDD;
+    /* 0x2936C */ ccIBossEff* m_effForce;
+    /* 0x29370 */ ccIBossEff* m_effIceBreak;
+    /* 0x29374 */ ccIBossEff* m_effDead;
     /* 0x29380 */ ccAnimateObject m_animate;
     /* 0x294B0 */ ccAnimateObject m_animateDead;
     /* 0x295E0 */ ccLayer* m_revLayer;
@@ -76,8 +76,8 @@ public:
     void Action();
     void Think();
     void Affect();
-    int IsValidArea(float* p);
-    int ExecPatternIndex(int* _patTbl, int _index);
+    int IsValidArea(float* _posP);
+    int ExecPatternIndex(int* patTbl, int _index);
     void DrawCross();
     void Main();
     ~ccBoss01();
@@ -215,7 +215,7 @@ ccBoss01::ccBoss01()
 
     anm = new ccAnm;
     anm->ApplyClump(clump, ccsc);
-    ChangeAction(0, 0, 4);
+    ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
 
     m_anmw = new ccAnm;
 
@@ -298,22 +298,22 @@ void ccBoss01::Affect()
 void ccBoss01::Action()
 {
     switch (actNum) {
-    case 11:
+    case BOSS_ACT_DRAIN:
 
         cheatHP = 0;
 
         SetPatMode(2);
 
-        ChangeAction(12, 3, 4);
+        ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
         moveSpd = 0.0f;
 
         break;
-    case 14:
+    case BOSS_ACT_DEAD:
 
         switch (actProccess) {
         case 0:
             moveSpd = 0.0f;
-            ClearVector(moveVector);
+            sceVu0UnitVector(moveVector);
 
             ccDeleteCmnd(this);
 
@@ -341,30 +341,30 @@ void ccBoss01::Action()
             break;
         }
         break;
-    case 0:
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-    case 5:
-    case 6:
-    case 7:
-    case 8:
-    case 12:
-    case 13:
-    case 15:
-    case 16:
-    case 17:
-    case 18:
+    case BOSS_ACT_NEUTRAL:
+    case BOSS_ACT_DMG0:
+    case BOSS_ACT_DMG1:
+    case BOSS_ACT_ATK0:
+    case BOSS_ACT_ATK1:
+    case BOSS_ACT_ATK2:
+    case BOSS_ACT_ATK3:
+    case BOSS_ACT_MOV0:
+    case BOSS_ACT_MOV1:
+    case BOSS_ACT_EPITAPH:
+    case BOSS_ACT_EPITAPH_ATK:
+    case BOSS_ACT_STOP:
+    case BOSS_ACT_ESCAPE:
+    case BOSS_ACT_RETURN:
+    case BOSS_ACT_CHASE:
     case 20:
     case 21:
         break;
-    case 9:
-    case 10:
+    case BOSS_ACT_MOV2:
+    case BOSS_ACT_MOV3:
     case 19:
     default:
         CC_HALT();
-        ChangeAction(0, 0, 4);
+        ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
         break;
     }
 }
@@ -372,47 +372,47 @@ void ccBoss01::Action()
 void ccBoss01::Think()
 {
     switch (actNum) {
-    case 0:
+    case BOSS_ACT_NEUTRAL:
 
         OnThinkNeutral();
         break;
-    case 1:
+    case BOSS_ACT_DMG0:
 
         OnThinkDamage();
         break;
-    case 2:
+    case BOSS_ACT_DMG1:
 
         OnThinkDamage();
         break;
-    case 3:
+    case BOSS_ACT_ATK0:
 
         OnCrossAtk();
         break;
-    case 4:
+    case BOSS_ACT_ATK1:
 
         OnWaveAtk();
         break;
-    case 5:
+    case BOSS_ACT_ATK2:
 
         OnDataDrainAtk();
         break;
-    case 6:
+    case BOSS_ACT_ATK3:
 
         OnMagicAtk();
         break;
-    case 12:
+    case BOSS_ACT_EPITAPH:
 
         OnThinkEpitaphNeutral();
         break;
-    case 13:
+    case BOSS_ACT_EPITAPH_ATK:
 
         OnThinkEpitaphWave();
         break;
-    case 18:
+    case BOSS_ACT_CHASE:
 
         OnThinkChase();
         break;
-    case 16:
+    case BOSS_ACT_ESCAPE:
 
         OnThinkEscape();
         break;
@@ -420,30 +420,30 @@ void ccBoss01::Think()
 
         OnThinkRandDrive();
         break;
-    case 17:
+    case BOSS_ACT_RETURN:
 
         OnThinkReturn();
         break;
-    case 7:
+    case BOSS_ACT_MOV0:
 
         OnThinkDash();
         break;
-    case 8:
+    case BOSS_ACT_MOV1:
 
         OnThinkWander();
         break;
-    case 11:
-    case 14:
+    case BOSS_ACT_DRAIN:
+    case BOSS_ACT_DEAD:
         break;
     default:
-        ChangeAction(0, 0, 4);
+        ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
         break;
     }
 }
 
 void ccBoss01::PreDrawAnm()
 {
-    if (actNum == 4 || actNum == 13) {
+    if (actNum == BOSS_ACT_ATK1 || actNum == BOSS_ACT_EPITAPH_ATK) {
         m_anmw->frameSpd = 0x200;
     }
     ccBoss::PreDrawAnm();
@@ -453,7 +453,7 @@ void ccBoss01::DrawCross()
 {
     sceVu0FVECTOR posW01;
     sceVu0FVECTOR posW02;
-    if (actNum == 3) {
+    if (actNum == BOSS_ACT_ATK0) {
         if (actProccess == 0) {
             actProccess++;
 
@@ -506,34 +506,34 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
         }
 
         if (!CheckEpitaph()) {
-            ChangeAction(0, 1, 4);
+            ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
         }
         else {
-            ChangeAction(12, 3, 4);
+            ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
         }
 
         break;
     case 1:
 
         if (!CheckEpitaph()) {
-            ChangeAction(4, 3, 4);
+            ChangeAction(BOSS_ACT_ATK1, 3, 4);
         }
         else {
-            ChangeAction(13, 3, 4);
+            ChangeAction(BOSS_ACT_EPITAPH_ATK, 3, 4);
         }
 
         break;
     case 14:
 
-        ChangeAction(3, 3, 4);
+        ChangeAction(BOSS_ACT_ATK0, 3, 4);
         break;
     case 15:
 
-        ChangeAction(5, 3, 4);
+        ChangeAction(BOSS_ACT_ATK2, 3, 4);
         break;
     case 16:
 
-        ChangeAction(6, 3, 4);
+        ChangeAction(BOSS_ACT_ATK3, 3, 4);
         break;
     case 9:
     case 11:
@@ -629,7 +629,7 @@ void ccBoss01::OnThinkDamage()
     if (anm->frameNow == 0) {
         ccSeOn3D(0xC3, pos);
 
-        ChangeAction(0, 1, 0);
+        ChangeAction(BOSS_ACT_NEUTRAL, 1, 0);
     }
 }
 
@@ -709,7 +709,7 @@ void ccBoss01::OnThinkEpitaphWave()
             }
 
             if (anmStatus && aws) {
-                ChangeAction(12, 3, 4);
+                ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
             }
         }
         if (actCount++ == 30) {
@@ -860,8 +860,8 @@ void ccBoss01::OnThinkEscape()
 // Clear the random-drive state before the first leg
 static inline void ClearRandDrive(RANDDRIVEINFO* rd)
 {
-    ClearVector(rd->tpos);
-    ClearVector(rd->tposP);
+    sceVu0UnitVector(rd->tpos);
+    sceVu0UnitVector(rd->tposP);
     rd->proccessCnt = 0;
     rd->nextDirc = 0.0f;
     rd->maxActCnt = 0;
@@ -875,7 +875,7 @@ void ccBoss01::OnThinkRandDrive()
     sceVu0FMATRIX mat;
     sceVu0FVECTOR offset;
     if (centerDist > 1000.0f) {
-        ClearVector(moveVector);
+        sceVu0UnitVector(moveVector);
 
         ExecPattern(5, 0, 0, 0);
         return;
@@ -894,7 +894,7 @@ void ccBoss01::OnThinkRandDrive()
         m_rdInfo.nextDirc = next;
         m_rdInfo.speed = 10.0f;
 
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = 250.0f;
         sceVu0UnitMatrix(mat);
         sceVu0RotMatrixZ(mat, mat, -1.5707964f);
@@ -947,12 +947,12 @@ void ccBoss01::OnThinkRandDrive()
             break;
         case 4:
 
-            ClearVector(moveVector);
+            sceVu0UnitVector(moveVector);
             ++actProccess;
             return;
         }
 
-        ClearVector(offset);
+        sceVu0UnitVector(offset);
         offset[0] = m_rdInfo.speed;
 
         sceVu0UnitMatrix(mat);
@@ -975,12 +975,12 @@ void ccBoss01::OnThinkRandDrive()
         if (rnd > 0x7F) {
             if (rnd < 0xF0) {
                 SpdDown(0.0f, 5.0f);
-                ChangeAction(4, 3, 4);
+                ChangeAction(BOSS_ACT_ATK1, 3, 4);
                 actCount = 0;
             }
             else {
                 SpdDown(0.0f, 5.0f);
-                ChangeAction(5, 3, 4);
+                ChangeAction(BOSS_ACT_ATK2, 3, 4);
                 actCount = 0;
             }
         }
@@ -1281,7 +1281,7 @@ void ccBoss01::OnMagicAtk()
 
         anm->SetAnm(ccsc, "ANM_ex11mag0", 0);
 
-        ccBossEffMagicSquareCreate(pos, 0);
+        ccBossEffMagicSquareCreate(pos, ICE_MODE);
 
         ccSeOn3D(0xE1, pos);
 
@@ -1307,7 +1307,7 @@ void ccBoss01::OnMagicAtk()
             ccChar* ch;
             sceVu0CopyVector(tpos, targetPos);
             tpos[2] = 1000.0f;
-            ClearVector(d);
+            sceVu0UnitVector(d);
             d[0] = 1.5707964f;
             d[3] = 1.0f;
             v = 10.0f;
@@ -1321,7 +1321,7 @@ void ccBoss01::OnMagicAtk()
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
                     sceVu0CopyVector(tpos, ch->pos);
                     tpos[2] = 1000.0f;
-                    id = ccBossEffForceGeneratorCreate(tpos, d, v, genR, outR, num, life, 8);
+                    id = ccBossEffForceGeneratorCreate(tpos, d, v, genR, outR, num, life, BRIGHT_WHITE_MODE);
                     m_effForce = ccGetBossEffAdrs(id);
 
                     ccSeOn3D(0xE2, pos);
@@ -1345,7 +1345,7 @@ void ccBoss01::OnMagicAtk()
             int id;
 
             sceVu0CopyVector(tpos, targetPos);
-            ClearVector(tdirc);
+            sceVu0UnitVector(tdirc);
             tdirc[2] = targetDirc;
 
             param[0] = 0.0f;
@@ -1389,7 +1389,7 @@ void ccBoss01::OnMagicAtk()
             }
 
             ccLayer* revLayer = new ccLayer(1, sysLayer.view);
-            revLayer->SetFrame(0.0f, 0.0f, SCREEN_W, SCREEN_H);
+            revLayer->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
             m_revLayer = revLayer;
 
             m_br = new ccBufferReverce;

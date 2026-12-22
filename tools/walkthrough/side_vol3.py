@@ -7,8 +7,8 @@ from story_vol3 import CARMINA_GADELICA, FORT_OUPH, to_town
 # Party members' character IDs (evdecode's names)
 MARLO, SANJURO, NUKE, MOONSTONE, RACHEL, GARDENIA, RYOKO = 3, 4, 5, 7, 12, 13, 14
 
-GAMBLER_THREAD = 24  # BBS thread whose posts 0-4 open the Gambler fields (G250-G254)
-GAMBLER_STEP_TALK, GAMBLER_STEP_DONE = 7, 8  # Stehoney T's lines; nothing left: the reward
+GAMBLER_THREAD = 24  # Posts 0–4 open the fields for S250–S254.
+GAMBLER_STEP_TALK, GAMBLER_STEP_DONE = 7, 8  # Stehoney T's dialogue and the reward.
 # Each Gambler group's BBS post and Chaos Gate words (Detestable Gambler's ...)
 GAMBLER_FIELDS = {
     250: (0, (130, 233, 151)),  # Sunny Demon
@@ -19,11 +19,8 @@ GAMBLER_FIELDS = {
 }
 STEP_MAIL_READ = 1  # partner groups: the mail read, which opens the area
 
-# Sanjuro's quiz dungeon (G260): each question's event point, the room its answering exit leads
-# into, and the answer. The exits are warp doors (D0641_room's flags are 1-based warpPoint indices):
-# the right one warps ahead or is a plain door, the wrong ones warp back to B1 room 1. Every quiz
-# room sets both side flags, where retail and DUNGEON::GotoNextRoom agree: next2 ("East") takes the
-# flag at 0x34, next3 ("West") the one at 0x30
+# S260 lists each question's event point, exit room and answer. Wrong doors return to B1 room 1.
+# D0641_room uses one-based warpPoint indices. East (next2) reads 0x34 and west (next3) reads 0x30.
 QUIZ_ANSWERS = (
     (2, 4, 'east'),  # B1 room 2: "A penny earned is a penny saved" (next2, warp 1 to room 7)
     (3, 10, 'north'),  # B1 room 7: "Patience is a virtue" (a plain door)
@@ -32,8 +29,7 @@ QUIZ_ANSWERS = (
     (6, 11, 'north'),  # B2 room 8: "One man's junk is another man's treasure" (a plain door)
 )
 
-# SEARCH groups: the character's NPC code and the towns of its six stops, in order. The talk steps
-# are 2, 4, ..., 12, except Tsukasa's (1, 3, ..., 11)
+# SEARCH lists the NPC and six towns. Talk steps are even except for Tsukasa's odd steps.
 SEARCHES = {
     267: ('Mimiru', 160, (MAC_ANU, DUN_LOIREAG, MAC_ANU, CARMINA_GADELICA, FORT_OUPH, DUN_LOIREAG)),
     268: ('BT', 165, (CARMINA_GADELICA, FORT_OUPH, DUN_LOIREAG, MAC_ANU, FORT_OUPH, CARMINA_GADELICA)),
@@ -48,10 +44,8 @@ SEARCHES = {
 TSUKASA = 275
 
 
-# helpers
 def take_exit(s, room, door):
-    """Leave this room through the exit into adjacent `room` (one door step: the player's own door
-    collision, so a warp door warps)."""
+    """Cross the adjacent door using player collision so warp exits trigger."""
     s.player_ready()
     serial = s.hook['sceneSerial']
     result = s.cmd('goto_room', room)
@@ -61,8 +55,7 @@ def take_exit(s, room, door):
 
 
 def start_with_partner(s, group, mail, member, words):
-    """Desktop: the group's mail opens its Σ area. Fort Ouph: invite the partner the gate asks for
-    and enter the words."""
+    """Unlock the area by mail and invite the required partner in Fort Ouph."""
     s.to_desktop()
     s.read_mail(mail)
     s.until(f'mail {mail} read', lambda: s.step_done(group, STEP_MAIL_READ))
@@ -74,9 +67,7 @@ def start_with_partner(s, group, mail, member, words):
 
 
 def gambler(s, group):
-    """Top page: Stehoney T's BBS post opens a Gambler field. Alone (anyone along blocks the
-    words), Fort Ouph: the field. Its golden goblins appear on arrival; once none is left, the
-    reward completes the group in the field."""
+    """Enter Stehoney T's Gambler field alone. Clearing the goblins grants the reward in the field."""
     post, words = GAMBLER_FIELDS[group]
     s.to_desktop()
     s.top_page()  # arriving posts the thread's next message
@@ -91,8 +82,7 @@ def gambler(s, group):
 
 
 def search(s, group):
-    """A SEARCH character appears in one town after another, on each arrival: talk to them in each
-    town in turn. A stop in the same town as the last one needs a new arrival, so log out and in."""
+    """Visit the towns in order. Consecutive stops in the same town require a fresh login."""
     name, npc, towns = SEARCHES[group]
     first_talk = 1 if group == TSUKASA else 2
     s.to_desktop()
@@ -115,8 +105,7 @@ def search(s, group):
 
 
 def s255(s):
-    """Desktop: mail 176 opens Attracting Fated Ebb and Flow. With Nuke, dungeon point 1: an enemy;
-    once it is gone, his talk and back to Fort Ouph."""
+    """Defeat the enemy at Attracting Fated Ebb and Flow with Nuke."""
     start_with_partner(s, 255, 176, NUKE, (206, 221, 244))
     s.enter_dungeon()
     s.leave_floor()  # point 1's scene ends the dungeon
@@ -127,9 +116,7 @@ def s255(s):
 
 
 def s256(s):
-    """Desktop: mail 177. Top page: BBS 1/4 opens Spun Bloody Tragedy. With Marlo, dungeon point 1:
-    the Necrotic Eye; once it is gone the room reloads, his old party turns up, back to Fort
-    Ouph."""
+    """Defeat the Necrotic Eye at Spun Bloody Tragedy. Marlo's old party appears after the room reloads."""
     s.to_desktop()
     s.read_mail(177)
     s.until('mail 177 read', lambda: s.step_done(256, 1))
@@ -150,10 +137,7 @@ def s256(s):
 
 
 def s257(s):
-    """Desktop: mail 178 opens Expansive Corrupted Ridgeline. With Rachel: Kida at point 1 (Red
-    Sword), Akai at point 3 (Blue Boots), Aoyama at point 4 (Yellow Cap), whose scene moves the party
-    back to Kida (B1 room 1), who pays; back to Fort Ouph. Each hand-over runs when Kite stands near
-    the NPC's marker."""
+    """Approach each NPC's marker at Expansive Corrupted Ridgeline to deliver Rachel's items and collect Kida's payment."""
     start_with_partner(s, 257, 178, RACHEL, (2, 16, 246))
     s.enter_dungeon()
     for point, marker, step, who in ((1, 0, 6, 'Kida'), (3, 1, 12, 'Akai'), (4, 8, 15, 'Aoyama')):
@@ -166,9 +150,7 @@ def s257(s):
 
 
 def s259(s):
-    """Desktop: mail 179 opens Dolorous Promised Clavicle. With Gardenia, dungeon points 1 and 2
-    (lines), then point 3, the statue room: once the Gott statue is open, her goodbye and back to
-    Fort Ouph."""
+    """Open the Gott Statue at Dolorous Promised Clavicle for Gardenia's farewell."""
     start_with_partner(s, 259, 179, GARDENIA, (40, 56, 247))
     s.enter_dungeon()  # point 1 is the arrival room
     s.play_scene(lambda: s.step_done(259, 5), 'point 1')
@@ -182,9 +164,7 @@ def s259(s):
 
 
 def s260(s):
-    """Desktop: mail 180 opens Soaring Sky Madness Compass. With Sanjuro: the quiz master at point
-    1, then five questions, each answered by the exit taken (a wrong one warps back to the start).
-    Point 7: the Gott statue holds the Tonosama Sword, which Sanjuro takes; back to Fort Ouph."""
+    """Answer five questions by choosing exits at Soaring Sky Madness Compass to get Sanjuro's Tonosama Sword."""
     start_with_partner(s, 260, 180, SANJURO, (39, 54, 248))
     s.enter_dungeon()  # point 1, the quiz master, is the arrival room
     s.play_scene(lambda: False, 'the quiz master')
@@ -202,9 +182,7 @@ def s260(s):
 
 
 def s261(s):
-    """Desktop: mail 181 opens Dying Grieving Battlefield. With Moonstone, point 1 (lines), then
-    point 2, the statue room: the Gott statue holds the Moon Knife, which Moonstone takes; back to
-    Fort Ouph."""
+    """Collect the Moon Knife for Moonstone from the statue at Dying Grieving Battlefield."""
     start_with_partner(s, 261, 181, MOONSTONE, (44, 53, 249))
     s.enter_dungeon()  # point 1 is the arrival room
     s.play_scene(lambda: s.step_done(261, 5), 'point 1')
@@ -216,9 +194,7 @@ def s261(s):
 
 
 def s262(s):
-    """Top page: BBS 26/0 opens Cracked Worst Milestone. Dungeon point 3 (B5): walking up to
-    Terajima Ryoko sends both back to Fort Ouph, where she gives her address. Points 1 and 2 only
-    hold lines."""
+    """Approach Terajima Ryoko on B5 of Cracked Worst Milestone to receive her address in Fort Ouph."""
     s.to_desktop()
     s.top_page()  # arriving posts 26/0
     s.read_bbs((26, 0))
@@ -239,9 +215,7 @@ def s262(s):
 
 
 def s263(s):
-    """Vol. 4: desktop: mail 182 (from G219) opens Pulsating Sea of Cloud Whale. From Carmina
-    Gadelica, dungeon point 1 (B4): the infection's root; once it is gone, back to Carmina
-    Gadelica."""
+    """In Quarantine, G219's mail 182 opens Pulsating Sea of Cloud Whale. Clear the infection on B4."""
     s.to_desktop()
     s.read_mail(182)
     s.until('mail 182 read', lambda: s.step_done(263, 1))
@@ -257,8 +231,7 @@ def s263(s):
 
 
 def s264(s):
-    """Top page: BBS 59/0 opens Stalking Betrayed Nothingness. From Carmina Gadelica, dungeon point
-    1: cutscene 126, item (0, 80), back to Carmina Gadelica."""
+    """Stalking Betrayed Nothingness grants item (0, 80) after cutscene 126 and also completes S361."""
     s.to_desktop()
     s.top_page()  # arriving posts 59/0-2
     s.read_bbs((59, 0))
@@ -271,9 +244,7 @@ def s264(s):
 
 
 def s265(s):
-    """Vol. 3 only. From Fort Ouph, Abrasive False Tragedy (no event opens it; the words are
-    known). A-20 waits in the arrival room (Crystal Stone, Grunty Food). Point 2 (B4): Elk and a
-    scene enemy, cutscene 131; once it is gone the room reloads, cutscene 132, item (1, 73)."""
+    """Only in Outbreak, enter Abrasive False Tragedy directly. Help Elk on B4 for cutscenes 131 and 132 and item (1, 73)."""
     s.to_desktop()
     s.log_in()
     to_town(s, FORT_OUPH)
@@ -289,8 +260,7 @@ def s265(s):
 
 
 def s266(s):
-    """Desktop: mail 322 opens Generous Bemused Virgin. With Terajima Ryoko, dungeon point 1:
-    cutscene 133 completes the group in the dungeon."""
+    """Cutscene 133 with Terajima Ryoko ends the quest inside Generous Bemused Virgin."""
     start_with_partner(s, 266, 322, RYOKO, (166, 180, 302))
     s.enter_dungeon()
     s.leave_floor()
@@ -299,7 +269,7 @@ def s266(s):
     s.end_at_desktop()
 
 
-# Wait for the server at G205 and Quarantine's news 28 at G304.
+# Wait for the server at G205 and for news 28 before G304.
 SIDEQUESTS = {
     **quest_chain(gambler, {250: 205, 251: 205, 252: 210, 253: 210, 254: 304}),
     255: (205, s255),

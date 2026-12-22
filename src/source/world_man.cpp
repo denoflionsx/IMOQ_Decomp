@@ -58,7 +58,7 @@ constexpr EventAreaFactory kEventAreaFactories[] = {
     { 0x42, 0x42, []() -> EVENTAREA* { return new EVENTAREA04(); } },
     { 0x43, 0x43, []() -> EVENTAREA* { return new EVENTAREA05(); } },
     { 0x5B, 0x5B, []() -> EVENTAREA* { return new EVENTAREA06(); } },
-    { 0x7E, 0x7E, []() -> EVENTAREA* { return new EVENTAREA03B(); } },
+    { 0x7E, 0x7E, []() -> EVENTAREA* { return new EVENTAREA08(); } },
 };
 
 } // namespace
@@ -496,8 +496,8 @@ EVENTAREA_INFO eventAreaInfo[] = {
 };
 
 // Replace areas 71 and 47 once event 217 is done or from volume 3 on
-EVENTAREA_INFO eventAreaInfoAlt71 = { 71, "Chatting", "Snaring", "Twins", 3, 1, 119, 119, 0, 3, 7, 2, 1, { 4, 2, 0, 0, 0, 0, 0, 0 } };
-EVENTAREA_INFO eventAreaInfoAlt47 = { 47, "Merciless", "Grieving", "Furnace", 2, 1, 42, 122, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } };
+EVENTAREA_INFO eventAreaInfo2 = { 71, "Chatting", "Snaring", "Twins", 3, 1, 119, 119, 0, 3, 7, 2, 1, { 4, 2, 0, 0, 0, 0, 0, 0 } };
+EVENTAREA_INFO eventAreaInfo3 = { 47, "Merciless", "Grieving", "Furnace", 2, 1, 42, 122, 0, 3, 0, 3, 1, { 0, 0, 0, 0, 0, 0, 0, 0 } };
 
 EVENTAREACCS eventAreaCCS[] = {
     { 0, 0 },
@@ -650,8 +650,8 @@ void WORLD_MAN::Quit()
     charLayer = 0;
     delete refLayer;
     refLayer = 0;
-    delete refLayer2;
-    refLayer2 = 0;
+    delete cloudLayer;
+    cloudLayer = 0;
 
     if (shadow) {
         delete shadow;
@@ -712,7 +712,7 @@ void WORLD_MAN::Quit()
 }
 
 // 0 in the areas where pgrider may not be used
-int WORLD_MAN::CanUsePgRider()
+int WORLD_MAN::GetDungeonNum()
 {
     static constexpr int kNoPgRiderAreas[] = {
         28, 39, 40, 41, 42, 53, 54, 55, 56, 57, 78, 79, 80, 81, 82, 109, 110, 111, 112, 113,
@@ -776,10 +776,10 @@ void WORLD_MAN::Init()
 static inline EVENTAREA_INFO* FindEventAreaInfo(int field)
 {
     if (field == 71 && (saveData->eventFlag[217] & 0x4000000000000000L)) {
-        return &eventAreaInfoAlt71;
+        return &eventAreaInfo2;
     }
     if (field == 47 && volumeNum >= 3) {
-        return &eventAreaInfoAlt47;
+        return &eventAreaInfo3;
     }
     for (unsigned int i = 0; i < sizeof(eventAreaInfo) / sizeof(EVENTAREA_INFO); i++) {
         if (field == eventAreaInfo[i].code) {
@@ -1937,19 +1937,19 @@ void WORLD_MAN::GO(int f)
     bgLayer[9] = new ccLayer(-30, sysLayer.view);
     bgLayer[9]->SetFrame(0, 0, 512, 384);
     objLayer = new ccLayer(0, sysLayer.view);
-    objLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    objLayer->SetFrame(0, 0, LAYER_W, LAYER_H);
     obj2Layer = new ccLayer(-10, sysLayer.view);
-    obj2Layer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    obj2Layer->SetFrame(0, 0, LAYER_W, LAYER_H);
     floorLayer = new ccLayer(-20, sysLayer.view);
-    floorLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    floorLayer->SetFrame(0, 0, LAYER_W, LAYER_H);
     charLayer = new ccLayer(10, sysLayer.view);
-    charLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    charLayer->SetFrame(0, 0, LAYER_W, LAYER_H);
     effLayer = new ccLayer(20, sysLayer.view);
-    effLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    effLayer->SetFrame(0, 0, LAYER_W, LAYER_H);
     refLayer = new ccLayer(30, sysLayer.view);
-    refLayer->SetFrame(0, 0, SCREEN_W, SCREEN_H);
-    refLayer2 = new ccLayer(5, sysLayer.view);
-    refLayer2->SetFrame(0, 0, SCREEN_W, SCREEN_H);
+    refLayer->SetFrame(0, 0, LAYER_W, LAYER_H);
+    cloudLayer = new ccLayer(5, sysLayer.view);
+    cloudLayer->SetFrame(0, 0, LAYER_W, LAYER_H);
     if (shadow) {
         delete shadow;
         shadow = 0;
@@ -2671,7 +2671,7 @@ void WORLD_MAN::SetActiveLayer(int layer)
         ccLayer::active = refLayer;
         break;
     case 7:
-        ccLayer::active = refLayer2;
+        ccLayer::active = cloudLayer;
         break;
     case 5:
         ccLayer::active = charLayer;
@@ -2707,9 +2707,9 @@ void WORLD_MAN::SetLightDirection(ccDistantLight* light)
 }
 
 // Mutation
-void WORLD_MAN::SetLightDirc(float* dirc)
+void WORLD_MAN::SetLightDirection(float* light)
 {
-    sceVu0CopyVector(lightDirc, dirc);
+    sceVu0CopyVector(lightDirc, light);
 }
 
 void WORLD_MAN::SleepDistantLight()
@@ -3335,10 +3335,10 @@ EVENTAREA_INFO* ccGetEventAreaInfo(int num)
 
     ret = 0;
     if (num == 71 && (saveData->eventFlag[217] & 0x4000000000000000L)) {
-        return &eventAreaInfoAlt71;
+        return &eventAreaInfo2;
     }
     if (num == 47 && volumeNum >= 3) {
-        return &eventAreaInfoAlt47;
+        return &eventAreaInfo3;
     }
     for (i = 0; i < eventAreaInfoNum; i++) {
         if (num == eventAreaInfo[i].code) {

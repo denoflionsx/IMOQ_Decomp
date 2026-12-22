@@ -7,10 +7,7 @@ unsigned int commseTbl[] = { 0, 25328, 1255712 };
 #include "source/constants.h"
 
 // The loader skips a sequence bank when its file offset is -1.
-#define NO_SEQUENCE_BANK                                                                                                                                                 \
-    {                                                                                                                                                                    \
-        -1, -1, -1, -1, -1, -1                                                                                                                                           \
-    }
+#define NO_SEQUENCE_BANK { -1, -1, -1, -1, -1, -1 }
 
 static SQ_LOAD typeA[10] = {
     { 0x1187000, 2272, 2832, 2848, 0, 594080 },

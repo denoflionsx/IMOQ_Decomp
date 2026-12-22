@@ -382,20 +382,20 @@ template <class T> static inline void CopyBlockValue(void*& data, char*& source,
 
 void ccRingBufferTh::ReadStruct(void* data, unsigned int size)
 {
-    unsigned int rsize;
     unsigned int size1;
+    unsigned int rsize;
     unsigned int i;
     while (size) {
-        if (rbptr < rbend || size <= (rsize = CheckReadBlock(0))) {
-            size1 = rbend - rbptr;
-            size1 = size1 < size ? size1 : size;
-            size -= size1;
-            if (size1) {
-                for (i = 0; i < size1 / 4; i++) {
+        if (rbptr < rbend || size <= (size1 = CheckReadBlock(0))) {
+            rsize = rbend - rbptr;
+            rsize = rsize < size ? rsize : size;
+            size -= rsize;
+            if (rsize) {
+                for (i = 0; i < rsize / 4; i++) {
                     CopyBlockValue<unsigned int>(data, rbptr);
                 }
-                CopyBlockValue<unsigned short>(data, rbptr, (size1 >> 1) & 1);
-                CopyBlockValue<unsigned char>(data, rbptr, size1 & 1);
+                CopyBlockValue<unsigned short>(data, rbptr, (rsize >> 1) & 1);
+                CopyBlockValue<unsigned char>(data, rbptr, rsize & 1);
             }
         }
     }

@@ -33,16 +33,16 @@ static_assert(sizeof(ccNoiz) == 0x20);
 
 class ccMenuWindow : public ccSprite {
 public:
-    /* 0x0D0 */ signed short cursolSelNum;
-    /* 0x0D2 */ signed short cursolIndex;
-    /* 0x0D4 */ signed short cursolAlpha[12];
-    /* 0x0EC */ float cursolW[12];
-    /* 0x11C */ float cursolX[12];
-    /* 0x14C */ float cursolY[12];
-    /* 0x17C */ float wingX[6];
-    /* 0x194 */ float wingY[6];
-    /* 0x1AC */ signed short pageCursolAlpha;
-    /* 0x1AE */ signed short pageCursolAlphaCnt;
+    /* 0x0CC */ signed short cursolSelNum;
+    /* 0x0CE */ signed short cursolIndex;
+    /* 0x0D0 */ signed short cursolAlpha[12];
+    /* 0x0E8 */ float cursolW[12];
+    /* 0x118 */ float cursolX[12];
+    /* 0x148 */ float cursolY[12];
+    /* 0x178 */ float wingX[6];
+    /* 0x190 */ float wingY[6];
+    /* 0x1A8 */ signed short pageCursolAlpha;
+    /* 0x1AA */ signed short pageCursolAlphaCnt;
 
     ccMenuWindow();
     void InitCursol(int f);

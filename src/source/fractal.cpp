@@ -196,7 +196,7 @@ void FIREFLY::Init(ccStream* c, const char* name, const char* name2, int l)
 void FIREFLY::Init(ccStream* c, int l)
 {
     int i;
-    float tp; // Unused
+    float tp;
 
     hack = 1;
 

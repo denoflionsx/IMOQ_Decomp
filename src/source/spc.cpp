@@ -44,9 +44,7 @@ inline void StopLattice(ccLattice* l)
     l->cFlag = 1;
 }
 
-// First five floats: SetCharPosition's in/out record
-
-int ccAISysMsgSendP(int name, short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, unsigned short time, int p, void* data);
+int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
 
 ccSPC ccSpcManager;
 STPOS StartPos[5];
@@ -1094,14 +1092,14 @@ int ccSPC::EntrySpc(int spcID)
 }
 
 // inviteSpc's entry and equipment load, formerly inline there.
-int ccSPC::LoadSpc(int spcID)
+int ccSPC::AddSpc(int spcID)
 {
     int listNum;
     ccSPCRegistry* rp;
 
     if ((listNum = EntrySpc(spcID)) != -1) {
         rp = &registry[listNum];
-        rp->body = LoadBodyCcs(spcID);
+        rp->body = AddBodyCcs(spcID);
         ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
         ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
         ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
@@ -1141,7 +1139,7 @@ void ccSPC::DelSpc(int listNum)
     registryNum--;
 }
 
-ccStream* ccSPC::LoadBodyCcs(int spcID)
+ccStream* ccSPC::AddBodyCcs(int spcID)
 {
     if (spcID < 0) {
         return 0;
@@ -1502,50 +1500,50 @@ inline void ResetArmsEffect(ccSpcChar* sp)
     }
 }
 
-void ccSPC::Sleep(int playerOnly)
+void ccSPC::Sleep(int p)
 {
     int i;
-    int num;
+    int n;
     int spcID;
-    ccSpcChar* pc;
+    ccSpcChar* sp;
 
-    if (playerOnly == 0) {
-        num = 5;
+    if (p == 0) {
+        n = 5;
     }
     else {
-        num = 1;
+        n = 1;
     }
 
-    for (i = 0; i < num; i++) {
+    for (i = 0; i < n; i++) {
         spcID = GetSpcID(i);
         if (spcID != -1) {
-            pc = registry[i].charPtr;
-            if (pc->partyFlag == 1) {
-                pc->moveFlag = 0;
-                pc->stopFlag = 1;
-                pc->runFlag = 0;
-                ccDeleteCmnd(pc);
-                ccSleepThread(pc->tptr);
+            sp = registry[i].charPtr;
+            if (sp->partyFlag == 1) {
+                sp->moveFlag = 0;
+                sp->stopFlag = 1;
+                sp->runFlag = 0;
+                ccDeleteCmnd(sp);
+                ccSleepThread(sp->tptr);
             }
         }
     }
 }
 
-void ccSPC::Wakeup(int playerOnly)
+void ccSPC::Wakeup(int p)
 {
     int i;
-    int num;
+    int n;
     int spcID;
     ccSpcChar* sp;
 
-    if (playerOnly == 0) {
-        num = 5;
+    if (p == 0) {
+        n = 5;
     }
     else {
-        num = 1;
+        n = 1;
     }
 
-    for (i = 0; i < num; i++) {
+    for (i = 0; i < n; i++) {
         spcID = GetSpcID(i);
         if (spcID == -1) {
             continue;
@@ -1582,7 +1580,7 @@ void ccSPC::Wakeup(int playerOnly)
         }
     }
 
-    if (!playerOnly) {
+    if (!p) {
         ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
     }
 }
@@ -1676,14 +1674,14 @@ void rebootSpcManager()
     spcMotherFlag = 0;
 }
 
-void ccSpcSleep(int playerOnly)
+void ccSpcSleep(int p)
 {
-    ccSpcManager.Sleep(playerOnly);
+    ccSpcManager.Sleep(p);
 }
 
-void ccSpcWakeup(int playerOnly)
+void ccSpcWakeup(int p)
 {
-    ccSpcManager.Wakeup(playerOnly);
+    ccSpcManager.Wakeup(p);
 }
 
 void ccSpcConditionEffectON()
@@ -1718,7 +1716,7 @@ ccChar* inviteSpc(int spcID)
     listNum = ccSpcManager.CheckSpc(spcID);
 
     if (listNum == -1) {
-        listNum = ccSpcManager.LoadSpc(spcID);
+        listNum = ccSpcManager.AddSpc(spcID);
 
         if (listNum == -1) {
             return 0;
@@ -2028,9 +2026,9 @@ void ccSpcShoutOperationName()
         case 1:
             if (!eventMng->puppetShow) {
                 if (spcOpnCnt == 20) {
-                    imoq::CopyText(chatText, ccKanjiStrSeparate(chatActionStr, 5));
+                    imoq::CopyText(chatText, ccKanjiStrSeparate(chatActionStr[0], 5));
                     imoq::AppendText(chatText, ccKanjiStrSeparate(chatMenuStr, saveData->GetTactics() + 1));
-                    imoq::AppendText(chatText, ccKanjiStrSeparate(chatActionStr, 6));
+                    imoq::AppendText(chatText, ccKanjiStrSeparate(chatActionStr[0], 6));
 
                     ccChat->OpenChat(getPartyMenberChar(0), chatText);
                 }

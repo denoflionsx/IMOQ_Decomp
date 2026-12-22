@@ -5,14 +5,14 @@
 
 class ccGimmick : public ccEntryObj {
 public:
-    /* 0x1D0 */ int gimId;
-    /* 0x1D4 */ int actNum;
-    /* 0x1D8 */ int actCnt;
-    /* 0x1DC */ int anmFlag;
+    /* 0x1BC */ int gimId;
+    /* 0x1C0 */ int actNum;
+    /* 0x1C4 */ int actCnt;
+    /* 0x1C8 */ int anmFlag;
 
     ccGimmick();
     ~ccGimmick();
-}; /* size 0x1e0 */
+}; /* size 0x1d0 */
 
 void ccGimmickAffect(ccChar* p);
 
