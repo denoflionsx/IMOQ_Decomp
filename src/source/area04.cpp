@@ -142,16 +142,22 @@ EVENTAREA04::EVENTAREA04()
 
     if (game->areaPrev == 2) {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_dummy2", 0);
+#ifndef VERSION_JP
         dmy->pos[0] = -8000.0f;
         dmy->pos[1] = 5800.0f;
         dmy->pos[2] = 920.0f;
         dmy->pos[3] = 0.0f;
+#endif
     }
     else {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_dummy1", 0);
         dmy->pos[0] = 4600.0f;
         dmy->pos[1] = -4700.0f;
+#ifdef VERSION_JP
+        dmy->pos[2] = 900.0f;
+#else
         dmy->pos[2] = 910.0f;
+#endif
         dmy->pos[3] = 3.1415927f;
     }
 

@@ -2,6 +2,7 @@
 #ifndef SAVEDATA_H
 #define SAVEDATA_H
 
+#include "source/timing.h"
 #include "source/sdmng.h"
 #include "system/system.h"
 
@@ -40,8 +41,10 @@ public:
     /* 0x048 */ int dialog;
     /* 0x04C */ int tempPN;
     /* 0x050 */ float MoveY;
+#ifndef VERSION_JP
     /* 0x054 */ unsigned char ParFlg;
-    /* 0x056 */ signed short RepeatCount;
+#endif
+    /* 0x56, JP 0x54 */ signed short RepeatCount;
     /* 0x058 */ int shiftRemit;
     /* 0x05C */ ccLayer* CurLayer;
     /* 0x060 */ ccLayer* Layer;
@@ -93,14 +96,18 @@ public:
             return 1;
         }
         else if (ccSys->pad[0].unpush & key) {
-            RepeatCount = 30;
+            RepeatCount = GAME_FRAMES(30);
             pushflg = 0;
             return 0;
         }
         else if (ccSys->pad[0].repeat & key) {
             pushcnt++;
             if (pushcnt == RepeatCount) {
+#ifdef VERSION_PAL
+                RepeatCount = 10 * 5 / 6;
+#else
                 RepeatCount = 9;
+#endif
                 pushcnt = 2;
                 return 1;
             }

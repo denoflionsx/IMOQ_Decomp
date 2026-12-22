@@ -341,13 +341,22 @@ static inline ccSpcParam* SpcParamOf(ccChar* c)
 
 int ccConditionIconNum(ccChar* cmnd)
 {
+#ifdef VERSION_US
     int n0;
     int n1;
+#else
+    int n1;
+    int n0;
+#endif
     ccCondition* con;
     ccBattleAbility* bta;
     ccAttribute* atr;
 
+#ifdef VERSION_US
     n0 = 0;
+#else
+    n1 = 0;
+#endif
     GetCondition(cmnd, con);
     bta = 0;
     atr = 0;
@@ -370,12 +379,26 @@ int ccConditionIconNum(ccChar* cmnd)
         atr = &bprm->temp.attribute;
     }
 
-    for (int i = 0; i < 21; i++) {
+    for (int i = 0; i < CONDITION_ICON_COUNT; i++) {
+#ifdef VERSION_US
         n1 = IconNo(i, con, bta, atr);
         if (n1 != -1) {
             n0++;
         }
+#else
+        n0 = -1;
+        switch (i) {
+#include "source/condition_icon.inc"
+        }
+        if (n0 != -1) {
+            n1++;
+        }
+#endif
     }
 
+#ifdef VERSION_US
     return n0;
+#else
+    return n1;
+#endif
 }

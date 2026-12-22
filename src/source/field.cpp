@@ -6,11 +6,9 @@
 #include "source/world_man.h"
 #include "system/libcc3d.h"
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+#ifdef VERSION_US
+#pragma stale_helper_args(a0, a1)
+#endif
 
 FIELD::FIELD()
 {
@@ -250,6 +248,10 @@ int FIELD::CheckMount(int x, int y, int x2, int y2)
     return 0;
 }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#pragma opt_common_subs off
+#endif
+
 void FIELD::Flat(int x, int y, int w, int h)
 {
     int i;
@@ -257,10 +259,26 @@ void FIELD::Flat(int x, int y, int w, int h)
 
     for (j = y * 2; j < h + y * 2; j++) {
         for (i = x * 2; i < w + x * 2; i++) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            int ty = j;
+            int tx = i;
+            if (i >= 80) {
+                tx = i - 80;
+            }
+            if (j >= 80) {
+                ty -= 80;
+            }
+            map[tx][ty] = 0.0f;
+#else
             SetHeight(i, j, 0.0f);
+#endif
         }
     }
 }
+
+#ifndef VERSION_US
+#pragma opt_common_subs on
+#endif
 
 void FIELD::Hide(int x, int y, int w, int h)
 {

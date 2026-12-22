@@ -9,7 +9,9 @@
 #include "source/party.h"
 #include "source/player.h"
 #include "source/spcchar.h"
+#ifndef VERSION_JP
 #include "source/uprollstr.h"
+#endif
 #include "source/ccSaveData.h"
 #include "source/event.h"
 #include "source/gameover.h"
@@ -20,6 +22,9 @@
 #include "source/world_man.h"
 #include "source/entctrl.h"
 #include "source/sndlib.h"
+#ifndef VERSION_US
+#include "system/fade.h"
+#endif
 #include "system/system.h"
 #include "system/font.h"
 #include "system/sprite.h"
@@ -57,7 +62,9 @@ ccChar* cmndTargetPrev;
 int cmndTargetFix;
 int cmndTargetPriNum;
 int compulsionGameOver;
+#ifndef VERSION_JP
 int menuClrWait;
+#endif
 
 static int ccCheckTargetRange(ccChar* cmnd);
 static int Int2StrFF(char* str, int r, int k);
@@ -66,11 +73,9 @@ static void ccSortCmnd(ccChar* cmnd);
 static ccChar* ccSelectTarget(int f);
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim);
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+#ifdef VERSION_US
+#pragma stale_helper_args(a0, a1)
+#endif
 
 inline void ResetInBattle(ccGame* g)
 {
@@ -85,10 +90,25 @@ inline void OpenMenu(ccMenuCtrl* m, int n, int mode)
     m->firstTime = 1;
 }
 
+#ifdef VERSION_JP
+enum { TargetMenuOffset = 0 };
+#else
+enum { TargetMenuOffset = 2 };
+#endif
+
+static inline void OpenTargetMenu(ccPlayer* player, int& command, int menu, int mode)
+{
+    OpenMenu(ccMenu, menu + TargetMenuOffset, mode);
+    player->pauseSW = 1;
+    command = 5;
+}
+
+#ifndef VERSION_JP
 inline void SetSaveMapMode(ccSaveData* s, int n, char v)
 {
     s->mapMode[n] = v;
 }
+#endif
 
 static inline ccSpcChar* SpcChar(int n)
 {
@@ -119,9 +139,11 @@ void ccThGameCtrl(ccTscb* tsm)
 
     ccInitRecoveryReq();
 
+#ifndef VERSION_JP
     worldman->townMapMode = saveData->GetMapMode(0);
     worldman->fieldMapMode = saveData->GetMapMode(1);
     worldman->dungeonMapMode = saveData->GetMapMode(2);
+#endif
 
     cmndPcRoot = 0;
     cmndPcLast = 0;
@@ -148,34 +170,47 @@ void ccThGameCtrl(ccTscb* tsm)
         if (checkPartyAnnihilation() || compulsionGameOver) {
             compulsionGameOver = 1;
 
+#ifndef VERSION_JP
             SetPauseFlag(1, game);
+#endif
 
             ccMenu->SetMenuForbid(1);
             SetPanelStatus(3, ccMenu);
             SetMapStatus(3, ccMenu);
 
+#ifndef VERSION_JP
             ccMenu->CloseMenu();
             ccMsg->Close();
+#endif
             {
                 int i;
                 ccSpcChar* ch;
+#ifndef VERSION_JP
                 int df;
+#endif
                 for (i = 0; i < 5; i++) {
                     ch = SpcChar(i);
                     if (ch) {
+#ifdef VERSION_JP
+                        ch->ManualModeAI(1);
+                        ch->ai->SetRemoteCmd(0);
+#else
                         df = ch->condition.dead;
 
                         if (df == 0 || df == 5) {
                             ch->ManualModeAI(1);
                             ch->ai->SetRemoteCmd(0);
                         }
+#endif
 
                         ccDeleteCmnd(ch);
                     }
                 }
             }
 
+#ifndef VERSION_JP
             ccClearConditionAllEnemy();
+#endif
 
             tsm->Breath(1);
             ccChat->CloseChat();
@@ -184,15 +219,32 @@ void ccThGameCtrl(ccTscb* tsm)
             ccSndGameOver();
             {
                 ccTscb* tscbG;
+#ifdef VERSION_US
                 int i;
                 ccSpcChar* ch;
                 int df;
+#elif defined(VERSION_KR) || defined(VERSION_PAL)
+                int wcnt;
+                int i;
+                ccSpcChar* ch;
+                int df;
+#endif
                 tscbG = ccStartThread(ccThGameOver, 0x21, 0x800);
                 tscbG->param[0] = 0;
 
                 SetStatus(6, game);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                wcnt = 0;
+#endif
+
                 while (tscbG->param[0] <= 0) {
+#ifndef VERSION_JP
+#ifndef VERSION_US
+                    if (wcnt++ == 20) {
+                        compulsionGameOver = 2;
+                    }
+#endif
                     for (i = 0; i < 5; i++) {
                         ch = SpcChar(i);
                         if (ch && ccCheckTarget(ch)) {
@@ -210,9 +262,14 @@ void ccThGameCtrl(ccTscb* tsm)
                     ccMenu->SetMenuForbid(1);
                     SetPanelStatus(3, ccMenu);
                     SetMapStatus(3, ccMenu);
+#endif
 
                     tsm->Breath(1);
                 }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                compulsionGameOver = 2;
+#endif
 
                 game->InitScene();
                 tsm->mask |= 1;
@@ -241,6 +298,30 @@ void ccThGameCtrl(ccTscb* tsm)
         ccSortCmnd(cmndEneRoot);
         ccSortCmnd(cmndObjRoot);
 
+#ifdef VERSION_JP
+        if (ccMenu->menu != 0x40) {
+            ccCharBaseParam* b;
+            int ib;
+            int i;
+            b = cmnd->base;
+            if (ccCheckTargetTypeId(b->type, b->id)) {
+                ib = 0;
+
+                   for (i = 0; i < 3; i++) {
+                       if (ccPartyManager.memberChar[i]) {
+                           if (ccCheckInAreaCmnd(ccPartyManager.memberChar[i], 0xE0, 6, game->GetInBattleDist())) {
+                               ib = 1;
+                               break;
+                           }
+                       }
+                   }
+                game->SetInBattle(ib);
+            }
+            else {
+                ResetInBattle(game);
+            }
+        }
+#else
         if (ccMenu->menu != 0x42) {
             ccCharBaseParam* b;
             int ib;
@@ -271,21 +352,25 @@ void ccThGameCtrl(ccTscb* tsm)
                 ResetInBattle(game);
             }
         }
+#endif
 
         if (ccCheckGtHackAnm()) {
             continue;
         }
 
+#ifndef VERSION_JP
         if (menuClrWait > 0) {
             menuClrWait--;
             continue;
         }
+#endif
         int an;
 
         if (ccSys->pad[0].push & saveData->assignPADmap) {
             if (eventMng->CheckOperate(13, 0)) {
                 worldman->ChangeMapMode();
 
+#ifndef VERSION_JP
                 an = game->GetArea();
                 switch (an) {
                 case 0:
@@ -298,6 +383,7 @@ void ccThGameCtrl(ccTscb* tsm)
                     SetSaveMapMode(saveData, 2, worldman->dungeonMapMode);
                     break;
                 }
+#endif
             }
         }
 
@@ -319,7 +405,8 @@ void ccThGameCtrl(ccTscb* tsm)
             if (ccMenu->CheckMenuType() != -1) {
                 break;
             }
-            if ((ccMenu->openReqNum & 0xFFF) != 0x4A) {
+
+            if ((ccMenu->openReqNum & 0xFFF) != 0x48 + TargetMenuOffset) {
                 int f;
                 ccCondition* con;
                 int i;
@@ -361,6 +448,12 @@ void ccThGameCtrl(ccTscb* tsm)
                         break;
                     }
 
+#ifdef VERSION_JP
+                    if (checkCameraType() == 1) {
+                        break;
+                    }
+
+#endif
                     if (ccSys->pad[0].push & saveData->assignPADchat) {
                         if (eventMng->CheckOperate(10, 0)) {
                             cmndNum = 2;
@@ -379,10 +472,12 @@ void ccThGameCtrl(ccTscb* tsm)
 
                     con = cmnd->GetCondition();
                     if (ActDisable(con)) {
+#ifndef VERSION_JP
                         if (ccMenu->plAttack) {
                             ccMenu->plAttack = 0;
                             cmndTargetFix = 0;
                         }
+#endif
                         break;
                     }
 
@@ -396,7 +491,11 @@ void ccThGameCtrl(ccTscb* tsm)
                                 break;
                             case 1:
                                 an = game->GetField();
+#ifdef VERSION_JP
+                                if (an > 0 && an <= 12) {
+#else
                                 if ((an > 0 && an <= 12) || an == 0x43 || (an == 13 && !eventMng->CheckOperate(14, 0))) {
+#endif
                                     i = 2;
                                 }
                                 else {
@@ -418,10 +517,12 @@ void ccThGameCtrl(ccTscb* tsm)
                     }
 
                     if (con->dead) {
+#ifndef VERSION_JP
                         if (ccMenu->plAttack) {
                             ccMenu->plAttack = 0;
                             cmndTargetFix = 0;
                         }
+#endif
                         break;
                     }
 
@@ -436,134 +537,80 @@ void ccThGameCtrl(ccTscb* tsm)
 
                             if (fn & 0x6) {
                                 if (game->area == 0) {
-                                    OpenMenu(ccMenu, 0x15, 1);
+                                    OpenMenu(ccMenu, 0x13 + TargetMenuOffset, 1);
                                 }
                                 else {
-                                    OpenMenu(ccMenu, 0x15, 0);
+                                    OpenMenu(ccMenu, 0x13 + TargetMenuOffset, 0);
                                 }
                                 pl->pauseSW = 1;
                                 cmndNum = 5;
                             }
-
                             else if (fn & 0x8) {
-                                OpenMenu(ccMenu, 0x16, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x14, 1);
                             }
-
                             else if (fn & 0x10) {
-                                OpenMenu(ccMenu, 0x17, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x15, 1);
                             }
-
                             else if (fn & 0xD00) {
-                                OpenMenu(ccMenu, 0x18, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x16, 1);
                             }
-
                             else if (fn & 0x200) {
-                                OpenMenu(ccMenu, 0x1A, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x18, 1);
                             }
-
                             else if (fn & 0x1000) {
-                                OpenMenu(ccMenu, 0x19, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x17, 1);
                             }
-
                             else if (fn & 0x8000000) {
-                                OpenMenu(ccMenu, 0x1B, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x19, 1);
                             }
-
                             else if (fn & 0x2000) {
-                                OpenMenu(ccMenu, 0x1C, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x1A, 1);
                             }
-
                             else if (fn & 0x4000) {
-                                OpenMenu(ccMenu, 0x1020, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x101E, 1);
                             }
-
                             else if (fn & 0x8000) {
-                                OpenMenu(ccMenu, 0x1021, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x101F, 1);
                             }
-
                             else if (fn & 0x10000) {
-                                OpenMenu(ccMenu, 0x1022, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x1020, 1);
                             }
-
                             else if (fn & 0x20000) {
-                                OpenMenu(ccMenu, 0x1023, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x1021, 1);
                             }
-
                             else if (fn & 0x40000) {
-                                OpenMenu(ccMenu, 0x1024, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x1022, 1);
                             }
-
                             else if (fn & 0x80000) {
-                                OpenMenu(ccMenu, 0x1025, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x1023, 1);
                             }
-
                             else if (fn & 0x100000) {
-                                OpenMenu(ccMenu, 0x1026, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x1024, 1);
                             }
-
                             else if (fn & 0x200000) {
-                                OpenMenu(ccMenu, 0x1027, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x1025, 1);
                             }
-
                             else if (fn & 0x400000) {
-                                OpenMenu(ccMenu, 0x28, 0);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x26, 0);
                             }
-
                             else if (fn & 0x800000) {
-                                OpenMenu(ccMenu, 0x102B, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x1029, 1);
                             }
-
                             else if (fn & 0x4000000) {
-                                OpenMenu(ccMenu, 0x2C, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x2A, 1);
                             }
-
                             else if (fn & 0x2000000) {
-                                OpenMenu(ccMenu, 0x2D, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+                                OpenTargetMenu(pl, cmndNum, 0x2B, 1);
+                            }
+                            else if (fn & 0x1000000) {
+                                OpenTargetMenu(pl, cmndNum, 0x2C, 1);
                             }
 
-                            else if (fn & 0x1000000) {
-                                OpenMenu(ccMenu, 0x2E, 1);
-                                pl->pauseSW = 1;
-                                cmndNum = 5;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                            else if (fn & 0x10000000) {
+                                OpenTargetMenu(pl, cmndNum, 0x58, 1);
                             }
+#endif
 
                             else if (fn & 0xE0) {
                                 if (!ccSkillCheck(cmnd)) {
@@ -695,7 +742,9 @@ static ccChar* ccSelectTarget(int f)
     int tr;
     int cset;
     int fn;
+#ifndef VERSION_JP
     ccSpcChar* spc;
+#endif
     int cia;
     int cn;
     if (ccCheckTarget(plw.pw)) {
@@ -713,6 +762,38 @@ static ccChar* ccSelectTarget(int f)
                     tr = ccCheckTargetRange(cmnd);
                     if (tr) {
                         cset = 1;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                        if (cmnd->base->type & 0x700000F) {
+                            if (InBattle(game) != 0) {
+                                cset = 0;
+                            }
+
+                            if (game->field > 0 && game->field < 13) {
+                                cset = 0;
+                            }
+
+                            if (cmnd->condition.confusion || cmnd->condition.charm || cmnd->condition.sleep || cmnd->condition.paralysis) {
+                                cset = 0;
+                            }
+
+                            if (cmnd->base->type & 4) {
+                                spc = SpcCharOf(cmnd);
+
+                                if (spc->actNum == 12 || spc->actNum == 13 || spc->actNum == 14) {
+                                    cset = 0;
+                                }
+                            }
+                        }
+                        else if (cmnd->base->type & 0xE0) {
+                            // FAKEMATCH
+                            cset = 1;
+                        }
+                        else if (cmnd->base->type) {
+                            if (!game->inBattle || f < 2) {
+                                cset = 1;
+                            }
+                        }
+#else
                         if ((fn = TypeOf(cmnd)) & 0x700000F) {
                             if (game->inBattle) {
                                 cset = 0;
@@ -727,6 +808,7 @@ static ccChar* ccSelectTarget(int f)
                                 cset = 0;
                             }
 
+#ifdef VERSION_US
                             if (fn & 4) {
                                 spc = SpcCharOf(cmnd);
 
@@ -734,6 +816,7 @@ static ccChar* ccSelectTarget(int f)
                                     cset = 0;
                                 }
                             }
+#endif
                         }
                         else if (fn & 0xE0) {
                             // FAKEMATCH
@@ -744,6 +827,7 @@ static ccChar* ccSelectTarget(int f)
                                 cset = 1;
                             }
                         }
+#endif
                         if (cset) {
                             if (tr == 1) {
                                 ct1[ci1] = cmnd;
@@ -759,6 +843,17 @@ static ccChar* ccSelectTarget(int f)
                 cmnd = cmnd->cmndSort;
             }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            {
+                cn = ci1 + ci2;
+                if (f == 2 && cn) {
+                    cmndTargetPriNum++;
+                    if (cmndTargetPriNum >= cn) {
+                        cmndTargetPriNum = 0;
+                    }
+                }
+            }
+#else
             cn = ci1 + ci2;
             if (f == 2 && cn) {
                 cmndTargetPriNum++;
@@ -766,6 +861,7 @@ static ccChar* ccSelectTarget(int f)
                     cmndTargetPriNum = 0;
                 }
             }
+#endif
 
             cia = 0;
             {
@@ -846,7 +942,9 @@ static ccChar* ccSelectTarget(int f)
 }
 
 // Returns 1 in range and arc, 2 in the wider battle arc
+#if defined(VERSION_US) || defined(VERSION_JP)
 #pragma opt_lifetimes on
+#endif
 static int ccCheckTargetRange(ccChar* cmnd)
 {
     int ret;
@@ -860,6 +958,47 @@ static int ccCheckTargetRange(ccChar* cmnd)
         plbase = pl->GetBaseParam();
         base = cmnd->GetBaseParam();
 
+#ifdef VERSION_JP
+        float ds;
+        sceVu0FVECTOR dircPl;
+        float dirc;
+        float rd;
+        ds = 250.0f;
+        if (game->inBattle) {
+            if (!(cmnd->base->type & 0x78400EF)) {
+                ds = 60.0f;
+            }
+            else {
+                ds = 150.0f;
+            }
+        }
+
+        if ((rd = cmnd->GetCmndDist()) <= 60.0f + plbase->width + base->width) {
+            ret = 1;
+        }
+        else if (rd <= base->width + (ds + plbase->width)) {
+            sceVu0CopyVector(dircPl, pl->dirc);
+            dirc = 1.5707964f + (cmnd->cmndDirc - dircPl[2]);
+            if (dirc > 3.1415927f) {
+                dirc -= 6.2831855f;
+            }
+            else if (dirc < -3.1415927f) {
+                dirc += 6.2831855f;
+            }
+
+            ds = 1.2f;
+
+            if (dirc <= ds && dirc >= -ds) {
+                ret = 1;
+            }
+            else if (game->inBattle) {
+                ds = 2.0f;
+                if (dirc <= ds && dirc >= -ds) {
+                    ret = 2;
+                }
+            }
+        }
+#else
         if (checkCameraType() != 1) {
             float ds;
             sceVu0FVECTOR dircPl;
@@ -878,10 +1017,17 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 }
             }
 
+#ifdef VERSION_US
             if ((rd = cmnd->GetCmndDist()) <= 60.0f + plbase->width + base->width) {
                 ret = 1;
             }
             else if (rd <= base->width + (ds + plbase->width)) {
+#else
+            if (cmnd->cmndDist <= 60.0f + plbase->width + base->width) {
+                ret = 1;
+            }
+            else if (cmnd->cmndDist <= base->width + (ds + plbase->width)) {
+#endif
                 sceVu0CopyVector(dircPl, pl->dirc);
                 dirc = 1.5707964f + (cmnd->cmndDirc - dircPl[2]);
                 if (dirc > 3.1415927f) {
@@ -921,9 +1067,16 @@ static int ccCheckTargetRange(ccChar* cmnd)
                     ds = 400.0f;
                 }
             }
+
+#ifdef VERSION_US
             else if (cmnd->base->type & 0x8001F00) {
                 ds = 300.0f;
             }
+#else
+            else if (cmnd->base->type & 0x18001F00) {
+                ds = 300.0f;
+            }
+#endif
 
             if ((rd = cmnd->GetCmndDist()) <= base->width + (ds + plbase->width)) {
                 sceVu0CopyVector(dircPl, pl->dirc);
@@ -942,11 +1095,15 @@ static int ccCheckTargetRange(ccChar* cmnd)
                 }
             }
         }
+#endif
     }
 
     return ret;
 }
+
+#if defined(VERSION_US) || defined(VERSION_JP)
 #pragma opt_lifetimes reset
+#endif
 
 void ccEntryCmnd(ccChar* cmnd)
 {
@@ -1426,7 +1583,11 @@ int ccCalcTagPos(sceVu0FVECTOR& pos, sceVu0IVECTOR& hv, float* ofs)
     sceVu0RotTransPers(hv, sysLayer.view->world_screen, pos, 0);
 
     if ((unsigned int)hv[2] < 0xFFFFFFF && hv[2] > 0) {
+#ifdef VERSION_US
         hv[0] = hv[0] - 28672.0f;
+#else
+        hv[0] -= (2048.0f - LAYER_W / 2.0f) * 16.0f;
+#endif
         hv[0] /= 16;
         hv[1] -= 0x8000;
         hv[1] += 0xE00;
@@ -1498,6 +1659,29 @@ void ccInitFlyFont()
         ff->cnt = 0;
     }
 }
+
+#ifdef VERSION_JP
+void ccEntryFlyFont(int col, char* str, float* pos, float x, float y, int xofs)
+{
+    ccFlyFont* ff;
+    int i;
+    ff = flyFontCtrl;
+    for (i = 0; i < 16; i++, ff++) {
+        if (!ff->cnt) {
+            ff->cnt = 40;
+            ff->color = col;
+            strcpy(ff->str, str);
+            sceVu0CopyVector(ff->pos, pos);
+            ff->pos[2] += 140.0f;
+            ff->sx = x;
+            ff->sy = y;
+
+            ff->xofs = xofs;
+            break;
+        }
+    }
+}
+#endif
 
 static char ffMissStr[5] = "MISS";
 
@@ -1595,6 +1779,7 @@ void ccCtrlFlyFont(int t)
     ccSys->spadAdrs = (upointer)s;
 }
 
+#ifndef VERSION_JP
 // Fly-font digit glyphs, k wide; returns the length
 static int Int2StrFF(char* str, int r, int k)
 {
@@ -1621,11 +1806,16 @@ static int Int2StrFF(char* str, int r, int k)
     return i;
 }
 
-// Fly-font glyph indices; no terminator
+// Fly-font glyph indices. Only PAL MISS and EXP have terminators.
 #pragma align(8)
 static const char ffstrLEVELDOWN[10] = { '1', '.', '2', '.', '1', ' ', '3', '4', '5', '6' };
+#ifdef VERSION_PAL
+static const char ffstrMISS[] = "!";
+static char ffstrEXP[] = "./0";
+#else
 static const char ffstrMISS[4] = { '+', ',', '-', '-' };
 static const char ffstrEXP[3] = { '.', '/', '0' };
+#endif
 #pragma align
 
 ccDamUprStr* ccEntryFlyFontNewExp(int col, int exp, float*, ccChar* ch)
@@ -1670,3 +1860,4 @@ ccDamUprStr* ccEntryFlyFontNew(int col, int num, float*, ccChar* ch, float sx, f
 }
 
 #include "source/uprollstr.cpp"
+#endif

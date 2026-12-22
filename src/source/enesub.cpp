@@ -64,9 +64,13 @@ public:
 static unsigned int attrRgbTable[8] = {
     0x80FFFFFF, 0x80FFFF00, 0x800080FF, 0x80FF0000, 0x800000FF, 0x8000FF00, 0x8000FFFF, 0x80FF00FF,
 };
+#ifdef VERSION_JP
+static unsigned int attrHsvTable[8] = { 0x0080FFFF, 0x0080FFFF, 0x0021FFFF, 0x00AAFFFF, 0x0000FFFF, 0x0055FFFF, 0x002AFFFF, 0x00D5FFFF };
+#else
 static unsigned int attrHsvTable[8] = {
     0x0080FFFF, 0x0080FFFF, 0x001CFFFF, 0x0098FFFF, 0x0008FFFF, 0x0055FFFF, 0x002AFFFF, 0x00D5FFFF,
 };
+#endif
 // GIF tags (RGBAQ, XYZ2 pairs): alpha-blended Gouraud strips, lines
 static ulong cczGsPrimPoly[2] = { 0x4026400000008000, 0x5151 };
 static ulong cczGsPrimLine[2] = { 0x4024C00000008000, 0x5151 };
@@ -75,11 +79,9 @@ static ulong cczEffGSprim[10] = {
     0x1000000000000003, 0xE, 0x73001, 0x47, 0x100000000, 0x4E, 0x44, 0x42, 0, 0,
 };
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+#ifdef VERSION_US
+#pragma stale_helper_args(a0, a1)
+#endif
 
 // Packed 8-bit HSV: V low, H high
 unsigned int hsv2rgb(unsigned int col)
@@ -389,6 +391,11 @@ void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, 
     dp[3] = 1.0f;
 }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+static const int clipAbsW = (int)((int)(LAYER_W / 2.0f) + 96.0f);
+static const int clipAbsH = (int)((int)(LAYER_H / 2.0f) + 96.0f);
+#endif
+
 void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
 {
     class S {
@@ -416,9 +423,16 @@ void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
         k = 0;
     }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    if ((abs(s->v1.i32[0] - 0x8000) > (clipAbsW << 4) && abs(s->v2.i32[0] - 0x8000) > (clipAbsW << 4))
+        || (abs(s->v1.i32[1] - 0x8000) > (clipAbsH << 4) && abs(s->v2.i32[1] - 0x8000) > (clipAbsH << 4))) {
+        k = 0;
+    }
+#else
     if ((abs(s->v1.i32[0] - 0x8000) > 0x1600 && abs(s->v2.i32[0] - 0x8000) > 0x1600) || (abs(s->v1.i32[1] - 0x8000) > 0x1200 && abs(s->v2.i32[1] - 0x8000) > 0x1200)) {
         k = 0;
     }
+#endif
 
     switch (k) {
     case 0:
@@ -595,7 +609,11 @@ ccPrimRadiate::~ccPrimRadiate()
 void ccPrimRadiate::init()
 {
     ZERO_VECTOR(pos);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    ZeroVector(rot);
+#else
     *(u_long128*)rot = 0;
+#endif
 
     type = info->type;
     pnum = info->pnum;
@@ -725,7 +743,9 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
     if (lgt) {
         lgt->farDownStart = 0.0f;
         lgt->SetFar(1000.0f, 1000000.0f);
+#ifdef VERSION_US
 #pragma stale_hascall(0, 1)
+#endif
 
         lgt->SetColor(col0 & 0xFFFFFF, 1.0f);
     }
@@ -763,12 +783,16 @@ void ccPrimRadiate::create()
     sceVu0CopyVector(s->rot, rot);
 
     if (type & 1) {
+#ifdef VERSION_JP
+        cameraGetRot(s->vec, camID);
+#else
         if (checkCameraType() == 1) {
             cameraGetRot2(s->vec, camID);
         }
         else {
             cameraGetRot(s->vec, camID);
         }
+#endif
 
         s->rot[1] = -s->vec[0];
         ccPiLimit(&s->rot[1]);
@@ -1061,7 +1085,11 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
         return;
     }
 
+#ifdef VERSION_JP
+    worldman->SetActiveLayer(3);
+#else
     worldman->SetActiveLayer(6);
+#endif
 
     s = (S*)ccSpadAlloc(sizeof(S));
 
@@ -1145,7 +1173,11 @@ int ccCheckDustColor(ccChar* tp)
     case 0x507080:
     case 0x405060:
     case 0x304050:
+#ifdef VERSION_JP
+        c = 0x6C;
+#else
         c = 0x74;
+#endif
 
         break;
 
@@ -1155,7 +1187,11 @@ int ccCheckDustColor(ccChar* tp)
     case 0xC0D000:
     case 0xB0C000:
     default:
+#ifdef VERSION_JP
+        c = 0x6D;
+#else
         c = 0x75;
+#endif
         break;
     }
 
@@ -1164,7 +1200,11 @@ int ccCheckDustColor(ccChar* tp)
 
 void ccEnemyEffDust(float* lpos, int num, float scale)
 {
+#ifdef VERSION_JP
+    ccEnemyEffDust(lpos, num, scale, 30, 0x65);
+#else
     ccEnemyEffDust(lpos, num, scale, 30, 0x6D);
+#endif
 }
 
 void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
@@ -1286,6 +1326,56 @@ void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int
     ccSys->spadAdrs = (upointer)s;
 }
 
+#ifdef VERSION_JP
+void ccEnemyGenerateDust(int num, ccEnemyDustInfo* info, ccEntryObj* chr)
+{
+    class S {
+    public:
+        sceVu0FVECTOR pos;
+        sceVu0FVECTOR vec;
+        sceVu0FMATRIX mat;
+    };
+    S* s;
+    ccEnemy* ene;
+    int i;
+
+    ene = (ccEnemy*)chr;
+    for (i = 0; i < num; i++, info++) {
+        if (ene->frameNum < info->frame0 || ene->frameNum > info->frame1) {
+            continue;
+        }
+        if ((ene->frameNum - info->frame0) % info->blank) {
+            continue;
+        }
+        if (info->anmNum == 2 || info->anmNum == 3) {
+            if (ene->anmNum != 2 && ene->anmNum != 3) {
+                continue;
+            }
+        }
+        if (ene->anmNum != info->anmNum) {
+            continue;
+        }
+
+        s = (S*)ccSpadAlloc(sizeof(S));
+
+        sceVu0CopyVector(s->vec, ene->dirc);
+        sceVu0UnitMatrix(s->mat);
+        sceVu0RotMatrix(s->mat, s->mat, s->vec);
+
+        sceVu0CopyVector(s->vec, info->opos);
+        sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
+
+        sceVu0CopyVector(s->pos, ene->pos);
+        ccTransPosFW2LW(s->pos, s->pos);
+        sceVu0AddVector(s->pos, s->pos, s->vec);
+        s->pos[3] = 1.0f;
+
+        ccEnemyEffDustRing(s->pos, info->scale, info->radius, info->div, info->life, ene->eneSmoke);
+
+        ccSys->spadAdrs = (upointer)s;
+    }
+}
+#else
 ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
 {
     ccEnemyDust* lds;
@@ -1398,6 +1488,7 @@ void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
         }
     }
 }
+#endif
 
 void ccPiLimit(float* rot)
 {
@@ -1497,12 +1588,19 @@ static void mov2rot(float* mov, float* rot, float*)
     float xx0;
     float yy0;
     float zz0;
-    float xx1;
-    float yy1;
-    float zz1;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     float xx;
     float yy;
     float zz;
+#endif
+    float xx1;
+    float yy1;
+    float zz1;
+#if defined(VERSION_US) || defined(VERSION_JP)
+    float xx;
+    float yy;
+    float zz;
+#endif
     float xd;
     float yd;
     float zd;
@@ -1522,6 +1620,18 @@ static void mov2rot(float* mov, float* rot, float*)
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    xx1 = lvec[0];
+    yy1 = lvec[1];
+    zz1 = lvec[2];
+
+    xd = 0.0f;
+
+    yd = atan2f(xx1, zz1) - 1.5707964f;
+    ccPiLimit(&yd);
+
+    ZeroVector(lrot);
+#else
     xx = lvec[0];
     yy = lvec[1];
     zz = lvec[2];
@@ -1532,15 +1642,31 @@ static void mov2rot(float* mov, float* rot, float*)
     ccPiLimit(&yd);
 
     *(u_long128*)lrot = 0;
+#endif
     lrot[1] = -yd;
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    lvec[0] = xx1;
+    lvec[1] = yy1;
+    lvec[2] = zz1;
+#else
     lvec[0] = xx;
     lvec[1] = yy;
     lvec[2] = zz;
+#endif
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    xx1 = lvec[0];
+    yy1 = lvec[1];
+    zz1 = lvec[2];
+
+    zd = atan2f(yy1, xx1);
+
+    ZeroVector(lrot);
+#else
     xx = lvec[0];
     yy = lvec[1];
     zz = lvec[2];
@@ -1548,18 +1674,31 @@ static void mov2rot(float* mov, float* rot, float*)
     zd = atan2f(yy, xx);
 
     *(u_long128*)lrot = 0;
+#endif
     lrot[2] = -zd;
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    lvec[0] = xx1;
+    lvec[1] = yy1;
+    lvec[2] = zz1;
+#else
     lvec[0] = xx;
     lvec[1] = yy;
     lvec[2] = zz;
+#endif
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    xx = lvec[0];
+    yy = lvec[1];
+    zz = lvec[2];
+#else
     xx1 = lvec[0];
     yy1 = lvec[1];
     zz1 = lvec[2];
+#endif
 
     lrot[0] = yd;
     lrot[1] = -xd;
@@ -1688,7 +1827,9 @@ void ccEnemyBrPart::move()
     float hrw, hrf;
     S* s;
     float lrad, lrate;
+#ifndef VERSION_JP
     sceVu0FVECTOR lpp;
+#endif
 
     s = (S*)ccSpadAlloc(sizeof(S));
 
@@ -1780,8 +1921,10 @@ void ccEnemyBrPart::move()
 
     ccSys->spadAdrs = (upointer)s;
 
+#ifndef VERSION_JP
     ccTransPosW2P(lpp, eff->pos);
     ccTransPosP2W(eff->pos, lpp);
+#endif
 }
 
 void ccEnemyBrPart::explode()
@@ -1898,7 +2041,11 @@ void ccEnemyBreath::ctrlBreath()
     }
 }
 
+#ifdef VERSION_JP
+void ccEnemyBreath::setBreath(ccEnemyBrParam* pa)
+#else
 void ccEnemyBreath::entryPart(ccEnemyBrParam* pa)
+#endif
 {
     static float lrate;
     static float lnum;
@@ -1919,6 +2066,7 @@ void ccEnemyBreath::entryPart(ccEnemyBrParam* pa)
         bp = bp->next;
     }
 }
+#ifndef VERSION_JP
 
 void ccEnemyBreath::setBreath(ccEnemyBrParam* pa, ccEntryObj* en)
 {
@@ -1929,6 +2077,7 @@ void ccEnemyBreath::setBreath(ccEnemyBrParam* pa, ccEntryObj* en)
         entryPart(pa);
     }
 }
+#endif
 
 ccGimBoxRad::ccGimBoxRad(ccPrimRadInfo* info, ccChar* user)
     : ccPrimRadiate(info, user)
@@ -2028,7 +2177,11 @@ void ccEnemyWeaponRad::ctrl()
 
         hsv = attrHsvTable[attr] | 0x80000000;
 
+#ifdef VERSION_JP
+        col0 = ccFractionalHsv(hsv, 1.0f, 0.4f);
+#else
         col0 = ccFractionalHsv(hsv, 1.0f, 0.7f);
+#endif
         col1 = ccFractionalHsv(hsv, 0.0f, 0.0f);
 
         setColorRadiate(col0, col1);
@@ -2190,6 +2343,20 @@ void ccEnemyWeapon::setEdgeRate()
     yl = fabs(lv1[1] - lv0[1]);
     zl = fabs(lv1[2] - lv0[2]);
 
+#ifdef VERSION_JP
+    if (xl > yl && xl > zl) {
+        wl = xl;
+        ax = 0;
+    }
+    else if (yl > xl && yl > zl) {
+        wl = yl;
+        ax = 1;
+    }
+    else if (zl > xl && zl > yl) {
+        wl = zl;
+        ax = 2;
+    }
+#else
     if (xl >= yl && xl >= zl) {
         wl = xl;
         ax = 0;
@@ -2202,10 +2369,13 @@ void ccEnemyWeapon::setEdgeRate()
         wl = zl;
         ax = 2;
     }
+#endif
     else {
+#ifndef VERSION_JP
         for (i = 0; i < edgeNum; i++) {
             edgeRate[i] = 1.0f / edgeNum * i;
         }
+#endif
         return;
     }
 
@@ -2220,7 +2390,9 @@ void ccEnemyWeapon::initCell(ccEnemyCell* lc)
 {
     lc->life = 0;
     lc->alpha = 1.0f;
+#ifndef VERSION_JP
     lc->insert = 0;
+#endif
 
     initCellColorHSV(lc);
 
@@ -2248,9 +2420,16 @@ void ccEnemyWeapon::initCellColorHSV(ccEnemyCell* lc)
         }
         else if (type & 2) {
             rate = edgeRate[i];
+#ifdef VERSION_JP
+            per1 = 0.0f;
+            per0 = 0.0f;
+            ccSetDist(&per0, 1.0f, rate);
+            ccSetDist(&per1, 0.7f, rate);
+#else
             per0 = rate;
 
             per1 = 0.7f * rate;
+#endif
 
             lv->color = ccFractionalHsv(hsv, per0, per1);
         }
@@ -2302,7 +2481,9 @@ inline ccEnemyCell* ccEnemyWeapon::insertCell(ccEnemyCell* lpre, ccEnemyCell* ln
     }
 
     icp->life = life;
+#ifndef VERSION_JP
     icp->insert = 1;
+#endif
     return icp;
 }
 
@@ -2375,7 +2556,11 @@ inline unsigned int ccAlphaUp(unsigned int col)
     b = (col >> 16) & 0xFF;
     a = (col >> 24) & 0xFF;
     af = a;
+#ifdef VERSION_JP
+    af *= 0.1f;
+#else
     af *= 1.1f;
+#endif
     a = af;
     if (a < 0) {
         a = 0;
@@ -2551,6 +2736,12 @@ void ccEnemyWeapon::setCell()
 
             flashFlag = 0;
         }
+
+#ifdef VERSION_JP
+        if (flashType && wpRadiate) {
+            sceVu0CopyVector(wpRadiate->pos, lpos);
+        }
+#endif
     }
 }
 
@@ -2635,6 +2826,15 @@ void ccEnemyWeapon::dispCell()
         pnum = 0;
 
         for (i = 0; i < cellNum; i++) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            lc = &cell[i];
+
+            if (lc->life) {
+                for (j = 0; j < edgeNum - 1; j++) {
+                    pnum++;
+                }
+            }
+#else
             c_cell = &cell[i];
 
             if (c_cell->life) {
@@ -2642,9 +2842,14 @@ void ccEnemyWeapon::dispCell()
                     pnum++;
                 }
             }
+#endif
 
             for (j = 0; j < edgeNum; j++) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                lv = &lc->vert[j];
+#else
                 lv = &c_cell->vert[j];
+#endif
                 lv->calcFlag = 0;
             }
         }
@@ -2660,7 +2865,11 @@ void ccEnemyWeapon::dispCell()
             }
         }
 
+#ifdef VERSION_JP
+        worldman->SetActiveLayer(3);
+#else
         worldman->SetActiveLayer(6);
+#endif
 
         c_edge = 0;
         for (i = 0; i < edgeNum - 1; i++) {
@@ -2687,6 +2896,7 @@ void ccEnemyWeapon::dispCell()
     }
 }
 
+#ifndef VERSION_JP
 void ccEnemyWeapon::ctrlRadiate()
 {
     ccEnemyCell llc;
@@ -2727,6 +2937,7 @@ void ccEnemyWeapon::ctrlRadiate()
         wpRadiate->main();
     }
 }
+#endif
 
 bool ccEnemyWeapon::checkWeapon(int lact, int latk)
 {
@@ -2838,7 +3049,13 @@ void ccEnemyWeaponCtrl::ctrl(ccEntryObj* lobj)
                 lwp->dispCell();
             }
 
+#ifdef VERSION_JP
+            if (lwp->wpRadiate) {
+                lwp->wpRadiate->main();
+            }
+#else
             lwp->ctrlRadiate();
+#endif
 
             lwp = lwp->next;
         }

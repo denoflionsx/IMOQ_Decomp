@@ -45,15 +45,28 @@ static int _ch4dma(int channel, StoreDma* data);
 static void _doCSC(MpegDecoder* decoder, unsigned int addr, int n)
 {
     sceMpegCbData buf;
+#ifdef VERSION_PAL
+    int intr;
+#endif
 
     while ((int)*IPU_CTRL < 0) {
     }
 
+#ifdef VERSION_PAL
+    intr = DIntr();
+#else
     DIntr();
+#endif
     *D3_MADR = addr & 0x0FFFFFFF;
     *D3_QWC = n << 6;
     *D3_CHCR = 0x100;
+#ifdef VERSION_PAL
+    if (intr) {
+        EIntr();
+    }
+#else
     EIntr();
+#endif
     _sendIpuCommand(decoder, n | 0x70000000);
     buf.type = sceMpegCbBackground;
     _dispatchMpegCallback(decoder->mpeg, &buf);
@@ -74,21 +87,29 @@ static int _ch3dmaCSC(int channel, CscDma* data)
     }
 
     if (data->count < data->chunks - 1) {
+#ifndef VERSION_PAL
         DIntr();
+#endif
         *D3_MADR = data->addr;
         *D3_QWC = 0xFFC0;
         *D3_CHCR = 0x100;
+#ifndef VERSION_PAL
         EIntr();
+#endif
         *IPU_CMD = 0x700003FF;
         data->addr = (data->addr + 0xFFC00) & 0x0FFFFFFF;
     }
     else if (data->count == data->chunks - 1) {
         data->rest -= data->count * 1023;
+#ifndef VERSION_PAL
         DIntr();
+#endif
         *D3_MADR = data->addr;
         *D3_QWC = data->rest << 6;
         *D3_CHCR = 0x100;
+#ifndef VERSION_PAL
         EIntr();
+#endif
         *IPU_CMD = data->rest | 0x70000000;
     }
 
@@ -102,6 +123,9 @@ static void _doCSC2(MpegDecoder* decoder, unsigned int addr, int n)
     CscDma data;
     int id;
     int qwc = 0xFFC0;
+#ifdef VERSION_PAL
+    int intr;
+#endif
 
     data.chunks = n / 1023 + 1;
     data.rest = n;
@@ -114,11 +138,21 @@ static void _doCSC2(MpegDecoder* decoder, unsigned int addr, int n)
     id = AddDmacHandler2(3, _ch3dmaCSC, 0, &data);
     *D_STAT = 8;
     EnableDmac(3);
+#ifdef VERSION_PAL
+    intr = DIntr();
+#else
     DIntr();
+#endif
     *D3_MADR = addr & 0x0FFFFFFF;
     *D3_QWC = qwc;
     *D3_CHCR = 0x100;
+#ifdef VERSION_PAL
+    if (intr) {
+        EIntr();
+    }
+#else
     EIntr();
+#endif
     *IPU_CMD = 0x700003FF;
     buf.type = sceMpegCbBackground;
     _dispatchMpegCallback(decoder->mpeg, &buf);
@@ -144,22 +178,34 @@ static int _ch4dma(int channel, StoreDma* data)
     }
 
     if (data->qwc > 0xFFFF) {
+#ifndef VERSION_PAL
         DIntr();
+#endif
         *D4_MADR = data->addr;
         *D4_QWC = 0xFFFF;
         *D4_CHCR = 0x101;
+#ifndef VERSION_PAL
         EIntr();
+#endif
         data->addr = (data->addr + 0xFFFF0) & 0x0FFFFFFF;
         data->qwc -= 0xFFFF;
     }
     else {
+#ifndef VERSION_PAL
         DIntr();
+#endif
         *D4_MADR = data->addr;
         *D4_QWC = data->qwc;
         *D4_CHCR = 0x101;
+#ifndef VERSION_PAL
         EIntr();
+#endif
         data->qwc = 0;
     }
+
+#ifdef VERSION_PAL
+    __asm__ volatile("sync\n\tei" : : : "memory");
+#endif
 
     return 0;
 }
@@ -172,6 +218,9 @@ void _csc_storeRefImage(MpegDecoder* decoder, RefImage* image)
     unsigned int addr;
     unsigned int qwc;
     int hid;
+#ifdef VERSION_PAL
+    int intr;
+#endif
 
     buf.type = sceMpegCbStopDMA;
     n = image->width * image->height;
@@ -195,11 +244,21 @@ void _csc_storeRefImage(MpegDecoder* decoder, RefImage* image)
         hid = AddDmacHandler2(4, _ch4dma, 0, &data);
         *D_STAT = 0x10;
         EnableDmac(4);
+#ifdef VERSION_PAL
+        intr = DIntr();
+#else
         DIntr();
+#endif
         *D4_MADR = data.addr;
         *D4_QWC = 0xFFFF;
         *D4_CHCR = 0x101;
+#ifdef VERSION_PAL
+        if (intr) {
+            EIntr();
+        }
+#else
         EIntr();
+#endif
         data.addr = (data.addr + 0xFFFF0) & 0x0FFFFFFF;
         data.qwc -= 0xFFFF;
         if (n < 1024) {
@@ -213,11 +272,21 @@ void _csc_storeRefImage(MpegDecoder* decoder, RefImage* image)
         RemoveDmacHandler(4, hid);
     }
     else {
+#ifdef VERSION_PAL
+        intr = DIntr();
+#else
         DIntr();
+#endif
         *D4_MADR = image->addr & 0x0FFFFFFF;
         *D4_QWC = data.qwc;
         *D4_CHCR = 0x101;
+#ifdef VERSION_PAL
+        if (intr) {
+            EIntr();
+        }
+#else
         EIntr();
+#endif
         data.qwc = 0;
         if (n < 1024) {
             _doCSC(decoder, decoder->imageBuff, n);

@@ -16,6 +16,14 @@ inline int ScaleY(ccLayer* layer, float y)
     return Ftoi0(layer->view->layer_screen[1][1] * y) >> 4;
 }
 
+#ifdef VERSION_JP
+class bsPacket {
+public:
+    /* 0x00 */ ccDmaFuncTag df;
+    /* 0x20 */ ccBufferSamplingPacket bs;
+}; /* size 0x170 */
+typedef char check_size_bsPacket[sizeof(bsPacket) == 0x170 ? 1 : -1];
+#else
 class bsPacket0 {
 public:
     /* 0x000 */ ccDmaFuncTag df;
@@ -30,6 +38,7 @@ public:
     /* 0x190 */ ccBufferSamplingPacket2 bs2;
 }; /* size 0x2D0 */
 typedef char check_size_bsPacket1[sizeof(bsPacket1) == 0x2D0 ? 1 : -1];
+#endif
 
 class BuffTransGif0 {
 public:
@@ -143,6 +152,24 @@ inline void LinkTag(sceDmaTag* t, sceDmaTag* next)
     t->next = next;
 }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+inline void AddPacketFrontTail(ccDrawPacketCtrl* c, _sceDmaTag* head, _sceDmaTag* tail)
+{
+    _sceDmaTag* t = tail;
+    if (c->useGrp->dtag0) {
+        if ((1 << (t->id >> 4)) & 0x39) {
+            t = (_sceDmaTag*)((char*)t + (t->qwc + 1) * 16);
+        }
+        t->next = c->useGrp->dtag0;
+        c->useGrp->dtag0 = head;
+    }
+    else {
+        c->useGrp->dtag0 = head;
+        c->useGrp->dtag1 = t;
+    }
+}
+#endif
+
 inline void AddLayerPacketFront(ccLayer* layer, sceDmaTag* head, sceDmaTag* tail)
 {
     if (layer->packetCtrl.useGrp->dtag0) {
@@ -174,11 +201,23 @@ void ccRasterNoize::SetYH(int l_y, int l_h)
     if (h > 32) {
         h = 32;
     }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    // Keep the band inside the screen
+    if (y + h > ccSys->screenH) {
+        y = ccSys->screenH - h;
+    }
+#endif
 }
 
 void ccRasterNoize::SetY(int l_y)
 {
     y = ScaleY(layer, l_y);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    if (y + h > ccSys->screenH) {
+        y = ccSys->screenH - h;
+    }
+#endif
 }
 
 void ccRasterNoize::SetTex(unsigned int fx, unsigned int fy)
@@ -289,8 +328,20 @@ void ccRasterNoize::MakePacket()
         }
 
         AddLayerPacketFront(layer, &pk0->dtag0, &pk0->dtag0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        // Near the screen bottom, take the 32 lines above the band
+        if (y + h + 32 < ccSys->screenH) {
+            wpos[1] = y << 4;
+            wpos[3] = (y + 32) << 4;
+        }
+        else {
+            wpos[1] = (y - 32) << 4;
+            wpos[3] = y << 4;
+        }
+#else
         wpos[1] += y << 4;
         wpos[3] = wpos[1] + 0x200;
+#endif
         ccMakePacketDrawBuffTrans(tbp0, 8, tpsm, 512, 32, wpos, layer);
     }
 }
@@ -385,21 +436,30 @@ void ccBufferSampling::Init()
     blend = 0;
     *(ulong*)&clamp = 5;
 
+#ifndef VERSION_JP
     texuse = 0;
     tw = 7;
     th = 7;
     tbp = ccGetBuffAdrs(0, 0x380, 0);
     psm = 0;
+#endif
 }
 
 inline ccView::ccView()
 {
-    ClearVector(clipMin);
-    ClearVector(clipMax);
+    sceVu0UnitVector(clipMin);
+    sceVu0UnitVector(clipMax);
     clipMax[0] = clipMax[1] = 4095.0f;
-    ClearVector(bboxClipMin);
-    ClearVector(bboxClipMax);
+    sceVu0UnitVector(bboxClipMin);
+    sceVu0UnitVector(bboxClipMax);
     bboxClipMax[0] = bboxClipMax[1] = 4095.0f;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    clipMin[3] = bboxClipMin[3] = 32.0f;
+    clipMax[3] = bboxClipMax[3] = 1048576.0f;
+    divZ = 1000.0f;
+    clipMin[3] = bboxClipMin[3] = 8.0f;
+    clipMax[3] = bboxClipMax[3] = 1048576.0f;
+#else
     bboxClipMin[3] = 32.0f;
     clipMin[3] = 32.0f;
     bboxClipMax[3] = 1048576.0f;
@@ -409,14 +469,21 @@ inline ccView::ccView()
     clipMin[3] = 8.0f;
     bboxClipMax[3] = 1048576.0f;
     clipMax[3] = 1048576.0f;
+#endif
     divZ = 1000.0f;
     frot = 0.0f;
     fcx = 0.0f;
     fcy = 0.0f;
     zmin = 1.0f;
     zmax = 268435456.0f;
+#ifdef VERSION_JP
+    SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+#elif defined(VERSION_US)
 #pragma stale_hascall(0, 0, 1)
     SetFrame(0.0f, 0.0f, 512.0f, 384.0f);
+#else
+    SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
+#endif
     next = root;
     root = this;
 }
@@ -457,9 +524,12 @@ void ccBufferSampling::SetShade(int blockSize, float zpos, unsigned int abgr)
     roll = 0.0f;
     color = abgr;
     blend = 0;
+#ifndef VERSION_JP
     texuse = 0;
+#endif
 }
 
+#ifndef VERSION_JP
 void ccBufferSampling::SetShade(int _psm, int fx, int fy, int _tw, int _th, float zpos, unsigned int abgr)
 {
     *(ulong*)&clamp = 5;
@@ -483,6 +553,7 @@ void ccBufferSampling::SetShade(int _psm, int fx, int fy, int _tw, int _th, floa
     th = _th;
     texuse = 1;
 }
+#endif
 
 inline short FBuffAdrs(ccSystem* sys, int n)
 {
@@ -490,35 +561,51 @@ inline short FBuffAdrs(ccSystem* sys, int n)
     return sys->fbuffAdrs[n & 1];
 }
 
+#ifdef VERSION_JP
+void ccBufferSampling::MakePacket(ccBufferSamplingPacket* pk, ccView* view)
+#else
 static void iFuncBuffSampling0(bsPacket0* pk0)
 {
+#ifdef VERSION_US
     *(ulong*)&pk0->bs0.tex0 = (slong)FBuffAdrs(ccSys, *(int*)&pk0->bs0.texflush + 1) | (0x64020000 | ((slong)2 << 32));
+#else
+    int page = *(slong*)&pk0->bs0.texflush + 1;
+    *(ulong*)&pk0->bs0.tex0 = (slong)FBuffAdrs(ccSys, page) | 0x264020000UL;
+#endif
 }
 
 static void iFuncBuffSampling1(bsPacket1* pk1)
 {
+#ifdef VERSION_US
     ulong tbp;
 
     tbp = FBuffAdrs(ccSys, *(int*)&pk1->bs1.texflush + 1);
     *(ulong*)&pk1->bs1.tex0 = tbp | (0x64020000 | ((slong)2 << 32));
+#else
+    ulong tbp = FBuffAdrs(ccSys, *(slong*)&pk1->bs1.texflush + 1);
+    *(ulong*)&pk1->bs1.tex0 = tbp | 0x264020000UL;
+#endif
     *(ulong*)&pk1->bs2.frame1 = (tbp >> 5) | 0x80000;
 }
 
 static inline void SetDmaCallback(ccDmaFuncTag* tag, void (*callback)(void*), void* data)
 {
     InitDmaTag(&tag->dmaTag, 0x70, 0);
-    InitDmaTag(&tag->dmaTag2, 0x20, 0);
+    InitDmaTag(reinterpret_cast<sceDmaTag*>(reinterpret_cast<unsigned char*>(tag) + sizeof(tag->dmaTag)), 0x20, 0);
     tag->dmaTag.next = reinterpret_cast<sceDmaTag*>(1);
     tag->dmaTag2.p[0] = reinterpret_cast<upointer>(callback);
     tag->dmaTag2.p[1] = reinterpret_cast<upointer>(data);
 }
 
 void ccBufferSampling::MakePacket(ccLayer* layer)
+#endif
 {
+#ifndef VERSION_JP
     ccView* view;
     bsPacket1* pk1;
     ccBufferSamplingPacket1* bs1;
     ccBufferSamplingPacket2* bs2;
+#endif
     struct S {
         sceVu0IVECTOR wpos;
         sceVu0FVECTOR spos;
@@ -530,10 +617,121 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
         sceVu0IVECTOR i0;
     };
     S* s;
+#ifndef VERSION_JP
     int iw;
     int ih;
+#endif
     float w;
     float h;
+
+#ifdef VERSION_JP
+    s = (S*)ccSpadAlloc(sizeof(S));
+
+    view->GetWindowPos(s->wpos);
+    view->GetScreenClip(s->spos);
+
+    s->v0[0] = (float)s->wpos[0] / 8192.0f;
+    s->v0[2] = (float)s->wpos[2] / 8192.0f;
+    s->v0[1] = (float)s->wpos[1] / 8192.0f;
+    s->v0[3] = (float)s->wpos[3] / 8192.0f;
+
+    pk->box[0].st.S = pk->box[2].st.S = s->v0[0];
+    pk->box[1].st.S = pk->box[3].st.S = s->v0[2];
+    pk->box[0].st.T = pk->box[1].st.T = s->v0[1];
+    pk->box[2].st.T = pk->box[3].st.T = s->v0[3];
+
+    s->v0[0] = 0.0f;
+    s->v0[1] = 0.0f;
+    s->v0[2] = z;
+    s->v0[3] = 1.0f;
+    sceVu0ApplyMatrix(s->v0, view->view_screen, s->v0);
+    s->v0[2] /= s->v0[3];
+    sceVu0FTOI4Vector(s->i0, s->v0);
+    pk->box[0].xyz.Z = pk->box[1].xyz.Z = pk->box[2].xyz.Z = pk->box[3].xyz.Z = s->i0[2];
+
+    sceVu0UnitMatrix(s->m0);
+    w = s->spos[2] - s->spos[0];
+    h = s->spos[3] - s->spos[1];
+
+    s->m0[0][0] = 8.0f * (sx * w);
+    s->m0[1][1] = 8.0 * (sy * h);
+
+    sceVu0RotMatrixZ(s->m0, s->m0, roll);
+
+    s->m0[3][0] = 8.0f * (s->spos[2] + s->spos[0]) + w * ox;
+    s->m0[3][1] = 8.0f * (s->spos[3] + s->spos[1]) + h * oy;
+
+    s->v0[0] = s->v2[0] = -1.0f - cx;
+
+    s->v1[0] = s->v3[0] = 1.0f - cx;
+
+    s->v0[1] = s->v1[1] = -1.0f - cy;
+
+    s->v2[1] = s->v3[1] = 1.0f - cy;
+
+    s->v0[2] = s->v1[2] = s->v2[2] = s->v3[2] = 0.0f;
+
+    s->v0[3] = s->v1[3] = s->v2[3] = s->v3[3] = 1.0f;
+
+    sceVu0ApplyMatrix(s->v0, s->m0, s->v0);
+    sceVu0ApplyMatrix(s->v1, s->m0, s->v1);
+    sceVu0ApplyMatrix(s->v2, s->m0, s->v2);
+    sceVu0ApplyMatrix(s->v3, s->m0, s->v3);
+
+    sceVu0FTOI0Vector(s->i0, s->v0);
+    pk->box[0].xyz.X = s->i0[0];
+    pk->box[0].xyz.Y = s->i0[1];
+    sceVu0FTOI0Vector(s->i0, s->v1);
+    pk->box[1].xyz.X = s->i0[0];
+    pk->box[1].xyz.Y = s->i0[1];
+    sceVu0FTOI0Vector(s->i0, s->v2);
+    pk->box[2].xyz.X = s->i0[0];
+    pk->box[2].xyz.Y = s->i0[1];
+    sceVu0FTOI0Vector(s->i0, s->v3);
+    pk->box[3].xyz.X = s->i0[0];
+    pk->box[3].xyz.Y = s->i0[1];
+
+    pk->nextTag.p[0] = 0x11000000;
+    pk->nextTag.p[1] = 0x50000000 | pk->nextTag.qwc;
+
+    *(ulong*)&pk->giftag = 0x102A400000008000UL | (slong)(pk->nextTag.qwc - 1);
+    ((ulong*)&pk->giftag)[1] = 14;
+
+    pk->texflushaddr = 0x3F;
+    pk->tex0addr = 6;
+    pk->tex1addr = 0x14;
+    pk->clamp1addr = 8;
+    *(ulong*)&pk->texflush = page;
+    *(ulong*)&pk->tex0 = (slong)FBuffAdrs(ccSys, page) | 0x264020000UL;
+    *(ulong*)&pk->tex1 = 0x60;
+    *(ulong*)&pk->clamp1 = *(ulong*)&clamp;
+
+    pk->alpha1addr = 0x42;
+    pk->pabeaddr = 0x49;
+    pk->texaaddr = 0x3B;
+    pk->fba1addr = 0x4A;
+    *(ulong*)&pk->alpha1 = alphaBlendTbl[blend];
+    *(ulong*)&pk->pabe = 0;
+    *(ulong*)&pk->texa = 0x810000807FUL;
+    *(ulong*)&pk->fba1 = 1;
+
+    pk->rgbaqaddr = 1;
+    *(ulong*)&pk->rgbaq = color | 0x3F80000000000000UL;
+
+    pk->testaddr = 0x47;
+    *(ulong*)&pk->test = 0x51001;
+
+    pk->zbufaddr = 0x4E;
+    *(ulong*)&pk->zbuf = ccSys->zbuf_1 | ((ulong)1 << 32);
+
+    pk->box[3].staddr = pk->box[2].staddr = pk->box[1].staddr = pk->box[0].staddr = 2;
+
+    pk->box[0].xyzaddr = pk->box[1].xyzaddr = 13;
+
+    pk->box[2].xyzaddr = pk->box[3].xyzaddr = 5;
+
+    ccSys->spadAdrs = (upointer)s;
+#else
     int thw;
     view = layer->view;
     if (texuse) {
@@ -716,7 +914,11 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
 
             SetDmaCallback(&pk1->df, reinterpret_cast<void (*)(void*)>(iFuncBuffSampling1), pk1);
 
+#ifdef VERSION_US
             AddLayerPacketFront(layer, &pk1->df.dmaTag, &pk1->df.dmaTag2);
+#else
+            AddPacketFrontTail(&layer->packetCtrl, &pk1->df.dmaTag, &pk1->df.dmaTag2);
+#endif
         }
     }
     else {
@@ -850,10 +1052,45 @@ void ccBufferSampling::MakePacket(ccLayer* layer)
 
             SetDmaCallback(&pk0->df, reinterpret_cast<void (*)(void*)>(iFuncBuffSampling0), pk0);
 
+#ifdef VERSION_US
             AddLayerPacketFront(layer, &pk0->df.dmaTag, &pk0->df.dmaTag2);
+#else
+            AddPacketFrontTail(&layer->packetCtrl, &pk0->df.dmaTag, &pk0->df.dmaTag2);
+#endif
         }
     }
+#endif
 }
+
+#ifdef VERSION_JP
+static void iFuncBuffSampling(ccBufferSamplingPacket* pk)
+{
+    *(ulong*)&pk->tex0 = (slong)FBuffAdrs(ccSys, *(int*)&pk->texflush + 1) | (0x64020000 | ((slong)2 << 32));
+}
+
+static inline void SetDmaCallback(ccDmaFuncTag* tag, void (*callback)(void*), void* data)
+{
+    InitDmaTag(&tag->dmaTag, 0x70, 0);
+    InitDmaTag(reinterpret_cast<sceDmaTag*>(reinterpret_cast<unsigned char*>(tag) + sizeof(tag->dmaTag)), 0x20, 0);
+    tag->dmaTag.next = reinterpret_cast<sceDmaTag*>(1);
+    tag->dmaTag2.p[0] = reinterpret_cast<upointer>(callback);
+    tag->dmaTag2.p[1] = reinterpret_cast<upointer>(data);
+}
+
+void ccLayer::MakePacketBufferSampling(ccBufferSampling* ref)
+{
+    bsPacket* pk;
+
+    pk = (bsPacket*)packetCtrl.GetWork(sizeof(bsPacket));
+    if (pk) {
+        InitDmaTag(&pk->bs.nextTag, 0x20, 0x14);
+        AddLayerPacketFront(this, &pk->bs.nextTag, &pk->bs.nextTag);
+        ref->MakePacket(&pk->bs, view);
+        SetDmaCallback(&pk->df, reinterpret_cast<void (*)(void*)>(iFuncBuffSampling), &pk->bs);
+        AddLayerPacketFront(this, &pk->df.dmaTag, &pk->df.dmaTag2);
+    }
+}
+#endif
 
 ccDLSortNode* ccDLSort::buffTop;
 ccDLSortNode* ccDLSort::buffNow;
@@ -1088,9 +1325,17 @@ void* ccMakePacketDrawBuffTrans(unsigned int tbp0, unsigned int tbw, unsigned in
 
         AddPacketFront(&layer->packetCtrl, &pk->d0.nextTag, &pk->d0.nextTag);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        sceDmaTag* tag2 = &pk->df.dmaTag2;
+#endif
+
         SetDmaCallback(&pk->df, reinterpret_cast<void (*)(void*)>(iFuncDrawBuffTrans), pk);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        AddPacketFrontTail(&layer->packetCtrl, &pk->df.dmaTag, tag2);
+#else
         AddPacketFront(&layer->packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
+#endif
 
         pk->d0.nextTag.p[0] = 0;
         pk->d0.nextTag.p[1] = 0;
@@ -1177,7 +1422,11 @@ void ccLayer::MakePacketDrawBuffTrans(ccTexChunk* texChunk)
 
         SetDmaCallback(&pk->df, reinterpret_cast<void (*)(void*)>(iFuncDrawBuffTrans), pk);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        AddPacketFrontTail(&packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
+#else
         AddPacketFront(&packetCtrl, &pk->df.dmaTag, &pk->df.dmaTag2);
+#endif
 
         pk->d0.nextTag.p[0] = 0;
         pk->d0.nextTag.p[1] = 0;

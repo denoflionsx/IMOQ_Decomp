@@ -148,6 +148,9 @@ void _printf(const char* fmt, char* ap)
     unsigned long long uval;
     unsigned long long d;
     float f;
+#ifdef VERSION_PAL
+    int intr = DIntr();
+#endif
 
     while (*fmt) {
         c = *fmt;
@@ -409,6 +412,12 @@ void _printf(const char* fmt, char* ap)
 
         fmt = p;
     }
+
+#ifdef VERSION_PAL
+    if (intr) {
+        EIntr();
+    }
+#endif
 }
 
 void kprintf(char* fmt, ...)

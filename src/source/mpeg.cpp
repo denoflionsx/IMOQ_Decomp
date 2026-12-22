@@ -23,6 +23,14 @@
 #include "string.h"
 #include "eeregs.h"
 
+typedef union {
+    u_long128 q;
+    ulong l[2];
+    unsigned int i[4];
+    unsigned short s[8];
+    unsigned char c[16];
+} QWORD;
+
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 #define UncAddr(a) ((upointer)(a) | 0x20000000)
 
@@ -202,7 +210,11 @@ void startDisplay(int waitEven);
 void endDisplay();
 int videoCallback(sceMpeg*, sceMpegCbDataStr* str, void* data);
 int pcmCallback(sceMpeg*, sceMpegCbDataStr* str, void* data);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+static void defMain(void*);
+#else
 static int defMain(void*);
+#endif
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file);
 static int isAudioOK();
 static void WakeThread(ccTscb*);
@@ -214,7 +226,7 @@ int mpegError(sceMpeg*, sceMpegCbDataError*, void*);
 int mpegNodata(sceMpeg*, sceMpegCbData*, void*);
 int mpegStopDMA(sceMpeg*, sceMpegCbData*, void*);
 int mpegRestartDMA(sceMpeg*, sceMpegCbData*, void*);
-int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp*, void*);
+int mpegTS(sceMpeg*, sceMpegCbDataTimeStamp* cbts, void*);
 static int cpy2area(unsigned char* pd0, int d0, unsigned char* pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
 static void iopGetArea(int* pd0, int* d0, int* pd1, int* d1, AudioDec* ad, int pos);
 static int sendToIOP2area(int pd0, int d0, int pd1, int d1, unsigned char* ps0, int s0, unsigned char* ps1, int s1);
@@ -258,14 +270,20 @@ static inline void WaitVblankMode(ccSystem* s)
 
 int ccDecodeMpeg(char* name, unsigned int flag)
 {
+#ifndef VERSION_JP
     unsigned char argp[16];
 
     ((unsigned char*)argp)[0] = 16;
     sceDevctl("cdrom0:", 0x4382, (void*)argp, 1, 0, 0);
+#endif
 
     ccSys->zbuffSw = 0;
 
+#ifdef VERSION_PAL
+    ccSys->SetScreenMode(640, 512, 2);
+#else
     ccSys->SetScreenMode(640, 448, 2);
+#endif
     WaitVblankMode(ccSys);
 
     sceGsSyncVCallback((int (*)(int))vblankHandler);
@@ -295,16 +313,28 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     }
 
     ccSys->zbuffSw = 1;
+#ifdef VERSION_PAL
+    ccSys->SetScreenMode(512, 512, 0);
+#else
     ccSys->SetScreenMode(512, 448, 0);
+#endif
     return retFlag;
 }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+static void defMain(void*)
+{
+    readMpeg(videoDec, readBuf, &infile);
+    SleepThread();
+}
+#else
 static int defMain(void*)
 {
     readMpeg(videoDec, readBuf, &infile);
     SleepThread();
     return 0;
 }
+#endif
 
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file)
 {
@@ -440,7 +470,7 @@ static void initAll(char* bsfilename)
     wakeTesb->name = "MPEG WAKE";
 
     defMainStack = (char*)ccMalloc(0x4000);
-    th_param.entry = (void (*)(void*))defMain;
+    th_param.entry = reinterpret_cast<void*>(defMain);
     th_param.stack = defMainStack;
     th_param.stackSize = 0x4000;
     th_param.initPriority = 20;
@@ -449,7 +479,7 @@ static void initAll(char* bsfilename)
     defMainTh = CreateThread(&th_param);
 
     videoDecStack = (char*)ccMalloc(0x4000);
-    th_param.entry = (void (*)(void*))videoDecMain;
+    th_param.entry = reinterpret_cast<void*>(videoDecMain);
     th_param.stack = videoDecStack;
     th_param.stackSize = 0x4000;
     th_param.initPriority = 20;
@@ -659,14 +689,22 @@ int vblankHandler()
             if (oddeven == 0 && tag->status == 2) {
                 ccSys->SwapDoubleBuffer(0);
                 sceGsSyncPath(0, 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[0]);
+#else
                 sceDmaSend(dmaGif_loadimage, tag->v[0]);
+#endif
                 tag->status = 1;
             }
 
             else if (oddeven == 1 && tag->status == 1) {
                 ccSys->SwapDoubleBuffer(1);
                 sceGsSyncPath(0, 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[1]);
+#else
                 sceDmaSend(dmaGif_loadimage, tag->v[1]);
+#endif
                 tag->status = 0;
                 isFrameEnd = 1;
             }

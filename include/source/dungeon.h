@@ -96,7 +96,7 @@ public:
 }; /* size 0x18 */
 typedef char check_size_EDITDUNGEON[sizeof(EDITDUNGEON) == 0x18 ? 1 : -1];
 
-EDITDUNGEON* GetEditDungeonPtr(int evNumber);
+EDITDUNGEON* GetEditDungeonPtr(int val);
 
 class ROOMLIGHT {
 public:
@@ -110,6 +110,10 @@ public:
     /* 0x3C */ int use;
 
     ROOMLIGHT();
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    void AddEffect(ccStream* ccs, unsigned int color, ccCoord* coord, char* name, float x, float y, float z);
+#endif
 
     void Draw();
 
@@ -157,6 +161,22 @@ public:
     /* 0x424 */ GIMPOS* gimPos;
     /* 0x428 */ int directNum;
     /* 0x42C */ int mapHideFlag;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    // Up to 15 floors; the per-floor tables are allocated for maxlevel floors
+    /* 0x430 */ int maxlevel;
+    /* 0x434 */ MAP_INFO (*realmap)[80][80];
+    /* 0x438 */ ccAnm* room[15][15];
+    /* 0x7BC */ ANIM_INFO (*animIdx)[15];
+    /* 0x7C0 */ MINIMAP_INFO (*minimap)[15];
+    /* 0x7C4 */ ROOMDATA* roomdata;
+    /* 0x7C8 */ unsigned char (*smallmap)[256][256];
+    /* 0x7CC */ float (*rotate)[15];
+    /* 0x7D0 */ sceVu0FVECTOR (*pos)[15];
+    /* 0x7D4 */ char flag[15][15];
+    /* 0x8B8 */ int UpRoom[15];
+    /* 0x8F4 */ int DownRoom[15];
+    /* 0x930 */ sceVu0FVECTOR (*startpos)[2];
+#else
     /* 0x430 */ MAP_INFO realmap[10][80][80];
     /* 0x2F230 */ ccAnm* room[10][15];
     /* 0x2F488 */ float rotate[10][15];
@@ -166,36 +186,43 @@ public:
     /* 0x30590 */ sceVu0FVECTOR startpos[2][10];
     /* 0x306D0 */ MINIMAP_INFO minimap[10][15];
     /* 0x30894 */ ROOMDATA roomdata[150];
-    /* 0x3351C */ EDITDUNGEON* edit;
-    /* 0x33520 */ sceVu0FVECTOR center;
-    /* 0x33530 */ ccDistantLight* envLight[2];
+#endif
+    /* 0x3351C, KR/PAL 0x934 */ EDITDUNGEON* edit;
+    /* 0x33520, KR/PAL 0x940 */ sceVu0FVECTOR center;
+    /* 0x33530, KR/PAL 0x950 */ ccDistantLight* envLight[2];
+#if defined(VERSION_US) || defined(VERSION_JP)
     /* 0x33538 */ unsigned char smallmap[10][256][256];
     /* 0xD3538 */ int UpRoom[10];
     /* 0xD3560 */ int DownRoom[10];
-    /* 0xD3588 */ ccClump* object[10];
-    /* 0xD35B0 */ ccAnm* anmobj[10];
-    /* 0xD35D8 */ ccAnm* anmobj2[10];
-    /* 0xD3600 */ sceVu0FVECTOR anmPos[10];
-    /* 0xD36A0 */ sceVu0FVECTOR anmRot[10];
-    /* 0xD3740 */ sceVu0FVECTOR watPos[10];
-    /* 0xD37E0 */ sceVu0FVECTOR watRot[10];
-    /* 0xD3880 */ ccClump* blockObject;
-    /* 0xD3884 */ ccStream* ccs;
-    /* 0xD3888 */ ccStream* spccs;
-    /* 0xD388C */ ccMask* map;
-    /* 0xD3890 */ ccMask* map1;
-    /* 0xD3894 */ ccMask* map2;
-    /* 0xD3898 */ ccMask* map3;
-    /* 0xD389C */ ccKanji* kanji[2];
-    /* 0xD38A4 */ ccBltGrpChunk* objTexGrp;
-    /* 0xD38A8 */ FIREFLY* firefly[5];
-    /* 0xD38BC */ ccAnm* tree;
-    /* 0xD38C0 */ LEAF* leaf[20];
+#endif
+    /* 0xD3588, KR/PAL 0x958 */ ccClump* object[10];
+    /* 0xD35B0, KR/PAL 0x980 */ ccAnm* anmobj[10];
+    /* 0xD35D8, KR/PAL 0x9A8 */ ccAnm* anmobj2[10];
+    /* 0xD3600, KR/PAL 0x9D0 */ sceVu0FVECTOR anmPos[10];
+    /* 0xD36A0, KR/PAL 0xA70 */ sceVu0FVECTOR anmRot[10];
+    /* 0xD3740, KR/PAL 0xB10 */ sceVu0FVECTOR watPos[10];
+    /* 0xD37E0, KR/PAL 0xBB0 */ sceVu0FVECTOR watRot[10];
+    /* 0xD3880, KR/PAL 0xC50 */ ccClump* blockObject;
+    /* 0xD3884, KR/PAL 0xC54 */ ccStream* ccs;
+    /* 0xD3888, KR/PAL 0xC58 */ ccStream* spccs;
+    /* 0xD388C, KR/PAL 0xC5C */ ccMask* map;
+    /* 0xD3890, KR/PAL 0xC60 */ ccMask* map1;
+    /* 0xD3894, KR/PAL 0xC64 */ ccMask* map2;
+    /* 0xD3898, KR/PAL 0xC68 */ ccMask* map3;
+    /* 0xD389C, KR/PAL 0xC6C */ ccKanji* kanji[2];
+#ifndef VERSION_JP
+    /* 0xC74, US 0xD38A4 */ ccBltGrpChunk* objTexGrp;
+#endif
+    /* 0xC78, US 0xD38A8, JP 0xD38A4 */ FIREFLY* firefly[5];
+#ifndef VERSION_JP
+    /* 0xC8C, US 0xD38BC */ ccAnm* tree;
+    /* 0xC90, US 0xD38C0 */ LEAF* leaf[20];
+#endif
 
-    DUNGEON(int n);
+    DUNGEON(int c);
     ~DUNGEON();
     void Generate();
-    void GetStartPosition(float* pos);
+    void GetStartPosition(float* p);
     int GotoNextRoom(float* nxt, float* now);
     int GetLevel()
     {
@@ -226,7 +253,7 @@ public:
     int GetNearDoorPosition(float* nxt, float* now, int floor, int block);
     void DrawEff();
     void SetClutList(char* add);
-    int MakeMiniMap(int idx);
+    int MakeMiniMap(int here);
     void SetAnmObject(int lvl, int idx);
     void MoveDoor(int here);
     void SetDoor(int lvl, int idx);
@@ -241,15 +268,21 @@ public:
     float GetHeight(float x, float y);
     void GetRoom2DPos(int* pos2d);
     void ClearRoom();
-    void SetRoom(int floor, int block);
+    void SetRoom(int lvl, int idx);
     void RoomSelect(float* nxt, int floor, int block);
     int ShowMap();
     void SetIDOL();
     void SetItemBox();
     void SetMagicCircle();
     void EntryBreakObject();
-}; /* size 0xd3910 */
+}; /* size 0xCE0, US 0xd3910, JP 0xD38C0 */
+#ifdef VERSION_JP
+typedef char check_size_DUNGEON[sizeof(DUNGEON) == 0xD38C0 ? 1 : -1];
+#elif defined(VERSION_US)
 typedef char check_size_DUNGEON[sizeof(DUNGEON) == 0xd3910 ? 1 : -1];
+#else
+typedef char check_size_DUNGEON[sizeof(DUNGEON) == 0xCE0 ? 1 : -1];
+#endif
 
 class GIMPOS {
 public:
@@ -270,7 +303,13 @@ public:
 }; /* size 0x10 */
 typedef char check_size_ROOM_INFO[sizeof(ROOM_INFO) == 0x10 ? 1 : -1];
 
+#ifdef VERSION_JP
+extern EDITDUNGEON EditDungeon[82];
+#elif defined(VERSION_US)
 extern EDITDUNGEON EditDungeon[88];
+#else
+extern EDITDUNGEON EditDungeon[90];
+#endif
 extern float dungeonFog[36];
 extern float dungeonFog_C1[36];
 extern float dungeonFog_C2[36];
@@ -285,13 +324,21 @@ extern float dungeonFog_hacked_TEX[36];
 extern float dungeonFog_hacked_TEX_C1[36];
 extern float dungeonFog_hacked_TEX_C2[36];
 extern ROOM_INFO lroom_info4[23];
+#ifndef VERSION_JP
 extern ROOM_INFO lroom_info4_2[23];
+#endif
 extern ROOM_INFO lroom_infoA[23];
+#ifndef VERSION_JP
 extern ROOM_INFO lroom_infoA_2[23];
+#endif
 extern ROOM_INFO lroom_infoB[23];
+#ifndef VERSION_JP
 extern ROOM_INFO lroom_infoB_2[23];
+#endif
 extern ROOM_INFO lroom_infoC[23];
+#ifndef VERSION_JP
 extern ROOM_INFO lroom_infoC_2[23];
+#endif
 extern ROOM_INFO lroom_infoE0[23];
 extern ROOM_INFO lroom_infoE1[23];
 extern ROOM_INFO lroom_infoE2[23];

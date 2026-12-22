@@ -12,6 +12,8 @@ extern short feTbl3[];
 extern short feTbl4[];
 extern short feTbl5[];
 extern short feTbl6[];
+#ifndef VERSION_JP
 extern short* feTbl[];
+#endif
 
 #endif

@@ -230,28 +230,44 @@ void ccGimBox::breakObject()
     case 4:
     case 7:
     case 8:
+#ifdef VERSION_JP
+        ccSeOn3D(0x55, pos);
+#else
         ccSeOn3D(0x56, pos);
+#endif
 
         effCrushBarrel(lpos, 0);
         break;
 
     case 9:
     case 10:
+#ifdef VERSION_JP
+        ccSeOn3D(0x56, pos);
+#else
         ccSeOn3D(0x57, pos);
+#endif
 
         effCrushPot(lpos, 0);
         break;
 
     case 11:
     case 12:
+#ifdef VERSION_JP
+        ccSeOn3D(0x57, pos);
+#else
         ccSeOn3D(0x58, pos);
+#endif
 
         effCrushCorpse(lpos, 0);
         break;
 
     case 13:
     case 14:
+#ifdef VERSION_JP
+        ccSeOn3D(0x58, pos);
+#else
         ccSeOn3D(0x59, pos);
+#endif
 
         effCrushEgg(lpos, 0);
         break;
@@ -260,7 +276,11 @@ void ccGimBox::breakObject()
 
 inline void TrapDamage(ccGimBox* g, ccChar* t)
 {
+#ifdef VERSION_JP
+    int d = g->CalcBattleDamage(t, g->skillID, -1);
+#else
     int d = g->CalcBattleDamage(t, g->skillID, 1.0f, -1);
+#endif
 
     t->EntryAffect(g, 1, d, 0, 0);
 }
@@ -272,7 +292,9 @@ void ccGimBox::invokeTrap()
     ccCharBaseParam* bParam;
     sceVu0FVECTOR lpos;
 
+#ifndef VERSION_JP
     ccSpcMessageOpenTrapBox();
+#endif
 
     ltg = GetAffectPerson();
 
@@ -341,7 +363,11 @@ unsigned char ccGimBox::boxMain()
                 sceVu0CopyVector(ep.dirc, dirc);
                 ep.id = 0;
 
+#ifdef VERSION_JP
+                ep.param[2] = -1;
+#else
                 ep.param[2] = 3;
+#endif
 
                 ch = g_entCtrl->entryObject(&ep);
 
@@ -353,7 +379,11 @@ unsigned char ccGimBox::boxMain()
 
                 effRemoveTrap(pos, -1, -1);
 
+#ifdef VERSION_JP
+                ccSeOn(0x62);
+#else
                 ccSeOn(0x68);
+#endif
 
                 return 1;
             }
@@ -369,9 +399,14 @@ unsigned char ccGimBox::boxMain()
     switch (actNum) {
     case 0:
         switch (entParam.entRoot) {
+#ifdef VERSION_JP
+        case 0:
+#endif
         case 1:
+#ifndef VERSION_JP
         case 2:
         case 3:
+#endif
             if (game->inBattle == 0) {
                 if (actCnt++ > 900) {
                     actNum = 1;
@@ -380,7 +415,11 @@ unsigned char ccGimBox::boxMain()
             }
             break;
         case -1:
+#ifdef VERSION_JP
+        case 2:
+#else
         case 0:
+#endif
             break;
         }
 
@@ -416,7 +455,11 @@ unsigned char ccGimBox::boxMain()
             anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName, 0), 0);
             anmFlag = 0;
 
+#ifdef VERSION_JP
+            ccSeOn3D(0x48, pos);
+#else
             ccSeOn3D(0x49, pos);
+#endif
 
             effOpenBox(pos);
 
@@ -474,7 +517,11 @@ unsigned char ccGimBox::objectMain()
                 sceVu0CopyVector(ep.pos, pos);
                 sceVu0CopyVector(ep.dirc, dirc);
 
+#ifdef VERSION_JP
+                ep.param[2] = -1;
+#else
                 ep.param[2] = 3;
+#endif
 
                 switch (gimId) {
                 case 3:
@@ -493,7 +540,11 @@ unsigned char ccGimBox::objectMain()
 
                 effRemoveTrap(pos, -1, -1);
 
+#ifdef VERSION_JP
+                ccSeOn(0x62);
+#else
                 ccSeOn(0x68);
+#endif
 
                 return 1;
             }
@@ -593,7 +644,11 @@ unsigned char ccGimBox::virusMain()
             fadeFlag = 2;
             fadeCnt = 30;
 
+#ifdef VERSION_JP
+            ccSeOn(0x4A);
+#else
             ccSeOn(0x4B);
+#endif
 
             sceVu0CopyVector(effPos, pos);
             effPos[2] += 100.0f;
@@ -619,9 +674,15 @@ unsigned char ccGimBox::main()
     float limit;
     limit = 7000.0f;
     if (freezeFlag) {
+#ifdef VERSION_JP
+        if (entParam.entRoot == 0 || entParam.entRoot == 1) {
+            return 1;
+        }
+#else
         if (entParam.entRoot != -1 && entParam.entRoot != 0) {
             return 1;
         }
+#endif
 
         return 0;
     }
@@ -657,6 +718,10 @@ unsigned char ccGimBox::main()
         layer = 3;
         break;
     }
+
+#ifdef VERSION_PAL
+    anm->frameSpd = 307;
+#endif
 
     anmFlag = anm->AnimateForward();
 

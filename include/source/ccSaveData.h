@@ -35,12 +35,13 @@ public:
 }; /* size 0x18 */
 typedef char check_size_GROWTH_PARAM[sizeof(GROWTH_PARAM) == 0x18 ? 1 : -1];
 
-// Vol.2+: Grunty race records; unused in Vol.1
-class ccGusoRaceRank {
+#ifndef VERSION_JP
+class pgRaceResult {
 public:
-    /* 0x0 */ signed short time; // Frames at 30 Hz. Zero selects the course default.
-    /* 0x2 */ signed short npcNum;
+    /* 0x0 */ signed short time; // Race ticks. Zero selects the course default.
+    /* 0x2 */ signed short pgid;
 }; /* size 0x4 */
+#endif
 
 class ccSaveData {
 public:
@@ -90,7 +91,11 @@ public:
     /* 0x6774 */ char timeIdolRank;
     /* 0x6775 */ char timeIdolRankStr[5][2][20];
     /* 0x683D */ char hyProccess[8][4];
+#ifdef VERSION_JP
+    /* 0x685D */ char hyItem;
+#else
     /* 0x685D */ unsigned char hyItem;
+#endif
     /* 0x685E */ signed short drainCount;
     /* 0x6860 */ signed short drainEvolution;
     /* 0x6862 */ signed short areaCount;
@@ -134,21 +139,31 @@ public:
     /* 0x8429 */ char camType;
     /* 0x842A */ char clearFlag;
     /* 0x842B */ char parodyFlag;
+#ifdef VERSION_JP
+    /* 0x842C */ char reserved[256];
+#else
     /* 0x842C */ char voice;
     /* 0x842D */ char mapMode[3];
     /* 0x8430 */ char strWinMode;
     /* 0x8431 */ char cameraMode;
-    // Vol.2+: Grunty race records; unused in Vol.1 (union keeps MWCC bitwise copy)
+#ifdef VERSION_US
+    // Reserved for race records. The union keeps MWCC's bitwise copy.
     union {
         struct {
-            /* 0x8432 */ ccGusoRaceRank raceRank[4][3];
-            /* 0x8462 */ char raceRankFlag[4][3]; // Prize claims per course and place, up to three.
-            /* 0x846E */ char reserved[190];
+            /* 0x8432 */ pgRaceResult pgRaceResultTown[4][3];
+            /* 0x8462 */ char pgRacePrize[4][3]; // Prize claims per course and place, up to three.
+            /* 0x846E */ char reservedTail[190];
         };
-        /* 0x8432 */ char reservedRaw[250];
+        /* 0x8432 */ char reserved[250];
     };
+#else
+    /* 0x8432 */ pgRaceResult pgRaceResultTown[4][3];
+    /* 0x8462 */ char pgRacePrize[4][3]; // Prize claims per course and place, up to three.
+    /* 0x846E */ char reserved[190];
+#endif
 
     void SetDefaultWord();
+#endif
     void InitTradeItem();
     int GetEquipmentNum(int id, int type);
     void ChangeEquipment(int id, int type, int e);
@@ -162,7 +177,11 @@ public:
     int GetPlItemNum(int ca, int iid);
     void AddFriendship(int sid, int num);
     void DelSpcTradeList(int pid, int n);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    void DelNpcTradeList(int id, int n);
+#else
     void DelNpcTradeList(int pid, int n);
+#endif
     int CheckEventEntry(int num);
     void ClearEventEntry(int num);
     void SetGateList(int t, int n);
@@ -180,16 +199,26 @@ public:
     void ReadNewMail(int num);
     ccSaveData();
     ~ccSaveData();
-    void Init(int f);
+#ifdef VERSION_JP
+    void Init();
+#else
+    void Init(int flag);
+#endif
     void InitSpcParam();
     void SetSpcBaseMsg();
     void SetSpcItemTown();
     void SetTradeItemTown();
+#ifdef VERSION_JP
+    void NewGame();
+#else
     void NewGame(int f);
+#endif
     void LoadGame();
+#ifndef VERSION_JP
     void ConvGame();
+#endif
 
-    void CheckWriteBbs(int& th, int& msg);
+    void CheckWriteBbs(int& t, int& m);
     void SetSoundEnv();
     int GetItemNum(int pid, int ca, int iid);
     int CheckMail(int num);
@@ -231,6 +260,22 @@ public:
         return partyMemberFlag & (1 << n);
     }
 
+#ifdef VERSION_JP
+    ccItemList* GetItemList(int id)
+    {
+        return itemList[id];
+    }
+
+    short* GetSkillList(int id)
+    {
+        return skillList[id];
+    }
+
+    ccSpcParam* GetSpcParam(int id)
+    {
+        return &spcParam[id];
+    }
+#elif defined(VERSION_US)
     ccItemList* GetItemList(int n)
     {
         return itemList[n];
@@ -240,6 +285,11 @@ public:
     {
         return &spcParam[n];
     }
+#else
+    ccItemList* GetItemList(int id);
+    short* GetSkillList(int id);
+    ccSpcParam* GetSpcParam(int id);
+#endif
 
     int GetDrainEvolution()
     {
@@ -281,10 +331,20 @@ public:
         return impItemList;
     }
 
+#ifdef VERSION_JP
+    ccItemList* GetSpcTradeList(int id)
+    {
+        return spcTradeList[id];
+    }
+#elif defined(VERSION_US)
     ccItemList* GetSpcTradeList(int n)
     {
         return spcTradeList[n];
     }
+#else
+    // Trade rows omit the player. Row 17 is member 18 in ccSaveData4.
+    ccItemList* GetSpcTradeList(int id);
+#endif
 
     int GetCircleCount()
     {
@@ -311,15 +371,34 @@ public:
         return plItemList;
     }
 
+#ifdef VERSION_JP
+    int CheckTalkNum(int id)
+    {
+        return talkNum[id];
+    }
+
+    int CheckPartyTime(int id);
+    void AddPartyTime(int id);
+#elif defined(VERSION_US)
     char GetMapMode(int n)
     {
         return mapMode[n];
     }
 
-    int GetTalkNum(int id)
+    int CheckTalkNum(int id)
     {
         return talkNum[id];
     }
+#else
+    char GetMapMode(int n)
+    {
+        return mapMode[n];
+    }
+
+    int CheckTalkNum(int id);
+    int CheckPartyTime(int id);
+    void AddPartyTime(int id);
+#endif
 
     int GetTactics()
     {
@@ -331,10 +410,26 @@ public:
         return webnewsList[id];
     }
 
+#ifdef VERSION_US
     ccItemList* GetNpcTradeList(int n)
     {
         return npcTradeList[n];
     }
+#else
+#ifdef VERSION_JP
+    ccItemList* GetNpcTradeList(int id)
+    {
+        return npcTradeList[id];
+    }
+#else
+    // GetNpcTradeListIndex maps NPC IDs to trade rows.
+    ccItemList* GetNpcTradeList(int id);
+#endif
+
+    int GetNpcTradeListIndex(int id);
+
+    int CheckSpcPresent(int id);
+#endif
 
     int GetInuCount(int n)
     {
@@ -347,9 +442,32 @@ public:
     }
 
     int GetPucciFoodCount(int n)
+#ifdef VERSION_JP
     {
         return pucciFoodCount[n];
     }
+
+    void AddSpcPresent(int id, int n)
+#endif
+    {
+#ifdef VERSION_JP
+        spcPresent[id - 1] += n;
+        if (spcPresent[id - 1] > 9999999) {
+            spcPresent[id - 1] = 9999999;
+        }
+#else
+        return pucciFoodCount[n];
+#endif
+    }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    void SetTradeCount(int charType, int id, int n);
+    int SetPgRaceResult(int tn, short time, short pgid);
+    void SetTalkNum(int id, int n);
+    void SetPartyTime(int id, int n);
+    void SetSpcPresent(int id, int n);
+    void AddSpcPresent(int id, int n);
+#endif
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
@@ -360,12 +478,94 @@ inline void SetWordFlag(ccSaveData* data, int id)
 
 extern ccSaveData* saveData;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_PAL
+extern slong volumeClearFlag;
+extern slong bootCheckEndFlag;
+#endif
+
+// Party members 18 to 20 and NPC trade rows 48 to 53.
+class ccSaveData4 {
+public:
+    /* 0x000 */ ccItemList itemList[3][40];
+    /* 0x1E0 */ ccItemList spcTradeList[3][16];
+    /* 0x2A0 */ ccItemList npcTradeList[6][16];
+    /* 0x420 */ signed short skillList[3][20];
+    /* 0x498 */ char talkNum[3];
+    /* 0x49C */ int partyTime[3];
+    /* 0x4A8 */ int spcPresent[3];
+    /* 0x4B4 */ ccSpcParam spcParam[3];
+    // Party members first, then NPCs.
+    /* 0x748 */ char pcTradeCount[9];
+    /* 0x754 */ int itemComplete[16][4];
+
+    ccItemList* GetItemList(int n)
+    {
+        return itemList[n];
+    }
+
+    ccItemList* GetSpcTradeList(int n)
+    {
+        return spcTradeList[n];
+    }
+
+    ccItemList* GetNpcTradeList(int n)
+    {
+        return npcTradeList[n];
+    }
+
+    short* GetSkillList(int n)
+    {
+        return skillList[n];
+    }
+
+    ccSpcParam* GetSpcParam(int n)
+    {
+        return &spcParam[n];
+    }
+
+    void UpdatePartyTime(int n);
+
+    void AddTradeCount(int n)
+    {
+        pcTradeCount[n]++;
+        if (pcTradeCount[n] > 99) {
+            pcTradeCount[n] = 99;
+        }
+    }
+
+    void AddSpcPresent(int n, int add)
+    {
+        spcPresent[n] += add;
+        if (spcPresent[n] > 9999999) {
+            spcPresent[n] = 9999999;
+        }
+    }
+
+    ccSaveData4();
+    int GetItemCompleteIndex(int category);
+    void InitItemComplete();
+    void SetItemComplete(int ca, int id);
+    int CheckItemComplete(int ca, int id);
+}; /* size 0x854 */
+typedef char check_size_ccSaveData4[sizeof(ccSaveData4) == 0x854 ? 1 : -1];
+
+// A slot stores both blocks consecutively, with no trailing struct alignment.
+enum { SAVE_SLOT_BYTES = sizeof(ccSaveData) + sizeof(ccSaveData4) };
+
+extern ccSaveData4* saveData4;
+#endif
+
 extern ccItemList tpcTradeList[][3][4];
 
 extern ccTradeList npcDefTradeList[][16];
 extern signed short npcTradeRateTbl[][14];
 extern ccTradeList spcDefTradeList[][16];
 extern signed short spcTradeRateTbl[][14];
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+extern signed short spcPresentRateTbl[][14];
+extern ccItemList spcPresentExceptList[][16];
+#endif
 
 inline ccSaveData* SaveOf()
 {
@@ -425,7 +625,13 @@ inline void BreakProtect(ccSaveData* s, int code)
 
 inline short* SkillListOf(ccSaveData* s, int id)
 {
+#ifdef VERSION_US
     return s->skillList[id];
+#else
+    return s->GetSkillList(id);
+#endif
 }
+
+// Each row holds present values by item kind and favorites padded with -1.
 
 #endif

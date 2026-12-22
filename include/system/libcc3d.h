@@ -54,9 +54,19 @@ public:
     {
     }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef LIBCC3D_IMPL
+    virtual void Modify(ccDrawModelParam* param);
+#else
     virtual void Modify(ccDrawModelParam* param)
     {
     }
+#endif
+#else
+    virtual void Modify(ccDrawModelParam* param)
+    {
+    }
+#endif
 }; /* size 0x10 */
 
 class ccCoord {
@@ -133,8 +143,8 @@ public:
     ccCoord* GetObjAdrsF(const char* name, int f, ccSubstSearchResult* result);
 
     void Duplicate(unsigned int dup);
-    void ChangeClut(ccClutChunk* clut, ccMaterialChunk* mater);
-    void ChangeTex(ccTexChunk* tex, ccMaterialChunk* mater);
+    void ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check);
+    void ChangeTex(ccTexChunk* texChunk, ccMaterialChunk* check);
     void SetTransparency(float t);
     void SetHitMatrix(ccCoord* coord);
     void HitEnable();
@@ -142,7 +152,7 @@ public:
     void SetParent();
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
     void HitEnable(int type);
-    void SetHitMatrix(sceVu0FMATRIX m);
+    void SetHitMatrix(sceVu0FMATRIX lwMatrix);
     void SetShadowSw(int sw);
 }; /* size 0xa0 */
 typedef char check_size_ccClump[sizeof(ccClump) == 0xa0 ? 1 : -1];
@@ -152,7 +162,7 @@ public:
     /* 0x00 */ ccLight* begin;
     /* 0x04 */ ccLight* end;
 
-    void AddNext(ccLight* prev, ccLight* light);
+    void AddNext(ccLight* l1, ccLight* l2);
     void AddGrp(ccLight* light);
     void DelGrp(ccLight* light);
 }; /* size 0x8 */
@@ -288,7 +298,7 @@ public:
     }
 
     ccLight(short typ, signed char pri);
-    ccLight(ccLightChunk* c, signed char pri);
+    ccLight(ccLightChunk* chunk, signed char pri);
     virtual ~ccLight();
     virtual int CheckRange(ccLightSetInfo*, float*)
     {
@@ -319,7 +329,7 @@ public:
         Init(c);
     }
 
-    int CheckRange(ccLightSetInfo* info, float* pos);
+    int CheckRange(ccLightSetInfo* setInfo, float* pos);
     void CalcDirc();
     void SetIntensity(float value)
     {
@@ -360,7 +370,7 @@ public:
     }
 
     void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* info, float* pos);
+    int CheckRange(ccLightSetInfo* setInfo, float* checkPos);
     void SetFar(float e, float e2);
     void SetColor(unsigned int col, float rate);
 }; /* size 0xd0 */
@@ -397,7 +407,7 @@ public:
     }
 
     void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* info, float* pos);
+    int CheckRange(ccLightSetInfo* setInfo, float* checkPos);
 }; /* size 0x160 */
 
 class ccSpotLight : public ccLight {
@@ -424,7 +434,7 @@ public:
     }
 
     void Init(ccLightChunk* c);
-    int CheckRange(ccLightSetInfo* info, float* pos);
+    int CheckRange(ccLightSetInfo* setInfo, float* checkPos);
 }; /* size 0x160 */
 
 extern float lightVector[4];
@@ -607,7 +617,7 @@ public:
     int CheckBoundingBox();
     ~ccObj();
     void Init(ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
-    void Draw(float t);
+    void Draw(float tp);
     ccObj()
     {
     }
@@ -618,7 +628,11 @@ public:
         Init(chunk, boneObjTbl, boneObjNum);
     }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    ccObj(ccObjChunk* chunk, ccCoordChunk* coord, ccCoord** boneObjTbl, unsigned int boneObjNum);
+#else
     ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
+#endif
     ccObj(ccObj& orig);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
     void Duplicate(unsigned int dup);
@@ -755,7 +769,7 @@ public:
     void SetBltData(ccTexChunkDesc* desc);
     void DelBltData();
     void SetBuffAdrs(short* buffAdrs);
-    void SetBuffAdrs(ccBuffPos* pos);
+    void SetBuffAdrs(ccBuffPos* buffPos);
 }; /* size 0x48 */
 typedef char check_size_ccTexChunk[sizeof(ccTexChunk) == 0x48 ? 1 : -1];
 
@@ -877,7 +891,7 @@ public:
     }
 
     ccEff(class ccStream* stream, const char* name, int n);
-    void Init(ccEffChunk* chunk, int n);
+    void Init(ccEffChunk* chunk, int fogSw);
     int GetPrim()
     {
         return prim;
@@ -888,14 +902,14 @@ public:
         prim = value;
     }
 
-    void Draw(float* pos, unsigned short frame);
-    void Draw(unsigned short frame);
-    void SetRenderState(CC_RENDER_STATE_TYPE type, int value);
+    void Draw(float* pos, unsigned short patNum);
+    void Draw(unsigned short patNum);
+    void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
     ccEff()
     {
     }
 
-    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* check);
+    void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk);
     void SetBlendType(int type);
     int GetPatNum()
     {
@@ -999,7 +1013,7 @@ public:
 class ccCamChunk : public ccChunkBasis {
 public:
     /* 0x08 */ ccCamChunk* next;
-}; /* size 0x10 */
+}; /* size 0xC */
 
 class ccVertexMinMum {
 public:
@@ -1026,7 +1040,9 @@ public:
     ccEffObj(ccEffChunk* chunk, ccCoordChunk* coord);
     void Init(ccEffChunk* chunk);
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk);
+#ifndef VERSION_JP
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
+#endif
     void DrawNoAnm();
     int Animate(int frame);
     void StartAnm();

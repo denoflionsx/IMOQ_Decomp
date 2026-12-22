@@ -708,6 +708,32 @@ static int IsInSpecification(char* type, ex_specification* spec)
 
 extern "C" void __unexpected(CatchInfo* previous)
 {
+#ifdef VERSION_JP
+#ifdef __MWERKS__
+    char* savedAction = (char*)previous->action;
+    ex_specification specification;
+
+#pragma exception_magic
+    try {
+        std::unexpected();
+    }
+    catch (...) {
+        DecodeSpecification(savedAction, &specification);
+        if (IsInSpecification((char*)((CatchInfo*)&__exception_magic)->type, &specification)) {
+            throw;
+        }
+
+        if (IsInSpecification("!std::bad_exception!!", &specification)) {
+            throw std::bad_exception();
+        }
+    }
+
+    std::terminate();
+#else
+    // The modern runtime halts on throws and provides no MW catch-frame intrinsic.
+    std::terminate();
+#endif
+#else
 #ifdef __MWERKS__
     char* savedAction = (char*)previous->action;
     ex_specification specification;
@@ -730,6 +756,7 @@ extern "C" void __unexpected(CatchInfo* previous)
     std::terminate();
 #else
     std::terminate();
+#endif
 #endif
 }
 

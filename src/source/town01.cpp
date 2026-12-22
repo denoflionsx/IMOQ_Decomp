@@ -63,18 +63,26 @@ LIGHT_INFO town00Light[6] = {
 
 // Town map window origin on screen
 static const float mapX = 340.0f;
+#ifdef VERSION_JP
+static const float mapY = 48.0f;
+#elif defined(VERSION_US)
 static const float mapY = 36.0f;
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+#pragma stale_helper_args(a0, a1)
+#else
+static const float mapY = 36.0f;
+#endif
 
 inline void SetMapFrame(ccLayer* l)
 {
+#ifdef VERSION_JP
+    l->view->SetFrame(340.0f, 48.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+#elif defined(VERSION_US)
 #pragma stale_hascall(1, 0, 0, 1, 0, 1, 0, 1)
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+#else
+    l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
+#endif
 }
 
 // Describes the null texture the water surfaces draw through
@@ -138,7 +146,11 @@ ROOTTOWN01::ROOTTOWN01()
         anmArray[i] = new STATICOBJECT(ccs, &RT_OBJTABLE00[i]);
     }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    bg = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1bac1"));
+#else
     bg = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1bac1", 0));
+#endif
     bg->SetFogSw(0);
 
     cbg[0] = 0;
@@ -146,9 +158,15 @@ ROOTTOWN01::ROOTTOWN01()
     cbg[2] = 0;
 
     if (saveData->crisis) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        cbg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_1"));
+        cbg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_2"));
+        cbg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_3"));
+#else
         cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_1", 0));
         cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_2", 0));
         cbg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_3", 0));
+#endif
         cbg[0]->SetFogSw(0);
         cbg[1]->SetFogSw(0);
         cbg[2]->SetFogSw(0);
@@ -186,6 +204,10 @@ ROOTTOWN01::ROOTTOWN01()
     obj = (ccObj*)GetSubst(waterAnm[0], watername[0]);
     ChangeTexOf(obj, texChunk, 0);
     waterObj[0] = obj;
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    map[3] = 0;
+#endif
 
     if (saveData->crisis) {
         map[0] = new ccMask(0x80, 0x20);
@@ -651,8 +673,13 @@ inline void ObjPos(ccObj* o, float* pos)
 
 inline int NearestWater(ccObj** obj, float* pos, float* cpos)
 {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    int n;
+    int k;
+#else
     int k;
     int n;
+#endif
     float d;
     float dist;
 
@@ -673,6 +700,10 @@ inline int NearestWater(ccObj** obj, float* pos, float* cpos)
 void ROOTTOWN01::Draw()
 {
     static float u = 0.0f;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    int k;
+    int n;
+#endif
     int i;
     sceVu0FVECTOR camPos;
     clip[0] = 0;
@@ -696,7 +727,24 @@ void ROOTTOWN01::Draw()
     cpos[0] = cx;
     cpos[1] = cy;
     cpos[2] = 0.0f;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    {
+        float d;
+        n = 0;
+        d = 600000.0f;
+        for (k = 0; k < 1; k++) {
+            ObjPos(waterObj[k], pos);
+            float dist = ccGetDist(pos, cpos);
+            if (dist < d) {
+                n = k;
+                d = dist;
+            }
+        }
+        ObjPos(waterObj[n], pos);
+    }
+#else
     ObjPos(waterObj[NearestWater(waterObj, pos, cpos)], pos);
+#endif
 
     worldman->SetActiveLayer(1);
 

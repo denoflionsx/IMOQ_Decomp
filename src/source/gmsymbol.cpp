@@ -88,9 +88,32 @@ public:
         sceVu0UnitMatrix(l->matrix);
         sceVu0TransMatrix(l->matrix, l->matrix, effPos);
         l->matCalcSW = 1;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        {
+            ccLightGrp* grp = &cc3d->lightGrp;
+            grp->AddGrp(lgt);
+        }
+#else
+        cc3d->AddLightGrp(lgt);
+#endif
+        lgtFlag = 1;
+    }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    void objAddLight()
+    {
+        ccOmniLight* l;
+
+        lgt->intensity = 1.0f + ccRandF(0.2f);
+        ccTransPosFW2LW(effPos, effPos);
+        l = lgt;
+        sceVu0UnitMatrix(l->matrix);
+        sceVu0TransMatrix(l->matrix, l->matrix, effPos);
+        l->matCalcSW = 1;
         cc3d->AddLightGrp(lgt);
         lgtFlag = 1;
     }
+#endif
 }; /* size 0x710 */
 #ifdef __MWERKS__
 typedef char check_size_ccGimSymbol[sizeof(ccGimSymbol) == 0x710 ? 1 : -1];
@@ -102,16 +125,24 @@ static const int symbolSkillTbl[16] = {
 
 static void ccDestGimSymbol(ccEntryObj* obj);
 
+#if defined(VERSION_US) || defined(VERSION_JP)
 inline void ItemSkill(ccChar* cp, int id, ccChar* tp)
 {
     ccItemSkillRequest(cp, tp, id, 0);
 }
+#endif
 
 static inline void UseSymbol(ccGimSymbol* sym)
 {
     ccSeOn3D(0x23, sym->pos);
     effUseSymbol(sym->effPos);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    ccChar* tp = sym->affectPerson;
+    int id = sym->skillID;
+    ccItemSkillRequest(sym, tp, id, 0);
+#else
     ItemSkill(sym, sym->skillID, sym->affectPerson);
+#endif
 }
 
 static inline void FadeUp(int& c, int var)
@@ -300,7 +331,11 @@ ccGimSymbol::ccGimSymbol(ccEntry* ent)
 
     ccsc = lccsc = ent->ccsc;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    clump = lclump = new ccClump((ccClumpChunk*)GetChunk(lccsc, "CMP_xgsymbo0"));
+#else
     clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_xgsymbo0", 0));
+#endif
 
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
@@ -426,7 +461,14 @@ void ccGimSymbol::invokeEff()
 void ccGimSymbol::symDelLight()
 {
     if (lgtFlag) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        {
+            ccLightGrp* grp = &cc3d->lightGrp;
+            grp->DelGrp(lgt);
+        }
+#else
         cc3d->DelLightGrp(lgt);
+#endif
         lgtFlag = 0;
     }
 }
@@ -454,8 +496,13 @@ unsigned char ccGimSymbol::main()
     return ret;
 }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#pragma opt_propagation off
+#endif
+
 unsigned char ccGimSymbol::symMain()
 {
+#ifndef VERSION_JP
     if (initFlag) {
         if (actNum) {
             stopFire();
@@ -466,6 +513,7 @@ unsigned char ccGimSymbol::symMain()
 
         initFlag = 0;
     }
+#endif
 
     if (actNum != 2) {
         symAddLight();
@@ -532,12 +580,20 @@ unsigned char ccGimSymbol::symMain()
     return 0;
 }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#pragma opt_propagation on
+#endif
+
 unsigned char ccGimSymbol::objMain()
 {
     sceVu0FVECTOR expPos;
     sceVu0FVECTOR expSpd;
     sceVu0FMATRIX lmat;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    objAddLight();
+#else
     symAddLight();
+#endif
 
     switch (actNum) {
     case 0:
@@ -567,7 +623,14 @@ unsigned char ccGimSymbol::objMain()
             actNum = 2;
             actCnt = 0;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            if (lgtFlag) {
+                cc3d->DelLightGrp(lgt);
+                lgtFlag = 0;
+            }
+#else
             symDelLight();
+#endif
             break;
         }
 
@@ -597,7 +660,11 @@ unsigned char ccGimSymbol::objMain()
 
         expSpd[2] += 2.5f;
 
+#ifdef VERSION_JP
+        effSmoke(expPos, expSpd, 1.0f, 8, 0xC4, 0x200, 0x20);
+#else
         effSmoke(expPos, expSpd, 1.0f, 8, 0xCC, 0x200, 0x20);
+#endif
     }
 
     return 0;

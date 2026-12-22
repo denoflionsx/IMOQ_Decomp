@@ -83,11 +83,11 @@ public:
     /* 0x86 */ signed short actCnt;
     /* 0x88 */ float param[4];
 
-    ccPrimRadiate(ccPrimRadInfo* info, ccChar* user);
+    ccPrimRadiate(ccPrimRadInfo* inf, ccChar* chr);
     ~ccPrimRadiate();
     void init();
     void setColorRadiate(unsigned int col0, unsigned int col1);
-    void setLight(float* pos);
+    void setLight(float* lp);
     void delLight();
     void create();
     void createPlate(float (*mat0)[4]);
@@ -151,8 +151,12 @@ public:
     ~ccEnemyBreath();
     void ctrlBreath();
     void initBreath(ccEnemyBrInfo* bi);
+#ifdef VERSION_JP
+    void setBreath(ccEnemyBrParam* pa);
+#else
     void setBreath(ccEnemyBrParam* pa, ccEntryObj* en);
     void entryPart(ccEnemyBrParam* pa);
+#endif
 }; /* size 0x10 */
 typedef char check_size_ccEnemyBreath[sizeof(ccEnemyBreath) == 0x10 ? 1 : -1];
 
@@ -189,13 +193,17 @@ public:
     /* 0x10 */ ccPrimVert vert[4];
 
     void setColorPart(unsigned int c0, unsigned int c1);
-    void setAlphaPart(float a);
+    void setAlphaPart(float rate);
 }; /* size 0xd0 */
 
 class ccEnemyCell {
 public:
+#ifdef VERSION_JP
+    /* 0x00 */ int life;
+#else
     /* 0x00 bit 0 */ signed short insert : 1;
     /* 0x02 */ signed short life;
+#endif
     /* 0x04 */ float alpha;
     /* 0x08 */ ccEnemyCell* pre;
     /* 0x0C */ ccEnemyCell* next;
@@ -229,21 +237,24 @@ public:
     ccEnemyWeapon(ccEnemyWpInfo* wi, ccEntryObj* op);
     ~ccEnemyWeapon();
     void init(int stype);
-    void initCell(ccEnemyCell* c);
-    void initCellColorHSV(ccEnemyCell* c);
+    void initCell(ccEnemyCell* lc);
+    void initCellColorHSV(ccEnemyCell* lc);
     ccEnemyCell* getNewCell();
     ccEnemyCell* insertCell(ccEnemyCell* lpre, ccEnemyCell* lnext, float t);
-    void makePacketCell(ccPrimVert* lv, int kick);
+    void makePacketCell(ccPrimVert* lv0, int k);
     void getMatrix(float (*mat)[4]);
     void interpolateCell();
     void setEdgeRate();
     void setCell();
     void ctrlCell();
     void dispCell();
+#ifndef VERSION_JP
     void ctrlRadiate();
-    bool checkWeapon(int ev, int idx);
+#endif
+    bool checkWeapon(int lact, int latk);
 }; /* size 0x74 */
 
+#ifndef VERSION_JP
 class ccEnemyDust {
 public:
     /* 0x00 */ ccEnemyDustInfo* info;
@@ -264,25 +275,37 @@ public:
         user = 0;
     }
 }; /* size 0x10 */
+#endif
 
 class ccEnemyBrPart {
 public:
     /* 0x00 bit 0 */ unsigned char landFlag : 1;
     /* 0x00 bit 1 */ unsigned char wallFlag : 1;
+#ifndef VERSION_JP
     /* 0x02 */ unsigned short life;
     /* 0x04 */ unsigned short type;
     /* 0x06 */ unsigned short actNum;
     /* 0x08 */ unsigned short actCnt;
     /* 0x0A */ unsigned short effAnmPat;
     /* 0x0C */ float transparency;
+#endif
     /* 0x10 */ sceVu0FVECTOR mdirc;
     /* 0x20 */ sceVu0FVECTOR velocity;
-    /* 0x30 */ int status;
-    /* 0x34 */ float rate;
-    /* 0x38 */ ccEff* eff;
-    /* 0x3C */ ccEnemyBrInfo* binfo;
-    /* 0x40 */ ccEnemyBrParam* bparam;
-    /* 0x44 */ ccEnemyBrPart* next;
+#ifdef VERSION_JP
+    /* 0x30 */ float transparency;
+    /* 0x34 */ unsigned short life;
+    /* 0x36 */ unsigned short type;
+    /* 0x38 */ unsigned short actNum;
+    /* 0x3A */ unsigned short actCnt;
+    /* 0x3C */ unsigned short effAnmPat;
+    /* 0x3E */ unsigned short dummy;
+#endif
+    /* 0x30, JP 0x40 */ int status;
+    /* 0x34, JP 0x44 */ float rate;
+    /* 0x38, JP 0x48 */ ccEff* eff;
+    /* 0x3C, JP 0x4C */ ccEnemyBrInfo* binfo;
+    /* 0x40, JP 0x50 */ ccEnemyBrParam* bparam;
+    /* 0x44, JP 0x54 */ ccEnemyBrPart* next;
 
     void init(float (*lmat)[4], ccEnemyBrParam* pa);
     void move();
@@ -298,16 +321,16 @@ public:
 
         return false;
     }
-}; /* size 0x48 */
+}; /* size 0x50, JP 0x60 */
 
-unsigned int ccFractionalHsv(unsigned int hsv, float rate, float alpha);
+unsigned int ccFractionalHsv(unsigned int c0, float per0, float per1);
 void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t);
 void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, float alpha);
 int ccCheckDustColor(ccChar* tp);
 void lwmat2lmat(float (*lmat)[4], int type);
 void ccSetMat2Rot(float (*mat)[4], float* rot);
 
-unsigned int hsv2rgb(unsigned int hsv);
+unsigned int hsv2rgb(unsigned int col);
 
 void ccEnemyEffDust(float* lpos, int num, float scale);
 

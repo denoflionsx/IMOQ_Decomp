@@ -291,7 +291,11 @@ static char* ccMatchStr2(const char* sp, const char* p0, const char* p1, int f)
 
     for (; *sp; sp++) {
         if (*sp == *p0 || *sp == '?') {
+#ifdef VERSION_US
             c1 = (char*)p0 + 1;
+#else
+            c1 = (char*)&p0[1];
+#endif
             for (c0 = (char*)sp + 1; c1 != p1; c1++, c0++) {
                 if (*c0 != *c1 && *c1 != '?') {
                     goto mismatch;
@@ -312,10 +316,18 @@ int ccMatchStr(const char* sp, const char* p0)
 {
     int f;
     char* p1;
-    f = 0;
+
+#ifndef VERSION_US
     if (*p0 == 0) {
         return 1;
     }
+#endif
+    f = 0;
+#ifdef VERSION_US
+    if (*p0 == 0) {
+        return 1;
+    }
+#endif
 
     for (;;) {
         if (*p0 == 0) {

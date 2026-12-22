@@ -125,6 +125,15 @@ void ccScFade::SendPacket()
                         s->v01.ul32[0] = s->dvi[0];
                         s->v01.ul32[1] = s->dvi[1];
 
+#ifdef VERSION_JP
+                        s->v02.ul128 = s->v01.ul128;
+                        s->v02.ul32[1] += s->svi[1];
+
+                        s->v03.ul128 = s->v01.ul128;
+                        s->v03.ul32[0] += s->svi[0];
+
+                        s->v04.ul128 = s->v01.ul128;
+#else
                         s->v02 = s->v01;
                         s->v02.ul32[1] += s->svi[1];
 
@@ -132,12 +141,26 @@ void ccScFade::SendPacket()
                         s->v03.ul32[0] += s->svi[0];
 
                         s->v04 = s->v01;
+#endif
                         s->v04.ul32[0] += s->svi[0];
                         s->v04.ul32[1] += s->svi[1];
 
                         p[0].ul64[0] = ccFadeGIFtag[0];
                         p[0].ul64[1] = ccFadeGIFtag[1];
 
+#ifdef VERSION_JP
+                        p[1].ul128 = s->rgba.ul128;
+                        p[2].ul128 = s->v01.ul128;
+
+                        p[3].ul128 = s->rgba.ul128;
+                        p[4].ul128 = s->v02.ul128;
+
+                        p[5].ul128 = s->rgba.ul128;
+                        p[6].ul128 = s->v03.ul128;
+
+                        p[7].ul128 = s->rgba.ul128;
+                        p[8].ul128 = s->v04.ul128;
+#else
                         p[1] = s->rgba;
                         p[2] = s->v01;
 
@@ -149,6 +172,7 @@ void ccScFade::SendPacket()
 
                         p[7] = s->rgba;
                         p[8] = s->v04;
+#endif
 
                         p += 9;
                     }

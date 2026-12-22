@@ -13,11 +13,24 @@
 
 #include "source/area05.h"
 
+#ifdef VERSION_JP
+static STATIC_MODEL_INFO EA_MODELTABLE05[8] = {
+    { 0, "MDL_se2_6_2f01", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6_2f02", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6_2f03", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6_2f04", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6_2f05", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6_2ob1", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6_2ob2", 0, 0, 100000.0f },
+    { 0, "MDL_se2_6_2ob3", 0, 0, 100000.0f },
+};
+#else
 static STATIC_MODEL_INFO EA_MODELTABLE05[9] = {
     { 0, "MDL_se2_6_2f01", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f02", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f03", 0, 0, 100000.0f },
     { 0, "MDL_se2_6_2f04", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2f05", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2ob1", 0, 0, 100000.0f },
     { 0, "MDL_se2_6_2ob2", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2ob3", 0, 0, 100000.0f }, { 0, "MDL_se2_6_2ob5", 0, 0, 100000.0f },
 };
+#endif
 
 STATIC_OBJ_INFO EA_OBJTABLE05[1] = {
     { 0, 0, "ANM_se2_6_2sp1", 0, 0, 100000.0f },
@@ -79,7 +92,9 @@ EVENTAREA05::EVENTAREA05()
     r = 0xBD;
     g = 0xB9;
     b = 0xC8;
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 1)
+#endif
 
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(9000.0f, 14000.0f, 0.0f, 70.0f, fogcolor);
@@ -95,7 +110,11 @@ EVENTAREA05::EVENTAREA05()
         bg[i] = 0;
     }
 
+#ifdef VERSION_JP
+    modelNum = 8;
+#else
     modelNum = 9;
+#endif
     anmNum = 1;
 
     for (i = 0; i < modelNum; i++) {
@@ -141,8 +160,10 @@ EVENTAREA05::EVENTAREA05()
     }
 
     dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_dummy3", 0);
+#ifndef VERSION_JP
     dmy->pos[1] = 9000.0f;
     dmy->pos[2] = 800.0f;
+#endif
 
     dmy->pos[3] = dmy->rot[2];
     worldman->SetStartPos(dmy->pos);

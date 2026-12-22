@@ -37,8 +37,10 @@ public:
     /* 0x224 */ float speed;
     /* 0x228 */ char** markPos;
     /* 0x22C */ char** markPosRes;
+#ifndef VERSION_JP
     /* 0x230 */ char** markPosOld;
-    /* 0x234 */ char** anmTbl;
+#endif
+    /* 0x234, JP 0x230 */ char** anmTbl;
 
     static int inuNum;
 
@@ -78,12 +80,14 @@ static ccDog* inuPtr;
 static void dogAction(ccChar* p);
 static void inuCheckNote(ccAnmNote* note);
 
+#if defined(VERSION_US) || defined(VERSION_JP)
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
 inline ccNoteFunc& NoteFunc(ccAnm* a)
 {
     return a->funcNoteProcess;
 }
+#endif
 
 inline ccDummyPosChunk* GetMarker(char* name)
 {
@@ -121,19 +125,34 @@ ccDog::ccDog(ccEntry* ent)
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 65.0f;
     bodyHit.height = 120.0f;
+#ifdef VERSION_JP
+    bodyHit.type = 2;
+#elif defined(VERSION_US)
     bodyHit.type = 2;
     bodyHit.mask2 = 0x40000001;
+#else
+    bodyHit.type = 0x10;
+    bodyHit.mask2 = 0x40000001;
+#endif
     bodyHit.HitEnable();
 
     anmTbl = inuAnmTbl;
 
     ccsc = ent->ccsc;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+#else
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+#endif
 
     anm = new ccAnm;
 
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    anm->funcNoteProcess = inuCheckNote;
+#else
     NoteFunc(anm) = inuCheckNote;
+#endif
 
     actNum = actNumOld = 3;
     actChange = -1;
@@ -144,7 +163,9 @@ ccDog::ccDog(ccEntry* ent)
 
     markPos = markPosTbl[lep->param[0]];
     markPosRes = markPos;
+#ifndef VERSION_JP
     markPosOld = markPos;
+#endif
     markPos++;
 
     dmy = GetMarker(*markPos);
@@ -224,12 +245,14 @@ unsigned char ccDog::main()
         break;
     }
 
+#ifndef VERSION_JP
     if (plDist < 300.0f) {
         bodyHit.mask2 = 0x40000001;
     }
     else {
         bodyHit.mask2 = 1;
     }
+#endif
 
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
@@ -243,6 +266,10 @@ unsigned char ccDog::main()
         bodyHitFlag = 0;
         bodyHitCnt = 0;
     }
+
+#ifdef VERSION_PAL
+    anm->frameSpd = 307;
+#endif
 
     anm->AnimateForward();
     anm->SetMatrix_PosRotZYX(pos, dirc);
@@ -284,15 +311,34 @@ void ccDog::move()
                 }
             }
             if (actNum == 4) {
+#ifdef VERSION_PAL
+                pos[0] += 1.2f * (1.5f * sinf(deg));
+                pos[1] -= 1.2f * (1.5f * cosf(deg));
+#else
                 pos[0] += 1.5f * sinf(deg);
                 pos[1] -= 1.5f * cosf(deg);
+#endif
             }
             else {
+#ifdef VERSION_PAL
+                pos[0] += 1.2f * (12.0f * sinf(deg));
+                pos[1] -= 1.2f * (12.0f * cosf(deg));
+#else
                 pos[0] += 12.0f * sinf(deg);
                 pos[1] -= 12.0f * cosf(deg);
+#endif
             }
         }
         else {
+#ifdef VERSION_JP
+            if (rand() & 1) {
+                if (actNum != 4) {
+                    actNum = 5;
+                    actChange = 4;
+                    actProcess = 0;
+                }
+            }
+#else
             if (ds < 80.0f) {
                 if (rand() & 1) {
                     if (actNum != 4) {
@@ -317,7 +363,15 @@ void ccDog::move()
                 ccDummyPosChunk* dmy = GetMarker(*markPos);
                 sceVu0CopyVector(nextPos, dmy->pos);
             }
+#endif
             else {
+#ifdef VERSION_JP
+                if (actNum != 3) {
+                    actNum = 5;
+                    actChange = 3;
+                    actProcess = 0;
+                }
+#else
                 char** markPosOld2;
 
                 markPosOld2 = markPos;
@@ -325,7 +379,17 @@ void ccDog::move()
                 markPosOld = markPosOld2;
                 ccDummyPosChunk* dmy = GetMarker(*markPos);
                 sceVu0CopyVector(nextPos, dmy->pos);
+#endif
             }
+
+#ifdef VERSION_JP
+            markPos++;
+            if (*markPos == 0) {
+                markPos = markPosRes;
+            }
+            ccDummyPosChunk* dmy = GetMarker(*markPos);
+            sceVu0CopyVector(nextPos, dmy->pos);
+#endif
             posCnt = 0;
         }
     }
@@ -363,9 +427,15 @@ inline void EntryDog(int id)
     ep.type = 2;
     ep.id = id;
     ep.area = 0;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    ep.areaNum = game->GetTown();
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
+#else
     ep.areaNum = game->town;
     ep.floor = game->floor;
     ep.block = game->block;
+#endif
     ep.entRoot = -1;
     ep.param[0] = ccDog::inuNum;
     sceVu0CopyVector(ep.pos, GetMarker(markPosTbl[ccDog::inuNum][0])->pos);
@@ -374,8 +444,13 @@ inline void EntryDog(int id)
 
 void ccSetDog()
 {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    if (game->GetArea() == 0) {
+        switch (game->GetTown()) {
+#else
     if (game->area == 0) {
         switch (game->town) {
+#endif
         case 1:
             ccDog::inuNum = 0;
             EntryDog(0x8D);

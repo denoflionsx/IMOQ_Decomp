@@ -64,23 +64,31 @@ public:
     /* 0x0014 */ ccKanji* title;
     /* 0x0018 */ ccKanji* msg[140];
     /* 0x0248 */ int sel;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    /* 0x024C */ CHARINFO charData[77];
+#else
     /* 0x024C */ CHARINFO charData[68];
-    /* 0x222C */ ENEMYINFO enemyData[303];
-    /* 0x4CC8 */ int scrollTop;
-    /* 0x4CCC */ int isSubWinOpen;
-    /* 0x4CD0 */ int now;
-    /* 0x4CD4 */ int wait;
-    /* 0x4CD8 */ int msgDispFlag;
-    /* 0x4CDC */ int countOver;
-    /* 0x4CE0 */ int checkValue[5];
-    /* 0x4CF4 */ int helpDisp;
-    /* 0x4CF8 */ SCROLL_INFO scrollInfo;
-    /* 0x4D0C */ int keyWait;
-    /* 0x4D10 */ int curX;
-    /* 0x4D14 */ int curY;
-    /* 0x4D18 */ int selMax;
-    /* 0x4D1C */ int cancelFlag;
-    /* 0x4D20 */ int exit;
+#endif
+    /* 0x222C, KR/PAL 0x2664 */ ENEMYINFO enemyData[303];
+    /* 0x4CC8, KR/PAL 0x5100 */ int scrollTop;
+    /* 0x4CCC, KR/PAL 0x5104 */ int isSubWinOpen;
+    /* 0x4CD0, KR/PAL 0x5108 */ int now;
+    /* 0x4CD4, KR/PAL 0x510C */ int wait;
+    /* 0x4CD8, KR/PAL 0x5110 */ int msgDispFlag;
+    /* 0x4CDC, KR/PAL 0x5114 */ int countOver;
+    /* 0x4CE0, KR/PAL 0x5118 */ int checkValue[5];
+    /* 0x4CF4, KR/PAL 0x512C */ int helpDisp;
+    /* 0x4CF8, KR/PAL 0x5130 */ SCROLL_INFO scrollInfo;
+    /* 0x4D0C, KR/PAL 0x5144 */ int keyWait;
+    /* 0x4D10, KR/PAL 0x5148 */ int curX;
+    /* 0x4D14, KR/PAL 0x514C */ int curY;
+    /* 0x4D18, KR/PAL 0x5150 */ int selMax;
+    /* 0x4D1C, KR/PAL 0x5154 */ int cancelFlag;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    // Set while book 8 shows its first reward message
+    /* 0x5158 */ int puchigusoFlg;
+#endif
+    /* 0x4D20, KR/PAL 0x515C */ int exit;
 
     BOOK(int t);
     ~BOOK()
@@ -136,8 +144,12 @@ public:
     void Disp06();
     void Disp07();
     void Disp08();
-}; /* size 0x4D24 */
+}; /* size 0x4D24, KR/PAL 0x5160 */
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+typedef char check_size_BOOK[sizeof(BOOK) == 0x5160 ? 1 : -1];
+#else
 typedef char check_size_BOOK[sizeof(BOOK) == 0x4D24 ? 1 : -1];
+#endif
 
 extern BOOK* book;
 

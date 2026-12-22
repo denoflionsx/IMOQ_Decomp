@@ -17,11 +17,10 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include "source/timing.h"
 
 #include "source/namemsg.h"
 #include "source/vector.h"
-
-// Stores VU0's zero register
 
 static inline void SetParodyFlag(ccSaveData* data)
 {
@@ -36,14 +35,18 @@ static inline unsigned char CurRepeat(ccOpening_Control* p, unsigned int key)
         return 1;
     }
     else if (ccSys->pad[0].unpush & key) {
-        p->m_RepeatCount = 30;
+        p->m_RepeatCount = GAME_FRAMES(30);
         p->m_Pushflg = 0;
         return 0;
     }
     else if (ccSys->pad[0].repeat & key) {
         p->m_Pushcnt++;
         if (p->m_Pushcnt == p->m_RepeatCount) {
+#ifdef VERSION_PAL
+            p->m_RepeatCount = 10 * 5 / 6;
+#else
             p->m_RepeatCount = 9;
+#endif
             p->m_Pushcnt = 2;
             return 1;
         }
@@ -717,19 +720,35 @@ void ccOpening_Control::SetVolCcs()
 
     switch (m_NowVol) {
     case 1:
+#ifdef VERSION_PAL
+        ccsc = ccStream::GetCCSAdrs("title1" LANGUAGE_SUFFIX);
+#else
         ccsc = ccStream::GetCCSAdrs("title1");
+#endif
         break;
 
     case 2:
+#ifdef VERSION_PAL
+        ccsc = ccStream::GetCCSAdrs("title2" LANGUAGE_SUFFIX);
+#else
         ccsc = ccStream::GetCCSAdrs("title2");
+#endif
         break;
 
     case 3:
+#ifdef VERSION_PAL
+        ccsc = ccStream::GetCCSAdrs("title3" LANGUAGE_SUFFIX);
+#else
         ccsc = ccStream::GetCCSAdrs("title3");
+#endif
         break;
 
     case 4:
+#ifdef VERSION_PAL
+        ccsc = ccStream::GetCCSAdrs("title4" LANGUAGE_SUFFIX);
+#else
         ccsc = ccStream::GetCCSAdrs("title4");
+#endif
         break;
     }
 
@@ -747,7 +766,7 @@ void ccOpening_Control::Init()
     m_Transparency = 1.0f;
     m_Transparency_ico = 1.0f;
     m_Transparency_win = 1.0f;
-    m_RepeatCount = 30;
+    m_RepeatCount = GAME_FRAMES(30);
     m_MainAct = 2;
     m_NutAct = 0;
     m_DatAct = 0;
@@ -784,27 +803,51 @@ void ccOpening_Control::Init()
 
     m_NutLock = 1;
 
+#ifdef VERSION_JP
+    saveSys->StartReq(1);
+#elif defined(VERSION_US)
     saveSys->StartReq(1);
 #pragma stale_hascall(0, 0, 0, 1, 1, 1, 1, 1)
+#endif
 
     m_Layer = new ccLayer(0x82, 0);
     SetFrameOf(m_Layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
 
     m_Cur = new ccMask(10, 0);
+#ifdef VERSION_US
     m_Cur->layer = m_Layer;
+#else
+    m_Cur->SetDrawLayer(m_Layer);
+#endif
 
     switch (m_NowVol) {
     case 1:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title1" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
+#endif
         break;
     case 2:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title2" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title2", "TEX_xgtcur00", 1);
+#endif
         break;
     case 3:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title3" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title3", "TEX_xgtcur00", 1);
+#endif
         break;
     case 4:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title4" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title4", "TEX_xgtcur00", 1);
+#endif
         break;
     }
 
@@ -875,6 +918,47 @@ void ccOpening_Control::Delete()
     delete m_O_light;
 }
 
+#ifdef VERSION_JP
+// The title menu gains a fourth entry from volume 2 on; a cleared volume adds
+// the parody game.
+void ccOpening_Control::ChackClFLG(int flg)
+{
+    switch (m_NowVol) {
+    case 1:
+        if (flg == 1) {
+            m_ParoFLG = 1;
+            m_Max_CurNO = 4;
+        }
+        break;
+    case 2:
+    case 3:
+    case 4:
+        if (flg == 1) {
+            m_ParoFLG = 1;
+            m_Max_CurNO = 5;
+        }
+        else {
+            m_Max_CurNO = 4;
+        }
+        break;
+    }
+}
+#elif defined(VERSION_KR) || defined(VERSION_PAL)
+// The title menu gains a fourth entry from volume 2 on; clear is unused
+void ccOpening_Control::ChackClFLG(int flg)
+{
+    switch (m_NowVol) {
+    case 1:
+        break;
+    case 2:
+    case 3:
+    case 4:
+        m_Max_CurNO = 4;
+        break;
+    }
+}
+#endif
+
 ccOpening_Control::ccOpening_Control()
 {
     m_NowVol = volumeNum;
@@ -900,7 +984,11 @@ void ccOpening_Control::PlayOpeningStream()
             MaxFlame = 450;
         }
         else {
+#ifdef VERSION_PAL
+            tsmStrm->param[0] = LOCALIZED(0, 140, 141, 142, 143);
+#else
             tsmStrm->param[0] = 0;
+#endif
             MaxFlame = 410;
         }
 
@@ -909,11 +997,19 @@ void ccOpening_Control::PlayOpeningStream()
     case 2:
         if (m_ParoFLG) {
             tsmStrm->param[0] = 22;
+#ifdef VERSION_JP
+            MaxFlame = 250;
+#else
             MaxFlame = 490;
+#endif
         }
         else {
             tsmStrm->param[0] = 21;
+#ifdef VERSION_JP
+            MaxFlame = 240;
+#else
             MaxFlame = 450;
+#endif
         }
 
         break;
@@ -921,26 +1017,48 @@ void ccOpening_Control::PlayOpeningStream()
     case 3:
         if (m_ParoFLG) {
             tsmStrm->param[0] = 51;
+#ifdef VERSION_JP
+            MaxFlame = 250;
+#else
             MaxFlame = 490;
+#endif
         }
         else {
             tsmStrm->param[0] = 50;
+#ifdef VERSION_JP
+            MaxFlame = 240;
+#else
             MaxFlame = 450;
+#endif
         }
 
         break;
 
     case 4:
         if (m_ParoFLG) {
+#ifdef VERSION_JP
+            tsmStrm->param[0] = 69;
+            MaxFlame = 250;
+#else
             tsmStrm->param[0] = 76;
             MaxFlame = 490;
+#endif
         }
         else {
+#ifdef VERSION_JP
+            tsmStrm->param[0] = 68;
+            MaxFlame = 240;
+#else
             tsmStrm->param[0] = 75;
             MaxFlame = 450;
+#endif
         }
         break;
     }
+
+#ifdef VERSION_PAL
+    MaxFlame = MaxFlame * 5 / 6;
+#endif
 
     while ((ccs = ccGetStreamAdrs()) == 0) {
         ccBreathThread(1);
@@ -953,10 +1071,17 @@ void ccOpening_Control::PlayOpeningStream()
     FlashFlg = 1;
 
     while (1) {
+#ifdef VERSION_JP
+        if ((ccSys->pad[0].push & 0x40) && FlashFlg == 1) {
+            scFadeDef->EntryFlash(50, 0x80FFFFFF);
+            FlashFlg = 0;
+        }
+#else
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && FlashFlg == 1) {
             scFadeDef->EntryFlash(50, 0x80FFFFFF);
             FlashFlg = 0;
         }
+#endif
 
         if (tsmStrm->param[0] == -1) {
             break;
@@ -1092,6 +1217,11 @@ void ccOpening_Control::PlayDataLoad()
         m_DatAct = 3;
         m_Dat_SW = 0;
         m_LoadSW = 0;
+#ifdef VERSION_PAL
+        if (!(m_Mask & 4)) {
+            ccSeOn(7);
+        }
+#endif
         break;
 
     case 2:

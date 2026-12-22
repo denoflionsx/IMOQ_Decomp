@@ -8,17 +8,23 @@
 
 class ccEnemyW : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+#ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
+#endif
 
     ccEnemyW(ccEntry* ent);
     void think();
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x350, JP 0x370 */
 #ifdef __MWERKS__
+#ifdef VERSION_JP
+typedef char check_size_ccEnemyW[sizeof(ccEnemyW) == 0x370 ? 1 : -1];
+#else
 typedef char check_size_ccEnemyW[sizeof(ccEnemyW) == 0x350 ? 1 : -1];
+#endif
 #endif
 
 ccChunkName ewx1AnmTbl[11] = {
@@ -37,6 +43,7 @@ ccChunkName ewi1AnmTbl[11] = {
     "ANM_ewi1atc0", "ANM_ewi1atc1", "ANM_ewi1mag0", "ANM_ewi1mag0", "", "", "ANM_ewi1nut0", "ANM_ewi1mov0", "ANM_ewi1dmg0", "ANM_ewi1dmg1", "ANM_ewi1dwn0",
 };
 
+#ifndef VERSION_JP
 static ccEnemyWpInfo ewx1WpInfo[1] = {
     { "",
       "OBJ_ewx1bod1",
@@ -48,6 +55,7 @@ static ccEnemyWpInfo ewx1WpInfo[1] = {
       1,
       { { -200.0f, 30.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } },
 };
+#endif
 
 static ccEnemyWpInfo eww1WpInfo[1] = {
     { "", "OBJ_eww1bod01", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -200.0f, 300.0f, 1.0f } } },
@@ -123,8 +131,10 @@ static void ccDestEnemyW(ccEntryObj* obj)
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
+#ifndef VERSION_JP
     ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
+#endif
 }
 
 ccEnemyW::ccEnemyW(ccEntry* ent)
@@ -159,7 +169,9 @@ ccEnemyW::ccEnemyW(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
+#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, ewx1WpInfo, this);
+#endif
         break;
     case 1:
         wc = new ccEnemyWeaponCtrl(1, eww1WpInfo, this);
@@ -172,6 +184,7 @@ ccEnemyW::ccEnemyW(ccEntry* ent)
         break;
     }
 
+#ifndef VERSION_JP
     dc = 0;
     switch (eneType) {
     case 2:
@@ -181,6 +194,7 @@ ccEnemyW::ccEnemyW(ccEntry* ent)
         dc = new ccEnemyDustCtrl(2, ewi1DustInfo, this);
         break;
     }
+#endif
 
     destFunc = ccDestEnemyW;
 }
@@ -194,7 +208,9 @@ void ccEnemyW::action()
 {
     switch (actNum) {
     case 0:
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1)
+#endif
         if (actCnt == 0) {
             anmNum = 6;
         }
@@ -216,9 +232,15 @@ void ccEnemyW::action()
             ccSetRadDisperse(&targetDirc, 3.1415927f);
         }
 
+#ifdef VERSION_JP
+        actFollow(targetDirc, 0.002f, 0.5f * maxSpd, 0.06f, 1.0f);
+#elif defined(VERSION_US)
 #pragma stale_hascall(1, 0, 1, 1)
 
         actFollow(targetDirc, 0.004f, 0.5f * maxSpd, 0.06f, 1.0f);
+#else
+        actFollow(targetDirc, 0.004f, 0.5f * maxSpd, 0.06f, 1.0f);
+#endif
 
         break;
     case 3:
@@ -228,7 +250,9 @@ void ccEnemyW::action()
             anmNum = 7;
         }
 
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 1)
+#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.02f, maxSpd, 0.02f, 1.0f);
         }
@@ -279,7 +303,9 @@ void ccEnemyW::action()
             case 0:
             case 1:
                 if (atkNum == 0) {
+#ifdef VERSION_US
 #pragma stale_hascall(1, 1, 0, 1, 0, 0, 0, 1)
+#endif
                     actFollow(targetDirc, 0.08f, 1.2f * maxSpd, 0.2f, 1.0f);
                 }
                 else {
@@ -330,7 +356,9 @@ void ccEnemyW::action()
             break;
         case 8:
         case 9:
+#ifdef VERSION_US
 #pragma stale_hascall(0, 1)
+#endif
 
             ccSetDist(&zoffs, 0.0f, 0.1f);
             break;
@@ -357,9 +385,20 @@ void ccEnemyW::exclusive()
         wc->ctrl(this);
     }
 
+#ifdef VERSION_JP
+    switch (eneType) {
+    case 2:
+        ccEnemyGenerateDust(1, ewp1DustInfo, this);
+        break;
+    case 3:
+        ccEnemyGenerateDust(2, ewi1DustInfo, this);
+        break;
+    }
+#else
     if (dc) {
         dc->ctrl(this, 0);
     }
+#endif
 }
 
 void ccEnemyW::note(ccAnmNote* note)

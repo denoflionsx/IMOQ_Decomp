@@ -5,19 +5,29 @@
 #include "source/enemy.h"
 #include "source/enemy_cleanup.h"
 
+#ifdef VERSION_JP
+extern ccChunkName evg1AnmTbl[11];
+#endif
+
 class ccEnemyV : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+#ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
+#endif
 
     ccEnemyV(ccEntry* ent);
     void think();
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x350, JP 0x370 */
 #ifdef __MWERKS__
+#ifdef VERSION_JP
+typedef char check_size_ccEnemyV[sizeof(ccEnemyV) == 0x370 ? 1 : -1];
+#else
 typedef char check_size_ccEnemyV[sizeof(ccEnemyV) == 0x350 ? 1 : -1];
+#endif
 #endif
 
 ccChunkName evx1AnmTbl[11] = {
@@ -44,6 +54,7 @@ ccChunkName evr1AnmTbl[11] = {
     "ANM_evr1atc0", "ANM_evr1atc1", "ANM_evr1mag0", "ANM_evr1mag0", "", "", "ANM_evr1nut0", "ANM_evr1mov0", "ANM_evr1dmg0", "ANM_evr1dmg1", "ANM_evr1dwn0",
 };
 
+#ifndef VERSION_JP
 ccChunkName evg1AnmTbl[11] = {
     "ANM_evg1atc0", "ANM_evg1atc1", "ANM_evg1mag0", "ANM_evg1mag0", "", "", "ANM_evg1nut0", "ANM_evg1mov0", "ANM_evg1dmg0", "ANM_evg1dmg1", "ANM_evg1dwn0",
 };
@@ -51,6 +62,7 @@ ccChunkName evg1AnmTbl[11] = {
 static ccEnemyWpInfo evx1WpInfo[1] = {
     { "", "OBJ_evx1body", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -200.0f, 0.0f, 1.0f } } },
 };
+#endif
 
 static ccEnemyWpInfo evm1WpInfo[3] = {
     { "", "OBJ_evm1mou1", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { -300.0f, 0.0f, 0.0f, 1.0f } } },
@@ -80,11 +92,23 @@ static ccEnemyWpInfo evbbWpInfo[4] = {
 };
 
 static ccEnemyWpInfo evr1WpInfo[3] = {
+#ifdef VERSION_JP
+    { "", "OBJ_evr1body", 0x92, 2.0f, 0.0f, 0, 1, 1, { { 0.0f, 500.0f, 100.0f, 1.0f } } },
+    { "", "OBJ_evr1body", 0x112, 2.0f, 0.0f, 0, 1, 1, { { 0.0f, -450.0f, 100.0f, 1.0f } } },
+    { "", "OBJ_evr1body", 0x612, 2.0f, 0.0f, 0, 1, 1, { { 0.0f, -300.0f, 450.0f, 1.0f } } },
+#else
     { "", "OBJ_evr1body", 0x92, 1.2f, 0.0f, 0, 1, 1, { { 0.0f, 500.0f, 100.0f, 1.0f } } },
     { "", "OBJ_evr1body", 0x112, 1.2f, 0.0f, 0, 1, 1, { { 0.0f, -600.0f, 150.0f, 1.0f } } },
     { "", "OBJ_evr1body", 0x612, 1.5f, 0.0f, 0, 1, 1, { { 0.0f, -300.0f, 450.0f, 1.0f } } },
+#endif
 };
 
+#ifdef VERSION_JP
+static ccEnemyDustInfo evm1DustInfo[2] = {
+    { 10, 8, 30, 8, 20, 28, 3.0f, 0.0f, { 100.0f, 100.0f, 0.0f, 1.0f } },
+    { 7, 4, 20, 12, 0, 90, 3.0f, 60.0f, { 0.0f, -250.0f, 0.0f, 1.0f } },
+};
+#else
 static ccEnemyWpInfo evg1WpInfo[5] = {
     { "", "OBJ_t0 head", 0x92, 1.0f, 0.0f, 0, 1, 1, { { 130.0f, 0.0f, 0.0f, 1.0f } } },
     { "",
@@ -122,6 +146,7 @@ static ccEnemyDustInfo evm1DustInfo[5] = {
     { 6, 3, 10, 9, 0, 90, 2.8f, 30.0f, { 0.0f, -30.0f, 0.0f, 1.0f } },    { 0, 3, 10, 9, 0, 60, 2.8f, 30.0f, { 0.0f, -30.0f, 0.0f, 1.0f } },
     { 2, 3, 10, 9, 0, 90, 2.8f, 30.0f, { 0.0f, -30.0f, 0.0f, 1.0f } },
 };
+#endif
 
 static ccEnemyDustInfo evr1DustInfo[4] = {
     { 10, 8, 30, 8, 24, 40, 4.0f, 50.0f, { -300.0f, 100.0f, 0.0f, 1.0f } },
@@ -130,11 +155,13 @@ static ccEnemyDustInfo evr1DustInfo[4] = {
     { 7, 4, 20, 12, 0, 90, 3.0f, 60.0f, { 0.0f, -250.0f, 0.0f, 1.0f } },
 };
 
+#ifndef VERSION_JP
 static ccEnemyDustInfo evg1DustInfo[3] = {
     { 10, 8, 30, 8, 34, 42, 3.0f, 0.0f, { -60.0f, 60.0f, 0.0f, 1.0f } },
     { 6, 3, 10, 12, 0, 85, 2.5f, 30.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
     { 7, 4, 10, 12, 0, 180, 2.5f, 30.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
 };
+#endif
 
 static void ccDestEnemyV(ccEntryObj* obj);
 
@@ -155,8 +182,10 @@ static void ccDestEnemyV(ccEntryObj* obj)
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
+#ifndef VERSION_JP
     ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
+#endif
 }
 
 ccEnemyV::ccEnemyV(ccEntry* ent)
@@ -199,7 +228,9 @@ ccEnemyV::ccEnemyV(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
+#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, evx1WpInfo, this);
+#endif
         break;
 
     case 1:
@@ -225,10 +256,13 @@ ccEnemyV::ccEnemyV(ccEntry* ent)
         break;
 
     case 4:
+#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(5, evg1WpInfo, this);
+#endif
         break;
     }
 
+#ifndef VERSION_JP
     dc = 0;
     switch (eneType) {
     case 1:
@@ -241,6 +275,7 @@ ccEnemyV::ccEnemyV(ccEntry* ent)
         dc = new ccEnemyDustCtrl(3, evg1DustInfo, this);
         break;
     }
+#endif
 
     destFunc = ccDestEnemyV;
 }
@@ -252,7 +287,9 @@ void ccEnemyV::think()
 
 void ccEnemyV::action()
 {
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1)
+#endif
 
     switch (actNum) {
     case 0:
@@ -275,14 +312,21 @@ void ccEnemyV::action()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
+#ifdef VERSION_JP
+        actFollow(targetDirc, 0.01f, 0.6f * maxSpd, 0.06f, 1.0f);
+#else
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 1)
+#endif
 
         switch (eneType) {
         case 0:
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.06f, 1.0f);
             break;
         case 2:
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 1, 0, 0, 1, 0, 1, 1)
+#endif
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.06f, 2.0f);
             break;
         case 1:
@@ -294,6 +338,7 @@ void ccEnemyV::action()
 
             break;
         }
+#endif
         break;
     case 3:
 
@@ -302,7 +347,9 @@ void ccEnemyV::action()
         }
 
         if (targetFlag) {
+#ifdef VERSION_US
 #pragma stale_hascall(1, 0, 1)
+#endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -327,7 +374,9 @@ void ccEnemyV::action()
         actFollow(baseDirc, 0.01f, 0.6f * maxSpd, 0.06f, 0.0f);
         break;
     case 5:
+#ifdef VERSION_US
 #pragma stale_hascall(1, 0, 0, 1)
+#endif
 
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
@@ -360,7 +409,9 @@ void ccEnemyV::action()
                 }
                 break;
             default:
+#ifdef VERSION_US
 #pragma stale_hascall(1, 0, 0, 1)
+#endif
 
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
@@ -406,9 +457,20 @@ void ccEnemyV::exclusive()
         wc->ctrl(this);
     }
 
+#ifdef VERSION_JP
+    switch (eneType) {
+    case 1:
+        ccEnemyGenerateDust(2, evm1DustInfo, this);
+        break;
+    case 3:
+        ccEnemyGenerateDust(4, evr1DustInfo, this);
+        break;
+    }
+#else
     if (dc) {
         dc->ctrl(this, 0);
     }
+#endif
 }
 
 void ccEnemyV::note(ccAnmNote* note)

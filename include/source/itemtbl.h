@@ -4,6 +4,16 @@
 
 class ccItemParam;
 
+#ifdef VERSION_JP
+enum ItemCategoryLimit {
+    RecoveryItemCount = 23,
+    SpellItemCount = 72,
+    UpgradeItemCount = 30,
+    ToolItemCount = 3,
+    TreasureItemCount = 22,
+    EventItemCount = 287,
+};
+#else
 enum ItemCategoryLimit {
     RecoveryItemCount = 24,
     SpellItemCount = 72,
@@ -12,6 +22,7 @@ enum ItemCategoryLimit {
     TreasureItemCount = 22,
     EventItemCount = 291,
 };
+#endif
 
 extern ccItemParam itemTblR[];
 extern ccItemParam itemTblD[];

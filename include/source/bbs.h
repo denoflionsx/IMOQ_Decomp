@@ -61,15 +61,15 @@ public:
     /* 0x20 */ ccScrollBar m_sbHigh;
     /* 0x40 */ ccAnm m_Anm;
     /* 0x150 */ ccKanji m_kNoMsg;
-    /* 0x238 */ ccKanji m_kThread;
-    /* 0x320 */ ccKanji* m_kTitleTbl[7];
-    /* 0x33C */ ccKanji* m_kMsgTbl[10];
-    /* 0x364 */ int index;
-    /* 0x368 */ int thStart;
-    /* 0x36C */ int thExtra;
-    /* 0x370 */ int iDrawState;
-    /* 0x374 */ int msgStart;
-    /* 0x378 */ int msgLast;
+    /* 0x238, JP 0x230 */ ccKanji m_kThread;
+    /* 0x320, JP 0x310 */ ccKanji* m_kTitleTbl[7];
+    /* 0x33C, JP 0x32C */ ccKanji* m_kMsgTbl[10];
+    /* 0x364, JP 0x354 */ int index;
+    /* 0x368, JP 0x358 */ int thStart;
+    /* 0x36C, JP 0x35C */ int thExtra;
+    /* 0x370, JP 0x360 */ int iDrawState;
+    /* 0x374, JP 0x364 */ int msgStart;
+    /* 0x378, JP 0x368 */ int msgLast;
 
     ccMsgPage()
     {
@@ -90,9 +90,13 @@ public:
         msgStart = 0;
         msgLast = 0;
     }
-}; /* size 0x380 */
+}; /* size 0x380, JP 0x370 */
 #ifdef __MWERKS__
+#ifdef VERSION_JP
+typedef char check_size_ccMsgPage[sizeof(ccMsgPage) == 0x370 ? 1 : -1];
+#else
 typedef char check_size_ccMsgPage[sizeof(ccMsgPage) == 0x380 ? 1 : -1];
+#endif
 #endif
 
 class ccWriteMsgPage {
@@ -100,15 +104,15 @@ public:
     /* 0x00 */ ccBBSThreadObj* thObj;
     /* 0x04 */ ccBBSMsgObj* msgObj;
     /* 0x08 */ ccKanji kNewMsg;
-    /* 0xF0 */ int thIndex;
-    /* 0xF4 */ int msgIndex;
-    /* 0xF8 */ int frameCnt;
-    /* 0xFC */ int lineIndex;
-    /* 0x100 */ int strCnt;
-    /* 0x104 */ int noColLength;
-    /* 0x108 */ int bDrawEnd;
-    /* 0x10C */ int startLine;
-    /* 0x110 */ int bWrite;
+    /* 0xF0, JP 0xE8 */ int thIndex;
+    /* 0xF4, JP 0xEC */ int msgIndex;
+    /* 0xF8, JP 0xF0 */ int frameCnt;
+    /* 0xFC, JP 0xF4 */ int lineIndex;
+    /* 0x100, JP 0xF8 */ int strCnt;
+    /* 0x104, JP 0xFC */ int noColLength;
+    /* 0x108, JP 0x100 */ int bDrawEnd;
+    /* 0x10C, JP 0x104 */ int startLine;
+    /* 0x110, JP 0x108 */ int bWrite;
 
     ccWriteMsgPage()
     {
@@ -124,9 +128,13 @@ public:
         startLine = 0;
         bWrite = 0;
     }
-}; /* size 0x118 */
+}; /* size 0x118, JP 0x110 */
 #ifdef __MWERKS__
+#ifdef VERSION_JP
+typedef char check_size_ccWriteMsgPage[sizeof(ccWriteMsgPage) == 0x110 ? 1 : -1];
+#else
 typedef char check_size_ccWriteMsgPage[sizeof(ccWriteMsgPage) == 0x118 ? 1 : -1];
+#endif
 #endif
 
 class ccScrollMark {
@@ -150,16 +158,16 @@ class ccThBBSCtrl {
 public:
     /* 0x00 */ ccThreadPage m_ThreadPage;
     /* 0x180 */ ccMsgPage m_MsgPage;
-    /* 0x500 */ ccWriteMsgPage m_WriteMsgPage;
-    /* 0x618 */ int m_iDrawState;
-    /* 0x61C */ ccBBSThreadObj* m_ThreadTbl[128];
-    /* 0x81C */ ccThToppageCtrl* m_lpToppage;
-    /* 0x820 */ ccLayer* m_lpLayer;
-    /* 0x824 */ ccMask* m_maskBbs;
-    /* 0x828 */ ccScrollMark m_scrollMark;
-    /* 0x838 */ int m_thNum;
-    /* 0x83C */ int m_initialized;
-    /* 0x840 */ int m_exit;
+    /* 0x500, JP 0x4F0 */ ccWriteMsgPage m_WriteMsgPage;
+    /* 0x618, JP 0x600 */ int m_iDrawState;
+    /* 0x61C, JP 0x604 */ ccBBSThreadObj* m_ThreadTbl[128];
+    /* 0x81C, JP 0x804 */ ccThToppageCtrl* m_lpToppage;
+    /* 0x820, JP 0x808 */ ccLayer* m_lpLayer;
+    /* 0x824, JP 0x80C */ ccMask* m_maskBbs;
+    /* 0x828, JP 0x810 */ ccScrollMark m_scrollMark;
+    /* 0x838, JP 0x820 */ int m_thNum;
+    /* 0x83C, JP 0x824 */ int m_initialized;
+    /* 0x840, JP 0x828 */ int m_exit;
 
     ccThBBSCtrl();
     ~ccThBBSCtrl();
@@ -178,9 +186,13 @@ public:
     void DrawMessagePage();
     void SelectMessage();
     void ShowMessage();
-}; /* size 0x850 */
+}; /* size 0x850, JP 0x830 */
 #ifdef __MWERKS__
+#ifdef VERSION_JP
+typedef char check_size_ccThBBSCtrl[sizeof(ccThBBSCtrl) == 0x830 ? 1 : -1];
+#else
 typedef char check_size_ccThBBSCtrl[sizeof(ccThBBSCtrl) == 0x850 ? 1 : -1];
+#endif
 #endif
 
 class ccBBSMsgObj {

@@ -1,27 +1,44 @@
 # .hack//Infection
 
-Matching decompilation of the US PlayStation 2 release (`SLUS_202.67`). Builds the main program image and all four overlays (`GCMN.PRG`, `DEMO.PRG`, `DESKTOP.PRG`, `TOPPAGE.PRG`) and verifies all five outputs against `config/rom.sha1`.
+The `infection` branch matches the retail PS2 program and four overlays (`GCMN`, `DEMO`, `DESKTOP`, `TOPPAGE`). For the combined game and runtime languages, use `IMOQ`.
+
+| Region (`--version`) | Define | Disc program | MWCC |
+| --- | --- | --- | --- |
+| `us` | `VERSION_US` | `SLUS_202.67` | 3.0.1 |
+| `jp` | `VERSION_JP` | `SLPS_251.21` | 2.4 |
+| `kr` | `VERSION_KR` | `SLKA_250.80` | 3.0b38 |
+| `pal` | `VERSION_PAL` | `HACK.01{E,F,G,I,S}` | 3.0b38 |
 
 ## Build
 
-Use x86-64 Linux or a WSL2 Linux filesystem, Python 3.11+, and your US disc.
+Use x86-64 Linux with glibc 2.38+ and Python 3.11+. On WSL2, use the Linux filesystem. On Debian 13 (LLVM 19), run these commands from the repository root.
 
 ```sh
-sudo apt install git python3-venv p7zip-full libc6-i386 clang lld
-git clone -b infection https://github.com/denoflionsx/IMOQ_Decomp.git
-cd IMOQ_Decomp
+sudo apt install git python3-venv p7zip-full libc6-i386 clang lld llvm
 python3 -m venv .venv
 . .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python tools/setup.py
-7z e '/path/to/Infection.iso' -oiso SLUS_202.67 DATA/GCMN.PRG DATA/DEMO.PRG DATA/DESKTOP.PRG DATA/TOPPAGE.PRG
-python configure.py
+python configure.py --version us --disc '/path/to/Infection.iso'
 ninja
 ```
 
-`python configure.py` checks `config/iso.sha1`, extracts font assets from `iso/SLUS_202.67`, and writes `build.ninja` (pass `--clean` for a fresh build).
+US is the default. To change editions, reconfigure with the corresponding disc and run `ninja`. PAL accepts `--language english` (default), `french`, `german`, `italian` or `spanish`.
 
-## Toolchain Notes
+```sh
+python configure.py --version pal --language french --disc '/path/to/Infection-PAL.iso'
+ninja
+```
 
-- Game code builds with MWCC 3.0.1 (`mwccps2-recomp` extensions; set `MWCCPS2_RECOMP` to use a local checkout), runtime/MSL with MWCC 3.0 under Wibo, and Sony SDK/newlib/libgcc with EE GCC 2.9 / 2.96.
-- `tools/setup.py` installs the December 2000 MWLD linker by default. To use the January 2002 linker from CodeWarrior for PS2 3.01, run `MWLDPS2_JANUARY='/path/to/mwldps2.exe' python tools/setup.py` and optionally select either via `python configure.py --linker-profile january|december`.
+Configure checks all five inputs against `iso.sha1`. Omit `--disc` after extraction. US uses `iso/` and `config/`. Other editions use subdirectories such as `iso/jp/` and `config/pal/french/`. Ninja verifies `build/*.rom` against `rom.sha1`. Add `--clean` to recreate `build/` and `assets/`.
+
+## Japanese build
+
+The original JP compiler remains unidentified. Setup patches MWCC 2.4 to save the return address with SD/LD and preserve array element types on assignment. The JP build links 271 source objects, four font objects and 149 objects extracted from the verified disc. See `[source]` in `config/jp/layout.toml` and `config/jp/split.tsv`. Use `ninja sources` to compile the remaining units too.
+
+## Toolchain
+
+- Keep source text in UTF-8. The MWCC wrapper encodes literals for the selected region.
+- Setup installs the shared toolchain for all four games (MWCC, Wibo, EE GCC and the December 2000 MWLD). Set `MWCCPS2_RECOMP` to a local checkout to build the 3.0.1 compiler extensions from it.
+- MWCC retains register allocation state across files. Preserve `stale_helper_args` for 3.0.1 and `[mwcc_batches]` order for the other compilers.
+- To install the optional January 2002 MWLD, run `MWLDPS2_JANUARY='/path/to/mwldps2.exe' python tools/setup.py`. US selects it when installed. Use `--linker-profile december` to override that choice.

@@ -21,8 +21,12 @@ extern char* dialogVoice;
 extern char* chatMenuStr;
 extern char* chatMenuTag;
 extern char* chatMenuHelp[];
+#ifdef VERSION_JP
+extern char* chatMenuWarn;
+#else
 extern char* chatMenuWarn[];
-extern char* chatActionStr;
+#endif
+extern char* chatActionStr[1];
 extern char* skillMenuTag;
 extern char* skillMenuHelp[];
 extern char* itemMenuTag;
@@ -85,12 +89,23 @@ extern char* showMapInfo;
 extern char* statusUpStr;
 extern char* trapDischargeStr;
 extern char* puccigusoCallWarnStr;
+#ifndef VERSION_US
+extern char* puccigusoCallHelpStr;
+#endif
 extern char* installWarnStr;
 extern char* tpcTalkStr;
 extern char* helpStr[];
 extern char* cheatHpStr;
 extern char* newMailStr;
 extern char* kyviaStatusStr;
+#ifndef VERSION_US
+extern char* pgRaceMenuHelp[];
+extern char* dialogPgRace;
+extern char* pgRaceStatusStr[];
+extern char* itemCompleteMenuStr;
+extern char* itemCompleteMenuHelp[];
+extern char* itemCompleteMenuTag[];
+#endif
 extern char* gateWordListMsg[];
 extern char* epitaphStr0X[];
 

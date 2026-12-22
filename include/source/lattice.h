@@ -41,21 +41,29 @@ public:
     /* 0x724 */ ccQW* packetTop;
     /* 0x728 */ signed short iNum;
     /* 0x72A */ signed short iFlag;
+#ifndef VERSION_JP
     /* 0x72C */ signed short cFlag;
-    /* 0x72E */ signed short head;
-    /* 0x730 */ signed short tail;
+#endif
+    /* 0x72E, JP 0x72C */ signed short head;
+    /* 0x730, JP 0x72E */ signed short tail;
 
     ccLattice(int n, int c);
     ~ccLattice();
     void Init(int n, int c);
+#ifndef VERSION_JP
     void ClearCnt();
+#endif
     void MakePacket(int x, int a, int b, int k);
     void SendPacket();
     void SetPos(float* pos, int number);
     void NextVertex();
     void Disp();
     void ClearCalcFlag();
-} __attribute__((aligned(16))); /* size 0x740 */
+} __attribute__((aligned(16))); /* size 0x740, JP 0x730 */
+#ifdef VERSION_JP
+typedef char check_size_ccLattice[sizeof(ccLattice) == 0x730 ? 1 : -1];
+#else
 typedef char check_size_ccLattice[sizeof(ccLattice) == 0x740 ? 1 : -1];
+#endif
 
 #endif

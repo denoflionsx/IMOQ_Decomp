@@ -15,6 +15,27 @@ class ccClump;
 class ccIBossEff;
 class ccScFade;
 
+// Action labels from Act_List and the PAL debug display.
+#define BOSS_ACT_NEUTRAL 0
+#define BOSS_ACT_DMG0 1
+#define BOSS_ACT_DMG1 2
+#define BOSS_ACT_ATK0 3
+#define BOSS_ACT_ATK1 4
+#define BOSS_ACT_ATK2 5
+#define BOSS_ACT_ATK3 6
+#define BOSS_ACT_MOV0 7
+#define BOSS_ACT_MOV1 8
+#define BOSS_ACT_MOV2 9
+#define BOSS_ACT_MOV3 10
+#define BOSS_ACT_DRAIN 11
+#define BOSS_ACT_EPITAPH 12
+#define BOSS_ACT_EPITAPH_ATK 13
+#define BOSS_ACT_DEAD 14
+#define BOSS_ACT_STOP 15
+#define BOSS_ACT_ESCAPE 16
+#define BOSS_ACT_RETURN 17
+#define BOSS_ACT_CHASE 18
+
 typedef void (*ccBossBlurFunc)(float*, float*, unsigned int*);
 
 class ccBossBlur {
@@ -143,8 +164,8 @@ public:
         maxFrame = 0.0f;
         transparency = 0.0f;
         transSpd = 0.0f;
-        ClearVector(ss);
-        ClearVector(es);
+        sceVu0UnitVector(ss);
+        sceVu0UnitVector(es);
         scaleTime = 0.0f;
     }
 }; /* size 0x50 */
@@ -162,7 +183,9 @@ public:
     /* 0x1E0 */ ENTRYAFTERIMAGE_T m_eai;
     /* 0x230 */ int m_bDrawing;
     /* 0x240 */ sceVu0FMATRIX dbg_mat;
+#ifndef VERSION_JP
     /* 0x280 */ ccPreDrawCB m_preDrawCB;
+#endif
 
     ccBossAfterImageEx();
     ~ccBossAfterImageEx();
@@ -175,20 +198,26 @@ public:
     void Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_T* eai, unsigned int sw);
     void Release();
     int Draw();
-}; /* size 0x290 */
+}; /* size 0x290, JP 0x280 */
+#ifdef VERSION_JP
+typedef char check_size_ccBossAfterImageEx[sizeof(ccBossAfterImageEx) == 0x280 ? 1 : -1];
+#else
 typedef char check_size_ccBossAfterImageEx[sizeof(ccBossAfterImageEx) == 0x290 ? 1 : -1];
+#endif
 
 class ccBossAfterImageManager {
 public:
     /* 0x00 */ ccBossAfterImageEx afterImgs[256];
-    /* 0x29000 */ sceVu0FVECTOR pos;
-    /* 0x29010 */ sceVu0FVECTOR dirc;
-    /* 0x29020 */ int maxAfterImgs;
-    /* 0x29024 */ int bInitialized;
-    /* 0x29028 */ int blendType;
-    /* 0x29030 */ sceVu0FVECTOR m_shadowVector;
-    /* 0x29040 */ float m_shadowLength;
+    /* 0x29000, JP 0x28000 */ sceVu0FVECTOR pos;
+    /* 0x29010, JP 0x28010 */ sceVu0FVECTOR dirc;
+    /* 0x29020, JP 0x28020 */ int maxAfterImgs;
+    /* 0x29024, JP 0x28024 */ int bInitialized;
+    /* 0x29028, JP 0x28028 */ int blendType;
+    /* 0x29030, JP 0x28030 */ sceVu0FVECTOR m_shadowVector;
+    /* 0x29040, JP 0x28040 */ float m_shadowLength;
+#ifndef VERSION_JP
     /* 0x29044 */ ccPreDrawCB m_setPreDrawCB;
+#endif
 
     ccBossAfterImageManager();
     virtual ~ccBossAfterImageManager();
@@ -201,9 +230,14 @@ public:
 
     void Draw()
     {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        int i;
+#endif
         int n;
         ccBossAfterImageEx* ai;
+#if defined(VERSION_US) || defined(VERSION_JP)
         int i;
+#endif
 
         if (bInitialized) {
             n = maxAfterImgs;
@@ -215,9 +249,13 @@ public:
             }
         }
     }
-}; /* size 0x29050 */
+}; /* size 0x29050, JP 0x28050 */
 #ifdef __MWERKS__
+#ifdef VERSION_JP
+typedef char check_size_ccBossAfterImageManager[sizeof(ccBossAfterImageManager) == 0x28050 ? 1 : -1];
+#else
 typedef char check_size_ccBossAfterImageManager[sizeof(ccBossAfterImageManager) == 0x29050 ? 1 : -1];
+#endif
 #endif
 
 class ccBossParamData {
@@ -231,11 +269,15 @@ public:
     /* 0x54 */ signed short pDefPP;
     /* 0x56 */ signed short mDefPP;
     /* 0x58 */ int item[3];
+#ifdef VERSION_JP
+    /* 0x64 */ signed short itemRate;
+#else
     /* 0x64 */ signed short Exdefense;
+#endif
 }; /* size 0x68 */
 typedef char check_size_ccBossParamData[sizeof(ccBossParamData) == 0x68 ? 1 : -1];
 
-ccBossParamData* ccGetBossParam(int id);
+ccBossParamData* ccGetBossParam(int i);
 
 class ccBoss : public ccChar {
 public:
@@ -245,51 +287,53 @@ public:
     /* 0x150 */ int bossCamSW;
     /* 0x154 */ ccStream* ccscEff;
     /* 0x160 */ sceVu0FVECTOR targetPos;
+#ifndef VERSION_JP
     /* 0x170 */ sceVu0FVECTOR targetPosP;
-    /* 0x180 */ float targetDist;
-    /* 0x184 */ float targetDirc;
-    /* 0x188 */ float moveSpd;
-    /* 0x18C */ float moveDirc;
-    /* 0x190 */ sceVu0FVECTOR moveVector;
-    /* 0x1A0 */ signed short stopCount;
-    /* 0x1A2 */ signed short actNum;
-    /* 0x1A4 */ signed short actProccess;
-    /* 0x1A6 */ signed short actCount;
-    /* 0x1A8 */ char** actAnmTbl;
-    /* 0x1B0 */ sceVu0FVECTOR actPos;
-    /* 0x1C0 */ sceVu0FVECTOR actDirc;
-    /* 0x1D0 */ char actForbid;
-    /* 0x1D1 */ char anmStatus;
-    /* 0x1D2 */ char stop;
-    /* 0x1D3 */ char cheatHP;
-    /* 0x1D4 */ char exit;
-    /* 0x1D5 */ char drawSW;
-    /* 0x1D6 */ char bodyHitSW;
-    /* 0x1D7 */ char lockPlayer;
-    /* 0x1D8 */ char epitaph;
-    /* 0x1DC */ int menuForbid;
-    /* 0x1E0 */ sceVu0FVECTOR centerPos;
-    /* 0x1F0 */ sceVu0FVECTOR centerPosP;
-    /* 0x200 */ float centerDist;
-    /* 0x204 */ float centerDirc;
-    /* 0x208 */ int* patTbl;
-    /* 0x20C */ int patIndex;
-    /* 0x210 */ int patNum;
-    /* 0x214 */ int waitPatNum;
-    /* 0x220 */ sceVu0FVECTOR dashPos;
-    /* 0x230 */ sceVu0FVECTOR dashPrevPos;
-    /* 0x240 */ ccCharHit bodyHit;
-    /* 0x290 */ ccBoss* slaveCtrl[4];
-    /* 0x2A0 */ int slaveNum[4];
-    /* 0x2B0 */ ccBoss* master;
-    /* 0x2B4 */ int slaveID;
-    /* 0x2B8 */ int orderNum;
-    /* 0x2BC */ int m_bEraseTarget;
-    /* 0x2C0 */ int m_bBodyHitOnErase;
-    /* 0x2D0 */ ccBossAfterImageManager m_aiMngr;
-    /* 0x29320 */ unsigned char m_bUseAfterImage;
-    /* 0x29321 */ char drawAfterImageSW;
-    /* 0x29324: vtable pointer; declarations below follow vtable order. */
+#endif
+    /* 0x180, JP 0x170 */ float targetDist;
+    /* 0x184, JP 0x174 */ float targetDirc;
+    /* 0x188, JP 0x178 */ float moveSpd;
+    /* 0x18C, JP 0x17C */ float moveDirc;
+    /* 0x190, JP 0x180 */ sceVu0FVECTOR moveVector;
+    /* 0x1A0, JP 0x190 */ signed short stopCount;
+    /* 0x1A2, JP 0x192 */ signed short actNum;
+    /* 0x1A4, JP 0x194 */ signed short actProccess;
+    /* 0x1A6, JP 0x196 */ signed short actCount;
+    /* 0x1A8, JP 0x198 */ char** actAnmTbl;
+    /* 0x1B0, JP 0x1A0 */ sceVu0FVECTOR actPos;
+    /* 0x1C0, JP 0x1B0 */ sceVu0FVECTOR actDirc;
+    /* 0x1D0, JP 0x1C0 */ char actForbid;
+    /* 0x1D1, JP 0x1C1 */ char anmStatus;
+    /* 0x1D2, JP 0x1C2 */ char stop;
+    /* 0x1D3, JP 0x1C3 */ char cheatHP;
+    /* 0x1D4, JP 0x1C4 */ char exit;
+    /* 0x1D5, JP 0x1C5 */ char drawSW;
+    /* 0x1D6, JP 0x1C6 */ char bodyHitSW;
+    /* 0x1D7, JP 0x1C7 */ char lockPlayer;
+    /* 0x1D8, JP 0x1C8 */ char epitaph;
+    /* 0x1DC, JP 0x1CC */ int menuForbid;
+    /* 0x1E0, JP 0x1D0 */ sceVu0FVECTOR centerPos;
+    /* 0x1F0, JP 0x1E0 */ sceVu0FVECTOR centerPosP;
+    /* 0x200, JP 0x1F0 */ float centerDist;
+    /* 0x204, JP 0x1F4 */ float centerDirc;
+    /* 0x208, JP 0x1F8 */ int* patTbl;
+    /* 0x20C, JP 0x1FC */ int patIndex;
+    /* 0x210, JP 0x200 */ int patNum;
+    /* 0x214, JP 0x204 */ int waitPatNum;
+    /* 0x220, JP 0x210 */ sceVu0FVECTOR dashPos;
+    /* 0x230, JP 0x220 */ sceVu0FVECTOR dashPrevPos;
+    /* 0x240, JP 0x230 */ ccCharHit bodyHit;
+    /* 0x290, JP 0x280 */ ccBoss* slaveCtrl[4];
+    /* 0x2A0, JP 0x290 */ int slaveNum[4];
+    /* 0x2B0, JP 0x2A0 */ ccBoss* master;
+    /* 0x2B4, JP 0x2A4 */ int slaveID;
+    /* 0x2B8, JP 0x2A8 */ int orderNum;
+    /* 0x2BC, JP 0x2AC */ int m_bEraseTarget;
+    /* 0x2C0, JP 0x2B0 */ int m_bBodyHitOnErase;
+    /* 0x2D0, JP 0x2C0 */ ccBossAfterImageManager m_aiMngr;
+    /* 0x29320, JP 0x28310 */ unsigned char m_bUseAfterImage;
+    /* 0x29321, JP 0x28311 */ char drawAfterImageSW;
+    /* 0x29324, JP 0x28314: vtable pointer; declarations below follow vtable order. */
     virtual void PreDrawAnm();
     virtual ccChar* SelectTarget(int targetType, float radius);
     virtual int IsValidArea(float* _posP);
@@ -404,17 +448,21 @@ public:
     {
     }
 
-    /* 0x29328 */ int m_stopTime;
-    /* 0x2932C */ int m_stopCounter;
-    /* 0x29330 */ char useBossEffect;
-    /* 0x29331 */ char effSW;
+    /* 0x29328, JP 0x28318 */ int m_stopTime;
+    /* 0x2932C, JP 0x2831C */ int m_stopCounter;
+    /* 0x29330, JP 0x28320 */ char useBossEffect;
+    /* 0x29331, JP 0x28321 */ char effSW;
+#ifndef VERSION_JP
     /* 0x29334 */ int bReserveForbidMenu;
     /* 0x29338 */ int bReserveForbidChatExcept;
-    /* 0x2933C */ char stageSW;
-    /* 0x29340 */ ccLayer* stageLayer;
-    /* 0x29344 */ ccScFade* scStageFade;
-    /* 0x29348 */ char useStageEff;
+#endif
+    /* 0x2933C, JP 0x28322 */ char stageSW;
+    /* 0x29340, JP 0x28324 */ ccLayer* stageLayer;
+    /* 0x29344, JP 0x28328 */ ccScFade* scStageFade;
+    /* 0x29348, JP 0x2832C */ char useStageEff;
+#ifndef VERSION_JP
     /* 0x2934C */ int bStageEffFlag;
+#endif
 
     ccBoss();
     void InitAfterImage(ccAnm* anm, int n);
@@ -422,6 +470,9 @@ public:
     void ReleaseAfterImage();
     ccBossAfterImageEx* EntryAfterImage(ENTRYAFTERIMAGE_T* eai);
     void DrawAfterImages();
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    void SetPreDrawAfterImageCB(ccPreDrawCB func);
+#endif
     void SetBlendTypeAfterImage(unsigned char t);
     ccBossAfterImageEx* EntryAfterImageAnm(ccAnm* a, float* p, float* d, ENTRYAFTERIMAGE_T* eai);
     void EraseCmndTarget();
@@ -444,9 +495,13 @@ public:
     {
         return m_bEraseTarget;
     }
-}; /* size 0x29350 */
+}; /* size 0x29350, JP 0x28330 */
 #ifdef __MWERKS__
+#ifdef VERSION_JP
+typedef char check_size_ccBoss[sizeof(ccBoss) == 0x28330 ? 1 : -1];
+#else
 typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];
+#endif
 #endif
 
 int ccBossSkillDamage(ccBoss* attacker, ccChar* target, int skillID);
@@ -454,7 +509,7 @@ int ccBossSkillDamage(ccBoss* attacker, float* tPos, int skillID);
 
 ccSkillParam* ccGetBossSkillParam(int skillID);
 
-void ccSetFileListBoss(int id);
+void ccSetFileListBoss(int bn);
 
 ccTscb* ccBossEntryStart(int bn);
 int ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skillParam);

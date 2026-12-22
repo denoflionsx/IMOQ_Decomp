@@ -2,6 +2,7 @@
 #ifndef SOURCE_ACCES_H
 #define SOURCE_ACCES_H
 
+#include "source/timing.h"
 #include "msl_vector.h"
 #include "source/rect.h"
 #include "system/system.h"
@@ -33,19 +34,21 @@ public:
     /* 0x5C */ signed short RepeatCount;
     /* 0x60 */ int shiftRemit;
     /* 0x64 */ int UpRemit;
+#ifndef VERSION_JP
     /* 0x68 */ unsigned char PhantomFlg;
     /* 0x69 */ char PhantomCharFlg[9];
     /* 0x74 */ ccAnm* PhantomAnm;
     /* 0x78 */ char* HideCharStr[9];
     /* 0x9C */ char* ViewCharStr[9];
-    /* 0xC0 */ ccKanji* kanji;
-    /* 0xC4 */ ccLayer* layer;
-    /* 0xC8 */ ccLayer* ScrLayer;
-    /* 0xCC */ ccMask* mask;
-    /* 0xD0 */ ccMask* scrmask;
-    /* 0xD4 */ WallData* TempWall;
-    /* 0xD8 */ WallData* OldWall;
-    /* 0xDC */ ccTscb* tscb;
+#endif
+    /* 0xC0, JP 0x68 */ ccKanji* kanji;
+    /* 0xC4, JP 0x6C */ ccLayer* layer;
+    /* 0xC8, JP 0x70 */ ccLayer* ScrLayer;
+    /* 0xCC, JP 0x74 */ ccMask* mask;
+    /* 0xD0, JP 0x78 */ ccMask* scrmask;
+    /* 0xD4, JP 0x7C */ WallData* TempWall;
+    /* 0xD8, JP 0x80 */ WallData* OldWall;
+    /* 0xDC, JP 0x84 */ ccTscb* tscb;
 
     int MainAcces_control();
     Acces_control();
@@ -57,11 +60,15 @@ public:
     void AddWallList();
     void WallList();
     void TimeAlphaCurDraw(int x, int y, int Modeflg);
+#ifndef VERSION_JP
     void CheckPhantomWall(WallData* Data);
+#endif
     int ChangeWall();
     static void ccThWallLoad(void* tscbtemp);
     void DrawBack();
+#ifndef VERSION_JP
     void PhantomDrawBack();
+#endif
     void SetLength();
     void WriteList();
     void ListMove();
@@ -73,14 +80,18 @@ public:
             return 1;
         }
         else if (ccSys->pad[0].unpush & key) {
-            RepeatCount = 30;
+            RepeatCount = GAME_FRAMES(30);
             pushflg = 0;
             return 0;
         }
         else if (ccSys->pad[0].repeat & key) {
             pushcnt++;
             if (pushcnt == RepeatCount) {
+#ifdef VERSION_PAL
+                RepeatCount = 10 * 5 / 6;
+#else
                 RepeatCount = 9;
+#endif
                 pushcnt = 2;
                 return 1;
             }
@@ -88,6 +99,6 @@ public:
 
         return 0;
     }
-}; /* size 0xe0 */
+}; /* size 0xe0, JP 0x88 */
 
 #endif

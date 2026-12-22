@@ -7,6 +7,17 @@
 #include "system/libhit.h"
 #include "system/system.h"
 
+class ccSysMenuItemSelect : public ccSysMenuItem {
+public:
+    /* 0x18 */ unsigned char sel;
+    /* 0x19 */ unsigned char selMax;
+    /* 0x1C */ char** selName;
+    /* 0x20 */ int* value;
+
+    ccSysMenuItemSelect();
+    int MenuFunc();
+}; /* size 0x24 */
+
 class HIT_LINE {
 public:
     /* 0x00 */ unsigned int mask;
@@ -1145,6 +1156,7 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
     return d;
 }
 
+#ifndef VERSION_JP
 float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int mask, int maskType)
 {
     struct SP {
@@ -1183,3 +1195,4 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
     ccSys->spadAdrs = (upointer)sp;
     return d;
 }
+#endif

@@ -56,6 +56,14 @@ ccSpcChar* ccFellow07Start(int listNum, int cmd)
 
 void ccThFellow07Delete(void*)
 {
+#ifdef VERSION_JP
+    ccFellow07* const fellow = fw;
+    int num = fellow->SpcListNum;
+    int del;
+    int pf = fellow->partyFlag;
+
+    delete fellow;
+#elif defined(VERSION_US)
     int num;
     int del;
     int pf;
@@ -64,11 +72,28 @@ void ccThFellow07Delete(void*)
     pf = fw->partyFlag;
 
     delete fw;
+#else
+    int num;
+    int pf;
+    int rf;
+
+    num = fw->SpcListNum;
+    pf = fw->partyFlag;
+    rf = fw->recallFlag;
+
+    delete fw;
+#endif
     fw = 0;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    if (pf != 1 && !rf) {
+        ccSpcManager.DelSpc(num);
+    }
+#else
     if ((del = pf) != 1) {
         ccSpcManager.DelSpc(num);
     }
+#endif
 }
 
 ccFellow07::ccFellow07(int listNum)

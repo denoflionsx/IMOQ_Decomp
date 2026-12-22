@@ -7,17 +7,19 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
+#include "source/timing.h"
 
 // Unused
 static unsigned long latticeGIFtag1[2];
 static ulong latticeGIFtag2[2] = { 0x44, 0x42 };
 static ulong latticeGIFtag3[2] = { 0x4026400000008000, 0x5151 };
+#ifdef VERSION_JP
+static ulong latticeGIFtag11[2] = { 0x3000000000000001, 0xE };
+#else
 static ulong latticeGIFtag11[2] = { 0x3000000000000001, 0xEEE };
+#endif
 // Red and green share the first word, blue and alpha the second
-#define LATTICE_RGBA(r, g, b, a)                                                                                                                                         \
-    {                                                                                                                                                                    \
-        (ulong)(g) << 32 | (r), (ulong)(a) << 32 | (b)                                                                                                                   \
-    }
+#define LATTICE_RGBA(r, g, b, a) { (ulong)(g) << 32 | (r), (ulong)(a) << 32 | (b) }
 static ulong latticeAttributeColorTable[8][2] = {
     LATTICE_RGBA(0xF0, 0xF0, 0xF0, 0x80), LATTICE_RGBA(0x00, 0xF0, 0xF0, 0x80), LATTICE_RGBA(0xF0, 0x80, 0x00, 0x80), LATTICE_RGBA(0x00, 0x00, 0xF0, 0x80),
     LATTICE_RGBA(0xF0, 0x00, 0x00, 0x80), LATTICE_RGBA(0x00, 0xF0, 0x00, 0x80), LATTICE_RGBA(0xF0, 0xF0, 0x00, 0x80), LATTICE_RGBA(0xF0, 0x00, 0xF0, 0x80),
@@ -56,7 +58,9 @@ void ccLattice::Init(int n, int c)
     iNum = 0;
     iFlag = 0;
 
+#ifndef VERSION_JP
     cFlag = 0;
+#endif
 
     colorTbl = (u_long128*)latticeAttributeColorTable[color];
     packetTop = 0;
@@ -70,6 +74,7 @@ void ccLattice::Init(int n, int c)
     }
 }
 
+#ifndef VERSION_JP
 void ccLattice::ClearCnt()
 {
     int i;
@@ -84,6 +89,7 @@ void ccLattice::ClearCnt()
         tail = head;
     }
 }
+#endif
 
 // FAKEMATCH: bound assignment
 void ccLattice::MakePacket(int x, int a, int b, int k)
@@ -137,9 +143,16 @@ void ccLattice::MakePacket(int x, int a, int b, int k)
     if (abs(s->v1.i32[0]) > 0x2800 || abs(s->v1.i32[1]) > 0x2400 || abs(s->v2.i32[0]) > 0x2800 || abs(s->v2.i32[1]) > 0x2400) {
         kick = 0x8000;
     }
+
+#ifdef VERSION_PAL
+    if (vertex[x].cnt < 5 * 5 / 6) {
+        n = alpha * vertex[x].cnt / (5 * 5 / 6);
+    }
+#else
     if (vertex[x].cnt < 5) {
         n = alpha * vertex[x].cnt / 5;
     }
+#endif
     else {
         n = alpha;
     }
@@ -264,7 +277,8 @@ void ccLattice::NextVertex()
             tail = maxX - 1;
         }
     }
-    vertex[head].cnt = 6;
+
+    vertex[head].cnt = GAME_FRAMES(6);
 
     if (!iFlag) {
         if ((n = ++iNum) >= 16) {
@@ -285,7 +299,9 @@ static inline void AllocPacket(ccLattice* l)
 void ccLattice::Disp()
 {
     int i;
+#ifndef VERSION_JP
     int j;
+#endif
     int x1;
     int y1;
     int y2;
@@ -328,6 +344,18 @@ void ccLattice::Disp()
 
     ccLayer::active = alp;
 
+#ifdef VERSION_JP
+    for (i = 0; i < 16; i++) {
+        if (vertex[i].cnt > 0) {
+            if (--vertex[i].cnt <= 0) {
+                vertex[i].cnt = 0;
+                if (--tail < 0) {
+                    tail = 15;
+                }
+            }
+        }
+    }
+#else
     for (i = 0, j = 0; i < 16; i++) {
         if (vertex[i].cnt > 0) {
             if (--vertex[i].cnt <= 0) {
@@ -346,4 +374,5 @@ void ccLattice::Disp()
     if (j == 16 && head != tail) {
         tail = head;
     }
+#endif
 }

@@ -9,17 +9,23 @@
 
 class ccEnemyE : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+#ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
+#endif
 
     ccEnemyE(ccEntry* ent);
     void think();
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x350, JP 0x370 */
 #ifdef __MWERKS__
+#ifdef VERSION_JP
+typedef char check_size_ccEnemyE[sizeof(ccEnemyE) == 0x370 ? 1 : -1];
+#else
 typedef char check_size_ccEnemyE[sizeof(ccEnemyE) == 0x350 ? 1 : -1];
+#endif
 #endif
 
 ccChunkName eex1AnmTbl[11] = {
@@ -31,13 +37,24 @@ ccChunkName eer1AnmTbl[11] = {
 };
 
 ccChunkName eee1AnmTbl[11] = {
+#ifdef VERSION_JP
+    "ANM_eee1atc0", "ANM_eee1atc1", "ANM_eee1mag0", "", "", "", "ANM_eee1nut0", "ANM_eee1mov0", "ANM_eee1dmg0", "ANM_eee1dmg1", "ANM_eee1dwn0",
+#else
     "ANM_eee1atc0", "ANM_eee1atc1", "ANM_eee1mag0", "ANM_eee1mag0", "", "", "ANM_eee1nut0", "ANM_eee1mov0", "ANM_eee1dmg0", "ANM_eee1dmg1", "ANM_eee1dwn0",
+#endif
 };
 
 ccChunkName eet1AnmTbl[11] = {
     "ANM_eet1atc0", "ANM_eet1atc1", "ANM_eet1mag0", "ANM_eet1mag0", "", "", "ANM_eet1nut0", "ANM_eet1mov0", "ANM_eet1dmg0", "ANM_eet1dmg1", "ANM_eet1dwn0",
 };
 
+#ifdef VERSION_JP
+static ccEnemyWpInfo eer1WpInfo[3] = {
+    { "", "OBJ_eer1roc1", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 100.0f, 1.0f } } },
+    { "", "OBJ_eer1roc2", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 100.0f, 1.0f } } },
+    { "", "OBJ_eer1body", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -150.0f, 50.0f, 1.0f } } },
+};
+#else
 static ccEnemyWpInfo eex1WpInfo[1] = {
     { "", "OBJ_eex1body", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { -50.0f, -75.0f, 125.0f, 1.0f } } },
 };
@@ -49,10 +66,15 @@ static ccEnemyWpInfo eer1WpInfo[5] = {
     { "", "OBJ_eer1body", 0x612, 0.8f, 0.0f, 0, 1, 1, { { 45.0f, -80.0f, 255.0f, 1.0f } } },
     { "", "OBJ_eer1body", 0x612, 0.8f, 0.0f, 0, 1, 1, { { -45.0f, -80.0f, 255.0f, 1.0f } } },
 };
+#endif
 
 static ccEnemyWpInfo eee1WpInfo[3] = {
     { "", "OBJ_t0 l finger0", 0x1992, 1.5f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 50.0f, 1.0f } } },
+#ifdef VERSION_JP
+    { "", "OBJ_t0 r finger0", 0x1992, 1.5f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, -50.0f, 1.0f } } },
+#else
     { "", "OBJ_t0 r finger0", 0x1992, 1.5f, 0.0f, 0, 1, 1, { { -100.0f, 0.0f, 50.0f, 1.0f } } },
+#endif
     { "", "OBJ_t0 head", 0x612, 2.0f, 0.0f, 0, 1, 1, { { 15.0f, 100.0f, 0.0f, 1.0f } } },
 };
 
@@ -104,8 +126,10 @@ static void ccDestEnemyE(ccEntryObj* obj)
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
+#ifndef VERSION_JP
     ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
+#endif
 }
 
 ccEnemyE::ccEnemyE(ccEntry* ent)
@@ -146,11 +170,17 @@ ccEnemyE::ccEnemyE(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
+#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, eex1WpInfo, this);
+#endif
         break;
 
     case 1:
+#ifdef VERSION_JP
+        wc = new ccEnemyWeaponCtrl(3, eer1WpInfo, this);
+#else
         wc = new ccEnemyWeaponCtrl(5, eer1WpInfo, this);
+#endif
         break;
 
     case 2:
@@ -162,6 +192,7 @@ ccEnemyE::ccEnemyE(ccEntry* ent)
         break;
     }
 
+#ifndef VERSION_JP
     dc = 0;
     switch (eneType) {
     case 1:
@@ -172,6 +203,7 @@ ccEnemyE::ccEnemyE(ccEntry* ent)
         dc = new ccEnemyDustCtrl(8, eet1DustInfo, this);
         break;
     }
+#endif
 
     destFunc = ccDestEnemyE;
 }
@@ -201,11 +233,17 @@ void ccEnemyE::action()
             anmNum = 7;
         }
 
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 0, 0, 1)
+#endif
 
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
+
+#ifdef VERSION_JP
+        actFollow(targetDirc, 0.01f, 0.6f * maxSpd, 0.06f, 1.0f);
+#else
         switch (eneType) {
         case 0:
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.03f, 1.0f);
@@ -219,6 +257,7 @@ void ccEnemyE::action()
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.5f);
             break;
         }
+#endif
 
         break;
     case 3:
@@ -233,6 +272,16 @@ void ccEnemyE::action()
         break;
     case 1:
 
+#ifdef VERSION_JP
+        if (actCnt == 0) {
+            anmNum = 7;
+
+            optFlag0 = ccRand() & 1;
+            optFlag1 = ccRand() & 1;
+        }
+
+        actEscape();
+#else
         switch (eneType) {
         case 0:
         case 1:
@@ -256,6 +305,7 @@ void ccEnemyE::action()
             }
             break;
         }
+#endif
         break;
     case 4:
 
@@ -294,7 +344,9 @@ void ccEnemyE::action()
                     actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
                 }
                 else {
+#ifdef VERSION_US
 #pragma stale_hascall(1, 0, 0, 1)
+#endif
                     actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
                 }
                 break;
@@ -303,7 +355,9 @@ void ccEnemyE::action()
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             default:
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 1, 1)
+#endif
 
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
@@ -349,9 +403,20 @@ void ccEnemyE::exclusive()
         wc->ctrl(this);
     }
 
+#ifdef VERSION_JP
+    switch (eneType) {
+    case 1:
+        ccEnemyGenerateDust(2, eer1DustInfo, this);
+        break;
+    case 3:
+        ccEnemyGenerateDust(8, eet1DustInfo, this);
+        break;
+    }
+#else
     if (dc) {
         dc->ctrl(this, 0);
     }
+#endif
 }
 
 inline ccObj* FindObj(const char* name, ccClump* c)

@@ -35,7 +35,7 @@ public:
 
     ccUngzip();
     ~ccUngzip();
-    void SetBuffer(ccRingBufferTh* r, ccRingBufferTh* w);
+    void SetBuffer(ccRingBufferTh* _rb, ccRingBufferTh* _wb);
     unsigned int Decode(unsigned int n);
     unsigned char get_byte();
     unsigned int updcrc(unsigned char* s, unsigned int n);

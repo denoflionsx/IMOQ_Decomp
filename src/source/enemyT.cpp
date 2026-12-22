@@ -7,17 +7,23 @@
 
 class ccEnemyT : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+#ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
+#endif
 
     ccEnemyT(ccEntry* ent);
     void think();
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x350, JP 0x370 */
 #ifdef __MWERKS__
+#ifdef VERSION_JP
+typedef char check_size_ccEnemyT[sizeof(ccEnemyT) == 0x370 ? 1 : -1];
+#else
 typedef char check_size_ccEnemyT[sizeof(ccEnemyT) == 0x350 ? 1 : -1];
+#endif
 #endif
 
 #pragma align(8)
@@ -31,6 +37,7 @@ ccChunkName etn1AnmTbl[13] = {
 };
 #pragma align
 
+#ifndef VERSION_JP
 static ccEnemyWpInfo etx1WpInfo[1] = {
     { "",
       "EXT_etx1bod1",
@@ -42,6 +49,7 @@ static ccEnemyWpInfo etx1WpInfo[1] = {
       1,
       { { 0.0f, -50.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } },
 };
+#endif
 
 static ccEnemyWpInfo etn1WpInfo[2] = {
     { "",
@@ -87,8 +95,10 @@ static void ccDestEnemyT(ccEntryObj* obj)
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
+#ifndef VERSION_JP
     ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
+#endif
 }
 
 ccEnemyT::ccEnemyT(ccEntry* ent)
@@ -116,7 +126,9 @@ ccEnemyT::ccEnemyT(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
+#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, etx1WpInfo, this);
+#endif
         break;
 
     case 1:
@@ -124,12 +136,14 @@ ccEnemyT::ccEnemyT(ccEntry* ent)
         break;
     }
 
+#ifndef VERSION_JP
     dc = 0;
     switch (eneType) {
     case 1:
         dc = new ccEnemyDustCtrl(1, etn1DustInfo, this);
         break;
     }
+#endif
 
     destFunc = ccDestEnemyT;
 }
@@ -167,7 +181,9 @@ void ccEnemyT::action()
             break;
         }
 
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 0, 0, 1)
+#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -185,7 +201,9 @@ void ccEnemyT::action()
             }
             break;
         case 1:
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1)
+#endif
 
             if (actCnt == 0) {
                 if (anmNumOld != 7) {
@@ -214,7 +232,9 @@ void ccEnemyT::action()
             }
             break;
         case 1:
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 1, 1)
+#endif
 
             if (actCnt == 0) {
                 if (anmNumOld != 7) {
@@ -323,7 +343,18 @@ void ccEnemyT::action()
         }
 
         if (targetFlag) {
+#ifdef VERSION_JP
+            switch (eneId) {
+            case 239:
+                actFollow(targetDirc, 0.2f, 30.0f, 0.3f, 0.0f);
+                // Fall through.
+            default:
+                actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
+                break;
+            }
+#else
             actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
+#endif
         }
 
         break;
@@ -364,9 +395,19 @@ void ccEnemyT::exclusive()
         wc->ctrl(this);
     }
 
+#ifdef VERSION_JP
+    switch (eneType) {
+    case 0:
+        break;
+    case 1:
+        ccEnemyGenerateDust(1, etn1DustInfo, this);
+        break;
+    }
+#else
     if (dc) {
         dc->ctrl(this, 0);
     }
+#endif
 }
 
 void ccEnemyT::note(ccAnmNote* note)

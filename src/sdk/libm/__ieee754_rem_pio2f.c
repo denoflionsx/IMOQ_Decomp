@@ -49,6 +49,17 @@ static const int npio2_hw[] = {
 };
 
 static const float zero = 0x0.0p+0f;
+#ifdef VERSION_PAL
+static const float half = 0.5f;
+static const float two8 = 256.0f;
+static const float invpio2 = 6.3661980629e-01f;
+static const float pio2_1 = 1.5707855225e+00f;
+static const float pio2_1t = 1.0804334124e-05f;
+static const float pio2_2 = 1.0804273188e-05f;
+static const float pio2_2t = 6.0770999344e-11f;
+static const float pio2_3 = 6.0770943833e-11f;
+static const float pio2_3t = 6.1232342629e-17f;
+#else
 static const float half = 0x1.0p-1f;
 static const float two8 = 0x1.0p+8f;
 static const float invpio2 = 0x1.45f308p-1f;
@@ -58,6 +69,7 @@ static const float pio2_2 = 0x1.6a88p-17f;
 static const float pio2_2t = 0x1.0b461p-34f;
 static const float pio2_3 = 0x1.0b46p-34f;
 static const float pio2_3t = 0x1.1a6264p-54f;
+#endif
 
 extern float fabsf(float x);
 extern int __kernel_rem_pio2f(float* x, float* y, int e0, int nx, int prec, const int* ipio2);

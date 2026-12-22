@@ -47,6 +47,7 @@ Desktop_control::Desktop_control()
     Lock = 1;
     OpenFlg = 1;
     NewMail = 0;
+#ifndef VERSION_JP
     tmpIrot = 0;
     IconY = 0;
     fl = 0;
@@ -54,6 +55,7 @@ Desktop_control::Desktop_control()
 
     ZERO_VECTOR(IconPos[0]);
     ZERO_VECTOR(IconPos[1]);
+#endif
 }
 
 Desktop_control::~Desktop_control()
@@ -66,7 +68,9 @@ Desktop_control::~Desktop_control()
 
     delete[] Back;
     delete[] Icon;
+#ifndef VERSION_JP
     delete NewIcon;
+#endif
     delete PageTitle_IN;
     delete PageTitle_OUT;
     delete Logo;
@@ -99,19 +103,33 @@ void Desktop_control::PlayOpening()
     ccSeOn(0);
     do {
         ccBreathThread(1);
+#ifdef VERSION_PAL
+        if (Opening->frameNow >= 60 && OpenFlg) {
+            ccSeOn(1);
+            OpenFlg = 0;
+        }
+#else
         if (Opening->frameNow == 60 && OpenFlg) {
             ccSeOn(1);
             OpenFlg = 0;
         }
+#endif
 
         SetView(Back->cam);
         view = Opening->AnimateForward();
         Opening->Draw();
         ScrBack->Draw();
+#ifndef VERSION_JP
         if (acces->PhantomFlg) {
             acces->PhantomDrawBack();
         }
-    } while (!view && !(ccSys->pad[0].push & (saveData->assignPADcancel | saveData->assignPADok)));
+#endif
+    }
+#ifdef VERSION_JP
+    while (!view && !(ccSys->pad[0].push & (SCE_PADRright | SCE_PADRdown)));
+#else
+    while (!view && !(ccSys->pad[0].push & (saveData->assignPADcancel | saveData->assignPADok)));
+#endif
 }
 
 void Desktop_control::SelectMode()
@@ -144,8 +162,13 @@ void Desktop_control::SelectMode()
                     flg = 0;
                 }
             }
+
+#ifdef VERSION_JP
+            else if (check && StartFlg && (ccSys->pad[0].push & saveData->assignPADok) && !(ccSys->pad[0].push & SCE_PADstart) && eventMng->CheckOperate(dsel, 0)) {
+#else
             else if (check && StartFlg && (ccSys->pad[0].push & saveData->assignPADok) && !(ccSys->pad[0].push & SCE_PADstart) && eventMng->CheckOperate(dsel, 0)
                      && eventMng->CheckOperate(dsel + 19, 0)) {
+#endif
                 DrawFlg = 0;
                 NewMail = 0;
                 App = dsel;
@@ -168,7 +191,7 @@ void Desktop_control::SelectMode()
 
 inline int FadeScreen(int t, int c0, int c1)
 {
-    return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
+    return scFadeDef->EntryFade(t, c0, c1, 0.0f, 0.0f, LAYER_W, LAYER_H);
 }
 
 void Desktop_control::ChooseMode()
@@ -356,7 +379,9 @@ void Desktop_control::SetWall()
     ScrBack->SetAnm(Backccsc, WallTbl[No].AnmName, 0);
     ScrBack->AnimateForward();
 
+#ifndef VERSION_JP
     acces->CheckPhantomWall(&WallTbl[No]);
+#endif
 }
 
 inline void SetLayer(ccSprite* sprite, ccLayer* layer)
@@ -380,7 +405,9 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     Mailview = new ccAnm[2];
     BackBar = new ccAnm;
     Title = new ccAnm;
+#ifndef VERSION_JP
     NewIcon = new ccAnm;
+#endif
 
     PageTitle_IN = new ccAnm;
     PageTitle_OUT = new ccAnm;
@@ -392,6 +419,7 @@ void Desktop_control::SetStream(ccStream* ccsc1)
 
     ccLayer::active = backlayer;
 
+#ifndef VERSION_JP
     IconPos[0][0] = -13500.0f;
     IconPos[0][1] = 8300.0f;
     IconPos[0][2] = 90000.0f;
@@ -404,6 +432,7 @@ void Desktop_control::SetStream(ccStream* ccsc1)
 
     NewIcon->SetAnm(ccsc, "ANM_xddnew0", 0);
     NewIcon->AnimateForward();
+#endif
 
     BackBar->SetAnm(ccsc, "ANM_xddback1", 0);
     BackBar->AnimateForward();
@@ -542,7 +571,11 @@ void Desktop_control::SetStream(ccStream* ccsc1)
     }
 
     SetLayer(mask, kanjilayer);
+#ifdef VERSION_PAL
+    mask->SetTex("xddesk01" LANGUAGE_SUFFIX, "TEX_xddcurs1", 1);
+#else
     mask->SetTex("xddesk01", "TEX_xddcurs1", 1);
+#endif
     mask->SetTexPos(0, 0, 1);
     mask->SetSize(12, 9);
 }
@@ -563,6 +596,7 @@ void Desktop_control::AddAllList()
     audio->AddStrList();
 }
 
+#ifndef VERSION_JP
 inline int HasNewMail(MailList_control* mailer)
 {
     if (mailer->NewMailNum <= 0) {
@@ -650,6 +684,7 @@ void Desktop_control::NewIconDraw()
 
     ccDrawEnv::active->ResetFogBlend();
 }
+#endif
 
 void Desktop_control::DrawBack()
 {
@@ -661,11 +696,13 @@ void Desktop_control::DrawBack()
 
     SetView(Back->cam);
     ScrBack->Draw();
+#ifndef VERSION_JP
     if (acces->PhantomFlg) {
         acces->PhantomDrawBack();
     }
 
     NewIconDraw();
+#endif
     if (DrawFlg != 1) {
         Back[1].Draw();
         for (n = 2; n < 5; n++) {

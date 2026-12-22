@@ -42,21 +42,18 @@ def fix(data):
             data[offset + 12] = (STB_GLOBAL << 4) | (data[offset + 12] & 0xF)
 
 
-def align_literals(data, minimum, all_objects=False):
+def align_data(data, all_objects):
     elf = read_elf(data)
     literals = {symbol['st_shndx'] for _, symbol in symbols(elf)
                 if symbol.name.startswith('@') or (all_objects and symbol['st_info']['type'] == 'STT_OBJECT')}
     for index, section in enumerate(elf.iter_sections()):
-        if index in literals and section.name == '.rodata':
-            if section['sh_size'] < minimum and section['sh_addralign'] < minimum:
-                offset = elf['e_shoff'] + index * elf['e_shentsize']
-                struct.pack_into('<I', data, offset + 32, minimum)
-
-
-def align_small_data(data, minimum):
-    elf = read_elf(data)
-    for index, section in enumerate(elf.iter_sections()):
-        if section.name in ('.sdata', '.sbss') and section['sh_addralign'] < minimum:
+        if section.name in ('.sdata', '.sbss'):
+            minimum = 4
+        elif section.name == '.rodata' and index in literals and section['sh_size'] < 8:
+            minimum = 8
+        else:
+            continue
+        if section['sh_addralign'] < minimum:
             offset = elf['e_shoff'] + index * elf['e_shentsize']
             struct.pack_into('<I', data, offset + 32, minimum)
 
@@ -79,10 +76,10 @@ def rename_sections(data, renamed):
     data += table
 
 
-def function_sections(elf):
-    return {symbol['st_shndx']: symbol.name for _, symbol in symbols(elf)
+def function_sections(sections, entries):
+    return {symbol['st_shndx']: symbol.name for _, symbol in entries
             if symbol['st_info']['type'] == 'STT_FUNC' and symbol['st_value'] == 0
-            and isinstance(symbol['st_shndx'], int) and elf.get_section(symbol['st_shndx']).name == '.text'}
+            and isinstance(symbol['st_shndx'], int) and sections[symbol['st_shndx']].name == '.text'}
 
 
 def discard_debug_references(data, removed):
@@ -115,15 +112,15 @@ def discard_debug_references(data, removed):
 
 
 def mark_dead_sections(data, dead):
-    """Rename dead sections, their debug/line/catalog metadata and relocations to .discard/.rel.discard."""
+    """Mark dead sections, their metadata and relocations for removal by objcopy."""
     if not dead:
         return False
     elf = read_elf(data)
     sections = list(elf.iter_sections())
-    functions = function_sections(elf)
+    entries = list(symbols(elf))
     drop = set(dead)
-    stripped_functions = {name for index, name in functions.items() if index in drop}
-    for _, symbol in symbols(elf):
+    stripped_functions = {name for index, name in function_sections(sections, entries).items() if index in drop}
+    for _, symbol in entries:
         index = symbol['st_shndx']
         if symbol['st_info']['type'] == 'STT_SECTION' and isinstance(index, int):
             if sections[index].name in ('.debug', '.line') and symbol.name.partition('_')[2] in stripped_functions:
@@ -131,8 +128,8 @@ def mark_dead_sections(data, dead):
                 struct.pack_into('<I', data, elf['e_shoff'] + index * elf['e_shentsize'] + 4, 1)
     for section in sections:
         if section['sh_type'] == 'SHT_REL' and sections[section['sh_info']].name == '.mwcats':
-            symtab = elf.get_section(section['sh_link'])
-            if {symtab.get_symbol(r['r_info_sym'])['st_shndx'] for r in section.iter_relocations()} & drop:
+            symtab = sections[section['sh_link']]
+            if any(symtab.get_symbol(r['r_info_sym'])['st_shndx'] in drop for r in section.iter_relocations()):
                 drop.add(section['sh_info'])
     drop |= {index for index, section in enumerate(sections) if section['sh_type'] == 'SHT_REL' and section['sh_info'] in drop}
     required = set()
@@ -143,7 +140,7 @@ def mark_dead_sections(data, dead):
         if not source['sh_flags'] & 2:
             continue
         required.update(r['r_info_sym'] for r in section.iter_relocations())
-    for index, (offset, symbol) in enumerate(symbols(elf)):
+    for index, (offset, symbol) in enumerate(entries):
         if symbol['st_shndx'] in drop and index in required and symbol['st_info']['type'] != 'STT_SECTION':
             if symbol['st_info']['bind'] == 'STB_LOCAL':
                 raise ValueError(f'cannot discard referenced file-local symbol: {symbol.name}')
@@ -156,28 +153,25 @@ def mark_dead_sections(data, dead):
 def reorder_functions(data, order):
     """Reorder function sections, each with the sections emitted after it."""
     elf = read_elf(data)
-    count = elf.num_sections()
-    functions = {name: index for index, name in function_sections(elf).items()}
+    sections = list(elf.iter_sections())
+    entries = list(symbols(elf))
+    count = len(sections)
+    functions = {name: index for index, name in function_sections(sections, entries).items()}
     missing = set(order) - functions.keys()
     if missing:
         raise ValueError(f'function order names missing definitions: {sorted(missing)}')
     wanted = [functions[name] for name in order]
     if wanted == sorted(wanted):
         return
-    groups, current = {}, None
-    for index in range(1, count):
-        if index in functions.values():
-            current = index
-        if current is not None:
-            groups.setdefault(current, []).append(index)
-    first = min(wanted)
-    last = max(groups[index][-1] for index in wanted)
-    others = [start for start in sorted(groups) if first < start < last and start not in wanted]
-    moved = [index for start in wanted + others for index in groups[start]]
-    if sorted(moved) != list(range(first, last + 1)):
+    starts = sorted(functions.values())
+    ends = dict(zip(starts, starts[1:] + [count]))
+    first, end = min(wanted), ends[max(wanted)]
+    others = [start for start in starts if first < start < end and start not in wanted]
+    moved = [index for start in wanted + others for index in range(start, ends[start])]
+    if sorted(moved) != list(range(first, end)):
         raise ValueError('reordered functions are not contiguous in the object')
     order_map = list(range(count))
-    order_map[first:last + 1] = moved
+    order_map[first:end] = moved
     new_index = {old: new for new, old in enumerate(order_map)}
     shoff, size = elf['e_shoff'], elf['e_shentsize']
     headers = [bytes(data[shoff + i * size:shoff + (i + 1) * size]) for i in range(count)]
@@ -187,7 +181,7 @@ def reorder_functions(data, order):
         link, info = struct.unpack_from('<II', header, 24)
         struct.pack_into('<II', header, 24, new_index[link] if link else 0, new_index[info] if sh_type == 9 else info)
         data[shoff + new * size:shoff + (new + 1) * size] = header
-    for offset, _ in symbols(elf):
+    for offset, _ in entries:
         shndx, = struct.unpack_from('<H', data, offset + 14)
         if 0 < shndx < 0xFF00:
             struct.pack_into('<H', data, offset + 14, new_index[shndx])
@@ -236,16 +230,23 @@ def rename_symbols(path, names):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--order', help='space-separated function symbols')
+    parser.add_argument('--order', nargs=2, action='append', default=[], metavar=('OBJECT', 'SYMBOLS'))
     parser.add_argument('--text-align', type=int)
     parser.add_argument('--align-all-rodata', action='store_true')
-    parser.add_argument('path', type=Path)
+    parser.add_argument('path', type=Path, nargs='+')
     args = parser.parse_args()
-    data = bytearray(args.path.read_bytes())
-    align_literals(data, 8, all_objects=args.align_all_rodata)
-    align_small_data(data, 4)
-    if args.order:
-        reorder_functions(data, args.order.split())
+    orders = {Path(obj): symbols.split() for obj, symbols in args.order}
+    if orders.keys() - set(args.path):
+        parser.error('function order specified for an unknown object')
+    for path in args.path:
+        patch(path, args, orders.get(path))
+
+
+def patch(path, args, order):
+    data = bytearray(path.read_bytes())
+    align_data(data, args.align_all_rodata)
+    if order:
+        reorder_functions(data, order)
     elf = read_elf(data)
     present = {section.name for section in elf.iter_sections()}
     removed = [s for s in ('.exception', '.exceptix', '.mdebug', '.mdebug.eabi64') if s in present]
@@ -253,17 +254,17 @@ def main():
         removed.append('.text')
     if removed:
         discard_debug_references(data, set(removed))
-    args.path.write_bytes(data)
-    padded = sorted({symbol.name for _, symbol in symbols(read_elf(data)) if symbol.name != symbol.name.rstrip(' ')})
+    path.write_bytes(data)
+    padded = sorted({symbol.name for _, symbol in symbols(elf) if symbol.name.endswith(' ')})
     if padded:
-        objcopy(args.path, [arg for name in padded for arg in ('--redefine-sym', f'{name}={name.rstrip(" ")}')])
+        objcopy(path, [arg for name in padded for arg in ('--redefine-sym', f'{name}={name.rstrip(" ")}')])
     arguments = []
     if args.text_align:
         arguments += ['--set-section-alignment', f'.text={args.text_align}']
     for section in removed:
         arguments += ['--remove-section', section, '--remove-section', '.rel' + section]
     if arguments:
-        objcopy(args.path, arguments)
+        objcopy(path, arguments)
 
 
 if __name__ == '__main__':

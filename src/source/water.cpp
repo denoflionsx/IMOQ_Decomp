@@ -1,6 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\water.cpp"
 #include "libvu0.h"
 #include "math.h"
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#include "system/fade.h"
+#endif
 #include "system/libcc3d.h"
 #include "system/syslayer.h"
 #include "system/sysview.h"
@@ -8,11 +11,9 @@
 
 #pragma optimization_level 4
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+#ifdef VERSION_US
+#pragma stale_helper_args(a0, a1)
+#endif
 
 void waterUVModifi(ccObj* obj)
 {
@@ -63,11 +64,49 @@ void waterUVModifi(ccObj* obj)
 
             s->u = s->svec[0] / 16;
             s->v = s->svec[1] / 16;
+#ifdef VERSION_KR
+            s->u -= 2048.0f - LAYER_W / 2.0f;
+            s->v -= 1824.0f;
+            if (s->u < 0.0f) {
+                s->u = 0.0f;
+            }
+            else if (s->u > LAYER_W) {
+                s->u = LAYER_W;
+            }
+            if (s->v < 0.0f) {
+                s->v = 0.0f;
+            }
+            else if (s->v > 448.0f) {
+                s->v = 448.0f;
+            }
+
+            s->u /= LAYER_W;
+            s->v /= 448.0f;
+#elif defined(VERSION_PAL)
+            s->u -= 2048.0f - LAYER_W / 2.0f;
+            s->v -= 1792.0f;
+            if (s->u < 0.0f) {
+                s->u = 0.0f;
+            }
+            else if (s->u > LAYER_W) {
+                s->u = LAYER_W;
+            }
+            if (s->v < 0.0f) {
+                s->v = 0.0f;
+            }
+            else if (s->v > 512.0f) {
+                s->v = 512.0f;
+            }
+
+            s->u /= LAYER_W;
+            s->v /= 512.0f;
+#else
             s->u -= 1792.0f;
             s->v -= 1824.0f;
 
             s->u /= 512.0f;
             s->v /= 448.0f;
+#endif
 
             s->stData[s->i].s = 256.0f * s->u;
             s->stData[s->i].t = 256.0f * s->v;
@@ -142,11 +181,49 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
 
         s->u = s->svec[0] / 16;
         s->v = s->svec[1] / 16;
+#ifdef VERSION_KR
+        s->u -= 2048.0f - LAYER_W / 2.0f;
+        s->v -= 1824.0f;
+        if (s->u < 0.0f) {
+            s->u = 0.0f;
+        }
+        else if (s->u > LAYER_W) {
+            s->u = LAYER_W;
+        }
+        if (s->v < 0.0f) {
+            s->v = 0.0f;
+        }
+        else if (s->v > 448.0f) {
+            s->v = 448.0f;
+        }
+
+        s->u /= LAYER_W;
+        s->v /= 448.0f;
+#elif defined(VERSION_PAL)
+        s->u -= 2048.0f - LAYER_W / 2.0f;
+        s->v -= 1792.0f;
+        if (s->u < 0.0f) {
+            s->u = 0.0f;
+        }
+        else if (s->u > LAYER_W) {
+            s->u = LAYER_W;
+        }
+        if (s->v < 0.0f) {
+            s->v = 0.0f;
+        }
+        else if (s->v > 512.0f) {
+            s->v = 512.0f;
+        }
+
+        s->u /= LAYER_W;
+        s->v /= 512.0f;
+#else
         s->u -= 1792.0f;
         s->v -= 1824.0f;
 
         s->u /= 512.0f;
         s->v /= 448.0f;
+#endif
 
         s->stData[s->i].s = 256.0f * s->u;
         s->stData[s->i].t = 256.0f * s->v;

@@ -39,7 +39,7 @@ public:
     void Init(ccCamChunk* chunk);
     void SetMatrix_PosRotXYZDebug(float* pos, float* rot, float (*debugMat)[4]);
     void SetMatrix_PosRotXYZ(float* pos, float* rot);
-    void SetMatrix_PosTarget(float* pos, float* target);
+    void SetMatrix_PosTarget(float* pos, float* view);
 }; /* size 0x50 */
 typedef char check_size_ccCam[sizeof(ccCam) == 0x50 ? 1 : -1];
 

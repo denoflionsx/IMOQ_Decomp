@@ -124,7 +124,11 @@ void EVENTAREA07::ChangeBlock(int block)
 
     if (lightNum) {
         for (i = lightNum - 1; i > 0; i--) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            cc3d->lightGrp.DelGrp(lightList[i]);
+#else
             RemoveLight(lightList[i]);
+#endif
         }
     }
 
@@ -165,7 +169,11 @@ void EVENTAREA07::ChangeBlock(int block)
         }
 
         for (i = 0; i < sizeof(EA_BGNAME07) / sizeof(char*); i++) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            bg[i] = new ccClump((ccClumpChunk*)GetChunk(ccs, EA_BGNAME07[i]));
+#else
             bg[i] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(EA_BGNAME07[i], 0));
+#endif
             bg[i]->SetFogSw(0);
         }
 

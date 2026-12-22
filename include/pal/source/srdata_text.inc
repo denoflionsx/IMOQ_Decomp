@@ -1,0 +1,310 @@
+#line 2 "include/source/srdata_text.inc"
+// Staff roll lines (x, y, text) and pages
+// The link dropped two pages' lines; their pointers are null
+
+// Unused
+ccSRData g_srDataTop[1];
+
+ccSRData g_srDataCharacterDesign[] = {
+    { 0, 6, "      Character Design" },
+    { -2, 14, "Yoshiyuki Sadamoto " },
+};
+
+ccSRData g_srDataScriptEditor[] = {
+    { 0, 6, "      Story" },
+    { -2, 14, "Kazunori Ito " },
+};
+
+ccSRData g_srDataScenario[] = {
+    { 0, 5, "    Story" },
+    { 0, 7, "    Script             Kirin Mori" },
+    { 0, 9, "    Story Background   Kirin Mori" },
+    { 0, 10, "                       Mitsuhiko Sawamura" },
+    { 0, 12, "    Director           Hiroshi Matsuyama" },
+    { 0, 13, "                       Hiroto Niizato" },
+};
+
+ccSRData g_srDataRadioActor[] = {
+    { 0, 2, "  CAST" },
+    { 0, 5, "  Kite" },
+    { 0, 6, "     Mona Marshall    Sayaka Aida" },
+    { 0, 7, "  BlackRose/Rose noire" },
+    { 0, 8, "     Wendee Lee       Masumi Asano" },
+    { 0, 9, "  Orca" },
+    { 0, 10, "     Kirk Thornton    Yasunori Masutani" },
+    { 0, 11, "  Balmung" },
+    { 0, 12, "     Crispin Freeman  Nobuyuki Hiyama" },
+    { 0, 13, "  Helba" },
+    { 0, 14, "     Mary McGlynn     Yumi Touma" },
+};
+
+ccSRData g_srDataRadioActor2[] = {
+    { 0, 2, "  CAST" },
+    { 0, 5, "  Mia" },
+    { 0, 6, "     Debra Rogers     Minami Takayama" },
+    { 0, 7, "  Elk/Elan" },
+    { 0, 8, "     Brianne Siddall  Mitsuki Saiga" },
+    { 0, 9, "  Lios" },
+    { 0, 10, "     Bob Papenbrook   Tomomichi Nishimura" },
+    { 0, 11, "  Piros" },
+    { 0, 12, "     Daran Norris     Masaya Onozaka" },
+    { 0, 13, "  Mistral" },
+    { 0, 14, "     Sandy Fox        Atsuko Enomoto" },
+    { 0, 15, "  Wiseman/Le Sage/Saggio/Hombre sabio" },
+    { 0, 16, "     Steven Jay Blum  Takumi Yamazaki" },
+};
+
+ccSRData g_srDataRadioActor3[] = {
+    { 0, 2, "  CAST" },
+    { 0, 5, "  Sanjuro" },
+    { 0, 6, "     Steven Jay Blum  Yasunori Masutani" },
+    { 0, 7, "  Moonstone" },
+    { 0, 8, "     Lex Lang         Yasunori Masutani" },
+    { 0, 9, "  Gardenia" },
+    { 0, 10, "     Carolyn Hennesy  Yumi Touma" },
+    { 0, 11, "  Nuke Usagimaru" },
+    { 0, 12, "     Steven Prince    Nobuyuki Hiyama" },
+    { 0, 13, "  Rachel" },
+    { 0, 14, "     Julie Taylor     Aya Hisakawa" },
+    { 0, 15, "  Natsume" },
+    { 0, 16, "     Lia Sargent      Maaya Sakamoto" },
+};
+
+ccSRData g_srDataRadioActor4[] = {
+    { 0, 2, "  CAST" },
+    { 0, 5, "  Marlo" },
+    { 0, 6, "     Bob Klein        Nobuyuki Hiyama" },
+    { 0, 7, "  Terajima Ryoko" },
+    { 0, 8, "     Julie Maddalena  Kaori Nazuka" },
+    { 0, 11, "  Emma Wielant" },
+    { 0, 12, "     Mary McGlynn     Yumi Touma" },
+    { 0, 13, "  Harald Hoerwick" },
+    { 0, 14, "     Bob Klein        Takumi Yamazaki" },
+    { 0, 15, "  Aura" },
+    { 0, 16, "     Lia Sargent      Maaya Sakamoto" },
+};
+
+ccSRData g_srDataRadioActor5[] = {
+    { 0, 2, "  CAST" },
+    { 0, 4, "  Michelle Ruff      Dan Lorge" },
+    { 0, 5, "  Kirk Baily         Bill Timoney" },
+    { 0, 6, "  Dan Warren         Rebecca Forstadt" },
+    { 0, 7, "  Eddie Frierson     Jameson Price" },
+    { 0, 8, "  Tina Carlisi       Mike Forest" },
+    { 0, 9, "  Barbara Nickell    Greg Fitzpatrick" },
+    { 0, 10, "  Matt Laborteaux    Mike Soritch" },
+    { 0, 11, "  Peter Doyle        Annette Culp" },
+    { 0, 12, "  Sy Prescott        Doug Erholtz" },
+    { 0, 14, "  Tomoyuki Kouno     Kan Tanaka" },
+    { 0, 15, "  Takayuki Yamaguchi Takahiro Sakurai" },
+    { 0, 16, "  Yuuko Kaida        Kyouko Tsuruno" },
+    { 0, 17, "  Rie Kanda          Gabriel Judek" },
+};
+
+ccSRData g_srDataJpRec[] = {
+    { 0, 2, "    Japan Recording" },
+    { 0, 5, "    Song (Chorus)       Tomoyo Mitani" },
+    { 0, 7, "    Sound Director/Coordinator" },
+    { 0, 8, "       HALF H.P STUDIO  Toru Nakano" },
+    { 0, 9, "       HALF H.P STUDIO  Takeshi Takadera" },
+    { 0, 10, "       HALF H.P STUDIO  Takayoshi Noguchi" },
+    { 0, 12, "    Recording Engineer" },
+    { 0, 13, "      Light Link Music  Kenzi Nagashima" },
+    { 0, 15, "    Recording Studio" },
+    { 0, 16, "      Light Link Music" },
+};
+
+ccSRData g_srDataUsRec[] = {
+    { 0, 2, "     US Recording" },
+    { 0, 5, "     ZRO LIMIT         Yutaka Maseba" },
+    { 0, 6, "                       Haruyo Kanesaku" },
+    { 0, 7, "                       Keisuke Onishi" },
+    { 0, 8, "                       Osamu Maseba" },
+    { 0, 10, "     Animaze.., iNC.   Kevin Seymour" },
+    { 0, 11, "                       Lia Sargent" },
+    { 0, 12, "                       Kirk Thornton" },
+    { 0, 14, "     Recording Studio" },
+    { 0, 15, "                       Magnitude 8 Post" },
+    { 0, 16, "                       Les Claypool III" },
+};
+
+ccSRData g_srDataUsRec2[] = {
+    { 0, 2, "     US Recording" },
+    { 0, 5, "     English ADR Script Writer" },
+    { 0, 6, "                       Mary Claypool" },
+    { 0, 8, "     Digital ADR Tracking" },
+    { 0, 9, "                       Michael McCarty" },
+    { 0, 11, "     Editorial" },
+    { 0, 12, "                       Collin McQueen" },
+    { 0, 14, "     Special Thanks to" },
+    { 0, 15, "                       Gloria Gines" },
+};
+
+ccSRData g_srDataMove[] = {
+    { 0, 5, "      Movie Design" },
+    { 0, 7, "           Jet Graphics   Kouki Inoue" },
+    { 0, 11, "      Art Design" },
+    { 0, 13, "                ARCHAIA   Yasushi Otsuka" },
+};
+
+ccSRData g_srDataCC_Plan_Graphic[] = {
+    { 0, 3, "    CyberConnect2 Main Planner" },
+    { 0, 5, "                       Hiroto Niizato" },
+    { 0, 9, "    CyberConnect2 Graphics Team" },
+    { 0, 11, "    Art Director       Takayuki Isobe" },
+    { 0, 12, "    Graphics           Hiroshi Matsuyama" },
+    { 0, 13, "                       Kotaro Mitoma" },
+    { 0, 14, "                       Mitsutaka Sakamoto" },
+    { 0, 15, "                       Yuuki Nishikawa" },
+    { 0, 16, "                       Taizo Abe" },
+};
+
+ccSRData g_srDataCC_Graphic2[] = {
+    { 0, 4, "    CyberConnect2 Graphics Team" },
+    { 0, 7, "    Motion Director     Yasuhiro Noguchi" },
+    { 0, 8, "    Motion & Streaming  Masayuki Kawano" },
+    { 0, 9, "                        Miyuki Ueno" },
+    { 0, 10, "                        Kazuhiro Oda" },
+    { 0, 11, "                        Yoshinari Irikawa" },
+    { 0, 12, "                        Kentarou Sugata" },
+    { 0, 13, "                        Takashi Yamaguchi" },
+    { 0, 14, "                        Hideyuki Higashi" },
+};
+
+ccSRData g_srDataCC_Program[] = {
+    { 0, 4, "    CyberConnect2 Programming Team" },
+    { 0, 7, "                       Shinji Soyano" },
+    { 0, 8, "                       Kousuke Usami" },
+    { 0, 9, "                       Masao Kashino" },
+    { 0, 10, "                       Naoki Hashimoto" },
+    { 0, 11, "                       Masao Watanabe" },
+    { 0, 12, "                       Youichi Arizono" },
+    { 0, 13, "                       Kazuki Oota" },
+};
+
+ccSRData g_srDataCC_Sound[] = {
+    { 0, 4, "    CyberConnect2 Sound Team" },
+    { 0, 7, "    Sound Programmer   Norikatsu Fukuda" },
+    { 0, 9, "    Sound              Chikayo Fukuda" },
+    { 0, 10, "                       Seizo Nakata" },
+};
+
+ccSRData g_srDataUsStaff[] = {
+    { 0, 2, "  BANDAI SA" },
+    { 0, 4, "  MASA MATSUO          GAKU MANABE" },
+    { 0, 5, "  NAOKI EGUCHI" },
+    { 0, 7, "  ATARI's TEAM" },
+    { 0, 9, "  Jean-Marcel Nicolaï  Rebecka Pernered" },
+    { 0, 10, "  Sébastien Chaudat    Caroline Fauchille" },
+    { 0, 11, "  Céline Vilgicquel    Mieko Murakami" },
+    { 0, 12, "  Mikiko Tanimoto      Jenny Clark" },
+    { 0, 13, "  Lewis Glover         Vincent Hattenberger" },
+    { 0, 14, "  Fabien Roset         Vincent Laloy" },
+    { 0, 15, "  Philippe Louvet      Stéphane Enteric" },
+    { 0, 16, "  Emeric Polin         Ludvic Bony" },
+    { 0, 17, "  Olivier Caudrelier   Ai-Lich Nguyen" },
+};
+
+ccSRData g_srDataWebDesign[] = {
+    { 0, 2, "  ATARI's TEAM (Continued) " },
+    { 0, 4, "  Pierre Marc Bissay   Jérôme Di Tullio" },
+    { 0, 5, "  Martin Spiess        Cyril Voiron" },
+    { 0, 6, "  Mathieu Brossette    Mathieu Piau" },
+    { 0, 7, "  Sonia O'Keeffe       Simon Stratton" },
+    { 0, 8, "  Vaggelis Karvounis   Emma Rush" },
+    { 0, 9, "  Joana Teixeira       Noam Weisberg" },
+    { 0, 10, "  Jens Hoffman         Andrea Loiudice" },
+    { 0, 11, "  Raphaele Martinon    Laura Aznar" },
+    { 0, 12, "  Johnny Berggren      Simone Goudsmit" },
+    { 0, 13, "  Etienne Piquet-Gauthier  Jeff Wong" },
+    { 0, 14, "  " },
+    { 0, 15, "  Babel Media Ltd.     RelQ and Balaji   " },
+    { 0, 16, "  Mona Quintanilla     TAKE OFF" },
+    { 0, 17, "  Synthesis International     KBP" },
+};
+
+ccSRData g_srDataGrandDesign[] = {
+    { 0, 4, "    Project .hack" },
+    { 0, 6, "             BANDAI    Shin Unozawa" },
+    { 0, 7, "             BANDAI    Takashi Aoyama" },
+    { 0, 8, "             BANDAI    Hirotaka Watanabe" },
+    { 0, 9, "             BANDAI    Daisuke Uchiyama" },
+    { 0, 10, "      CyberConnect2    Hiroshi Matsuyama" },
+    { 0, 11, "             GAINAX    Yuuki Satou" },
+    { 0, 12, "            CATFISH    Kazunori Ito" },
+    { 0, 13, "           BeeTrain    Kouichi Mashimo" },
+    { 0, 14, "      BANDAI VISUAL    Kouji Morimoto" },
+    { 0, 15, "    Kadokawa Shoten    Shinichirou Inoue" },
+};
+
+ccSRData g_srDataProducer[] = {
+    { 0, 5, "      Producer" },
+    { 0, 7, "                      Hirotaka Watanabe" },
+    { 0, 8, "                      Daisuke Uchiyama" },
+    { 0, 11, "      Chief Producer" },
+    { 0, 13, "                      Takashi Aoyama" },
+};
+
+ccSRData g_srDataProducer2[] = {
+    { 0, 6, "      Executive Producer" },
+    { 0, 14, "                           Shin Unozawa" },
+};
+
+ccSRData g_srDataManufacture[] = {
+    { 0, 6, "      Developed by" },
+    { 0, 14, "                          CyberConnect2" },
+};
+
+ccSRData g_srDataManufacture2[] = {
+    { 0, 6, "      Produced by" },
+    { 0, 14, "                                 BANDAI" },
+};
+
+ccSRData g_srDataPlayer[] = {
+    { 0, 6, "    Player" },
+    { 0, 13, "         User Name: #1" },
+    { 0, 14, "    Character Name: #0" },
+};
+
+ccSRData g_srDataProjectName[] = {
+    { -1, 8, "   Project .hack" },
+};
+
+ccSRData g_srDataTobeContinued[] = {
+    { -2, 17, "To be continued..." },
+};
+
+// Unused
+ccSRData g_srDataHomePage[1];
+
+ccSRDataGrp g_srDataGrp[29] = {
+    { 0, 1, "TEX_xdsbac00" },
+    { g_srDataCharacterDesign, sizeof(g_srDataCharacterDesign) / sizeof(ccSRData), "TEX_xdsbac01" },
+    { g_srDataScriptEditor, sizeof(g_srDataScriptEditor) / sizeof(ccSRData), "TEX_xdsbac02" },
+    { g_srDataScenario, sizeof(g_srDataScenario) / sizeof(ccSRData), "TEX_xdsbac03" },
+    { g_srDataRadioActor, sizeof(g_srDataRadioActor) / sizeof(ccSRData), "TEX_xdsbac04" },
+    { g_srDataRadioActor2, sizeof(g_srDataRadioActor2) / sizeof(ccSRData), "TEX_xdsbac05" },
+    { g_srDataRadioActor3, sizeof(g_srDataRadioActor3) / sizeof(ccSRData), "TEX_xdsbac06" },
+    { g_srDataRadioActor4, sizeof(g_srDataRadioActor4) / sizeof(ccSRData), "TEX_xdsbac07" },
+    { g_srDataRadioActor5, sizeof(g_srDataRadioActor5) / sizeof(ccSRData), "TEX_xdsbac26" },
+    { g_srDataJpRec, sizeof(g_srDataJpRec) / sizeof(ccSRData), "TEX_xdsbac08" },
+    { g_srDataUsRec, sizeof(g_srDataUsRec) / sizeof(ccSRData), "TEX_xdsbac09" },
+    { g_srDataUsRec2, sizeof(g_srDataUsRec2) / sizeof(ccSRData), "TEX_xdsbac10" },
+    { g_srDataMove, sizeof(g_srDataMove) / sizeof(ccSRData), "TEX_xdsbac11" },
+    { g_srDataCC_Plan_Graphic, sizeof(g_srDataCC_Plan_Graphic) / sizeof(ccSRData), "TEX_xdsbac12" },
+    { g_srDataCC_Graphic2, sizeof(g_srDataCC_Graphic2) / sizeof(ccSRData), "TEX_xdsbac13" },
+    { g_srDataCC_Program, sizeof(g_srDataCC_Program) / sizeof(ccSRData), "TEX_xdsbac14" },
+    { g_srDataCC_Sound, sizeof(g_srDataCC_Sound) / sizeof(ccSRData), "TEX_xdsbac15" },
+    { g_srDataUsStaff, sizeof(g_srDataUsStaff) / sizeof(ccSRData), "TEX_xdsbac16" },
+    { g_srDataWebDesign, sizeof(g_srDataWebDesign) / sizeof(ccSRData), "TEX_xdsbac17" },
+    { g_srDataGrandDesign, sizeof(g_srDataGrandDesign) / sizeof(ccSRData), "TEX_xdsbac18" },
+    { g_srDataProducer, sizeof(g_srDataProducer) / sizeof(ccSRData), "TEX_xdsbac19" },
+    { g_srDataProducer2, sizeof(g_srDataProducer2) / sizeof(ccSRData), "TEX_xdsbac20" },
+    { g_srDataManufacture, sizeof(g_srDataManufacture) / sizeof(ccSRData), "TEX_xdsbac21" },
+    { g_srDataManufacture2, sizeof(g_srDataManufacture2) / sizeof(ccSRData), "TEX_xdsbac22" },
+    { g_srDataPlayer, sizeof(g_srDataPlayer) / sizeof(ccSRData), "TEX_xdsbac23" },
+    { g_srDataProjectName, sizeof(g_srDataProjectName) / sizeof(ccSRData), "TEX_xdsbac24" },
+    { g_srDataTobeContinued, sizeof(g_srDataTobeContinued) / sizeof(ccSRData), "TEX_xdsbac25" },
+    { 0, 1, "TEX_xds_url0" },
+    { 0, 0, 0 },
+};

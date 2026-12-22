@@ -3,11 +3,9 @@
 #include "system/sysdl.h"
 
 #pragma optimization_level 4
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+#ifdef VERSION_US
+#pragma stale_helper_args(a0, a1)
+#endif
 
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
@@ -37,6 +35,9 @@ static double DroppedDouble(double a, double b)
 #include "system/system.h"
 #include "system/sysframe.h"
 #include "system/sysview.h"
+#ifdef VERSION_PAL
+#include "source/mother.h"
+#endif
 
 #define DmaAddr(a) ((upointer)(a) & 0x0FFFFFFF)
 
@@ -50,6 +51,14 @@ struct INTCList {
 extern unsigned int ccInitDL_dsmS __attribute__((section(".vudata")));
 extern unsigned int ccInitDL_dsmE __attribute__((section(".vudata")));
 extern unsigned int mcVu0_Top __attribute__((section(".vudata")));
+
+#ifdef VERSION_JP
+void ccThLoadStream(void*);
+extern unsigned char pcmFlag;
+#elif defined(VERSION_US) || defined(VERSION_KR)
+void ccThLoadStream(void*);
+#endif
+
 static void ccRefrashDL();
 
 sceVu0FVECTOR col255to1Vector = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
@@ -311,6 +320,12 @@ void ccSystem::Ctrl()
     do {
         ccShadowPacket::SetShadowPacketAll();
 
+#ifdef VERSION_PAL
+        if (nowLoadingFlag) {
+            ccDispNowLoading();
+        }
+#endif
+
         if (stillFlag != 1) {
             cpuPcount = *T0_COUNT;
         }
@@ -318,7 +333,9 @@ void ccSystem::Ctrl()
         do {
             if (sceGsSyncPath(0, 0)) {
                 sceGsResetPath();
+#ifndef VERSION_JP
                 dma1trans = 0;
+#endif
             }
         } while (dma1trans == 1);
 
@@ -418,7 +435,11 @@ void ccSystem::Init()
     gsDisplayDx = 0;
     gsDisplayDy = 0;
 
+#ifdef VERSION_PAL
+    SetScreenMode(512, 512, 0);
+#else
     SetScreenMode(512, 448, 0);
+#endif
 
     SetScreenModeMain();
 
@@ -566,6 +587,9 @@ void ccSystem::SetScreenModeMain()
 {
     int hf;
     unsigned short fh;
+#ifdef VERSION_JP
+    int size;
+#endif
     int adrs;
     unsigned int* clearBuff;
     int i;
@@ -588,6 +612,24 @@ void ccSystem::SetScreenModeMain()
     }
 
     screenAspect = 4.0f / 3.0f * screenH / screenW;
+
+#ifdef VERSION_JP
+    size = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
+    fbuffAdrs[0] = 0;
+    fbuffAdrs[1] = size;
+    adrs = ccGetFramePageNum(fbuffType, screenW, fh) * 64;
+
+    size = zbuffSw ? ccGetFramePageNum(fbuffType, screenW, fh) * 32 : 0;
+    zbuffAdrs = adrs;
+    adrs += size;
+
+    size = sbuffSw ? ccGetFramePageNum(sbuffType, screenW, fh) * 32 : 0;
+    sbuffAdrs = adrs;
+    adrs += size;
+
+    buffEndAdrs = adrs;
+    SetFreeTop(&frameBuffer, adrs);
+#else
     ccFBTex buffer;
 
     buffer.size = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
@@ -606,15 +648,28 @@ void ccSystem::SetScreenModeMain()
 
     buffEndAdrs = buffer.adrs;
     SetFreeTop(&frameBuffer, buffer.adrs);
+#endif
 
     if (changeScreen_h <= 256) {
+#ifdef VERSION_PAL
+        sceGsResetGraph(0, interMode = 0, 3, 1);
+#else
         sceGsResetGraph(0, interMode = 0, 2, 1);
+#endif
     }
     else if (!hf) {
+#ifdef VERSION_PAL
+        sceGsResetGraph(0, interMode = 1, 3, 0);
+#else
         sceGsResetGraph(0, interMode = 1, 2, 0);
+#endif
     }
     else {
+#ifdef VERSION_PAL
+        sceGsResetGraph(0, interMode = 1, 3, 1);
+#else
         sceGsResetGraph(0, interMode = 1, 2, 1);
+#endif
     }
 
     sceGsSetDefDBuff(&db, fbuffType, screenW, screenH, zbuffSw == 0 ? 0 : 3, zbuffType, 1);
@@ -645,12 +700,28 @@ void ccSystem::SetScreenModeMain()
 
     tailAdrs = zbuffAdrs * 64;
 
+#ifdef VERSION_US
     for (adrs = 0; adrs < tailAdrs; adrs += 0x800) {
         sceGsSetDefLoadImage(&gs_limage, adrs / 64, 1, 0, 0, 0, 64, 32);
         FlushCache(0);
         sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
         sceGsSyncPath(0, 0);
     }
+#else
+    int b;
+    int a = 0;
+    if (0 < tailAdrs) {
+        b = 0;
+        do {
+            sceGsSetDefLoadImage(&gs_limage, b, 1, 0, 0, 0, 64, 32);
+            FlushCache(0);
+            sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
+            sceGsSyncPath(0, 0);
+            a += 0x800;
+            b += 32;
+        } while (a < tailAdrs);
+    }
+#endif
 
     ccFree(clearBuff);
 

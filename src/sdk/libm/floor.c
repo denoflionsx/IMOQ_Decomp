@@ -9,7 +9,11 @@
 
 #include "ieee_words.h"
 
+#ifdef VERSION_PAL
+static const double huge = 1.0e300;
+#else
 static const double huge = 0x1.7e43c8800759cp+996;
+#endif
 
 double floor(double x)
 {

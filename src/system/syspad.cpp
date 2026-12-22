@@ -98,7 +98,9 @@ void ccPad::Init(unsigned char _port, unsigned char _slot)
 
     status = 0;
     id = 0;
+#ifndef VERSION_JP
     press = 0;
+#endif
     actFlag = 0;
     actErr = 0;
     actCtrlNum = 0;
@@ -123,7 +125,9 @@ void ccPad::Ctrl()
 
     switch (connect) {
     case 2:
+#ifndef VERSION_JP
         press = 0;
+#endif
 
         if (nowid == 4) {
             goto mode;
@@ -177,7 +181,9 @@ void ccPad::Ctrl()
         retry = 0;
     case 0x21:
 
+#ifndef VERSION_JP
         press = 1;
+#endif
 
         if (scePadEnterPressMode(port, slot) == 1) {
             connect = 0x22;
@@ -325,7 +331,11 @@ void ccPad::SetActuater(int act0, int act1, int time)
     int j;
 
     if (actuaterSw) {
+#ifdef VERSION_PAL
+        time = (time + 10) / 20;
+#else
         time = (time * 3 + 25) / 50;
+#endif
 
         if (connect == 0x40 && actFlag) {
             num = actCtrlNum;
@@ -359,12 +369,26 @@ void ccPad::SetActuater(int act0, int act1, int time)
 void ccPad::Read()
 {
     unsigned int p0;
+#ifdef VERSION_JP
+    int press;
+#else
     int pf;
+#endif
     int nowid;
     if (connect != 0) {
         if (connect != 0x50) {
             p0 = 0;
+#ifdef VERSION_JP
+            press = 0;
+#elif defined(VERSION_US)
             pf = 0;
+#else
+            dircR = 0.0f;
+            dircL = 0.0f;
+            powR = 0;
+            powL = 0;
+            pf = 0;
+#endif
 
             status = scePadGetState(port, slot);
             switch (status) {
@@ -387,11 +411,14 @@ void ccPad::Read()
                     id = nowid;
                     break;
                 }
+
+#ifndef VERSION_JP
                 if (connect == 0x40 && press == 1 && data[1] == 0x73) {
                     connect = 2;
                     id = nowid;
                     break;
                 }
+#endif
 
                 if (connect != 0x40) {
                     break;
@@ -400,7 +427,11 @@ void ccPad::Read()
 
                 if (data[1] == 0x79) {
                     int i;
+#ifdef VERSION_JP
+                    press = 1;
+#else
                     pf = 1;
+#endif
                     for (i = 0; i < 12; i++) {
                         pow[i] = data[8 + i];
                     }
@@ -466,12 +497,21 @@ void ccPad::Read()
                 break;
             }
 
+#ifdef VERSION_JP
+            if (press == 0) {
+                int i;
+                for (i = 0; i < 12; i++) {
+                    pow[i] = 0;
+                }
+            }
+#else
             if (pf == 0) {
                 int i;
                 for (i = 0; i < 12; i++) {
                     pow[i] = 0;
                 }
             }
+#endif
 
             push = ~direct & p0;
             unpush = direct & ~p0;
@@ -531,7 +571,9 @@ void ccPadThread(ccTscb* tscb)
         tscb->Breath(1);
     }
 
+#ifndef VERSION_JP
     scePadSetWarningLevel(0);
+#endif
 
     while (PortOpen(pad0) != 1) {
         tscb->Breath(1);

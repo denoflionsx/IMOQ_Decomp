@@ -70,6 +70,9 @@ public:
 extern char* noname;
 extern ccTscb* tscbCtrl;
 extern int mainTid;
+#ifdef VERSION_PAL
+extern ulong nowLoadingFlag;
+#endif
 
 ccTscb* ccStartThread(void (*func)(void*), int pri, int size);
 
@@ -82,7 +85,11 @@ void ccDeleteThread(ccTscb* tscb);
 void ccDeleteAllThread();
 void ccSleepThread(ccTscb* tscb);
 void ccSleepAllThread();
+#ifdef VERSION_JP
+void ccSleepNoSleepThread(int mask);
+#else
 void ccSleepNoSleepThread(int mask, int compel);
+#endif
 void ccWakeThread(ccTscb* tscb);
 void ccWakeAllThread();
 void ccBreathThread(int cnt);
@@ -92,5 +99,10 @@ void ccInitThread();
 
 void ccThControl(void*);
 void ccThEndProcess(void*);
+
+#ifdef VERSION_PAL
+void ccSetNowLoading(ulong flag);
+void ccDispNowLoading();
+#endif
 
 #endif

@@ -243,6 +243,22 @@ static inline void dmaRefImage(MpegDecoder* dec)
     int id;
     upointer second;
 
+#ifdef VERSION_PAL
+    int intr;
+
+    i = 0;
+    if (cnt > 0) {
+        do {
+            tag[0].tag = ((unsigned long long)((upointer)dec->mbcont[dec->mbcont_index].srcAddr[0][i] & 0x0FFFFFFF) << 32) | 0x30000030;
+            second = (upointer)dec->mbcont[dec->mbcont_index].srcAddr[1][i] & 0x0FFFFFFF;
+            id = i == cnt - 1 ? 0 : 3;
+            tag[1].tag = ((unsigned long long)second << 32) | ((unsigned long long)id << 28) | 0x30;
+            tag += 2;
+        } while (++i < cnt);
+    }
+
+    intr = DIntr();
+#else
     for (i = 0; i < cnt; i++) {
         tag[0].tag = ((unsigned long long)((upointer)dec->mbcont[dec->mbcont_index].srcAddr[0][i] & 0x0FFFFFFF) << 32) | 0x30000030;
         second = (upointer)dec->mbcont[dec->mbcont_index].srcAddr[1][i] & 0x0FFFFFFF;
@@ -252,21 +268,38 @@ static inline void dmaRefImage(MpegDecoder* dec)
     }
 
     DIntr();
+#endif
     __asm__ volatile("sync" : : : "memory");
     *D9_SADR = dec->mbcont[dec->mbcont_index].refBuf;
     *D9_TADR = (upointer)_sprtagdata;
     *D9_QWC = 0;
     *D9_CHCR = 0x105;
+#ifdef VERSION_PAL
+    if (intr) {
+        EIntr();
+    }
+#else
     EIntr();
+#endif
 }
 
 static inline void receiveDataFromIPU(void* dst, int size)
 {
+#ifdef VERSION_PAL
+    int intr = DIntr();
+#else
     DIntr();
+#endif
     *D3_MADR = ((upointer)dst & 0x0FFFFFFF) | 0x80000000;
     *D3_QWC = size >> 4;
     *D3_CHCR = 0x100;
+#ifdef VERSION_PAL
+    if (intr) {
+        EIntr();
+    }
+#else
     EIntr();
+#endif
 }
 
 static int _motionComp0(MpegDecoder* dec, int mba, int inc, int mb_type, int motion_type, int PMV[2][2][2], int mv_field_sel[2][2], int* dmvector)
@@ -1615,6 +1648,9 @@ int _waitBdecOut(MpegDecoder* dec)
     int ret = 1;
     int bp;
     long long top;
+#ifdef VERSION_PAL
+    int intr;
+#endif
 
     _waitIpuIdle(dec);
     while (REG32(0x1000B020) != 0 && (REG32(0x10002010) & 0x4000) == 0) {
@@ -1637,19 +1673,34 @@ int _waitBdecOut(MpegDecoder* dec)
     }
 
     if ((REG32(0x10002010) & 0x4000) != 0) {
+#ifndef VERSION_PAL
         ret = 0;
+#endif
         _Error(dec, "Error code detected(BDEC)");
         b.type = sceMpegCbStopDMA;
         _dispatchMpegCallback(dec->mpeg, &b);
         REG32(0x10002010) = 0x40000000;
         b.type = sceMpegCbRestartDMA;
         _dispatchMpegCallback(dec->mpeg, &b);
+#ifdef VERSION_PAL
+        intr = DIntr();
+#else
         DIntr();
+#endif
         REG32(0x1000F590) = REG32(0x1000F520) | 0x10000;
         REG32(0x1000B000) = 0;
         REG32(0x1000F590) = REG32(0x1000F520) & 0xFFFEFFFF;
+#ifdef VERSION_PAL
+        if (intr) {
+            EIntr();
+        }
+#else
         EIntr();
+#endif
         REG32(0x1000B020) = 0;
+#ifdef VERSION_PAL
+        ret = 0;
+#endif
     }
 
     return ret;
@@ -2721,6 +2772,9 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
     int qwc;
     int i;
     int j;
+#ifdef VERSION_PAL
+    int intr;
+#endif
 
     if (dec->picture_structure == 3 || r->buffHeight == 0) {
         e = r->buffHeight;
@@ -2747,21 +2801,41 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
         int d = dst;
 
         for (i = 0; i < im->mbWidth; i++) {
+#ifdef VERSION_PAL
+            intr = DIntr();
+#else
             DIntr();
+#endif
             REG32(0x1000D480) = 0;
             REG32(0x1000D410) = src;
             REG32(0x1000D420) = qwc;
             REG32(0x1000D400) = 0x101;
+#ifdef VERSION_PAL
+            if (intr) {
+                EIntr();
+            }
+#else
             EIntr();
+#endif
             while (REG32(0x1000D400) & 0x100) {
             }
 
+#ifdef VERSION_PAL
+            intr = DIntr();
+#else
             DIntr();
+#endif
             REG32(0x1000D080) = 0;
             REG32(0x1000D010) = d;
             REG32(0x1000D020) = qwc;
             REG32(0x1000D000) = 0x100;
+#ifdef VERSION_PAL
+            if (intr) {
+                EIntr();
+            }
+#else
             EIntr();
+#endif
             while (REG32(0x1000D000) & 0x100) {
             }
 

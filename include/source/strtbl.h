@@ -19,17 +19,32 @@ public:
     /* 0x02 */ signed short tblNum;
 }; /* size 0x4 */
 
-extern STREAMDATA str7000TblPre[];
-extern STREAMDATA str7000TblTown[];
-extern STREAMDATA str7000TblTownC[];
-extern STREAMDATA str7000TblAfter[];
-extern STREAMDATA* streamTbl[];
-extern ccGateHackOut str7000Out[];
+#ifdef VERSION_PAL
 extern STREAMDATA str7000TblPreE[];
 extern STREAMDATA str7000TblTownE[];
 extern STREAMDATA str7000TblTownCE[];
 extern STREAMDATA str7000TblAfterE[];
 extern STREAMDATA* streamTblE[];
+extern ccGateHackOut str7000Out[];
+#else
+extern STREAMDATA str7000TblPre[];
+extern STREAMDATA str7000TblTown[];
+#ifndef VERSION_JP
+extern STREAMDATA str7000TblTownC[];
+#endif
+extern STREAMDATA str7000TblAfter[];
+extern STREAMDATA* streamTbl[];
+#ifdef VERSION_JP
+extern STREAMDATA* streamTblp[];
+#endif
+extern ccGateHackOut str7000Out[];
+#ifndef VERSION_JP
+extern STREAMDATA str7000TblPreE[];
+extern STREAMDATA str7000TblTownE[];
+extern STREAMDATA str7000TblTownCE[];
+extern STREAMDATA str7000TblAfterE[];
+extern STREAMDATA* streamTblE[];
+#endif
 extern STREAMDATA strTitle2_1Tbl[];
 extern STREAMDATA strTitle2_2Tbl[];
 extern STREAMDATA strTitle3_1Tbl[];
@@ -66,15 +81,29 @@ extern STREAMDATA str1620Tbl[];
 extern STREAMDATA str1795Tbl[];
 extern STREAMDATA str1800Tbl[];
 extern STREAMDATA str1930Tbl[];
+#ifndef VERSION_US
+extern STREAMDATA str1931Tbl[];
+#endif
 extern STREAMDATA str1940Tbl[];
 extern STREAMDATA str1980Tbl[];
 extern STREAMDATA str2020Tbl[];
+#ifndef VERSION_US
+extern STREAMDATA str2021Tbl[];
+#endif
 extern STREAMDATA str2030Tbl[];
 extern STREAMDATA str2031Tbl[];
 extern STREAMDATA str2060Tbl[];
 extern STREAMDATA str2061Tbl[];
 extern STREAMDATA str2062Tbl[];
+#ifndef VERSION_US
+extern STREAMDATA str2063Tbl[];
+extern STREAMDATA str2064Tbl[];
+extern STREAMDATA str2065Tbl[];
+#endif
 extern STREAMDATA str2070Tbl[];
+#ifndef VERSION_US
+extern STREAMDATA str2080Tbl[];
+#endif
 extern STREAMDATA str9201Tbl[];
 extern STREAMDATA str9202Tbl[];
 extern STREAMDATA str9203Tbl[];
@@ -127,5 +156,13 @@ extern STREAMDATA str3420Tbl[];
 extern STREAMDATA str3430Tbl[];
 extern STREAMDATA str3440Tbl[];
 extern STREAMDATA str3450Tbl[];
+
+#ifdef VERSION_JP
+extern STREAMDATA str7000TblPrep[2];
+extern STREAMDATA str7000TblTownp[11];
+extern STREAMDATA str7000TblAfterp[27];
+extern ccGateHackOut str7000Outp[28];
+#endif
+#endif
 
 #endif

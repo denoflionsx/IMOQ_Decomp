@@ -2,6 +2,7 @@
 #ifndef SOURCE_AUDIO_H
 #define SOURCE_AUDIO_H
 
+#include "source/timing.h"
 #include "msl_vector.h"
 #include "source/rect.h"
 #include "system/system.h"
@@ -77,14 +78,18 @@ public:
             return 1;
         }
         else if (ccSys->pad[0].unpush & key) {
-            RepeatCount = 30;
+            RepeatCount = GAME_FRAMES(30);
             pushflg = 0;
             return 0;
         }
         else if (ccSys->pad[0].repeat & key) {
             pushcnt++;
             if (pushcnt == RepeatCount) {
+#ifdef VERSION_PAL
+                RepeatCount = 10 * 5 / 6;
+#else
                 RepeatCount = 9;
+#endif
                 pushcnt = 2;
                 return 1;
             }

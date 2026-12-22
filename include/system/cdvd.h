@@ -11,9 +11,18 @@ public:
     /* 0x08 */ unsigned int readlsn;
     /* 0x0C */ sceCdlFILE fpData;
     /* 0x30 */ sceCdlFILE fpSound;
+#ifdef VERSION_KR
+    /* 0x54 */ sceCdlFILE fpStream[7];
+    /* 0x150 */ sceCdlFILE fpStreamP[7];
+    /* 0x24C */ sceCdCLOCK clock;
+#elif defined(VERSION_PAL)
+    /* 0x54 */ sceCdlFILE fpStream[7];
+    /* 0x150 */ sceCdCLOCK clock;
+#else
     /* 0x54 */ sceCdlFILE fpStream[5];
     /* 0x108 */ sceCdlFILE fpStreamP[5];
     /* 0x1BC */ sceCdCLOCK clock;
+#endif
 
     ccCdvd();
 
@@ -26,8 +35,14 @@ public:
     int ReadSt(unsigned int sectSize, void* buf);
     void StStart(unsigned int lsn);
     void StInit();
-}; /* size 0x1c4 */
-typedef char check_size_ccCdvd[sizeof(ccCdvd) == 0x1c4 ? 1 : -1];
+}; /* size 0x1c4, JP 0x1C4, KR 0x254, PAL 0x158 */
+#ifdef VERSION_KR
+typedef char check_size_ccCdvd[sizeof(ccCdvd) == 0x254 ? 1 : -1];
+#elif defined(VERSION_PAL)
+typedef char check_size_ccCdvd[sizeof(ccCdvd) == 0x158 ? 1 : -1];
+#else
+typedef char check_size_ccCdvd[sizeof(ccCdvd) == 0x1C4 ? 1 : -1];
+#endif
 
 extern ccCdvd* ccCd;
 

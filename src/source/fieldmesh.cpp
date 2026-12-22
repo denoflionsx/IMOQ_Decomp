@@ -9,11 +9,9 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+#ifdef VERSION_US
+#pragma stale_helper_args(a0, a1)
+#endif
 
 FIELD_MESH::FIELD_MESH()
 {
@@ -100,6 +98,7 @@ void FIELD_MESH::draw()
     }
 }
 
+#ifdef VERSION_US
 static inline void SetVertexHeightFirst(FIELD_MESH* m, ccModelDmaVertex* v, int x, int y)
 {
     float h;
@@ -117,6 +116,7 @@ static inline void SetVertexHeightFirst(FIELD_MESH* m, ccModelDmaVertex* v, int 
     h = 4096.0f * h;
     v->z = h;
 }
+#endif
 
 static inline void SetVertexHeight(FIELD_MESH* m, ccModelDmaVertex* v, int x, int y)
 {
@@ -145,6 +145,26 @@ static inline void SetVertexColor(FIELD_MESH* m, ccModelDmaColor* c, int x, int 
     c->b = col[2];
 }
 
+#ifdef VERSION_JP
+static inline void SetVertexHeightFirst(FIELD_MESH* m, ccModelDmaVertex* v, int x, int y)
+{
+    float h;
+
+    h = m->parent->GetHeight(x, y);
+    if (h > m->maxz) {
+        m->maxz = h;
+    }
+
+    if (h < m->minz) {
+        m->minz = h;
+    }
+
+    h = h / m->model->vertexScale;
+    h = 4096.0f * h;
+    v->z = h;
+}
+#endif
+
 // FAKEMATCH
 #pragma optimization_level 1
 void FIELD_MESH::SetMESH2(int x, int y, int, int)
@@ -162,7 +182,11 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     minz = 5000.0f;
     maxz = -5000.0f;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    SetVertexHeight(this, &vertexData[0], (x << 1), (y << 1) + 1);
+#else
     SetVertexHeightFirst(this, &vertexData[0], (x << 1), (y << 1) + 1);
+#endif
     SetVertexHeight(this, &vertexData[1], (x << 1), (y << 1));
     SetVertexHeight(this, &vertexData[2], (x << 1) + 1, (y << 1) + 1);
     SetVertexColor(this, &colorData[0], (x << 1), (y << 1) + 1);

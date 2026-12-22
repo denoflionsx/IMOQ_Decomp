@@ -11,6 +11,7 @@
 #include "system/syslayer.h"
 #include "system/sysview.h"
 #include "system/system.h"
+#include "source/timing.h"
 
 #include "source/namemsg.h"
 
@@ -67,9 +68,11 @@ void Data_Control::Main()
 
         else if (CurRepeat(saveData->assignPADcancel)) {
             m_SW = -1;
+#if defined(VERSION_US) || defined(VERSION_JP)
             if (!(m_Mask & 4)) {
                 ccSeOn(7);
             }
+#endif
         }
     }
 
@@ -94,7 +97,18 @@ int Data_Control::Slot_Select()
 {
     char colortitle[2][34] = { "" };
 
+#ifdef VERSION_KR
     char colortitleMEMORY[2][34] = { "" };
+    char colortitleMEMORY2[2][34] = { "" };
+#elif defined(VERSION_PAL)
+    char colortitleMEMORY[2][34] = { "" };
+#if LANGUAGE != LANGUAGE_ENGLISH
+    // "slot for", "MEMORY CARD" and the number are on three lines
+    char colortitleNo[2][34] = { "" };
+#endif
+#elif defined(VERSION_US)
+    char colortitleMEMORY[2][34] = { "" };
+#endif
     int n;
     int StrPos;
     int pn;
@@ -108,19 +122,105 @@ int Data_Control::Slot_Select()
 
     if (m_CurNo == 0) {
         strcpy(colortitle[0], "#G");
+#ifdef VERSION_KR
         strcpy(colortitleMEMORY[0], "#G");
+        strcpy(colortitleMEMORY2[0], "#G");
+#elif defined(VERSION_PAL)
+        strcpy(colortitleMEMORY[0], "#G");
+#if LANGUAGE != LANGUAGE_ENGLISH
+        strcpy(colortitleNo[0], "#G");
+#endif
+#elif defined(VERSION_US)
+        strcpy(colortitleMEMORY[0], "#G");
+#endif
     }
     if (m_CurNo == 1) {
         strcpy(colortitle[1], "#G");
+#ifdef VERSION_KR
         strcpy(colortitleMEMORY[1], "#G");
+        strcpy(colortitleMEMORY2[1], "#G");
+#elif defined(VERSION_PAL)
+        strcpy(colortitleMEMORY[1], "#G");
+#if LANGUAGE != LANGUAGE_ENGLISH
+        strcpy(colortitleNo[1], "#G");
+#endif
+#elif defined(VERSION_US)
+        strcpy(colortitleMEMORY[1], "#G");
+#endif
     }
 
+#ifdef VERSION_KR
+    strcat(colortitleMEMORY[0], ccKanjiStrSeparate(STR_MEMORYCARD, 0));
+    strcat(colortitleMEMORY[1], ccKanjiStrSeparate(STR_MEMORYCARD, 0));
+    strcat(colortitleMEMORY2[0], ccKanjiStrSeparate(STR_MEMORYCARD, 1));
+    strcat(colortitleMEMORY2[1], ccKanjiStrSeparate(STR_MEMORYCARD, 1));
+#elif defined(VERSION_US) || defined(VERSION_PAL)
     strcat(colortitleMEMORY[0], STR_MEMORYCARD);
     strcat(colortitleMEMORY[1], STR_MEMORYCARD);
+#endif
 
     strcat(colortitle[0], STR_SLOT1);
     strcat(colortitle[1], STR_SLOT2);
 
+#ifdef VERSION_JP
+    for (n = 0; n < 2; n++) {
+        StrPos = Slot_Y + n * m_hi;
+
+        m_KanjiSlot[n].SetDrawPos(Slot_X, StrPos);
+        m_KanjiSlot[n].Disp(colortitle[n], -1, 1.0f, 1.0f);
+    }
+
+    m_CurXY.X = Slot_X - 12;
+    m_CurXY.Y = Slot_Y + m_CurNo * m_hi + 3;
+#elif defined(VERSION_KR)
+    for (n = 0; n < 2; n++) {
+        StrPos = Slot_Y + n * m_hi * 4;
+
+        m_MEMORYCARD[n].SetDrawPos(Slot_X + 2, StrPos - m_hi * 2);
+        m_MEMORYCARD[n].Disp(colortitleMEMORY[n], -1, 1.0f, 1.0f);
+
+        m_MEMORYCARD2[n].SetDrawPos(Slot_X - 8, StrPos - m_hi);
+        m_MEMORYCARD2[n].Disp(colortitleMEMORY2[n], -1, 1.0f, 1.0f);
+
+        m_KanjiSlot[n].SetDrawPos(Slot_X + 10, StrPos);
+        m_KanjiSlot[n].Disp(colortitle[n], -1, 1.0f, 1.0f);
+    }
+
+    m_CurXY.X = Slot_X - 12;
+    m_CurXY.Y = Slot_Y + m_CurNo * m_hi * 4 + 3;
+#elif defined(VERSION_PAL)
+#if LANGUAGE != LANGUAGE_ENGLISH
+    strcat(colortitleNo[0], STR_SLOT1_NO);
+    strcat(colortitleNo[1], STR_SLOT2_NO);
+
+    for (n = 0; n < 2; n++) {
+        StrPos = Slot_Y + n * (m_hi * 4);
+
+#if LANGUAGE == LANGUAGE_GERMAN
+        m_MEMORYCARD[n].SetDrawPos(Slot_X - 7, StrPos - m_hi);
+        m_MEMORYCARD[n].Disp(colortitleMEMORY[n], -1, 1.0f, 1.0f);
+
+        m_KanjiSlot[n].SetDrawPos(Slot_X, StrPos);
+        m_KanjiSlot[n].Disp(colortitle[n], -1, 1.0f, 1.0f);
+#else
+        m_KanjiSlot[n].SetDrawPos(Slot_X, StrPos - m_hi);
+        m_KanjiSlot[n].Disp(colortitle[n], -1, 1.0f, 1.0f);
+
+        m_MEMORYCARD[n].SetDrawPos(Slot_X - 7, StrPos);
+        m_MEMORYCARD[n].Disp(colortitleMEMORY[n], -1, 1.0f, 1.0f);
+#endif
+
+        m_KanjiSlotNo[n].SetDrawPos(Slot_X - 7, StrPos + m_hi);
+        m_KanjiSlotNo[n].Disp(colortitleNo[n], -1, 1.0f, 1.0f);
+    }
+
+    m_CurXY.X = Slot_X - 12;
+#if LANGUAGE == LANGUAGE_GERMAN
+    m_CurXY.Y = Slot_Y + m_CurNo * (m_hi * 4) + 4;
+#else
+    m_CurXY.Y = Slot_Y + m_CurNo * (m_hi * 4) - (m_hi - 4);
+#endif
+#else
     for (n = 0; n < 2; n++) {
         StrPos = Slot_Y + n * (m_hi * 3);
 
@@ -133,6 +233,21 @@ int Data_Control::Slot_Select()
 
     m_CurXY.X = Slot_X - 12;
     m_CurXY.Y = Slot_Y + m_CurNo * (m_hi * 3) + 3;
+#endif
+#else
+    for (n = 0; n < 2; n++) {
+        StrPos = Slot_Y + n * (m_hi * 3);
+
+        m_MEMORYCARD[n].SetDrawPos(Slot_X - 7, StrPos - m_hi);
+        m_MEMORYCARD[n].Disp(colortitleMEMORY[n], -1, 1.0f, 1.0f);
+
+        m_KanjiSlot[n].SetDrawPos(Slot_X, StrPos);
+        m_KanjiSlot[n].Disp(colortitle[n], -1, 1.0f, 1.0f);
+    }
+
+    m_CurXY.X = Slot_X - 12;
+    m_CurXY.Y = Slot_Y + m_CurNo * (m_hi * 3) + 3;
+#endif
 
     TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
 
@@ -154,6 +269,23 @@ int Data_Control::Slot_Select()
     InfoMessage(pn, 0);
 
     return 0;
+}
+
+static inline int ConfirmLoad(int result, int& pending)
+{
+    if (pending && (result & 0xFFF) == SAVE_READ_DONE) {
+#ifdef VERSION_JP
+        ccSeOn(0x49);
+#else
+        ccSeOn(0x4A);
+#endif
+        pending = 0;
+    }
+#if defined(VERSION_JP) || defined(VERSION_US)
+    return ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel);
+#else
+    return ccSys->pad[0].push & saveData->assignPADok;
+#endif
 }
 
 int Data_Control::SlotStateData()
@@ -194,12 +326,7 @@ int Data_Control::SlotStateData()
     if (pn & 0x3000) {
         m_Mask |= 2;
 
-        if (m_tempPN && (pn & 0xFFF) == 0x17) {
-            ccSeOn(0x4A);
-            m_tempPN = 0;
-        }
-
-        if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
+        if (ConfirmLoad(pn, m_tempPN)) {
             saveSys->NextProccess(0);
             m_tempPN = 1;
         }
@@ -209,6 +336,11 @@ int Data_Control::SlotStateData()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            if (!(m_Mask & 4)) {
+                ccSeOn(7);
+            }
+#endif
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
         }
@@ -267,9 +399,15 @@ int Data_Control::Data_Select()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADok) {
-            if ((pn & 0xFFF) == 5 || (pn & 0xFFF) == 6) {
+#ifdef VERSION_JP
+            if ((pn & 0xFFF) == SAVE_NO_CARD_1) {
                 m_SlotProc = 1;
             }
+#else
+            if ((pn & 0xFFF) == SAVE_NO_CARD_1 || (pn & 0xFFF) == SAVE_NO_CARD_2) {
+                m_SlotProc = 1;
+            }
+#endif
 
             saveSys->NextProccess(0);
         }
@@ -279,6 +417,11 @@ int Data_Control::Data_Select()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            if (!(m_Mask & 4)) {
+                ccSeOn(7);
+            }
+#endif
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
         }
@@ -292,7 +435,7 @@ int Data_Control::Data_Select()
 
     InfoMessage(pn, 0);
 
-    if (pn == 1 || pn == 0x10) {
+    if (pn == 1 || pn == SAVE_SELECT_LOAD) {
         m_DataNO = m_CurNo;
         if (m_PrevFlg) {
             m_infoState = saveSys->GetInfoPrev(m_DataNO);
@@ -302,6 +445,11 @@ int Data_Control::Data_Select()
         }
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            if (!(m_Mask & 4)) {
+                ccSeOn(7);
+            }
+#endif
             m_dialog = 0;
             m_CurNo = saveSys->GetPort();
             m_SlotProc = 0;
@@ -368,20 +516,13 @@ void Data_Control::LoadData()
     }
 
     if (pn & 0x3000) {
-        if (m_tempPN && (pn & 0xFFF) == 0x17) {
-            ccSeOn(0x4A);
-            m_tempPN = 0;
-        }
-
-        if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
-            if ((pn & 0xFFF) == 0x17) {
+        if (ConfirmLoad(pn, m_tempPN)) {
+            if ((pn & 0xFFF) == SAVE_READ_DONE) {
                 m_LoadFlg = 1;
             }
             m_tempPN = 1;
-
             saveSys->NextProccess(0);
         }
-
         m_Mask |= 2;
     }
 
@@ -389,6 +530,11 @@ void Data_Control::LoadData()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            if (!(m_Mask & 4)) {
+                ccSeOn(7);
+            }
+#endif
             m_dialog = 0;
             saveSys->NextProccess(m_dialog);
         }
@@ -414,7 +560,9 @@ void Data_Control::DispButton(int dx, int dy)
     int bn;
     float sp0;
     float sp1;
+#ifdef VERSION_US
     int cc;
+#endif
     float x;
     float y;
     if (ccSys->GetFrameRate() == 2) {
@@ -433,8 +581,12 @@ void Data_Control::DispButton(int dx, int dy)
     }
     spd = 16.0f + 112.0f * spd / sp0;
     bn = spd;
+#ifdef VERSION_US
     cc = bn;
     spd = 128.0f - cc;
+#else
+    spd = 128.0f - bn;
+#endif
     spd /= 600.0f;
     spd += 0.9f;
 
@@ -500,6 +652,11 @@ void Data_Control::TimeAlphaCurDraw(int x, int y, int Modeflg)
     m_Cur->SetAlpha(0x80);
 }
 
+#ifdef VERSION_PAL
+// Rest of the message shown when neither slot has space for the saves
+extern char* saveSysMsgMEMFULL_Boot2;
+#endif
+
 void Data_Control::InfoMessage(int pn, bool FLG)
 {
     int n;
@@ -508,14 +665,22 @@ void Data_Control::InfoMessage(int pn, bool FLG)
     char* str = saveSys->GetMessage(pn);
 
     switch (pn & 0xFFF) {
-    case 0x13:
-    case 0x14:
-    case 0x15:
-    case 0x16:
-    case 0x20:
-    case 0x21:
-    case 0x24:
-    case 0x25:
+    case SAVE_READING_1:
+#ifndef VERSION_JP
+    case SAVE_READING_2:
+#endif
+    case SAVE_IMPORTING_1:
+#ifndef VERSION_JP
+    case SAVE_IMPORTING_2:
+#endif
+    case SAVE_FORMATTING_1:
+#ifndef VERSION_JP
+    case SAVE_FORMATTING_2:
+#endif
+    case SAVE_CREATING_DIRECTORY_1:
+#ifndef VERSION_JP
+    case SAVE_CREATING_DIRECTORY_2:
+#endif
     case 0x10000:
         m_Mask |= 8;
         m_Mask |= 4;
@@ -541,12 +706,35 @@ void Data_Control::InfoMessage(int pn, bool FLG)
         }
     }
 
+#ifdef VERSION_PAL
+    str = 0;
+    if ((pn & 0xFFF) == SAVE_BOOT_CARD_FULL) {
+        str = saveSysMsgMEMFULL_Boot2;
+    }
+
+    if (str) {
+        for (n = 0; n < Max; n++) {
+            SetPosII(&m_KanjiInfo[n], Info_X, Info_Y + (n + 5) * m_hi);
+            if (strcmp(ccKanjiStrSeparate(str, n), "") != 0) {
+                m_KanjiInfo[n].Disp(ccKanjiStrSeparate(str, n), -1, 1.0f, 1.0f);
+            }
+            else {
+                break;
+            }
+        }
+    }
+#endif
+
     if (pn & 0x3000) {
         DispButton((int)(Info_X + m_hi * 7.5), Info_Y + n * m_hi + m_hi);
     }
 }
 
+#ifdef VERSION_PAL
+void Data_Control::YesNoDialogue(int dialog, int line)
+#else
 void Data_Control::YesNoDialogue(int dialog, bool FLG)
+#endif
 {
     char ColStr[10] = "";
     int Y;
@@ -556,10 +744,17 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
     Y = 3;
     Y2 = 4;
 
+#ifdef VERSION_PAL
+    if (line) {
+        Y = line;
+        Y2 = line + 1;
+    }
+#else
     if (FLG) {
         Y = 5;
         Y2 = 6;
     }
+#endif
 
     if (!dialog) {
         strcat(ColStr, STR_NO);
@@ -594,28 +789,30 @@ void Data_Control::WriteDataList()
     int pn = saveSys->GetResult();
     int n;
 
-    if ((pn & 0xFFF) != 5) {
-        if ((pn & 0xFFF) != 6) {
-            char StrNo[10] = "", StrDataList[12][20] = { "" };
+#ifdef VERSION_JP
+    if ((pn & 0xFFF) != static_cast<int>(SAVE_NO_CARD_1)) {
+#else
+    if ((pn & 0xFFF) != SAVE_NO_CARD_1 && (pn & 0xFFF) != SAVE_NO_CARD_2) {
+#endif
+        char StrNo[10] = "", StrDataList[12][20] = { "" };
 
-            for (n = 0; n < 12; n++) {
-                dec2sjis(n + 1, StrNo, 2, 2);
-                if (n == m_CurNo) {
-                    sprintf(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
-                }
-                else {
-                    sprintf(StrDataList[n], "%s%s", STR_DATA, StrNo);
-                }
-
-                m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
-                m_KanjiData[n].Disp(StrDataList[n], -1, 1.0f, 1.0f);
+        for (n = 0; n < 12; n++) {
+            dec2sjis(n + 1, StrNo, 2, 2);
+            if (n == m_CurNo) {
+                sprintf(StrDataList[n], "%s%s%s", "#G", STR_DATA, StrNo);
+            }
+            else {
+                sprintf(StrDataList[n], "%s%s", STR_DATA, StrNo);
             }
 
-            m_CurXY.X = Data_X - 14;
-            m_CurXY.Y = Data_Y + m_hi * m_CurNo + 3;
-
-            TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
+            m_KanjiData[n].SetDrawPos(Data_X, Data_Y + m_hi * n);
+            m_KanjiData[n].Disp(StrDataList[n], -1, 1.0f, 1.0f);
         }
+
+        m_CurXY.X = Data_X - 14;
+        m_CurXY.Y = Data_Y + m_hi * m_CurNo + 3;
+
+        TimeAlphaCurDraw(m_CurXY.X, m_CurXY.Y, 0);
     }
 }
 
@@ -650,7 +847,13 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
             dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
             dec2sjis(no + 1, NO, 2, 2);
 
+#ifdef VERSION_JP
+            sprintf(Str_Par, "%s%s　　%s%s%s", STR_DATA, NO, "Ｖｏｌ．", VOLNUM, STR_CLEAR);
+#elif defined(VERSION_KR)
+            sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Ｖｏｌ．", VOLNUM, STR_CLEAR);
+#else
             sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
+#endif
 
             for (n = 0; n < 4; n++) {
                 m_KanjiPar[n].SetColor(6);
@@ -658,7 +861,11 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         }
         else if (infoState->parodyFlag) {
             dec2sjis(no + 1, NO, 2, 2);
+#ifdef VERSION_JP
+            sprintf(Str_Par, "%s%s　　%s", STR_DATA, NO, STR_PARODY);
+#else
             sprintf(Str_Par, "%s%s\x81\x40\x81\x40%s", STR_DATA, NO, STR_PARODY);
+#endif
 
             for (n = 0; n < 4; n++) {
                 m_KanjiPar[n].SetColor(18);
@@ -667,7 +874,11 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         else {
             dec2sjis(no + 1, NO, 2, 2);
 
+#ifdef VERSION_JP
+            sprintf(Str_Par, "%s%s　　　", STR_DATA, NO);
+#else
             sprintf(Str_Par, "%s%s", STR_DATA, NO);
+#endif
 
             for (n = 0; n < 4; n++) {
                 m_KanjiPar[n].SetColor(7);
@@ -679,7 +890,13 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         dec2sjis(infoState->clearFlag, VOLNUM, 1, 0);
         dec2sjis(no + 1, NO, 2, 2);
 
+#ifdef VERSION_JP
+        sprintf(Str_Par, "%s%s　　%s%s%s", STR_DATA, NO, "Ｖｏｌ．", VOLNUM, STR_CLEAR);
+#elif defined(VERSION_KR)
+        sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Ｖｏｌ．", VOLNUM, STR_CLEAR);
+#else
         sprintf(Str_Par, "%s%s  %s%s%s", STR_DATA, NO, "Vol.", VOLNUM, STR_CLEAR);
+#endif
 
         for (n = 0; n < 4; n++) {
             m_KanjiPar[n].SetColor(6);
@@ -698,7 +915,11 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         strcpy(Str_LV, STR_LV);
         strcat(Str_LV, LV);
 
+#if defined(VERSION_JP) || defined(VERSION_KR)
+        sprintf(Str_TIME, "%s　%s：%s：%s", STR_ALLTIME, H, M, S);
+#else
         sprintf(Str_TIME, "%s %s:%s:%s", STR_ALLTIME, H, M, S);
+#endif
 
         m_KanjiPar[3].SetDrawPos(Par_X, Par_Y);
         m_KanjiPar[3].Disp(Str_Par, -1, 1.0f, 1.0f);
@@ -719,6 +940,9 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
 
         SetPosII(&m_KanjiPar[0], Par_X, Par_Y + m_hi);
 
+#ifdef VERSION_JP
+        m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
+#else
         if (m_PrevFlg) {
             if (infoState->status) {
                 m_KanjiPar[0].Disp(STR_NOFLG_DETA, -1, 1.0f, 1.0f);
@@ -730,13 +954,19 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         else {
             m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
         }
+#endif
     }
 }
 
 Data_Control::Data_Control()
 {
     m_pri = 0;
+#ifdef VERSION_KR
     m_MEMORYCARD = 0;
+    m_MEMORYCARD2 = 0;
+#elif defined(VERSION_US) || defined(VERSION_PAL)
+    m_MEMORYCARD = 0;
+#endif
 }
 
 Data_Control::~Data_Control()
@@ -760,7 +990,7 @@ void Data_Control::Init()
     m_dialog = 0;
     m_Pushflg = 0;
     m_Pushcnt = 0;
-    m_RepeatCount = 30;
+    m_RepeatCount = GAME_FRAMES(30);
 
     if (m_pri > 0) {
         m_KanjiLayer = new ccLayer(m_pri, 0);
@@ -780,23 +1010,45 @@ void Data_Control::Init()
 
     switch (volumeNum) {
     case 1:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title1" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
+#endif
         break;
     case 2:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title2" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title2", "TEX_xgtcur00", 1);
+#endif
         break;
     case 3:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title3" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title3", "TEX_xgtcur00", 1);
+#endif
         break;
     case 4:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title4" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title4", "TEX_xgtcur00", 1);
+#endif
         break;
     }
 
     m_hi = 17;
 
     Slot_X = 75;
+#ifdef VERSION_JP
+    Slot_Y = m_hi * 6;
+#elif defined(VERSION_KR)
+    Slot_Y = m_hi * 8;
+#else
     Slot_Y = m_hi * 7;
+#endif
     Data_X = 75;
     Data_Y = m_hi * 6;
     Info_X = 165;
@@ -810,14 +1062,38 @@ void Data_Control::Init()
     m_KanjiDia = new ccKanji[2];
     m_KanjiPar = new ccKanji[4];
 
+#ifdef VERSION_KR
     m_MEMORYCARD = new ccKanji[2];
+    m_MEMORYCARD2 = new ccKanji[2];
+#elif defined(VERSION_PAL)
+    m_MEMORYCARD = new ccKanji[2];
+#if LANGUAGE != LANGUAGE_ENGLISH
+    m_KanjiSlotNo = new ccKanji[2];
+#endif
+#elif defined(VERSION_US)
+    m_MEMORYCARD = new ccKanji[2];
+#endif
 
     for (n = 0; n < 2; n++) {
+#ifdef VERSION_KR
         m_MEMORYCARD[n].SetDrawLayer(m_KanjiLayer);
         m_MEMORYCARD[n].SetColor(7);
+        m_MEMORYCARD2[n].SetDrawLayer(m_KanjiLayer);
+        m_MEMORYCARD2[n].SetColor(7);
+#elif defined(VERSION_US) || defined(VERSION_PAL)
+        m_MEMORYCARD[n].SetDrawLayer(m_KanjiLayer);
+        m_MEMORYCARD[n].SetColor(7);
+#endif
 
         m_KanjiSlot[n].SetDrawLayer(m_KanjiLayer);
         m_KanjiSlot[n].SetColor(7);
+#ifdef VERSION_PAL
+#if LANGUAGE != LANGUAGE_ENGLISH
+
+        m_KanjiSlotNo[n].SetDrawLayer(m_KanjiLayer);
+        m_KanjiSlotNo[n].SetColor(7);
+#endif
+#endif
     }
 
     for (n = 0; n < 4; n++) {
@@ -853,9 +1129,27 @@ void Data_Control::Delete()
     delete[] m_KanjiDia;
     delete[] m_KanjiSlot;
     delete[] m_KanjiData;
+#ifdef VERSION_KR
     if (m_MEMORYCARD) {
         delete[] m_MEMORYCARD;
     }
+    if (m_MEMORYCARD2) {
+        delete[] m_MEMORYCARD2;
+    }
+#elif defined(VERSION_PAL)
+    if (m_MEMORYCARD) {
+        delete[] m_MEMORYCARD;
+    }
+#if LANGUAGE != LANGUAGE_ENGLISH
+    if (m_KanjiSlotNo) {
+        delete[] m_KanjiSlotNo;
+    }
+#endif
+#elif defined(VERSION_US)
+    if (m_MEMORYCARD) {
+        delete[] m_MEMORYCARD;
+    }
+#endif
 }
 
 inline unsigned int KeyIn(unsigned int m, unsigned int key)
@@ -870,7 +1164,7 @@ unsigned char Data_Control::CurRepeat(unsigned int key)
         return 1;
     }
     else if (ccSys->pad[0].unpush & key) {
-        m_RepeatCount = 30;
+        m_RepeatCount = GAME_FRAMES(30);
         m_Pushflg = 0;
         return 0;
     }
@@ -880,7 +1174,11 @@ unsigned char Data_Control::CurRepeat(unsigned int key)
         }
         m_Pushcnt++;
         if (m_Pushcnt == m_RepeatCount) {
+#ifdef VERSION_PAL
+            m_RepeatCount = 10 * 5 / 6;
+#else
             m_RepeatCount = 9;
+#endif
             m_Pushcnt = 2;
             return 1;
         }
@@ -1022,6 +1320,9 @@ int BootMem_Control::Main_Control()
 void BootMem_Control::BootCheck()
 {
     int pn;
+#ifdef VERSION_PAL
+    int line;
+#endif
 
     pn = saveSys->GetResult();
 
@@ -1036,6 +1337,11 @@ void BootMem_Control::BootCheck()
 
         if (!(m_Mask & 1)) {
             if (ccSys->pad[0].push & saveData->assignPADcancel) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                if (!(m_Mask & 4)) {
+                    ccSeOn(7);
+                }
+#endif
                 m_dialog = 0;
                 saveSys->NextProccess(m_dialog);
             }
@@ -1045,7 +1351,15 @@ void BootMem_Control::BootCheck()
             }
         }
 
+#ifdef VERSION_PAL
+        line = 6;
+        if ((pn & 0xFFF) == SAVE_BOOT_CARD_FULL) {
+            line = 8;
+        }
+        YesNoDialogue(m_dialog, line);
+#else
         YesNoDialogue(m_dialog, 1);
+#endif
     }
 
     InfoMessage(pn, 1);
@@ -1066,11 +1380,13 @@ void BootMem_Control::Init()
     m_dialog = 0;
     m_Pushflg = 0;
     m_Pushcnt = 0;
-    m_RepeatCount = 30;
+    m_RepeatCount = GAME_FRAMES(30);
     m_SlotProc = 0;
 
     m_KanjiLayer = new ccLayer(0x82, 0);
+#ifdef VERSION_US
 #pragma stale_hascall(0, 1, 0, 0, 0, 0, 1)
+#endif
     SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f, m_KanjiLayer);
 
     m_Cur = new ccMask(10, 0);
@@ -1078,22 +1394,42 @@ void BootMem_Control::Init()
 
     switch (volumeNum) {
     case 1:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title1" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title1", "TEX_xgtcur00", 1);
+#endif
         break;
     case 2:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title2" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title2", "TEX_xgtcur00", 1);
+#endif
         break;
     case 3:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title3" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title3", "TEX_xgtcur00", 1);
+#endif
         break;
     case 4:
+#ifdef VERSION_PAL
+        m_Cur->SetTex("title4" LANGUAGE_SUFFIX, "TEX_xgtcur00", 1);
+#else
         m_Cur->SetTex("title4", "TEX_xgtcur00", 1);
+#endif
         break;
     }
 
     m_hi = 17;
 
+#ifdef VERSION_PAL
+    Info_X = 40;
+#else
     Info_X = 85;
+#endif
     Info_Y = m_hi * 7.5;
 
     m_KanjiInfo = new ccKanji[5];

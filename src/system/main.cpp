@@ -28,6 +28,10 @@ int main()
 
     ccInitThread();
 
+#ifdef VERSION_PAL
+    nowLoadingFlag = 1;
+#endif
+
     ccStartThread(ccPadThread, 100, 0x800);
     ccStartThread(ccThMother, 2, 0x1000);
 

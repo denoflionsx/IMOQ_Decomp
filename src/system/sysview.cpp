@@ -71,12 +71,12 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     this->w = w;
     this->h = h;
 
-    x *= (float)ccSys->screenW / 512.0f;
-    w *= (float)ccSys->screenW / 512.0f;
-    cx *= (float)ccSys->screenW / 512.0f;
-    y *= (float)ccSys->screenH / 384.0f;
-    h *= (float)ccSys->screenH / 384.0f;
-    cy *= (float)ccSys->screenH / 384.0f;
+    x *= (float)ccSys->screenW / LAYER_W;
+    w *= (float)ccSys->screenW / LAYER_W;
+    cx *= (float)ccSys->screenW / LAYER_W;
+    y *= (float)ccSys->screenH / LAYER_H;
+    h *= (float)ccSys->screenH / LAYER_H;
+    cy *= (float)ccSys->screenH / LAYER_H;
 
     *(ulong*)&scissor = ccScissor((ulong)(0.5f + x), (ulong)(0.5f + x + w) - 1, (ulong)(0.5f + y), (ulong)(0.5f + y + h) - 1);
 
@@ -85,31 +85,40 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     scx = x + cx;
     scy = y + cy;
 
+#ifdef VERSION_JP
+    bboxClipMin[0] = x;
+    bboxClipMin[1] = y;
+    bboxClipMax[0] = x + w;
+    bboxClipMax[1] = y + h;
+#else
     bboxClipMin[0] = (unsigned int)(0.5f + x);
     bboxClipMin[1] = (unsigned int)(0.5f + y);
     bboxClipMax[0] = (unsigned int)(0.5f + (x + w));
     bboxClipMax[1] = (unsigned int)(0.5f + (y + h));
+#endif
 
     SetAspect(ax, ay);
 }
 
 inline void SetLayerScreen(ccView* v)
 {
-    float(*s)[4][4];
-
-    s = (float(*)[4][4])ccSys->spadAdrs;
-    ccSys->spadAdrs += 0x80;
-    sceVu0UnitMatrix(s[0]);
+    class S {
+    public:
+        sceVu0FMATRIX m0;
+        sceVu0FMATRIX m1;
+    };
+    S* s = (S*)ccSpadAlloc(sizeof(S));
+    sceVu0UnitMatrix(s->m0);
     if (v->frot != 0.0f) {
-        sceVu0RotMatrixZ(s[0], s[0], v->frot);
+        sceVu0RotMatrixZ(s->m0, s->m0, v->frot);
     }
 
-    sceVu0UnitMatrix(s[1]);
-    s[1][0][0] = (float)(ccSys->screenW << 4) * v->ax / 512.0f;
-    s[1][1][1] = (float)(ccSys->screenH << 4) * v->ay / 384.0f;
-    s[1][3][0] = (float)(((0x1000 - ccSys->screenW + v->scissor.SCAX0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcx * (unsigned int)ccSys->screenW / 512.0f;
-    s[1][3][1] = (float)(((0x1000 - ccSys->screenH + v->scissor.SCAY0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcy * (unsigned int)ccSys->screenH / 384.0f;
-    sceVu0MulMatrix(v->layer_screen, s[1], s[0]);
+    sceVu0UnitMatrix(s->m1);
+    s->m1[0][0] = (float)(ccSys->screenW << 4) * v->ax / LAYER_W;
+    s->m1[1][1] = (float)(ccSys->screenH << 4) * v->ay / LAYER_H;
+    s->m1[3][0] = (float)(((0x1000 - ccSys->screenW + v->scissor.SCAX0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcx * (unsigned int)ccSys->screenW / LAYER_W;
+    s->m1[3][1] = (float)(((0x1000 - ccSys->screenH + v->scissor.SCAY0 * 2) << 4) + 1) / 2.0f + 16.0f * v->fcy * (unsigned int)ccSys->screenH / LAYER_H;
+    sceVu0MulMatrix(v->layer_screen, s->m1, s->m0);
     ccSys->spadAdrs = (upointer)s;
 }
 

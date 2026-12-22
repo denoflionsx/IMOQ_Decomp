@@ -50,7 +50,11 @@ public:
     ~ccMessage();
     void Disp();
     void Close();
+#ifdef VERSION_JP
+    void CloseInstatnt();
+#else
     void CloseInstant();
+#endif
     void SetMsg(ccMsgData* m, char* n);
     void Open(ccMsgData* m, char* n, int grp, int msgnum);
     void Change(ccMsgData* m, char* n, int grp, int msgnum);
@@ -63,6 +67,15 @@ public:
     void SetInfo(char** mc);
     void OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
     void ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
+
+#ifndef VERSION_US
+    void ChangeInfoNw(char* m0, char* m1, char* m2, char* m3, int g, int n)
+    {
+        ChangeInfo(m0, m1, m2, m3, g, n);
+        windowStatus = 0;
+        windowAlpha = 0;
+    }
+#endif
     void ChangeEpitaph(char* m0, char* m1, char* m2);
     void DispInfo(char* m0, char* m1, char* m2, char* m3);
 
@@ -109,6 +122,22 @@ public:
     void DrawWindow(int h, int v, int n, int col, int a);
 }; /* size 0x1a0 */
 typedef char check_size_ccChatMsg[sizeof(ccChatMsg) == 0x1a0 ? 1 : -1];
+
+#ifdef VERSION_PAL
+// Button icon met in a message string; ccMessage::Disp draws it once its text has been shown
+class ccButtonIcon {
+public:
+    /* 0x00 */ int button;
+    /* 0x04 */ int x;
+    /* 0x08 */ int y;
+    /* 0x0C */ void* str;
+    /* 0x10 */ int index;
+    /* 0x18 */ slong disp;
+}; /* size 0x20 */
+
+void ccSetButtonIcon(int button, int x, int y, void* str, int index);
+void ccDispButtonIcon(void* str, int index);
+#endif
 
 extern ccMessage* ccMsg;
 extern ccChatMsg* ccChat;

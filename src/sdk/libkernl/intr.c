@@ -1,4 +1,5 @@
 #include "eekernel.h"
+#ifndef VERSION_PAL
 #include "eeregs.h"
 
 typedef struct {
@@ -130,6 +131,7 @@ static unsigned char eenull[] = {
     0x0C, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 };
+#endif
 
 extern int _DisableIntc(int cause);
 extern int _EnableIntc(int cause);
@@ -260,6 +262,7 @@ int iDisableDmac(int channel)
     return result;
 }
 
+#ifndef VERSION_PAL
 static void setup(int syscall, void* handler)
 {
     register int number __asm__("$4") = syscall;
@@ -329,3 +332,4 @@ void InitAlarm(void)
         }
     }
 }
+#endif

@@ -1,4 +1,4 @@
-"""Build period libgcc; optionally reproduce its original SDK cwd in a private namespace."""
+"""Build libgcc in the original SDK directory when private mounts are available."""
 import json
 import os
 import shlex
@@ -26,7 +26,7 @@ def compile_module(source, compiler, assembler, flags, directory, kind):
     else:
         staged_cwd = directory
         filename = kind + '-bit.c'
-        # The source-generation rules in GCC's original mips/t-r5900.
+        # From the original GCC mips/t-r5900 rules.
         prefix = '#ifdef __MIPSEL__\n#define FLOAT_BIT_ORDER_MISMATCH\n#endif\n#define US_SOFTWARE_GOFAST\n#define NO_DENORMALS\n'
         if kind == 'fp':
             prefix = '#define FLOAT\n' + prefix + '#define LARGEST_EXPONENT_IS_NORMAL\n'
@@ -79,8 +79,7 @@ def compile_module(source, compiler, assembler, flags, directory, kind):
     if not used_namespace:
         print('libgcc: original SDK cwd unavailable; using ordinary source compilation '
               '(raw ECOFF records the actual build directory)', file=sys.stderr)
-        # Compile the real source beside its header. Only outputs use unique temporary paths.
-        # This keeps ordinary raw objects deterministic without a shared writable work directory.
+        # Keep temporary paths out of the source filenames in ECOFF.
         run_commands(source.parent, commands(source.name))
     inputs = shlex.split((directory / 'source.d').read_text().partition(':')[2].replace('\\\n', ' '))
     if integer:

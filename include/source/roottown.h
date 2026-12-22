@@ -17,23 +17,27 @@ public:
     /* 0x04 */ int cloudFlag;
     /* 0x08 */ float cx;
     /* 0x0C */ float cy;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    /* 0x10 */ ccMask* map[4];
+#else
     /* 0x10 */ ccMask* map[3];
-    /* 0x1C */ int lightNum;
-    /* 0x20 */ ccLight* lightList[20];
-    /* 0x70 */ ccClump* cbg[3];
-    /* 0x7C */ int mapw;
-    /* 0x80 */ int maph;
-    /* 0x84 */ float stepw;
-    /* 0x88 */ float steph;
-    /* 0x8C */ ccBltGrpChunk* bgTexGrp;
-    /* 0x90 */ ccBltGrpChunk* objTexGrp;
-    /* 0x94 */ ccBltGrpChunk* objTexGrp2;
-    /* 0x98 */ ccBltGrpChunk* floorTexGrp;
-    /* 0x9C */ ccAnm* lgtAnm;
-    /* 0xA0 */ STATICMODEL* modelArray[50];
-    /* 0x168 */ STATICOBJECT* anmArray[15];
-    /* 0x1A4 */ ccStream* ccs;
-    /* 0x1A8 */ ccClump* bg;
+#endif
+    /* 0x1C, KR/PAL 0x20 */ int lightNum;
+    /* 0x20, KR/PAL 0x24 */ ccLight* lightList[20];
+    /* 0x70, KR/PAL 0x74 */ ccClump* cbg[3];
+    /* 0x7C, KR/PAL 0x80 */ int mapw;
+    /* 0x80, KR/PAL 0x84 */ int maph;
+    /* 0x84, KR/PAL 0x88 */ float stepw;
+    /* 0x88, KR/PAL 0x8C */ float steph;
+    /* 0x8C, KR/PAL 0x90 */ ccBltGrpChunk* bgTexGrp;
+    /* 0x90, KR/PAL 0x94 */ ccBltGrpChunk* objTexGrp;
+    /* 0x94, KR/PAL 0x98 */ ccBltGrpChunk* objTexGrp2;
+    /* 0x98, KR/PAL 0x9C */ ccBltGrpChunk* floorTexGrp;
+    /* 0x9C, KR/PAL 0xA0 */ ccAnm* lgtAnm;
+    /* 0xA0, KR/PAL 0xA4 */ STATICMODEL* modelArray[50];
+    /* 0x168, KR/PAL 0x16C */ STATICOBJECT* anmArray[15];
+    /* 0x1A4, KR/PAL 0x1A8 */ ccStream* ccs;
+    /* 0x1A8, KR/PAL 0x1AC */ ccClump* bg;
 
     ~ROOTTOWN();
     void SetCenter(float x, float y);
@@ -66,9 +70,14 @@ public:
     virtual void DrawFloor(float*)
     {
     }
-    /* 0x1AC: vtable pointer */
-}; /* size 0x1b0 */
-typedef char check_size_ROOTTOWN[sizeof(ROOTTOWN) == 0x1b0 ? 1 : -1];
+
+    /* 0x1AC, KR/PAL 0x1B0: vtable pointer */
+}; /* size 0x1b4, US 0x1b0, JP 0x1B0 */
+#if defined(VERSION_US) || defined(VERSION_JP)
+typedef char check_size_ROOTTOWN[sizeof(ROOTTOWN) == 0x1B0 ? 1 : -1];
+#else
+typedef char check_size_ROOTTOWN[sizeof(ROOTTOWN) == 0x1b4 ? 1 : -1];
+#endif
 
 class ICONPOS {
 public:

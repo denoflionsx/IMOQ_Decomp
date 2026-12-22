@@ -6,6 +6,9 @@
 #include "source/datatbl.h"
 #include "source/filelib.h"
 #include "source/loaddisp.h"
+#ifndef VERSION_US
+#include "source/sndlib.h"
+#endif
 #include "system/cdvd.h"
 #include "system/font.h"
 #include "system/libccs.h"
@@ -88,12 +91,21 @@ void ccInitFileList()
 int ccFileListDeleteOne(ccFileList* fl)
 {
     int i;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    int j2;
+    int j;
+#else
     int j;
     int j2;
+#endif
     char name[64];
     char* tmp;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    j2 = 0;
+#else
     j = 0;
+#endif
     if (fl->category == -1 || fl->name == 0) {
         return 0;
     }
@@ -121,6 +133,33 @@ int ccFileListDeleteOne(ccFileList* fl)
                     dbgList[i].category = -1;
                     strcpy(dbgList[i].name, "NULL");
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                    for (j = 0; j < sceneFileListNum; j++) {
+                        if (fl->category == sceneFileList[j].category) {
+                            if (strcmp(name, sceneFileList[j].name) == 0) {
+                                sceneFileList[j].category = -1;
+                                strcpy(sceneFileList[j].name, "NULL");
+                                sceneFileList[j].deleteCnt = 0;
+                                for (; j < sceneFileListNum; j++) {
+                                    sceneFileList[j].category = sceneFileList[j + 1].category;
+                                    strcpy(sceneFileList[j].name, sceneFileList[j + 1].name);
+                                    sceneFileList[j].deleteCnt = sceneFileList[j + 1].deleteCnt;
+                                    sceneFileList[j].addFlag = sceneFileList[j + 1].addFlag;
+                                }
+                                break;
+                            }
+                        }
+                    }
+                    sceneFileListNum--;
+
+                    for (j = i; j < sceneFileListNumOld; j++) {
+                        dbgList[j] = dbgList[j + 1];
+                    }
+
+                    for (j = i; j < sceneFileListNumOld; j++) {
+                        ccsLoad[j] = ccsLoad[j + 1];
+                    }
+#else
                     for (j2 = 0; j2 < sceneFileListNum; j2++) {
                         if (fl->category == sceneFileList[j2].category) {
                             if (strcmp(name, sceneFileList[j2].name) == 0) {
@@ -146,6 +185,7 @@ int ccFileListDeleteOne(ccFileList* fl)
                     for (j2 = i; j2 < sceneFileListNumOld; j2++) {
                         ccsLoad[j2] = ccsLoad[j2 + 1];
                     }
+#endif
                     sceneFileListNumOld--;
 
                     return 1;
@@ -349,6 +389,9 @@ void ccFileExistCheck(int loadtype)
     int i;
     int j;
     int num;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    char nameCheck[32];
+#endif
 
     if (existCheckFlag && !loadtype) {
         return;
@@ -374,12 +417,28 @@ void ccFileExistCheck(int loadtype)
             }
             exist[i] = 0;
         }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        // Release only a stream whose file name still matches the old entry
+        if (!exist[i] && ccsLoad[i]) {
+            strcpy(nameCheck, ccsLoad[i]->ccsName);
+            strcat(nameCheck, ".CCS");
+            strupr(nameCheck);
+            if (strcmp(dbgList[i].name, nameCheck) == 0) {
+                delete ccsLoad[i];
+                ccsLoad[i] = 0;
+                dbgList[i].category = -1;
+                strcpy(dbgList[i].name, "NULL");
+            }
+        }
+#else
         if (!exist[i]) {
             delete ccsLoad[i];
             ccsLoad[i] = 0;
             dbgList[i].category = -1;
             strcpy(dbgList[i].name, "NULL");
         }
+#endif
     }
 
     existNum = num;
@@ -394,6 +453,11 @@ void ccLoadResourceFL()
     int sec;
 
     if (sceneFileListNum) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        if (ccSnd) {
+            ccEvVoiceStop();
+        }
+#endif
         ccFileExistCheck(0);
         addFileCheck = 1;
         tsm2 = 0;
@@ -477,6 +541,18 @@ void UngzipTh(ccTscb* tsm)
     }
 }
 
+#ifndef VERSION_US
+static inline ccTscb* StartIdleThread(void (*func)(void*), int pri, int size)
+{
+    ccTscb* t;
+
+    t = ccStartThread(func, pri, size);
+    t->param[0] = 0;
+    t->param[1] = 0;
+    return t;
+}
+#endif
+
 static void ccFileListLoad(void* data)
 {
     ccTscb* tsm;
@@ -486,9 +562,23 @@ static void ccFileListLoad(void* data)
     FILEDATA* fdata;
     FILEDATA* fdcmp1;
     FILEDATA* fdcmp2;
+#ifdef VERSION_US
     int fd, i, j;
     FILELIST tempList;
     int cmp, chgFlag, index, endFlag, category, existFlag, setup;
+#else
+    int fd;
+    int i;
+    int j;
+    FILELIST tempList;
+    int cmp;
+    int chgFlag;
+    int index;
+    int endFlag;
+    int category;
+    int existFlag;
+    int setup;
+#endif
     signed short openNum;
     unsigned int ofsSect;
     ccStreamReader* rb0;
@@ -499,6 +589,10 @@ static void ccFileListLoad(void* data)
     ccTscb* tsm0;
     ccTscb* tsm1;
     int gzip;
+
+#ifndef VERSION_US
+    openfile = 0;
+#endif
 
     tsm = (ccTscb*)data;
     tsm->name = "FILE_LOAD";
@@ -531,6 +625,40 @@ static void ccFileListLoad(void* data)
     cmp = 0;
     endFlag = 0;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    for (i = 0; i < 20; i++) {
+        if (i == sceneFileList[cmp].category) {
+            do {
+                index = cmp;
+                chgFlag = 0;
+                while ((category = sceneFileList[index].category) == sceneFileList[index + 1].category) {
+                    fdcmp1 = searchFname(&sceneFileList[index]);
+                    fdcmp2 = searchFname(&sceneFileList[index + 1]);
+                    if (fdcmp1->ofs > fdcmp2->ofs) {
+                        tempList = sceneFileList[index];
+                        sceneFileList[index] = sceneFileList[index + 1];
+                        sceneFileList[index + 1] = tempList;
+                        chgFlag = 1;
+                    }
+
+                    index++;
+                }
+            } while (chgFlag);
+            while (i == sceneFileList[cmp].category) {
+                cmp++;
+                if (cmp >= sceneFileListNum) {
+                    cmp = 0;
+                    endFlag = 1;
+                    break;
+                }
+            }
+        }
+
+        if (endFlag) {
+            break;
+        }
+    }
+#else
     for (i = 0; i < 20; i++) {
         if (i == sceneFileList[cmp].category) {
             do {
@@ -564,6 +692,7 @@ static void ccFileListLoad(void* data)
             break;
         }
     }
+#endif
 
     setup = 0;
 
@@ -584,11 +713,24 @@ static void ccFileListLoad(void* data)
     openNum = 0;
 
     if (loadCheck()) {
+#ifdef VERSION_US
         if (tsm->param[1] == 0) {
             if (!ccLoadDispCheck()) {
                 ccLoadDispInit();
             }
         }
+#else
+        if (tsm->param[1] == 0 && !ccLoadDispCheck()) {
+            ccLoadDispInit();
+        }
+
+#ifndef VERSION_JP
+        // Flag the load for the sound system
+        if (ccSnd) {
+            ccSnd->rejectWavFlag = 1;
+        }
+#endif
+#endif
     }
 
     rb0 = new ccStreamReader;
@@ -600,12 +742,17 @@ static void ccFileListLoad(void* data)
     ungzip = new ccUngzip;
     ungzip->SetBuffer(rb1, rb0);
 
+#ifdef VERSION_US
     tsm0 = ccStartThread(FileReadTh, 14, 0x800);
     tsm0->param[0] = 0;
     tsm0->param[1] = 0;
     tsm1 = ccStartThread(UngzipTh, 15, 0x10000);
     tsm1->param[0] = 0;
     tsm1->param[1] = 0;
+#else
+    tsm0 = StartIdleThread((void (*)(void*))FileReadTh, 14, 0x800);
+    tsm1 = StartIdleThread((void (*)(void*))UngzipTh, 15, 0x10000);
+#endif
 
     for (i = 0; i < sceneFileListNum; i++) {
         existFlag = 0;
@@ -637,8 +784,12 @@ static void ccFileListLoad(void* data)
         }
         if (!existFlag) {
             if (sceneFileList[i].category == 19) {
+#ifdef VERSION_US
                 openfile = categoryPathTbl[sceneFileList[i].category];
                 strcpy(openDirectFile, openfile);
+#else
+                strcpy(openDirectFile, categoryPathTbl[sceneFileList[i].category]);
+#endif
                 strcat(openDirectFile, sceneFileList[i].name);
                 fd = sceOpen(openDirectFile, 1);
 
@@ -727,6 +878,11 @@ static void ccFileListLoad(void* data)
         }
     }
     else {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        if (ccSnd) {
+            ccSnd->rejectWavFlag = 0;
+        }
+#endif
         tsm->param[0] = 0;
         while (1) {
             tsm->Breath(1);
@@ -811,6 +967,12 @@ static void ccLoadFLStart()
     ccTscb* tsm;
     int i;
     int sec;
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    if (ccSnd) {
+        ccEvVoiceStop();
+    }
+#endif
 
     ccFileExistCheck(1);
     i = 0;

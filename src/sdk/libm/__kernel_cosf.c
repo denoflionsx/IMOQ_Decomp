@@ -11,12 +11,21 @@
 
 float __kernel_cosf(float x, float y)
 {
+#ifdef VERSION_PAL
+    const float C1 = 4.1666667908e-02f;
+    const float C2 = -1.3888889225e-03f;
+    const float C3 = 2.4801587642e-05f;
+    const float C4 = -2.7557314297e-07f;
+    const float C5 = 2.0875723372e-09f;
+    const float C6 = -1.1359647598e-11f;
+#else
     const float C1 = 0x1.555556p-5f;
     const float C2 = -0x1.6c16c2p-10f;
     const float C3 = 0x1.a01a02p-16f;
     const float C4 = -0x1.27e4f8p-22f;
     const float C5 = 0x1.1ee9ecp-29f;
     const float C6 = -0x1.8fae9cp-37f;
+#endif
     float a, hz, z, r, qx;
     int ix;
 

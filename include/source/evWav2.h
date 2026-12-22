@@ -7,5 +7,9 @@ class VOICE_DATA;
 extern VOICE_DATA* evVoiceDataVol2M[];
 extern VOICE_DATA* evVoiceDataVol2S[];
 extern VOICE_DATA* evVoiceDataVol2P[];
+#ifndef VERSION_US
+extern VOICE_DATA* evVoiceDataVol2ME[];
+extern VOICE_DATA* evVoiceDataVol2SE[];
+#endif
 
 #endif

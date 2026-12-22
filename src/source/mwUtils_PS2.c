@@ -11,13 +11,18 @@ void mwInit(void)
 }
 
 // Returns bytes read; -1 error, 0 empty or unreadable
+#ifdef VERSION_JP
+#pragma dont_inline on
+#endif
 int mwBload(char* pFilePath, void* pAddress)
 {
     int rfd;
     void* pBuffer;
     int size;
     int size2;
+#ifndef VERSION_JP
     unsigned char argp[16];
+#endif
 
     size = 0;
     rfd = sceOpen(pFilePath, SCE_RDONLY);
@@ -28,8 +33,10 @@ int mwBload(char* pFilePath, void* pAddress)
 
     if (size > 0) {
         size2 = size;
+#ifndef VERSION_JP
         *(unsigned char*)argp = 0x10;
         sceDevctl("cdrom0:", 0x4382, argp, 1, 0, 0);
+#endif
         pBuffer = pAddress;
         size = sceRead(rfd, pBuffer, size);
         if (size >= 0 && size != size2) {
@@ -43,6 +50,10 @@ int mwBload(char* pFilePath, void* pAddress)
 
     return size;
 }
+
+#ifdef VERSION_JP
+#pragma dont_inline reset
+#endif
 
 typedef struct {
     /* 0x00 */ unsigned char identifier[3];
@@ -86,10 +97,9 @@ asm void mwOverlayNotifyToDebugger(const void* pAddress)
 // clang-format on
 #else
 // The debugger identifies newly loaded code at this call.
-__attribute__((noinline))
-void mwOverlayNotifyToDebugger(const void* pAddress)
+__attribute__((noinline)) void mwOverlayNotifyToDebugger(const void* pAddress)
 {
-    __asm__ volatile ("" : : "r"(pAddress) : "memory");
+    __asm__ volatile("" : : "r"(pAddress) : "memory");
 }
 #endif
 #endif
@@ -168,6 +178,7 @@ int mwDbgVifHandler(int ca)
     ExitHandler();
     return 0;
 }
+
 #ifdef __MWERKS__
 #pragma nofpregforblkmv reset
 #endif

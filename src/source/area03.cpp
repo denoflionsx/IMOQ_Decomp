@@ -14,13 +14,18 @@
 #include "source/camera.h"
 
 #include "source/area03.h"
+#ifndef VERSION_US
+#include "source/menu.h"
+#endif
 #include "source/menuwin.h"
 #include "source/msgtbl.h"
 
+#ifdef VERSION_US
 inline int GetGateMark(ccSaveData* sd, int server)
 {
     return sd->gateListMark[server][1];
 }
+#endif
 
 STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
     { 0, "MDL_se2_1fl1", 0, 0, 100000.0f },
@@ -30,6 +35,12 @@ STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
 LIGHT_INFO eventarea03Light[1] = {
     { 0, "LGT_se2_1lig1" },
 };
+#ifdef VERSION_JP
+inline int GetGateMark(ccSaveData* sd, int server)
+{
+    return sd->gateListMark[server][1];
+}
+#endif
 
 EVENTAREA03::EVENTAREA03()
 {
@@ -45,13 +56,19 @@ EVENTAREA03::EVENTAREA03()
 
     cnt = 0;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    flag = saveData->gateListMark[game->GetServer()][1] & 0x800;
+#else
     flag = GetGateMark(saveData, game->server) & 0x800;
+#endif
 
     ccs = ccStream::GetCCSAdrs("se2_1");
     r = 30;
     g = 30;
     b = 30;
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 0, 1)
+#endif
 
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(150.0f, 4000.0f, 0.0f, 80.0f, fogcolor);
@@ -159,6 +176,7 @@ void EVENTAREA03::DrawFloor()
 void EVENTAREA03::Draw()
 {
     int i;
+#ifndef VERSION_JP
     sceVu0FVECTOR dirc;
     sceVu0FVECTOR area03CamViewStart = { 1322.0f, -1128.0f, 1014.0f, 0.0f };
     sceVu0FVECTOR area03CamPosStart = { 1678.0f, -1433.0f, 1188.0f, 0.0f };
@@ -167,18 +185,22 @@ void EVENTAREA03::Draw()
     sceVu0FVECTOR view;
     sceVu0FVECTOR pos;
     float time;
+#endif
 
     if (!flag) {
         if (cnt == 0) {
+#ifndef VERSION_JP
             changeCamera(3);
             cameraSetView(area03CamViewStart, camID);
             cameraSetPos(area03CamPosStart, camID);
             cameraGetRot(dirc, camID);
             cameraSetRot(dirc, camID);
+#endif
 
             eventMng->MenuBan();
         }
         if (cnt < 140) {
+#ifndef VERSION_JP
             time = cnt / 120.0f;
             if (time > 1.0f) {
                 time = 1.0f;
@@ -195,17 +217,24 @@ void EVENTAREA03::Draw()
             cameraSetPos(pos, camID);
             cameraGetRot(dirc, camID);
             cameraSetRot(dirc, camID);
+#endif
             cnt++;
         }
 
         if (cnt == 140) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            ccMsg->Open(kiteSelfTalk, kiteSelfTalk->GetName(), -1, -1);
+#else
             ccMsg->Open(kiteSelfTalk, 0, -1, -1);
+#endif
             cnt++;
         }
         if (cnt == 141) {
             if (ccMsg->Check(0)) {
                 eventMng->MenuClr();
+#ifndef VERSION_JP
                 changeCamera(1);
+#endif
                 game->ChangeArea(0, 1);
             }
         }
@@ -220,3 +249,31 @@ void EVENTAREA03::Draw()
         }
     }
 }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+EVENTAREA08::EVENTAREA08()
+{
+    int i;
+
+    for (i = 0; i < 50; i++) {
+        modelArray[i] = 0;
+    }
+    for (i = 0; i < 25; i++) {
+        anmArray[i] = 0;
+    }
+    lgtAnm = 0;
+    lightNum = 0;
+    for (i = 0; i < 6; i++) {
+        bg[i] = 0;
+    }
+}
+
+EVENTAREA08::~EVENTAREA08()
+{
+}
+
+void EVENTAREA08::Draw()
+{
+    SetPanelStatus(3, ccMenu);
+}
+#endif

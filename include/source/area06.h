@@ -13,11 +13,13 @@ public:
     /* 0x1C4 */ int dirc;
     /* 0x1D0 */ sceVu0FVECTOR pos;
     /* 0x1E0 */ int anmFlag;
+#ifndef VERSION_JP
     /* 0x1E4 */ int cloudFlag;
-    /* 0x1E8 */ int blk;
-    /* 0x1EC */ ccEff* LensFlare[6];
-    /* 0x204 */ CLOUD* cloud[25];
-    /* 0x268 */ ccStream* effccs;
+#endif
+    /* 0x1E8, JP 0x1E4 */ int blk;
+    /* 0x1EC, JP 0x1E8 */ ccEff* LensFlare[6];
+    /* 0x204, JP 0x200 */ CLOUD* cloud[25];
+    /* 0x268, JP 0x264 */ ccStream* effccs;
 
     EVENTAREA06();
     ~EVENTAREA06();

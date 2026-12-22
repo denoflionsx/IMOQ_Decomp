@@ -6,7 +6,7 @@
 
 class ccEnemy3 : public ccEnemy {
 public:
-    /* 0x340 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
 
     ccEnemy3(ccEntry* ent);
     void think();
@@ -14,9 +14,13 @@ public:
     void moveE3();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350 */
+}; /* size 0x350, JP 0x370 */
 #ifdef __MWERKS__
+#ifdef VERSION_JP
+typedef char check_size_ccEnemy3[sizeof(ccEnemy3) == 0x370 ? 1 : -1];
+#else
 typedef char check_size_ccEnemy3[sizeof(ccEnemy3) == 0x350 ? 1 : -1];
+#endif
 #endif
 
 ccChunkName e3x1AnmTbl[11] = {
@@ -31,12 +35,22 @@ ccChunkName e3m1AnmTbl[11] = {
     "ANM_e3m1atc0", "ANM_e3m1atc1", "ANM_e3m1mag0", "ANM_e3m1mag0", "", "", "ANM_e3m1nut0", "ANM_e3m1mov0", "ANM_e3m1dmg0", "ANM_e3m1dmg1", "ANM_e3m1dwn0",
 };
 
+#ifdef VERSION_JP
+static ccEnemyWpInfo e3s1WpInfo[1] = {
+    { "", "OBJ_t0 r finger0", 8082, 0.8f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 50.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } },
+};
+
+static ccEnemyWpInfo e3m1WpInfo[1] = {
+    { "", "OBJ_t0 r finger0", 8082, 1.0f, 0.0f, 0, 1, 1, { { 85.0f, 25.0f, 60.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } },
+};
+#else
 static ccEnemyWpInfo e3x1WpInfo[2] = {
     { "", "OBJ_t0 l finger0", 0x1F92, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r finger0", 0x1F92, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
 };
 
 // Global: seWavTbl's split data references it
+
 static ccEnemyWpInfo e3s1WpInfo[1] = {
     { "", "OBJ_t0 r finger0", 0x1F92, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 50.0f, 1.0f } } },
 };
@@ -45,6 +59,7 @@ static ccEnemyWpInfo e3m1WpInfo[2] = {
     { "", "OBJ_t0 r finger0", 0x1F92, 0.8f, 0.0f, 0, 1, 1, { { 85.0f, 25.0f, 60.0f, 1.0f } } },
     { "", "OBJ_t0 l hand", 0x1F92, 0.8f, 0.0f, 0, 1, 1, { { 50.0f, 0.0f, 0.0f, 1.0f } } },
 };
+#endif
 
 static void ccDestEnemy3(ccEntryObj* obj);
 
@@ -68,7 +83,9 @@ static void ccDestEnemy3(ccEntryObj* obj)
 
 ccEnemy3::ccEnemy3(ccEntry* ent)
 {
+#ifndef VERSION_JP
     ccEnemySkill* lst;
+#endif
     initEnemy(ent);
 
     actNum = 0;
@@ -101,6 +118,7 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
     }
 
     wc = 0;
+#ifndef VERSION_JP
     switch (eneType) {
     case 0:
         wc = new ccEnemyWeaponCtrl(2, e3x1WpInfo, this);
@@ -116,9 +134,21 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
     }
 
     int i;
+#endif
     switch (eneType) {
+#ifdef VERSION_JP
+    case 0:
+        break;
+#endif
     case 1:
+#ifdef VERSION_JP
+        wc = new ccEnemyWeaponCtrl(1, e3s1WpInfo, this);
+        break;
+#endif
     case 2:
+#ifdef VERSION_JP
+        wc = new ccEnemyWeaponCtrl(1, e3m1WpInfo, this);
+#else
         for (i = 0; i < skillNum; i++) {
             lst = &skillList[i];
             switch (i) {
@@ -132,6 +162,7 @@ ccEnemy3::ccEnemy3(ccEntry* ent)
                 break;
             }
         }
+#endif
         break;
     }
 
@@ -215,9 +246,11 @@ void ccEnemy3::action()
         moveFlag = 1;
     }
 
+#ifndef VERSION_JP
     else if (anmNum == 2 || anmNum == 3) {
         moveFlag = 2;
     }
+#endif
     else {
         moveFlag = 0;
     }
@@ -227,7 +260,9 @@ void ccEnemy3::moveE3()
 {
     switch (actNum) {
     case 0:
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 1, 1)
+#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
@@ -236,7 +271,9 @@ void ccEnemy3::moveE3()
         }
         break;
     case 2:
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 0, 1, 1)
+#endif
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
@@ -245,7 +282,9 @@ void ccEnemy3::moveE3()
     case 3:
 
         if (targetFlag) {
+#ifdef VERSION_US
 #pragma stale_hascall(0, 1)
+#endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
         }
         break;
@@ -255,12 +294,16 @@ void ccEnemy3::moveE3()
         break;
     case 4:
 
+#ifdef VERSION_US
 #pragma stale_hascall(1, 0, 1, 1)
+#endif
 
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
+#ifdef VERSION_US
 #pragma stale_hascall(0, 1)
+#endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
         }

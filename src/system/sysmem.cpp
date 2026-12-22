@@ -21,6 +21,10 @@ ccHeapFreeList2 ccHeapFree::freeTbl[257];
 
 void ccHeap::InitFirst()
 {
+#ifdef VERSION_JP
+    s32 end;
+    s32 stack_size;
+#endif
     s32 heap_size;
     ccHeap* ht;
     ccHeap* he;
@@ -30,7 +34,13 @@ void ccHeap::InitFirst()
         ccHalt();
     }
 
+#ifdef VERSION_JP
+    end = reinterpret_cast<spointer>(_end);
+    stack_size = reinterpret_cast<spointer>(_stack_size);
+    heap_size = 0x1ffe000 - (end + (stack_size + 0x1000) + 0x1000);
+#else
     heap_size = 0x1ffe000 - (static_cast<s32>(reinterpret_cast<upointer>(_end) + (reinterpret_cast<upointer>(_stack_size) + 0x1000)) + 0x1000);
+#endif
 
     ht = static_cast<ccHeap*>(malloc(heap_size - 0x10));
     if (ht == 0) {
@@ -133,8 +143,13 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
     int dif;
     ccHeap* before;
     ccHeap* next;
+#ifdef VERSION_US
     ccHeap* now;
     ccHeapFree* free;
+#else
+    ccHeapFree* free;
+    ccHeap* now;
+#endif
     ccHeap* top;
     unsigned int fsize;
     unsigned int al;

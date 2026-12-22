@@ -103,8 +103,12 @@ public:
     /* 0x2E */ unsigned char actFlag;
     /* 0x2F */ unsigned char actCtrlNum;
     /* 0x30 */ ccPadActCtrl actCtrl[4];
+#ifdef VERSION_JP
+    /* 0x40 */ signed short actErr;
+#else
     /* 0x40 */ unsigned char actErr;
     /* 0x41 */ unsigned char press;
+#endif
     /* 0x42 */ unsigned char id;
     /* 0x43 */ unsigned char connect;
     /* 0x44 */ unsigned char repeatCnt;
@@ -306,6 +310,13 @@ inline void* ccSpadAlloc(int size)
     return p;
 }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+static inline char* ccSysMenuDash()
+{
+    return "----";
+}
+#endif
+
 inline ccSysMenuItem::ccSysMenuItem()
 {
     x = 0;
@@ -313,7 +324,11 @@ inline ccSysMenuItem::ccSysMenuItem()
     event = 0;
     status = 0;
     next = 0;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    name = ccSysMenuDash();
+#else
     name = "----";
+#endif
 }
 
 inline ccSysMenu::ccSysMenu()
@@ -323,7 +338,11 @@ inline ccSysMenu::ccSysMenu()
     event = 0;
     status = 0;
     next = 0;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    name = ccSysMenuDash();
+#else
     name = "----";
+#endif
     root = 0;
     activeItem = 0;
     itemMax = 0;
@@ -336,7 +355,11 @@ inline ccSysSubMenu::ccSysSubMenu()
     event = 0;
     status = 0;
     next = 0;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    name = ccSysMenuDash();
+#else
     name = "----";
+#endif
     root = 0;
     activeItem = 0;
     itemMax = 0;
@@ -350,7 +373,11 @@ inline ccSysMenuItemPush::ccSysMenuItemPush()
     event = 0;
     status = 0;
     next = 0;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    name = ccSysMenuDash();
+#else
     name = "----";
+#endif
 }
 
 inline ccSysMenuItemOnOff::ccSysMenuItemOnOff()
@@ -360,7 +387,11 @@ inline ccSysMenuItemOnOff::ccSysMenuItemOnOff()
     event = 0;
     status = 0;
     next = 0;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    name = ccSysMenuDash();
+#else
     name = "----";
+#endif
     sw = 0;
 }
 
@@ -371,7 +402,11 @@ inline ccSysMenuItemSel::ccSysMenuItemSel()
     event = 0;
     status = 0;
     next = 0;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    name = ccSysMenuDash();
+#else
     name = "----";
+#endif
     sw = 0;
     swnum = 0;
     swmes = 0;

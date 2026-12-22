@@ -8,6 +8,7 @@
 #include "source/menuwin.h"
 #include "source/message.h"
 #include "source/mother.h"
+#include "source/save_menu.h"
 #include "source/sdmng.h"
 #include "source/sndlib.h"
 #include "system/fade.h"
@@ -48,10 +49,145 @@ static inline char* NextName(ccDtMenu* m, short*& d)
 }
 
 // Layout: disp type, width, item count, then item pages
+#ifdef VERSION_JP
+static signed short defOptionMenu[8] = { 7, 9, 5, 2, 3, 4, 5, 6 };
+static signed short defTitleOptionMenu[7] = { 5, 9, 4, 2, 3, 4, 5 };
+#elif defined(VERSION_PAL)
+static signed short defOptionMenuAll[10] = { 7, 9, 7, 2, 3, 4, 5, 10, 11, 6 };
+static signed short defTitleOptionMenuAll[9] = { 5, 9, 6, 2, 3, 4, 5, 10, 11 };
+static signed short defOptionMenu[9] = { 7, 9, 6, 2, 3, 4, 5, 11, 6 };
+static signed short defTitleOptionMenu[8] = { 5, 9, 5, 2, 3, 4, 5, 11 };
+#else
 static signed short defOptionMenu[10] = { 7, 9, 7, 2, 3, 4, 5, 10, 11, 6 };
 static signed short defTitleOptionMenu[9] = { 5, 9, 6, 2, 3, 4, 5, 10, 11 };
+#endif
 static signed short defDialogMenu[5] = { 11, 6, 2, -1, -1 };
 static signed short defNothingMenu[3] = { 4, 0, 0 };
+
+#ifdef VERSION_JP
+static ccMenuElement dtMenuElementData[11] = {
+    { "オプション", "OPTION", defOptionMenu },
+    { "オプション", 0, defTitleOptionMenu },
+    { "コントローラ", 0, defNothingMenu },
+    { "バイブレーション", 0, defNothingMenu },
+    { "画面位置調整", 0, defNothingMenu },
+    { "サウンド", 0, defNothingMenu },
+    { "タイトルに戻る", 0, defDialogMenu },
+    { "フェード", 0, defNothingMenu },
+    { "セーブ選択", 0, defDialogMenu },
+    { "セーブ", 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+};
+#elif defined(VERSION_KR)
+static ccMenuElement dtMenuElementData[13] = {
+    { "옵션", "OPTION", defOptionMenu },
+    { "옵션", 0, defTitleOptionMenu },
+    { "컨트롤러", 0, defNothingMenu },
+    { "진동", 0, defNothingMenu },
+    { "화면위치조절", 0, defNothingMenu },
+    { "사운드", 0, defNothingMenu },
+    { "타이틀로 돌아간다", 0, defDialogMenu },
+    { "\x83\x74\x83\x46\x81\x5B\x83\x68", 0, defNothingMenu },
+    { "\x83\x5A\x81\x5B\x83\x75\x91\x49\x91\xF0", 0, defDialogMenu },
+    { "\x83\x5A\x81\x5B\x83\x75", 0, defNothingMenu },
+    { "음성", 0, defNothingMenu },
+    { "영상자막", 0, defNothingMenu },
+    { 0, 0, defNothingMenu },
+};
+#elif defined(VERSION_PAL)
+#include "source/dtmenu_text.inc"
+
+// Splits a help string into up to three lines and opens the window with them
+void ccOpenInfoStr(char* str)
+{
+    char* str0;
+    char* str1;
+    char* str2;
+    slong n;
+
+    n = 1;
+    str0 = ccKanjiStrSeparate(str, 0);
+    str1 = ccKanjiStrSeparate(str, 1);
+    str2 = ccKanjiStrSeparate(str, 2);
+
+    if (str1 && *str1) {
+        n++;
+    }
+    if (str2 && *str2) {
+        n++;
+    }
+
+    if (n == 1) {
+        ccMsg->OpenInfo(str0, 0, 0, 0, -1, -1);
+    }
+    else if (n == 2) {
+        ccMsg->OpenInfo(str0, str1, 0, 0, -1, -1);
+    }
+    else {
+        ccMsg->OpenInfo(str0, str1, str2, 0, -1, -1);
+    }
+}
+
+void ccOpenInfoStr(char* str, int grp, int msgnum)
+{
+    char* str0;
+    char* str1;
+    char* str2;
+    slong n;
+
+    n = 1;
+    str0 = ccKanjiStrSeparate(str, 0);
+    str1 = ccKanjiStrSeparate(str, 1);
+    str2 = ccKanjiStrSeparate(str, 2);
+
+    if (str1 && *str1) {
+        n++;
+    }
+    if (str2 && *str2) {
+        n++;
+    }
+
+    if (n == 1) {
+        ccMsg->OpenInfo(str0, 0, 0, 0, grp, msgnum);
+    }
+    else if (n == 2) {
+        ccMsg->OpenInfo(str0, str1, 0, 0, grp, msgnum);
+    }
+    else {
+        ccMsg->OpenInfo(str0, str1, str2, 0, grp, msgnum);
+    }
+}
+
+void ccChangeInfoStr(char* str)
+{
+    char* str0;
+    char* str1;
+    char* str2;
+    slong n;
+
+    n = 1;
+    str0 = ccKanjiStrSeparate(str, 0);
+    str1 = ccKanjiStrSeparate(str, 1);
+    str2 = ccKanjiStrSeparate(str, 2);
+
+    if (str1 && *str1) {
+        n++;
+    }
+    if (str2 && *str2) {
+        n++;
+    }
+
+    if (n == 1) {
+        ccMsg->ChangeInfo(str0, 0, 0, 0, -1, -1);
+    }
+    else if (n == 2) {
+        ccMsg->ChangeInfo(str0, str1, 0, 0, -1, -1);
+    }
+    else {
+        ccMsg->ChangeInfo(str0, str1, str2, 0, -1, -1);
+    }
+}
+#else
 static ccMenuElement dtMenuElementData[13] = {
     { "Options", "OPTION", defOptionMenu },
     { "Options", 0, defTitleOptionMenu },
@@ -67,10 +203,13 @@ static ccMenuElement dtMenuElementData[13] = {
     { "Movie Text", 0, defNothingMenu },
     { 0, 0, defNothingMenu },
 };
+#endif
 static void ccThDtMenuDelete(void* p)
 {
     delete (ccDtMenu*)p;
+#ifndef VERSION_JP
     dtMenu = 0;
+#endif
 }
 
 static void ccThDtMenuDeleteInstant(void* p)
@@ -100,6 +239,19 @@ ccDtMenu::ccDtMenu()
     dispFlag = 1;
     menuLayer = new ccLayer(0xF2, 0);
     ccLayer::active = menuLayer;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    {
+        ccLayer* layer = menuLayer;
+        float origin = 0.0f;
+        float width = 512.0f;
+        float height = 384.0f;
+        float centerX = 256.0f;
+        float centerY = 192.0f;
+        float scaleX = 1.0f;
+
+        layer->SetFrame(origin, origin, width, height, centerX, centerY, scaleX, 0.85714287f);
+    }
+#else
     {
         ccLayer* layer = menuLayer;
         float origin = 0.0f;
@@ -109,6 +261,7 @@ ccDtMenu::ccDtMenu()
 
         layer->SetFrame(origin, origin, width, 384.0f, centerX, 192.0f, scaleX, 0.85714287f);
     }
+#endif
 
     ccInitMenuWindow(menuLayer);
     menuWindow = new ccMenuWindow;
@@ -165,9 +318,24 @@ void ccDtMenu::InitMenuList()
 {
     int i;
 
+#ifdef VERSION_JP
+    for (i = 0; i < 11; i++) {
+        INIT_MENU_LIST_ENTRY(menuListDt[i], dtMenuElementData[i]);
+    }
+#elif defined(VERSION_PAL)
+    for (i = 0; i < 13; i++) {
+        if (!volumeClearFlag) {
+            INIT_MENU_LIST_ENTRY(menuListDt[i], dtMenuElementData[i]);
+        }
+        else {
+            INIT_MENU_LIST_ENTRY(menuListDt[i], dtMenuElementDataAll[i]);
+        }
+    }
+#else
     for (i = 0; i < 13; i++) {
         INIT_MENU_LIST_ENTRY(menuListDt[i], dtMenuElementData[i]);
     }
+#endif
 }
 
 void ccDtMenu::Disp()
@@ -217,7 +385,11 @@ void ccDtMenu::Disp()
             x = 0xC1;
             y = 0x98;
             if (game->status == 1) {
+#ifdef VERSION_JP
+                y += 24;
+#else
                 y += 12;
+#endif
             }
 
             w = ml->x;
@@ -240,7 +412,7 @@ void ccDtMenu::Disp()
         }
 
         if (ml->disp != 4) {
-            menuKanji->SetClm(16, 0, 0, 1);
+            menuKanji->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
             for (i = 0; i < ml->y; i++) {
                 menuKanji->SetColor(7);
                 if (ml->select == i) {
@@ -303,12 +475,14 @@ void ccDtMenu::ExceptionDisp()
     case 9:
         SaveMenuDisp();
         break;
+#ifndef VERSION_JP
     case 10:
         VoiceMenuDisp();
         break;
     case 11:
         StrwinMenuDisp();
         break;
+#endif
     }
 }
 
@@ -319,7 +493,11 @@ void ccDtMenu::StillOff()
     menuLayer->OnFlipExcept();
 }
 
+#ifdef VERSION_JP
+inline void ccDtMenu::OpenMenu(short n)
+#else
 void ccDtMenu::OpenMenu(short n)
+#endif
 {
     openReqNum = -1;
     menu = menuNext = n;
@@ -338,9 +516,13 @@ void ccDtMenu::OpenMenu(short n)
             DecFlip(game->layer);
         }
 
+#ifdef VERSION_JP
+        ccSeOn(0x10);
+#else
         if (menu != 7) {
             ccSeOn(0x10);
         }
+#endif
     }
 
     menuWindow->InitCursol(0);
@@ -349,7 +531,11 @@ void ccDtMenu::OpenMenu(short n)
 
 int ccDtMenu::CheckMenuType()
 {
+#ifdef VERSION_JP
+    return menu != menuNext ? 10 : menu;
+#else
     return menu != menuNext ? 12 : menu;
+#endif
 }
 
 // Flag bit 1: clamp instead of wrap
@@ -360,11 +546,29 @@ void ccDtMenu::Select(int a, int flag)
     if (ml->y > 0) {
         if (ccSys->pad[0].repeat & 0x1000) {
             ml->select--;
+#ifdef VERSION_JP
+            if (game->GetStatus() != 1) {
+                ccSeOn(0x11);
+            }
+            else {
+                ccSeOn(6);
+            }
+#else
             ccSeOn(0x11);
+#endif
         }
         else if (ccSys->pad[0].repeat & 0x4000) {
             ml->select++;
+#ifdef VERSION_JP
+            if (game->GetStatus() != 1) {
+                ccSeOn(0x11);
+            }
+            else {
+                ccSeOn(6);
+            }
+#else
             ccSeOn(0x11);
+#endif
         }
 
         if (ml->select < 0) {
@@ -443,9 +647,20 @@ void ccDtMenu::SelectXY(int xmin, int xmax, int ymin, int ymax, int flag, int dx
 }
 
 // Switches pages once the old one has closed
+#ifdef VERSION_JP
+static inline void ChangeMenu(ccDtMenu* m)
+{
+    if (m->CheckMenuType() == 10) {
+#elif defined(VERSION_US)
 static inline void ChangeMenu(ccDtMenu* m)
 {
     if (m->CheckMenuType() == 12) {
+#else
+static inline void ChangeMenu()
+{
+    if (dtMenu->CheckMenuType() == 12) {
+        ccDtMenu* m = dtMenu;
+#endif
         if (m->menuStatus == 0) {
             m->menu = m->menuNext;
             if (m->menu != -1) {
@@ -463,6 +678,11 @@ void ccThDtMenu(void* data)
 
     tscb->name = "DT MENU";
     tscb->mask |= 2;
+#ifdef VERSION_PAL
+    while (!bootCheckEndFlag) {
+        tscb->Breath(1);
+    }
+#endif
     dtMenu = new ccDtMenu;
     SetDeleteFunc(tscb, ccThDtMenuDelete, dtMenu);
     SetInstantFunc(tscb, ccThDtMenuDeleteInstant, dtMenu);
@@ -472,13 +692,23 @@ void ccThDtMenu(void* data)
             dtMenu->OpenMenu(dtMenu->GetOpenReqNum());
         }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        ChangeMenu();
+#else
         ChangeMenu(dtMenu);
+#endif
         switch (dtMenu->CheckMenuType()) {
         case -1:
+#ifdef VERSION_JP
+            if (game->enableReset && game->GetStatus() != 1 && (ccSys->pad[0].push & SCE_PADstart) && !dtMenu->forbid && eventMng->CheckOperate(11, 0)) {
+                dtMenu->openReqNum = 0;
+            }
+#else
             if (game->enableReset && game->GetStatus() != 1 && (ccSys->pad[0].push & SCE_PADstart) && !dtMenu->forbid && eventMng->CheckOperate(11, 0)
                 && eventMng->CheckOperate(0x1C, 0)) {
                 dtMenu->OpenMenu(0);
             }
+#endif
             break;
         case 0:
             dtMenu->SystemMenu();
@@ -501,12 +731,14 @@ void ccThDtMenu(void* data)
         case 6:
             dtMenu->ResetMenu();
             break;
+#ifndef VERSION_JP
         case 10:
             dtMenu->VoiceMenu();
             break;
         case 11:
             dtMenu->StrwinMenu();
             break;
+#endif
         case 7:
             dtMenu->FadeMenu();
             break;
@@ -516,12 +748,19 @@ void ccThDtMenu(void* data)
         case 9:
             dtMenu->SaveMenu();
             break;
+#ifdef VERSION_JP
+        case 10:
+#else
         case 12:
+#endif
             break;
         }
 
         if (dtMenu->dispFlag) {
             dtMenu->Disp();
+#ifdef VERSION_PAL
+            ccCheckPadLost();
+#endif
         }
     }
 }
@@ -529,11 +768,18 @@ void ccThDtMenu(void* data)
 void ccDtMenu::SystemMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
+#if defined(VERSION_US) || defined(VERSION_JP)
     int key;
     int i;
     short n;
+#endif
     char* str;
     short* data;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    short n;
+    int i;
+    int key;
+#endif
 
     switch (proccess) {
     case 0:
@@ -543,14 +789,14 @@ void ccDtMenu::SystemMenu()
         n = CurList(this)->y;
         str[0] = 0;
         for (i = 0; i < n; i++) {
-            ccKanjiStrcat(str, NextName(this, data), 16);
+            ccKanjiStrcat(str, NextName(this, data), MENU_TEXT_COLUMNS);
         }
 
         menuKanji->Extract(str);
         ccSys->spadAdrs = (upointer)str;
         if (game->GetStatus() != 1) {
             if (fade == -1) {
-                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+                fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, LAYER_W, 448.0f);
             }
         }
         else {
@@ -767,6 +1013,10 @@ void ccDtMenu::ControllerMenuDisp()
     float y;
     int i;
     char* str;
+#ifdef VERSION_PAL
+    slong dx;
+    slong dy;
+#endif
 
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
@@ -775,7 +1025,7 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->SetPos(x, y);
     str = ml->element->strT;
     menuWindow->DispSquare(ml->x, ml->y, str);
-    menuKanji->SetClm(16, 0, 0, 1);
+    menuKanji->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
     y += 16.0f;
     for (i = 0; i < ml->y; i++) {
         if (game->status == 1) {
@@ -825,7 +1075,7 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
     settingKanji[0]->Extract(ctrlMenuStrBtn);
-    settingKanji[0]->SetClm(16, 0, 0, 1);
+    settingKanji[0]->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
     settingKanji[0]->SetColor(7);
     settingKanji[0]->SetAlpha(alpha);
     menuWindow->SetType(2);
@@ -844,12 +1094,20 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x10, 1);
     settingKanji[0]->SetPos(16.0f + x, y);
+#if defined(VERSION_JP) || defined(VERSION_KR)
+    settingKanji[0]->MakePacket(2, 1);
+#else
     settingKanji[0]->MakePacket(3, 1);
+#endif
     y += 20.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x13, 1);
     settingKanji[0]->SetPos(16.0f + x, y);
+#if defined(VERSION_JP) || defined(VERSION_KR)
+    settingKanji[0]->MakePacket(3, 1);
+#else
     settingKanji[0]->MakePacket(2, 1);
+#endif
 
     x = 179.0f;
     y = 300.0f;
@@ -895,7 +1153,7 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
     settingKanji[1]->Extract(ctrlMenuStrMov);
-    settingKanji[1]->SetClm(16, 0, 0, 1);
+    settingKanji[1]->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
     settingKanji[1]->SetColor(7);
     settingKanji[1]->SetAlpha(alpha);
     menuWindow->SetType(3);
@@ -911,7 +1169,7 @@ void ccDtMenu::ControllerMenuDisp()
     settingKanji[1]->MakePacket(1, 1);
 
     settingKanji[2]->Extract(ctrlMenuStrCam);
-    settingKanji[2]->SetClm(16, 0, 0, 1);
+    settingKanji[2]->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
     settingKanji[2]->SetColor(7);
     settingKanji[2]->SetAlpha(alpha);
     x = 347.0f;
@@ -922,10 +1180,24 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->SetType(3);
     x += 12.0f;
     y += 16.0f;
+#ifdef VERSION_PAL
+    dx = 0;
+    dy = 0;
+    if (saveData->camType == 2 || saveData->camType == 3) {
+        dx = 12;
+        dy = 20;
+    }
+    menuWindow->SetPos(x + dx, y + dy);
+#else
     menuWindow->SetPos(x, y);
+#endif
     menuWindow->MakePacket(1, 1);
     x += 24.0f;
+#ifdef VERSION_PAL
+    switch (saveData->camType) {
+#else
     switch (GetCamType(saveData)) {
+#endif
     case 0:
     case 1:
         settingKanji[2]->SetPos(x, y);
@@ -937,6 +1209,9 @@ void ccDtMenu::ControllerMenuDisp()
     case 2:
     case 3:
         y += 10.0f;
+#ifdef VERSION_PAL
+        x += 30.0f;
+#endif
         settingKanji[2]->SetPos(x, y);
         settingKanji[2]->MakePacket(2, 1);
         break;
@@ -950,6 +1225,9 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->SetType(2);
     x += 14.0f;
     y += 16.0f;
+#ifdef VERSION_PAL
+    x += 10.0f;
+#endif
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x20, 1);
     menuWindow->MakePacket(0x21, 1);
@@ -983,6 +1261,9 @@ void ccDtMenu::ControllerMenuDisp()
 
     x = 323.0f;
     y = 56.0f;
+#ifdef VERSION_PAL
+    x += 10.0f;
+#endif
     y += 16.0f;
     menuWindow->SetPos(x, y);
     menuWindow->MakePacket(0x24, 1);
@@ -990,7 +1271,11 @@ void ccDtMenu::ControllerMenuDisp()
     switch (saveData->camType) {
     case 0:
     case 1:
+#ifdef VERSION_PAL
+        settingKanji[2]->SetPos(20.0f + (-20.0f + (32.0f + x)), y);
+#else
         settingKanji[2]->SetPos(46.0f + x, y);
+#endif
         settingKanji[2]->MakePacket(2, 1);
         break;
     case 2:
@@ -1022,68 +1307,132 @@ void ccDtMenu::ControllerMenuDisp()
     case 0:
         x = 165.0f;
         y = 60.0f;
+#ifdef VERSION_PAL
+        x += 10.0f;
+        y += 6.0f;
+#endif
         menuWindow->OnCtrl(0x20);
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0xE, 1);
+#ifdef VERSION_PAL
+        menuWindow->SetPos(x, 16.0f + y);
+#else
         menuWindow->SetPos(165.0f, 76.0f);
+#endif
         menuWindow->MakePacket(0x20, 1);
         menuWindow->OffCtrl(0x20);
         x = 355.0f;
         y = 60.0f;
+#ifdef VERSION_PAL
+        x += -40.0f;
+        y += 6.0f;
+#endif
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0xE, 1);
+#ifdef VERSION_PAL
+        menuWindow->SetPos(x, 16.0f + y);
+#else
         menuWindow->SetPos(355.0f, 76.0f);
+#endif
         menuWindow->MakePacket(0x20, 1);
         break;
     case 1:
         x = 165.0f;
         y = 56.0f;
+#ifdef VERSION_PAL
+        x += 10.0f;
+        y += 6.0f;
+#endif
         menuWindow->OnCtrl(0x40);
         menuWindow->OnCtrl(0x20);
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0x20, 1);
+#ifdef VERSION_PAL
+        menuWindow->SetPos(x, 16.0f + y);
+#else
         menuWindow->SetPos(165.0f, 72.0f);
+#endif
         menuWindow->MakePacket(0xE, 1);
         menuWindow->OffCtrl(0x20);
         x = 355.0f;
         y = 56.0f;
+#ifdef VERSION_PAL
+        x += -40.0f;
+        y += 6.0f;
+#endif
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0x20, 1);
+#ifdef VERSION_PAL
+        menuWindow->SetPos(x, 16.0f + y);
+#else
         menuWindow->SetPos(355.0f, 72.0f);
+#endif
         menuWindow->MakePacket(0xE, 1);
         menuWindow->OffCtrl(0x40);
         break;
     case 2:
         x = 345.0f;
         y = 290.0f;
+#ifdef VERSION_PAL
+        x += 12.0f;
+        y += 22.0f;
+#endif
         menuWindow->OnCtrl(0x20);
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0xE, 1);
+#ifdef VERSION_PAL
+        menuWindow->SetPos(x, 16.0f + y);
+#else
         menuWindow->SetPos(345.0f, 306.0f);
+#endif
         menuWindow->MakePacket(0x20, 1);
         menuWindow->OffCtrl(0x20);
         x = 375.0f;
         y = 290.0f;
+#ifdef VERSION_PAL
+        x += 12.0f;
+        y += 22.0f;
+#endif
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0xE, 1);
+#ifdef VERSION_PAL
+        menuWindow->SetPos(x, 16.0f + y);
+#else
         menuWindow->SetPos(375.0f, 306.0f);
+#endif
         menuWindow->MakePacket(0x20, 1);
         break;
     case 3:
         x = 345.0f;
         y = 286.0f;
+#ifdef VERSION_PAL
+        x += 12.0f;
+        y += 22.0f;
+#endif
         menuWindow->OnCtrl(0x40);
         menuWindow->OnCtrl(0x20);
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0x20, 1);
+#ifdef VERSION_PAL
+        menuWindow->SetPos(x, 16.0f + y);
+#else
         menuWindow->SetPos(345.0f, 302.0f);
+#endif
         menuWindow->MakePacket(0xE, 1);
         menuWindow->OffCtrl(0x20);
         x = 375.0f;
         y = 286.0f;
+#ifdef VERSION_PAL
+        x += 12.0f;
+        y += 22.0f;
+#endif
         menuWindow->SetPos(x, y);
         menuWindow->MakePacket(0x20, 1);
+#ifdef VERSION_PAL
+        menuWindow->SetPos(x, 16.0f + y);
+#else
         menuWindow->SetPos(375.0f, 302.0f);
+#endif
         menuWindow->MakePacket(0xE, 1);
         menuWindow->OffCtrl(0x40);
         break;
@@ -1177,7 +1526,7 @@ void ccDtMenu::VibrationMenuDisp()
 
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
-    menuKanji->SetClm(16, 0, 0, 1);
+    menuKanji->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
         if (game->status == 1) {
             if (ml->select == i) {
@@ -1283,12 +1632,20 @@ void ccDtMenu::ScreenMenuDisp()
     font->ctrl |= 0x10;
     font->SetAlpha(alpha);
     font->SetPos(216.0f, 204.0f);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    font->MakePacketStr("X :", 0);
+#else
     str = "X :";
     font->MakePacketStr(str, 0);
+#endif
     font->MakeSignedNum(3, ml->sx / 3 - 16);
     font->SetPos(216.0f, 224.0f);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    font->MakePacketStr("Y :", 0);
+#else
     str = "Y :";
     font->MakePacketStr(str, 0);
+#endif
     font->MakeSignedNum(3, ml->sy - 16);
     font = fontDef;
     menuWindowA->SetColor(10);
@@ -1471,7 +1828,7 @@ void ccDtMenu::SoundMenuDisp()
     menuWindow->DispSquare(12, 10, 0);
     x += 14.0f;
     menuKanji->Extract(soundMenuStr);
-    menuKanji->SetClm(16, 0, 0, 1);
+    menuKanji->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
     y += 20.0f;
     menuWindow->SetPos(12.0f + x, 16.0f + y);
     menuWindow->DispSlideBar(8, temp[0], 32);
@@ -1571,8 +1928,12 @@ void ccDtMenu::ResetMenu()
         menuKanji->Extract(str);
         ml->select = 1;
         waitCount = 0;
+#ifdef VERSION_PAL
+        ccOpenInfoStr(resetMenuInfo[0]);
+#else
         str = resetMenuInfo[0];
         ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+#endif
         proccess++;
         break;
     case 1:
@@ -1692,7 +2053,7 @@ void ccDtMenu::FadeMenu()
     switch (proccess) {
     case 0:
         if (fade == -1) {
-            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            fade = menuFade->EntryFade(6, 0, 0x60000000, 0.0f, 0.0f, LAYER_W, 448.0f);
         }
 
         menuStatus = 0;
@@ -1700,7 +2061,11 @@ void ccDtMenu::FadeMenu()
         break;
     case 1:
         if (externFlag) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            menuFade->ContinueFade(fade, 10, 0);
+#else
             menuFade->ContinueFade(fade, 6, 0);
+#endif
             proccess++;
         }
         break;
@@ -1731,7 +2096,9 @@ void ccDtMenu::SaveSelMenu()
     char* str;
     int n;
     char* m1;
+#if defined(VERSION_US) || defined(VERSION_PAL)
     char* m2;
+#endif
 
     switch (proccess) {
     case 0:
@@ -1809,12 +2176,17 @@ void ccDtMenu::SaveSelMenu()
     }
 
     str = clearFlagStr[n];
+#if defined(VERSION_US) || defined(VERSION_PAL)
     m2 = ccKanjiStrSeparate(str, 2);
+#endif
     m1 = ccKanjiStrSeparate(str, 1);
+#if defined(VERSION_JP) || defined(VERSION_KR)
+    ccMsg->DispInfo(ccKanjiStrSeparate(str, 0), m1, 0, 0);
+#else
     ccMsg->DispInfo(ccKanjiStrSeparate(str, 0), m1, m2, 0);
+#endif
 }
 
-// Result bits 0x3000: wait for OK; 0x8000: yes/no prompt
 void ccDtMenu::SaveMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -1842,7 +2214,13 @@ void ccDtMenu::SaveMenu()
             exceptionDisp = 1;
             menuStatus = 1;
             ml->disp = 4;
+#ifdef VERSION_JP
+            ml->x = 9;
+#elif defined(VERSION_KR)
+            ml->x = 16;
+#else
             ml->x = 11;
+#endif
             ml->y = 2;
             saveSys->SlotSelectReq();
             menuWindow->InitCursol(1);
@@ -1908,7 +2286,11 @@ void ccDtMenu::SaveMenu()
         }
         break;
     case 5:
+#ifdef VERSION_JP
+        if (saveSys->result == 0x16) {
+#else
         if (saveSys->result == 0x19) {
+#endif
             exceptionDisp = 2;
             menuStatus = 1;
             ml->select = ml->page;
@@ -1995,10 +2377,36 @@ void ccDtMenu::SaveMenu()
 
     if (proccess < 100) {
         int result;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        int status;
+#endif
         int code;
         int ask;
 
         result = saveSys->result;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        status = result & 0xFFF;
+        if (status == 0 && proccess != 1) {
+            saveSys->NextProccess(0);
+            menuStatus = 3;
+            waitCount = 10;
+            proccess = 1;
+        }
+
+        if (status == 2) {
+            saveSys->LoadInfoReq(ml->index);
+        }
+
+        if (status == SAVE_WRITE_DONE) {
+            ConfirmSave(result, ml->sx, waitCount);
+        }
+        else if (status == SAVE_DIRECTORY_CREATED) {
+            ConfirmSave(result, ml->sx, waitCount);
+        }
+        else if (status == SAVE_CARD_FORMATTED) {
+            ConfirmSave(result, ml->sx, waitCount);
+        }
+#else
         code = result & 0xFFF;
         if (code == 0 && proccess != 1) {
             saveSys->NextProccess(0);
@@ -2011,25 +2419,16 @@ void ccDtMenu::SaveMenu()
             saveSys->LoadInfoReq(ml->index);
         }
 
-        // Last result kept in ml->sx; each error sounds once
-        if (code == 0x1C) {
-            if (result != ml->sx) {
-                ccSeOn(0x4A);
-                waitCount = 10;
-            }
+        if (code == SAVE_WRITE_DONE) {
+            ConfirmSave(result, ml->sx, waitCount);
         }
-        else if (code == 0x26) {
-            if (result != ml->sx) {
-                ccSeOn(0x4A);
-                waitCount = 10;
-            }
+        else if (code == SAVE_DIRECTORY_CREATED) {
+            ConfirmSave(result, ml->sx, waitCount);
         }
-        else if (code == 0x22) {
-            if (result != ml->sx) {
-                ccSeOn(0x4A);
-                waitCount = 10;
-            }
+        else if (code == SAVE_CARD_FORMATTED) {
+            ConfirmSave(result, ml->sx, waitCount);
         }
+#endif
 
         code = result & 0x3000;
         if (code) {
@@ -2167,36 +2566,82 @@ void ccDtMenu::SaveMenuDisp()
 {
     ccMenuList* ml = &menuListDt[menu];
     int i;
+#ifdef VERSION_KR
+    int x;
+#endif
     int k;
     ccSaveDataInfo* info;
+#ifdef VERSION_PAL
+    int x;
+#elif defined(VERSION_US) || defined(VERSION_JP)
     int col;
     int x;
+#endif
     int t;
     int h;
     int m;
     int sec;
     ccSaveSys* ss;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    int col;
+#endif
     char buf[192];
 
     switch (exceptionDisp) {
     case 1:
         menuKanji->Extract(recordMenuStr);
-        menuKanji->SetClm(16, 0, 0, 1);
+#ifdef VERSION_KR
+        menuKanji->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
+        x = 256 - ml->x * 7;
+#else
+        menuKanji->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
+#endif
         menuWindow->SetType(1);
         menuWindow->SetColor(7);
         menuWindow->SetAlpha(alpha);
+#ifdef VERSION_KR
+        menuWindow->SetPos(x, 136.0f);
+        menuWindow->DispSquare(ml->x, ml->y, 0);
+        menuKanji->SetColor(7);
+        menuKanji->SetAlpha(alpha);
+#elif defined(VERSION_PAL)
+        menuWindow->SetPos(179.0f, 136.0f);
+        menuWindow->DispSquare(LOCALIZED(ml->x, 14, 13, 12, 13), ml->y, 0);
+#else
         menuWindow->SetPos(179.0f, 136.0f);
         menuWindow->DispSquare(ml->x, ml->y, 0);
+#endif
         for (i = 0; i < ml->y; i++) {
             if (ml->index == i) {
+#ifdef VERSION_JP
+                menuWindow->DispSelectCursol(179.0f, i * 20 + 152, 9, ml->index, alpha, 3);
+#elif defined(VERSION_KR)
+                menuWindow->DispSelectCursol(x, i * 20 + 152, ml->x, ml->index, alpha, 3);
+#elif defined(VERSION_PAL)
+                menuWindow->DispSelectCursol(179.0f, i * 20 + 152, LOCALIZED(11, 14, 13, 12, 13), ml->index, alpha, 3);
+#else
                 menuWindow->DispSelectCursol(179.0f, i * 20 + 152, 11, ml->index, alpha, 3);
+#endif
             }
 
+#ifdef VERSION_KR
+            menuKanji->SetPos(x + 18, i * 20 + 152);
+            menuKanji->MakePacket(4, 1);
+            menuKanji->SetPos(x + 84, i * 20 + 152);
+            menuKanji->MakePacket(5, 1);
+            menuKanji->SetPos(x + 188, i * 20 + 152);
+#else
             menuKanji->SetColor(7);
             menuKanji->SetAlpha(alpha);
             menuKanji->SetPos(193.0f, i * 20 + 152);
+#ifdef VERSION_PAL
+            menuKanji->MakePacket(4, 1);
+            menuKanji->SetPos(LOCALIZED(289.0f, 313.0f, 289.0f, 313.0f, 281.0f), i * 20 + 152);
+#elif defined(VERSION_US)
             menuKanji->MakePacket(4, 1);
             menuKanji->SetPos(289.0f, i * 20 + 152);
+#endif
+#endif
             menuKanji->MakePacket(i, 1);
         }
         break;
@@ -2216,7 +2661,7 @@ void ccDtMenu::SaveMenuDisp()
             col = i % 8;
             if (col == 0) {
                 buf[0] = 0;
-                settingKanji[k]->SetClm(16, 0, 0, 1);
+                settingKanji[k]->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
             }
 
             if (ml->page == i) {
@@ -2244,7 +2689,7 @@ void ccDtMenu::SaveMenuDisp()
             font->MakeNum(0, 2, i + 1);
             font->MakePacketStr((char*)":", 0);
             if (info->status) {
-                ccKanjiStrcat(buf, info->name, 16);
+                ccKanjiStrcat(buf, info->name, MENU_TEXT_COLUMNS);
                 settingKanji[k]->SetPos(x + 56, i * 20 + 96);
                 settingKanji[k]->MakePacket(col, 1);
                 font->SetPos(x + 182, i * 20 + 96);
@@ -2285,7 +2730,11 @@ void ccDtMenu::SaveMenuDisp()
                 }
             }
             else {
-                ccKanjiStrcat(buf, recordMenuStr + 32, 16);
+#if defined(VERSION_JP) || defined(VERSION_KR)
+                ccKanjiStrcat(buf, recordMenuStr + 36, MENU_TEXT_COLUMNS);
+#else
+                ccKanjiStrcat(buf, recordMenuStr + 32, MENU_TEXT_COLUMNS);
+#endif
                 settingKanji[k]->SetPos(x + 56, i * 20 + 96);
                 settingKanji[k]->MakePacket(col, 1);
             }
@@ -2303,6 +2752,7 @@ void ccDtMenu::SaveMenuDisp()
     }
 }
 
+#ifndef VERSION_JP
 void ccDtMenu::VoiceMenu()
 {
     ccMenuList* ml = &menuListDt[menu];
@@ -2383,10 +2833,12 @@ void ccDtMenu::VoiceMenuDisp()
     int w = ml->x;
     int i;
 
+#ifdef VERSION_US
 #pragma stale_hascall(1)
+#endif
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
-    menuKanji->SetClm(16, 0, 0, 1);
+    menuKanji->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
         if (game->status == 1) {
             if (ml->select == i) {
@@ -2506,10 +2958,12 @@ void ccDtMenu::StrwinMenuDisp()
     int w = ml->x;
     int i;
 
+#ifdef VERSION_US
 #pragma stale_hascall(1)
+#endif
     menuWindow->SetPos(200.0f, 248.0f);
     menuWindow->DispSquare(ml->x, ml->y, 0);
-    menuKanji->SetClm(16, 0, 0, 1);
+    menuKanji->SetClm(MENU_TEXT_COLUMNS, 0, 0, 1);
     for (i = 0; i < ml->y; i++) {
         if (game->status == 1) {
             if (ml->select == i) {
@@ -2548,3 +3002,4 @@ void ccDtMenu::StrwinMenuDisp()
         menuKanji->MakePacket(i, 1);
     }
 }
+#endif

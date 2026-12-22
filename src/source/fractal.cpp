@@ -1,4 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\fractal.cpp"
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#pragma inline_bottom_up on
+#endif
 #include "source/fractal.h"
 
 #include "source/calc.h"
@@ -12,11 +15,21 @@
 #include "math.h"
 #include "string.h"
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+#ifdef VERSION_JP
+class FRACTAL {
+public:
+    /* 0x0000 */ float xy[33][33];
+    /* 0x1104 */ float K[3];
+}; /* size 0x1110 */
+#elif defined(VERSION_US)
+class FRACTAL {
+public:
+    /* 0x0000 */ float xy[33][33];
+    /* 0x1104 */ float K[3];
+}; /* size 0x1110 */
+
+#pragma stale_helper_args(a0, a1)
+#endif
 
 void NSPLINE::PreCalc()
 {
@@ -65,7 +78,11 @@ void NSPLINE::PreCalc()
             r2 = localVal[i + 1] - localVal[i];
         }
         else {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            r2 = (path[i - 1].framespan * (localVal[i + 1] - localVal[i]) + path[i].framespan * (localVal[i] - localVal[i - 1]))
+#else
             r2 = (path[i].framespan * (localVal[i] - localVal[i - 1]) + path[i - 1].framespan * (localVal[i + 1] - localVal[i]))
+#endif
                 / (path[i - 1].framespan + path[i].framespan);
         }
         if (i == keyNum - 1) {
@@ -150,12 +167,20 @@ void FIREFLY::Init(ccStream* c, char* name, char* name2, int l)
     ccs = c;
 
     eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF(name, 0), 1);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    eff->prim = eff->GetPrim() & ~(ulong)0x20;
+#else
     eff->SetPrim(eff->GetPrim() & ~(ulong)0x20);
+#endif
     for (i = 0; i < 16; i++) {
         blur[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF(name2, 0), 1);
         blur[i]->scaleX = scale;
         blur[i]->scaleY = scale;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        blur[i]->prim = blur[i]->GetPrim() & ~(ulong)0x20;
+#else
         blur[i]->SetPrim(blur[i]->GetPrim() & ~0x20);
+#endif
         scale -= 0.04f;
     }
 
@@ -202,16 +227,22 @@ void FIREFLY::Init(ccStream* c, int l)
 {
     int i;
     float scale;
-    float tp; // Unused
+    float tp;
     scale = 0.6f;
+#if defined(VERSION_US) || defined(VERSION_JP)
     tp = 1.0f;
+#endif
 
     hack = 1;
 
     ccs = c;
 
     eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfzdigi0", 0), 1);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    eff->prim = eff->GetPrim() & ~(ulong)0x20;
+#else
     eff->SetPrim(eff->GetPrim() & ~(ulong)0x20);
+#endif
 
     eff->scaleX = 2.4f;
     eff->scaleY = 2.4f;
@@ -222,9 +253,13 @@ void FIREFLY::Init(ccStream* c, int l)
         blur[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_sfzdigi1", 0), 1);
         blur[i]->scaleX = 2.4f;
         blur[i]->scaleY = 2.4f;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        blur[i]->prim = blur[i]->GetPrim() & ~(ulong)0x20;
+#else
         blur[i]->SetPrim(blur[i]->GetPrim() & ~0x20);
 
         tp -= 0.04f;
+#endif
     }
 
     pathX1 = new NSPLINE;
@@ -514,7 +549,11 @@ void FRACTAL2::InitNaturalSpline(tagNSPLINEDATA* data)
             r2 = localVal[i + 1] - localVal[i];
         }
         else {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            r2 = (data[i - 1].framespan * (localVal[i + 1] - localVal[i]) + data[i].framespan * (localVal[i] - localVal[i - 1]))
+#else
             r2 = (data[i].framespan * (localVal[i] - localVal[i - 1]) + data[i - 1].framespan * (localVal[i + 1] - localVal[i]))
+#endif
                 / (data[i - 1].framespan + data[i].framespan);
         }
         if (i == keyNum - 1) {
@@ -920,8 +959,12 @@ void FIREFLY2::Move()
             if (type == 0) {
                 cnt = fieldrand(20) + 10;
                 l = fieldrand((int)range);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                vec[0] = (l - range / 2.0f) / 10.0f;
+#else
                 l -= range / 2.0f;
                 vec[0] = l / 10.0f;
+#endif
                 l = fieldrand((int)range);
                 vec[1] = (l - range / 2.0f) / 10.0f;
             }
@@ -984,3 +1027,11 @@ void FIREFLY2::Draw()
         }
     }
 }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+class FRACTAL {
+public:
+    /* 0x0000 */ float xy[33][33];
+    /* 0x1104 */ float K[3];
+}; /* size 0x1110 */
+#endif

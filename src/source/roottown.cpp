@@ -39,6 +39,9 @@ ROOTTOWN::~ROOTTOWN()
     delete map[0];
     delete map[1];
     delete map[2];
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    delete map[3];
+#endif
 }
 
 void ROOTTOWN::SetCenter(float x, float y)

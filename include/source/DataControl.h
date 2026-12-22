@@ -34,7 +34,15 @@ public:
     /* 0x40 */ ccKanji* m_KanjiData;
     /* 0x44 */ ccKanji* m_KanjiInfo;
     /* 0x48 */ ccKanji* m_KanjiDia;
+#ifndef VERSION_JP
     /* 0x4C */ ccKanji* m_MEMORYCARD;
+#ifdef VERSION_KR
+    /* 0x50 */ ccKanji* m_MEMORYCARD2;
+#elif defined(VERSION_PAL) && LANGUAGE != LANGUAGE_ENGLISH
+    /* 0x50 */ ccKanji* m_KanjiSlotNo;
+#endif
+#endif
+    // Offsets below, including derived classes, shift by -4 in JP and +4 in KR and non-English PAL.
     /* 0x50 */ ccKanji* m_KanjiPar;
     /* 0x54 */ ccMask* m_Cur;
     /* 0x58 */ int Slot_X;
@@ -63,12 +71,24 @@ public:
     void DispButton(int dx, int dy);
     void TimeAlphaCurDraw(int x, int y, int Modeflg);
     void InfoMessage(int pn, bool FLG);
+#ifdef VERSION_PAL
+    void YesNoDialogue(int dialog, int line);
+#else
     void YesNoDialogue(int dialog, bool FLG);
+#endif
     void WriteDataList();
     void SetLoadPar(ccSaveDataInfo* infoState, int no);
     unsigned char CurRepeat(unsigned int key);
-}; /* size 0x8c */
+}; /* size 0x8c, JP 0x88, KR/non-English PAL 0x90 */
+#ifdef VERSION_JP
+typedef char check_size_Data_Control[sizeof(Data_Control) == 0x88 ? 1 : -1];
+#elif defined(VERSION_KR)
+typedef char check_size_Data_Control[sizeof(Data_Control) == 0x90 ? 1 : -1];
+#elif defined(VERSION_PAL)
+typedef char check_size_Data_Control[sizeof(Data_Control) == LOCALIZED(0x8c, 0x90, 0x90, 0x90, 0x90) ? 1 : -1];
+#else
 typedef char check_size_Data_Control[sizeof(Data_Control) == 0x8c ? 1 : -1];
+#endif
 
 class DataLoad_Control : public Data_Control {
 public:
@@ -77,7 +97,7 @@ public:
     DataLoad_Control();
     ~DataLoad_Control();
     int Main_Control();
-}; /* size 0x90 */
+}; /* size 0x90, JP 0x8c, KR/non-English PAL 0x94 */
 
 class NextDataLoad_Control : public Data_Control {
 public:
@@ -86,7 +106,7 @@ public:
     NextDataLoad_Control();
     ~NextDataLoad_Control();
     int Main_Control();
-}; /* size 0x90 */
+}; /* size 0x90, JP 0x8c, KR/non-English PAL 0x94 */
 
 class BootMem_Control : public Data_Control {
 public:
@@ -99,7 +119,15 @@ public:
     void BootCheck();
     void Init();
     void Delete();
-}; /* size 0x94 */
+}; /* size 0x94, JP 0x90, KR/non-English PAL 0x98 */
+#ifdef VERSION_JP
+typedef char check_size_BootMem_Control[sizeof(BootMem_Control) == 0x90 ? 1 : -1];
+#elif defined(VERSION_KR)
+typedef char check_size_BootMem_Control[sizeof(BootMem_Control) == 0x98 ? 1 : -1];
+#elif defined(VERSION_PAL)
+typedef char check_size_BootMem_Control[sizeof(BootMem_Control) == LOCALIZED(0x94, 0x98, 0x98, 0x98, 0x98) ? 1 : -1];
+#else
 typedef char check_size_BootMem_Control[sizeof(BootMem_Control) == 0x94 ? 1 : -1];
+#endif
 
 #endif

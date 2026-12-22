@@ -68,7 +68,11 @@ EVENTAREA01::EVENTAREA01()
         anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE01[i]);
     }
 
+#ifdef VERSION_US
     bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_1bg1", 0));
+#else
+    bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_1bg1"));
+#endif
     bg[0]->SetFogSw(0);
 
     lgtAnm = new ccAnm;
@@ -117,7 +121,11 @@ EVENTAREA01::EVENTAREA01()
 
     for (i = 0; i < 7; i++) {
         eff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
+#ifdef VERSION_US
         eff[i]->prim = (unsigned int)eff[i]->prim & ~0x20;
+#else
+        eff[i]->prim = eff[i]->GetPrim() & ~(ulong)0x20;
+#endif
         effCnt[i] = fieldrand(eff[i]->patNum);
         effLife[i] = fieldrand(100) + 30;
         effLife2[i] = fieldrand(15) + 1;

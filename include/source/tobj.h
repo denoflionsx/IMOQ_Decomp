@@ -19,10 +19,15 @@ public:
     /* 0x30 */ float r;
     /* 0x34 */ float speed;
     /* 0x38 */ float alpha;
+#ifdef VERSION_JP
+    /* 0x3C */ ccAnm* anm;
+    /* 0x40 */ ccStream* ccs;
+#else
     /* 0x3C */ float pai;
     /* 0x40 */ ccAnm* anm;
     /* 0x44 */ ccAnm* dog[2];
     /* 0x4C */ ccStream* ccs;
+#endif
 
     TOBJ();
     ~TOBJ();

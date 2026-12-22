@@ -12,7 +12,11 @@
 double __ieee754_sqrt(double x)
 {
     const double one = 1.0;
+#ifdef VERSION_PAL
+    const double tiny = 1.0e-300;
+#else
     const double tiny = 0x1.56e1fc2f8f359p-997;
+#endif
     double z;
     int sign = 0x80000000;
     unsigned int r, t1, s1, ix1, q1;

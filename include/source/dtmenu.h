@@ -64,9 +64,13 @@ public:
     /* 0x44 */ ccScFade* menuFade;
     /* 0x48 */ ccSprite* menuMask;
     /* 0x4C */ ccNoiz* menuNoiz;
+#ifdef VERSION_JP
+    /* 0x50 */ ccMenuList menuListDt[12];
+#else
     /* 0x50 */ ccMenuList menuListDt[14];
-    /* 0x210 */ ccTscb* tscb;
-    /* 0x214 */ int temp[8];
+#endif
+    /* 0x210, JP 0x1D0 */ ccTscb* tscb;
+    /* 0x214, JP 0x1D4 */ int temp[8];
 
     void SetDispFlag(short f);
     int CheckMenuType();
@@ -82,8 +86,10 @@ public:
     void ResetMenu();
     void SaveMenu();
     void ScreenMenu();
+#ifndef VERSION_JP
     void VoiceMenu();
     void StrwinMenu();
+#endif
     void VibrationMenu();
     void SaveSelMenu();
     void SoundMenu();
@@ -95,18 +101,29 @@ public:
     void ScreenMenuDisp();
     void SoundMenuDisp();
     void SaveMenuDisp();
+#ifndef VERSION_JP
     void VoiceMenuDisp();
     void StrwinMenuDisp();
+#endif
     int GetOpenReqNum()
     {
         return openReqNum;
     }
-}; /* size 0x234 */
+}; /* size 0x234, JP 0x1f4 */
+#ifdef VERSION_JP
+typedef char check_size_ccDtMenu[sizeof(ccDtMenu) == 0x1f4 ? 1 : -1];
+#else
 typedef char check_size_ccDtMenu[sizeof(ccDtMenu) == 0x234 ? 1 : -1];
+#endif
 
 extern ccDtMenu* dtMenu;
 
 void ccThDtMenu(void* data);
+#ifdef VERSION_PAL
+void ccOpenInfoStr(char* str);
+void ccOpenInfoStr(char* str, int grp, int msgnum);
+void ccChangeInfoStr(char* str);
+#endif
 
 #define INIT_MENU_LIST_ENTRY(list, entry)                                                                                                                                \
     do {                                                                                                                                                                 \

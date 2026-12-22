@@ -1,4 +1,8 @@
+#ifdef VERSION_JP
+#line 2 "J:\\CW-2.7\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Src\\iostream.cpp"
+#else
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Src\\iostream.cpp"
+#endif
 #include "ios"
 #include "stdio.h"
 #include "istream"

@@ -32,7 +32,11 @@ public:
     {
     }
     virtual void Main();
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    virtual int Attack(ccChar* tp, int strategy);
+#else
     virtual int Attack(ccChar* tp, int);
+#endif
     virtual void Influence();
     virtual void CheckNote(ccAnmNote* note);
     virtual int UseSkill(int sid, ccChar* tp);
@@ -42,7 +46,7 @@ typedef char check_size_ccFellow[sizeof(ccFellow) == 0x250 ? 1 : -1];
 #endif
 
 void ccFellowCheckNote(ccAnmNote* note);
-void fellowsAffectFunc(ccChar* ch);
+void fellowsAffectFunc(ccChar* p);
 
 ccSpcChar* ccFellow01Start(int listNum, int cmd);
 ccSpcChar* ccFellow02Start(int listNum, int cmd);
@@ -61,5 +65,10 @@ ccSpcChar* ccFellow14Start(int listNum, int cmd);
 ccSpcChar* ccFellow15Start(int listNum, int cmd);
 ccSpcChar* ccFellow16Start(int listNum, int cmd);
 ccSpcChar* ccFellow17Start(int listNum, int cmd);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+ccSpcChar* ccFellow18Start(int listNum, int cmd);
+ccSpcChar* ccFellow19Start(int listNum, int cmd);
+ccSpcChar* ccFellow20Start(int listNum, int cmd);
+#endif
 
 #endif

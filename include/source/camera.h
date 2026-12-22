@@ -30,13 +30,13 @@ int checkCameraCtrlType();
 float checkCameraDistModValue();
 void changeCamera(int id);
 void cameraGetPos(float* pos, int id);
-void cameraGetView(float* view, int id);
+void cameraGetView(float* pos, int id);
 void cameraGetRot(float* rot, int id);
 void cameraGetRot2(float* rot, int id);
 void cameraSetPos(float* pos, int id);
 void cameraSetView(float* view, int id);
 void cameraSet();
-void cameraSetManual(float* pos);
+void cameraSetManual(float* target);
 void cameraSetEyeLevel(float* pos, float* rot);
 void cameraInit(int type);
 void cameraMain();
@@ -63,5 +63,9 @@ extern int camRevLR;
 extern int camRevUD;
 extern CAMERA ecam;
 extern CAMERA tcam;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+extern sceVu0FVECTOR vibrateOffset;
+extern sceVu0FMATRIX vibrateMatrix;
+#endif
 
 #endif

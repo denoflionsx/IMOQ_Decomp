@@ -12,6 +12,13 @@ char* noname = "NO NAME";
 // Unused
 char* errString;
 
+#ifdef VERSION_PAL
+ulong nowLoadingFlag;
+static int nowLoadingX = 500;
+static int nowLoadingAlpha = 64;
+static int nowLoadingStep = 2;
+#endif
+
 ccTscb::ccTscb(int s)
 {
     mask = 0;
@@ -44,7 +51,7 @@ void ccTscb::GoThread(void (*func)(void*), int pri)
     entry = func;
     priority = pri;
 
-    t->entry = func;
+    t->entry = reinterpret_cast<void*>(func);
     t->initPriority = pri;
     t->stackSize = size;
     t->stack = stack;
@@ -91,6 +98,10 @@ ccTscb* ccStartThread(void (*func)(void*), int pri, int size)
 
     return tscb;
 }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#pragma optimization_level 1
+#endif
 
 void ccDeleteThread(ccTscb* tscb)
 {
@@ -169,7 +180,11 @@ void ccSleepAllThread()
     }
 }
 
+#ifdef VERSION_JP
+void ccSleepNoSleepThread(int mask)
+#else
 void ccSleepNoSleepThread(int mask, int compel)
+#endif
 {
     ccTscb* tscb;
 
@@ -180,9 +195,15 @@ void ccSleepNoSleepThread(int mask, int compel)
             break;
         }
         if (!(mask & tscb->mask)) {
+#ifdef VERSION_JP
+            if (!tscb->sleep) {
+                tscb->sleep++;
+            }
+#else
             if (!tscb->sleep || compel) {
                 tscb->sleep++;
             }
+#endif
         }
     }
     tscb = ccCheckThreadMoving(GetThreadId());
@@ -192,6 +213,10 @@ void ccSleepNoSleepThread(int mask, int compel)
         tscb->mask &= ~0x20;
     }
 }
+
+#ifndef VERSION_US
+#pragma optimization_level reset
+#endif
 
 void ccWakeThread(ccTscb* tscb)
 {
@@ -291,6 +316,16 @@ static inline int AdvanceDelete(ccTscb* tscb)
     return tscb->del;
 }
 
+#ifndef VERSION_US
+static inline void FixTscbEnd(ccTscb* t, ccTscb* p)
+{
+    ccTscb* e = tscbEnd;
+    if (t == e->GetLink()) {
+        e->SetLink(p);
+    }
+}
+#endif
+
 void ccThControl(void*)
 {
     ccTscb* tscb;
@@ -319,9 +354,13 @@ void ccThControl(void*)
                     }
                     else if (tscb->del >= 3) {
                         prev->link = tscb->link;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                        FixTscbEnd(tscb, prev);
+#else
                         if (tscb == tscbEnd->link) {
                             tscbEnd->link = prev;
                         }
+#endif
                         if (tscb->func) {
                             tscb->func(tscb->tmng);
                         }
@@ -334,7 +373,11 @@ void ccThControl(void*)
                 }
 
                 if (tscb->mask & 8) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                    tscb->mask = *(volatile int*)&tscb->mask & ~8;
+#else
                     tscb->mask &= ~8;
+#endif
                     ResumeThread(tscb->tid);
 
                     continue;
@@ -354,3 +397,39 @@ void ccThEndProcess(void*)
         WakeupThread(mainTid);
     }
 }
+
+#ifdef VERSION_PAL
+void ccSetNowLoading(ulong flag)
+{
+    nowLoadingFlag = flag;
+}
+
+void ccDispNowLoading()
+{
+    font->SetLocate(22.0f, 26.0f);
+    font->SetAlpha(nowLoadingAlpha);
+
+    nowLoadingAlpha += nowLoadingStep;
+    if (nowLoadingAlpha < 40) {
+        nowLoadingAlpha = 40;
+        nowLoadingStep = -nowLoadingStep;
+    }
+    if (nowLoadingAlpha > 128) {
+        nowLoadingAlpha = 128;
+        nowLoadingStep = -nowLoadingStep;
+    }
+
+    font->SetColor(12);
+    font->MakePacketStr(LOCALIZED("N O W   L O A D I N G",
+                                  "C H A R G E M E N T . . .",
+                                  "L A D E V O R G A N G . . .",
+                                  "C A R I C A M E N T O",
+                                  "C A R G A N D O"), 0);
+    font->SetAlpha(128);
+
+    nowLoadingX--;
+    if (nowLoadingX < -50) {
+        nowLoadingX = 512;
+    }
+}
+#endif

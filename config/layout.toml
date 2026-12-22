@@ -1,4 +1,6 @@
 [game]
+mwcc = "3.0.1"
+newlib = "2.96"
 main = "SLUS_202.67"
 origin = 0x100000
 gp_mode = "infection"

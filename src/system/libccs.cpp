@@ -18,7 +18,9 @@
 #pragma optimization_level 4
 
 ccStream* ccscRoot;
+#ifndef VERSION_JP
 ccStream* pcmTransStream;
+#endif
 
 ccStreamReader::ccStreamReader()
 {
@@ -172,15 +174,19 @@ ccStream::~ccStream()
     void* chunk;
     void* subst;
     ccStream* now;
+#ifndef VERSION_JP
     for (ccs = ccscRoot; ccs != this; ccs = ccs->next) {
         if (!ccs) {
             return;
         }
     }
+#endif
 
     if (layerChunkTbl) {
         delete layerChunkTbl;
+#ifndef VERSION_JP
         layerChunkTbl = 0;
+#endif
     }
 
     if (dupFlag & 2) {
@@ -377,9 +383,11 @@ ccStream::~ccStream()
     ccFree(chunkIndex);
     ccFree(cpathIndex);
     ccFree(sceneSizeTbl);
+#ifndef VERSION_JP
     chunkIndex = 0;
     cpathIndex = 0;
     sceneSizeTbl = 0;
+#endif
 
     if (ccscRoot) {
         if (ccscRoot == this) {
@@ -682,16 +690,31 @@ static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, 
 // Groups of 16-bit vertex triples, each padded to a word
 static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    unsigned int mmatNum;
+#endif
     unsigned int i;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    unsigned int vertexNum;
+#endif
     unsigned int j;
+#if defined(VERSION_US) || defined(VERSION_JP)
     unsigned int n;
     unsigned int m;
+#endif
     unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
     *((unsigned int*&)dataPtr)++ = alc;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    mmatNum = CopyU32(readPtr, dataPtr);
+    for (i = 0; i < mmatNum; i++) {
+        vertexNum = CopyU32(readPtr, dataPtr);
+        for (j = 0; j < vertexNum; j++) {
+#else
     n = CopyU32(readPtr, dataPtr);
     for (i = 0; i < n; i++) {
         m = CopyU32(readPtr, dataPtr);
         for (j = 0; j < m; j++) {
+#endif
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
@@ -732,6 +755,7 @@ static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& data
     }
 }
 
+#ifndef VERSION_JP
 // Header is tag, padding, size word; returns the tag
 static inline unsigned short ConvChunkHeader(ccStreamReader* readPtr, unsigned char*& dataPtr)
 {
@@ -743,6 +767,7 @@ static inline unsigned short ConvChunkHeader(ccStreamReader* readPtr, unsigned c
     *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
     return tag;
 }
+#endif
 
 // Count, then a target slot and weight word per entry
 static inline void ConvALCNum_Morpher(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
@@ -950,10 +975,24 @@ static inline void ConvALCNum_Material(ccStreamReader* readPtr, unsigned char*& 
 // Local chunk numbers become animation slots; builds keyed controllers
 void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version)
 {
+#ifdef VERSION_JP
+    unsigned short ccstag;
+#endif
     unsigned int frame = 0;
 
+#ifdef VERSION_JP
+    unsigned int size;
+
+    while (frame < 0xFFFFFF00) {
+        *((unsigned short*&)dataPtr)++ = ccstag = readPtr->ReadU16();
+        readPtr->ReadPadding(4);
+        dataPtr = (unsigned char*)(((spointer)dataPtr + 3) & ~3);
+        *((unsigned int*&)dataPtr)++ = size = readPtr->ReadU32();
+        switch (ccstag) {
+#else
     do {
         switch (ConvChunkHeader(readPtr, dataPtr)) {
+#endif
         case 0x1901:
             ConvALCNum_Morpher(readPtr, dataPtr, tbl, num);
             break;
@@ -1026,7 +1065,11 @@ void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataP
         if (num >= 1024) {
             ccHalt();
         }
+#ifdef VERSION_JP
+    }
+#else
     } while (frame < 0xFFFFFF00);
+#endif
 }
 
 #include "system/anmctrl.cpp"
@@ -1132,12 +1175,21 @@ void ccStream::CompleteIndexChunkAdrs()
             for (ccs = ccscRoot; ccs; ccs = ccs->next) {
                 if (ccs != this) {
                     for (j = 0; j < ccs->chunkIndexNum; j++) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                        if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2) != 0) {
+                            index->ccstag = ccs->chunkIndex[j].ccstag;
+                            index->chunk = ccs->chunkIndex[j].chunk;
+
+                            goto resolved;
+                        }
+#else
                         if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2)) {
                             index->ccstag = ccs->chunkIndex[j].ccstag;
                             index->chunk = ccs->chunkIndex[j].chunk;
 
                             goto resolved;
                         }
+#endif
                     }
                 }
             }
@@ -1643,9 +1695,11 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
                     model = obj->model;
                     if (model) {
                         if (model->index->anmIndex) {
+#ifndef VERSION_JP
                             if (model->index->anmIndex->subst && (model->index->anmIndex->flag & 1)) {
                                 delete (ccModel*)model->index->anmIndex->subst;
                             }
+#endif
                             model->index->anmIndex->subst = model;
                             model->index->anmIndex->flag = 0;
                         }
@@ -1842,6 +1896,10 @@ void ccStream::NoteProcess()
     }
 }
 
+#ifndef VERSION_PAL
+void ccStream_DebugPlaySceneThread(ccTscb*);
+#endif
+
 static void ccStream_PlaySceneThread(ccTscb* tscb)
 {
     ccStream* ccsc;
@@ -1876,8 +1934,13 @@ static int xx;
 int drawScene;
 inline void ccStreamDrawLayerList::OffFlip()
 {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    ccStreamDrawLayer* dl;
+    ccLayer* l;
+#else
     ccLayer* l;
     ccStreamDrawLayer* dl;
+#endif
 
     for (dl = root; dl; dl = dl->next) {
         l = dl->layer;
@@ -1889,8 +1952,13 @@ inline void ccStreamDrawLayerList::OffFlip()
 
 inline void ccStreamDrawLayerList::OnFlip()
 {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    ccStreamDrawLayer* dl;
+    ccLayer* l;
+#else
     ccLayer* l;
     ccStreamDrawLayer* dl;
+#endif
 
     for (dl = root; dl; dl = dl->next) {
         l = dl->layer;
@@ -1930,7 +1998,7 @@ void ccStream::PlaySceneMain(ccTscb* tscb, void* func, unsigned int flag)
     do {
     top:
         if (!(state & 0x10)) {
-            // Hide layers while the frame decodes
+            // Hide layers while decoding the frame.
             drawLayerList->OffFlip();
             DecodeFrameSection();
             drawLayerList->OnFlip();

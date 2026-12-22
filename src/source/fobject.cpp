@@ -10,11 +10,9 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-// FAKEMATCH
-static double DroppedDouble(double a, double b)
-{
-    return a + b;
-}
+#ifdef VERSION_US
+#pragma stale_helper_args(a0, a1)
+#endif
 
 inline float FadeValue(float l)
 {

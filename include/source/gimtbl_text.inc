@@ -1,13 +1,13 @@
 #line 2 "include/source/gimtbl_text.inc"
 // Field objects (treasure, food, idols, gates) and their entries
 
-ccChar* ccEntryGimBox(ccEntry* entry);
-ccChar* ccEntryGimCircle(ccEntry* entry);
-ccChar* ccEntryGimGate(ccEntry* entry);
-ccChar* ccEntryGimSymbol(ccEntry* entry);
-ccChar* ccEntryGimEtc(ccEntry* entry);
-ccChar* ccEntryGimFood(ccEntry* entry);
-ccChar* ccEntryGimIdol(ccEntry* entry);
+ccChar* ccEntryGimBox(ccEntry* ent);
+ccChar* ccEntryGimCircle(ccEntry* ent);
+ccChar* ccEntryGimGate(ccEntry* ent);
+ccChar* ccEntryGimSymbol(ccEntry* ent);
+ccChar* ccEntryGimEtc(ccEntry* ent);
+ccChar* ccEntryGimFood(ccEntry* ent);
+ccChar* ccEntryGimIdol(ccEntry* ent);
 
 ccGimmickTable gimmickTbl[45] = {
     { { { "Treasure", "ITEM_T_BOX", 16384, 0, 0, 0, 0, 60.0f, 40.0f, 0 } }, { 0, ccEntryGimBox, 1, 0, 0, 0, 0, "", { 12, "XGBBOX0.CCS" } } },

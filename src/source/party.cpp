@@ -87,9 +87,14 @@ int getPartyMenberNum()
 
 inline int ccParty::CheckAnnihilation()
 {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    int n;
+#endif
     int i;
     int dead;
+#if defined(VERSION_US) || defined(VERSION_JP)
     int n;
+#endif
 
     n = num;
     i = 0;
@@ -113,6 +118,44 @@ unsigned char checkPartyAnnihilation()
 {
     return ccPartyManager.CheckAnnihilation();
 }
+
+#ifndef VERSION_US
+// Exclude members counted as dead by CheckAnnihilation.
+
+inline int ccParty::GetAliveNum()
+{
+#ifndef VERSION_JP
+    int n;
+#endif
+    int i;
+    int dead;
+#ifdef VERSION_JP
+    int n;
+#endif
+
+    n = num;
+    i = 0;
+    dead = 0;
+    for (; i < 3; i++) {
+        ccChar* c = memberChar[i];
+
+        if (c) {
+            int d = c->condition.dead;
+
+            if (d != 0 && d != 5) {
+                dead++;
+            }
+        }
+    }
+
+    return n - dead;
+}
+
+int getPartyAliveMemberNum()
+{
+    return ccPartyManager.GetAliveNum();
+}
+#endif
 
 int checkPartyMenberNum(int n)
 {

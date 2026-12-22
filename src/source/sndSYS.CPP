@@ -18,18 +18,27 @@
 #include "source/snddtbl.h"
 #include "source/sndtbl.h"
 #include "system/cdvd.h"
+#ifdef VERSION_JP
+#include "system/font.h"
+#endif
 #include "system/thread.h"
 
 typedef struct {
     unsigned char ch[16];
 } sceHSynChStat;
 
+#ifndef VERSION_JP
 // A sceCslMidiStream plus a flag word
+#endif
 typedef struct {
     unsigned int buffsize;
     unsigned int validsize;
+#ifdef VERSION_JP
+    unsigned char data[0xF8];
+#else
     unsigned char data[0xF4];
     int flag;
+#endif
 } MSIN_BUFF;
 
 class SND_STATUS {
@@ -64,7 +73,11 @@ public:
     /* 0x0C */ unsigned int bdSize;
     /* 0x10 */ unsigned int sqSize;
     /* 0x14 */ unsigned int spuAddr;
+#ifdef VERSION_JP
+    /* 0x18 */ char fileName[39];
+#else
     /* 0x18 */ char fileName[40];
+#endif
 }; /* size 0x40 */
 
 extern int pgRideFlag;
@@ -182,6 +195,10 @@ ccSound::ccSound()
     moviePlayerFlag = 0;
     staffRollFlag = 0;
     voiceCmdBuf[0] = voiceCmdBuf[1] = -1;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    rejectWavFlag = 0;
+    pgRaceFlag = 0;
+#endif
 }
 
 static inline void SetOutputMode(ccSound* s, int m)
@@ -207,8 +224,10 @@ void ccSoundMain(void* data)
     SetOutputMode(ccSnd, 1);
     ccSndCmd(0x100, 1);
 
+#ifndef VERSION_JP
     sewordCmd(0x130, 2);
     sewordCmd(0x140, 1);
+#endif
 
     ccSndCommSeLoad();
 
@@ -254,8 +273,18 @@ static void main_loop(spointer iopMSINBuffAddr)
         seNum++;
         seNum = seNum & 0xFF;
     }
+
+#ifdef VERSION_JP
+    if (sifDmaFalse) {
+        font->SetColor(2);
+        font->SetType(0);
+        font->SetLocate(20.0f, 27.0f);
+        font->MakePacketStr("IOP TRANS ERROR", 0);
+    }
+#endif
 }
 
+#ifdef VERSION_US
 void ccSound::gameInterrupt()
 {
     if (ccSnd->stageParam == 2) {
@@ -268,6 +297,19 @@ void ccSound::gameInterrupt()
         gameStart = 0;
     }
 }
+#elif defined(VERSION_KR) || defined(VERSION_PAL)
+void ccSound::gameInterrupt()
+{
+    if (ccSnd->stageParam == 2) {
+        if (game->CheckSceneReplace()) {
+            gameStart = 0;
+        }
+    }
+    else {
+        gameStart = 0;
+    }
+}
+#endif
 
 void ccSound::ccFade()
 {
@@ -421,16 +463,24 @@ void ccSound::sdCommand()
     sceSdEffectAttr r_attr;
     int i;
     int num;
+#ifndef VERSION_JP
     unsigned short mvolL;
     unsigned short mvolR;
+#endif
     for (num = 0; num < 8; num++) {
         command = sdRemote[num];
         switch (command) {
         case 1:
 
+#ifdef VERSION_JP
+            sceSdRemote(1, 0x8010, 0x980, sdData[num]);
+            sceSdRemote(1, 0x8010, 0xA80, sdData[num]);
+#endif
+
             sceSdRemote(1, 0x8010, 0x981, sdData[num]);
             sceSdRemote(1, 0x8010, 0xA81, sdData[num]);
 
+#ifdef VERSION_US
             if (sdData[num] == 0) {
 
                 mvolL = sceSdRemote(1, 0x8020, 0x1181);
@@ -444,6 +494,18 @@ void ccSound::sdCommand()
                     sceSdRemote(1, 0x8010, 0xA81, 0);
                 }
             }
+#elif defined(VERSION_KR) || defined(VERSION_PAL)
+            if (sdData[num] == 0) {
+                mvolL = sceSdRemote(1, 0x8020, 0x1181);
+                if (mvolL) {
+                    sceSdRemote(1, 0x8010, 0x981, 0);
+                }
+                mvolR = sceSdRemote(1, 0x8020, 0x1281);
+                if (mvolR) {
+                    sceSdRemote(1, 0x8010, 0xA81, 0);
+                }
+            }
+#endif
 
             break;
         case 2:
@@ -575,6 +637,13 @@ static int ccTransToIOP(void* iopAddr, void* eeAddr, int size)
         }
         wait++;
         if (wait > 10000) {
+#ifdef VERSION_JP
+            font->SetColor(2);
+            font->SetType(0);
+            font->SetLocate(1.0f, 20.0f);
+            font->MakePacketStr("WAIT:", 0);
+            font->MakeNum(0, 2, wait);
+#endif
 
             sifDmaFalse = 1;
             break;
@@ -687,7 +756,9 @@ static void spuInit()
 
     sceSdRemote(1, 0x8010, 0x800, 0xFC0);
 
+#ifndef VERSION_JP
     sceSdRemote(1, 0x8010, 0x801, 0xFCC);
+#endif
 
     sceSdRemote(1, 0x8070, 2, 1);
     sceSdRemote(1, 0x8070, 3, 1);
@@ -716,9 +787,15 @@ int ccSndCommSeLoad()
     strcpy(dataLoad.fileName, "\\DATA\\SNDDATA.BIN;1");
 
     dataLoad.iopAddr = seHDaddrTop;
+#ifdef VERSION_PAL
+    dataLoad.ofs = *data++;
+    dataLoad.hdSize = *data++;
+    dataLoad.bdSize = *data;
+#else
     dataLoad.ofs = data[CommonSeOffset];
     dataLoad.hdSize = data[CommonSeHeaderSize];
     dataLoad.bdSize = data[CommonSeBodySize];
+#endif
     dataLoad.spuAddr = 0x5010;
 
     ccSndCmd(0x9210, (spointer)&dataLoad);
@@ -750,10 +827,15 @@ int ccSndCommSeLoad()
 int ccSndSQLoad(int param)
 {
     spointer sqHDaddrTop;
+#ifdef VERSION_US
     unsigned int heapSize;
+#endif
     int i;
     SQTBL* sq;
     SQ_LOAD* sqData;
+#ifndef VERSION_US
+    unsigned int heapSize;
+#endif
     char* playType;
 
     ccSnd->initBeforeLoad();
@@ -786,8 +868,19 @@ int ccSndSQLoad(int param)
         break;
     case 4:
 
+#ifdef VERSION_JP
+        if (checkPartyMenberNum(8) != -1) {
+            sqData = sqDataField[11];
+            playType = playTypeTbl[11];
+        }
+        else {
+            sqData = &sqDataDungeon[worldman->GetDungeonType()];
+            playType = &dungeonPlayType[worldman->GetDungeonType()];
+        }
+#else
         sqData = &sqDataDungeon[worldman->GetDungeonType()];
         playType = &dungeonPlayType[worldman->GetDungeonType()];
+#endif
 
         ccSnd->battleField = 1;
         ccSnd->playtype = *playType;
@@ -797,7 +890,11 @@ int ccSndSQLoad(int param)
             sqData = &sqDataTown[worldman->GetTownType()];
         }
         else {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            sqData = &sqDataTown[worldman->GetTownType() + 6];
+#else
             sqData = &sqDataTown[worldman->GetTownType() + 5];
+#endif
         }
         ccSnd->battleField = 0;
         ccSnd->playtype = 0;
@@ -810,6 +907,10 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        ccSnd->pgRaceFlag = 0;
+#endif
         break;
     case 1:
         sqData = sqDataDesktop;
@@ -833,6 +934,8 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
+
+#ifdef VERSION_US
         if (game->field == 0x30) {
             ccSnd->playtype = 0;
         }
@@ -840,6 +943,15 @@ int ccSndSQLoad(int param)
         else if (game->areaPrev == 2) {
             ccSnd->playtype = 1;
         }
+#else
+        if (game->GetField() == 0x30) {
+            ccSnd->playtype = 0;
+        }
+
+        else if (game->GetAreaPrev() == 2) {
+            ccSnd->playtype = 1;
+        }
+#endif
         break;
     case 0:
         sqData = sqDataToppage;
@@ -864,22 +976,40 @@ int ccSndSQLoad(int param)
 
     if (!sqData) {
 
+#ifdef VERSION_JP
+        for (i = 0; i < 60; i++) {
+            ccSnd->sqNum = 0;
+            ccBreathThread(1);
+        }
+#elif defined(VERSION_US)
         for (i = 0; i < 60; i++) {
 
             ccSnd->sqNum = 0;
             ccBreathThread(1);
         }
+#else
+        ccSnd->sqNum = 0;
+#endif
         ccPortVolSet(0, hdSynPortVol[0]);
         ccSnd->initAfterLoad();
         return -1;
     }
     if (sqData->ofs == -1) {
 
+#ifdef VERSION_JP
+        for (i = 0; i < 60; i++) {
+            ccSnd->sqNum = 0;
+            ccBreathThread(1);
+        }
+#elif defined(VERSION_US)
         for (i = 0; i < 60; i++) {
 
             ccSnd->sqNum = 0;
             ccBreathThread(1);
         }
+#else
+        ccSnd->sqNum = 0;
+#endif
         ccPortVolSet(0, hdSynPortVol[0]);
         ccSnd->initAfterLoad();
         return -1;
@@ -965,13 +1095,26 @@ int ccSndSQLoad(int param)
             sq = sqVolTblTown[worldman->GetTownType()];
         }
         else {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            sq = sqVolTblTown[worldman->GetTownType() + 6];
+#else
             sq = sqVolTblTown[worldman->GetTownType() + 5];
+#endif
         }
 
         break;
     case 4:
 
+#ifdef VERSION_JP
+        if (checkPartyMenberNum(8) != -1) {
+            sq = sqVolTblField[11];
+        }
+        else {
+            sq = sqVolTblDungeon[worldman->GetDungeonType()];
+        }
+#else
         sq = sqVolTblDungeon[worldman->GetDungeonType()];
+#endif
 
         break;
     case 1:
@@ -1042,10 +1185,16 @@ static int ccSetCSL()
     msinBfCtx[0].sema = 0;
     msinBfCtx[0].buff = msinBf;
 
+#ifdef VERSION_JP
+    ((MSIN_BUFF*)msinBf)->buffsize = sizeof(msinBf);
+#else
     ((MSIN_BUFF*)msinBf)->buffsize = 0xF4;
+#endif
     ((MSIN_BUFF*)msinBf)->validsize = 0;
 
+#ifndef VERSION_JP
     ((MSIN_BUFF*)msinBf)->flag = 1;
+#endif
 
     if (sceMSIn_Init(&msinCtx)) {
         return 1;
@@ -1313,6 +1462,10 @@ void ccSound::bgmChange()
                             if (playtype != 2) {
                                 ccSqFade(0, 0x100, 30, 1);
                             }
+
+#ifndef VERSION_US
+                            return;
+#endif
                         }
                     }
                 }
@@ -1329,6 +1482,14 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     int i;
     SQTBL* sq;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    // Wave 0x33 plays as a streamed BGM wave
+    if (wave->NO == 0x33) {
+        ccSndRadioPlay(oldNum);
+        return;
+    }
+#endif
+
     switch (oldNum) {
     case -1:
 
@@ -1342,7 +1503,9 @@ void ccSndChangeData(WaveData* wave, int oldNum)
         break;
     case 7:
     case 0x1B:
+#ifndef VERSION_JP
     case 0x2F:
+#endif
         ccSqFade(1, 0, 10, 3);
         ccBreathThread(10);
 
@@ -1514,7 +1677,9 @@ void ccSndChangeData(WaveData* wave, int oldNum)
         switch (wave->NO) {
         case 7:
         case 0x1B:
+#ifndef VERSION_JP
         case 0x2F:
+#endif
             ccSqPlay(1);
             break;
         default:
@@ -1573,10 +1738,16 @@ int sewordCmd2(int command, void* dataAdrs, int dataSize)
     return sbuff4[0];
 }
 
+#ifdef VERSION_JP
+int sewordCmd2a(int command, spointer)
+#else
 int sewordCmd2a(int command, spointer data)
+#endif
 {
 
+#ifndef VERSION_JP
     sbuff4[0] = data;
+#endif
 
     if (rpc4called) {
         return sbuff4[0];

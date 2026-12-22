@@ -11,6 +11,12 @@ ccCdvd* ccCd;
 static int err;
 static int cdsync;
 
+#ifdef VERSION_PAL
+char* streamFileName[] = {
+    "\\STREAM\\STRCMN.BIN;1", "\\STREAM\\STR1USJP.BIN;1", "\\STREAM\\STR2US.BIN;1", "\\STREAM\\STR3US.BIN;1", "\\STREAM\\STR4USJP.BIN;1", "\\STREAM\\STRSUB.BIN;1", "\\STREAM\\STRPAL.BIN;1",
+};
+#endif
+
 void ccCdInit()
 {
     sceSifInitRpc(0);
@@ -18,8 +24,13 @@ void ccCdInit()
     sceCdInit(SCECdINIT);
 
     sceCdMmode(SCECdDVD);
+#ifdef VERSION_PAL
+    while (!sceSifRebootIop("cdrom0:\\IOPRP255.IMG;1")) {
+    }
+#else
     while (!sceSifRebootIop("cdrom0:\\IOPRP243.IMG;1")) {
     }
+#endif
     while (!sceSifSyncIop()) {
     }
 
@@ -33,13 +44,46 @@ void ccCdInit()
     ccCd = new ccCdvd;
 
     ccCd->cdMode.trycount = 0;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    ccCd->SetSpindle(SCECdSpinMax);
+#else
     ccCd->SetSpindle(SCECdSpinNom);
+#endif
     ccCd->cdMode.datapattern = SCECdSecS2048;
     while (!sceCdSearchFile(&ccCd->fpSound, "\\DATA\\SNDDATA.BIN;1")) {
     }
     while (!sceCdSearchFile(&ccCd->fpData, "\\DATA\\DATA.BIN;1")) {
     }
 
+#ifdef VERSION_JP
+    while (!sceCdSearchFile(&ccCd->fpStream[0], "\\STREAM\\STRCMN.BIN;1")) {
+    }
+    ccCd->fpStreamP[0] = ccCd->fpStream[0];
+
+    while (!sceCdSearchFile(&ccCd->fpStream[1], "\\STREAM\\STR1.BIN;1")) {
+    }
+
+    while (!sceCdSearchFile(&ccCd->fpStreamP[1], "\\STREAM\\STR1P.BIN;1")) {
+    }
+#elif defined(VERSION_KR)
+    while (!sceCdSearchFile(&ccCd->fpStreamP[0], "\\STREAM\\STRCMNE.BIN;1")) {
+    }
+
+    while (!sceCdSearchFile(&ccCd->fpStreamP[1], "\\STREAM\\STR1E.BIN;1")) {
+    }
+
+    while (!sceCdSearchFile(&ccCd->fpStreamP[6], "\\STREAM\\STRKR.BIN;1")) {
+    }
+#elif defined(VERSION_PAL)
+    while (!sceCdSearchFile(&ccCd->fpStream[0], streamFileName[0])) {
+    }
+
+    while (!sceCdSearchFile(&ccCd->fpStream[1], streamFileName[1])) {
+    }
+
+    while (!sceCdSearchFile(&ccCd->fpStream[6], streamFileName[6])) {
+    }
+#else
     while (!sceCdSearchFile(&ccCd->fpStream[0], "\\STREAM\\STRCMN.BIN;1")) {
     }
 
@@ -51,6 +95,7 @@ void ccCdInit()
 
     while (!sceCdSearchFile(&ccCd->fpStreamP[1], "\\STREAM\\STR1E.BIN;1")) {
     }
+#endif
 
     sceSifInitRpc(0);
     sceSifInitIopHeap();

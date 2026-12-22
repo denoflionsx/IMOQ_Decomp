@@ -28,16 +28,18 @@ public:
     /* 0x1C8 */ int move;
     /* 0x1CC */ ccCam* cam;
     /* 0x1D0 */ ccStream* effccs;
+#ifndef VERSION_JP
     /* 0x1D4 */ ccStream* bodyccs;
     /* 0x1D8 */ ccClump* body[6];
     /* 0x1F0 */ ccAnm* bodyanm;
-    /* 0x200 */ FLOATROCK rock[40];
-    /* 0xC00 */ CLOUD* cloud[25];
-    /* 0xC70 */ sceVu0FVECTOR discCenter;
-    /* 0xC80 */ sceVu0FVECTOR discDiff;
-    /* 0xC90 */ sceVu0FVECTOR discPos;
-    /* 0xCA0 */ sceVu0FVECTOR discPrevPos;
-    /* 0xCB0 */ ccAnm* discAnm;
+#endif
+    /* 0x200, JP 0x1E0 */ FLOATROCK rock[40];
+    /* 0xC00, JP 0xBE0 */ CLOUD* cloud[25];
+    /* 0xC70, JP 0xC50 */ sceVu0FVECTOR discCenter;
+    /* 0xC80, JP 0xC60 */ sceVu0FVECTOR discDiff;
+    /* 0xC90, JP 0xC70 */ sceVu0FVECTOR discPos;
+    /* 0xCA0, JP 0xC80 */ sceVu0FVECTOR discPrevPos;
+    /* 0xCB0, JP 0xC90 */ ccAnm* discAnm;
 
     EVENTAREAB8();
     ~EVENTAREAB8();
@@ -48,11 +50,21 @@ public:
     void DrawFloor();
     void Move();
     int IsMove();
+#ifdef VERSION_US
     void HitDisable(int num);
     void HitEnable(int num);
+#elif defined(VERSION_KR) || defined(VERSION_PAL)
+    void HitDisable(int num);
+    void HitEnable(int num);
+    void MoveDisc();
+#endif
     void DrawRock();
-}; /* size 0xcc0 */
+}; /* size 0xcc0, JP 0xCA0 */
+#ifdef VERSION_JP
+typedef char check_size_EVENTAREAB8[sizeof(EVENTAREAB8) == 0xCA0 ? 1 : -1];
+#else
 typedef char check_size_EVENTAREAB8[sizeof(EVENTAREAB8) == 0xcc0 ? 1 : -1];
+#endif
 
 class ThunderData {
 public:

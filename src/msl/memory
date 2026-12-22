@@ -1,10 +1,17 @@
+#ifdef VERSION_JP
+#line 2 "J:\\CW-2.7\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\memory"
+#else
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\memory"
+#endif
 // Partial MSL memory
 #ifndef MSL_LIB_MEMORY
 #define MSL_LIB_MEMORY
 
 #include "string.h"
 #include "new"
+#ifdef VERSION_JP
+#include "limits"
+#endif
 #include "utility"
 #include "iterator"
 #include "RefCountedPtrArray.h"
@@ -47,7 +54,11 @@ template <class T> inline void allocator<T>::deallocate(T* pointer, unsigned int
 }
 template <class T> inline unsigned int allocator<T>::max_size() const
 {
+#ifdef VERSION_JP
+    return numeric_limits<size_type>::max() / sizeof(T);
+#else
     return ~0U / sizeof(T);
+#endif
 }
 
 template <class T> inline void __destroy(T* pointer)

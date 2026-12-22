@@ -2,7 +2,9 @@
 #include "eekernel.h"
 #include "libpad.h"
 #include "sifrpc.h"
+#ifndef VERSION_PAL
 #include "stdio.h"
+#endif
 #include "string.h"
 #include "types.h"
 
@@ -58,7 +60,11 @@ static PadSlot PadInfo[2][4];
 static PadCommand dma_iop_data[2][4] __attribute__((aligned(64)));
 static spointer buffer[32] __attribute__((aligned(64)));
 
+#ifdef VERSION_PAL
+static char __ps2_libinfo__[16] = "PsIIlibpad  2500";
+#else
 static char __ps2_libinfo__[16] = "PsIIlibpad  2410";
+#endif
 static int isInit __attribute__((section(".data"))) = 0;
 static int isWarning = 1;
 
@@ -87,7 +93,11 @@ static int _send_to_iop(int port, int slot)
 
     if (PadInfo[port][slot].dmaId != 0 && sceSifDmaStat(PadInfo[port][slot].dmaId) >= 0) {
         if (isWarning) {
+#ifdef VERSION_PAL
+            scePrintf("libpad: sceSifSetDma faild\n");
+#else
             printf("libpad: sceSifSetDma faild\n");
+#endif
         }
 
         return 0;
@@ -103,7 +113,11 @@ static int _send_to_iop(int port, int slot)
     id = sceSifSetDma(dma, 1);
     if (id == 0) {
         if (isWarning) {
+#ifdef VERSION_PAL
+            scePrintf("libpad: sceSifSetDma faild\n");
+#else
             printf("libpad: sceSifSetDma faild\n");
+#endif
         }
 
         return 0;
@@ -121,7 +135,11 @@ int scePadInit(int mode)
 
     // Dead size check; its string is still emitted
     if (sizeof(PadDmaFrame) != 128) {
+#ifdef VERSION_PAL
+        scePrintf("libpad: tPadDma Structure Invalid\n");
+#else
         printf("libpad: tPadDma Structure Invalid\n");
+#endif
         return 0;
     }
 
@@ -150,8 +168,13 @@ int scePadInit(int mode)
     major = ver >> 8;
     if (major != 4) {
         if (isWarning != 0) {
+#ifdef VERSION_PAL
+            scePrintf("libpad: Module version mismatch ");
+            scePrintf("[libpad.a = %d.%d, padman.irx = %d.%d]\n", 4, 0, major, ver & 0xFF);
+#else
             printf("libpad: Module version mismatch ");
             printf("[libpad.a = %d.%d, padman.irx = %d.%d]\n", 4, 0, major, ver & 0xFF);
+#endif
         }
 
         return 0;
@@ -211,7 +234,11 @@ int scePadPortOpen(int port, int slot, u_long128* addr)
 
     if ((upointer)addr & 63) {
         if (isWarning) {
+#ifdef VERSION_PAL
+            scePrintf("libpad: buffer addr is not 64 byte align. %08x\n", addr);
+#else
             printf("libpad: buffer addr is not 64 byte align. %08x\n", addr);
+#endif
         }
 
         return 0;
@@ -219,7 +246,11 @@ int scePadPortOpen(int port, int slot, u_long128* addr)
 
     if (PadInfo[port][slot].opened == 1) {
         if (isWarning) {
+#ifdef VERSION_PAL
+            scePrintf("libpad: pad port is already open [%d][%d]\n", port, slot);
+#else
             printf("libpad: pad port is already open [%d][%d]\n", port, slot);
+#endif
         }
 
         return 0;

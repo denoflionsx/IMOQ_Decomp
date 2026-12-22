@@ -62,7 +62,9 @@ extern HIT_RESULT hitResultNearest;
 void initHitCheck1();
 float ccHitCheckLM2(float* sp, float* ep, unsigned int mask);
 float ccHitCheckLM(float* sp, float* ep, unsigned int mask);
+#ifndef VERSION_JP
 float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int mask, int maskType);
+#endif
 
 class ccAnmClumpList {
 public:

@@ -14,9 +14,11 @@ public:
     /* 0x14 */ char* comment;
 }; /* size 0x18 */
 
+#ifndef VERSION_JP
 extern int ORIGINAL_WALL_1;
 extern int ORIGINAL_WALL_2;
 extern int ORIGINAL_WALL_3;
+#endif
 extern int MAX_WALL_NUM;
 extern WallData WallTbl[];
 

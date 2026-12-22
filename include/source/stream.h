@@ -14,7 +14,7 @@ class ccStreamLoadPlay;
 extern ccStreamLoadPlay* strPtr;
 
 int ccGetStreamCode();
-void ccThExecuteStream(ccTscb* tsm);
+void ccThExecuteStream(ccTscb* tscb);
 ccStream* ccGetStreamAdrs();
 
 class ccStreamLoadTbl {
@@ -125,7 +125,31 @@ public:
         return readNum == ccsNum && decodeNum == ccsNum ? 1 : 0;
     }
 
-    void AddStream(STREAMDATA* d)
+#ifdef VERSION_JP
+    void AddCCS(STREAMDATA* data)
+    {
+        ccsTbl[ccsNum].adrs = 0;
+        ccsTbl[ccsNum].name = data->name;
+        ccsTbl[ccsNum].type = data->type;
+        ccsTbl[ccsNum].flag = data->flag;
+        ccsTbl[ccsNum].gzip = data->gzip;
+        ccsTbl[ccsNum].ofs = data->ofs;
+        ccsTbl[ccsNum].size = data->size;
+        ccsNum++;
+        AddCCSEnd();
+    }
+
+    void AddCCSEnd()
+    {
+        ccsTbl[ccsNum].name = 0;
+        ccsTbl[ccsNum].type = 0;
+        ccsTbl[ccsNum].flag = 0;
+        ccsTbl[ccsNum].gzip = 0;
+        ccsTbl[ccsNum].ofs = 0;
+        ccsTbl[ccsNum].size = 0;
+    }
+#elif defined(VERSION_US)
+    void AddCCS(STREAMDATA* d)
     {
         ccsTbl[ccsNum].adrs = 0;
         ccsTbl[ccsNum].name = d->name;
@@ -142,6 +166,10 @@ public:
         ccsTbl[ccsNum].ofs = 0;
         ccsTbl[ccsNum].size = 0;
     }
+#else
+    void AddCCS(STREAMDATA* data);
+    void AddCCSEnd();
+#endif
 
     static void SetName(ccTscb* t, char* n)
     {

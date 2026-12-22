@@ -116,26 +116,31 @@ public:
     void deleteEventEntry(ccEntryParam* ep);
     void entryCircleObject(ccEntryObj* obj);
     void entryEnemyObject(ccEntryObj* obj);
+#ifndef VERSION_JP
     unsigned char entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret);
+#endif
     void initEntryCCS();
-    void initObject(ccEntryObj* obj);
-    ccEntryObj* entryEnemy(ccEntryParam* ep);
-    ccEntryObj* entryGimmick(ccEntryParam* ep);
-    ccEntryObj* entryNpc(ccEntryParam* ep);
+    void initObject(ccEntryObj* lobj);
+    ccEntryObj* entryEnemy(ccEntryParam* param);
+    ccEntryObj* entryGimmick(ccEntryParam* param);
+    ccEntryObj* entryNpc(ccEntryParam* param);
     void restoreEntry();
     ccEntryObj* entryMagicCircle(ccEntryParam* param);
+#ifndef VERSION_US
+    void ctrlAllObject();
+#endif
     void deleteAllObject();
-    void deleteEnemy(ccEntryObj* obj);
-    void routineEnemy();
+    void deleteEnemy(ccEntryObj* en);
+    void ctrlAllEnemy();
     void deleteAllEnemy();
-    void deleteMagicCircle(ccEntryObj* obj);
-    void routineMagicCircle();
+    void deleteMagicCircle(ccEntryObj* mc);
+    void ctrlAllMagicCircle();
     void deleteAllMagicCircle();
-    void deleteGimmick(ccEntryObj* obj);
-    void routineGimmick();
+    void deleteGimmick(ccEntryObj* gim);
+    void ctrlAllGimmick();
     void deleteAllGimmick();
-    void deleteNpc(ccEntryObj* obj);
-    void routineNpc();
+    void deleteNpc(ccEntryObj* npc);
+    void ctrlAllNpc();
     void deleteAllNpc();
 }; /* size 0x40 */
 typedef char check_size_ccEntryCtrl[sizeof(ccEntryCtrl) == 0x40 ? 1 : -1];
@@ -144,7 +149,11 @@ extern ccEntryCtrl* g_entCtrl;
 
 void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src);
 void ccEntryParamClear(ccEntryParam* p);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+int ccRegisterNpc(int lid);
+#else
 void ccRegisterNpc(int lid);
+#endif
 void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump);
 
 class ccEnemyList {
@@ -160,7 +169,9 @@ int ccCheckMiddleBoss(int lid);
 void ccGetEnemyRace(int id, int* race, int* raceId);
 unsigned char ccCheckDrainEnemy(int id);
 int ccGetDrainId(int id);
+#ifndef VERSION_JP
 void ccClearConditionAllEnemy();
+#endif
 void ccGetNameBossAnm(char* sp, char* dp);
 void ccInitRegisterAll();
 void ccRegisterEnemyOne(int lid);

@@ -173,6 +173,9 @@ signed short ccGetBuffAdrs(unsigned char type, short fx, short fy)
     const signed char* btbl;
     unsigned int dx;
     unsigned int dy;
+#ifdef VERSION_JP
+    unsigned int page;
+#endif
 
     switch (type) {
     case PSMCT32:
@@ -218,7 +221,12 @@ signed short ccGetBuffAdrs(unsigned char type, short fx, short fy)
         break;
     }
 
+#ifdef VERSION_JP
+    page = fy / 32 + fx / 64 * 32;
+    return page * 32 + (unsigned short)btbl[(fy % 32) / dy * (64 / dx) + (fx % 64) / dx];
+#else
     return (fy / 32 + fx / 64 * 32) * 32 + btbl[(fy % 32) / dy * (64 / dx) + (fx % 64) / dx];
+#endif
 }
 
 signed short ccGetPageAdrs(unsigned char type, short fx, short fy)

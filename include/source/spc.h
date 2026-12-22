@@ -2,17 +2,25 @@
 #ifndef SPC_H
 #define SPC_H
 
-#ifndef COMMON_H
 #include "source/common.h"
-#endif
 
 ccChar* inviteSpc(int spcID);
 void disbandSpc(int spcID);
+#ifdef VERSION_JP
+void ccSpcSleep();
+void ccSpcWakeup();
+#elif defined(VERSION_US)
 void ccSpcMessageOpenTrapBox();
 void ccSpcSleep();
 void ccSpcWakeup();
-ccChar* ccSpcGetCharPtr(int i);
+#else
+void ccSpcMessageOpenTrapBox();
+void ccSpcSleep(int p);
+void ccSpcWakeup(int p);
+#endif
+ccChar* ccSpcGetCharPtr(int n);
 
+// SetCharPosition reads and writes the first five floats.
 class STPOS {
 public:
     /* 0x00 */ float type;
@@ -50,8 +58,10 @@ void ccMakeModelName(char* name, char* file, int cmd);
 void ccMakeName(char* header, char* name, char* file, int cmd);
 void ccSpcCheckLevelUp();
 unsigned char ccSpcConditionEffectSW();
+#ifndef VERSION_JP
 void ccSpcMessageOpenTreasureBox();
 void ccSpcMessagePresentOtherFellow(ccChar* target);
+#endif
 int ccSpcRegistryNum();
 void ccSpcSetOperation();
 void ccSpcShoutOperationName();

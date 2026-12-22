@@ -3,8 +3,14 @@
 
 #include "eetypes.h"
 #include "source/calc.h"
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#include "source/ccSaveData.h"
+#endif
 #include "source/fractal.h"
 #include "source/mother.h"
+#ifdef VERSION_JP
+#include "source/player.h"
+#endif
 #include "source/sobj.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
@@ -17,9 +23,21 @@
 #include "source/vector.h"
 
 STATIC_MODEL_INFO EA_MODELTABLEB0[9] = {
+#ifdef VERSION_JP
+    { 1, "MDL_se1_5fl0", 0, 0, 100000.0f },
+    { 1, "MDL_se1_5fl1", 0, 0, 100000.0f },
+    { 1, "MDL_se1_5fl2", 0, 0, 100000.0f },
+    { 1, "MDL_se1_5fl3", 0, 0, 100000.0f },
+    { 1, "MDL_se1_5fl4", 0, 0, 100000.0f },
+    { 2, "MDL_se1_5ob0", 0, 0, 100000.0f },
+    { 2, "MDL_se1_5ob1", 0, 0, 100000.0f },
+    { 2, "MDL_se1_5ob2", 0, 0, 100000.0f },
+    { 2, "MDL_se1_5ob3", 0, 0, 100000.0f },
+#else
     { 1, "MDL_se1_5fl0", 0, 0, 100000.0f }, { 1, "MDL_se1_5fl1", 0, 0, 100000.0f }, { 1, "MDL_se1_5fl2", 0, 0, 100000.0f },
     { 1, "MDL_se1_5fl3", 0, 0, 100000.0f }, { 1, "MDL_se1_5fl4", 0, 0, 100000.0f }, { 0, "MDL_se1_5ob0", 0, 0, 100000.0f },
     { 2, "MDL_se1_5ob1", 0, 0, 100000.0f }, { 2, "MDL_se1_5ob2", 0, 0, 100000.0f }, { 2, "MDL_se1_5ob3", 0, 0, 100000.0f },
+#endif
 };
 
 static LIGHT_INFO eventareaB0Light[20] = {
@@ -48,7 +66,13 @@ EVENTAREAB0::EVENTAREAB0()
     sw[0] = sw[2] = 0;
     sw[1] = 1;
 
+#ifdef VERSION_US
     layerSw = 0;
+#elif defined(VERSION_KR) || defined(VERSION_PAL)
+    layerSw = 0;
+    lastStage = 0;
+    lastStage2 = 0;
+#endif
 
     // The same model and light tables serve all eight boss fields.
     // Bytes 6 and 8 select the scene in both the MDL and LGT chunk names.
@@ -144,6 +168,9 @@ EVENTAREAB0::EVENTAREAB0()
         ccs2 = ccStream::GetCCSAdrs("se4_8");
         lastStage = new ccAnm;
         lastStage->SetAnm((ccAnmChunk*)ccs2->GetChunkAdrsF("ANM_se4_8bac1a", 0), 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        lastStage2 = new ccClump((ccClumpChunk*)GetChunk(ccs2, "CMP_se4_8f01"));
+#endif
         break;
     }
 
@@ -188,51 +215,99 @@ EVENTAREAB0::EVENTAREAB0()
     switch (game->field) {
     case 1:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_5bac1a", 0), 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5clo2"));
+#else
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_5bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_5clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_5clo2", 0));
+#endif
         break;
     case 2:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_3bac1a", 0), 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3clo2"));
+#else
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_3bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_3clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_3clo2", 0));
+#endif
         break;
     case 3:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_4bac1a", 0), 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4clo2"));
+#else
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_4bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_4clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_4clo2", 0));
+#endif
         break;
     case 4:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se3_2bac1a", 0), 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2clo2"));
+#else
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_2bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_2clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_2clo2", 0));
+#endif
         break;
     case 5:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se3_4bac1a", 0), 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4clo2"));
+#else
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_4bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_4clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_4clo2", 0));
+#endif
         break;
     case 6:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se4_3bac1a", 0), 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3clo2"));
+#else
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_3bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_3clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_3clo2", 0));
+#endif
         break;
     case 7:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se4_5bac1a", 0), 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5clo2"));
+#else
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_5bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_5clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_5clo2", 0));
+#endif
         break;
     case 8:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se4_7bac1a", 0), 0);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7clo2"));
+#else
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_7bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_7clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_7clo2", 0));
+#endif
         break;
     }
     bg[0]->SetFogSw(0);
@@ -290,6 +365,12 @@ EVENTAREAB0::EVENTAREAB0()
         }
     }
     stageSW = 0;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    // Event status 55 resumes the last field in its second stage.
+    if (game->field == 8 && saveData->eventStatus[55]) {
+        NextStage();
+    }
+#endif
 }
 
 EVENTAREAB0::~EVENTAREAB0()
@@ -298,22 +379,31 @@ EVENTAREAB0::~EVENTAREAB0()
     for (i = 0; i < 54; i++) {
         delete fly[i];
     }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    delete lastStage;
+    delete lastStage2;
+#else
     if (game->field == 8) {
         delete lastStage;
     }
+#endif
 }
 
 void EVENTAREAB0::DrawBG()
 {
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+#ifndef VERSION_JP
     static float v = 0.0f;
     ccMaterial* mat = 0;
+#endif
 
     pos[0] = 0.0f;
     pos[1] = 0.0f;
     pos[2] = 0.0f;
 
+#ifndef VERSION_JP
     switch (game->field) {
     case 1:
         mat = (ccMaterial*)ccs->GetSubstAdrsF("MAT_se1_5clo1", 0);
@@ -348,6 +438,7 @@ void EVENTAREAB0::DrawBG()
             v -= 1.0f;
         }
     }
+#endif
 
     ccLayer::active = worldman->bgLayer[0];
     bg[0]->SetMatrix_PosRotZYX(pos, rot);
@@ -403,6 +494,7 @@ void EVENTAREAB0::DrawFloor()
     return;
 }
 
+#ifndef VERSION_JP
 // Model 5 alternates between render layers 6 and 1.
 void EVENTAREAB0::SwitchLayer()
 {
@@ -413,6 +505,7 @@ void EVENTAREAB0::SwitchLayer()
         layerSw = 0;
     }
 }
+#endif
 
 // The second stage uses only its own animation and bypasses the field model passes.
 
@@ -429,6 +522,7 @@ void EVENTAREAB0::Draw()
         worldman->SetActiveLayer(4);
         DrawFloor();
 
+#ifndef VERSION_JP
         if (!layerSw) {
             worldman->SetActiveLayer(6);
         }
@@ -436,6 +530,7 @@ void EVENTAREAB0::Draw()
             worldman->SetActiveLayer(1);
         }
         modelArray[5]->Draw();
+#endif
 
         worldman->SetActiveLayer(3);
         for (i = 0; i < 54; i++) {
@@ -461,12 +556,38 @@ void EVENTAREAB0::Draw()
         }
     }
     else {
+#ifdef VERSION_JP
+        sceVu0CopyVector(pos, plw.pw->pos);
+#endif
         sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        worldman->SetActiveLayer(1);
+#endif
         lastStage->AnimateForward();
         lastStage->SetMatrix_PosRotZYX(pos, rot);
         lastStage->Draw();
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        worldman->SetActiveLayer(4);
+        if (dispFlag) {
+            lastStage2->SetMatrix_PosRotZYX(pos, rot);
+            lastStage2->Draw();
+        }
+        worldman->SetActiveLayer(0);
+#endif
     }
 }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+void EVENTAREAB0::FloorOnOff(int onOffFlag)
+{
+    if (onOffFlag == 1) {
+        dispFlag = 1;
+    }
+    else {
+        dispFlag = 0;
+    }
+}
+#endif
 void EVENTAREAB0::NextStage()
 {
     int i;
@@ -480,9 +601,17 @@ void EVENTAREAB0::NextStage()
             anmArray[i] = 0;
         }
         for (i = lightNum - 1; i > 0; i--) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            cc3d->lightGrp.DelGrp(lightList[i]);
+#else
             RemoveLight(lightList[i]);
+#endif
         }
         stageSW = 1;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        dispFlag = 1;
+        lastStage2->HitEnable();
+#endif
         lastStage->HitEnable();
         lastStage->SetHitMatrix();
     }

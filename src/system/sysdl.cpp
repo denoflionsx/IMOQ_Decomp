@@ -137,6 +137,9 @@ found:
 }
 
 // Reuses the largest unused tail; frees the smaller remainder
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#pragma opt_loop_invariants off
+#endif
 sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int csize1)
 {
     ccDrawPacket* now;
@@ -183,6 +186,10 @@ sceDmaTag* ccDrawPacket::SearchFreeWork(int size, ccDrawPacketTag*& grpRoot, int
 
     return 0;
 }
+
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+#pragma opt_loop_invariants reset
+#endif
 
 ccDrawPacketCtrl::ccDrawPacketCtrl()
 {

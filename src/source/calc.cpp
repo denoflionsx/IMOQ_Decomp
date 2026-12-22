@@ -2,6 +2,9 @@
 #include "libvu0.h"
 #include "math.h"
 #include "source/calc.h"
+#ifdef VERSION_JP
+#include "source/ccSaveData.h"
+#endif
 #include "source/camera.h"
 #include "source/player.h"
 #include "system/system.h"
@@ -112,7 +115,14 @@ static unsigned short lastRnd;
 
 signed short ccRandS()
 {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    unsigned short rnd = lastRnd ^ 0x1100;
+
+    rnd -= 0x6553;
+    lastRnd = rnd << 2 | (slong)(rnd >> 14);
+#else
     lastRnd = (unsigned short)((lastRnd ^ 0x1100) - 0x6553) << 2 | (slong)((unsigned short)((lastRnd ^ 0x1100) - 0x6553) >> 14);
+#endif
     return lastRnd;
 }
 
@@ -298,7 +308,11 @@ void ccSetDirc(float* ndp, float td, int param)
     deg0 = RAD2DEG(nd);
     deg1 = RAD2DEG(td);
 
+#ifdef VERSION_US
     deg0 = deg0 + ccGetDircChg(deg0, deg1, param);
+#else
+    deg0 += ccGetDircChg(deg0, deg1, param);
+#endif
 
     *ndp = DEG2RAD(deg0);
 }
@@ -585,7 +599,12 @@ signed short RAD2DEG(float r)
 
     float t;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    t = 3.1415927f + r;
+    t = 32768.0f * t / 3.1415927f - 32768.0f;
+#else
     t = 32768.0f * (3.1415927f + r) / 3.1415927f - 32768.0f;
+#endif
     result = t;
 
     return result;

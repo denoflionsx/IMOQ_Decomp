@@ -218,6 +218,9 @@ public:
 
     ccChar();
     ~ccChar();
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    sceVu0FVECTOR* CheckPosPtr();
+#endif
     ccCharBaseParam* GetBaseParam()
     {
         return base;
@@ -243,12 +246,20 @@ public:
     void SetBaseParam(ccSpcParam* b);
     void SetBaseParam(ccGimmickParam* b);
     void SetBaseParam(ccNpcParam* b);
-    void SetBaseParam(ccBossParamData* b, ccBossParam* p);
+    void SetBaseParam(ccBossParamData* d, ccBossParam* b);
+#ifdef VERSION_JP
+    void Draw();
+    int CalcBattleDamage(ccChar* t, int s, int h);
+    int CalcBattleDamage(ccChar* t, class ccSkillParam* sk, int h);
+#else
     int Draw();
     int CalcBattleDamage(ccChar* t, int s, float mag, int h);
     int CalcBattleDamage(ccChar* t, class ccSkillParam* sk, float mag, int h);
+#endif
     void LevelDown();
+#ifndef VERSION_JP
     int CheckCharAttribute(int flag);
+#endif
     void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);
     void ClearCondition(ccEnemyParam* ep);
     void CalcReal(int flag);
@@ -383,7 +394,9 @@ ccNpcParam* ccGetNpcParam(int i);
 
 void ccStoreSpcCondition();
 void ccRestoreSpcCondition(ccChar* ch);
+#ifndef VERSION_JP
 void ccClearSpcCondition();
+#endif
 void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int limMax, int limMin);
 void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int limMin);
 void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin);
@@ -409,10 +422,10 @@ void ccHitMarkDisp(ccChar* v, ccChar* p);
 int ccCheckConditionSkillSuccess(ccChar* t, int s);
 void ccSetLevelParam(ccSpcParam* p, int lvs);
 
-void ccClearParamElement(ccCharParamElement*);
-void ccMulAttribute(ccAttribute*, ccAttribute*, int);
-void ccMulBattleAbility(ccBattleAbility*, ccBattleAbility*, int);
-void ccStoreSpcConditionOne(ccChar*);
+void ccClearParamElement(ccCharParamElement* p);
+void ccMulAttribute(ccAttribute* d, ccAttribute* s, int m);
+void ccMulBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int m);
+void ccStoreSpcConditionOne(ccChar* ch);
 
 ccEquipmentParam* ccGetEquipParam(int type, int i);
 ccEquipmentParam* ccGetEquipParam(int i);

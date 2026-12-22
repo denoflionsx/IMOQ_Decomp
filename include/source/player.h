@@ -82,6 +82,9 @@ extern sceVu0FVECTOR scp;
 extern sceVu0FVECTOR spp;
 extern int dneFlag;
 extern int pgRideFlag;
+#ifdef VERSION_JP
+extern int TimeStopFlag;
+#endif
 
 int ccTransPosW2M(float* m, float* w);
 float ccSetGroundHeight(float x, float y);

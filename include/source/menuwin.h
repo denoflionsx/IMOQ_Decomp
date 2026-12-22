@@ -5,6 +5,12 @@
 #include "system/sprite.h"
 #include "stdlib.h"
 
+#if defined(VERSION_JP) || defined(VERSION_KR)
+#define MENU_TEXT_COLUMNS 9
+#else
+#define MENU_TEXT_COLUMNS 16
+#endif
+
 class ccBufferReverce;
 class ccBufferSampling;
 class ccKanji;
@@ -53,6 +59,9 @@ public:
     void DispSquare(int w, int h, char* str);
     void DispSquareName(spointer w, int h);
     void DispSquareTag(int w, int h, int n, int m, int sn);
+#ifndef VERSION_US
+    void DispSquareTag2(int w, int h, int n, int m, int sn);
+#endif
     void DispSquareW2(int w0, int w1, int h, char* str);
     void DispSquareSB(int w, int h, int n0, int n1, int, char* str);
     void DispScrollBar(int w, int h, int n, int m);

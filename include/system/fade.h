@@ -52,6 +52,15 @@ public:
 }; /* size 0x70 */
 typedef char check_size_ccScFadeTexDL[sizeof(ccScFadeTexDL) == 0x70 ? 1 : -1];
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+// Integer initializers make MWCC load these from .rodata.
+static const float LAYER_W = 512;
+static const float LAYER_H = 384;
+#else
+#define LAYER_W 512.0f
+#define LAYER_H 384.0f
+#endif
+
 class ccScFade {
 public:
     /* 0x00 */ int flipFlag;
@@ -62,12 +71,16 @@ public:
     ~ccScFade();
     void Init();
     void SendPacket();
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 1)
-    int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
-    int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
-    int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 384.0f);
+#endif
+    int EntryFlash(int t, int c0, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = LAYER_H);
+    int EntryFlash2(int t0, int t1, int c0, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = LAYER_H);
+    int EntryFlash3(int t0, int t1, int t2, int c0, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = LAYER_H);
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 1)
-    int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = 512.0f, float sy = 448.0f);
+#endif
+    int EntryFade(int t, int c0, int c1, float dx = 0.0f, float dy = 0.0f, float sx = LAYER_W, float sy = 448.0f);
     void ContinueFade(int en, int t, int c1);
     int CheckFade(int pn);
     void DeleteFade(int pn);

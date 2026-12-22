@@ -43,9 +43,15 @@ void ccSetChaosGate()
     ep.id = 0x10;
     ep.type = 1;
     ep.area = 0;
+#ifdef VERSION_US
     ep.areaNum = game->town;
     ep.floor = game->floor;
     ep.block = game->block;
+#else
+    ep.areaNum = game->GetTown();
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
+#endif
     ep.entRoot = -1;
 
     g_entCtrl->entryObject(&ep);
@@ -92,7 +98,11 @@ ccChgate::ccChgate(ccEntry* ent)
 
     ccsc = ent->ccsc;
 
+#ifdef VERSION_US
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmgtwav0", 0));
+#else
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_xmgtwav0"));
+#endif
 
     anm = new ccAnm;
 
@@ -101,7 +111,11 @@ ccChgate::ccChgate(ccEntry* ent)
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmgtcir1", 0), 0);
     anm->SetFogSw(0);
 
+#ifdef VERSION_US
     clump1 = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmgtcir0", 0));
+#else
+    clump1 = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_xmgtcir0"));
+#endif
 
     anm1 = new ccAnm;
 
@@ -160,7 +174,11 @@ void ccChgate::gateAnm()
             gateSw++;
         }
         if (seCnt++ == 30) {
+#ifdef VERSION_JP
+            ccSeOn3D(0x46, pos);
+#else
             ccSeOn3D(0x47, pos);
+#endif
         }
         break;
     case 3:
@@ -172,7 +190,11 @@ void ccChgate::gateAnm()
     case 5:
         anm1->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmgtcir4", 0), 0);
         gateSw++;
+#ifdef VERSION_JP
+        ccSeOn3D(0x47, pos);
+#else
         ccSeOn3D(0x48, pos);
+#endif
         break;
     case 6:
         if (anm1end) {

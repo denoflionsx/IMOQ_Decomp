@@ -18,7 +18,11 @@ public:
     /* 0x54 */ signed short pDefPP;
     /* 0x56 */ signed short mDefPP;
     /* 0x58 */ int item[3];
+#ifdef VERSION_JP
+    /* 0x64 */ signed short itemRate;
+#else
     /* 0x64 */ signed short Exdefense;
+#endif
 }; /* size 0x68 */
 typedef char check_size_ccEnemyParamData[sizeof(ccEnemyParamData) == 0x68 ? 1 : -1];
 

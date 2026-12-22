@@ -204,7 +204,11 @@ void ccMcPart::main()
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            ZeroVector(lvec);
+#else
             *(u_long128*)lvec = 0;
+#endif
 
             lvec[2] = 6.0f * sinf(DEG2RAD(cnt * 0x567));
 
@@ -324,14 +328,22 @@ void ccMcPart::main()
 
             speed -= sinf(radCnt);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            ZeroVector(lvec);
+#else
             *(u_long128*)lvec = 0;
+#endif
             lvec[0] = speed;
 
             sceVu0CopyMatrix(lmat, mat);
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            ZeroVector(lvec);
+#else
             *(u_long128*)lvec = 0;
+#endif
             lvec[2] = -4.0f;
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
@@ -410,7 +422,11 @@ void ccMcPart::main()
     }
 }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+void ccMcPart::Create(ccStream*& s)
+#else
 inline void ccMcPart::Create(ccStream*& s)
+#endif
 {
     status = 0;
     eff = new ccEff((ccEffChunk*)s->GetChunkAdrsF("EFF_xmagpat1", 0), 0);
@@ -536,7 +552,11 @@ ccMagicCircle::ccMagicCircle(ccEntry* ent)
 
     ccsc = ent->ccsc;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_xmagcir0"));
+#else
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmagcir0", 0));
+#endif
 
     clump->SetFogSw(0);
 
@@ -577,17 +597,27 @@ inline void CountDungeonComplete(ccSaveData* sd)
     }
 }
 
+#ifdef VERSION_PAL
+void ccMagicCircle::DrawCircle()
+#else
 inline void ccMagicCircle::DrawCircle()
+#endif
 {
     float rate;
     int i;
     ccMcPart* pa;
 
+#ifdef VERSION_PAL
+    anm->frameSpd = 307;
+#endif
+
     anmFlag = anm->AnimateForward();
     if (dispSW) {
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
         if (dispSW) {
+#ifdef VERSION_US
 #pragma stale_hascall(0, 1, 0, 1)
+#endif
             rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);
             rate *= setTransparency;
             anm->localtp = rate;
@@ -634,8 +664,13 @@ unsigned char ccMagicCircle::main()
     switch (actNum) {
     case 0:
         if (ccCheckTarget(plw.pw) && plDist <= 3000.0f) {
+#ifdef VERSION_JP
+            ccSeOn3D(0xCE, pos);
+            ccSeOn3D(0xCF, pos);
+#else
             ccSeOn3D(0xD8, pos);
             ccSeOn3D(0xD9, pos);
+#endif
 
             actNum = 1;
             actCnt = 0;
@@ -656,7 +691,11 @@ unsigned char ccMagicCircle::main()
 
     case 2:
         if (actCnt++ > 20) {
+#ifdef VERSION_JP
+            ccSeOn3D(0xCD, pos);
+#else
             ccSeOn3D(0xD7, pos);
+#endif
 
             g_entCtrl->entryCircleObject(this);
 
@@ -675,7 +714,11 @@ unsigned char ccMagicCircle::main()
 
     case 4:
         if (actCnt++ > 64) {
+#ifdef VERSION_JP
+            if (entParam.entRoot != 2) {
+#else
             if (entParam.entRoot) {
+#endif
                 CountCircle(saveData);
 
                 if (g_entCtrl->mcNum == 1) {

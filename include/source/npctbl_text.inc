@@ -1,10 +1,10 @@
 #line 2 "include/source/npctbl_text.inc"
 // Town characters and their entries
 
-ccChar* ccEntryRtownMerchant(ccEntry* entry);
-ccChar* ccEntryRtownPC(ccEntry* entry);
-ccChar* ccEntryDog(ccEntry* entry);
-ccChar* ccEntryChibiGuso(ccEntry* entry);
+ccChar* ccEntryRtownMerchant(ccEntry* ent);
+ccChar* ccEntryRtownPC(ccEntry* ent);
+ccChar* ccEntryDog(ccEntry* ent);
+ccChar* ccEntryChibiGuso(ccEntry* ent);
 
 ccNpcTable npcTbl[175] = {
     { { { "Weapon Shop", "EQUIPSHOP", 256, 0, 0, 0, 0, 180.0f, 100.0f, weaponMsg } }, { 0, ccEntryRtownMerchant, 1, 0, 0, 0, 0, "", { 11, "CTR1.CCS" } } },

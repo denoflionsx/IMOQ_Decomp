@@ -28,6 +28,15 @@ extern VOICE_DATA voiceRyoukoTbl[];
 extern VOICE_DATA voiceBlackTbl[];
 extern VOICE_DATA voiceMistTbl[];
 extern VOICE_DATA voiceHerubaTbl[];
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+extern VOICE_DATA voiceTsukasaTbl[];
+extern VOICE_DATA voiceSubaruTbl[];
+extern VOICE_DATA voiceSoraTbl[];
+#endif
+extern VOICE_DATA bgmWavTbl[];
+extern VOICE_DATA voiceFoodTbl[];
+
+#ifndef VERSION_JP
 extern VOICE_DATA voiceKiteTblE[];
 extern VOICE_DATA voiceMiaTblE[];
 extern VOICE_DATA voiceOrkaTblE[];
@@ -46,8 +55,12 @@ extern VOICE_DATA voiceRyoukoTblE[];
 extern VOICE_DATA voiceBlackTblE[];
 extern VOICE_DATA voiceMistTblE[];
 extern VOICE_DATA voiceHerubaTblE[];
-extern VOICE_DATA bgmWavTbl[];
-extern VOICE_DATA voiceFoodTbl[];
+#ifndef VERSION_US
+extern VOICE_DATA voiceTsukasaTblE[];
+extern VOICE_DATA voiceSubaruTblE[];
+extern VOICE_DATA voiceSoraTblE[];
+#endif
 extern VOICE_DATA voiceFoodTblE[];
+#endif
 
 #endif

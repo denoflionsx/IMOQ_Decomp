@@ -474,14 +474,21 @@ unsigned char ccGimEtc::ctrlFountain()
         switch (actCnt++) {
         case 0:
 
+#ifdef VERSION_JP
+            ccSeOn(0x54);
+
+            ccSeOn(0xCE);
+            ccSeOn(0xCF);
+#else
             ccSeOn(0x55);
 
             ccSeOn(0xD8);
             ccSeOn(0xD9);
+#endif
             break;
         case 10:
 
-            scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+            scFadeDef->EntryFlash2(30, 30, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
 
             break;
         case 60:
@@ -511,7 +518,11 @@ unsigned char ccGimEtc::ctrlFountain()
 
             spiritFlag = 1;
 
+#ifdef VERSION_JP
+            ccSeOn(0xCD);
+#else
             ccSeOn(0xD7);
+#endif
 
             for (int i = 0; i < 2; i++) {
                 lgt[i]->farDownStart = 0.0f;
@@ -560,7 +571,9 @@ unsigned char ccGimEtc::ctrlFountain()
             }
         }
 
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 1)
+#endif
 
         ccSetDist(&pos[2], 150.0f, 0.1f);
         ccSetDirc(&dirc[2], plDirc, 0x80);
@@ -601,7 +614,11 @@ unsigned char ccGimEtc::ctrlFountain()
         if (actCnt++ == 0) {
             SetSpring(7.0f, 0.5f, 90.0f);
 
+#ifdef VERSION_JP
+            ccSeOn(0x62);
+#else
             ccSeOn(0x68);
+#endif
         }
 
         if (actCnt < 30 && !(actCnt & 3)) {
@@ -680,12 +697,20 @@ unsigned char ccGimEtc::ctrlFountain()
 
             SetSpring(7.0f, 0.7f, 90.0f);
 
+#ifdef VERSION_JP
+            ccSeOn(0xCD);
+#else
             ccSeOn(0xD7);
+#endif
 
             break;
         case 90:
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 1, 0, 1)
             scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
+#else
+            scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
+#endif
 
             actNum++;
             actCnt = 0;
@@ -735,13 +760,22 @@ unsigned char ccGimEtc::ctrlFountain()
         expPos[0] += expSpd[0];
         expPos[1] += expSpd[1];
         expPos[2] = -50.0f;
+
+#ifdef VERSION_JP
+        ccEnemyEffDustRing(expPos, 3.0f, 30.0f, 4, 35, 102);
+#elif defined(VERSION_US)
 #pragma stale_hascall(0, 1)
 
         ccEnemyEffDustRing(expPos, 3.0f, 30.0f, 4, 35, 110);
+#else
+        ccEnemyEffDustRing(expPos, 3.0f, 30.0f, 4, 35, 110);
+#endif
     }
 
     sceVu0CopyVector(vpos, pos);
+#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 1, 0, 1)
+#endif
 
     if (actNum < 3 || actNum > 10) {
         ccSetDist(&windowOfs, 0.0f, 0.01f);

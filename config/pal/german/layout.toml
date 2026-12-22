@@ -1,0 +1,8 @@
+# Differences from config/pal/layout.toml
+[game]
+main = "HACK.01G"
+language = "german"
+
+[fonts]
+ef12x20 = { offset = 0xe1280, size = 0x7080 }
+ef8x16 = { offset = 0xe8300, size = 0x3c00 }

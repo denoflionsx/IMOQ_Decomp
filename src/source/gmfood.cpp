@@ -2,6 +2,9 @@
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
+#ifndef VERSION_US
+#include "source/gamectrl.h"
+#endif
 #include "source/gimmick.h"
 #include "source/player.h"
 #include "source/sndlib.h"
@@ -126,7 +129,11 @@ ccGimFood::ccGimFood(ccEntry* ent)
 
     ccsc = lccsc = ent->ccsc;
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    clump = lclump = new ccClump((ccClumpChunk*)GetChunk(lccsc, "CMP_trall"));
+#else
     clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
+#endif
 
     lanm = anm = new ccAnm;
     lanm->ApplyClump(lclump, lccsc);
@@ -216,9 +223,19 @@ unsigned char ccGimFood::main()
             break;
         case 1:
 
+#ifdef VERSION_JP
+            if (actNum != 2) {
+                ccSeOn3D(0x9E, pos);
+            }
+#elif defined(VERSION_US)
             if (actNum != 2) {
                 ccSeOn3D(0xA4, pos);
             }
+#else
+            if (actNum != 2 && !compulsionGameOver) {
+                ccSeOn3D(0xA4, pos);
+            }
+#endif
 
             spr_time = ccRand() & 7;
             springCnt = spr_time;
@@ -281,7 +298,11 @@ unsigned char ccGimFood::main()
         case 0:
 
             deleteCmnd(1);
+#ifdef VERSION_JP
+            ccSeOn3DNote(0xAD, pos, 0x46);
+#else
             ccSeOn3DNote(0xB3, pos, 0x46);
+#endif
 
             break;
         case 20:
@@ -297,7 +318,11 @@ unsigned char ccGimFood::main()
         case 0:
 
             effOpenBox(pos);
+#ifdef VERSION_JP
+            ccSeOn3D(0x4C, pos);
+#else
             ccSeOn3D(0x4D, pos);
+#endif
 
             fadeFlag = 2;
             fadeCnt = 30;
