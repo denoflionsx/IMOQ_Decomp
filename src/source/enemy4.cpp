@@ -8,7 +8,7 @@
 
 class ccEnemy4 : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ ccEnemyWeaponCtrl* wc;
 
     ccEnemy4(ccEntry* ent);
     void think();
@@ -16,13 +16,9 @@ public:
     void moveE4();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemy4[sizeof(ccEnemy4) == 0x370 ? 1 : -1];
-#else
 typedef char check_size_ccEnemy4[sizeof(ccEnemy4) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 ccChunkName e4x1AnmTbl[11] = {
@@ -37,8 +33,11 @@ ccChunkName e4w1AnmTbl[11] = {
     "ANM_e4w1atc0", "ANM_e4w1atc1", "ANM_e4w1mag0", "ANM_e4w1mag0", "", "", "ANM_e4w1nut0", "ANM_e4w1mov0", "ANM_e4w1dmg0", "ANM_e4w1dmg1", "ANM_e4w1dwn0",
 };
 
-#ifndef VERSION_JP
 static ccEnemyWpInfo e4x1WpInfo[2] = {
+#ifdef VERSION_JP
+    { "", "OBJ_e4x1rod1", 214, 1.0f, 0.0f, 1, 16, 4, { { 0.0f, -10.0f, 0.0f, 1.0f }, { 0.0f, -30.0f, 0.0f, 1.0f }, { 0.0f, -50.0f, 0.0f, 1.0f }, { 0.0f, -70.0f, 0.0f, 1.0f } } },
+    { "", "OBJ_t0 r foot", 342, 1.0f, 0.0f, 1, 16, 4, { { 0.0f, 0.0f, 0.0f, 1.0f }, { 50.0f, -20.0f, 0.0f, 1.0f }, { 100.0f, -60.0f, 0.0f, 1.0f }, { 150.0f, -120.0f, 0.0f, 1.0f } } },
+#else
     { "",
       "OBJ_e4x1rod1",
       0xD6,
@@ -57,8 +56,8 @@ static ccEnemyWpInfo e4x1WpInfo[2] = {
       16,
       4,
       { { 0.0f, 0.0f, 0.0f, 1.0f }, { 30.0f, 40.0f, 0.0f, 1.0f }, { 60.0f, 40.0f, 0.0f, 1.0f }, { 90.0f, 0.0f, 0.0f, 1.0f } } },
-};
 #endif
+};
 
 static ccEnemyWpInfo e4m1WpInfo[1] = {
 #ifdef VERSION_JP
@@ -70,7 +69,7 @@ static ccEnemyWpInfo e4m1WpInfo[1] = {
 
 static ccEnemyWpInfo e4w1WpInfo[1] = {
 #ifdef VERSION_JP
-    { "", "OBJ_e4w1rod1", 8082, 0.8f, 0.0f, 0, 1, 1, { { 10.0f, 0.0f, 100.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } },
+    { "", "OBJ_e4w1rod1", 8082, 0.7f, 0.0f, 0, 1, 1, { { 10.0f, 0.0f, 100.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } },
 #else
     { "", "OBJ_e4w1rod1", 0x1F92, 0.7f, 0.0f, 0, 1, 1, { { 20.0f, 0.0f, 150.0f, 1.0f } } },
 #endif
@@ -98,9 +97,7 @@ static void ccDestEnemy4(ccEntryObj* obj)
 
 ccEnemy4::ccEnemy4(ccEntry* ent)
 {
-#ifndef VERSION_JP
     ccEnemySkill* lst;
-#endif
     initEnemy(ent);
 
     actNum = 0;
@@ -131,7 +128,6 @@ ccEnemy4::ccEnemy4(ccEntry* ent)
     }
 
     wc = 0;
-#ifndef VERSION_JP
     switch (eneType) {
     case 0:
         wc = new ccEnemyWeaponCtrl(2, e4x1WpInfo, this);
@@ -147,21 +143,9 @@ ccEnemy4::ccEnemy4(ccEntry* ent)
     }
 
     int i;
-#endif
     switch (eneType) {
-#ifdef VERSION_JP
-    case 0:
-        break;
-#endif
     case 1:
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(1, e4m1WpInfo, this);
-        break;
-#endif
     case 2:
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(1, e4w1WpInfo, this);
-#else
         for (i = 0; i < skillNum; i++) {
             lst = &skillList[i];
             switch (i) {
@@ -175,7 +159,6 @@ ccEnemy4::ccEnemy4(ccEntry* ent)
                 break;
             }
         }
-#endif
         break;
     }
 
@@ -286,6 +269,9 @@ void ccEnemy4::action()
 
 void ccEnemy4::moveE4()
 {
+#ifdef VERSION_JP
+    float dd;
+#endif
     switch (actNum) {
     case 0:
 #ifdef VERSION_US
@@ -318,9 +304,6 @@ void ccEnemy4::moveE4()
         break;
     case 1:
 
-#ifdef VERSION_JP
-        actEscape();
-#else
         if (actCnt == 0) {
             optFlag0 = ccRand() & 1;
         }
@@ -332,6 +315,14 @@ void ccEnemy4::moveE4()
         case 1:
             actEscape(2, 0.8f);
             break;
+        }
+
+#ifdef VERSION_JP
+        dd = fabs(ccPiLimit(mdirc[2] - dirc[2]));
+        if (dd > 0.7853982f) {
+            ccSetRad(&dirc[2], mdirc[2], 0.5f);
+            dd /= 1.4137167f;
+            ccSetDist(&speed, 0.0f, 0.5f * dd);
         }
 #endif
 

@@ -28,7 +28,7 @@ extern VOICE_DATA voiceRyoukoTbl[];
 extern VOICE_DATA voiceBlackTbl[];
 extern VOICE_DATA voiceMistTbl[];
 extern VOICE_DATA voiceHerubaTbl[];
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 extern VOICE_DATA voiceTsukasaTbl[];
 extern VOICE_DATA voiceSubaruTbl[];
 extern VOICE_DATA voiceSoraTbl[];

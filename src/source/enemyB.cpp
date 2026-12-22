@@ -11,7 +11,7 @@ extern ccChunkName ebk1AnmTbl[11];
 
 class ccEnemyB : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ ccEnemyWeaponCtrl* wc;
 #ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
 #endif
@@ -22,13 +22,9 @@ public:
     void moveEB();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyB[sizeof(ccEnemyB) == 0x370 ? 1 : -1];
-#else
 typedef char check_size_ccEnemyB[sizeof(ccEnemyB) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 ccChunkName ebx1AnmTbl[11] = {
@@ -47,30 +43,23 @@ ccChunkName ebq1AnmTbl[11] = {
 ccChunkName ebk1AnmTbl[11] = {
     "ANM_ebk1atc0", "ANM_ebk1atc1", "ANM_ebk1mag0", "ANM_ebk1mag0", "", "", "ANM_ebk1nut0", "ANM_ebk1mov0", "ANM_ebk1dmg0", "ANM_ebk1dmg1", "ANM_ebk1dwn0",
 };
+#endif
 
 static ccEnemyWpInfo ebx1WpInfo[1] = {
     { "", "OBJ_ebx1bird", 0x1992, 0.8f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 100.0f, 1.0f } } },
 };
-#endif
 
 static ccEnemyWpInfo ebl1WpInfo[2] = {
     { "", "OBJ_t0 l toe0", 0x1992, 0.8f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 head", 0x1992, 0.8f, 0.0f, 0, 1, 1, { { 10.0f, 15.0f, 0.0f, 1.0f } } },
 };
 
-#ifdef VERSION_JP
-static ccEnemyWpInfo ebq1WpInfo[3] =
-#else
-static ccEnemyWpInfo ebq1WpInfo[5] =
-#endif
-{
+static ccEnemyWpInfo ebq1WpInfo[5] = {
     { "", "OBJ_t0 l toe0", 0x1992, 0.8f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r toe0", 0x1992, 0.8f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 head", 0x1F92, 0.8f, 0.0f, 0, 1, 1, { { 5.0f, 45.0f, 0.0f, 1.0f } } },
-#ifndef VERSION_JP
     { "", "OBJ_dummy06", 0x1F92, 0.8f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_dummy01", 0x1F92, 0.8f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
-#endif
 };
 
 #ifndef VERSION_JP
@@ -183,9 +172,7 @@ ccEnemyB::ccEnemyB(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
-#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, ebx1WpInfo, this);
-#endif
         break;
 
     case 1:
@@ -193,11 +180,7 @@ ccEnemyB::ccEnemyB(ccEntry* ent)
         break;
 
     case 2:
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(3, ebq1WpInfo, this);
-#else
         wc = new ccEnemyWeaponCtrl(5, ebq1WpInfo, this);
-#endif
         break;
 
     case 3:

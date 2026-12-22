@@ -51,18 +51,16 @@ public:
     /* 0x118 */ int id;
     /* 0x11C */ int cycle;
     /* 0x120 */ int consecutiveCnt;
-#ifndef VERSION_JP
     /* 0x124 */ int walkRunCnt;
-#endif
-    /* 0x128, JP 0x124 */ ccAI* ai;
-    /* 0x12C, JP 0x128 */ ccObj* objHandL;
-    /* 0x130, JP 0x12C */ ccObj* objHandR;
-    /* 0x134, JP 0x130 */ ccStream* ccsWeapon;
-    /* 0x138, JP 0x134 */ ccModel* modelWeaponL;
-    /* 0x13C, JP 0x138 */ ccModel* modelWeaponR;
-    /* 0x140, JP 0x13C */ ccDummyPosRotChunk* weaponPos[4];
-    /* 0x150, JP 0x14C */ ccLattice* weaponEffL;
-    /* 0x154, JP 0x150 */ ccLattice* weaponEffR;
+    /* 0x128 */ ccAI* ai;
+    /* 0x12C */ ccObj* objHandL;
+    /* 0x130 */ ccObj* objHandR;
+    /* 0x134 */ ccStream* ccsWeapon;
+    /* 0x138 */ ccModel* modelWeaponL;
+    /* 0x13C */ ccModel* modelWeaponR;
+    /* 0x140 */ ccDummyPosRotChunk* weaponPos[4];
+    /* 0x150 */ ccLattice* weaponEffL;
+    /* 0x154 */ ccLattice* weaponEffR;
     /* 0x160 */ sceVu0FVECTOR weaponEffPos[4];
     /* 0x1A0 */ ccCharHit bodyHit;
     /* 0x1F0 */ ccTscb* tptr;
@@ -74,9 +72,7 @@ public:
     void EquipWeapon();
     void DeleteWeaponCCS();
     void ArmsEffect();
-#ifndef VERSION_JP
     void ClearArmsEffect();
-#endif
     void SetArmsEffectColor(int sid);
     void _SetArmsEffectColor(int c);
     void StartArmsEffect(int sid);
@@ -90,30 +86,10 @@ public:
     void ConditionAdjustment();
     int HitCheck(float* movePos);
     int CheckSpRegeneSpeed();
-#ifdef VERSION_JP
-    int CheckSysMsgID()
-    {
-        if (ai) {
-            return ai->sysMsg.id;
-        }
-
-        return -1;
-    }
-
-    int CheckControlMode()
-    {
-        if (ai) {
-            return ai->manualSW;
-        }
-
-        return 0;
-    }
-#else
     int CheckChangeEquip();
     void ChangeEquipReport(int stat);
     int CheckSysMsgID();
     int CheckControlMode();
-#endif
     virtual int CheckAction(int actType);
     void Brains();
     void Move();
@@ -180,12 +156,12 @@ public:
     void SetParty();
     void Reboot();
     void DeleteNoPartyMember();
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    void Wakeup(int p);
-    void Sleep(int p);
-#else
+#ifdef VERSION_JP
     void Wakeup();
     void Sleep();
+#else
+    void Wakeup(int p);
+    void Sleep(int p);
 #endif
     ccSpcChar* GetCharPtr(int n)
     {

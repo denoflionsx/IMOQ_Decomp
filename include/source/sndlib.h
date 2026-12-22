@@ -104,7 +104,7 @@ public:
     /* 0x136 */ unsigned char evVoiceFlag;
     /* 0x137 */ unsigned char sqReadyFlag;
     /* 0x138 */ unsigned char staffRollFlag;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     /* 0x139 */ unsigned char rejectWavFlag; // Mutation
     /* 0x13A */ unsigned char pgRaceFlag; // Mutation
 #endif
@@ -147,9 +147,7 @@ void ccSetMainVol(int vol);
 void ccSqPlay(int sqId);
 void ccSqStop(int sqId);
 void ccSqFade(int sqId, unsigned short per, int t, unsigned char sw);
-#ifndef VERSION_US
 void ccSqPlayFadeIn(int sqId, unsigned short per, int t);
-#endif
 void ccSeOn(int code);
 void ccSetInputVol(int vol);
 void ccEvVoiceRequest(int evNum, int mesNum);
@@ -158,9 +156,7 @@ void ccBgmPlay(int code);
 void ccPgBgmInit();
 void ccPgBgmEnd(int param);
 void ccSndMoviePlayer(int sw, int playNum);
-#ifndef VERSION_US
 void ccSndRadioPlay(int oldNum);
-#endif
 void ccSndChangeData(WaveData* wave, int oldNum);
 void ccBgmStop();
 void tobjSeLoopStart(float* pos);

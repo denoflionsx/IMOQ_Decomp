@@ -3,7 +3,7 @@ mwcc = "3.0b38"
 newlib = "2.96-1"
 clear_registers = true
 bss_align = "before"
-main = "HACK.01E"
+main = "HACK.02E"
 origin = 0x100000
 gp_mode = "outbreak"
 
@@ -22,8 +22,8 @@ _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
 [fonts]
-ef12x20 = { offset = 0xe1180, size = 0x7080 }
-ef8x16 = { offset = 0xe8200, size = 0x3c00 }
+ef12x20 = { offset = 0xeb200, size = 0x7080 }
+ef8x16 = { offset = 0xf2280, size = 0x3c00 }
 
 [align.text]
 "sdk/libc/memchr" = 8
@@ -307,11 +307,12 @@ main = [
     "source/crt0_args",
     "source/evWav1",
     "source/evWav2",
-    "source/evWav3",
-    "source/evWav4",
     "source/chartbl",
     "source/DataControl",
     "sdk/libc/errno",
+    "source/gimtbl",
+    "source/evWav3",
+    "source/evWav4",
 ]
 
 gcmn = [
@@ -419,7 +420,6 @@ gcmn = [
     "source/bosstbl",
     "source/navitbl",
     "source/npctbl",
-    "source/gimtbl",
     "source/skilltbl",
     "source/itemtbl",
     "source/seWavTbl",

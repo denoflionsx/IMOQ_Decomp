@@ -18,9 +18,7 @@
 #pragma optimization_level 4
 
 ccStream* ccscRoot;
-#ifndef VERSION_JP
 ccStream* pcmTransStream;
-#endif
 
 ccStreamReader::ccStreamReader()
 {
@@ -174,19 +172,15 @@ ccStream::~ccStream()
     void* chunk;
     void* subst;
     ccStream* now;
-#ifndef VERSION_JP
     for (ccs = ccscRoot; ccs != this; ccs = ccs->next) {
         if (!ccs) {
             return;
         }
     }
-#endif
 
     if (layerChunkTbl) {
         delete layerChunkTbl;
-#ifndef VERSION_JP
         layerChunkTbl = 0;
-#endif
     }
 
     if (dupFlag & 2) {
@@ -383,11 +377,9 @@ ccStream::~ccStream()
     ccFree(chunkIndex);
     ccFree(cpathIndex);
     ccFree(sceneSizeTbl);
-#ifndef VERSION_JP
     chunkIndex = 0;
     cpathIndex = 0;
     sceneSizeTbl = 0;
-#endif
 
     if (ccscRoot) {
         if (ccscRoot == this) {
@@ -1695,11 +1687,9 @@ void ccStream::InitScene(ccLayer* layer, ccDrawEnv* drawEnv)
                     model = obj->model;
                     if (model) {
                         if (model->index->anmIndex) {
-#ifndef VERSION_JP
                             if (model->index->anmIndex->subst && (model->index->anmIndex->flag & 1)) {
                                 delete (ccModel*)model->index->anmIndex->subst;
                             }
-#endif
                             model->index->anmIndex->subst = model;
                             model->index->anmIndex->flag = 0;
                         }
@@ -1896,7 +1886,7 @@ void ccStream::NoteProcess()
     }
 }
 
-#ifndef VERSION_PAL
+#ifdef VERSION_JP
 void ccStream_DebugPlaySceneThread(ccTscb*);
 #endif
 

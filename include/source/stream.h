@@ -125,7 +125,10 @@ public:
         return readNum == ccsNum && decodeNum == ccsNum ? 1 : 0;
     }
 
-#ifdef VERSION_JP
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    void AddCCS(STREAMDATA* data);
+    void AddCCSEnd();
+#else
     void AddCCS(STREAMDATA* data)
     {
         ccsTbl[ccsNum].adrs = 0;
@@ -136,9 +139,19 @@ public:
         ccsTbl[ccsNum].ofs = data->ofs;
         ccsTbl[ccsNum].size = data->size;
         ccsNum++;
+#ifdef VERSION_JP
         AddCCSEnd();
+#else
+        ccsTbl[ccsNum].name = 0;
+        ccsTbl[ccsNum].type = 0;
+        ccsTbl[ccsNum].flag = 0;
+        ccsTbl[ccsNum].gzip = 0;
+        ccsTbl[ccsNum].ofs = 0;
+        ccsTbl[ccsNum].size = 0;
+#endif
     }
 
+#ifdef VERSION_JP
     void AddCCSEnd()
     {
         ccsTbl[ccsNum].name = 0;
@@ -148,27 +161,7 @@ public:
         ccsTbl[ccsNum].ofs = 0;
         ccsTbl[ccsNum].size = 0;
     }
-#elif defined(VERSION_US)
-    void AddCCS(STREAMDATA* d)
-    {
-        ccsTbl[ccsNum].adrs = 0;
-        ccsTbl[ccsNum].name = d->name;
-        ccsTbl[ccsNum].type = d->type;
-        ccsTbl[ccsNum].flag = d->flag;
-        ccsTbl[ccsNum].gzip = d->gzip;
-        ccsTbl[ccsNum].ofs = d->ofs;
-        ccsTbl[ccsNum].size = d->size;
-        ccsNum++;
-        ccsTbl[ccsNum].name = 0;
-        ccsTbl[ccsNum].type = 0;
-        ccsTbl[ccsNum].flag = 0;
-        ccsTbl[ccsNum].gzip = 0;
-        ccsTbl[ccsNum].ofs = 0;
-        ccsTbl[ccsNum].size = 0;
-    }
-#else
-    void AddCCS(STREAMDATA* data);
-    void AddCCSEnd();
+#endif
 #endif
 
     static void SetName(ccTscb* t, char* n)

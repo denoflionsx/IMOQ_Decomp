@@ -38,13 +38,9 @@ static char* EA_BGNAME06[5] = {
     "CMP_se3_5bac1", "CMP_se3_5clo1_1", "CMP_se3_5clo1_2", "CMP_se3_5clo2", "CMP_se3_5su1",
 };
 
-#ifdef VERSION_JP
-MOVETEX EA_moveTex06[1] = { { 0.0f, 0.0f, 0.0f, 0.01f, "MAT_se3_5clo2" } };
-#else
 MOVETEX EA_moveTex06[1] = {
     { 0.0f, 0.0f, -0.03f, 0.0025f, "MAT_se3_5clo2" },
 };
-#endif
 
 static LIGHT_INFO eventarea06Light[1] = {
     { 0, "LGT_se3_5lig1" },
@@ -63,9 +59,7 @@ EVENTAREA06::EVENTAREA06()
     int g;
     int b;
     anmFlag = 0;
-#ifndef VERSION_JP
     cloudFlag = 0;
-#endif
 
     ccs = ccStream::GetCCSAdrs("se3_5_1");
     effccs = ccStream::GetCCSAdrs("town_z");
@@ -164,11 +158,9 @@ EVENTAREA06::EVENTAREA06()
 
     worldman->SetStartPos(dmy->pos);
 
-#ifndef VERSION_JP
     for (i = 0; i < 25; i++) {
         cloud[i] = new CLOUD;
     }
-#endif
 }
 
 EVENTAREA06::~EVENTAREA06()
@@ -267,14 +259,12 @@ void EVENTAREA06::Draw()
 {
     int i;
 
-#ifndef VERSION_JP
     if (!cloudFlag) {
         cloudFlag = 1;
         for (i = 0; i < 25; i++) {
             cloud[i]->Init(effccs, 3);
         }
     }
-#endif
 
     DrawBG();
     worldman->SetActiveLayer(1);
@@ -292,11 +282,9 @@ void EVENTAREA06::Draw()
         }
     }
 
-#ifndef VERSION_JP
     worldman->SetActiveLayer(3);
     for (i = 0; i < 25; i++) {
         cloud[i]->Move();
         cloud[i]->Draw();
     }
-#endif
 }

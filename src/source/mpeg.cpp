@@ -270,12 +270,10 @@ static inline void WaitVblankMode(ccSystem* s)
 
 int ccDecodeMpeg(char* name, unsigned int flag)
 {
-#ifndef VERSION_JP
     unsigned char argp[16];
 
     ((unsigned char*)argp)[0] = 16;
     sceDevctl("cdrom0:", 0x4382, (void*)argp, 1, 0, 0);
-#endif
 
     ccSys->zbuffSw = 0;
 

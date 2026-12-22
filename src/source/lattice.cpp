@@ -58,9 +58,7 @@ void ccLattice::Init(int n, int c)
     iNum = 0;
     iFlag = 0;
 
-#ifndef VERSION_JP
     cFlag = 0;
-#endif
 
     colorTbl = (u_long128*)latticeAttributeColorTable[color];
     packetTop = 0;
@@ -74,7 +72,6 @@ void ccLattice::Init(int n, int c)
     }
 }
 
-#ifndef VERSION_JP
 void ccLattice::ClearCnt()
 {
     int i;
@@ -89,7 +86,6 @@ void ccLattice::ClearCnt()
         tail = head;
     }
 }
-#endif
 
 // FAKEMATCH: bound assignment
 void ccLattice::MakePacket(int x, int a, int b, int k)
@@ -299,9 +295,7 @@ static inline void AllocPacket(ccLattice* l)
 void ccLattice::Disp()
 {
     int i;
-#ifndef VERSION_JP
     int j;
-#endif
     int x1;
     int y1;
     int y2;
@@ -344,18 +338,6 @@ void ccLattice::Disp()
 
     ccLayer::active = alp;
 
-#ifdef VERSION_JP
-    for (i = 0; i < 16; i++) {
-        if (vertex[i].cnt > 0) {
-            if (--vertex[i].cnt <= 0) {
-                vertex[i].cnt = 0;
-                if (--tail < 0) {
-                    tail = 15;
-                }
-            }
-        }
-    }
-#else
     for (i = 0, j = 0; i < 16; i++) {
         if (vertex[i].cnt > 0) {
             if (--vertex[i].cnt <= 0) {
@@ -374,5 +356,4 @@ void ccLattice::Disp()
     if (j == 16 && head != tail) {
         tail = head;
     }
-#endif
 }

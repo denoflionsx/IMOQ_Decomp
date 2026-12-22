@@ -1,4 +1,4 @@
-#line 2 "C:\\usr\\rpg\\progv1\\source\\kyviaCore4.cpp"
+#line 2 "C:\\usr\\rpg\\progv2\\source\\kyviaCore4.cpp"
 
 #include "source/kyviaCore.h"
 #include "source/kyviaGomora.h"
@@ -150,7 +150,7 @@ kyviaCore4::~kyviaCore4()
     delete anm;
     delete anmw;
 
-    delete[] (KyviaGomora*)slaveCtrl[0];
+    delete[] (kyviaGomora4*)slaveCtrl[0];
 }
 
 #include "source/kyviaCoreEarly.inc"

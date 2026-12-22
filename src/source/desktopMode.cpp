@@ -124,12 +124,7 @@ void Desktop_control::PlayOpening()
             acces->PhantomDrawBack();
         }
 #endif
-    }
-#ifdef VERSION_JP
-    while (!view && !(ccSys->pad[0].push & (SCE_PADRright | SCE_PADRdown)));
-#else
-    while (!view && !(ccSys->pad[0].push & (saveData->assignPADcancel | saveData->assignPADok)));
-#endif
+    } while (!view && !(ccSys->pad[0].push & (saveData->assignPADcancel | saveData->assignPADok)));
 }
 
 void Desktop_control::SelectMode()

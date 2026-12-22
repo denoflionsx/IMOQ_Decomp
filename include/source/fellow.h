@@ -32,10 +32,10 @@ public:
     {
     }
     virtual void Main();
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    virtual int Attack(ccChar* tp, int strategy);
-#else
+#ifdef VERSION_JP
     virtual int Attack(ccChar* tp, int);
+#else
+    virtual int Attack(ccChar* tp, int strategy);
 #endif
     virtual void Influence();
     virtual void CheckNote(ccAnmNote* note);

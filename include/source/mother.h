@@ -32,12 +32,12 @@ public:
     /* 0x64 */ int gameCnt[3];
     /* 0x70 */ int gameCntTotal;
     /* 0x74 */ int gameCntStop;
-#ifndef VERSION_JP
     /* 0x78 */ int areaLevel;
+#ifndef VERSION_JP
     /* 0x7C */ int pauseFlag;
 #endif
-    /* 0x80, JP 0x78 */ ccLayer* layer;
-    /* 0x84, JP 0x7C */ ccScFade* fade;
+    /* 0x80, JP 0x7C */ ccLayer* layer;
+    /* 0x84, JP 0x80 */ ccScFade* fade;
 
     ccGame();
     ~ccGame();
@@ -132,9 +132,9 @@ public:
     {
         return inBattleDist;
     }
-}; /* size 0x88, JP 0x80 */
+}; /* size 0x88, JP 0x84 */
 #ifdef VERSION_JP
-typedef char check_size_ccGame[sizeof(ccGame) == 0x80 ? 1 : -1];
+typedef char check_size_ccGame[sizeof(ccGame) == 0x84 ? 1 : -1];
 #else
 typedef char check_size_ccGame[sizeof(ccGame) == 0x88 ? 1 : -1];
 #endif
@@ -176,6 +176,7 @@ inline int InBattle(ccGame* g)
 }
 
 #ifdef VERSION_PAL
+void ccResetPadLostCount();
 int ccCheckPadLost();
 #endif
 

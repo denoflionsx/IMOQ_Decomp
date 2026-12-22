@@ -43,7 +43,11 @@ public:
     /* 0x6 */ short trn;
 }; /* size 0x8 */
 
+#ifdef VERSION_PAL
+#define RACE_TICKS_PER_SECOND 25
+#else
 #define RACE_TICKS_PER_SECOND 30
+#endif
 #define RACE_TICKS_PER_MINUTE (RACE_TICKS_PER_SECOND * 60)
 #define RACE_TICKS_PER_HOUR (RACE_TICKS_PER_MINUTE * 60)
 

@@ -223,16 +223,12 @@ unsigned char ccGimFood::main()
             break;
         case 1:
 
-#ifdef VERSION_JP
-            if (actNum != 2) {
-                ccSeOn3D(0x9E, pos);
-            }
-#elif defined(VERSION_US)
-            if (actNum != 2) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            if (actNum != 2 && !compulsionGameOver) {
                 ccSeOn3D(0xA4, pos);
             }
 #else
-            if (actNum != 2 && !compulsionGameOver) {
+            if (actNum != 2) {
                 ccSeOn3D(0xA4, pos);
             }
 #endif
@@ -298,11 +294,7 @@ unsigned char ccGimFood::main()
         case 0:
 
             deleteCmnd(1);
-#ifdef VERSION_JP
-            ccSeOn3DNote(0xAD, pos, 0x46);
-#else
             ccSeOn3DNote(0xB3, pos, 0x46);
-#endif
 
             break;
         case 20:
@@ -318,11 +310,7 @@ unsigned char ccGimFood::main()
         case 0:
 
             effOpenBox(pos);
-#ifdef VERSION_JP
-            ccSeOn3D(0x4C, pos);
-#else
             ccSeOn3D(0x4D, pos);
-#endif
 
             fadeFlag = 2;
             fadeCnt = 30;

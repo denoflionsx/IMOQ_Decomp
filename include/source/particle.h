@@ -203,9 +203,7 @@ public:
 void ccThParticle(void* data);
 void ccParticleHitMark(float* pos);
 void ccParticleHeal(ccChar* target, int);
-#ifndef VERSION_JP
 void ccParticleAttributeCritical(ccChar* target);
-#endif
 void startParticleEffect(ccChar* cp, int num);
 void startParticleEffect2(float (*s)[4], float (*e)[4], int num, int* sw);
 ccParticle* ccParticleSetup(int t, float* p, int life, int pat, ccParticleGenerator* gp);
@@ -213,9 +211,7 @@ void* ccParticleAdrs(int t);
 void ccParticleCritical(ccChar* target);
 void ccParticleDying(ccChar* target);
 void ccParticleNoDamage(ccChar* target);
-#ifndef VERSION_JP
 void ccParticleAttributeGuard(ccChar* target, ccChar* attacker);
-#endif
 ccConditionEffect* setConditionEffect(ccChar* cp);
 void killConditionEffect(ccConditionEffect* ep);
 void deleteConditionEffect(ccConditionEffect* ep);
@@ -257,9 +253,7 @@ extern ccParticleForceFieldParam g_eruptionForceField[];
 extern ccParticleGeneratorParam g_eruptionGenerator;
 extern ccParticleForceFieldParam g_generateEyeFF[];
 extern ccParticleGeneratorParam g_generateEyeGen[];
-#ifndef VERSION_JP
 extern ccParticleForceFieldParam g_leafDeadFF[];
-#endif
 extern ccParticleForceFieldParam g_leafMarkerFF[];
 extern ccParticleGeneratorParam g_leafMarkerGen[];
 extern ccParticleForceFieldParam g_phantomFF[];
@@ -282,12 +276,10 @@ extern ccParticleForceFieldParam g_transEffFF[];
 extern ccParticleGeneratorParam g_transEffGen[];
 extern ccParticleForceFieldParam g_transformFF[];
 extern ccParticleGeneratorParam g_transformGen[];
-#ifndef VERSION_US
 extern ccParticleGeneratorParam g_laserEnergyGen[];
 extern ccParticleForceFieldParam g_laserEnergyFF[];
 extern ccParticleGeneratorParam g_laserShockGen[];
 extern ccParticleForceFieldParam g_laserShockFF[];
-#endif
 extern ccParticleEffectParam particleEffectTbl[];
 extern ccParticleForceFieldParam particleForceFieldTbl[];
 extern ccParticleParam particleTbl[];

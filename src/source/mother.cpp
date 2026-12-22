@@ -10,7 +10,7 @@
 
 // Not gp-relative in retail
 #ifndef VERSION_PAL
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 1;
+int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 2;
 #endif
 
 #include "source/camera.h"
@@ -73,7 +73,7 @@ static char* padLostMsg[] = {
               "en el puerto de mando 1."),
     0,
 };
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 1;
+int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 2;
 static ccLayer* padLostLayer;
 static slong padLostKanjiNum;
 static slong padLostDisp;
@@ -181,8 +181,8 @@ void ccGame::Init()
     gameCntTotal = 0;
     gameCntStop = 0;
 
-#ifndef VERSION_JP
     areaLevel = 0;
+#ifndef VERSION_JP
     pauseFlag = 0;
 #endif
 
@@ -250,10 +250,9 @@ void ccGame::InitScene()
 
 void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
 {
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     int town2server[8] = { 0, 1, 2, 3, 4, 0, 1, 2 };
 #endif
-
     townPrev = town;
     if (t >= -1) {
         town = t;
@@ -261,12 +260,12 @@ void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
     }
 
     serverPrev = server;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    server = town;
-#else
+#ifdef VERSION_JP
     if (town >= 0) {
         server = town2server[town];
     }
+#else
+    server = town;
 #endif
 
     fieldPrev = field;
@@ -525,13 +524,27 @@ static inline int PadConnected(ccPad* pad)
     return pad->status == 0 ? 0 : 1;
 }
 
+static int padLostCount;
 static slong padLostOpen;
 static slong padFoundCnt;
 static int padLostFade; // never set
 
+void ccResetPadLostCount()
+{
+    padLostCount = 0;
+}
+
 // Resume play after the pad stays connected for seven frames.
 int ccCheckPadLost()
 {
+    if (padLostCount) {
+        if (PadConnected(&ccSys->pad[0])) {
+            return 1;
+        }
+        return 0;
+    }
+    padLostCount++;
+
     if (PadConnected(&ccSys->pad[0])) {
         if (padLostOpen) {
             padLostDisp = 0;
@@ -638,7 +651,7 @@ restart:
 #endif
     eventMng->Init();
 
-    ccStartEvent(1, 0);
+    ccStartEvent(2, 0);
     game->ChangeRequest(2, 7);
     while (1) {
         switch (PopRequest(game)) {
@@ -682,7 +695,10 @@ restart:
         default:
 
             if (eventMng->enablePhase >= 4) {
-                if (!game->pauseFlag) {
+                if (game->pauseFlag) {
+                    ccCheckPadLost();
+                }
+                else {
                     if (PadConnected(&ccSys->pad[0]) == 0) {
                         FlipOff(game);
                         evTscb->mask &= ~2;
@@ -751,11 +767,7 @@ restart:
                             font->SetType(0);
                             if (PadConnected(&ccSys->pad[0])) {
                                 font->SetLocate(18.0f, 16.0f);
-#ifdef VERSION_KR
                                 font->MakePacketStr((char*)"START button: Return to game", 0);
-#else
-                                font->MakePacketStr((char*)"START button: Retun to game", 0);
-#endif
                                 font->SetColor(7);
                                 if (ccSys->pad[0].push & SCE_PADstart) {
                                     break;
@@ -838,23 +850,17 @@ static void ccSetupDemo()
     ccSys->SetFrameRate(1);
 
     ccSndSQLoad(7);
-#ifdef VERSION_JP
-    ccLoadOverlay(1, "cdrom0:\\DATA\\DEMO.PRG");
-
-    saveData->NewGame();
-#elif defined(VERSION_PAL)
+#ifdef VERSION_PAL
     ccLoadOverlay(1, LOCALIZED("cdrom0:\\\\PRG_PR\\DEMO.PRG",
                                "cdrom0:\\\\PRG_PRF\\DEMO.PRG",
                                "cdrom0:\\\\PRG_PRG\\DEMO.PRG",
                                "cdrom0:\\\\PRG_PRI\\DEMO.PRG",
                                "cdrom0:\\\\PRG_PRS\\DEMO.PRG"));
-
-    saveData->NewGame(1);
 #else
     ccLoadOverlay(1, "cdrom0:\\DATA\\DEMO.PRG");
+#endif
 
     saveData->NewGame(1);
-#endif
 
     ccSetFileListDemo();
     ccLoadResourceFL();
@@ -1032,17 +1038,10 @@ static void ccSetupNewGame()
 
     ccSys->SetFrameRate(2);
 
-#ifdef VERSION_JP
-    if (!saveData->newGameFlag) {
-        saveData->InitSpcParam();
-        saveData->newGameFlag = 1;
-    }
-#else
     saveData->InitSpcParam();
     if (saveData->newGameFlag != 1) {
         saveData->newGameFlag = 1;
     }
-#endif
     saveData->SetSpcBaseMsg();
 
     worldman->Init();
@@ -1137,11 +1136,12 @@ static void ccSetupGameCtrl()
         ccSetFileListField();
         break;
     case 2:
-#ifndef VERSION_JP
         if (game->CheckSceneReplace() && !game->areaPrev) {
+#ifdef VERSION_JP
+            saveData->SetSpcItemTown();
+#endif
             saveData->SetTradeItemTown();
         }
-#endif
 
         dungeonSel();
         ccSetFileListDungeon();
@@ -1190,8 +1190,6 @@ static void ccSetupGameCtrl()
     if (game->setupMode) {
         tscb = ccStartThread(ccThExecuteStream, 0x41, 0x1000);
 #ifdef VERSION_JP
-        tscb->param[0] = 0x5C;
-#elif defined(VERSION_US)
         tscb->param[0] = 0x6B;
 #else
         tscb->param[0] = 0x71;
@@ -1273,10 +1271,6 @@ void ccThExecuteStream(ccTscb* tscb)
 {
     tscb->name = "EXECUTE STREAM";
 #ifdef VERSION_JP
-    if (tscb->param[0] == 0x5C) {
-        ccRequestLoadStreamGateHack(tscb->param[0], game->town, game->GetField());
-    }
-#elif defined(VERSION_US)
     if (tscb->param[0] == 0x6B) {
         ccRequestLoadStreamGateHack(tscb->param[0], game->town, game->GetField());
     }
@@ -1301,43 +1295,7 @@ static ccFileList cmnFileList[7] = {
     { 0, "XASC00.CCS" }, { 0, "XNOTE.CCS" }, { 0, "XDL_LOAD.CCS" }, { 0, "XDL_TIT.CCS" }, { 0, "XALLOW0.CCS" }, { 1, "XWINDOW.CCS" }, { -1, 0 },
 #endif
 };
-#ifdef VERSION_JP
-static ccFileList gcmnFileList[29] =
-#else
-static ccFileList gcmnFileList[32] =
-#endif
-{
-#ifdef VERSION_JP
-    { 1, "XWIN_BG.CCS" },
-    { 5, "XWIN_VIR.CCS" },
-    { 5, "XWIN_F00.CCS" },
-    { 9, "CTU1BODY.CCS" },
-    { 6, "DRAIN.CCS" },
-    { 6, "PARTICLE.CCS" },
-    { 6, "X104.CCS" },
-    { 6, "X204.CCS" },
-    { 6, "X304.CCS" },
-    { 6, "X404.CCS" },
-    { 6, "X504.CCS" },
-    { 6, "X604.CCS" },
-    { 6, "X704.CCS" },
-    { 8, "ctu0ski2" },
-    { 8, "ctu0ski3" },
-    { 8, "ctu0ski4" },
-    { 8, "cbu0ski2" },
-    { 8, "cbu0ski3" },
-    { 8, "cbu0ski4" },
-    { 8, "cha0ski2" },
-    { 8, "cha0ski3" },
-    { 8, "cha0ski4" },
-    { 8, "cla0ski2" },
-    { 8, "cla0ski3" },
-    { 8, "cla0ski4" },
-    { 8, "chb0ski2" },
-    { 8, "chb0ski3" },
-    { 8, "chb0ski4" },
-    { -1, 0 },
-#else
+static ccFileList gcmnFileList[32] = {
 #ifdef VERSION_PAL
     { 1, "XWIN_BG.CCS" }, { 5, "XWIN_VIR" LANGUAGE_SUFFIX ".CCS" }, { 5, "XWIN_F00.CCS" }, { 9, "CTU1BODY.CCS" },
     { 6, "DRAIN.CCS" },   { 6, "PARTICLE" LANGUAGE_SUFFIX ".CCS" }, { 6, "X104.CCS" },     { 6, "X204.CCS" },
@@ -1351,7 +1309,6 @@ static ccFileList gcmnFileList[32] =
     { 8, "cbu0ski3" },    { 8, "cbu0ski4" },     { 8, "cha0ski2" },     { 8, "cha0ski3" },
     { 8, "cha0ski4" },    { 8, "cla0ski2" },     { 8, "cla0ski3" },     { 8, "cla0ski4" },
     { 8, "chb0ski2" },    { 8, "chb0ski3" },     { 8, "chb0ski4" },     { -1, 0 },
-#endif
 };
 ccFileList strcmnFileList = { 1, "STR8000E.CCS" };
 ccFileList datadrainFileList = { 1, "STR8001E.CCS" };

@@ -61,8 +61,8 @@ char* epitaphStr10p[3] = {
 };
 char* epitaphStr11[4] = {
     "#RDevo...\0#Rparlare con Morganna.\0\0",
-    "#RAndare dov'è lei...\0?#Rla carne viva è un ostacolo.\0?\0\0",
-    "#RMa devo...\0?#RDevo andare. Per la nostra Aura.\0?\0\0",
+    "#RAndare dov'è lei...\0#Rla carne viva è un ostacolo.\0\0",
+    "#RMa devo...\0#RDevo andare. Per la nostra Aura.\0\0",
     "#REmma, ti prego, dammi un po'\0#Rdi coraggio.\0\0",
 };
 char* epitaphStr11p[4] = {

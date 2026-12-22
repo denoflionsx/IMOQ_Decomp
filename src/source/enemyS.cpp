@@ -11,7 +11,7 @@ extern ccChunkName est1AnmTbl[11];
 
 class ccEnemyS : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ ccEnemyWeaponCtrl* wc;
 #ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
 #endif
@@ -22,13 +22,9 @@ public:
     void moveES();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyS[sizeof(ccEnemyS) == 0x370 ? 1 : -1];
-#else
 typedef char check_size_ccEnemyS[sizeof(ccEnemyS) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 ccChunkName esx1AnmTbl[11] = {
@@ -47,15 +43,15 @@ ccChunkName ess1AnmTbl[11] = {
 ccChunkName est1AnmTbl[11] = {
     "ANM_est1atc0", "ANM_est1atc1", "ANM_est1mag0", "ANM_est1mag0", "", "", "ANM_est1nut0", "ANM_est1mov0", "ANM_est1dmg0", "ANM_est1dmg1", "ANM_est1dwn0",
 };
+#endif
 
 static ccEnemyWpInfo esx1WpInfo[1] = {
     { "", "OBJ_t0snake07", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 100.0f, 1.0f } } },
 };
-#endif
 
 static ccEnemyWpInfo esf1WpInfo[3] = {
 #ifdef VERSION_JP
-    { "", "OBJ_sword01", 0x19D6, 0.8f, -1.0f, 2, 12, 4,
+    { "", "OBJ_sword01", 0x19D6, 0.8f, -0.5f, 2, 12, 4,
       { { 0.0f, 0.0f, 0.0f, 1.0f }, { -18.0f, -148.0f, 0.0f, 1.0f }, { -10.0f, -177.0f, 0.0f, 1.0f }, { 43.0f, -199.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 ﾎﾟﾆｰﾃｰﾙ 23", 0x1992, 0.8f, 0.0f, 0, 1, 1, { { 30.0f, 5.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 ﾎﾟﾆｰﾃｰﾙ 13", 0x1992, 0.8f, 0.0f, 0, 1, 1, { { 30.0f, 5.0f, 0.0f, 1.0f } } },
@@ -74,19 +70,15 @@ static ccEnemyWpInfo esf1WpInfo[3] = {
 #endif
 };
 
-#ifdef VERSION_JP
-static ccEnemyWpInfo ess1WpInfo[1] = {
-    { "", "OBJ_t0 head", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 20.0f, 60.0f, 0.0f, 1.0f } } },
-};
-
-static ccEnemyDustInfo ess1DustInfo[2] =
-#else
 static ccEnemyWpInfo ess1WpInfo[3] = {
     { "", "OBJ_t0 head", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 20.0f, 100.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 l hand", 0x612, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 r hand", 0x612, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
 };
 
+#ifdef VERSION_JP
+static ccEnemyDustInfo ess1DustInfo[2] =
+#else
 static ccEnemyWpInfo est1WpInfo[4] = {
     { "", "OBJ_tail12", 0x1992, 0.7f, 0.0f, 0, 1, 1, { { -150.0f, -50.0f, 0.0f, 1.0f } } },
     { "", "OBJ_t0 tail3", 0x1992, 0.7f, 0.0f, 0, 1, 1, { { 150.0f, 50.0f, 0.0f, 1.0f } } },
@@ -170,9 +162,7 @@ ccEnemyS::ccEnemyS(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
-#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, esx1WpInfo, this);
-#endif
         break;
 
     case 1:
@@ -180,11 +170,7 @@ ccEnemyS::ccEnemyS(ccEntry* ent)
         break;
 
     case 2:
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(1, ess1WpInfo, this);
-#else
         wc = new ccEnemyWeaponCtrl(3, ess1WpInfo, this);
-#endif
         break;
 
     case 3:
@@ -340,9 +326,6 @@ void ccEnemyS::moveES()
         break;
     case 1:
 
-#ifdef VERSION_JP
-        actEscape();
-#else
         switch (eneType) {
         case 0:
         case 1:
@@ -353,7 +336,6 @@ void ccEnemyS::moveES()
             actEscape(2, 0.3f);
             break;
         }
-#endif
         break;
     case 4:
 

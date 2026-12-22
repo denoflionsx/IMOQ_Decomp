@@ -207,11 +207,7 @@ void ccGameOverNoise::NOISE()
     if (noiztime > 0) {
         if (noiztime % 10 == 1) {
             if (!S_Sw) {
-#ifdef VERSION_JP
-                ccSeOn(0x5D);
-#else
                 ccSeOn(0x5E);
-#endif
             }
         }
 
@@ -308,11 +304,7 @@ void ccGameOverNoise::StretchTV_Y()
     if (Ay == 1) {
         S_Sw++;
         FlashSW = 1;
-#ifdef VERSION_JP
-        ccSeOn(0x59);
-#else
         ccSeOn(0x5A);
-#endif
     }
 
     Cy = (384 - Ay) / 2;

@@ -274,11 +274,7 @@ int Data_Control::Slot_Select()
 static inline int ConfirmLoad(int result, int& pending)
 {
     if (pending && (result & 0xFFF) == SAVE_READ_DONE) {
-#ifdef VERSION_JP
-        ccSeOn(0x49);
-#else
         ccSeOn(0x4A);
-#endif
         pending = 0;
     }
 #if defined(VERSION_JP) || defined(VERSION_US)
@@ -940,9 +936,6 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
 
         SetPosII(&m_KanjiPar[0], Par_X, Par_Y + m_hi);
 
-#ifdef VERSION_JP
-        m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
-#else
         if (m_PrevFlg) {
             if (infoState->status) {
                 m_KanjiPar[0].Disp(STR_NOFLG_DETA, -1, 1.0f, 1.0f);
@@ -954,7 +947,6 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         else {
             m_KanjiPar[0].Disp(STR_NODETA, -1, 1.0f, 1.0f);
         }
-#endif
     }
 }
 

@@ -14,11 +14,6 @@
 #include "system/oakdebug.h"
 
 ccLayer* fontLayer;
-
-#ifdef VERSION_KR
-extern char* kf20x20ed;
-extern char* kfa20x20ed;
-#endif
 ccFont* font;
 ccFont* fontDef;
 ccFont* fontSys;
@@ -132,12 +127,10 @@ void ccFont::SetType(int t)
         SetSize(10, 12);
         SetTexPos(128, 96, 12);
         break;
-#ifndef VERSION_JP
     case 3:
         SetSize(14, 16);
         SetTexPos(192, 0, 4);
         break;
-#endif
     }
 }
 
@@ -577,12 +570,21 @@ static unsigned short ccGetExtendedCode(unsigned short code)
     case 0x9D66:
         code = 0x25A9;
         break;
+    case 0x9DE3:
+        code = 0x25AA;
+        break;
+    case 0x9CD4:
+        code = 0x25AB;
+        break;
+    case 0xE1C1:
+        code = 0x25AC;
+        break;
     }
     return code;
 }
 
 // Glyphs of the extended font that make up one extended character: the count, then up to five glyph numbers
-static short extendedFont[690] = {
+static short extendedFont[708] = {
     1, 0, -1, -1, -1, -1, 1, 1, -1, -1, -1, -1, 1, 2, -1, -1, -1, -1, 1, 3, -1, -1, -1, -1,
     1, 4, -1, -1, -1, -1, 2, 5, 6, -1, -1, -1, 3, 7, 8, 9, -1, -1, 3, 10, 11, 12, -1, -1,
     4, 13, 14, 15, 16, -1, 4, 17, 18, 19, 20, -1, 5, 21, 22, 23, 24, 25, 3, 26, 27, 28, -1, -1,
@@ -611,7 +613,8 @@ static short extendedFont[690] = {
     1, 150, -1, -1, -1, -1, 1, 151, -1, -1, -1, -1, 1, 152, -1, -1, -1, -1, 1, 153, -1, -1, -1, -1,
     1, 154, -1, -1, -1, -1, 1, 155, -1, -1, -1, -1, 1, 156, -1, -1, -1, -1, 1, 157, -1, -1, -1, -1,
     1, 158, -1, -1, -1, -1, 1, 159, -1, -1, -1, -1, 1, 160, -1, -1, -1, -1, 1, 161, -1, -1, -1, -1,
-    1, 162, -1, -1, -1, -1, 1, 163, -1, -1, -1, -1, 1, 164, -1, -1, -1, -1,
+    1, 162, -1, -1, -1, -1, 1, 163, -1, -1, -1, -1, 1, 164, -1, -1, -1, -1, 1, 165, -1, -1, -1, -1,
+    1, 166, -1, -1, -1, -1, 1, 167, -1, -1, -1, -1,
 };
 
 extern char kf14x16[];
@@ -964,7 +967,7 @@ void ccKanji::Extract(char* str)
                 if (s->lo >= '0' && s->lo <= '9') {
                     s->afi = s->lo - '0';
                 }
-                else if (s->lo >= 'A' && s->lo <= 0xAA) {
+                else if (s->lo >= 'A' && s->lo <= 0xAD) {
                     s->afi = s->lo - 'A' + 10;
                 }
                 else {
@@ -2755,17 +2758,22 @@ int ccKanjiStrWidth(char* m, int kt)
 
 #ifdef VERSION_PAL
         else if ((unsigned char)m[0] >= 0x20 && !ccIsExtendedCode(((unsigned char)m[0] << 8) | (unsigned char)m[1])) {
+            unsigned char* glyph = (unsigned char*)m;
+            int code = *glyph - 0x20;
+            if (*glyph >= 0xA1 && *glyph < 0xB0) {
+                code--;
+            }
             if (kt == 1) {
                 i += 8;
             }
             else if (kt == 0) {
-                i += 8 - englishFontOfsS[*(unsigned char*)m - 0x20];
+                i += 8 - englishFontOfsS[code];
             }
             else if (kt == 3) {
                 i += 12;
             }
             else {
-                i += 12 - englishFontOfsL[*(unsigned char*)m - 0x20];
+                i += 12 - englishFontOfsL[code];
             }
             m++;
         }

@@ -116,9 +116,7 @@ public:
     void deleteEventEntry(ccEntryParam* ep);
     void entryCircleObject(ccEntryObj* obj);
     void entryEnemyObject(ccEntryObj* obj);
-#ifndef VERSION_JP
     unsigned char entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret);
-#endif
     void initEntryCCS();
     void initObject(ccEntryObj* lobj);
     ccEntryObj* entryEnemy(ccEntryParam* param);

@@ -5,11 +5,7 @@
 // Chat lines per character
 extern char* chatCmdStandbyAcceptMessages[];
 extern char* chatCmdAcceptMessages[][3];
-#ifdef VERSION_JP
-extern char* chatCmdUseAllAttackSkillAcceptMessages[];
-#else
 extern char* chatCmdUseAllAttackSkillAcceptMessages[][3];
-#endif
 extern char* chatCmdUsePhysicalSkillAcceptMessages[];
 extern char* chatCmdUseMagicSkillAcceptMessages[];
 extern char* chatCmdNotUseSkillAcceptMessages[];
@@ -35,17 +31,6 @@ extern char* neutralMessages[][3];
 extern char* healPlzMessages[];
 extern char* treatmentPlzMessages[];
 extern char* resurrectPlzMessages[];
-#ifdef VERSION_JP
-extern char* bullMessages[];
-extern char* dashForEnemyMessages[];
-extern char* timidMessages[];
-extern char* smallDamagedMessages[];
-extern char* damagedMessages[];
-extern char* fatalDamagedMessages[];
-extern char* attackSmallHitMessages[];
-extern char* attackHitMessages[];
-extern char* attackFatalHitMessages[];
-#else
 extern char* bullMessages[][3];
 extern char* dashForEnemyMessages[][3];
 extern char* timidMessages[][3];
@@ -55,7 +40,6 @@ extern char* fatalDamagedMessages[][3];
 extern char* attackSmallHitMessages[][3];
 extern char* attackHitMessages[][3];
 extern char* attackFatalHitMessages[][3];
-#endif
 extern char* reencounterMessages[][3];
 extern char* gotoWeaponShopMessages[];
 extern char* gotoGoodsShopMessages[];
@@ -97,7 +81,6 @@ extern char* betterWeaponMessages[];
 extern char* worseWeaponMessages[];
 extern char* fellowIsHighLevelMessages[];
 extern char* walkingTalkMessages[][3];
-#ifndef VERSION_US
 extern char* physicGuardMessages[];
 extern char* magicGuardMessages[];
 extern char* useItemMessages[];
@@ -108,6 +91,5 @@ extern char* pgAutoTravelingStartMessages[];
 extern char* pgAutoTravelingNotFoundMessages[];
 extern char* pgAutoTravelingExitMessages[];
 extern char* pgAutoTravelingArrivalMessages[];
-#endif
 
 #endif

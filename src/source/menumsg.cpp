@@ -1,6 +1,6 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\menumsg.cpp"
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
+#ifdef VERSION_JP
 char* equipMenuHelp[5];
 char* addAreaCodeStr;
 #endif

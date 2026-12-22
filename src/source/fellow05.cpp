@@ -63,15 +63,28 @@ void ccThFellow05Delete(void*)
     int pf = fellow->partyFlag;
 
     delete fellow;
+    fw = 0;
+
+    if ((del = pf) != 1) {
+        ccSpcManager.DelSpc(num);
+    }
 #elif defined(VERSION_US)
     int num;
     int del;
     int pf;
-    num = fw->SpcListNum;
+    int recall;
 
+    num = fw->SpcListNum;
+    del = fw->exitFlag; // FAKEMATCH: forces byte 0xE1 load before partyFlag
     pf = fw->partyFlag;
+    recall = fw->recallFlag;
 
     delete fw;
+    fw = 0;
+
+    if ((del = pf) != 1 && !recall) {
+        ccSpcManager.DelSpc(num);
+    }
 #else
     int num;
     int pf;
@@ -82,15 +95,9 @@ void ccThFellow05Delete(void*)
     rf = fw->recallFlag;
 
     delete fw;
-#endif
     fw = 0;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (pf != 1 && !rf) {
-        ccSpcManager.DelSpc(num);
-    }
-#else
-    if ((del = pf) != 1) {
         ccSpcManager.DelSpc(num);
     }
 #endif

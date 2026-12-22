@@ -249,17 +249,13 @@ public:
     void SetBaseParam(ccBossParamData* d, ccBossParam* b);
 #ifdef VERSION_JP
     void Draw();
-    int CalcBattleDamage(ccChar* t, int s, int h);
-    int CalcBattleDamage(ccChar* t, class ccSkillParam* sk, int h);
 #else
     int Draw();
+#endif
     int CalcBattleDamage(ccChar* t, int s, float mag, int h);
     int CalcBattleDamage(ccChar* t, class ccSkillParam* sk, float mag, int h);
-#endif
     void LevelDown();
-#ifndef VERSION_JP
     int CheckCharAttribute(int flag);
-#endif
     void EntryAffect(ccChar* ch, short t, short p0, short p1, short p2);
     void ClearCondition(ccEnemyParam* ep);
     void CalcReal(int flag);
@@ -394,9 +390,7 @@ ccNpcParam* ccGetNpcParam(int i);
 
 void ccStoreSpcCondition();
 void ccRestoreSpcCondition(ccChar* ch);
-#ifndef VERSION_JP
 void ccClearSpcCondition();
-#endif
 void ccAddParamElement(ccCharParamElement* d, ccCharParamElement* s, int limMax, int limMin);
 void ccAddBattleAbility(ccBattleAbility* d, ccBattleAbility* s, int limMax, int limMin);
 void ccAddAttribute(ccAttribute* d, ccAttribute* s, int limMax, int limMin);

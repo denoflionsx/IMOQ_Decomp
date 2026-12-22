@@ -9,7 +9,7 @@
 
 class ccEnemyE : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ ccEnemyWeaponCtrl* wc;
 #ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
 #endif
@@ -19,13 +19,9 @@ public:
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyE[sizeof(ccEnemyE) == 0x370 ? 1 : -1];
-#else
 typedef char check_size_ccEnemyE[sizeof(ccEnemyE) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 ccChunkName eex1AnmTbl[11] = {
@@ -37,26 +33,19 @@ ccChunkName eer1AnmTbl[11] = {
 };
 
 ccChunkName eee1AnmTbl[11] = {
-#ifdef VERSION_JP
-    "ANM_eee1atc0", "ANM_eee1atc1", "ANM_eee1mag0", "", "", "", "ANM_eee1nut0", "ANM_eee1mov0", "ANM_eee1dmg0", "ANM_eee1dmg1", "ANM_eee1dwn0",
-#else
     "ANM_eee1atc0", "ANM_eee1atc1", "ANM_eee1mag0", "ANM_eee1mag0", "", "", "ANM_eee1nut0", "ANM_eee1mov0", "ANM_eee1dmg0", "ANM_eee1dmg1", "ANM_eee1dwn0",
-#endif
 };
 
 ccChunkName eet1AnmTbl[11] = {
     "ANM_eet1atc0", "ANM_eet1atc1", "ANM_eet1mag0", "ANM_eet1mag0", "", "", "ANM_eet1nut0", "ANM_eet1mov0", "ANM_eet1dmg0", "ANM_eet1dmg1", "ANM_eet1dwn0",
 };
 
-#ifdef VERSION_JP
-static ccEnemyWpInfo eer1WpInfo[3] = {
-    { "", "OBJ_eer1roc1", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 100.0f, 1.0f } } },
-    { "", "OBJ_eer1roc2", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 100.0f, 1.0f } } },
-    { "", "OBJ_eer1body", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -150.0f, 50.0f, 1.0f } } },
-};
-#else
 static ccEnemyWpInfo eex1WpInfo[1] = {
+#ifdef VERSION_JP
+    { "", "OBJ_eex1body", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { -200.0f, -250.0f, 350.0f, 1.0f } } },
+#else
     { "", "OBJ_eex1body", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { -50.0f, -75.0f, 125.0f, 1.0f } } },
+#endif
 };
 
 static ccEnemyWpInfo eer1WpInfo[5] = {
@@ -66,15 +55,10 @@ static ccEnemyWpInfo eer1WpInfo[5] = {
     { "", "OBJ_eer1body", 0x612, 0.8f, 0.0f, 0, 1, 1, { { 45.0f, -80.0f, 255.0f, 1.0f } } },
     { "", "OBJ_eer1body", 0x612, 0.8f, 0.0f, 0, 1, 1, { { -45.0f, -80.0f, 255.0f, 1.0f } } },
 };
-#endif
 
 static ccEnemyWpInfo eee1WpInfo[3] = {
     { "", "OBJ_t0 l finger0", 0x1992, 1.5f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 50.0f, 1.0f } } },
-#ifdef VERSION_JP
-    { "", "OBJ_t0 r finger0", 0x1992, 1.5f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, -50.0f, 1.0f } } },
-#else
     { "", "OBJ_t0 r finger0", 0x1992, 1.5f, 0.0f, 0, 1, 1, { { -100.0f, 0.0f, 50.0f, 1.0f } } },
-#endif
     { "", "OBJ_t0 head", 0x612, 2.0f, 0.0f, 0, 1, 1, { { 15.0f, 100.0f, 0.0f, 1.0f } } },
 };
 
@@ -170,17 +154,11 @@ ccEnemyE::ccEnemyE(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
-#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, eex1WpInfo, this);
-#endif
         break;
 
     case 1:
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(3, eer1WpInfo, this);
-#else
         wc = new ccEnemyWeaponCtrl(5, eer1WpInfo, this);
-#endif
         break;
 
     case 2:
@@ -272,16 +250,6 @@ void ccEnemyE::action()
         break;
     case 1:
 
-#ifdef VERSION_JP
-        if (actCnt == 0) {
-            anmNum = 7;
-
-            optFlag0 = ccRand() & 1;
-            optFlag1 = ccRand() & 1;
-        }
-
-        actEscape();
-#else
         switch (eneType) {
         case 0:
         case 1:
@@ -305,7 +273,6 @@ void ccEnemyE::action()
             }
             break;
         }
-#endif
         break;
     case 4:
 

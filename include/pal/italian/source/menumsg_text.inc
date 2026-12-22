@@ -455,7 +455,7 @@ char* pgRaceMenuHelp[8] = {
     "Vuoi iniziare con questo Grunty?\0\0\0",
     "Gara in pausa",
     "Vuoi uscire?",
-    "Il record attuale è\0:\0:\0",
+    "Il tuo tempo è\0:\0:\0",
 };
 
 char* dialogPgRace = "ContinuaEsci";
@@ -544,7 +544,7 @@ char* gateWordListMsg[133] = {
     "Area in cui il Folletto d'oro\0ti ha sfidato.\0Decimo round\0",
     "Area citata nel filone del Forum.\0Ci sarà lo spettacolo di Nuke\0Usagimaru.\0\0",
     "Area dove Marlo ha chiesto a\0#0 di venire senza\0portare nessuno.\0\0",
-    "Secondo il filone nel Forum, al\0piano B1 del dungeon si tiene il\0Convegno Commerciale.\0",
+    "Secondo il filone nel Forum, al\0piano S1 del dungeon si tiene il\0Convegno Commerciale.\0",
     "Area citata nel messaggio di\0Piros. Qui si trova la gatta che\0gli ha dato fastidio.\0",
     "Area dove ti ha invitato Gardenia.\0\0\0",
     "Area dove ti ha invitato Sanjuro.\0Qui si trovano buone spade.\0\0",

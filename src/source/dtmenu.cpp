@@ -239,29 +239,25 @@ ccDtMenu::ccDtMenu()
     dispFlag = 1;
     menuLayer = new ccLayer(0xF2, 0);
     ccLayer::active = menuLayer;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
     {
         ccLayer* layer = menuLayer;
         float origin = 0.0f;
         float width = 512.0f;
+#ifndef VERSION_JP
         float height = 384.0f;
-        float centerX = 256.0f;
-        float centerY = 192.0f;
-        float scaleX = 1.0f;
-
-        layer->SetFrame(origin, origin, width, height, centerX, centerY, scaleX, 0.85714287f);
-    }
-#else
-    {
-        ccLayer* layer = menuLayer;
-        float origin = 0.0f;
-        float width = 512.0f;
-        float centerX = 256.0f;
-        float scaleX = 1.0f;
-
-        layer->SetFrame(origin, origin, width, 384.0f, centerX, 192.0f, scaleX, 0.85714287f);
-    }
 #endif
+        float centerX = 256.0f;
+#ifndef VERSION_JP
+        float centerY = 192.0f;
+#endif
+        float scaleX = 1.0f;
+
+#ifdef VERSION_JP
+        layer->SetFrame(origin, origin, width, 384.0f, centerX, 192.0f, scaleX, 0.85714287f);
+#else
+        layer->SetFrame(origin, origin, width, height, centerX, centerY, scaleX, 0.85714287f);
+#endif
+    }
 
     ccInitMenuWindow(menuLayer);
     menuWindow = new ccMenuWindow;
@@ -493,11 +489,7 @@ void ccDtMenu::StillOff()
     menuLayer->OnFlipExcept();
 }
 
-#ifdef VERSION_JP
-inline void ccDtMenu::OpenMenu(short n)
-#else
 void ccDtMenu::OpenMenu(short n)
-#endif
 {
     openReqNum = -1;
     menu = menuNext = n;
@@ -516,13 +508,9 @@ void ccDtMenu::OpenMenu(short n)
             DecFlip(game->layer);
         }
 
-#ifdef VERSION_JP
-        ccSeOn(0x10);
-#else
         if (menu != 7) {
             ccSeOn(0x10);
         }
-#endif
     }
 
     menuWindow->InitCursol(0);
@@ -546,29 +534,11 @@ void ccDtMenu::Select(int a, int flag)
     if (ml->y > 0) {
         if (ccSys->pad[0].repeat & 0x1000) {
             ml->select--;
-#ifdef VERSION_JP
-            if (game->GetStatus() != 1) {
-                ccSeOn(0x11);
-            }
-            else {
-                ccSeOn(6);
-            }
-#else
             ccSeOn(0x11);
-#endif
         }
         else if (ccSys->pad[0].repeat & 0x4000) {
             ml->select++;
-#ifdef VERSION_JP
-            if (game->GetStatus() != 1) {
-                ccSeOn(0x11);
-            }
-            else {
-                ccSeOn(6);
-            }
-#else
             ccSeOn(0x11);
-#endif
         }
 
         if (ml->select < 0) {
@@ -1273,6 +1243,8 @@ void ccDtMenu::ControllerMenuDisp()
     case 1:
 #ifdef VERSION_PAL
         settingKanji[2]->SetPos(20.0f + (-20.0f + (32.0f + x)), y);
+#elif defined(VERSION_US)
+        settingKanji[2]->SetPos(52.0f + x, y);
 #else
         settingKanji[2]->SetPos(46.0f + x, y);
 #endif
@@ -2061,10 +2033,10 @@ void ccDtMenu::FadeMenu()
         break;
     case 1:
         if (externFlag) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            menuFade->ContinueFade(fade, 10, 0);
-#else
+#ifdef VERSION_JP
             menuFade->ContinueFade(fade, 6, 0);
+#else
+            menuFade->ContinueFade(fade, 10, 0);
 #endif
             proccess++;
         }

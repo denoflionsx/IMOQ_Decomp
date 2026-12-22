@@ -76,7 +76,6 @@ extern ccEvMsgData kusoWoodMsg[];
 extern ccEvMsgData chibiMsg[];
 extern ccEvMsgData chibiMsgB[];
 
-#ifndef VERSION_US
 // Town message tables of the later story characters and of a new merchant
 extern ccEvMsgData* pcMsgExt40[];
 extern ccEvMsgData* pcMsgExt41[];
@@ -85,6 +84,5 @@ extern ccEvMsgData* pcMsgExt43[];
 extern ccEvMsgData* pcMsgExt44[];
 extern ccEvMsgData* pcMsgExt45[];
 extern ccEvMsgData* itemCompleteMsg[sMerchantServerCount];
-#endif
 
 #endif

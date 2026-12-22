@@ -133,5 +133,5 @@ ccMsgData BookItemMsg71 = { 0x100, 0, { 0, "Plus de ", " rencontres avec Grand-p
 ccMsgData BookItemMsg72 = { 0x100, 0, { 0, "Plus de ", " symboles activés." } };
 ccMsgData BookItemMsg8 = { 0x100, 0, { 0, "Le livre Ryu VIII va créer un objet.", "" } };
 ccMsgData BookItemMsg80 = { 0x100, 0, { 0, "Vous avez élevé tous les ", "types de Grunties." } };
-ccMsgData BookItemMsg81 = { 0x100, 0, { 0, "Plus de ", "  aliments Grunty obtenus." } };
+ccMsgData BookItemMsg81 = { 0x100, 0, { 0, "Plus de ", " aliments Grunty obtenus." } };
 ccMsgData BookItemMsg81_comp = { 0x100, 0, { 0, "Vous avez obtenu toutes les", "variétés de nourriture Grunty." } };

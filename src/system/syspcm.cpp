@@ -9,15 +9,12 @@ class ccStream;
 
 ccPcmSound sysPcmSound;
 ccPcmSound* ccPcmSound::active = &sysPcmSound;
-#ifdef VERSION_JP
-int ccPcmSound::sbuff[16];
-#else
 // Unused
 unsigned char ccPcmSound::pcmFlag;
-#ifdef VERSION_US
-int ccPcmSound::sbuff[16];
-#else
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 int ccPcmSound::sbuff[16] __attribute__((aligned(64)));
+#else
+int ccPcmSound::sbuff[16];
 #endif
 
 static int pcmSetData;
@@ -28,7 +25,6 @@ static inline void ResetPcmWriteCount()
         pcmSetData = 0;
     }
 }
-#endif
 
 // Thread flags in tscb->param[1]
 enum {
@@ -44,17 +40,13 @@ void ccPcmSound::Open()
 #endif
 {
     SemaParam semaParam;
-#ifndef VERSION_JP
     pcmSetData = 0;
 
     pcmTransStream = 0;
-#endif
     pcmBuffCnt = 0;
     pcmBuffWNum = 0;
     pcmBuffRNum = 0;
-#ifndef VERSION_JP
     pcmBuffCntNext = -1;
-#endif
     pcmErr0 = 0;
     pcmBuff = (char*)ccMemalign(0x80, 0x40000);
 #if defined(VERSION_KR) || defined(VERSION_PAL)
@@ -75,9 +67,7 @@ void ccPcmSound::Open()
 
 void ccPcmSound::StartPlay()
 {
-#ifndef VERSION_JP
     ResetPcmWriteCount();
-#endif
 
     if (tscb) {
         tscb->param[1] |= PCM_START;
@@ -85,7 +75,6 @@ void ccPcmSound::StartPlay()
     }
 }
 
-#ifndef VERSION_JP
 void ccPcmSound::NextData()
 {
     int f;
@@ -99,13 +88,10 @@ void ccPcmSound::NextData()
         RestoreInterrupts(f);
     }
 }
-#endif
 
 void ccPcmSound::EndPlay()
 {
-#ifndef VERSION_JP
     ResetPcmWriteCount();
-#endif
 
     if (tscb) {
         tscb->param[1] |= PCM_END;
@@ -120,9 +106,7 @@ ccPcmSound::~ccPcmSound()
 
 void ccPcmSound::Close()
 {
-#ifndef VERSION_JP
     pcmTransStream = 0;
-#endif
     if (tscb) {
         tscb->param[1] |= PCM_CLOSE;
         tscb = 0;
@@ -149,9 +133,7 @@ void ccPcmSound::SetWriteBlock()
 {
     int f;
     if (tscb) {
-#ifndef VERSION_JP
         pcmSetData++;
-#endif
 
         f = DIntr();
         pcmBuffWNum = (pcmBuffWNum + 1) % 256;
@@ -187,18 +169,6 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
         }
 
         if (playflag) {
-#ifdef VERSION_JP
-            if (f & (PCM_END | PCM_CLOSE)) {
-                playflag = 0;
-                sewordCmd2(0x240, sbuff, 0x40);
-                pcmBuffWNum = 0;
-                pcmBuffRNum = 0;
-                pcmBuffCnt = 0;
-                if (f & PCM_CLOSE) {
-                    break;
-                }
-            }
-#else
             if (f & PCM_END) {
                 playflag = 0;
                 sewordCmd2(0x240, sbuff, 0x40);
@@ -210,7 +180,6 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
                 sewordCmd2(0x240, sbuff, 0x40);
                 break;
             }
-#endif
         }
         else {
             if (f & PCM_CLOSE) {
@@ -224,21 +193,17 @@ void ccPcmSound::PlayThread(ccTscb* tsm)
         }
 
         while (pcmBuffCnt) {
-#ifndef VERSION_JP
             if (pcmBuffCntNext == 0) {
                 sewordCmd2a(0x260, 0);
             }
-#endif
 
             sewordCmd2(0x220, pcmBuff + pcmBuffRNum * 1024, 0x400);
             f = DIntr();
             pcmBuffRNum = (pcmBuffRNum + 1) % 256;
             pcmBuffCnt--;
-#ifndef VERSION_JP
             if (pcmBuffCntNext >= 0) {
                 pcmBuffCntNext--;
             }
-#endif
 
             RestoreInterrupts(f);
         }

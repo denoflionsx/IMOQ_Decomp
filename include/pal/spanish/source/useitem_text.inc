@@ -61,7 +61,7 @@ char* epitaphStr10p[3] = {
 };
 char* epitaphStr11[4] = {
     "#RDebo...\0#Rhablar con Morganna.\0\0",
-    "#RPara ir donde ella está? la carne\0#Rmortal supone un estorbo.\0\0",
+    "#RPara ir donde ella está, la carne\0#Rmortal supone un estorbo.\0\0",
     "#RPero debo...\0#Rdebo ir. Por nuestra Aura.\0\0",
     "#REmma, dame algo más de valor,\0#Rpor favor.\0\0",
 };
@@ -85,7 +85,7 @@ char* epitaphStrM1[3] = {
 char* epitaphStrM2[3] = {
     "#R? No tenemos ni idea del origen o\0#Rel motivo de este enorme flujo.\0\0",
     "#RPero hay muchos que lo han notado...\0\0\0",
-    "#RMe temo que los Descendientes de Fianna,\0#RBalmung del Cielo Azul y\0"
+    "#RMe temo que los Descendientes de Fianna,\0#RBalmung de los Cielos Azules y\0"
     "#ROrca del Mar Azul tienen...\0",
 };
 char* epitaphStrM3[2] = {

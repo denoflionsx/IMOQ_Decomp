@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\bosseff.cpp"
+
 #include "math.h"
 #include "source/bosscam.h"
 #include "source/camera.h"
@@ -278,12 +279,7 @@ ccBossEffManager* _g_bossEffManager;
 #ifndef VERSION_JP
 ccBossCam* ccIBossEff::cmn_bossCam;
 
-#ifdef VERSION_US
-CINEMASKILLNAME_T _g_cinemaSkillName[72] =
-#else
-CINEMASKILLNAME_T _g_cinemaSkillName[76] =
-#endif
-{
+CINEMASKILLNAME_T _g_cinemaSkillName[76] = {
     { 0, 0, 0 },
     { 0, 0, 0 },
 #ifdef VERSION_KR
@@ -293,33 +289,26 @@ CINEMASKILLNAME_T _g_cinemaSkillName[76] =
     { "x11" LANGUAGE_SUFFIX, "TEX_ske_skl", 0 },
     { "x11" LANGUAGE_SUFFIX, 0, 0 },
 #else
-    { "x11", "TEX_ske_skl", 0 },
+    { "x11", 0, 0 },
+    { "x11", 0, 0 },
 #endif
     { 0, 0, 0 },
-#ifdef VERSION_KR
-    { "x21", "TEX_ini_skl", 0 },
-    { "x21", "TEX_ini_skl", 1 },
-    { "x21", "TEX_ini_skl", 2 },
-    { "x21", "TEX_ini_skl", 3 },
-    { "x31", "TEX_mei_skl", 0 },
-    { "x31", "TEX_mei_skl", 1 },
-#elif defined(VERSION_PAL)
+#ifdef VERSION_PAL
     { "x21" LANGUAGE_SUFFIX, "TEX_ini_skl", 0 },
     { "x21" LANGUAGE_SUFFIX, "TEX_ini_skl", 1 },
     { "x21" LANGUAGE_SUFFIX, "TEX_ini_skl", 2 },
     { "x21" LANGUAGE_SUFFIX, "TEX_ini_skl", 3 },
     { "x31" LANGUAGE_SUFFIX, "TEX_mei_skl", 0 },
     { "x31" LANGUAGE_SUFFIX, "TEX_mei_skl", 1 },
+#else
+    { "x21", "TEX_ini_skl", 0 },
+    { "x21", "TEX_ini_skl", 1 },
+    { "x21", "TEX_ini_skl", 2 },
+    { "x21", "TEX_ini_skl", 3 },
+    { "x31", "TEX_mei_skl", 0 },
+    { "x31", "TEX_mei_skl", 1 },
 #endif
     { 0, 0, 0 },
-#ifdef VERSION_US
-    { "x21", 0, 0 },
-    { "x21", 0, 0 },
-    { "x21", 0, 0 },
-    { "x21", 0, 0 },
-    { "x31", 0, 0 },
-    { "x31", 0, 0 },
-#endif
     { 0, 0, 0 },
     { 0, 0, 0 },
 #ifdef VERSION_PAL
@@ -332,11 +321,7 @@ CINEMASKILLNAME_T _g_cinemaSkillName[76] =
     { "x51" LANGUAGE_SUFFIX, 0, 1 },
     { "x61" LANGUAGE_SUFFIX, "TEX_mah_skl", 0 },
     { "x61" LANGUAGE_SUFFIX, 0, 0 },
-    { 0, 0, 0 },
 #else
-#ifdef VERSION_US
-    { 0, 0, 0 },
-#endif
     { "x41", "TEX_fid_skl", 0 },
     { "x41", "TEX_fid_skl", 1 },
     { "x41", "TEX_fid_skl", 2 },
@@ -348,22 +333,21 @@ CINEMASKILLNAME_T _g_cinemaSkillName[76] =
     { "x61", 0, 0 },
 #endif
     { 0, 0, 0 },
+    { 0, 0, 0 },
 #ifdef VERSION_PAL
     { "x71" LANGUAGE_SUFFIX, "TEX_tal_skl", 0 },
     { "x71" LANGUAGE_SUFFIX, 0, 0 },
-#endif
-    { 0, 0, 0 },
-#ifndef VERSION_PAL
+#else
     { "x71", "TEX_tal_skl", 0 },
     { "x71", 0, 0 },
 #endif
+    { 0, 0, 0 },
     { 0, 0, 0 },
 #ifdef VERSION_PAL
     { "x81" LANGUAGE_SUFFIX, "TEX_col_skl", 0 },
     { "x81" LANGUAGE_SUFFIX, "TEX_col_skl", 1 },
     { "x81" LANGUAGE_SUFFIX, 0, 0 },
 #else
-    { 0, 0, 0 },
     { "x81", "TEX_col_skl", 0 },
     { "x81", "TEX_col_skl", 1 },
     { "x81", 0, 0 },
@@ -376,15 +360,10 @@ CINEMASKILLNAME_T _g_cinemaSkillName[76] =
     { 0, "TEX_kbi_skl", 0 },
     { 0, "TEX_kbi_skl", 2 },
     { 0, 0, -1 },
-#ifdef VERSION_US
-    { 0, "TEX_kbi_skl", 3 },
-#endif
     { 0, "TEX_kbi_skl", 7 },
     { 0, "TEX_kbi_skl", 7 },
     { 0, "TEX_kbi_skl", 7 },
-#ifndef VERSION_US
     { 0, "TEX_kbi_skl", 7 },
-#endif
     { 0, "TEX_kbi_skl", 1 },
     { 0, "TEX_kbi_skl", 8 },
     { 0, "TEX_kbi_skl", 8 },
@@ -414,20 +393,7 @@ CINEMASKILLNAME_T _g_cinemaSkillName[76] =
 #endif
     { 0, "TEX_kbi_skl", 4 },
     { 0, "TEX_kbi_skl", 5 },
-#ifdef VERSION_KR
-    { "x41", "TEX_fid_skl", 4 },
-    { "x41", "TEX_fid_skl", 5 },
-    { "x41", "TEX_fid_skl", 6 },
-    { "x41", "TEX_fid_skl", 7 },
-    { "x51", "TEX_gol_skl", 2 },
-    { "x61", "TEX_mah_skl", 1 },
-    { "x21", "TEX_ini_skl", 4 },
-    { "x04", "TEX_kbi_skl", 6 },
-    { 0, "TEX_kbi_skl", 7 },
-    { 0, "TEX_kbi_skl", 7 },
-    { 0, "TEX_kbi_skl", 7 },
-    { 0, "TEX_kbi_skl", 7 },
-#elif defined(VERSION_PAL)
+#ifdef VERSION_PAL
     { "x41" LANGUAGE_SUFFIX, "TEX_fid_skl", 4 },
     { "x41" LANGUAGE_SUFFIX, "TEX_fid_skl", 5 },
     { "x41" LANGUAGE_SUFFIX, "TEX_fid_skl", 6 },
@@ -436,10 +402,6 @@ CINEMASKILLNAME_T _g_cinemaSkillName[76] =
     { "x61" LANGUAGE_SUFFIX, "TEX_mah_skl", 1 },
     { "x21" LANGUAGE_SUFFIX, "TEX_ini_skl", 4 },
     { "x04" LANGUAGE_SUFFIX, "TEX_kbi_skl", 6 },
-    { 0, "TEX_kbi_skl", 7 },
-    { 0, "TEX_kbi_skl", 7 },
-    { 0, "TEX_kbi_skl", 7 },
-    { 0, "TEX_kbi_skl", 7 },
 #else
     { "x41", "TEX_fid_skl", 4 },
     { "x41", "TEX_fid_skl", 5 },
@@ -447,64 +409,70 @@ CINEMASKILLNAME_T _g_cinemaSkillName[76] =
     { "x41", "TEX_fid_skl", 7 },
     { "x51", "TEX_gol_skl", 2 },
     { "x61", "TEX_mah_skl", 1 },
-    { "x21", 0, 0 },
+    { "x21", "TEX_ini_skl", 4 },
     { "x04", "TEX_kbi_skl", 6 },
 #endif
+    { 0, "TEX_kbi_skl", 7 },
+    { 0, "TEX_kbi_skl", 7 },
+    { 0, "TEX_kbi_skl", 7 },
+    { 0, "TEX_kbi_skl", 7 },
 };
 
-#ifdef VERSION_KR
 // Names of the skills a field's boss shares with the player characters
 CINEMASKILLNAME_T _g_iniSkillName[19] = {
-    { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 },
-    { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 },
-    { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 },
-};
-CINEMASKILLNAME_T _g_fidSkillName[7] = {
-    { "x41", "TEX_fid_skl", 8 },  { "x41", "TEX_fid_skl", 9 },  { "x41", "TEX_fid_skl", 10 }, { "x41", "TEX_fid_skl", 11 },
-    { "x41", "TEX_fid_skl", 12 }, { "x41", "TEX_fid_skl", 13 }, { "x41", "TEX_fid_skl", 14 },
-};
-CINEMASKILLNAME_T _g_golSkillName[8] = {
-    { "x51", "TEX_gol_skl", 3 }, { "x51", "TEX_gol_skl", 4 }, { "x51", "TEX_gol_skl", 5 }, { "x51", "TEX_gol_skl", 6 },
-    { "x51", "TEX_gol_skl", 7 }, { "x51", "TEX_gol_skl", 8 }, { "x51", "TEX_gol_skl", 9 }, { "x51", "TEX_gol_skl", 10 },
-};
-CINEMASKILLNAME_T _g_mahSkillName[5] = {
-    { "x61", "TEX_mah_skl", 2 }, { "x61", "TEX_mah_skl", 3 }, { "x61", "TEX_mah_skl", 4 }, { "x61", "TEX_mah_skl", 5 }, { "x61", "TEX_mah_skl", 6 },
-};
-CINEMASKILLNAME_T _g_talSkillName[5] = {
-    { "x71", "TEX_tal_skl", 2 }, { "x71", "TEX_tal_skl", 3 }, { "x71", "TEX_tal_skl", 4 }, { "x71", "TEX_tal_skl", 5 }, { "x71", "TEX_tal_skl", 6 },
-};
-CINEMASKILLNAME_T _g_colSkillName[3] = {
-    { "x81", "TEX_col_skl", 5 },
-    { "x81", "TEX_col_skl", 6 },
-    { "x81", "TEX_col_skl", 7 },
-};
-#elif defined(VERSION_PAL)
-// Names of the skills a field's boss shares with the player characters
-CINEMASKILLNAME_T _g_iniSkillName[19] = {
+#ifdef VERSION_PAL
     { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 },
     { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 },
     { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 }, { "x21" LANGUAGE_SUFFIX, 0, 0 },
+#else
+    { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 },
+    { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 },
+    { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 }, { "x21", 0, 0 },
+#endif
 };
 CINEMASKILLNAME_T _g_fidSkillName[7] = {
+#ifdef VERSION_PAL
     { "x41" LANGUAGE_SUFFIX, "TEX_fid_skl", 8 },  { "x41" LANGUAGE_SUFFIX, "TEX_fid_skl", 9 },  { "x41" LANGUAGE_SUFFIX, "TEX_fid_skl", 10 }, { "x41" LANGUAGE_SUFFIX, "TEX_fid_skl", 11 },
     { "x41" LANGUAGE_SUFFIX, "TEX_fid_skl", 12 }, { "x41" LANGUAGE_SUFFIX, "TEX_fid_skl", 13 }, { "x41" LANGUAGE_SUFFIX, "TEX_fid_skl", 14 },
+#else
+    { "x41", "TEX_fid_skl", 8 },  { "x41", "TEX_fid_skl", 9 },  { "x41", "TEX_fid_skl", 10 }, { "x41", "TEX_fid_skl", 11 },
+    { "x41", "TEX_fid_skl", 12 }, { "x41", "TEX_fid_skl", 13 }, { "x41", "TEX_fid_skl", 14 },
+#endif
 };
 CINEMASKILLNAME_T _g_golSkillName[8] = {
+#ifdef VERSION_PAL
     { "x51" LANGUAGE_SUFFIX, "TEX_gol_skl", 3 }, { "x51" LANGUAGE_SUFFIX, "TEX_gol_skl", 4 }, { "x51" LANGUAGE_SUFFIX, "TEX_gol_skl", 5 }, { "x51" LANGUAGE_SUFFIX, "TEX_gol_skl", 6 },
     { "x51" LANGUAGE_SUFFIX, "TEX_gol_skl", 7 }, { "x51" LANGUAGE_SUFFIX, "TEX_gol_skl", 8 }, { "x51" LANGUAGE_SUFFIX, "TEX_gol_skl", 9 }, { "x51" LANGUAGE_SUFFIX, "TEX_gol_skl", 10 },
+#else
+    { "x51", "TEX_gol_skl", 3 }, { "x51", "TEX_gol_skl", 4 }, { "x51", "TEX_gol_skl", 5 }, { "x51", "TEX_gol_skl", 6 },
+    { "x51", "TEX_gol_skl", 7 }, { "x51", "TEX_gol_skl", 8 }, { "x51", "TEX_gol_skl", 9 }, { "x51", "TEX_gol_skl", 10 },
+#endif
 };
 CINEMASKILLNAME_T _g_mahSkillName[5] = {
+#ifdef VERSION_PAL
     { "x61" LANGUAGE_SUFFIX, "TEX_mah_skl", 2 }, { "x61" LANGUAGE_SUFFIX, "TEX_mah_skl", 3 }, { "x61" LANGUAGE_SUFFIX, "TEX_mah_skl", 4 }, { "x61" LANGUAGE_SUFFIX, "TEX_mah_skl", 5 }, { "x61" LANGUAGE_SUFFIX, "TEX_mah_skl", 6 },
+#else
+    { "x61", "TEX_mah_skl", 2 }, { "x61", "TEX_mah_skl", 3 }, { "x61", "TEX_mah_skl", 4 }, { "x61", "TEX_mah_skl", 5 }, { "x61", "TEX_mah_skl", 6 },
+#endif
 };
 CINEMASKILLNAME_T _g_talSkillName[5] = {
+#ifdef VERSION_PAL
     { "x71" LANGUAGE_SUFFIX, "TEX_tal_skl", 2 }, { "x71" LANGUAGE_SUFFIX, "TEX_tal_skl", 3 }, { "x71" LANGUAGE_SUFFIX, "TEX_tal_skl", 4 }, { "x71" LANGUAGE_SUFFIX, "TEX_tal_skl", 5 }, { "x71" LANGUAGE_SUFFIX, "TEX_tal_skl", 6 },
+#else
+    { "x71", "TEX_tal_skl", 2 }, { "x71", "TEX_tal_skl", 3 }, { "x71", "TEX_tal_skl", 4 }, { "x71", "TEX_tal_skl", 5 }, { "x71", "TEX_tal_skl", 6 },
+#endif
 };
 CINEMASKILLNAME_T _g_colSkillName[3] = {
+#ifdef VERSION_PAL
     { "x81" LANGUAGE_SUFFIX, "TEX_col_skl", 5 },
     { "x81" LANGUAGE_SUFFIX, "TEX_col_skl", 6 },
     { "x81" LANGUAGE_SUFFIX, "TEX_col_skl", 7 },
-};
+#else
+    { "x81", "TEX_col_skl", 5 },
+    { "x81", "TEX_col_skl", 6 },
+    { "x81", "TEX_col_skl", 7 },
 #endif
+};
 #endif
 
 static inline void SetObjBlendType(ccObj* obj, int type)
@@ -582,7 +550,7 @@ static inline int RegisterBossEff(ccIBossEff* eff)
     return index;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 // A boss's player skill takes its name from the field's table
 static CINEMASKILLNAME_T* ccGetCinemaSkillName2(int skillID)
 {
@@ -792,7 +760,11 @@ static CINEMASKILLNAME_T* ccGetCinemaSkillName2(int skillID)
     }
 
     if (t && (!t->ccsName || !t->texName)) {
+#ifdef VERSION_US
+        t = 0;
+#else
         return 0;
+#endif
     }
 
     return t;
@@ -856,11 +828,7 @@ void ccBossBlur::Main()
         }
 
         m_bs->SetReflex(m_scale, m_rot, m_abgr);
-#ifdef VERSION_JP
-        m_setLayer->MakePacketBufferSampling(m_bs);
-#else
         m_bs->MakePacket(m_setLayer);
-#endif
     }
 }
 
@@ -982,7 +950,6 @@ void ccBossEffManager::OnCinemaMode(int skillID)
     }
 }
 
-#ifndef VERSION_US
 void ccBossEffManager::OnSkillCinemaMode(int skillID)
 {
     int mode = m_cinema->GetCineMode();
@@ -991,7 +958,6 @@ void ccBossEffManager::OnSkillCinemaMode(int skillID)
         m_cinema->SkillCinemaOn(skillID);
     }
 }
-#endif
 
 void ccBossEffManager::OffCinemaMode()
 {
@@ -1099,130 +1065,74 @@ void ccEffSamonRing::SetModel(int Mode)
 {
     switch (Mode) {
     case 0x20:
-#ifdef VERSION_JP
-    case 0x99:
-#else
     case 0xA1:
-#endif
         CMPSTR = "CMP_x030";
         CLUT = "CLT_x030";
         CLUTSTR = "CLT_x030";
         break;
-#ifdef VERSION_JP
-    case 0x9A:
-#else
     case 0xA2:
-#endif
         CMPSTR = "CMP_x030";
         CLUT = "CLT_x030";
         CLUTSTR = "CLT_x030c1";
         break;
-#ifdef VERSION_JP
-    case 0x9B:
-#else
     case 0xA3:
-#endif
         CMPSTR = "CMP_x030";
         CLUT = "CLT_x030";
         CLUTSTR = "CLT_x030c2";
         break;
-#ifdef VERSION_JP
-    case 0x9C:
-#else
     case 0xA4:
-#endif
         CMPSTR = "CMP_x030";
         CLUT = "CLT_x030";
         CLUTSTR = "CLT_x030c3";
         break;
-#ifdef VERSION_JP
-    case 0x9D:
-#else
     case 0xA5:
-#endif
         CMPSTR = "CMP_x030";
         CLUT = "CLT_x030";
         CLUTSTR = "CLT_x030c4";
         break;
-#ifdef VERSION_JP
-    case 0x9E:
-#else
     case 0xA6:
-#endif
         CMPSTR = "CMP_x030";
         CLUT = "CLT_x030";
         CLUTSTR = "CLT_x030c5";
         break;
-#ifdef VERSION_JP
-    case 0x9F:
-#else
     case 0xA7:
-#endif
         CMPSTR = "CMP_x030";
         CLUT = "CLT_x030";
         CLUTSTR = "CLT_x030c6";
         break;
 
     case 0x21:
-#ifdef VERSION_JP
-    case 0xA0:
-#else
     case 0xA8:
-#endif
         CMPSTR = "CMP_x031";
         CLUT = "CLT_x031";
         CLUTSTR = "CLT_x031";
         break;
-#ifdef VERSION_JP
-    case 0xA1:
-#else
     case 0xA9:
-#endif
         CMPSTR = "CMP_x031";
         CLUT = "CLT_x031";
         CLUTSTR = "CLT_x031c1";
         break;
-#ifdef VERSION_JP
-    case 0xA2:
-#else
     case 0xAA:
-#endif
         CMPSTR = "CMP_x031";
         CLUT = "CLT_x031";
         CLUTSTR = "CLT_x031c2";
         break;
-#ifdef VERSION_JP
-    case 0xA3:
-#else
     case 0xAB:
-#endif
         CMPSTR = "CMP_x031";
         CLUT = "CLT_x031";
         CLUTSTR = "CLT_x031c3";
         break;
-#ifdef VERSION_JP
-    case 0xA4:
-#else
     case 0xAC:
-#endif
         CMPSTR = "CMP_x031";
         CLUT = "CLT_x031";
         CLUTSTR = "CLT_x031c4";
         break;
-#ifdef VERSION_JP
-    case 0xA5:
-#else
     case 0xAD:
-#endif
         CMPSTR = "CMP_x031";
         CLUT = "CLT_x031";
         CLUTSTR = "CLT_x031c5";
         break;
-#ifdef VERSION_JP
-    case 0xA6:
-#else
     case 0xAE:
-#endif
         CMPSTR = "CMP_x031";
         CLUT = "CLT_x031";
         CLUTSTR = "CLT_x031c6";
@@ -1233,239 +1143,151 @@ void ccEffSamonRing::SetModel(int Mode)
         break;
 
     case 0x23:
-#ifdef VERSION_JP
-    case 0xA7:
-#else
     case 0xAF:
-#endif
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033";
         break;
 
-#ifdef VERSION_JP
-    case 0xA8:
-#else
     case 0xB0:
-#endif
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c1";
         break;
 
-#ifdef VERSION_JP
-    case 0xA9:
-#else
     case 0xB1:
-#endif
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c2";
         break;
 
-#ifdef VERSION_JP
-    case 0xAA:
-#else
     case 0xB2:
-#endif
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c3";
         break;
 
-#ifdef VERSION_JP
-    case 0xAB:
-#else
     case 0xB3:
-#endif
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c4";
         break;
 
-#ifdef VERSION_JP
-    case 0xAC:
-#else
     case 0xB4:
-#endif
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c5";
         break;
 
-#ifdef VERSION_JP
-    case 0xAD:
-#else
     case 0xB5:
-#endif
         CMPSTR = "CMP_x033";
         CLUT = "CLT_x033";
         CLUTSTR = "CLT_x033c6";
         break;
 
     case 0x2A:
-#ifdef VERSION_JP
-    case 0xB6:
-#else
     case 0xBE:
-#endif
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037";
         break;
 
-#ifdef VERSION_JP
-    case 0xB7:
-#else
     case 0xBF:
-#endif
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c1";
         break;
 
-#ifdef VERSION_JP
-    case 0xB8:
-#else
     case 0xC0:
-#endif
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c2";
         break;
 
-#ifdef VERSION_JP
-    case 0xB9:
-#else
     case 0xC1:
-#endif
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c3";
         break;
 
-#ifdef VERSION_JP
-    case 0xBA:
-#else
     case 0xC2:
-#endif
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c4";
         break;
 
-#ifdef VERSION_JP
-    case 0xBB:
-#else
     case 0xC3:
-#endif
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c5";
         break;
 
-#ifdef VERSION_JP
-    case 0xBC:
-#else
     case 0xC4:
-#endif
         CMPSTR = "CMP_x037";
         CLUT = "CLT_x037";
         CLUTSTR = "CLT_x037c6";
         break;
 
     case 0x2B:
-#ifdef VERSION_JP
-    case 0xBD:
-#else
     case 0xC5:
-#endif
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003";
         break;
 
-#ifdef VERSION_JP
-    case 0xBE:
-#else
     case 0xC6:
-#endif
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c1";
         break;
 
-#ifdef VERSION_JP
-    case 0xBF:
-#else
     case 0xC7:
-#endif
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c2";
 
         break;
 
-#ifdef VERSION_JP
-    case 0xC0:
-#else
     case 0xC8:
-#endif
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c3";
 
         break;
 
-#ifdef VERSION_JP
-    case 0xC1:
-#else
     case 0xC9:
-#endif
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c4";
 
         break;
 
-#ifdef VERSION_JP
-    case 0xC2:
-#else
     case 0xCA:
-#endif
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c5";
 
         break;
 
-#ifdef VERSION_JP
-    case 0xC3:
-#else
     case 0xCB:
-#endif
         CMPSTR = "CMP_x038";
         CLUT = "CLT_x003";
         CLUTSTR = "CLT_x003c6";
         break;
     }
 
-#ifdef VERSION_JP
-    CCSSTR = "particle";
-    if (((Mode >= 0x99) && (Mode <= 0x9F)) || ((Mode >= 0xA7) && (Mode <= 0xAD)) || ((Mode >= 0xB6) && (Mode <= 0xBC)) || ((Mode >= 0xBD) && (Mode <= 0xC3))) {
-        CCSSTR = "xeffect";
-    }
-#elif defined(VERSION_PAL)
+#ifdef VERSION_PAL
     CCSSTR = "particle" LANGUAGE_SUFFIX;
-    if (((Mode >= 0xA1) && (Mode <= 0xA7)) || ((Mode >= 0xAF) && (Mode <= 0xB5)) || ((Mode >= 0xBE) && (Mode <= 0xC4)) || ((Mode >= 0xC5) && (Mode <= 0xCB))) {
-        CCSSTR = "xeffect" LANGUAGE_SUFFIX;
-    }
 #else
     CCSSTR = "particle";
-    if (((Mode >= 0xA1) && (Mode <= 0xA7)) || ((Mode >= 0xAF) && (Mode <= 0xB5)) || ((Mode >= 0xBE) && (Mode <= 0xC4)) || ((Mode >= 0xC5) && (Mode <= 0xCB))) {
-        CCSSTR = "xeffect";
-    }
 #endif
+    if (((Mode >= 0xA1) && (Mode <= 0xA7)) || ((Mode >= 0xAF) && (Mode <= 0xB5)) || ((Mode >= 0xBE) && (Mode <= 0xC4)) || ((Mode >= 0xC5) && (Mode <= 0xCB))) {
+#ifdef VERSION_PAL
+        CCSSTR = "xeffect" LANGUAGE_SUFFIX;
+#else
+        CCSSTR = "xeffect";
+#endif
+    }
 }
 
 ccEffSamonRing::ccEffSamonRing(float* VP, float* VR, float* VS, int Mode)
@@ -1665,17 +1487,11 @@ void ccBossEffIceMissile::Draw()
 
     if (t == 0.0f) {
         ccSeOn3DNote(0x39, Pos, 60);
-
-#ifdef VERSION_JP
-        ccSeOn3DNote(0x3D, Pos, 65);
-#endif
     }
 
-#ifndef VERSION_JP
     if (NO == 1 && t == 0.0f) {
         ccSeOn3DNote(0x3D, Pos, 65);
     }
-#endif
     if (!EnyFlg) {
         Spline();
 
@@ -3327,13 +3143,8 @@ void ccBossEffMagicalBall::Draw()
         }
 
         if (ScalePoint == 0.0f) {
-#ifdef VERSION_US
-            ccSeOnNote(60, 32);
-            ccSeOnNote(56, 60);
-#else
             ccSeOnNote(61, 36);
             ccSeOnNote(246, 65);
-#endif
         }
 
         ScalePoint += 1.5f;
@@ -3418,41 +3229,22 @@ void ccBossEffMagicalBall::Draw()
             }
         }
 
-#ifdef VERSION_US
-        if (Delay == 35) {
-            ccSeOnNote(35, 60);
-        }
-#endif
-
         if (Delay == 30) {
             if (m_cbFunc) {
                 m_cbFunc(Pos, 1);
             }
 
-#ifdef VERSION_US
-            ccSeOnNote(40, 60);
-#else
             ccSeOnNote(56, 55);
-#endif
         }
 
         if (Delay == 30) {
-#ifdef VERSION_US
-            ccSeOnNote(39, 60);
-#else
             ccSeOnNote(35, 53);
-#endif
         }
 
         if (Delay == 20) {
             ccParticleGenerator* gp;
 
-#ifdef VERSION_US
-            ccSeOn(8);
-            ccSeOnNote(39, 60);
-#else
             ccSeOnNote(56, 60);
-#endif
             if (m_cbFunc) {
                 m_cbFunc(Pos, 3);
             }
@@ -3896,26 +3688,11 @@ int HellSpecialExpress::HellStartScene()
         HellDataSet.bossCam->SetFreeCamPosView(targetCamPos, damy);
 
         HellAct++;
-#ifndef VERSION_US
         ccSeOnNote(0xAE, 0x24);
-#endif
         break;
     }
     case 1:
         HellCou++;
-#ifdef VERSION_US
-        if (HellCou == 90) {
-            ccParticleGenerator* gp;
-            HellAct++;
-            HellCou = 0;
-
-            gp = new ccParticleGenerator(&MissileSmokeGenerator[28], 0, 0, 0, 0);
-            sceVu0CopyVector(gp->pos, Spoint1);
-            gp->distSW = 0;
-
-            startParticleGenerator(gp);
-        }
-#else
         if (HellCou == 70) {
             ccParticleGenerator* gp;
             HellAct++;
@@ -3930,7 +3707,6 @@ int HellSpecialExpress::HellStartScene()
         if (HellCou == 10) {
             ccSeOnNote(0xAE, 0x26);
         }
-#endif
         break;
     case 2:
 
@@ -3954,24 +3730,20 @@ void HellSpecialExpress::Draw()
         if (!BungStartFlg) {
             int num;
 
-#ifndef VERSION_US
             HellCou++;
             if (HellCou == 15) {
                 ccSeOnNote(0xA5, ccRand() % 5 + 55);
                 HellCou = 0;
             }
-#endif
 
             for (num = 0; num < SoulNum; num++) {
                 if (time[num] >= 0.0f) {
                     if (time[num] > 1.0f) {
                         time[num] = 0.0f;
                         ActProccess[num]++;
-#ifndef VERSION_US
                         if (ActProccess[num] == 4) {
                             ccSeOnNote(56, 60);
                         }
-#endif
                     }
 
                     switch (ActProccess[num]) {
@@ -4007,11 +3779,9 @@ void HellSpecialExpress::Draw()
                                 int n;
 
                                 BungStartFlg = 1;
-#ifndef VERSION_US
                                 ccSeOnNote(69, 60);
                                 ccSeOnNote(35, 48);
                                 ccSeOnNote(56, 55);
-#endif
                                 gp = new ccParticleGenerator(&MissileSmokeGenerator[23], &MissileSmokeForceField[9], &MissileSmokeForceField[17], 0, 0);
                                 sceVu0CopyVector(gp->pos, Spoint4);
                                 gp->distSW = 0;
@@ -4166,11 +3936,7 @@ void ccBossEffDead::Draw()
             startParticleGenerator(gp);
             EffCount = 0;
 
-#ifdef VERSION_JP
-            ccSeOnNote(98, 36);
-#else
             ccSeOnNote(104, 36);
-#endif
 
             break;
         }
@@ -4230,7 +3996,7 @@ inline ccBossEffWaveShock::ccBossEffWaveShock(float* p, float* d, float s)
     anm = new ccAnm;
     anm->SetAnm(static_cast<ccAnmChunk*>(ccscEff->GetChunkAdrsF("ANM_ex31lhit", 0)), 0);
     m_bEnabled = 1;
-    ccBossEffEruptionCreate(pos, 150, 100.0f, 10.0f);
+    ccBossEffEruptionCreate(pos, 158, 100.0f, 10.0f);
 }
 #pragma auto_inline reset
 #else
@@ -4302,15 +4068,9 @@ inline CINEMASKILLNAME_T* CinemaSkillName(int skillID)
 {
     CINEMASKILLNAME_T* name;
 
-#ifdef VERSION_US
-    if (skillID < 0 || skillID >= 61) {
-        return 0;
-    }
-#else
     if (skillID < 0 || skillID >= 79) {
         return 0;
     }
-#endif
 
     name = &_g_cinemaSkillName[skillID];
     if (game->field >= 9 && game->field < 13) {
@@ -4334,7 +4094,6 @@ void ccBossEffCinemaFade::CinemaOn(int skillID)
     CineMode = 2;
 }
 
-#ifndef VERSION_US
 void ccBossEffCinemaFade::SkillCinemaOn(int skillID)
 {
     CINEMASKILLNAME_T* c;
@@ -4344,7 +4103,6 @@ void ccBossEffCinemaFade::SkillCinemaOn(int skillID)
     }
     CineMode = 2;
 }
-#endif
 
 void ccBossEffCinemaFade::CinemaOff()
 {
@@ -4506,44 +4264,16 @@ void ccBossEffCinemaFade::Draw()
         break;
     case 5:
 
-        // Wait for the name to fade before showing the bars.
-
+        // The bars wait until the name has faded out
         if (m_texTransparency > 0.0f) {
             float t = m_texTransparency;
-#ifdef VERSION_US
-            t -= 0.06666667f;
-#else
             t -= 0.1f;
-#endif
             if (t <= 0.0f) {
                 t = 0.0f;
             }
             m_texTransparency = t;
-#ifndef VERSION_US
             flg = 1;
-#endif
         }
-
-#ifdef VERSION_US
-        if (NowCinemaData.TopY) {
-            NowCinemaData.TopY /= 1.5f;
-            if (fabs(NowCinemaData.TopY) < 1.0) {
-                NowCinemaData.TopY = 0.0f;
-            }
-            flg++;
-        }
-        tempDat.TopY = CinemaData.TopY - (CinemaHight - NowCinemaData.TopY);
-
-        if (NowCinemaData.BotY) {
-            NowCinemaData.BotY /= 1.5f;
-            if (fabs(NowCinemaData.BotY) < 1.0) {
-                NowCinemaData.BotY = 0.0f;
-            }
-            flg++;
-        }
-        tempDat.BotY = CinemaData.BotY + (CinemaHight + NowCinemaData.BotY);
-#pragma stale_hascall(0, 0, 0, 1)
-#else
         else {
             if (NowCinemaData.TopY) {
                 NowCinemaData.TopY /= 1.5f;
@@ -4563,7 +4293,6 @@ void ccBossEffCinemaFade::Draw()
             }
             tempDat.BotY = CinemaData.BotY + (CinemaHight + NowCinemaData.BotY);
         }
-#endif
         scfade[0].EntryFlash(1, Color, 0.0f, tempDat.TopY, 512.0f, CinemaHight);
         scfade[1].EntryFlash(1, Color, 0.0f, tempDat.BotY, 512.0f, CinemaHight);
 
@@ -4738,11 +4467,7 @@ void ccBossEffNeedle::Draw()
         length += velocity;
         alpha += t1;
         if (alpha >= 1.0f) {
-#ifdef VERSION_JP
-            ccSeOn3D(221, pos);
-#else
             ccSeOn3D(231, pos);
-#endif
             alpha = 1.0f;
             actProccess++;
         }
@@ -5877,7 +5602,7 @@ void ccBossEffRockTower::Draw()
 
                 sceVu0UnitVector(spd);
 
-                effSmoke(tbl->pos, spd, 10.0f, 60, 106, 512, 32);
+                effSmoke(tbl->pos, spd, 10.0f, 60, 114, 512, 32);
 
                 v = 45.0f;
 
@@ -6025,9 +5750,7 @@ void ccBossEffTransform::Draw()
         gp = new ccParticleGenerator(gen, ff, 0, 0, 0);
         sceVu0CopyVector(gp->pos, m_pos);
         startParticleGenerator(gp);
-#ifndef VERSION_US
         ccSeOnNote(0xF6, 0x34);
-#endif
 
         m_proccess++;
 
@@ -6053,24 +5776,15 @@ void ccBossEffTransform::Draw()
         break;
     }
     case 2:
-#ifndef VERSION_US
         if (m_count++ == 30) {
             ccSeOn(0x38);
         }
-#endif
         if (m_gp && !ccCheckParticleGenerator(m_gp)) {
             m_gp = 0;
         }
-
-#ifdef VERSION_US
-        if (!m_gp && m_count++ >= 120) {
-            m_bEnabled = 0;
-        }
-#else
         if (!m_gp && m_count >= 120) {
             m_bEnabled = 0;
         }
-#endif
         break;
     }
 
@@ -6185,11 +5899,7 @@ void ccBossEffFinalPhotonFlash::Draw()
             param[1] = 0.6666667f;
             param[2] = 10.0f;
             s = 0.0f;
-#ifdef VERSION_JP
-            ccBossEffAutoSamonRingCreate(m_pos, dirc, param, 168);
-#else
             ccBossEffAutoSamonRingCreate(m_pos, dirc, param, 176);
-#endif
 
             Explode();
 
@@ -6389,10 +6099,9 @@ ccBossEffSpikeRain::ccBossEffSpikeRain(ccChar* ch, ccChar* master, ccBossEffSpik
         tbl++;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     m_movSE = 0;
 #endif
-
     m_bEnabled = 1;
 }
 
@@ -6411,14 +6120,29 @@ void ccBossEffSpikeRain::Draw()
     float t;
 #ifdef VERSION_JP
     tbl = m_spikeTbl;
-    i = 32;
-    sceVu0CopyVector(tposP, m_tposP);
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
+#else
     int hitSE;
+    sceVu0CopyVector(tpos, m_tpos);
+    ccTransPosW2P(tposP, tpos);
+
+    if (!ccCheckTarget(m_targetChar) || m_targetChar->condition.dead) {
+        tbl = m_spikeTbl;
+        i = 32;
+        while (i--) {
+            if (tbl->status != SpikeFinished) {
+                tbl->status = SpikeFading;
+            }
+            tbl++;
+        }
+    }
+
+    hitSE = 0;
 #endif
+    i = 32;
+#ifdef VERSION_JP
+    sceVu0CopyVector(tposP, m_tposP);
     sceVu0CopyVector(tpos, m_tpos);
 
-#ifdef VERSION_JP
     while (i--) {
         ccTransPosW2P(posP, tbl->pos);
 
@@ -6465,7 +6189,7 @@ void ccBossEffSpikeRain::Draw()
                 if (ccCheckTarget(m_targetChar)) {
                     m_targetChar->EntryAffect(m_master, 1, m_dmg, 0, 0);
                     if (!(i & 7)) {
-                        ccBossEffEruptionCreate(tbl->pos, 94, 100.0f, 10.0f);
+                        ccBossEffEruptionCreate(tbl->pos, 102, 100.0f, 10.0f);
                     }
                 }
             }
@@ -6482,30 +6206,10 @@ void ccBossEffSpikeRain::Draw()
 
         tbl++;
     }
-
+#endif
     tbl = m_spikeTbl;
-#else
-    ccTransPosW2P(tposP, tpos);
-
-    if (!ccCheckTarget(m_targetChar) || m_targetChar->condition.dead) {
-        tbl = m_spikeTbl;
-        i = 32;
-        while (i--) {
-            if (tbl->status != SpikeFinished) {
-                tbl->status = SpikeFading;
-            }
-            tbl++;
-        }
-    }
-
-#ifndef VERSION_US
-    hitSE = 0;
-#endif
-#endif
-
+#ifdef VERSION_JP
     i = 32;
-#ifndef VERSION_JP
-    tbl = m_spikeTbl;
 #endif
     while (i--) {
 #ifdef VERSION_JP
@@ -6544,17 +6248,11 @@ void ccBossEffSpikeRain::Draw()
                 tbl->interval = 0;
                 tbl->status = SpikeFlying;
 
-#ifdef VERSION_US
-                if (i == 31) {
-                    ccSeOn3DNote(57, tbl->pos, 57);
-                }
-#else
                 // One fall sound for the volley
                 if (!m_movSE) {
                     m_movSE = 1;
                     ccSeOn3D(0x3F, m_tpos);
                 }
-#endif
             }
         }
         else if (tbl->status == SpikeFlying) {
@@ -6577,10 +6275,7 @@ void ccBossEffSpikeRain::Draw()
                 if (m_funcCB) {
                     m_funcCB(m_targetChar, tbl->pos, i);
                 }
-
-#ifndef VERSION_US
                 hitSE = 1;
-#endif
             }
         }
         else if (tbl->status == SpikeFading) {
@@ -6597,7 +6292,7 @@ void ccBossEffSpikeRain::Draw()
         tbl++;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     if (hitSE) {
         ccSeOn3D(0xAB, m_tpos);
     }
@@ -6734,11 +6429,7 @@ ccBossEffLightBallShock::ccBossEffLightBallShock(float* pos)
     param[0] = 0.0f;
     param[1] = 0.6666667f;
     param[2] = 10.0f;
-#ifdef VERSION_JP
-    ccBossEffAutoSamonRingCreate(pos, d, param, 172);
-#else
     ccBossEffAutoSamonRingCreate(pos, d, param, 180);
-#endif
     m_bEnabled = 1;
 }
 #pragma auto_inline reset
@@ -6906,7 +6597,7 @@ ccBossEffStarDustFlash::ccBossEffStarDustFlash(float* p, float* tp)
     m_camRot = 0.0f;
 
     m_effRain = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     m_bAllUp = 0;
 #endif
 
@@ -7055,7 +6746,7 @@ void ccBossEffStarDustFlash::_Generate()
                 _Concentrate(tbl);
             }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             else if ((tbl->interval & 7) == 7) {
                 // FAKEMATCH: retail keeps this test but nothing it guarded
                 allGen = 0;
@@ -7101,7 +6792,7 @@ void ccBossEffStarDustFlash::_Generate()
 #endif
 
     if (allUp) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         m_bAllUp = allUp;
 #endif
         tbl = m_starTbl;
@@ -7116,7 +6807,7 @@ void ccBossEffStarDustFlash::_Generate()
         m_actCount = 0;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     // Once the stars rise the camera closes in on its view point
     if (m_bAllUp) {
         sceVu0FVECTOR rot;
@@ -7217,11 +6908,7 @@ void ccBossEffStarDustFlash::_Concentrate(STAR_T* star)
     param[0] = 0.5f;
     param[1] = 1.0f;
     param[3] = 40.0f;
-#ifdef VERSION_JP
-    ccBossEffAutoSamonRingCreate(star->p, d, param, type + 182);
-#else
     ccBossEffAutoSamonRingCreate(star->p, d, param, type + 190);
-#endif
 
     star->transparency = 0.0f;
 
@@ -7775,15 +7462,6 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(sceVu0FVECTOR pos, float* gp, float* vp
 
     cltStr = 0;
 
-#ifdef VERSION_JP
-    if (type >= 126 && type < 133) {
-        char* c[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
-
-        type -= 126;
-
-        cltStr = c[type];
-    }
-#else
     if (type >= 134 && type < 141) {
         char* c[7] = { "CLT_x005", "CLT_x005c1", "CLT_x005c2", "CLT_x005c3", "CLT_x005c4", "CLT_x005c5", "CLT_x005c6" };
 
@@ -7791,7 +7469,6 @@ ccBossEffEnergyGrow::ccBossEffEnergyGrow(sceVu0FVECTOR pos, float* gp, float* vp
 
         cltStr = c[type];
     }
-#endif
     if (cltStr) {
         clt = (ccClutChunk*)ccscPtcl->GetChunkAdrsF(cltStr, 0);
     }
@@ -8074,7 +7751,7 @@ ccBossEffRefrectionLaser::ccBossEffRefrectionLaser(float* sp, float* ep, ccChar*
 
     m_cmpHead = new ccClump(ccscEff, "CMP_ex31les3");
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     m_quakeCamCount = 0;
 #endif
 
@@ -8166,7 +7843,7 @@ void ccBossEffRefrectionLaser::Draw()
                         sceVu0FVECTOR offset;
                         sceVu0FVECTOR pos;
                         sceVu0FMATRIX mat;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
                         sceVu0FVECTOR v;
 #endif
 
@@ -8183,13 +7860,6 @@ void ccBossEffRefrectionLaser::Draw()
                         effExplode3(pos, spd, 1.5f, -1);
 #ifdef VERSION_JP
                         cameraShake(2, 2, 3, 2);
-#elif defined(VERSION_US)
-                        if (cmn_bossCam) {
-                            v[0] = v[1] = 35.0f;
-                            v[2] = 50.0f;
-                            v[3] = 1.0f;
-                            cmn_bossCam->QuakeCam(v);
-                        }
 #else
                         ccSeOn(0x23);
                         // The hit shakes the camera for half a second
@@ -8238,7 +7908,7 @@ void ccBossEffRefrectionLaser::Draw()
         }
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     if (m_quakeCamCount > 0) {
         sceVu0FVECTOR v;
 
@@ -8294,7 +7964,6 @@ void ccBossEffWave::Draw()
     m_func(m_anmWave, m_pos);
 }
 
-#ifndef VERSION_US
 ccBossEffSpark::ccBossEffSpark(float* pos)
 {
     ccStream* ccsc;
@@ -8311,17 +7980,21 @@ ccBossEffSpark::ccBossEffSpark(float* pos)
         t++;
     }
 
-#ifdef VERSION_KR
-    ccsc = ccStream::GetCCSAdrs("particle");
-#else
+#ifdef VERSION_PAL
     ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
+#else
+    ccsc = ccStream::GetCCSAdrs("particle");
 #endif
     cltOld = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x011", 0);
     clt = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x011c2", 0);
 
     m_spark = new ccEff(ccsc, "EFF_x011", 1);
     m_spark->ChangeClut(clt, cltOld);
+#ifdef VERSION_US
+    m_spark->prim = m_spark->prim & ~0x20U;
+#else
     m_spark->prim = m_spark->prim & ~0x20ULL;
+#endif
 
     m_actCount = 0;
     m_bEnabled = 1;
@@ -8403,16 +8076,10 @@ void ccBossEffSpark::Entry(int num)
         tbl++;
     }
 }
-#endif
 
 ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
 {
     ccStream* ccsc;
-#ifdef VERSION_US
-    ccClutChunk* clutR;
-    ccClutChunk* clutW;
-    ccClutChunk* cltOld;
-#endif
     ccParticleGenerator* gp;
     ccParticleGeneratorParam* gen;
     ccParticleForceFieldParam* ff;
@@ -8423,23 +8090,6 @@ ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
     m_actProccess = 0;
     m_actCount = 0;
 
-#ifdef VERSION_US
-    ccsc = ccStream::GetCCSAdrs("particle");
-    clutR = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x000c1", 0);
-    clutW = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x000c7", 0);
-    cltOld = (ccClutChunk*)ccsc->GetChunkAdrsF("CLT_x000", 0);
-
-    m_effPhoton = new ccEff(ccsc, "EFF_x000", 1);
-    m_effPhoton->ChangeClut(clutR, cltOld);
-    m_effPhoton->prim = m_effPhoton->prim & ~0x20U;
-    m_effPhoton->SetBlendType(1);
-
-    m_effPhotonW = new ccEff(ccsc, "EFF_x000", 1);
-    m_effPhotonW->ChangeClut(clutW, cltOld);
-    m_effPhotonW->prim = m_effPhotonW->prim & ~0x20U;
-    m_effPhotonW->SetBlendType(1);
-#endif
-
     gen = &g_energyChargeGenerator[4];
     ff = g_energyChargeForceField;
     gp = new ccParticleGenerator(gen, &ff[5], &ff[7], 0, 0);
@@ -8447,12 +8097,6 @@ ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
     sceVu0CopyVector(gp->pos, m_pos);
     startParticleGenerator(gp);
 
-#ifdef VERSION_US
-    m_shock = new ccAnm;
-    m_shock->SetAnm(ccsc, "ANM_x501", 0);
-    m_shock->SetBlendType(1);
-    m_shock->frameSpd = 256;
-#else
     // A second charge and the sparks replace the photon and shock wave
     gen = g_laserEnergyGen;
     ff = g_laserEnergyFF;
@@ -8463,83 +8107,28 @@ ccBossEffEnergyGrow2::ccBossEffEnergyGrow2(float* pos)
         startParticleGenerator(m_gp);
     }
 
-#ifdef VERSION_KR
-    ccsc = ccStream::GetCCSAdrs("particle");
-#else
+#ifdef VERSION_PAL
     ccsc = ccStream::GetCCSAdrs("particle" LANGUAGE_SUFFIX);
+#else
+    ccsc = ccStream::GetCCSAdrs("particle");
 #endif
     m_spark = new ccBossEffSpark(pos);
     m_spark->SetRadius(0.0f);
     m_sparkRadius = 0.0f;
-#endif
 
     m_bEnabled = 1;
 }
 
 ccBossEffEnergyGrow2::~ccBossEffEnergyGrow2()
 {
-#ifdef VERSION_US
-    delete m_effPhoton;
-    delete m_shock;
-#else
     delete m_spark;
     if (ccCheckParticleGenerator(m_gp)) {
         m_gp->ParticleKill();
     }
-#endif
 }
 
 void ccBossEffEnergyGrow2::Draw()
 {
-#ifdef VERSION_US
-    float t = m_transparency;
-    ccEff* eff;
-    sceVu0FVECTOR s;
-    int anmEnd;
-
-    switch (m_actProccess) {
-    case 0:
-        t += 0.006666667f;
-        if (t > 1.0f) {
-            t = 1.0f;
-            m_actProccess++;
-        }
-        m_transparency = t;
-
-        eff = m_effPhoton;
-        eff->transparency = t;
-        eff->scaleX = eff->scaleY = m_scale;
-        eff->Draw(m_pos, 0);
-
-        eff = m_effPhotonW;
-        eff->transparency = t;
-        eff->scaleX = eff->scaleY = m_scale;
-        eff->Draw(m_pos, 0);
-
-        break;
-    case 1:
-
-        s[0] = s[1] = s[2] = 5.0f;
-        s[3] = 1.0f;
-        anmEnd = m_shock->AnimateForward();
-        if (!anmEnd) {
-            m_shock->SetMatrix_PosRotZYXScale(m_pos, m_dirc, s);
-            m_shock->Draw();
-        }
-        else {
-            m_bEnabled = 0;
-        }
-        m_dirc[1] += 0.17453294f;
-        if (m_dirc[1] > 3.1415927f) {
-            m_dirc[1] -= 6.2831855f;
-        }
-        m_dirc[2] += 1.0471976f;
-        if (m_dirc[2] > 3.1415927f) {
-            m_dirc[2] -= 6.2831855f;
-        }
-        break;
-    }
-#else
     float t;
     int count;
 
@@ -8569,7 +8158,6 @@ void ccBossEffEnergyGrow2::Draw()
         }
         break;
     }
-#endif
 }
 
 ccBossEffDrain::ccBossEffDrain(float* pos)
@@ -8664,51 +8252,44 @@ void ccBossEffDrain::Draw()
 ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, float* tpos, ccBossEffTeraLaserCB funcCB)
 {
     ccStream* ccsc;
-#ifndef VERSION_US
     ccStream* ccscEff;
     sceVu0FVECTOR p;
-#endif
     sceVu0FVECTOR posP;
     sceVu0FVECTOR cpP;
     sceVu0FVECTOR bpP;
-#ifdef VERSION_KR
+#ifndef VERSION_US
     sceVu0FVECTOR offset;
     sceVu0FMATRIX mat;
+#endif
     sceVu0FVECTOR gpP;
-    float rot;
-    ccsc = ccStream::GetCCSAdrs("x81");
-#elif defined(VERSION_PAL)
-    sceVu0FVECTOR offset;
+#ifdef VERSION_US
     sceVu0FMATRIX mat;
-    sceVu0FVECTOR gpP;
+    sceVu0FVECTOR offset;
+#endif
     float rot;
+#ifdef VERSION_PAL
     ccsc = ccStream::GetCCSAdrs("x81" LANGUAGE_SUFFIX);
 #else
     ccsc = ccStream::GetCCSAdrs("x81");
 #endif
     m_cmpLaser = new ccClump(ccsc, "CMP_ex8efc3");
 
-#ifndef VERSION_US
     // The reflection laser's head rides the beam
-#ifdef VERSION_KR
-    ccscEff = ccStream::GetCCSAdrs("xeffect");
-#else
+#ifdef VERSION_PAL
     ccscEff = ccStream::GetCCSAdrs("xeffect" LANGUAGE_SUFFIX);
+#else
+    ccscEff = ccStream::GetCCSAdrs("xeffect");
 #endif
     m_anmHead = new ccAnm;
     m_anmHead->SetAnm(ccscEff, "ANM_ex31les3", 0);
     m_anmHead->SetBlendType(1);
     m_cmpHead = new ccClump(ccscEff, "CMP_ex31les3");
-#endif
 
     sceVu0CopyVector(m_pos, pos);
     sceVu0CopyVector(m_targetPos, tpos);
     sceVu0CopyVector(m_dirc, dirc);
     sceVu0CopyVector(m_scale, scale);
 
-#ifdef VERSION_US
-    m_energyGrow = new ccBossEffEnergyGrow2(pos);
-#else
     // the energy gathers in front of the muzzle
     rot = dirc[2];
     sceVu0UnitVector(offset);
@@ -8722,7 +8303,6 @@ ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, fl
     sceVu0AddVector(p, gpP, offset);
     ccTransPosP2W(p, p);
     m_energyGrow = new ccBossEffEnergyGrow2(p);
-#endif
 
     m_laserBlend = 0.0f;
 
@@ -8742,10 +8322,7 @@ ccBossEffTeraLaser::ccBossEffTeraLaser(float* pos, float* dirc, float* scale, fl
 
     m_funcCB = funcCB;
 
-#ifndef VERSION_US
     m_gp = 0;
-#endif
-
     m_bEnabled = 1;
 }
 
@@ -8753,10 +8330,8 @@ ccBossEffTeraLaser::~ccBossEffTeraLaser()
 {
     delete m_cmpLaser;
     delete m_energyGrow;
-#ifndef VERSION_US
     delete m_anmHead;
     delete m_cmpHead;
-#endif
 }
 
 void ccBossEffTeraLaser::Draw()
@@ -8764,15 +8339,12 @@ void ccBossEffTeraLaser::Draw()
     ccClump* cmpLaser;
     sceVu0FMATRIX mat;
     int count;
-#ifndef VERSION_US
     sceVu0FVECTOR tposP;
     sceVu0FVECTOR camPosP;
-#endif
     cmpLaser = m_cmpLaser;
 
     count = m_actCount++;
 
-#ifndef VERSION_US
     ccTransPosW2P(tposP, m_targetPos);
     sceVu0CopyVector(camPosP, cmn_bossCam->CamPos);
     ccTransPosW2P(camPosP, camPosP);
@@ -8781,14 +8353,9 @@ void ccBossEffTeraLaser::Draw()
     if (m_energyGrow->m_bEnabled) {
         m_energyGrow->Draw();
     }
-#endif
 
     switch (m_actProccess) {
     case 0:
-
-#ifdef VERSION_US
-        m_energyGrow->Draw();
-#endif
         if (count >= 170) {
             sceVu0FVECTOR cp;
             sceVu0FVECTOR vp;
@@ -8820,66 +8387,6 @@ void ccBossEffTeraLaser::Draw()
         }
         break;
     case 1:
-
-#ifdef VERSION_US
-        if (count >= 15) {
-            if (count < 46) {
-                sceVu0FVECTOR cp;
-                sceVu0CopyVector(cp, cmn_bossCam->CamPos);
-                cp[2] += 33.333332f;
-
-                if (cmn_bossCam->ResetFlg == 5) {
-                    sceVu0CopyVector(cmn_bossCam->CamPos, cp);
-                }
-            }
-            else if (count < 61) {
-                sceVu0FVECTOR oldPos;
-                sceVu0FVECTOR oldView;
-                sceVu0FVECTOR vp;
-                ccTransPosW2P(oldPos, m_camPos);
-                ccTransPosW2P(oldView, m_camView);
-
-                sceVu0CopyVector(vp, cmn_bossCam->CamView);
-                ccTransPosW2P(vp, vp);
-
-                vp[1] += (oldPos[1] - oldView[1]) / 15.0f;
-                ccTransPosP2W(vp, vp);
-
-                if (cmn_bossCam->ResetFlg == 5) {
-                    sceVu0CopyVector(cmn_bossCam->CamView, vp);
-                }
-            }
-            else if (count >= 90) {
-                sceVu0FVECTOR tpP;
-                sceVu0FVECTOR cpP;
-                sceVu0FVECTOR vpP;
-
-                sceVu0CopyVector(cpP, cmn_bossCam->CamPos);
-                sceVu0CopyVector(vpP, cmn_bossCam->CamView);
-                ccTransPosW2P(cpP, cpP);
-                ccTransPosW2P(vpP, vpP);
-
-                ccTransPosW2P(tpP, m_targetPos);
-                sceVu0CopyVector(cpP, tpP);
-                cpP[1] -= 2500.0f;
-                cpP[2] += 174.0f;
-                sceVu0CopyVector(vpP, tpP);
-                vpP[1] -= 2000.0f;
-                vpP[2] += 186.0f;
-
-                sceVu0CopyVector(m_pos, m_targetPos);
-                sceVu0UnitVector(m_dirc);
-                m_dirc[0] = -1.5707964f;
-
-                ccTransPosP2W(cpP, cpP);
-                ccTransPosP2W(vpP, vpP);
-                cmn_bossCam->SetFreeCamPosView(cpP, vpP);
-
-                m_actCount = 0;
-                m_actProccess++;
-            }
-        }
-#else
         // The beam falls on the target from above
         if (count == 30) {
             sceVu0FVECTOR tposP;
@@ -8919,11 +8426,9 @@ void ccBossEffTeraLaser::Draw()
                 m_actProccess++;
             }
         }
-#endif
 
         break;
     case 2:
-#ifndef VERSION_US
         if (count <= 40) {
             sceVu0FVECTOR v;
 
@@ -8932,7 +8437,6 @@ void ccBossEffTeraLaser::Draw()
             v[3] = 1.0f;
             cmn_bossCam->QuakeCam(v);
         }
-#endif
 
         if (count == 5) {
             sceVu0FVECTOR d;
@@ -8944,9 +8448,6 @@ void ccBossEffTeraLaser::Draw()
             param[2] = 1000.0f;
             param[3] = 1.0f;
             ccBossEffAutoSamonRingCreate(m_targetPos, d, param, 195);
-#ifdef VERSION_US
-#pragma stale_hascall(0, 0, 0, 1, 1)
-#endif
 
             eff = effExplode3(m_targetPos, d, 0.0f, 0);
             if (eff) {
@@ -8959,13 +8460,9 @@ void ccBossEffTeraLaser::Draw()
             sceVu0FVECTOR p;
             float d;
             int i;
-#ifdef VERSION_US
-            ccBossEffExplodeCreate(m_targetPos);
-#else
             if (m_funcCB) {
                 m_funcCB(m_targetPos);
             }
-#endif
 
             d = 0.0f;
             for (i = 0; i < 3; ++i) {
@@ -9004,16 +8501,9 @@ void ccBossEffTeraLaser::Draw()
 #endif
             }
 
-#ifdef VERSION_KR
-            m_scale[0] -= 0.083333336f;
-#elif defined(VERSION_PAL)
+#ifdef VERSION_PAL
             m_scale[0] -= 0.083333336f * 5.0f / 6.0f;
 #else
-            else if (count == 85) {
-                if (m_funcCB) {
-                    m_funcCB(m_targetPos);
-                }
-            }
             m_scale[0] -= 0.083333336f;
 #endif
             if (m_scale[0] < 0.0f) {
@@ -9854,17 +9344,12 @@ void ccBossEffPhantom::Draw()
         if (m_actCount++ > 30) {
             m_actCount = 0;
             m_actProccess++;
-#ifndef VERSION_US
             ccSeOnNote(61, 60);
-#endif
         }
-
-#ifndef VERSION_US
         else if (m_actCount == 1) {
             ccSeOnNote(245, 62);
             ccSeOnNote(63, 55);
         }
-#endif
 
         if (cam) {
             cam->SetFreeCamPosView(m_camPos, camView);
@@ -9940,9 +9425,7 @@ void ccBossEffPhantom::Draw()
             s = 0.0f;
             ccBossEffAutoSamonRingCreate(m_pos, dirc, param, 195);
             InitRadiateParam();
-#ifndef VERSION_US
             ccSeOnNote(35, 52);
-#endif
             m_actCount = 0;
             m_actProccess++;
         }
@@ -9997,21 +9480,13 @@ void ccBossEffPhantom::Draw()
                 if (posP[2] < 0.0f) {
                     eff = effExplode3(tbl->pos, spd, 1.0f, idTbl[tbl->colorIndex]);
                     if (eff) {
-#ifdef VERSION_US
-#pragma stale_hascall(1, 0, 1)
-#endif
                         eff->SetScaleAnm(1.0f, 4.0f, 15.0f);
                     }
 
-#ifdef VERSION_US
-                    ccSeOnNote(35, 55);
-                    ccSeOn(40);
-#else
                     ccSeOn(35);
                     if (tblNum == 13 || tblNum == 0) {
                         ccSeOnNote(56, 57);
                     }
-#endif
                     if (tbl->gp) {
                         tbl->gp->ParticleDelete();
                     }
@@ -10229,11 +9704,7 @@ int ccBossEffMagicSquareCreate(float* pos, int Mode)
     switch (Mode) {
     case ICE_MODE:
 
-#ifdef VERSION_JP
-        ccSeOn3D(218, POS);
-#else
         ccSeOn3D(228, POS);
-#endif
         gp2 = new ccParticleGenerator(&MagicSquareGenerator[1], &MagicSquareForceField[2], 0, 0, 0);
         gp = new ccParticleGenerator(&MagicSquareGenerator[7], &MagicSquareForceField[10], &MagicSquareForceField[1], 0, 0);
         gp3 = new ccParticleGenerator(&MagicSquareGenerator[0], &MagicSquareForceField[0], &MagicSquareForceField[12], 0, 0);

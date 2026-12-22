@@ -14,9 +14,7 @@
 #include "system/system.h"
 
 #include "source/areabk0.h"
-#ifndef VERSION_US
 #include "source/vector.h"
-#endif
 
 STATIC_MODEL_INFO EA_MODELTABLEB8[1] = {
     { 1, "MDL_se1_6flo1", 0, 0, 100000.0f },
@@ -49,28 +47,6 @@ static void SetFloatRockParam(FLOATROCK* rock)
     rock->life = fieldrand(150) + 90;
     rock->speed = fieldrand(20) + 5;
 
-#ifdef VERSION_JP
-    if (worldman->eventAreaNumber != 11) {
-        for (j = 0; j < 4; j++) {
-            for (i = 0; i < 4; i++) {
-                floatRockPos[i + 3][j + 3] = 1;
-            }
-        }
-
-        rock->pos[0] = fieldrand(6000) + 2000;
-        rock->pos[1] = fieldrand(6000) + 2000;
-    }
-    else {
-        for (j = 0; j < 6; j++) {
-            for (i = 0; i < 6; i++) {
-                floatRockPos[i + 2][j + 2] = 1;
-            }
-        }
-
-        rock->pos[0] = fieldrand(2000) + 6000;
-        rock->pos[1] = fieldrand(2000) + 6000;
-    }
-#else
     switch (worldman->eventAreaNumber) {
     case 10:
     case 11:
@@ -96,7 +72,6 @@ static void SetFloatRockParam(FLOATROCK* rock)
         rock->pos[1] = fieldrand(6000) + 2000;
         break;
     }
-#endif
 
     if (fieldrand(100) > 50) {
         rock->pos[0] *= -1.0f;
@@ -163,13 +138,9 @@ EVENTAREAB8::EVENTAREAB8()
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
     ccDummyPosRotChunk* dmy;
-#ifndef VERSION_JP
     sceVu0FVECTOR pos2;
-#endif
     ccCoord* coord;
-#ifndef VERSION_JP
     sceVu0FVECTOR diff;
-#endif
     for (j = 0; j < 10; ++j) {
         for (i = 0; i < 10; ++i) {
             floatRockPos[i][j] = 0;
@@ -178,11 +149,9 @@ EVENTAREAB8::EVENTAREAB8()
 
     ccs = ccStream::GetCCSAdrs("se1_6");
 
-#ifndef VERSION_JP
     if (game->field == 12) {
         bodyccs = ccStream::GetCCSAdrs("se4_9");
     }
-#endif
 
     r = 0;
     g = 0;
@@ -290,9 +259,6 @@ EVENTAREAB8::EVENTAREAB8()
     objTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_obj", 0);
     floorTexGrp = (ccBltGrpChunk*)ccs->GetChunkAdrsF("BLT_floor", 0);
 
-#ifdef VERSION_JP
-    dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
-#else
     if (game->field != 12) {
         dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker01", 0);
     }
@@ -304,7 +270,6 @@ EVENTAREAB8::EVENTAREAB8()
         pos2[2] = 910.0f;
         pos2[3] = 3.1415927f;
     }
-#endif
 
     sceVu0CopyVector(discPos, dmy->pos);
 
@@ -331,7 +296,7 @@ EVENTAREAB8::EVENTAREAB8()
         cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera4_4", 0);
         coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy4_4", 0);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         if (game->GetFieldPrev() == game->GetField()) {
             discAnm->_AnimateFrame(0x92300);
             discAnm->AnimateForward();
@@ -340,12 +305,10 @@ EVENTAREAB8::EVENTAREAB8()
         break;
     }
 
-#ifndef VERSION_JP
     for (i = 0; i < 6; i++) {
         body[i] = 0;
     }
     bodyanm = 0;
-#endif
 
     if (game->field != 12) {
         coord->GetWorldPos(pos);
@@ -353,23 +316,16 @@ EVENTAREAB8::EVENTAREAB8()
         worldman->SetStartPos(pos);
     }
     else {
-#ifdef VERSION_JP
-        discPos[0] += 82.0f;
-        discPos[1] += -11122.0f;
-        discPos[2] += 910.0f;
-        discPos[3] = 3.1415927f;
-        worldman->SetStartPos(discPos);
-#else
         worldman->SetStartPos(pos2);
 
-#ifdef VERSION_US
-        body[0] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit01", 0));
-        body[1] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit02", 0));
-        body[2] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit03", 0));
-#else
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         body[0] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit01"));
         body[1] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit02"));
         body[2] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit03"));
+#else
+        body[0] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit01", 0));
+        body[1] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit02", 0));
+        body[2] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit03", 0));
 #endif
 
         pos2[0] = -1587.0f;
@@ -401,7 +357,6 @@ EVENTAREAB8::EVENTAREAB8()
         bodyanm = new ccAnm;
         bodyanm->SetAnm(bodyccs, "ANM_se4_7_1a", 0);
         bodyanm->HitEnable();
-#endif
     }
 
     for (i = 0; i < 40; i++) {
@@ -443,19 +398,17 @@ EVENTAREAB8::~EVENTAREAB8()
         delete cloud[i];
     }
 
-#ifndef VERSION_JP
     for (i = 0; i < 6; i++) {
         delete body[i];
     }
     delete bodyanm;
-#endif
 }
 
 void EVENTAREAB8::DrawBG()
 {
     sceVu0FVECTOR pos = { 0.0f, 0.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     static float v = 1.0f;
     ccMaterial* mat;
 #endif
@@ -464,7 +417,7 @@ void EVENTAREAB8::DrawBG()
     pos[1] = 0.0f;
     pos[2] = 0.0f;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     // Scroll the cloud texture outside the final field.
     if (game->field != 12) {
         v -= 0.003f;
@@ -553,7 +506,6 @@ int EVENTAREAB8::IsMove()
     return move;
 }
 
-#ifndef VERSION_JP
 void EVENTAREAB8::HitDisable(int num)
 {
     if (game->field == 12) {
@@ -580,7 +532,6 @@ void EVENTAREAB8::HitEnable(int num)
     }
 }
 
-#ifndef VERSION_US
 // While the world manager carries the field, the disc animation and
 // its position advance here as well.
 void EVENTAREAB8::MoveDisc()
@@ -685,8 +636,6 @@ void EVENTAREAB8::MoveDisc()
         sceVu0CopyVector(discPrevPos, pos);
     }
 }
-#endif
-#endif
 
 void EVENTAREAB8::Draw()
 {
@@ -694,19 +643,10 @@ void EVENTAREAB8::Draw()
     static int rockflg = 1;
     sceVu0FVECTOR pos;
     ccCoord* coord;
-#elif defined(VERSION_US)
-    sceVu0FVECTOR pos;
-    ccCoord* coord;
 #endif
     int flg;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    static int rockflg = 1;
-#else
-#ifdef VERSION_US
-    static int rockflg = 1;
-#endif
-
+#ifdef VERSION_JP
     switch (game->field) {
     case 9:
         cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera2_4", 0);
@@ -721,28 +661,24 @@ void EVENTAREAB8::Draw()
         coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy4_4", 0);
         break;
     }
+#else
+    static int rockflg = 1;
 #endif
 
     if (game->field != 12) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        DrawBG();
-        worldman->SetActiveLayer(3);
-        DrawObj();
-#else
+#ifdef VERSION_JP
         coord->GetWorldPos(pos);
         sceVu0AddVector(pos, pos, discPos);
         pos[3] = 1.0f;
         anmArray[0]->SetPos(pos);
+#else
+        DrawBG();
+        worldman->SetActiveLayer(3);
+        DrawObj();
 #endif
     }
 
 #ifdef VERSION_JP
-    DrawBG();
-    worldman->SetActiveLayer(3);
-    if (game->field != 12) {
-        DrawObj();
-    }
-#elif defined(VERSION_US)
     if (game->field != 12) {
         DrawBG();
         worldman->SetActiveLayer(3);
@@ -750,19 +686,16 @@ void EVENTAREAB8::Draw()
     }
 #endif
     worldman->SetActiveLayer(1);
-#ifdef VERSION_JP
-    if (rockflg) {
-        DrawRock();
-    }
-    DrawFloor();
-#else
     if (game->field != 12) {
+#ifdef VERSION_JP
+        DrawRock();
+#else
         if (game->field != 11) {
             DrawRock();
         }
+#endif
         DrawFloor();
     }
-#endif
 
     move = 1;
 
@@ -835,7 +768,24 @@ void EVENTAREAB8::Draw()
         break;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    if (game->field != 12) {
+        anmArray[0]->anm->SetHitMatrix();
+        worldman->SetTransCenter(pos);
+        sceVu0SubVector(discPrevPos, pos, discPrevPos);
+        worldman->SetTransDiff(discPrevPos);
+    }
+    else {
+        bodyanm->AnimateForward();
+        bodyanm->Draw();
+
+        worldman->SetActiveLayer(1);
+
+        body[0]->Draw();
+        body[1]->Draw();
+        body[2]->Draw();
+    }
+#else
     if (game->field == 12) {
         bodyanm->AnimateForward();
         bodyanm->Draw();
@@ -850,27 +800,6 @@ void EVENTAREAB8::Draw()
     if (worldman->GetTransMode() == 1) {
         ((EVENTAREAB8*)worldman->eventmap)->MoveDisc();
     }
-#else
-    if (game->field != 12) {
-        anmArray[0]->anm->SetHitMatrix();
-
-        worldman->SetTransCenter(pos);
-        sceVu0SubVector(discPrevPos, pos, discPrevPos);
-        worldman->SetTransDiff(discPrevPos);
-    }
-
-#ifdef VERSION_US
-    else {
-        bodyanm->AnimateForward();
-        bodyanm->Draw();
-
-        worldman->SetActiveLayer(1);
-
-        body[0]->Draw();
-        body[1]->Draw();
-        body[2]->Draw();
-    }
-#endif
 #endif
 }
 

@@ -50,27 +50,27 @@ typedef char check_size_RANDDRIVEINFO[sizeof(RANDDRIVEINFO) == 0x40 ? 1 : -1];
 
 class ccBoss01 : public ccBoss {
 public:
-    /* 0x29350, JP 0x28330 */ ccClump* m_clumpx;
-    /* 0x29354, JP 0x28334 */ ccClump* m_clumpw;
-    /* 0x29358, JP 0x28338 */ ccAnm* m_anmw;
-    /* 0x2935C, JP 0x2833C */ ccLattice* m_lattice;
-    /* 0x29360, JP 0x28340 */ ccDummyPosChunk* m_dmyW0;
-    /* 0x29364, JP 0x28344 */ ccDummyPosChunk* m_dmyW1;
-    /* 0x29368, JP 0x28348 */ ccObj* m_objDmyParent;
-    /* 0x2936C, JP 0x2834C */ ccEffect* m_effAfterDD;
-    /* 0x29370, JP 0x28350 */ ccIBossEff* m_effForce;
-    /* 0x29374, JP 0x28354 */ ccIBossEff* m_effIceBreak;
-    /* 0x29378, JP 0x28358 */ ccIBossEff* m_effDead;
-    /* 0x29380, JP 0x28360 */ ccAnimateObject m_animate;
-    /* 0x294B0, JP 0x28490 */ ccAnimateObject m_animateDead;
-    /* 0x295E0, JP 0x285C0 */ ccLayer* m_revLayer;
-    /* 0x295E4, JP 0x285C4 */ ccBufferReverce* m_br;
-    /* 0x295F0, JP 0x285D0 */ ENTRYAFTERIMAGE_T m_eai;
-    /* 0x29640, JP 0x28620 */ int m_stageEffId;
-    /* 0x29644, JP 0x28624 */ int m_patMode;
-    /* 0x29650, JP 0x28630 */ sceVu0FVECTOR m_actDirc;
-    /* 0x29660, JP 0x28640 */ sceVu0FVECTOR m_actPos;
-    /* 0x29670, JP 0x28650 */ RANDDRIVEINFO m_rdInfo;
+    /* 0x29350, JP 0x29340 */ ccClump* m_clumpx;
+    /* 0x29354, JP 0x29344 */ ccClump* m_clumpw;
+    /* 0x29358, JP 0x29348 */ ccAnm* m_anmw;
+    /* 0x2935C, JP 0x2934C */ ccLattice* m_lattice;
+    /* 0x29360, JP 0x29350 */ ccDummyPosChunk* m_dmyW0;
+    /* 0x29364, JP 0x29354 */ ccDummyPosChunk* m_dmyW1;
+    /* 0x29368, JP 0x29358 */ ccObj* m_objDmyParent;
+    /* 0x2936C, JP 0x2935C */ ccEffect* m_effAfterDD;
+    /* 0x29370, JP 0x29360 */ ccIBossEff* m_effForce;
+    /* 0x29374, JP 0x29364 */ ccIBossEff* m_effIceBreak;
+    /* 0x29378, JP 0x29368 */ ccIBossEff* m_effDead;
+    /* 0x29380, JP 0x29370 */ ccAnimateObject m_animate;
+    /* 0x294B0, JP 0x294A0 */ ccAnimateObject m_animateDead;
+    /* 0x295E0, JP 0x295D0 */ ccLayer* m_revLayer;
+    /* 0x295E4, JP 0x295D4 */ ccBufferReverce* m_br;
+    /* 0x295F0, JP 0x295E0 */ ENTRYAFTERIMAGE_T m_eai;
+    /* 0x29640, JP 0x29630 */ int m_stageEffId;
+    /* 0x29644, JP 0x29634 */ int m_patMode;
+    /* 0x29650, JP 0x29640 */ sceVu0FVECTOR m_actDirc;
+    /* 0x29660, JP 0x29650 */ sceVu0FVECTOR m_actPos;
+    /* 0x29670, JP 0x29660 */ RANDDRIVEINFO m_rdInfo;
 
     ccBoss01();
     void PreDrawAnm();
@@ -98,10 +98,10 @@ public:
     void OnMagicAtk();
 
     void SetPatMode(int m);
-}; /* size 0x296b0, JP 0x28690 */
+}; /* size 0x296b0, JP 0x296A0 */
 #ifdef __MWERKS__
 #ifdef VERSION_JP
-typedef char check_size_ccBoss01[sizeof(ccBoss01) == 0x28690 ? 1 : -1];
+typedef char check_size_ccBoss01[sizeof(ccBoss01) == 0x296A0 ? 1 : -1];
 #else
 typedef char check_size_ccBoss01[sizeof(ccBoss01) == 0x296b0 ? 1 : -1];
 #endif
@@ -307,13 +307,15 @@ void ccBoss01::Affect()
             }
         }
         break;
-#ifndef VERSION_JP
+#ifdef VERSION_JP
+    case 13:
+#else
     case 21:
+#endif
 
         maxHP = 4500;
         HP = 4500;
         break;
-#endif
     }
 }
 
@@ -618,9 +620,20 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
 
 int ccBoss01::IsValidArea(float* _posP)
 {
+#ifdef VERSION_JP
+    float left = centerPosP[0] - 2000.0f;
+    float right = centerPosP[0] + 2000.0f;
+    float top = centerPosP[1] - 2000.0f;
+    float bottom = centerPosP[1] + 2000.0f;
+
+    if (left <= _posP[0] && right >= _posP[0] && top <= _posP[1] && bottom >= _posP[1]) {
+        return 1;
+    }
+#else
     if (ccGetDist(_posP, centerPosP) < 1500.0f) {
         return 1;
     }
+#endif
 
     return 0;
 }
@@ -661,11 +674,7 @@ void ccBoss01::OnThinkDamage()
     OnThinkNeutral();
 
     if (anm->frameNow == 0) {
-#ifdef VERSION_JP
-        ccSeOn3D(0xBD, pos);
-#else
         ccSeOn3D(0xC3, pos);
-#endif
 
         ChangeAction(BOSS_ACT_NEUTRAL, 1, 0);
     }
@@ -722,21 +731,13 @@ void ccBoss01::OnThinkEpitaphWave()
         m_anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
         actProccess++;
 
-#ifdef VERSION_JP
-        ccSeOn3D(0xD5, pos);
-#else
         ccSeOn3D(0xDF, pos);
-#endif
 
         break;
     case 1:
 
         if (anm->frameNow == 20) {
-#ifdef VERSION_JP
-            ccSeOn3D(0xD6, pos);
-#else
             ccSeOn3D(0xE0, pos);
-#endif
         }
         else if (anm->frameNow >= 29) {
             if (anm->frameNow == 29) {
@@ -806,20 +807,18 @@ void ccBoss01::OnThinkChase()
 
 #ifdef VERSION_JP
         EraseCmndTarget();
-
-        FadeOutOf(&m_animate, transparency);
-
-        ccSeOn3D(0xDB, pos);
 #else
         HideCommandTarget(this);
+#endif
 
         FadeOutOf(&m_animate, transparency);
 
         ccSeOn3D(0xE5, pos);
-#endif
 
+#ifndef VERSION_JP
         targetChar = SelectTarget(0, 999999.0f);
         CalcTargetInfo();
+#endif
 
         actProccess++;
 
@@ -1042,11 +1041,7 @@ void ccBoss01::OnThinkRandDrive()
             EntryAfterImage(&m_eai);
 
             if (m_rdInfo.afterImgCnt == 3) {
-#ifdef VERSION_JP
-                ccSeOn3D(0xDB, pos);
-#else
                 ccSeOn3D(0xE5, pos);
-#endif
             }
         }
 
@@ -1126,10 +1121,17 @@ void ccBoss01::OnThinkWander()
     }
     moveSpd = 45.0f;
 
+#ifdef VERSION_JP
+    if (actCount++ > 60) {
+        ChangeNextPattern();
+        return;
+    }
+#else
     if (actCount++ > 60 || !IsValidArea(posP)) {
         ChangeNextPattern();
         return;
     }
+#endif
 
     switch (actProccess) {
     case 0:
@@ -1171,17 +1173,13 @@ void ccBoss01::OnThinkDash()
 
 #ifdef VERSION_JP
         EraseCmndTarget();
-
-        actProccess++;
-
-        ccSeOn3D(0xDB, pos);
 #else
         HideCommandTarget(this);
+#endif
 
         actProccess++;
 
         ccSeOn3D(0xE5, pos);
-#endif
     case 1:
 
         if ((actCount & 3) == 3) {
@@ -1227,18 +1225,10 @@ void ccBoss01::OnThinkDash()
 void ccBoss01::OnCrossAtk()
 {
     if (anm->frameNow == 15) {
-#ifdef VERSION_JP
-        ccSeOn3D(0xA3, pos);
-#else
         ccSeOn3D(0xA9, pos);
-#endif
     }
     else if (anm->frameNow == 35) {
-#ifdef VERSION_JP
-        ccSeOn3D(0xA3, pos);
-#else
         ccSeOn3D(0xA9, pos);
-#endif
     }
 
     if (ccCheckTarget(targetChar) && targetChar->condition.dead == 0) {
@@ -1248,11 +1238,7 @@ void ccBoss01::OnCrossAtk()
             ccBossSkillDamage(this, targetChar, 0);
             targetChar->EntryAffect(this, 6, 0, 0, 0);
 
-#ifdef VERSION_JP
-            ccSeOn3D(0xA5, pos);
-#else
             ccSeOn3D(0xAB, pos);
-#endif
         }
     }
 
@@ -1284,18 +1270,10 @@ void ccBoss01::OnWaveAtk()
         }
 
         if (anm->frameNow == 10) {
-#ifdef VERSION_JP
-            ccSeOn3D(0xD5, pos);
-#else
             ccSeOn3D(0xDF, pos);
-#endif
         }
         else if (anm->frameNow == 65) {
-#ifdef VERSION_JP
-            ccSeOn3D(0xD6, pos);
-#else
             ccSeOn3D(0xE0, pos);
-#endif
         }
         break;
     case 1:
@@ -1442,11 +1420,9 @@ void ccBoss01::OnMagicAtk()
 
         ccBossEffMagicSquareCreate(pos, ICE_MODE);
 
-#ifdef VERSION_JP
-        ccSeOn3D(0xD7, pos);
-#else
         ccSeOn3D(0xE1, pos);
 
+#ifndef VERSION_JP
         if (_g_bossEffManager) {
             _g_bossEffManager->OnCinemaMode(2);
         }
@@ -1487,15 +1463,9 @@ void ccBoss01::OnMagicAtk()
                 ch = ccPartyManager.GetMemberChar(i);
 #ifdef VERSION_JP
                 if (ccCheckTarget(ch)) {
-                    sceVu0CopyVector(tpos, ch->pos);
-                    tpos[2] = 1000.0f;
-                    id = ccBossEffForceGeneratorCreate(tpos, d, v, genR, outR, num, life, BRIGHT_WHITE_MODE);
-                    m_effForce = ccGetBossEffAdrs(id);
-
-                    ccSeOn3D(0xD8, pos);
-                }
 #else
                 if (ccCheckTarget(ch) && !ch->condition.dead) {
+#endif
                     sceVu0CopyVector(tpos, ch->pos);
                     tpos[2] = 1000.0f;
                     id = ccBossEffForceGeneratorCreate(tpos, d, v, genR, outR, num, life, BRIGHT_WHITE_MODE);
@@ -1503,7 +1473,6 @@ void ccBoss01::OnMagicAtk()
 
                     ccSeOn3D(0xE2, pos);
                 }
-#endif
             }
 
             ++actProccess;
@@ -1513,11 +1482,7 @@ void ccBoss01::OnMagicAtk()
     case 2:
 
         if (actCount++ == 130) {
-#ifdef VERSION_JP
-            ccSeOn3D(0xD9, pos);
-#else
             ccSeOn3D(0xE3, pos);
-#endif
         }
 
         if (!m_effForce->m_bEnabled) {
@@ -1588,11 +1553,7 @@ void ccBoss01::OnMagicAtk()
 
             EndStageEffect(m_stageEffId, 0x64000000, 15);
 
-#ifdef VERSION_JP
-            ccSeOn(0xDA);
-#else
             ccSeOn(0xE4);
-#endif
 
             actProccess++;
         }
@@ -1636,6 +1597,10 @@ void ccBoss01::OnMagicAtk()
 #endif
 
             ChangeNextPattern();
+
+#ifdef VERSION_JP
+            actProccess++;
+#endif
         }
         else {
             ccLayer::active = m_revLayer;

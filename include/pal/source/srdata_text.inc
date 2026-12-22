@@ -50,7 +50,7 @@ ccSRData g_srDataRadioActor2[] = {
     { 0, 12, "     Daran Norris     Masaya Onozaka" },
     { 0, 13, "  Mistral" },
     { 0, 14, "     Sandy Fox        Atsuko Enomoto" },
-    { 0, 15, "  Wiseman/Le Sage/Saggio/Hombre sabio" },
+    { 0, 15, "  Wiseman/Le Sage/Saggio/Hombre Sabio" },
     { 0, 16, "     Steven Jay Blum  Takumi Yamazaki" },
 };
 
@@ -99,6 +99,34 @@ ccSRData g_srDataRadioActor5[] = {
     { 0, 15, "  Takayuki Yamaguchi Takahiro Sakurai" },
     { 0, 16, "  Yuuko Kaida        Kyouko Tsuruno" },
     { 0, 17, "  Rie Kanda          Gabriel Judek" },
+};
+
+ccSRData g_srDataRadioActor6[] = {
+    { 0, 2, "  CAST" },
+    { 0, 5, "  Tsukasa" },
+    { 0, 6, "    Brianne Siddal   Mitsuki Saiga" },
+    { 0, 7, "  Mimiru" },
+    { 0, 8, "    Amanda Winn Lee  Megumi Toyoguchi" },
+    { 0, 9, "  Bear/Ours/Bär/Orso" },
+    { 0, 10, "    Paul Mercier     Kazuhiro Nakata" },
+    { 0, 11, "  Subaru" },
+    { 0, 12, "    Kim Mai Guest    Kaori Nazuka" },
+    { 0, 13, "  BT" },
+    { 0, 14, "    Donna Rawlins    Akiko Hiramatsu" },
+};
+
+ccSRData g_srDataRadioActor7[] = {
+    { 0, 2, "  CAST" },
+    { 0, 5, "  Silver Knight/" },
+    { 0, 6, "  Ecuyer argent/Silberritter/" },
+    { 0, 7, "  Caval. d'argento/Caballero plata" },
+    { 0, 8, "    Douglas Rye      Isshin Chiba" },
+    { 0, 9, "  Sora" },
+    { 0, 10, "    Dave Wittenberg  Hiroshi Yanaka" },
+    { 0, 11, "  Crim" },
+    { 0, 12, "    Lex Lang         Shinichiro Miki" },
+    { 0, 13, "  A-20" },
+    { 0, 14, "    Sandy Fox        Atsuko Enomoto" },
 };
 
 ccSRData g_srDataJpRec[] = {
@@ -190,37 +218,38 @@ ccSRData g_srDataCC_Sound[] = {
 };
 
 ccSRData g_srDataUsStaff[] = {
-    { 0, 2, "  BANDAI SA" },
-    { 0, 4, "  MASA MATSUO          GAKU MANABE" },
-    { 0, 5, "  NAOKI EGUCHI" },
-    { 0, 7, "  ATARI's TEAM" },
-    { 0, 9, "  Jean-Marcel Nicolaï  Rebecka Pernered" },
-    { 0, 10, "  Sébastien Chaudat    Caroline Fauchille" },
-    { 0, 11, "  Céline Vilgicquel    Mieko Murakami" },
-    { 0, 12, "  Mikiko Tanimoto      Jenny Clark" },
-    { 0, 13, "  Lewis Glover         Vincent Hattenberger" },
-    { 0, 14, "  Fabien Roset         Vincent Laloy" },
-    { 0, 15, "  Philippe Louvet      Stéphane Enteric" },
-    { 0, 16, "  Emeric Polin         Ludvic Bony" },
-    { 0, 17, "  Olivier Caudrelier   Ai-Lich Nguyen" },
+    { 0, 2, " BANDAI SA             ATELIER DOUBLE" },
+    { 0, 3, " UNICON PRODUCTS INC." },
+    { 0, 5, " ATARI's TEAM" },
+    { 0, 7, " Jean-Marcel Nicolaï" },
+    { 0, 8, " Etienne Piquet-Gauthier" },
+    { 0, 9, " Rebecka Pernered    Sébastien Chaudat" },
+    { 0, 10, " Caroline Fauchille  Céline Vilgicquel " },
+    { 0, 11, " Mieko Murakami      Mikiko Tanimoto" },
+    { 0, 12, " Fabien Roset        Olivier Caudrelier" },
+    { 0, 13, " Jenny Clark         Vincent Hattenberger" },
+    { 0, 14, " Lewis Glover        Vincent Laloy" },
+    { 0, 15, " Philippe Louvet     Stéphane Enteric   " },
+    { 0, 16, " Emeric Polin        Ludvic Bony        " },
+    { 0, 17, " Ai-Lich Nguyen      Sophie Wibaux      " },
 };
 
 ccSRData g_srDataWebDesign[] = {
-    { 0, 2, "  ATARI's TEAM (Continued) " },
-    { 0, 4, "  Pierre Marc Bissay   Jérôme Di Tullio" },
-    { 0, 5, "  Martin Spiess        Cyril Voiron" },
-    { 0, 6, "  Mathieu Brossette    Mathieu Piau" },
-    { 0, 7, "  Sonia O'Keeffe       Simon Stratton" },
-    { 0, 8, "  Vaggelis Karvounis   Emma Rush" },
-    { 0, 9, "  Joana Teixeira       Noam Weisberg" },
-    { 0, 10, "  Jens Hoffman         Andrea Loiudice" },
-    { 0, 11, "  Raphaele Martinon    Laura Aznar" },
-    { 0, 12, "  Johnny Berggren      Simone Goudsmit" },
-    { 0, 13, "  Etienne Piquet-Gauthier  Jeff Wong" },
-    { 0, 14, "  " },
-    { 0, 15, "  Babel Media Ltd.     RelQ and Balaji   " },
-    { 0, 16, "  Mona Quintanilla     TAKE OFF" },
-    { 0, 17, "  Synthesis International     KBP" },
+    { 0, 2, " ATARI's TEAM (Continued) " },
+    { 0, 4, " Pierre Marc Bissay  Lisa Charman       " },
+    { 0, 5, " Martin Spiess       Cyril Voiron       " },
+    { 0, 6, " Lisa Humphries      Mathieu Piau       " },
+    { 0, 7, " Sonia O' Keeffe     Jeff Wong" },
+    { 0, 8, " Simone Goudsmit     Raphaele Martinon" },
+    { 0, 9, " Beryl Gonnard       Jens Hoffman" },
+    { 0, 10, " Vaggelis Karvounis  Noam Weisberg" },
+    { 0, 11, " Andrea Loiudice     Johnny Berggren" },
+    { 0, 12, " Joana Teixeira      Laura Aznar" },
+    { 0, 13, " Simon Stratton      Ben Walker" },
+    { 0, 14, " " },
+    { 0, 15, " RelQ Software PVT LTD" },
+    { 0, 16, " Babel Media Ltd.         KBP" },
+    { 0, 17, " Synthesis International  ACE" },
 };
 
 ccSRData g_srDataGrandDesign[] = {
@@ -277,23 +306,25 @@ ccSRData g_srDataTobeContinued[] = {
 // Unused
 ccSRData g_srDataHomePage[1];
 
-ccSRDataGrp g_srDataGrp[29] = {
+ccSRDataGrp g_srDataGrp[31] = {
     { 0, 1, "TEX_xdsbac00" },
     { g_srDataCharacterDesign, sizeof(g_srDataCharacterDesign) / sizeof(ccSRData), "TEX_xdsbac01" },
     { g_srDataScriptEditor, sizeof(g_srDataScriptEditor) / sizeof(ccSRData), "TEX_xdsbac02" },
     { g_srDataScenario, sizeof(g_srDataScenario) / sizeof(ccSRData), "TEX_xdsbac03" },
     { g_srDataRadioActor, sizeof(g_srDataRadioActor) / sizeof(ccSRData), "TEX_xdsbac04" },
-    { g_srDataRadioActor2, sizeof(g_srDataRadioActor2) / sizeof(ccSRData), "TEX_xdsbac05" },
+    { g_srDataRadioActor2, sizeof(g_srDataRadioActor2) / sizeof(ccSRData), "TEX_xdsbac26" },
     { g_srDataRadioActor3, sizeof(g_srDataRadioActor3) / sizeof(ccSRData), "TEX_xdsbac06" },
-    { g_srDataRadioActor4, sizeof(g_srDataRadioActor4) / sizeof(ccSRData), "TEX_xdsbac07" },
-    { g_srDataRadioActor5, sizeof(g_srDataRadioActor5) / sizeof(ccSRData), "TEX_xdsbac26" },
+    { g_srDataRadioActor4, sizeof(g_srDataRadioActor4) / sizeof(ccSRData), "TEX_xdsbac05" },
+    { g_srDataRadioActor6, sizeof(g_srDataRadioActor6) / sizeof(ccSRData), "TEX_xdsbac27" },
+    { g_srDataRadioActor7, sizeof(g_srDataRadioActor7) / sizeof(ccSRData), "TEX_xdsbac28" },
+    { g_srDataRadioActor5, sizeof(g_srDataRadioActor5) / sizeof(ccSRData), "TEX_xdsbac07" },
     { g_srDataJpRec, sizeof(g_srDataJpRec) / sizeof(ccSRData), "TEX_xdsbac08" },
     { g_srDataUsRec, sizeof(g_srDataUsRec) / sizeof(ccSRData), "TEX_xdsbac09" },
     { g_srDataUsRec2, sizeof(g_srDataUsRec2) / sizeof(ccSRData), "TEX_xdsbac10" },
     { g_srDataMove, sizeof(g_srDataMove) / sizeof(ccSRData), "TEX_xdsbac11" },
     { g_srDataCC_Plan_Graphic, sizeof(g_srDataCC_Plan_Graphic) / sizeof(ccSRData), "TEX_xdsbac12" },
     { g_srDataCC_Graphic2, sizeof(g_srDataCC_Graphic2) / sizeof(ccSRData), "TEX_xdsbac13" },
-    { g_srDataCC_Program, sizeof(g_srDataCC_Program) / sizeof(ccSRData), "TEX_xdsbac14" },
+    { g_srDataCC_Program, sizeof(g_srDataCC_Program) / sizeof(ccSRData), "TEX_xdsbac29" },
     { g_srDataCC_Sound, sizeof(g_srDataCC_Sound) / sizeof(ccSRData), "TEX_xdsbac15" },
     { g_srDataUsStaff, sizeof(g_srDataUsStaff) / sizeof(ccSRData), "TEX_xdsbac16" },
     { g_srDataWebDesign, sizeof(g_srDataWebDesign) / sizeof(ccSRData), "TEX_xdsbac17" },

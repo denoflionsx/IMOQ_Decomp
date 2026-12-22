@@ -508,6 +508,40 @@ static int menuW[4];
 static int infoX = 72;
 static int infoW = 373;
 
+// Last column of the bottom row that holds a character, -1 when the whole row does
+static inline int LastKey(NameEntry_Control* entry)
+{
+    int last = -1;
+
+    if (entry->m_MainAct == ACT_PLAY_EIGO) {
+        last = 11;
+    }
+    else if (entry->m_MainAct == ACT_PLAY_LATIN) {
+        last = 7;
+    }
+    return last;
+}
+
+static inline bool OnBlankKey(NameEntry_Control* entry)
+{
+    int last = LastKey(entry);
+
+    if (entry->m_CurPos.Y == 5 && last > 0 && (entry->m_CurPos.X > last || entry->m_CurPos.X == -1)) {
+        return true;
+    }
+    return false;
+}
+
+static inline void ToLastKey(NameEntry_Control* entry)
+{
+    int last = LastKey(entry);
+
+    if (last > 0) {
+        entry->m_CurPos.Y = 5;
+        entry->m_CurPos.X = last;
+    }
+}
+
 // Switch between the plain and the accented letters
 static inline void ToggleLatin(NameEntry_Control* entry)
 {
@@ -708,31 +742,6 @@ void NameEntry_Control::MoveCur()
 
     if (m_Play_Lock != 1) {
         if (m_Move_Lock != 1) {
-#ifdef VERSION_JP
-            switch (m_CurAct) {
-            case 0:
-                NormalMoveCur();
-                break;
-            case 1:
-            case 2:
-            case 3:
-
-                MenuMoveCUr();
-                break;
-            case 4:
-
-                DiaMoveCur();
-                break;
-            case 5:
-
-                InfoMoveCur();
-                break;
-            }
-
-            if (m_KanjiFlg == 1) {
-                EXMoveCur(m_XY, Cur_SW);
-            }
-#else
             if (m_Tlans_Act == 0) {
                 switch (m_CurAct) {
                 case 0:
@@ -768,7 +777,6 @@ void NameEntry_Control::MoveCur()
                     EXMoveCur(m_XY, Cur_SW);
                 }
             }
-#endif
         }
     }
 }
@@ -786,6 +794,11 @@ void NameEntry_Control::NormalMoveCur()
         Cur_SW = 1;
         PushFlg = 1;
         ccSeOn(6);
+#ifdef VERSION_PAL
+        if (OnBlankKey(this)) {
+            ToLastKey(this);
+        }
+#endif
     }
 
     else if (CurRepeat(0x4000)) {
@@ -794,6 +807,11 @@ void NameEntry_Control::NormalMoveCur()
         Cur_SW = 1;
         PushFlg = 1;
         ccSeOn(6);
+#ifdef VERSION_PAL
+        if (OnBlankKey(this)) {
+            ToLastKey(this);
+        }
+#endif
     }
 
     else if (CurRepeat(0x8000)) {
@@ -802,6 +820,11 @@ void NameEntry_Control::NormalMoveCur()
         m_XY = 2;
         PushFlg = 1;
         ccSeOn(6);
+#ifdef VERSION_PAL
+        if (OnBlankKey(this)) {
+            ToLastKey(this);
+        }
+#endif
     }
 
     else if (CurRepeat(0x2000)) {
@@ -810,47 +833,27 @@ void NameEntry_Control::NormalMoveCur()
         m_XY = 3;
         PushFlg = 1;
         ccSeOn(6);
+#ifdef VERSION_PAL
+        if (OnBlankKey(this)) {
+            m_CurPos.X = 0;
+        }
+#endif
     }
 
-#ifdef VERSION_JP
-    if (PushFlg == 0 && m_KanjiFlg == 0) {
-        if (CurRepeat(4)) {
-            m_NowMode--;
-            ccSeOn(2);
-        }
-        else if (CurRepeat(8)) {
-            m_NowMode++;
-            ccSeOn(2);
-        }
-        else if (CurRepeat(0x800)) {
-            m_CurPos.Y = m_Max.Y;
-            m_CurAct = 3;
-            ccSeOn(6);
-        }
-    }
-
-    if (CurRepeat(saveData->assignPADok)) {
-        m_SW = 1;
-        ccSeOn(4);
-    }
-#else
     else if (CurRepeat(saveData->assignPADok)) {
         m_SW = 1;
         PushFlg = 1;
         ccSeOn(4);
     }
-#endif
 
     else if (CurRepeat(saveData->assignPADcancel)) {
         m_SW = -1;
-#ifndef VERSION_JP
         PushFlg = 1;
-#endif
         ccSeOn(7);
     }
 
-#ifdef VERSION_PAL
     if (PushFlg == 0 && m_KanjiFlg == 0) {
+#ifdef VERSION_PAL
         if (CurRepeat(4)) {
             ToggleLatin(this);
             ccSeOn(2);
@@ -864,8 +867,30 @@ void NameEntry_Control::NormalMoveCur()
             m_CurAct = 4;
             ccSeOn(6);
         }
+#elif defined(VERSION_US)
+        if (CurRepeat(0x800)) {
+            m_CurPos.Y = m_Max.Y;
+            m_CurAct = 3;
+            ccSeOn(6);
+        }
+#else
+        if (CurRepeat(4)) {
+            m_NowMode--;
+            ccSeOn(2);
+        }
+        else if (CurRepeat(8)) {
+            m_NowMode++;
+            ccSeOn(2);
+        }
+        else if (CurRepeat(0x800)) {
+            m_CurPos.Y = m_Max.Y;
+            m_CurAct = 3;
+            ccSeOn(6);
+        }
+#endif
     }
 
+#ifdef VERSION_PAL
     if (m_CurPos.Y > m_Max.Y || m_CurPos.Y < m_Min.Y) {
         if (m_KanjiFlg == 0) {
             float x = m_CurPos.X * 24 + 70;
@@ -887,32 +912,6 @@ void NameEntry_Control::NormalMoveCur()
         }
     }
 #else
-#ifdef VERSION_KR
-    if (PushFlg == 0 && m_KanjiFlg == 0) {
-        if (CurRepeat(4)) {
-            m_NowMode--;
-            ccSeOn(2);
-        }
-        else if (CurRepeat(8)) {
-            m_NowMode++;
-            ccSeOn(2);
-        }
-        else if (CurRepeat(0x800)) {
-            m_CurPos.Y = m_Max.Y;
-            m_CurAct = 3;
-            ccSeOn(6);
-        }
-    }
-#elif defined(VERSION_US)
-    if (PushFlg == 0 && m_KanjiFlg == 0) {
-        if (CurRepeat(0x800)) {
-            m_CurPos.Y = m_Max.Y;
-            m_CurAct = 3;
-            ccSeOn(6);
-        }
-    }
-#endif
-
     if (m_CurPos.Y > m_Max.Y) {
         if (m_KanjiFlg == 0) {
             if ((m_Max.X + 1) / 3 > m_CurPos.X) {
@@ -1011,6 +1010,11 @@ void NameEntry_Control::MenuMoveCUr()
         m_CurPos.Y = m_Max.Y;
         m_Err = 0;
         ccSeOn(6);
+#ifdef VERSION_PAL
+        if (OnBlankKey(this)) {
+            ToLastKey(this);
+        }
+#endif
     }
 
     else if (CurRepeat(0x4000)) {
@@ -1080,38 +1084,7 @@ void NameEntry_Control::MenuMoveCUr()
         ccSeOn(6);
     }
 
-#ifdef VERSION_JP
-    if (CurRepeat(4)) {
-        m_NowMode--;
-        ccSeOn(2);
-        m_Err = 0;
-    }
-    else if (CurRepeat(8)) {
-        m_NowMode++;
-        ccSeOn(2);
-        m_Err = 0;
-    }
-
-    if (CurRepeat(saveData->assignPADok)) {
-        m_SW = 1;
-        ccSeOn(4);
-    }
-#elif defined(VERSION_KR)
-    else if (CurRepeat(4)) {
-        m_NowMode--;
-        ccSeOn(2);
-        m_Err = 0;
-    }
-    else if (CurRepeat(8)) {
-        m_NowMode++;
-        ccSeOn(2);
-        m_Err = 0;
-    }
-    else if (CurRepeat(saveData->assignPADok)) {
-        m_SW = 1;
-        ccSeOn(4);
-    }
-#elif defined(VERSION_PAL)
+#ifdef VERSION_PAL
     else if (CurRepeat(4)) {
         ToggleLatin(this);
         ccSeOn(2);
@@ -1122,22 +1095,32 @@ void NameEntry_Control::MenuMoveCUr()
         ccSeOn(2);
         m_Err = 0;
     }
+#elif defined(VERSION_JP) || defined(VERSION_KR)
+    else if (CurRepeat(4)) {
+        m_NowMode--;
+        ccSeOn(2);
+        m_Err = 0;
+    }
+    else if (CurRepeat(8)) {
+        m_NowMode++;
+        ccSeOn(2);
+        m_Err = 0;
+    }
+#endif
 
     else if (CurRepeat(saveData->assignPADok)) {
         m_SW = 1;
+#ifdef VERSION_PAL
         if (m_CurAct == 3) {
             ccSeOn(7);
         }
         else {
             ccSeOn(4);
         }
-    }
 #else
-    else if (CurRepeat(saveData->assignPADok)) {
-        m_SW = 1;
         ccSeOn(4);
-    }
 #endif
+    }
 
     else if (CurRepeat(saveData->assignPADcancel)) {
         m_SW = -1;
@@ -1257,7 +1240,7 @@ void NameEntry_Control::DiaMoveCur()
     }
 
 #ifdef VERSION_JP
-    if (CurRepeat(saveData->assignPADok)) {
+    else if (CurRepeat(saveData->assignPADok)) {
         m_SW = 1;
         ccSeOn(18);
     }
@@ -3121,9 +3104,7 @@ void NameEntry_Control::JudgmentProcess()
             m_NameAct = 0;
             m_Q_Act = 0;
 
-#ifdef VERSION_KR
             m_StrMaxNum = 4;
-#endif
 
             m_Windows->InitCursol(0);
             m_CurAct = 0;
@@ -3135,34 +3116,22 @@ void NameEntry_Control::JudgmentProcess()
         }
 #endif
         if (m_Q_Act == 2) {
-#ifdef VERSION_JP
-            m_StrMaxNum = 4;
-#elif defined(VERSION_KR)
             m_NameAct = 1;
             m_Q_Act = 1;
 
+#if defined(VERSION_JP) || defined(VERSION_KR)
             m_StrMaxNum = 4;
 #else
-            m_NameAct = 1;
-            m_Q_Act = 1;
-
             m_StrMaxNum = 18;
 #endif
 
             m_Windows->InitCursol(0);
             m_CurAct = 0;
             InitCurXY(m_CurPos);
-#ifndef VERSION_JP
             m_NameNum = NameCount(this, m_SurName);
-#endif
             m_MainAct = m_TempMainAct;
             m_WinAct = m_TmpWinAct;
             m_NowMode = m_TmpNowMode;
-#ifdef VERSION_JP
-            m_NameAct = 1;
-            m_Q_Act = 1;
-            m_NameNum = NameCount(this, m_SurName);
-#endif
         }
 
         switch (m_NowMode) {
@@ -3222,24 +3191,25 @@ void NameEntry_Control::JudgmentProcess()
 int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
 {
 #ifdef VERSION_KR
-    char* List[136] = {
+    char* List[138] = {
         "미아", "오르카", "마로", "산쥬로", "뉴크우사기마루", "발뭉크", "문스톤", "피로시",
-        "와이즈맨", "엘크", "나츠메", "레이첼", "가르데니아", "테라시마료우코", "블랙로즈", "미스터럴",
-        "헬바", "츠카사", "스바루", "소라", "료스", "아우라", "윙", "마키",
+        "와이즈맨", "엘크", "나츠메", "레이첼", "가르데니아", "테라시마료코", "블랙로즈", "미스트랄",
+        "헬바", "라비린", "레지나", "소라", "아우라", "료스", "윙", "마키",
         "ＮＯＶＡ", "사치코", "니자", "헤비", "벤케이", "하야테", "ＴＡＳＫ", "히나타",
-        "Ａ－길", "크레마", "그리도", "쿠에스", "고양이좋아", "교쿠로", "오스기", "ＡＣＥＲＯＬＡ",
-        "보르시치", "Ｍ－７８", "유기", "니쥬카타", "히라미", "헤나고", "ＢＩＧ", "유지",
+        "Ａ－길", "크레마", "그리드", "퀘스", "고양이조아", "교쿠로", "오스기", "ＡＣＥＲＯＬＡ",
+        "보르시치", "Ｍ－７８", "유키", "니쥬카타", "히라미", "헤나고", "ＢＩＧ", "유지",
         "시마", "코지", "크레스트", "마유노스케", "무츠키", "오보로츠키요", "스즈", "코자크경관",
-        "아류", "알파이치고로", "아리시아", "스테아", "프레아", "프루", "테리아", "왓플",
-        "시안", "펜더", "유타", "안리", "베노와", "존", "미치노", "티무",
-        "에다지마", "슬레이어", "아페이론", "봅", "에릭", "린다", "맥", "헤릴",
+        "아류", "알파이치고로", "앨리시아", "스테아", "프레아", "풀", "테리아", "와플",
+        "시안", "펜더", "유타", "앙리", "베노와", "존", "미치노", "팀",
+        "에다지마", "슬레이어", "아페이론", "봅", "에릭", "린다", "메그", "헤릴",
         "모에리", "메리아", "유노레", "모건", "니스", "사사키", "Ｑ", "메론",
         "정의", "평화", "ＡＮＮＥ", "베이트", "캐서린", "딕", "타르타르가", "쿠루후후",
-        "스피리타스", "시아", "도린", "스컹크", "진", "프레아드", "세라턴", "츠쿠네",
-        "마티니", "안쵸비", "반체타", "２１１２", "상츄", "비아", "빈", "마리건",
-        "카즈", "지크", "츠토무", "토오루", "키다", "아카이", "아오야마", "히기노스（♂）",
+        "스피리타스", "시아", "도린", "스콩크", "진", "프레아드", "세라턴", "츠쿠네",
+        "마티니", "안쵸비", "판체타", "２１１２", "산체", "비아", "빈", "마리건",
+        "카즈", "지크", "츠토무", "토오루", "키다", "아카이", "아오야마", "Hｙｂｎｏｓ(♂)",
         "ＰＩＮＡ（♀）", "아쿠아마린", "타로", "지로", "하나코", "ＪＪ", "시스템관리자", "츠카사",
-        "미미루", "베어", "스바루", "크림", "은한", "ＢＴ", "소라", "Ａ－２０",
+        "미미루", "베어", "스바루", "크림", "실버나이트", "ＢＴ", "소라", "Ａ－２０",
+        "에마위랜트", "헤럴드휴이크",
     };
 #elif defined(VERSION_PAL)
     char* List[24] = {
@@ -3247,9 +3217,9 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
         "gardenia", "terajimaryoko", LOCALIZED("blackrose", "rose noire", "blackrose", "blackrose", "blackrose"), "mistral", "helba",         "lios",    "bandai@uchiyamada", "linda", "tartarga", "tsukasa", "subaru",  "sora",
     };
 #elif defined(VERSION_US)
-    char* List[21] = {
-        "mia",      "orca",          "marlo",     "sanjuro", "nukeusagimaru", "balmung", "moonstone",         "piros", "wiseman",  "elk", "natsume", "rachel",
-        "gardenia", "terajimaryoko", "blackrose", "mistral", "helba",         "lios",    "bandai@uchiyamada", "linda", "tartarga",
+    char* List[24] = {
+        "mia",      "orca",          "marlo",     "sanjuro", "nukeusagimaru", "balmung", "moonstone",         "piros", "wiseman",  "elk",     "natsume", "rachel",
+        "gardenia", "terajimaryoko", "blackrose", "mistral", "helba",         "lios",    "bandai@uchiyamada", "linda", "tartarga", "tsukasa", "subaru",  "sora",
     };
 #endif
     int n;
@@ -3349,19 +3319,13 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
             }
         }
 #elif defined(VERSION_KR)
-        for (n = 0; n < 136; n++) {
-            if (strcmp(name, List[n]) == 0) {
-                return 1;
-            }
-        }
-#elif defined(VERSION_PAL)
-        for (n = 0; n < 24; n++) {
+        for (n = 0; n < 138; n++) {
             if (strcmp(name, List[n]) == 0) {
                 return 1;
             }
         }
 #else
-        for (n = 0; n < 21; n++) {
+        for (n = 0; n < 24; n++) {
             if (strcmp(name, List[n]) == 0) {
                 return 1;
             }
@@ -3480,22 +3444,18 @@ void NameEntry_Control::CutInBlock(char* cblk, int point)
 
     strcpy(m_cbuf, cbuf);
 
-#ifdef VERSION_PAL
-    res = strcmp(cbuf, "  ");
-#elif defined(VERSION_US)
-    res = strcmp(cbuf, "\x81\x40");
-#else
+#if defined(VERSION_JP) || defined(VERSION_KR)
     res = strcmp(cbuf, "　");
+#else
+    res = strcmp(cbuf, "  ");
 #endif
 
     if (m_dat->NullFlg) {
         if (res == 0) {
-#ifdef VERSION_PAL
-            strcpy(cbuf, "  ");
-#elif defined(VERSION_US)
-            strcpy(cbuf, "\x81\xA1");
-#else
+#if defined(VERSION_JP) || defined(VERSION_KR)
             strcpy(cbuf, "■");
+#else
+            strcpy(cbuf, "  ");
 #endif
         }
         if (res == 0 && m_dat->ResetFlg && m_SW == 1) {
@@ -4028,12 +3988,18 @@ void NameEntry_Control::ChangeMode(int mode)
 
     m_ALL_Lock = 1;
 }
+
+// Key pushed last; only that one repeats
+static unsigned int lastKey;
 #endif
 
 unsigned char NameEntry_Control::CurRepeat(unsigned int key)
 {
     if (ccSys->pad[0].push & key) {
         m_Pushflg = 1;
+#ifdef VERSION_PAL
+        lastKey = key;
+#endif
         return 1;
     }
     if (ccSys->pad[0].unpush & key) {
@@ -4046,18 +4012,25 @@ unsigned char NameEntry_Control::CurRepeat(unsigned int key)
         return 0;
     }
 
-    if (ccSys->pad[0].repeat & key) {
+#ifdef VERSION_PAL
+    if ((ccSys->pad[0].repeat & key) && lastKey == key) {
         m_Pushcnt += 1;
         if (m_Pushcnt == m_RepeatCount) {
-#ifdef VERSION_PAL
             m_RepeatCount = 10 * 5 / 6;
-#else
-            m_RepeatCount = 9;
-#endif
             m_Pushcnt = 2;
             return 1;
         }
     }
+#else
+    if (ccSys->pad[0].repeat & key) {
+        m_Pushcnt += 1;
+        if (m_Pushcnt == m_RepeatCount) {
+            m_RepeatCount = 9;
+            m_Pushcnt = 2;
+            return 1;
+        }
+    }
+#endif
 
     return 0;
 }
@@ -4357,19 +4330,15 @@ void NameEntry_Control::SetNameThree()
 #endif
     m_dialog = 0;
 
+#if defined(VERSION_JP) || defined(VERSION_KR)
+    m_StrMaxNum = 4;
+    strcpy(m_EntryName, "\0");
+    strcpy(m_EntryName, m_TrueName);
 #ifdef VERSION_JP
-    m_StrMaxNum = 4;
-    strcpy(m_EntryName, "\0");
-    strcpy(m_EntryName, m_TrueName);
     int num = NameCount(this, m_TrueName);
-    m_EntryName[num * 2] = 0;
-
-    strcpy(m_EntrySurName, "\0");
-#elif defined(VERSION_KR)
-    m_StrMaxNum = 4;
-    strcpy(m_EntryName, "\0");
-    strcpy(m_EntryName, m_TrueName);
+#else
     num = NameCount(this, m_TrueName);
+#endif
     m_EntryName[num * 2] = 0;
 
     m_StrMaxNum = 4;

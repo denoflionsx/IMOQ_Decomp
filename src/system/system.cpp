@@ -54,11 +54,7 @@ extern unsigned int mcVu0_Top __attribute__((section(".vudata")));
 
 #ifdef VERSION_JP
 void ccThLoadStream(void*);
-extern unsigned char pcmFlag;
-#elif defined(VERSION_US) || defined(VERSION_KR)
-void ccThLoadStream(void*);
 #endif
-
 static void ccRefrashDL();
 
 sceVu0FVECTOR col255to1Vector = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
@@ -324,6 +320,7 @@ void ccSystem::Ctrl()
         if (nowLoadingFlag) {
             ccDispNowLoading();
         }
+        ccResetPadLostCount();
 #endif
 
         if (stillFlag != 1) {
@@ -333,9 +330,7 @@ void ccSystem::Ctrl()
         do {
             if (sceGsSyncPath(0, 0)) {
                 sceGsResetPath();
-#ifndef VERSION_JP
                 dma1trans = 0;
-#endif
             }
         } while (dma1trans == 1);
 

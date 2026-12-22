@@ -134,7 +134,7 @@ int ccOpening_Control::Main()
 
 int ccOpening_Control::LogoMain()
 {
-    static const char openingFile[12] = "opening.pss";
+    static const char openingFile[13] = "opening2.pss";
     int br;
     switch (m_LogoAct) {
     case 0:
@@ -918,21 +918,22 @@ void ccOpening_Control::Delete()
     delete m_O_light;
 }
 
-#ifdef VERSION_JP
-// The title menu gains a fourth entry from volume 2 on; a cleared volume adds
-// the parody game.
+// Clearing a JP volume unlocks the parody game.
 void ccOpening_Control::ChackClFLG(int flg)
 {
     switch (m_NowVol) {
     case 1:
+#ifdef VERSION_JP
         if (flg == 1) {
             m_ParoFLG = 1;
             m_Max_CurNO = 4;
         }
+#endif
         break;
     case 2:
     case 3:
     case 4:
+#ifdef VERSION_JP
         if (flg == 1) {
             m_ParoFLG = 1;
             m_Max_CurNO = 5;
@@ -940,24 +941,12 @@ void ccOpening_Control::ChackClFLG(int flg)
         else {
             m_Max_CurNO = 4;
         }
-        break;
-    }
-}
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
-// The title menu gains a fourth entry from volume 2 on; clear is unused
-void ccOpening_Control::ChackClFLG(int flg)
-{
-    switch (m_NowVol) {
-    case 1:
-        break;
-    case 2:
-    case 3:
-    case 4:
+#else
         m_Max_CurNO = 4;
+#endif
         break;
     }
 }
-#endif
 
 ccOpening_Control::ccOpening_Control()
 {
@@ -997,19 +986,15 @@ void ccOpening_Control::PlayOpeningStream()
     case 2:
         if (m_ParoFLG) {
             tsmStrm->param[0] = 22;
-#ifdef VERSION_JP
-            MaxFlame = 250;
-#else
             MaxFlame = 490;
-#endif
         }
         else {
-            tsmStrm->param[0] = 21;
-#ifdef VERSION_JP
-            MaxFlame = 240;
+#ifdef VERSION_PAL
+            tsmStrm->param[0] = LOCALIZED(21, 144, 145, 146, 147);
 #else
-            MaxFlame = 450;
+            tsmStrm->param[0] = 21;
 #endif
+            MaxFlame = 450;
         }
 
         break;
@@ -1017,41 +1002,31 @@ void ccOpening_Control::PlayOpeningStream()
     case 3:
         if (m_ParoFLG) {
             tsmStrm->param[0] = 51;
-#ifdef VERSION_JP
-            MaxFlame = 250;
-#else
             MaxFlame = 490;
-#endif
         }
         else {
-            tsmStrm->param[0] = 50;
-#ifdef VERSION_JP
-            MaxFlame = 240;
+#ifdef VERSION_PAL
+            tsmStrm->param[0] = LOCALIZED(50, 148, 149, 150, 151);
 #else
-            MaxFlame = 450;
+            tsmStrm->param[0] = 50;
 #endif
+            MaxFlame = 450;
         }
 
         break;
 
     case 4:
         if (m_ParoFLG) {
-#ifdef VERSION_JP
-            tsmStrm->param[0] = 69;
-            MaxFlame = 250;
-#else
             tsmStrm->param[0] = 76;
             MaxFlame = 490;
-#endif
         }
         else {
-#ifdef VERSION_JP
-            tsmStrm->param[0] = 68;
-            MaxFlame = 240;
+#ifdef VERSION_PAL
+            tsmStrm->param[0] = LOCALIZED(75, 152, 153, 154, 155);
 #else
             tsmStrm->param[0] = 75;
-            MaxFlame = 450;
 #endif
+            MaxFlame = 450;
         }
         break;
     }
@@ -1071,17 +1046,10 @@ void ccOpening_Control::PlayOpeningStream()
     FlashFlg = 1;
 
     while (1) {
-#ifdef VERSION_JP
-        if ((ccSys->pad[0].push & 0x40) && FlashFlg == 1) {
-            scFadeDef->EntryFlash(50, 0x80FFFFFF);
-            FlashFlg = 0;
-        }
-#else
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && FlashFlg == 1) {
             scFadeDef->EntryFlash(50, 0x80FFFFFF);
             FlashFlg = 0;
         }
-#endif
 
         if (tsmStrm->param[0] == -1) {
             break;
@@ -1314,6 +1282,11 @@ void ccOpening_Control::PlayNextData()
         m_NextAct = 3;
         m_NextSW = 0;
         m_LoadSW = 0;
+#ifdef VERSION_PAL
+        if (!(m_Mask & 4)) {
+            ccSeOn(7);
+        }
+#endif
 
         break;
 

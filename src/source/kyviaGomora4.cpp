@@ -1,4 +1,4 @@
-#line 2 "C:\\usr\\rpg\\progv1\\source\\kyviaGomora4.cpp"
+#line 2 "C:\\usr\\rpg\\progv2\\source\\kyviaGomora4.cpp"
 #include "source/kyviaGomora.h"
 #include "source/kyviaCore.h"
 #include "source/calc.h"
@@ -67,7 +67,7 @@ void kyviaGomora4::InitData()
     ZERO_VECTOR(OffSet);
     OffSet[2] = 200.0f;
 
-    SetBaseParam(ccGetBossParam(17), &param);
+    SetBaseParam(ccGetBossParam(16), &param);
 
     t.color = 0x7B7B31;
     t.colorAlpha = 30.0f;

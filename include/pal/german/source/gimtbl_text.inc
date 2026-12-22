@@ -56,5 +56,5 @@ ccGimmickTable gimmickTbl[46] = {
     { { { "Schatz", "IDOL_SOIL", 1048576, 42, 0, 0, 0, 60.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSEBOD1.CCS" } } },
     { { { "Schatz", "IDOL_DARK", 1048576, 43, 0, 0, 0, 60.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSDBOD1.CCS" } } },
     { { { "Zeitstatue", "IDOL_TIME", 2097152, 44, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSTBOD1.CCS" } } },
-    { { { "??03??", "PG_FLAG", 0, 45, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryGimPgflag, 1, 0, 0, 0, 0, "", { 15, "XP_FLAG.CCS" } } },
+    { { { "??03??", "PG_FLAG", 0, 45, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryGimPgflag, 1, 0, 0, 0, 0, "", { 15, "XP_FLAG.CCS\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0" } } },
 };

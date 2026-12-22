@@ -12,9 +12,9 @@
 
 class ccEnemyC : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ float driftAngle;
-    /* 0x344, JP 0x364 */ float driftBrake;
-    /* 0x348, JP 0x368 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ float driftAngle;
+    /* 0x344 */ float driftBrake;
+    /* 0x348 */ ccEnemyWeaponCtrl* wc;
 #ifndef VERSION_JP
     /* 0x34C */ ccEnemyDustCtrl* dc;
 #endif
@@ -26,42 +26,28 @@ public:
     void moveECS();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyC[sizeof(ccEnemyC) == 0x370 ? 1 : -1];
-#else
+}; /* size 0x350 */
 typedef char check_size_ccEnemyC[sizeof(ccEnemyC) == 0x350 ? 1 : -1];
-#endif
 
 ccChunkName ecx1AnmTbl[11] = {
     "ANM_ecx1atc0", "", "", "", "", "", "ANM_ecx1nut0", "ANM_ecx1mov0", "ANM_ecx1dmg0", "ANM_ecx1dmg0", "ANM_ecx1dwn0",
 };
 
 ccChunkName ecc1AnmTbl[11] = {
-#ifdef VERSION_JP
-    "ANM_ecc1atc0", "", "ANM_ecc1mag0", "", "", "", "ANM_ecc1nut0", "ANM_ecc1mov0", "ANM_ecc1dmg0", "ANM_ecc1dmg0", "ANM_ecc1dwn0",
-#else
     "ANM_ecc1atc0", "", "ANM_ecc1mag0", "ANM_ecc1mag0", "", "", "ANM_ecc1nut0", "ANM_ecc1mov0", "ANM_ecc1dmg0", "ANM_ecc1dmg0", "ANM_ecc1dwn0",
-#endif
 };
 
 ccChunkName ecm1AnmTbl[11] = {
-#ifdef VERSION_JP
-    "ANM_ecm1atc0", "ANM_ecm1atc1", "ANM_ecm1mag0", "", "", "", "ANM_ecm1nut0", "ANM_ecm1mov0", "ANM_ecm1dmg0", "ANM_ecm1dmg1", "ANM_ecm1dwn0",
-#else
     "ANM_ecm1atc0", "ANM_ecm1atc1", "ANM_ecm1mag0", "ANM_ecm1mag0", "", "", "ANM_ecm1nut0", "ANM_ecm1mov0", "ANM_ecm1dmg0", "ANM_ecm1dmg1", "ANM_ecm1dwn0",
-#endif
 };
 
 ccChunkName ecs1AnmTbl[11] = {
     "ANM_ecs1atc0", "ANM_ecs1atc1", "", "", "ANM_ecs1ski0", "", "ANM_ecs1nut0", "ANM_ecs1mov0", "ANM_ecs1dmg0", "ANM_ecs1dmg1", "ANM_ecs1dwn0",
 };
 
-#ifndef VERSION_JP
 static ccEnemyWpInfo ecx1WpInfo[1] = {
     { "", "OBJ_ecx1onig", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 50.0f, 100.0f, 1.0f } } },
 };
-#endif
 
 static ccEnemyWpInfo ecc1WpInfo[2] = {
     { "", "OBJ_ecc1cro05", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 50.0f, -220.0f, 0.0f, 1.0f } } },
@@ -69,12 +55,6 @@ static ccEnemyWpInfo ecc1WpInfo[2] = {
 };
 
 static ccEnemyWpInfo ecm1WpInfo[2] = {
-#ifdef VERSION_JP
-    { "", "OBJ_t0 l finger0", 0x19D6, 1.0f, -1.0f, 2, 12, 4,
-      { { -45.0f, 65.0f, 0.0f, 1.0f }, { -20.0f, 10.0f, 0.0f, 1.0f }, { 0.0f, -8.0f, 0.0f, 1.0f }, { 75.0f, 0.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 r finger0", 0x19D6, 1.0f, -1.0f, 2, 12, 4,
-      { { -45.0f, 65.0f, 0.0f, 1.0f }, { -20.0f, 10.0f, 0.0f, 1.0f }, { 0.0f, -8.0f, 0.0f, 1.0f }, { 75.0f, 0.0f, 0.0f, 1.0f } } },
-#else
     { "",
       "OBJ_t0 l finger0",
       0x1FD6,
@@ -93,7 +73,6 @@ static ccEnemyWpInfo ecm1WpInfo[2] = {
       12,
       4,
       { { -45.0f, 65.0f, 0.0f, 1.0f }, { -20.0f, 10.0f, 0.0f, 1.0f }, { 0.0f, -8.0f, 0.0f, 1.0f }, { 75.0f, 0.0f, 0.0f, 1.0f } } },
-#endif
 };
 
 static ccEnemyWpInfo ecs1WpInfo[2] = {
@@ -178,9 +157,7 @@ ccEnemyC::ccEnemyC(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
-#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, ecx1WpInfo, this);
-#endif
         break;
 
     case 1:
@@ -322,7 +299,7 @@ void ccEnemyC::moveEC()
         break;
     case 2:
 #ifdef VERSION_US
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
 #endif
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
@@ -402,7 +379,7 @@ void ccEnemyC::moveECS()
         }
 
 #ifdef VERSION_US
-#pragma stale_hascall(0, 1, 0, 1)
+#pragma stale_hascall(0, 1, 1, 1)
 #endif
         actSlide(targetDirc, 0.03f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
@@ -419,7 +396,7 @@ void ccEnemyC::moveECS()
     case 1:
 
 #ifdef VERSION_JP
-        actEscape();
+        actEscape(2, 1.5f);
 #else
         if (actCnt == 0) {
             ccSeOn3D(0xB3, pos);
@@ -471,11 +448,7 @@ void ccEnemyC::moveECS()
         actMove(dirc[2], 0.0f, ldirc, 0.1f, 0.0f, 0.1f, 0.0f);
 
         if (actCnt == 0) {
-#ifdef VERSION_JP
-            ccSeOn3D(0xAD, pos);
-#else
             ccSeOn3D(0xB3, pos);
-#endif
         }
         if (!(actCnt & 7)) {
             ccSeOn3D(0x24, pos);

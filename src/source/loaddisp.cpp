@@ -150,12 +150,9 @@ ccTscb* ccLoadDispInit()
                 if (strPtr) {
                     return 0;
                 }
-
-#ifndef VERSION_JP
                 if (game->field == 8) {
                     return 0;
                 }
-#endif
                 ld = new ccLoadDisp;
                 ld->loadType = 1;
                 ld->setupInit();
@@ -376,11 +373,6 @@ void ccLoadDisp::allDisp(int sw)
         break;
     case 1:
 #ifdef VERSION_JP
-        if (ccGetStreamCode() != 0x5C) {
-            fieldDisp();
-            serverDisp();
-        }
-#elif defined(VERSION_US)
         if (ccGetStreamCode() != 0x6B) {
             fieldDisp();
             serverDisp();
@@ -395,26 +387,6 @@ void ccLoadDisp::allDisp(int sw)
     }
 
 #ifdef VERSION_JP
-    if (loadType < 2 && ccGetStreamCode() != 0x5C) {
-        wakuMask->SetTexPos(0, 0, 1);
-        wakuMask->SetDrawSize(256.0f, 128.0f);
-        wakuMask->SetTexelSize(0x100, 0x80);
-        wakuMask->SetPos(56.0f, 128.0f);
-        wakuMask->SetCenter(0.0f, 0.0f);
-        wakuMask->SetAlpha(alpha);
-        wakuMask->MakePacket(0, 1);
-
-        wakuMask->SetTexPos(0, 0x80, 1);
-        wakuMask->SetDrawSize(144.0f, 128.0f);
-        wakuMask->SetTexelSize(0x90, 0x80);
-        wakuMask->SetPos(312.0f, 128.0f);
-        wakuMask->SetCenter(0.0f, 0.0f);
-        wakuMask->SetAlpha(alpha);
-        wakuMask->MakePacket(0, 1);
-
-        wakuMask->SendPacketS();
-    }
-#elif defined(VERSION_US)
     if (loadType < 2 && ccGetStreamCode() != 0x6B) {
         wakuMask->SetTexPos(0, 0, 1);
         wakuMask->SetDrawSize(256.0f, 128.0f);
@@ -439,7 +411,11 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetTexPos(0, 0, 1);
         wakuMask->SetDrawSize(256.0f, 128.0f);
         wakuMask->SetTexelSize(0x100, 0x80);
+#ifdef VERSION_US
+        wakuMask->SetPos(256.0f, 192.0f);
+#else
         wakuMask->SetPos(LAYER_W / 2.0f, LAYER_H / 2.0f);
+#endif
         wakuMask->SetCenter(-200.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
         wakuMask->SetAlpha(alpha);
@@ -448,7 +424,11 @@ void ccLoadDisp::allDisp(int sw)
         wakuMask->SetTexPos(0, 0x80, 1);
         wakuMask->SetDrawSize(144.0f, 128.0f);
         wakuMask->SetTexelSize(0x90, 0x80);
+#ifdef VERSION_US
+        wakuMask->SetPos(256.0f, 192.0f);
+#else
         wakuMask->SetPos(LAYER_W / 2.0f, LAYER_H / 2.0f);
+#endif
         wakuMask->SetCenter(56.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
         wakuMask->SetAlpha(alpha);
@@ -507,7 +487,7 @@ void ccLoadDisp::serverDisp()
 #endif
         break;
     case 4:
-#ifdef VERSION_PAL
+#if defined(VERSION_US) || defined(VERSION_PAL)
     case 5:
 #endif
         kanji[3]->SetColor(5);
@@ -572,10 +552,6 @@ void ccLoadDispTh(void* data)
         ccBreathThread(1);
         ld->allDisp(0);
 #ifdef VERSION_JP
-        if (ccGetStreamCode() != 0x5C) {
-            ld->DrawBack();
-        }
-#elif defined(VERSION_US)
         if (ccGetStreamCode() != 0x6B) {
             ld->DrawBack();
         }

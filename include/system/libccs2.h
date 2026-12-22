@@ -347,9 +347,7 @@ public:
     float rz;
 }; /* size 0x1C */
 
-#ifndef VERSION_JP
 extern ccStream* pcmTransStream;
-#endif
 
 inline void* GetSubst(ccAnm* anm, char* name)
 {

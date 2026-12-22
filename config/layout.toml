@@ -1,9 +1,9 @@
 [game]
 mwcc = "3.0.1"
 newlib = "2.96"
-main = "SLUS_202.67"
+main = "SLUS_205.62"
 origin = 0x100000
-gp_mode = "infection"
+gp_mode = "mutation"
 
 [symbols]
 # EE process startup defaults (-1 lets the kernel select stack/heap bounds).
@@ -12,12 +12,12 @@ _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
 [fonts]
-kf14x16 = { offset = 0xdea80, size = 0x5e100 }
-kf20x20 = { offset = 0x13cb80, size = 0xa7f80 }
-kfa20x20 = { offset = 0x1e4b00, size = 0x8980 }
-kfa14x16 = { offset = 0x1ed480, size = 0x4d00 }
-ef12x20 = { offset = 0x1f2180, size = 0x3480 }
-ef8x16 = { offset = 0x1f5600, size = 0x1c00 }
+kf14x16 = { offset = 0xf4300, size = 0x5e100 }
+kf20x20 = { offset = 0x152400, size = 0xa7f80 }
+kfa20x20 = { offset = 0x1fa380, size = 0x8980 }
+kfa14x16 = { offset = 0x202d00, size = 0x4d00 }
+ef12x20 = { offset = 0x207a00, size = 0x3480 }
+ef8x16 = { offset = 0x20ae80, size = 0x1c00 }
 
 [align.text]
 "sdk/libc/memchr" = 8
@@ -49,15 +49,9 @@ ef8x16 = { offset = 0x1f5600, size = 0x1c00 }
 ]
 
 [[pads]]
-target = "main"
-section = ".vutext"
-before = "system/ccInitDL"
-size = 0x80
-
-[[pads]]
-target = "demo"
-section = ".text"
-after = "source/mpeg"
+target = "gcmn"
+section = ".data"
+after = "source/charitem"
 size = 0x80
 
 [targets]
@@ -322,7 +316,6 @@ main = [
     "source/evWav4",
     "sdk/libc/errno",
 ]
-
 gcmn = [
     "source/LvUpPar",
     "source/dfcomplete",
@@ -464,8 +457,10 @@ gcmn = [
     "source/voicetbl",
     "source/fetbl",
     "source/trapitemlist",
+    "source/town06",
+    "source/gmflag",
+    "source/pgrace",
 ]
-
 demo = [
     "source/demo",
     "source/chartbl",
@@ -473,7 +468,6 @@ demo = [
     "source/opening",
     "source/mpeg",
 ]
-
 desktop = [
     "source/MediaTbl",
     "source/desktop",
@@ -493,7 +487,6 @@ desktop = [
     "source/NameEntry",
     "source/NameCodeTbl",
 ]
-
 toppage = [
     "source/toppage",
     "source/bbs",

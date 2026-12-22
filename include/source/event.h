@@ -34,15 +34,9 @@ public:
     /* 0x00 */ signed short type;
     /* 0x02 */ signed short code;
     /* 0x04 */ signed short marker;
-#ifndef VERSION_JP
     /* 0x06 */ signed short param;
-#endif
-}; /* size 0x8, JP 0x6 */
-#ifdef VERSION_JP
-typedef char check_size_ccEvEntryMc[sizeof(ccEvEntryMc) == 0x6 ? 1 : -1];
-#else
+}; /* size 0x8 */
 typedef char check_size_ccEvEntryMc[sizeof(ccEvEntryMc) == 0x8 ? 1 : -1];
-#endif
 
 class ccEvAreaCode {
 public:
@@ -175,27 +169,27 @@ public:
     /* 0x40 */ ccEvTarget target[16];
     /* 0x80 */ ccEvEntry entry[16];
     /* 0x100 */ ccEvEntryMc entryMc[16];
-    /* 0x180, JP 0x160 */ ccEvAreaCode areaCode[16];
-    /* 0x1C0, JP 0x1A0 */ ccEvPos evPos[16];
-    /* 0x3C0, JP 0x3A0 */ ccEvPoint evPoint[16];
-    /* 0x440, JP 0x420 */ ccEvCamCtrl cam;
-    /* 0x750, JP 0x730 */ ccEvCurrentOpen currentOpen;
-    /* 0x770, JP 0x750 */ ulong operate;
-    /* 0x778, JP 0x758 */ signed short operateSet;
-    /* 0x77A, JP 0x75A */ signed short areaCodeSet[3];
-    /* 0x780, JP 0x760 */ ccChar* operateTarget;
-    /* 0x784, JP 0x764 */ int crisis;
-    /* 0x788, JP 0x768 */ int fadeNum;
-    /* 0x78C, JP 0x76C */ int puppetShow;
-    /* 0x790, JP 0x770 */ int entWorldType;
-    /* 0x794, JP 0x774 */ int entServer;
-    /* 0x798, JP 0x778 */ int entWorldRank;
-    /* 0x79C, JP 0x77C */ int spcMode[6];
-    /* 0x7B4, JP 0x794 */ int normalCamID;
-    /* 0x7B8, JP 0x798 */ ccTscb* camTscb;
-    /* 0x7BC, JP 0x79C */ ccTscb* bossTscb;
-    /* 0x7C0, JP 0x7A0 */ ccTscb* holdTscb;
-    /* 0x7C4, JP 0x7A4 */ float cloak[5];
+    /* 0x180 */ ccEvAreaCode areaCode[16];
+    /* 0x1C0 */ ccEvPos evPos[16];
+    /* 0x3C0 */ ccEvPoint evPoint[16];
+    /* 0x440 */ ccEvCamCtrl cam;
+    /* 0x750 */ ccEvCurrentOpen currentOpen;
+    /* 0x770 */ ulong operate;
+    /* 0x778 */ signed short operateSet;
+    /* 0x77A */ signed short areaCodeSet[3];
+    /* 0x780 */ ccChar* operateTarget;
+    /* 0x784 */ int crisis;
+    /* 0x788 */ int fadeNum;
+    /* 0x78C */ int puppetShow;
+    /* 0x790 */ int entWorldType;
+    /* 0x794 */ int entServer;
+    /* 0x798 */ int entWorldRank;
+    /* 0x79C */ int spcMode[6];
+    /* 0x7B4 */ int normalCamID;
+    /* 0x7B8 */ ccTscb* camTscb;
+    /* 0x7BC */ ccTscb* bossTscb;
+    /* 0x7C0 */ ccTscb* holdTscb;
+    /* 0x7C4 */ float cloak[5];
 
     ccEvent();
     int GetEnablePhase()
@@ -277,12 +271,8 @@ public:
     {
         return fadeNum;
     }
-}; /* size 0x7e0, JP 0x7C0 */
-#ifdef VERSION_JP
-typedef char check_size_ccEvent[sizeof(ccEvent) == 0x7C0 ? 1 : -1];
-#else
+}; /* size 0x7e0 */
 typedef char check_size_ccEvent[sizeof(ccEvent) == 0x7e0 ? 1 : -1];
-#endif
 
 extern ccEvent* eventMng;
 

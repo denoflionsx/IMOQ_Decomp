@@ -261,11 +261,11 @@ static int SR_ONLYBG_FIX_TIME = 110;
 #elif defined(VERSION_PAL)
 typedef char check_size_ccThStaffRollCtrl[sizeof(ccThStaffRollCtrl) == 0x13e4 ? 1 : -1];
 
-static int SR_RND_FADEIN_TIME = 55;
-static int SR_RND_FADEOUT_TIME = 41;
+static int SR_RND_FADEIN_TIME = 45;
+static int SR_RND_FADEOUT_TIME = 37;
 static int SR_BG_FIX_TIME = 91;
-static int SR_BG_FADEIN_TIME = 41;
-static int SR_BG_FADEOUT_TIME = 25;
+static int SR_BG_FADEIN_TIME = 37;
+static int SR_BG_FADEOUT_TIME = 20;
 static int SR_ONLYBG_FADEIN_TIME = 50;
 static int SR_ONLYBG_FADEOUT_TIME = 80;
 static int SR_ONLYBG_FIX_TIME = 75;
@@ -276,27 +276,27 @@ typedef char check_size_ccThStaffRollCtrl[sizeof(ccThStaffRollCtrl) == 0x1b64 ? 
 typedef char check_size_ccThStaffRollCtrl[sizeof(ccThStaffRollCtrl) == 0x13e4 ? 1 : -1];
 #endif
 
-static int SR_RND_FADEIN_TIME = 66;
-static int SR_RND_FADEOUT_TIME = 50;
+static int SR_RND_FADEIN_TIME = 55;
+static int SR_RND_FADEOUT_TIME = 45;
 static int SR_BG_FIX_TIME = 110;
-static int SR_BG_FADEIN_TIME = 50;
-static int SR_BG_FADEOUT_TIME = 30;
+static int SR_BG_FADEIN_TIME = 45;
+static int SR_BG_FADEOUT_TIME = 25;
 static int SR_ONLYBG_FADEIN_TIME = 60;
 static int SR_ONLYBG_FADEOUT_TIME = 96;
 static int SR_ONLYBG_FIX_TIME = 90;
 #endif
 static char* SR_CCS_NAME;
 
-#ifdef VERSION_JP
-static ccFileList stfRollFileList[4] = { { 3, "stfroll1" }, { 3, "stfroll1" }, { 3, "stfroll1" }, { 3, "stfroll1" } };
-#else
 static ccFileList stfRollFileList[4] = {
     { 3, "stfroll1" },
     { 3, "stfroll2" },
     { 3, "stfroll3" },
+#ifdef VERSION_JP
+    { 3, "stfroll3" },
+#else
     { 3, "stfroll4" },
-};
 #endif
+};
 
 static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize)
 {
@@ -462,7 +462,7 @@ void ccThStaffRollDelete(void* data)
 void ccThStaffRoll(void* data)
 {
 #ifdef VERSION_JP
-    char* ccsNameTbl[4] = { "stfroll1", "stfroll1", "stfroll1", "stfroll1" };
+    char* ccsNameTbl[4] = { "stfroll1", "stfroll2", "stfroll3", "stfroll3" };
 #else
     char* ccsNameTbl[4] = { "stfroll1", "stfroll2", "stfroll3", "stfroll4" };
 #endif

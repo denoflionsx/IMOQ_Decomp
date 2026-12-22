@@ -239,7 +239,6 @@ int ccGetDrainId(int id)
             drainId += ccEntryRaceTbl[i].raceNum;
         }
 
-#ifndef VERSION_JP
         switch (id) {
         case 0xCB:
         case 0xCC:
@@ -248,7 +247,6 @@ int ccGetDrainId(int id)
             drainId = 0xCB;
             break;
         }
-#endif
     }
 
     return drainId;
@@ -427,31 +425,25 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     int* registerTable;
     ccEnemyList* eneList;
     int* eneListP;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     int eneListEnd;
 #endif
 
     eneList = &ccEnemyListInfo[lsv][ltp];
-
     eneListP = eneList->list;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     // The window is clamped to the list instead of repeating its last entry
     if (lrk + ccRegisterEnemyRange > eneList->num) {
         lrk = eneList->num - ccRegisterEnemyRange;
     }
 #endif
     registerTable = &eneListP[lrk];
-
     for (i = 0; i < ccRegisterEnemyRange; i++) {
         lid = *registerTable;
-
         ccRegisterEnemyOne(lid);
-
         registerTable++;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        lrk++;
-#else
+#ifdef VERSION_JP
         eneListEnd = eneList->num;
         ++lrk;
 
@@ -460,6 +452,8 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 
             registerTable--;
         }
+#else
+        lrk++;
 #endif
     }
 }
@@ -482,7 +476,7 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 
     eneList = &ccEnemyListInfo[lsv][ltp];
     eneListP = eneList->list;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     // Clamped like ccRegisterEnemyList
     if (lrk + ccRegisterEnemyRange > eneList->num) {
         lrk = eneList->num - ccRegisterEnemyRange;
@@ -490,14 +484,7 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 #endif
     registerTable = &eneListP[lrk];
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    for (i = 0; i < ccRegisterEnemyRange; i++) {
-        lid = *registerTable;
-        bParam = &enemyTbl[lid].param.base;
-        eneLevel[i] = bParam->level;
-        registerTable++;
-    }
-#else
+#ifdef VERSION_JP
     for (i = 0; i < 3; i++) {
         lid = *registerTable;
         bParam = &enemyTbl[lid].param.base;
@@ -512,6 +499,13 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
             registerTable--;
         }
     }
+#else
+    for (i = 0; i < ccRegisterEnemyRange; i++) {
+        lid = *registerTable;
+        bParam = &enemyTbl[lid].param.base;
+        eneLevel[i] = bParam->level;
+        registerTable++;
+    }
 #endif
 
     for (i = 0, ret = 0; i < 3; i++) {
@@ -522,10 +516,10 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
     return ret;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-int ccRegisterGimmickTbl[46];
-#else
+#ifdef VERSION_JP
 int ccRegisterGimmickTbl[45];
+#else
+int ccRegisterGimmickTbl[46];
 #endif
 int ccRegisterGimmickNum = -1;
 
@@ -534,22 +528,22 @@ void ccInitRegisterGimmick()
     ccEntry* ent;
     int i;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    for (i = 0; i < 46; i++) {
+#ifdef VERSION_JP
+    for (i = 0; i < 45; i++) {
         ent = &gimmickTbl[i].entry;
         ent->exist = 0;
     }
 
-    for (i = 0; i < 46; i++) {
+    for (i = 0; i < 45; i++) {
         ccRegisterGimmickTbl[i] = -1;
     }
 #else
-    for (i = 0; i < 45; i++) {
+    for (i = 0; i < 46; i++) {
         ent = &gimmickTbl[i].entry;
         ent->exist = 0;
     }
 
-    for (i = 0; i < 45; i++) {
+    for (i = 0; i < 46; i++) {
         ccRegisterGimmickTbl[i] = -1;
     }
 #endif
@@ -587,7 +581,7 @@ void ccInitRegisterNpc()
     int i;
 
 #ifdef VERSION_JP
-    for (i = 0; i < 158; i++) {
+    for (i = 0; i < 175; i++) {
         ent = &npcTbl[i].entry;
         ent->exist = 0;
     }
@@ -596,7 +590,7 @@ void ccInitRegisterNpc()
         ccRegisterNpcTbl[i] = -1;
     }
 #elif defined(VERSION_US)
-    for (i = 0; i < 175; i++) {
+    for (i = 0; i < 184; i++) {
         ent = &npcTbl[i].entry;
         ent->exist = 0;
     }
@@ -737,22 +731,7 @@ void ccAddRequestFileListEntry()
         }
     }
 
-    for (i = 0; i < 158; i++) {
-        ent = &npcTbl[i].entry;
-        if (ent->exist) {
-            ccAddFileListOne(&ent->fileList);
-            ccAddRtpcWeapon(i);
-        }
-    }
-#elif defined(VERSION_US)
-    for (i = 0; i < 0x2D; i++) {
-        ent = &gimmickTbl[i].entry;
-        if (ent->exist) {
-            ccAddFileListOne(&ent->fileList);
-        }
-    }
-
-    for (i = 0; i < 0xAF; i++) {
+    for (i = 0; i < 175; i++) {
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccAddFileListOne(&ent->fileList);
@@ -882,15 +861,9 @@ void ccEntryObj::routine()
     if (plDist > 10000.0f) {
         freezeFlag = 1;
 
-#ifdef VERSION_JP
-        if (entParam.entRoot != -1 && entParam.entRoot != 2) {
-            deleteCmnd(1);
-        }
-#else
         if (entParam.entRoot != -1 && entParam.entRoot != 0) {
             deleteCmnd(1);
         }
-#endif
         else {
             deleteCmnd(0);
         }
@@ -970,7 +943,25 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    for (i = 0; i < 0x2D; i++) {
+        ent = &gimmickTbl[i].entry;
+        if (ent->exist) {
+            ccGetNameCCS(ent->fileList.name, ccsName);
+
+            ent->ccsc = ccStream::GetCCSAdrs(ccsName);
+        }
+    }
+
+    for (i = 0; i < 175; i++) {
+        ent = &npcTbl[i].entry;
+        if (ent->exist) {
+            ccGetNameCCS(ent->fileList.name, ccsName);
+
+            ent->ccsc = ccStream::GetCCSAdrs(ccsName);
+        }
+    }
+#else
     for (i = 0; i < 0x2E; i++) {
         ent = &gimmickTbl[i].entry;
         if (ent->exist) {
@@ -988,28 +979,6 @@ void ccEntryCtrl::initEntryCCS()
             ent->ccsc = ccStream::GetCCSAdrs(ccsName);
         }
     }
-#else
-    for (i = 0; i < 0x2D; i++) {
-        ent = &gimmickTbl[i].entry;
-        if (ent->exist) {
-            ccGetNameCCS(ent->fileList.name, ccsName);
-
-            ent->ccsc = ccStream::GetCCSAdrs(ccsName);
-        }
-    }
-
-#ifdef VERSION_JP
-    for (i = 0; i < 158; i++) {
-#else
-    for (i = 0; i < 0xAF; i++) {
-#endif
-        ent = &npcTbl[i].entry;
-        if (ent->exist) {
-            ccGetNameCCS(ent->fileList.name, ccsName);
-
-            ent->ccsc = ccStream::GetCCSAdrs(ccsName);
-        }
-    }
 #endif
 }
 
@@ -1018,11 +987,7 @@ ccEntryList g_entryList = { 0 };
 void ccEntryCtrl::deleteEventEntry(ccEntryParam* ep)
 {
     switch (ep->entRoot) {
-#ifdef VERSION_JP
-    case 2:
-#else
     case 0:
-#endif
         if (ep->param[0] != -1) {
             saveData->ClearEventEntry(ep->param[0]);
         }
@@ -1052,11 +1017,7 @@ void ccEntryCtrl::entryEnemyObject(ccEntryObj* obj)
             sceVu0CopyVector(ep.dirc, obj->dirc);
             ep.type = 1;
             ep.id = lid;
-#ifdef VERSION_JP
-            ep.entRoot = 0;
-#else
             ep.entRoot = 1;
-#endif
 
             ep.land = -1;
 
@@ -1064,15 +1025,9 @@ void ccEntryCtrl::entryEnemyObject(ccEntryObj* obj)
 
             entryObject(&ep);
 
-#ifdef VERSION_JP
-            effRemoveTrap(ep.pos, 0x5F, 0x71);
-
-            ccSeOn3D(0xCD, ep.pos);
-#else
             effRemoveTrap(ep.pos, 0x67, 0x79);
 
             ccSeOn3D(0xD7, ep.pos);
-#endif
         }
     }
 }
@@ -1130,11 +1085,7 @@ void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
     ccEntryParamCopy(&ep, &obj->entParam);
     ep.type = ltype;
     ep.id = lid;
-#ifdef VERSION_JP
-    ep.entRoot = 1;
-#else
     ep.entRoot = 2;
-#endif
 
     ep.land = -1;
 
@@ -1143,17 +1094,11 @@ void ccEntryCtrl::entryCircleObject(ccEntryObj* obj)
 
     ep.param[0] = ep.param[1] = ep.param[2] = ep.param[3] = -1;
 
-#ifdef VERSION_JP
-    if (obj->entParam.entRoot == 2 && ep.type == 0) {
-        ep.param[2] = 0;
-    }
-#else
     if (obj->entParam.entRoot == 0 && ep.type == 0) {
         ep.param[2] = 0;
 
         ep.entRoot = 0;
     }
-#endif
 
     lnum = obj->entParam.param[3];
     if (lnum == -1) {
@@ -1170,11 +1115,7 @@ inline int ccCheckEntryEvent(ccEntryParam* ep)
 
     ret = 1;
     switch (ep->entRoot) {
-#ifdef VERSION_JP
-    case 2:
-#else
     case 0:
-#endif
         if (ep->param[0] != -1 && !saveData->CheckEventEntry(ep->param[0])) {
             ret = 0;
         }
@@ -1184,7 +1125,6 @@ inline int ccCheckEntryEvent(ccEntryParam* ep)
     return ret;
 }
 
-#ifndef VERSION_JP
 unsigned char ccEntryCtrl::entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret)
 {
     switch (ep->type) {
@@ -1245,7 +1185,6 @@ unsigned char ccEntryCtrl::entryObjectCheck(ccEntryParam* ep, ccEntryObj* ret)
 
     return 0;
 }
-#endif
 
 ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
 {
@@ -1258,71 +1197,13 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
     float rzd;
     sceVu0FVECTOR epos;
     sceVu0FMATRIX lmat;
-#ifndef VERSION_JP
     ccEntry* entT;
     int lid;
-#endif
     ret = 0;
 
-#ifdef VERSION_JP
-    switch (ep->type) {
-    case 1:
-        switch (ep->id) {
-        case 15:
-            ret = entryMagicCircle(ep);
-
-            return ret;
-
-        case 20:
-            if (saveData->CheckFountain(worldman->wordparam->ID)) {
-                return ret;
-            }
-            break;
-
-        case 0x26:
-        case 0x27:
-        case 0x28:
-        case 0x29:
-        case 0x2A:
-        case 0x2B:
-        case 0x2C:
-            if (!ccCheckEntryEvent(ep)) {
-                ep->param[2] = 0;
-            }
-            break;
-
-        case 0:
-        case 1:
-        case 2:
-        case 3:
-        case 4:
-        case 5:
-            if (!ccCheckEntryEvent(ep)) {
-                ep->param[1] = -1;
-            }
-            break;
-
-        case 6:
-            if (!ccCheckEntryEvent(ep)) {
-                return ret;
-            }
-            break;
-        }
-        break;
-
-    case 0:
-        if (ep->id == -1) {
-            ep->id = ccRandomRegisterEnemy();
-        }
-        break;
-    case 2:
-        break;
-    }
-#else
     if (entryObjectCheck(ep, ret)) {
         return ret;
     }
-#endif
 
     if (objNum == 1) {
         if (ep->land == -1) {
@@ -1389,7 +1270,6 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
                 ep->param[3] = i;
                 ret = entryEnemy(ep);
 
-#ifndef VERSION_JP
                 if (ep->entRoot != 0 && ep->entRoot != 3) {
                     lid = ccRandomRegisterEnemy();
 
@@ -1404,7 +1284,6 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep, int objNum)
                         break;
                     }
                 }
-#endif
 
                 break;
             case 1:
@@ -1440,7 +1319,6 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
         }
         objNum++;
 
-#ifndef VERSION_JP
         switch (entT->esize) {
         case 4:
             if (objNum == 1) {
@@ -1456,7 +1334,6 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
         case 1:
             break;
         }
-#endif
 
         break;
     case 1:
@@ -2075,15 +1952,9 @@ inline void ccDeleteFieldEnemy(ccEntryCtrl* entc)
     num = entc->enNum;
     for (i = 0; i < num; i++) {
         next = obj->next;
-#ifdef VERSION_JP
-        if (obj->entParam.entRoot == 0 || obj->entParam.entRoot == 1) {
-            entc->deleteEnemy(obj);
-        }
-#else
         if (obj->entParam.entRoot != -1 && obj->entParam.entRoot != 0) {
             entc->deleteEnemy(obj);
         }
-#endif
 
         obj = next;
     }
@@ -2101,15 +1972,9 @@ inline void ccDeleteFieldGimmick(ccEntryCtrl* entc)
     num = entc->gimNum;
     for (i = 0; i < num; i++) {
         next = obj->next;
-#ifdef VERSION_JP
-        if (obj->entParam.entRoot == 0 || obj->entParam.entRoot == 1 || obj->fadeFlag == 2) {
-            entc->deleteGimmick(obj);
-        }
-#else
         if ((obj->entParam.entRoot != -1 && obj->entParam.entRoot != 0) || obj->fadeFlag == 2) {
             entc->deleteGimmick(obj);
         }
-#endif
 
         obj = next;
     }

@@ -1,13 +1,13 @@
-# .hack//Infection
+# .hack//Mutation
 
-The `infection` branch matches the retail PS2 program and four overlays (`GCMN`, `DEMO`, `DESKTOP`, `TOPPAGE`). For the combined game and runtime languages, use `IMOQ`.
+The `mutation` branch matches the retail PS2 program and four overlays (`GCMN`, `DEMO`, `DESKTOP`, `TOPPAGE`). For the combined game and runtime languages, use `IMOQ`.
 
 | Region (`--version`) | Define | Disc program | MWCC |
 | --- | --- | --- | --- |
-| `us` | `VERSION_US` | `SLUS_202.67` | 3.0.1 |
-| `jp` | `VERSION_JP` | `SLPS_251.21` | 2.4 |
-| `kr` | `VERSION_KR` | `SLKA_250.80` | 3.0b38 |
-| `pal` | `VERSION_PAL` | `HACK.01{E,F,G,I,S}` | 3.0b38 |
+| `us` | `VERSION_US` | `SLUS_205.62` | 3.0.1 |
+| `jp` | `VERSION_JP` | `SLPS_251.43` | 2.4 |
+| `kr` | `VERSION_KR` | `SLKA_251.38` | 3.0b38 |
+| `pal` | `VERSION_PAL` | `HACK.02{E,F,G,I,S}` | 3.0b38 |
 
 ## Build
 
@@ -19,14 +19,14 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python tools/setup.py
-python configure.py --version us --disc '/path/to/Infection.iso'
+python configure.py --version us --disc '/path/to/Mutation.iso'
 ninja
 ```
 
 US is the default. To change editions, reconfigure with the corresponding disc and run `ninja`. PAL accepts `--language english` (default), `french`, `german`, `italian` or `spanish`.
 
 ```sh
-python configure.py --version pal --language french --disc '/path/to/Infection-PAL.iso'
+python configure.py --version pal --language french --disc '/path/to/Mutation-PAL.iso'
 ninja
 ```
 
@@ -34,7 +34,7 @@ Configure checks all five inputs against `iso.sha1`. Omit `--disc` after extract
 
 ## Japanese build
 
-The original JP compiler remains unidentified. Setup patches MWCC 2.4 to save the return address with SD/LD and preserve array element types on assignment. The JP build links 271 source objects, four font objects and 149 objects extracted from the verified disc. See `[source]` in `config/jp/layout.toml` and `config/jp/split.tsv`. Use `ninja sources` to compile the remaining units too.
+The original JP compiler remains unidentified. Setup patches MWCC 2.4 to save the return address with SD/LD and preserve array element types on assignment. The JP build links 276 source objects, four font objects and 145 objects extracted from the verified disc. See `[source]` in `config/jp/layout.toml` and `config/jp/split.tsv`. Use `ninja sources` to compile the remaining units too.
 
 ## Toolchain
 

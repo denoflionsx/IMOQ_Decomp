@@ -6,15 +6,11 @@
 
 ccChar* inviteSpc(int spcID);
 void disbandSpc(int spcID);
+void ccSpcMessageOpenTrapBox();
 #ifdef VERSION_JP
 void ccSpcSleep();
 void ccSpcWakeup();
-#elif defined(VERSION_US)
-void ccSpcMessageOpenTrapBox();
-void ccSpcSleep();
-void ccSpcWakeup();
 #else
-void ccSpcMessageOpenTrapBox();
 void ccSpcSleep(int p);
 void ccSpcWakeup(int p);
 #endif
@@ -58,10 +54,8 @@ void ccMakeModelName(char* name, char* file, int cmd);
 void ccMakeName(char* header, char* name, char* file, int cmd);
 void ccSpcCheckLevelUp();
 unsigned char ccSpcConditionEffectSW();
-#ifndef VERSION_JP
 void ccSpcMessageOpenTreasureBox();
 void ccSpcMessagePresentOtherFellow(ccChar* target);
-#endif
 int ccSpcRegistryNum();
 void ccSpcSetOperation();
 void ccSpcShoutOperationName();

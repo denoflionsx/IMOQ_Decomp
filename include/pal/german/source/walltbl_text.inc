@@ -26,7 +26,7 @@ WallData WallTbl[100] = {
     { "Bild 22", 21, wall21, "xddwal21", "ANM_xddwal21_a", "Rei Isumi\0Kite Farbe" },
     { "Bild 23", 22, wall22, "xddwal22", "ANM_xddwal22_a", "Liminality\0Farb-Illustration 2" },
     { "Bild 24", 23, wall23, "xddwal23", "ANM_xddwal23_a", "Liminality\0Farb-Illustration 3" },
-    { "Bild 25", 24, wall24, "xddwal24", "ANM_xddwal24_a", "SIGN\0Farb-Illustration 4" },
+    { "Bild 25", 24, wall24, "xddwal24", "ANM_xddwal24_a", "SIGN\0Farb-Illustration 3" },
     { "Bild 26", 25, wall25, "xddwal25", "ANM_xddwal25_a", "Yoshiyuki Sadamoto\0Helba Farbe" },
     { "Bild 27", 26, wall26, "xddwal26", "ANM_xddwal26_a", "Yoshiyuki Sadamoto\0Sanjuro Farbe" },
     { "Bild 28", 27, wall27, "xddwal27", "ANM_xddwal27_a", "Yoshiyuki Sadamoto\0Gardenia Farbe" },

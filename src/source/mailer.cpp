@@ -45,6 +45,8 @@ static inline float BottomRowY(float hi, int y)
 {
     return hi - 8.0f + y;
 }
+
+#pragma stale_helper_args(a0, a1)
 #endif
 
 int MailList_control::MainMailer()
@@ -148,13 +150,9 @@ MailList_control::MailList_control()
     IconSFlg = 1;
     NewMailNum = 0;
     reskanji = 0;
-#ifdef VERSION_JP
-    RepeatCount = 30;
-#else
     RepeatCount = GAME_FRAMES(30);
     tmp_ResSen = 0;
     tmp_ResSentence = 0;
-#endif
     Resetmail();
 
     laysize.x = 167.0f;
@@ -227,7 +225,7 @@ MailList_control::MailList_control()
     PhotName[24] = "CMP_xddphot25";
     PhotName[25] = "CMP_xddphot26";
     PhotName[26] = "CMP_xddphot27";
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     PhotName[27] = "CMP_xddphot28";
     PhotName[28] = "CMP_xddphot29";
     PhotName[29] = "CMP_xddphot30";
@@ -264,20 +262,18 @@ MailList_control::~MailList_control()
 
     if (ResSentence) {
         delete[] ResSentence;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         ResSentence = 0;
 #endif
     }
     if (ResSen) {
         delete[] ResSen;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         ResSen = 0;
 #endif
     }
 
-#ifndef VERSION_JP
     TempResDataDel();
-#endif
 
     delete[] InfoKanji;
     delete MailnumKanji;
@@ -287,7 +283,7 @@ MailList_control::~MailList_control()
 }
 
 #ifdef VERSION_US
-#pragma stale_hascall(1, 1)
+#pragma stale_hascall(0, 1)
 #endif
 void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
 {
@@ -543,55 +539,6 @@ int MailList_control::AddMailList()
     parodyFlag = saveData->parodyFlag;
 
 #ifdef VERSION_JP
-    for (no = 0; no < 320; no++) {
-        mn = saveData->GetMailOrder(no);
-
-        if (mn < 0) {
-            break;
-        }
-
-        Flg = saveData->CheckMail(mn);
-
-        if (Flg == 0) {
-            continue;
-        }
-        switch (Flg) {
-        case 4:
-        case 5:
-        case 6:
-
-            if (parodyFlag) {
-                MailTblp[mn].reFlg = 0;
-                MailTblp[mn].mailFlg = 1;
-            }
-            else {
-                MailTbl[mn].reFlg = 0;
-                MailTbl[mn].mailFlg = 1;
-            }
-
-            break;
-
-        case 2:
-            NewMailNum++;
-            break;
-
-        case 1:
-            NewFlg = 1;
-
-            NewMailNum++;
-            break;
-        }
-
-        if (parodyFlag) {
-            maillist.insert(maillist.begin(), &MailTblp[mn]);
-            mailnumber = maillist.size();
-        }
-        else {
-            maillist.insert(maillist.begin(), &MailTbl[mn]);
-            mailnumber = maillist.size();
-        }
-    }
-#elif defined(VERSION_US)
     for (no = 0; no < 326; no++) {
         mn = saveData->GetMailOrder(no);
 
@@ -681,15 +628,23 @@ int MailList_control::AddMailList()
         }
 
         if (parodyFlag) {
+#ifdef VERSION_US
+            maillist.insert(maillist.begin(), &MailTblp[mn]);
+#else
             ccMailData* p = &MailTblp[mn];
             std::vector<ccMailData*>::iterator it = maillist.begin();
             maillist.insert(it, p);
+#endif
             mailnumber = maillist.size();
         }
         else {
+#ifdef VERSION_US
+            maillist.insert(maillist.begin(), &MailTbl[mn]);
+#else
             ccMailData* p = &MailTbl[mn];
             std::vector<ccMailData*>::iterator it = maillist.begin();
             maillist.insert(it, p);
+#endif
             mailnumber = maillist.size();
         }
     }
@@ -765,6 +720,16 @@ void MailList_control::SetMailData(ccMailData* mail)
     for (n = 0; n < mail->line; n++) {
 #ifdef VERSION_KR
         sentence[n] = ccKanjiStrSeparate(token, n);
+#elif defined(VERSION_PAL)
+        sentence[n] = token;
+        while (*token) {
+            if (*token == '\\' && token[1] == '0') {
+                token++;
+                break;
+            }
+            token++;
+        }
+        token++;
 #else
         sentence[n] = token;
         token = strchr(token, 0);
@@ -836,7 +801,6 @@ void MailList_control::SetMailData(ccReMailData* mail)
     (&(ResSen + mail->line)[1])->OffCtrl(0x10);
 }
 
-#ifndef VERSION_JP
 unsigned char MailList_control::TempResDataDel()
 {
     unsigned char flg;
@@ -854,7 +818,6 @@ unsigned char MailList_control::TempResDataDel()
 
     return flg;
 }
-#endif
 
 void MailList_control::WriteMail(int pos, ccMailData* mail)
 {
@@ -1169,10 +1132,7 @@ void MailList_control::ReplyMail(ccMailData* mail)
 
         SetMailData(mail);
         alpha = 0;
-
-#ifdef VERSION_US
-#pragma stale_hascall(1)
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         if (ResSentence) {
             delete[] ResSentence;
             ResSentence = 0;
@@ -1183,6 +1143,7 @@ void MailList_control::ReplyMail(ccMailData* mail)
         }
         PreResMode = 16;
 #endif
+
         SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
 
     case 6:
@@ -1369,30 +1330,15 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
         alpha += 8;
         if (alpha >= 128) {
             alpha = 128;
-#ifdef VERSION_JP
-            ResMode = 9;
-#else
             if (TempResDataDel() == 0) {
                 ResMode = 9;
             }
-#endif
         }
         SetA(reskanji, alpha);
         ResWindow(&reLaysize, 0);
         ReplyList(mail, ResNo);
         break;
     case 9:
-#ifdef VERSION_JP
-        if (ResW_RDEL_Flg) {
-            if (ResNo == 0) {
-                PreviewRes(&mail->oneRes, -1);
-            }
-            if (ResNo == 1) {
-                PreviewRes(&mail->twoRes, -1);
-            }
-            ResW_RDEL_Flg = 0;
-        }
-#endif
 
         if (CurRepeat(0x1000)) {
             ResNo--;
@@ -1413,26 +1359,9 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
 
 #ifdef VERSION_JP
         if (lock > 0 && (ccSys->pad[0].push & saveData->assignPADok)) {
-            pushflg = 0;
-            pushcnt = 0;
-            ccSeOn(4);
-
-            if (ResNo == 0 || ResNo == 1) {
-                SetResPhot();
-
-                ResMode = 13;
-                return ResNo;
-            }
-
-            else if (ResNo == 2) {
-                ResMode = 15;
-                lock = 1;
-                SetPhot();
-                return 4;
-            }
-        }
 #else
         if (lock > 0 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
+#endif
             pushflg = 0;
             pushcnt = 0;
             ccSeOn(4);
@@ -1451,7 +1380,11 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
                 return 4;
             }
         }
+#ifdef VERSION_JP
+        else if (lock > 0 && (ccSys->pad[0].push & saveData->assignPADcancel)) {
+#else
         else if (lock > 0 && (ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
+#endif
             ccSeOn(7);
             alpha = 0;
             ResMode = 10;
@@ -1459,25 +1392,12 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
 
             return 2;
         }
-#endif
 
         ResWindow(&reLaysize, 0);
 
         ReplyList(mail, ResNo);
         break;
     case 13:
-#ifdef VERSION_JP
-        if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            ResMode = 9;
-            ccSeOn(7);
-            ResW_RDEL_Flg = 1;
-        }
-        if (ccSys->pad[0].push & saveData->assignPADok) {
-            ccSeOn(4);
-            ResMode = 11;
-            alpha = 0;
-        }
-#endif
 
         if (ResNo == 0) {
             PreviewRes(&mail->oneRes, -1);
@@ -1486,13 +1406,21 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             PreviewRes(&mail->twoRes, -1);
         }
 
-#ifndef VERSION_JP
+#ifdef VERSION_JP
+        if (ccSys->pad[0].push & saveData->assignPADok) {
+            ccSeOn(4);
+            ResMode = 11;
+            alpha = 0;
+        }
+        else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+#else
         if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
             ccSeOn(4);
             ResMode = 11;
             alpha = 0;
         }
         else if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
+#endif
             ccSeOn(7);
             ResW_RDEL_Flg = 1;
 
@@ -1513,7 +1441,6 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             }
             return 2;
         }
-#endif
         break;
     case 11:
 
@@ -1565,6 +1492,12 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
                     saveData->SetMailStatus(A_Point, 6);
                 }
 
+                if (ResNo == 0) {
+                    PreviewRes(&mail->oneRes, checkNo);
+                }
+                if (ResNo == 1) {
+                    PreviewRes(&mail->twoRes, checkNo);
+                }
                 alpha = 0;
                 ResMode = 15;
                 ResW_DEL_Flg = 1;
@@ -1580,6 +1513,18 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
                 ResMode = 13;
                 return 1;
             }
+        }
+
+        else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+            if (ResNo == 0) {
+                PreviewRes(&mail->oneRes, -1);
+            }
+            if (ResNo == 1) {
+                PreviewRes(&mail->twoRes, -1);
+            }
+            ccSeOn(7);
+            ResMode = 13;
+            return 1;
         }
 #else
         if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
@@ -1649,14 +1594,6 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
             }
         }
 
-#ifdef VERSION_JP
-        if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            ccSeOn(7);
-            ResMode = 13;
-            return 1;
-        }
-#endif
-
         if (ResMode != 15) {
             ResWindow(0, 0);
             CheckList(checkNo);
@@ -1665,9 +1602,7 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
         break;
     case 15:
         if (ResMode == 15) {
-#ifndef VERSION_JP
             TempResDataDel();
-#endif
 
             if (lock == 1) {
                 endflg = 3;
@@ -1699,15 +1634,7 @@ int MailList_control::ResWindow_Control(ccMailData* mail)
     }
 
 #ifdef VERSION_JP
-    if (lock > 0 && (ccSys->pad[0].push & saveData->assignPADcancel)) {
-        ccSeOn(7);
-        alpha = 0;
-        ResMode = 10;
-        lock = 1;
-        SetPhot();
-        return 2;
-    }
-    if (ccSys->pad[0].unpush & (saveData->assignPADok | saveData->assignPADcancel)) {
+    if ((ccSys->pad[0].unpush & (saveData->assignPADok | saveData->assignPADcancel))) {
         lock = 2;
     }
 #else
@@ -1757,10 +1684,6 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
 
     switch (PreResMode) {
     case 16:
-#ifdef VERSION_JP
-        SetMailData(mail);
-        PreResMode = 17;
-#else
         if (tmp_ResSen == 0) {
             SetMailData(mail);
             PreResMode = 17;
@@ -1768,7 +1691,6 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
         else {
             break;
         }
-#endif
     case 17:
         MoveLine(PreResPos, mail->line);
 
@@ -1783,18 +1705,16 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
 #endif
         SetLength(PreResPos, breakRemit, mail);
 
-#ifdef VERSION_JP
-        if (ccSys->pad[0].push & saveData->assignPADok) {
-            PreResMode = 18;
-        }
-        if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            PreResPos = 0;
-            PreResMode = 19;
-        }
-
-        WriteMail(PreResPos, mail);
-#else
         if (ResMode == 13) {
+#ifdef VERSION_JP
+            if (ccSys->pad[0].push & saveData->assignPADok) {
+                PreResMode = 18;
+            }
+            else if (ccSys->pad[0].push & saveData->assignPADcancel) {
+                PreResPos = 0;
+                PreResMode = 19;
+            }
+#else
             if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
                 PreResMode = 18;
             }
@@ -1802,29 +1722,29 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
                 PreResPos = 0;
                 PreResMode = 19;
             }
+#endif
         }
 
         if (PreResMode != 19) {
             WriteMail(PreResPos, mail);
         }
-#endif
         break;
 
     case 18:
+        if (ResMode == 14) {
 #ifdef VERSION_JP
-        if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            PreResMode = 17;
-        }
-        if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (flg == 1) {
-                PreResMode = 19;
+            if (ccSys->pad[0].push & saveData->assignPADok) {
+                if (flg == 1) {
+                    PreResMode = 19;
+                }
+                if (flg == 0) {
+                    PreResMode = 17;
+                }
             }
-            if (flg == 0) {
+            else if (ccSys->pad[0].push & saveData->assignPADcancel) {
                 PreResMode = 17;
             }
-        }
 #else
-        if (ResMode == 14) {
             if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1) {
                 if (flg == 1) {
                     PreResMode = 19;
@@ -1836,8 +1756,8 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
             else if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
                 PreResMode = 17;
             }
-        }
 #endif
+        }
 
         if (flg == -1 || flg == 0) {
             WriteMail(PreResPos, mail);
@@ -1848,13 +1768,8 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
         if (PreResMode == 19) {
             mail->mailFlg = 1;
 
-#ifdef VERSION_JP
-            delete[] ResSentence;
-            delete[] ResSen;
-#else
             tmp_ResSen = ResSen;
             tmp_ResSentence = ResSentence;
-#endif
 
             ResSentence = 0;
             ResSen = 0;

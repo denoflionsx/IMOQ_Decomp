@@ -14,8 +14,6 @@ public:
     /* 0x2AC */ ccAnm* lastStage;
 #ifdef VERSION_JP
     /* 0x2B0 */ int stageSW;
-#elif defined(VERSION_US)
-    /* 0x2B0 */ int stageSW;
     /* 0x2B4 */ int layerSw;
 #else
     /* 0x2B0 */ ccClump* lastStage2;
@@ -31,17 +29,13 @@ public:
     void DrawObj();
     void DrawObj2();
     void DrawFloor();
-#ifdef VERSION_US
     void SwitchLayer();
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
-    void SwitchLayer();
+#ifndef VERSION_JP
     void FloorOnOff(int onOffFlag);
 #endif
     void NextStage();
-}; /* size 0x2c0, US 0x2b8, JP 0x2B4 */
+}; /* size 0x2c0, JP 0x2b8 */
 #ifdef VERSION_JP
-typedef char check_size_EVENTAREAB0[sizeof(EVENTAREAB0) == 0x2B4 ? 1 : -1];
-#elif defined(VERSION_US)
 typedef char check_size_EVENTAREAB0[sizeof(EVENTAREAB0) == 0x2b8 ? 1 : -1];
 #else
 typedef char check_size_EVENTAREAB0[sizeof(EVENTAREAB0) == 0x2c0 ? 1 : -1];

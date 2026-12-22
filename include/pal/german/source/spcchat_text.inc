@@ -1586,7 +1586,7 @@ char* ghostConditionMessages[SpcChatRowCount] = {
     "#0, hast du eine Auferstehung?",
     "Mann, sieht so aus, als würd ich uns aufhalten...",
     "Ich will kein Geist sein.",
-    "...Mann, das saugt...",
+    "...Mann, das nervt...",
     "Entschuldige. Das war ein Fehler...",
     "Noch eine Chance...",
     "Mein Freund, du vergisst mich doch nicht, oder?",

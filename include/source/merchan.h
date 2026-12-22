@@ -22,9 +22,7 @@ public:
     unsigned char main();
     void breederAct();
     int sysopeAct();
-#ifndef VERSION_US
     int itemAct();
-#endif
 
     void ChangeAnm(char* name)
     {

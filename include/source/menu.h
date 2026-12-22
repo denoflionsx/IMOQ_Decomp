@@ -15,109 +15,105 @@ class ccItemList;
 
 class ccMenuCtrl {
 public:
-#ifndef VERSION_JP
     /* 0x00 */ unsigned char panelBure[3];
     /* 0x03 */ unsigned char panelFlash[3];
-#endif
-    /* 0x06, JP 0x00 */ signed short menu;
-    /* 0x08, JP 0x02 */ signed short menuNext;
-    /* 0x0A, JP 0x04 */ signed short menuStatus;
-    /* 0x0C, JP 0x06 */ signed short panelStatus;
-    /* 0x0E, JP 0x08 */ signed short bgStatus;
-    /* 0x10, JP 0x0A */ signed short mapStatus;
-    /* 0x12, JP 0x0C */ signed short drainStatus;
-    /* 0x14, JP 0x0E */ signed short openReqNum;
-    /* 0x16, JP 0x10 */ signed short mode;
-    /* 0x18, JP 0x12 */ signed short still;
-    /* 0x1A, JP 0x14 */ signed short proccess;
-    /* 0x1C, JP 0x16 */ signed short waitCount;
-    /* 0x1E, JP 0x18 */ signed short exceptionDisp;
-    /* 0x20, JP 0x1A */ signed short battleCnt;
-    /* 0x22, JP 0x1C */ signed short teachCnt;
-    /* 0x24, JP 0x1E */ signed short cursolInit;
-    /* 0x26, JP 0x20 */ signed short cursolOff;
-    /* 0x28, JP 0x22 */ signed short fade;
-    /* 0x2A, JP 0x24 */ signed short bgCol;
-    /* 0x2C, JP 0x26 */ signed short faceNum;
-    /* 0x30, JP 0x28 */ ccTscb* tscb;
-    /* 0x34, JP 0x2C */ int alpha;
-    /* 0x38, JP 0x30 */ int kanjiAlpha;
-    /* 0x3C, JP 0x34 */ int targetAlpha;
-    /* 0x40, JP 0x38 */ int panelAlpha;
-    /* 0x44, JP 0x3C */ int bgAlpha;
-    /* 0x48, JP 0x40 */ int mapAlpha;
-    /* 0x4C, JP 0x44 */ int cursolAlpha;
-    /* 0x50, JP 0x48 */ int drainAlpha;
-    /* 0x54, JP 0x4C */ ccChar* cursolTarget;
-    /* 0x58, JP 0x50 */ ccLayer* menuLayer;
-    /* 0x5C, JP 0x54 */ ccMenuWindow* menuWindow;
-    /* 0x60, JP 0x58 */ ccMenuWindow* menuWindowPr;
-    /* 0x64, JP 0x5C */ ccSprite* menuWindowA;
-    /* 0x68, JP 0x60 */ ccSprite* eneLife;
-    /* 0x6C, JP 0x64 */ ccSprite* targetCursol;
-    /* 0x70, JP 0x68 */ ccKanji* menuKanji;
-    /* 0x74, JP 0x6C */ ccKanji* menuKanjiPr;
-    /* 0x78, JP 0x70 */ ccKanji* nameKanji;
-    /* 0x7C, JP 0x74 */ ccKanji* nameKanjiPr;
-    /* 0x80, JP 0x78 */ ccKanji* settingKanji[8];
+    /* 0x06 */ signed short menu;
+    /* 0x08 */ signed short menuNext;
+    /* 0x0A */ signed short menuStatus;
+    /* 0x0C */ signed short panelStatus;
+    /* 0x0E */ signed short bgStatus;
+    /* 0x10 */ signed short mapStatus;
+    /* 0x12 */ signed short drainStatus;
+    /* 0x14 */ signed short openReqNum;
+    /* 0x16 */ signed short mode;
+    /* 0x18 */ signed short still;
+    /* 0x1A */ signed short proccess;
+    /* 0x1C */ signed short waitCount;
+    /* 0x1E */ signed short exceptionDisp;
+    /* 0x20 */ signed short battleCnt;
+    /* 0x22 */ signed short teachCnt;
+    /* 0x24 */ signed short cursolInit;
+    /* 0x26 */ signed short cursolOff;
+    /* 0x28 */ signed short fade;
+    /* 0x2A */ signed short bgCol;
+    /* 0x2C */ signed short faceNum;
+    /* 0x30 */ ccTscb* tscb;
+    /* 0x34 */ int alpha;
+    /* 0x38 */ int kanjiAlpha;
+    /* 0x3C */ int targetAlpha;
+    /* 0x40 */ int panelAlpha;
+    /* 0x44 */ int bgAlpha;
+    /* 0x48 */ int mapAlpha;
+    /* 0x4C */ int cursolAlpha;
+    /* 0x50 */ int drainAlpha;
+    /* 0x54 */ ccChar* cursolTarget;
+    /* 0x58 */ ccLayer* menuLayer;
+    /* 0x5C */ ccMenuWindow* menuWindow;
+    /* 0x60 */ ccMenuWindow* menuWindowPr;
+    /* 0x64 */ ccSprite* menuWindowA;
+    /* 0x68 */ ccSprite* eneLife;
+    /* 0x6C */ ccSprite* targetCursol;
+    /* 0x70 */ ccKanji* menuKanji;
+    /* 0x74 */ ccKanji* menuKanjiPr;
+    /* 0x78 */ ccKanji* nameKanji;
+    /* 0x7C */ ccKanji* nameKanjiPr;
+    /* 0x80 */ ccKanji* settingKanji[8];
 #ifndef VERSION_JP
     /* 0xA0 */ signed short settingKanjiSend[8];
 #endif
-    /* 0xB0, JP 0x98 */ ccFont* menuFont;
-    /* 0xB4, JP 0x9C */ ccFont* flyFont;
-    /* 0xB8, JP 0xA0 */ ccScFade* menuFade;
-    /* 0xBC, JP 0xA4 */ ccSprite* menuFace[4];
-    /* 0xCC, JP 0xB4 */ ccSprite* menuIcon;
-    /* 0xD0, JP 0xB8 */ ccSprite* itemIcon;
-    /* 0xD4, JP 0xBC */ ccSprite* conIcon;
-    /* 0xD8, JP 0xC0 */ ccSprite* menuBg;
-    /* 0xDC, JP 0xC4 */ ccSprite* menuDrain;
-    /* 0xE0, JP 0xC8 */ ccSprite* menuProtect;
-    /* 0xE4, JP 0xCC */ ccSprite* menuMask;
-    /* 0xE8, JP 0xD0 */ ccNoiz* menuNoiz;
-    /* 0xEC, JP 0xD4 */ int reverseHead;
-    /* 0xF0, JP 0xD8 */ signed short streamFlag;
-    /* 0xF2, JP 0xDA */ signed short streamNum;
-    /* 0xF4, JP 0xDC */ signed short plAttack;
-    /* 0xF6, JP 0xDE */ signed short talkNum;
-    /* 0xF8, JP 0xE0 */ signed short firstTime;
+    /* 0xB0, JP 0xA0 */ ccFont* menuFont;
+    /* 0xB4, JP 0xA4 */ ccFont* flyFont;
+    /* 0xB8, JP 0xA8 */ ccScFade* menuFade;
+    /* 0xBC, JP 0xAC */ ccSprite* menuFace[4];
+    /* 0xCC, JP 0xBC */ ccSprite* menuIcon;
+    /* 0xD0, JP 0xC0 */ ccSprite* itemIcon;
+    /* 0xD4, JP 0xC4 */ ccSprite* conIcon;
+    /* 0xD8, JP 0xC8 */ ccSprite* menuBg;
+    /* 0xDC, JP 0xCC */ ccSprite* menuDrain;
+    /* 0xE0, JP 0xD0 */ ccSprite* menuProtect;
+    /* 0xE4, JP 0xD4 */ ccSprite* menuMask;
+    /* 0xE8, JP 0xD8 */ ccNoiz* menuNoiz;
+    /* 0xEC, JP 0xDC */ int reverseHead;
+    /* 0xF0, JP 0xE0 */ signed short streamFlag;
+    /* 0xF2, JP 0xE2 */ signed short streamNum;
+    /* 0xF4, JP 0xE4 */ signed short plAttack;
+    /* 0xF6, JP 0xE6 */ signed short talkNum;
+    /* 0xF8, JP 0xE8 */ signed short firstTime;
 #ifndef VERSION_JP
     /* 0xFA */ signed short talkTradeFlag;
     /* 0xFC */ signed short talkLoopCnt;
 #endif
-    /* 0xFE, JP 0xE2 */ signed short forbid;
-    /* 0x100, JP 0xE4 */ signed short forbidChatExcept;
-    /* 0x102, JP 0xE6 */ signed short targetForbid;
-    /* 0x104, JP 0xE8 */ signed short interNoiz;
-    /* 0x106, JP 0xEA */ signed short chatMember;
-    /* 0x108, JP 0xEC */ signed short chatAction;
-    /* 0x10A, JP 0xEE */ signed short chatSkill;
+    /* 0xFE, JP 0xEA */ signed short forbid;
+    /* 0x100, JP 0xEC */ signed short forbidChatExcept;
+    /* 0x102, JP 0xEE */ signed short targetForbid;
+    /* 0x104, JP 0xF0 */ signed short interNoiz;
+    /* 0x106, JP 0xF2 */ signed short chatMember;
+    /* 0x108, JP 0xF4 */ signed short chatAction;
+    /* 0x10A, JP 0xF6 */ signed short chatSkill;
+    /* 0x10C, JP 0xF8 */ signed short equipSpcNum;
+    /* 0x10E, JP 0xFA */ signed short chatEquipStatus[2];
+    /* 0x112, JP 0xFE */ ccEquipment chatEquip[2];
+    /* 0x12A, JP 0x116 */ signed short mailCnt;
 #ifndef VERSION_JP
-    /* 0x10C */ signed short equipSpcNum;
-    /* 0x10E */ signed short chatEquipStatus[2];
-    /* 0x112 */ ccEquipment chatEquip[2];
-#endif
-    /* 0x12A, JP 0xF0 */ signed short mailCnt;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
     // Adult grunties counted when the menu opens in town
     /* 0x12C */ signed short pgRaceAdult;
 #endif
-    /* 0x12E, US 0x12C, JP 0xF2 */ signed short protect[12];
-    /* 0x146, US 0x144, JP 0x10A */ signed short protectCnt[12];
-    /* 0x160, US 0x15C, JP 0x124 */ ccChar* protectChar[12];
-    /* 0x190, US 0x18C, JP 0x154 */ int temp[8];
-    /* 0x1B0, US 0x1AC, JP 0x174 */ int drainItem[17];
-    /* 0x1F4, US 0x1F0, JP 0x1B8 */ int drainItemCnt;
-    /* 0x1F8, US 0x1F4, JP 0x1BC */ ccChar* subTarget[16];
+    /* 0x12E, JP 0x118 */ signed short protect[12];
+    /* 0x146, JP 0x130 */ signed short protectCnt[12];
+    /* 0x160, JP 0x148 */ ccChar* protectChar[12];
+    /* 0x190, JP 0x178 */ int temp[8];
+    /* 0x1B0, JP 0x198 */ int drainItem[17];
+    /* 0x1F4, JP 0x1DC */ int drainItemCnt;
+    /* 0x1F8, JP 0x1E0 */ ccChar* subTarget[16];
 #ifndef VERSION_JP
-    /* 0x238, US 0x234 */ ccChar* dummyTarget;
+    /* 0x238 */ ccChar* dummyTarget;
 #ifndef VERSION_US
     // Set while an idol is used from the menu; party chat commands wait for it
     /* 0x23C */ int boxOpen;
 #endif
 #endif
-    /* 0x240, US 0x238, JP 0x1FC */ int itemNum;
-    /* 0x244, US 0x23C, JP 0x200 */ int trapNum;
+    /* 0x240, US 0x23C, JP 0x220 */ int itemNum;
+    /* 0x244, US 0x240, JP 0x224 */ int trapNum;
 
     ccMenuCtrl();
     ~ccMenuCtrl();
@@ -132,16 +128,10 @@ public:
 #endif
     void InitMenuList();
     void Disp();
-#ifndef VERSION_JP
     void SetPanelBure(int id, short bure);
-#endif
     void ExceptionDisp();
     void ConditionIconDisp(ccChar* cmnd, float x, float y, int a);
-#ifdef VERSION_JP
-    void FacePanelDisp(float x, float y, int a, int cnum, int id, int hp, int mhp, int sp, int msp, int fcol);
-#else
     void FacePanelDisp(float x, float y, int a, int cnum, int id, int hp, int mhp, int sp, int msp, int fcol, int fcol2);
-#endif
     void LevelDisp(float x, float y, int cnum, int wf);
     void ParameterDisp(float x, float y, ccBattleAbility* btr, ccBattleAbility* bto, ccAttribute* atr, ccAttribute* ato, ccTolerance* tor, ccTolerance* too);
     void SkillDisp(float x, float y, short* sklist);
@@ -229,15 +219,10 @@ public:
     void FairyshopMenu();
     void BreederMenu();
     void GetItemMenu();
-#ifndef VERSION_JP
     int AreaItem(int in, int ltype);
-#endif
     void ReplaceItemMenu();
     void ItemStatusMenu();
     void ItemStatusMenuDisp();
-#ifdef VERSION_JP
-    void SelectAreaItem();
-#endif
     void ItemBoxMenu();
     void TrapBoxMenu();
     void SymbolMenu();
@@ -297,10 +282,8 @@ public:
     void ChatMenuT();
     void ItemBoxMenuT();
     void TransFieldMenu();
-#ifndef VERSION_JP
     void AreaInfoMenu();
-#endif
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     void PgRaceMenu();
     void PgRaceMenuDisp();
     void PgRaceRankMenu();
@@ -339,11 +322,11 @@ public:
     {
         return menuFade;
     }
-}; /* size 0x248, US 0x240, JP 0x204 */
+}; /* size 0x248, US 0x244, JP 0x228 */
 #ifdef VERSION_JP
-typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x204 ? 1 : -1];
+typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x228 ? 1 : -1];
 #elif defined(VERSION_US)
-typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x240 ? 1 : -1];
+typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x244 ? 1 : -1];
 #else
 typedef char check_size_ccMenuCtrl[sizeof(ccMenuCtrl) == 0x248 ? 1 : -1];
 #endif

@@ -4,8 +4,6 @@
 
 #include "source/particle.h"
 
-#ifndef VERSION_JP
 extern ccParticleGeneratorParam g_leafDeadGen;
-#endif
 
 #endif

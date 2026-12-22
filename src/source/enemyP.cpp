@@ -7,7 +7,7 @@
 
 class ccEnemyP : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ ccEnemyWeaponCtrl* wc;
 #ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
 #endif
@@ -17,13 +17,9 @@ public:
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyP[sizeof(ccEnemyP) == 0x370 ? 1 : -1];
-#else
 typedef char check_size_ccEnemyP[sizeof(ccEnemyP) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 ccChunkName epx1AnmTbl[11] = {
@@ -42,11 +38,13 @@ ccChunkName epm1AnmTbl[11] = {
     "ANM_epm1atc0", "ANM_epm1atc1", "ANM_epm1mag0", "ANM_epm1mag0", "", "", "ANM_epm1nut0", "ANM_epm1mov0", "ANM_epm1dmg0", "ANM_epm1dmg1", "ANM_epm1dwn0",
 };
 
-#ifndef VERSION_JP
 static ccEnemyWpInfo epx1WpInfo[1] = {
+#ifdef VERSION_JP
+    { "", "OBJ_epx1body", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { -80.0f, -50.0f, 150.0f, 1.0f } } },
+#else
     { "", "OBJ_epx1body", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { -60.0f, 0.0f, 150.0f, 1.0f } } },
-};
 #endif
+};
 
 static ccEnemyWpInfo epg1WpInfo[1] = {
     { "", "OBJ_epg1body1", 0x1F92, 0.5f, 0.0f, 0, 1, 1, { { 0.0f, 100.0f, 120.0f, 1.0f } } },
@@ -132,9 +130,7 @@ ccEnemyP::ccEnemyP(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
-#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, epx1WpInfo, this);
-#endif
         break;
 
     case 1:
@@ -273,7 +269,7 @@ void ccEnemyP::action()
             case 218:
                 if (atkCnt < 16) {
 #ifdef VERSION_US
-#pragma stale_hascall(0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1)
+#pragma stale_hascall(0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1)
 #endif
                     actFollow(targetDirc, 0.08f, 40.0f, 0.3f, 0.0f);
                 }

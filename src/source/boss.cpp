@@ -46,7 +46,7 @@ public:
     /* 0x10 */ ccAnm* anmd;
 }; /* size 0x14 */
 
-#ifndef VERSION_PAL
+#ifdef VERSION_JP
 static char* drainBossAnmTbl[8];
 void ccThDrainBossDelete(void*);
 #endif
@@ -96,9 +96,7 @@ ccBossAfterImageManager::ccBossAfterImageManager()
     int i;
     bInitialized = 0;
     blendType = 0;
-#ifndef VERSION_JP
     m_setPreDrawCB = 0;
-#endif
     for (i = 0; i < 256; i++) {
         afterImgs[i].SetManager(this);
     }
@@ -195,10 +193,7 @@ void ccBossAfterImageEx::Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_
     if (m_mngr->blendType != -1) {
         anm->SetBlendType(m_mngr->blendType);
     }
-
-#ifndef VERSION_JP
     m_preDrawCB = m_mngr->m_setPreDrawCB;
-#endif
 
     m_eai = *eai;
     sceVu0CopyVector(m_pos, p);
@@ -315,31 +310,12 @@ int ccBossAfterImageEx::Draw()
 
     anm = &m_anm;
 
-#ifdef VERSION_JP
-    sceVu0FVECTOR ps;
-    for (i = 0; i < 3; i++) {
-        ps[i] = matrix[i][i];
-        matrix[i][i] *= m_scale[i];
-    }
-    UpdateLWMatrix();
-#endif
-
     anm->localtp = transparency;
-#ifdef VERSION_JP
-    SetFrameMatrix(anm, lwMatrix);
-#else
     anm->SetMatrix_PosRotZYXScale(m_pos, m_dirc, m_scale);
     if (m_preDrawCB) {
         m_preDrawCB(anm);
     }
-#endif
     anm->Draw();
-
-#ifdef VERSION_JP
-    matrix[0][0] = ps[0];
-    matrix[1][1] = ps[1];
-    matrix[2][2] = ps[2];
-#endif
 
     if (color != -1) {
         ccDrawEnv::active->ResetFogBlend();
@@ -403,9 +379,7 @@ ccBoss::ccBoss()
     stageLayer = 0;
     scStageFade = 0;
     useStageEff = 0;
-#ifndef VERSION_JP
     bStageEffFlag = 0;
-#endif
 
     bossBlur = &_g_bossEffManager->m_blur;
 
@@ -430,10 +404,8 @@ ccBoss::ccBoss()
     sceVu0UnitVector(actPos);
     sceVu0UnitVector(actDirc);
 
-#ifndef VERSION_JP
     bReserveForbidMenu = 0;
     bReserveForbidChatExcept = 0;
-#endif
 }
 
 ccBoss::~ccBoss()
@@ -443,15 +415,13 @@ ccBoss::~ccBoss()
         delete scStageFade;
     }
 
-#ifdef VERSION_JP
-    delete bossCam;
-#else
     if (bossCam) {
         delete bossCam;
         bossCam = 0;
+#ifndef VERSION_JP
         ccIBossEff::cmn_bossCam = 0;
-    }
 #endif
+    }
 
     UnlockPlayer();
 
@@ -471,17 +441,6 @@ void ccBoss::Main()
         centerDist = ccGetDist(posP, centerPosP);
         centerDirc = ccGetDirc(posP, centerPosP);
 
-#ifdef VERSION_JP
-        if (lockPlayer) {
-            for (i = 0; i < 3; i++) {
-                ch = ccPartyManager.GetMemberChar(i);
-                if (ccCheckTarget(ch)) {
-                    ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
-                }
-            }
-        }
-#endif
-
         if (stop) {
             stopCount++;
             if (stopCount > 60) {
@@ -498,7 +457,6 @@ void ccBoss::Main()
 
         Action();
 
-#ifndef VERSION_JP
         if (lockPlayer) {
             for (i = 0; i < 3; i++) {
                 ch = ccPartyManager.GetMemberChar(i);
@@ -523,7 +481,6 @@ void ccBoss::Main()
             bReserveForbidMenu = 0;
             bReserveForbidChatExcept = 0;
         }
-#endif
 
         Move();
 
@@ -583,14 +540,6 @@ void ccBoss::Affect()
     signed short hp;
     signed short mhp;
     signed short p0;
-#ifdef VERSION_JP
-    if (actForbid == 2) {
-        return;
-    }
-    if (lockPlayer) {
-        return;
-    }
-#else
     if (affectType != 21) {
         if (actForbid == 2) {
             return;
@@ -599,7 +548,6 @@ void ccBoss::Affect()
             return;
         }
     }
-#endif
     hp = HP;
     mhp = GetMaxHP();
     p0 = GetAffectParam(0);
@@ -608,40 +556,11 @@ void ccBoss::Affect()
     case 1:
     case 3:
 
-#ifdef VERSION_JP
-        ccEntryFlyFontNum(2, (int)p0, pos, 1.4f, 1.5f, -20);
-
-        if (p0 >= 0) {
-            ccHitMarkDisp(this, GetAffectPerson());
-
-            if (cheatHP) {
-                hp -= p0 / 10;
-                if (hp < mhp / 2) {
-                    hp = mhp / 2;
-                }
-            }
-            else {
-                hp -= p0;
-            }
-            if (hp <= 0) {
-                hp = 0;
-
-                ClearCondition();
-
-                ChangeAction(BOSS_ACT_DEAD, 2, 4);
-            }
-            else if (affectType == 1) {
-                ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 4);
-            }
-
-            HP = hp;
-        }
-#else
         if (!checkPartyAnnihilation() && !compulsionGameOver) {
-#ifdef VERSION_US
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
-#else
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
+#else
+            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
 #endif
 
             if (p0 >= 0) {
@@ -672,16 +591,11 @@ void ccBoss::Affect()
                 HP = hp;
             }
         }
-#endif
         break;
     case 7:
     case 9:
 
-#ifdef VERSION_JP
-        ccEntryFlyFontNum(20, p0, pos, 1.4f, 1.5f, -20);
-#else
         ccEntryFlyFontNew(20, p0, pos, this, 1.0f, 1.0f);
-#endif
 
         hp += p0;
         if (hp > mhp) {
@@ -696,10 +610,8 @@ void ccBoss::Affect()
 
         affectType = 0;
 
-#ifndef VERSION_JP
         break;
     case 21:
-#endif
 
         HP = mhp / 10;
         maxHP = mhp / 10;
@@ -1143,9 +1055,7 @@ static inline void InitAfterImageManager(ccBossAfterImageManager* mngr, ccChar* 
     mngr->bInitialized = 1;
     mngr->m_shadowLength = owner->base->height + 2.0f * owner->base->height;
     sceVu0UnitVector(mngr->m_shadowVector);
-#ifndef VERSION_JP
     mngr->m_setPreDrawCB = 0;
-#endif
 }
 
 void ccBoss::InitAfterImage(ccAnm* anm, int n)
@@ -1185,12 +1095,10 @@ void ccBoss::DrawAfterImages()
     }
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
 void ccBoss::SetPreDrawAfterImageCB(ccPreDrawCB func)
 {
     m_aiMngr.m_setPreDrawCB = func;
 }
-#endif
 
 void ccBoss::SetBlendTypeAfterImage(unsigned char t)
 {
@@ -1371,7 +1279,6 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 break;
 
             case 8:
-#ifndef VERSION_JP
                 if (maxV < tba->mAtk) {
                     maxV = tba->mAtk;
                     maxChar = tt;
@@ -1400,18 +1307,13 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
                 break;
 
             case 12:
-#endif
                 if (!cd->curse && !cd->sleep && !cd->confusion && !cd->charm && !cd->poison && !cd->paralysis && !cd->speed && !(cd->speed && cd->speedValue < 1.0f)) {
                     minChar = tt;
                 }
 
                 break;
 
-#ifdef VERSION_JP
-            case 9: {
-#else
             case 13: {
-#endif
                 signed short sn;
                 sn = 0;
 
@@ -1445,11 +1347,7 @@ ccChar* ccBoss::SelectTarget(int targetType, float radius)
 
                 break;
             }
-#ifdef VERSION_JP
-            case 10: {
-#else
             case 14: {
-#endif
                 signed short sn;
                 sn = 0;
 
@@ -1555,40 +1453,25 @@ void ccBoss::LockPlayer(int chatExcept)
 
     lockPlayer = 1;
 
-#ifdef VERSION_JP
-    if (chatExcept) {
-        ccMenu->forbidChatExcept = 1;
-    }
-    ccMenu->forbid = 1;
-#else
     bReserveForbidMenu = 1;
     bReserveForbidChatExcept = chatExcept;
-#endif
 }
 
 void ccBoss::UnlockPlayer()
 {
     lockPlayer = 0;
 
-#ifdef VERSION_JP
-    ccMenu->forbid = 0;
-    ccMenu->forbidChatExcept = 0;
-#else
     bReserveForbidMenu = -1;
-#endif
 }
 
 int ccBoss::BeginStageEffect(int rgba, int t0, int t1, int t2)
 {
     if (useStageEff) {
-#ifdef VERSION_JP
-        return scStageFade->EntryFlash3(t0, t1, t2, rgba, 0.0f, 0.0f, 512.0f, 384.0f);
-#elif defined(VERSION_US)
         bStageEffFlag = 1;
-        return scStageFade->EntryFlash3(t0, t1, t2, rgba, 0.0f, 0.0f, 512.0f, 384.0f);
-#else
-        bStageEffFlag = 1;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         return scStageFade->EntryFlash3(t0, t1, t2, rgba);
+#else
+        return scStageFade->EntryFlash3(t0, t1, t2, rgba, 0.0f, 0.0f, 512.0f, 384.0f);
 #endif
     }
     return -1;
@@ -1608,9 +1491,7 @@ void ccBoss::EndStageEffect(int& id, int rgba, int t)
         if (CheckStageEffect(id)) {
             scStageFade->DeleteFade(id);
             if (t > 0) {
-#ifndef VERSION_JP
                 bStageEffFlag = 0;
-#endif
                 scStageFade->EntryFlash(t, rgba);
             }
             id = -1;
@@ -1650,9 +1531,7 @@ void ccBoss::InitStageEffect()
     scStageFade->Init();
     scStageFade->SetDrawLayer(stageLayer);
     useStageEff = 1;
-#ifndef VERSION_JP
     bStageEffFlag = 0;
-#endif
     stageSW = 1;
 }
 
@@ -1838,11 +1717,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
             s->dist = DistXY(s->pos1, cmnd->base);
 
             if (s->dist <= range) {
-#ifdef VERSION_JP
-                damage = attacker->CalcBattleDamage(cmnd, skillParam, -1);
-#else
                 damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
-#endif
 
                 if (halfDmgFlag && target != cmnd) {
                     damage *= 0.5f;
@@ -1860,11 +1735,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
             cmnd = ccPartyManager.GetMemberChar(i);
 
             if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
-#ifdef VERSION_JP
-                damage = attacker->CalcBattleDamage(cmnd, skillParam, -1);
-#else
                 damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
-#endif
 
                 cmnd->EntryAffect(attacker, 1, damage, 0, 0);
 
@@ -1873,11 +1744,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, ccChar* target, ccSkillParam* sk
         }
     }
     else {
-#ifdef VERSION_JP
-        target->EntryAffect(attacker, 1, attacker->CalcBattleDamage(target, skillParam, -1), 0, 0);
-#else
         target->EntryAffect(attacker, 1, attacker->CalcBattleDamage(target, skillParam, 1.0f, -1), 0, 0);
-#endif
 
         result = 1;
     }
@@ -1942,11 +1809,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
             s->dist = DistXY(s->pos1, cmnd->base);
 
             if (s->dist <= range) {
-#ifdef VERSION_JP
-                damage = attacker->CalcBattleDamage(cmnd, skillParam, -1);
-#else
                 damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
-#endif
 
                 if (halfDmgFlag) {
                     damage *= 0.5f;
@@ -1964,11 +1827,7 @@ static int _ccBossSkillDamage(ccBoss* attacker, float* tPos, ccSkillParam* skill
             cmnd = ccPartyManager.GetMemberChar(i);
 
             if (ccCheckTarget(cmnd) && !cmnd->condition.dead) {
-#ifdef VERSION_JP
-                damage = attacker->CalcBattleDamage(cmnd, skillParam, -1);
-#else
                 damage = attacker->CalcBattleDamage(cmnd, skillParam, 1.0f, -1);
-#endif
 
                 cmnd->EntryAffect(attacker, 1, damage, 0, 0);
 

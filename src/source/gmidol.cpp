@@ -136,16 +136,9 @@ inline void IdolEffect(ccGimIdol* g)
 
 #ifdef VERSION_JP
 inline void IdolDust(ccGimIdol* g, float radius, float scale)
-{
-    float p[4];
-
-    ZERO_VECTOR(p);
-    p[1] = 800.0f;
-    p[2] = -530.0f;
-    ccEnemyEffDustRing(g, p, scale, radius, 8, 0x1E, 0x7C);
-}
 #else
 inline void IdolDust(ccGimIdol* g, float scale, float radius)
+#endif
 {
     float p[4];
 
@@ -154,7 +147,6 @@ inline void IdolDust(ccGimIdol* g, float scale, float radius)
     p[2] = -530.0f;
     ccEnemyEffDustRing(g, p, scale, radius, 8, 0x1E, 0x84);
 }
-#endif
 
 unsigned char ccGimIdol::main()
 {
@@ -195,20 +187,12 @@ unsigned char ccGimIdol::main()
         case 0:
 
             if (idolId == 6) {
-#ifdef VERSION_JP
-                ccSeOn3D(0x9E, pos);
-#else
                 ccSeOn3D(0xA4, pos);
-#endif
 
                 effRemoveTrap(pos, -1, -1);
             }
             else {
-#ifdef VERSION_JP
-                ccSeOn3D(0x48, pos);
-#else
                 ccSeOn3D(0x49, pos);
-#endif
 
                 effOpenBox(pos);
 

@@ -174,11 +174,7 @@ void ccChgate::gateAnm()
             gateSw++;
         }
         if (seCnt++ == 30) {
-#ifdef VERSION_JP
-            ccSeOn3D(0x46, pos);
-#else
             ccSeOn3D(0x47, pos);
-#endif
         }
         break;
     case 3:
@@ -190,11 +186,7 @@ void ccChgate::gateAnm()
     case 5:
         anm1->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xmgtcir4", 0), 0);
         gateSw++;
-#ifdef VERSION_JP
-        ccSeOn3D(0x47, pos);
-#else
         ccSeOn3D(0x48, pos);
-#endif
         break;
     case 6:
         if (anm1end) {

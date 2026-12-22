@@ -117,7 +117,7 @@ ccItemParam itemTblU[] = {
     { "Magie Tonnerre", 'U010', -1, 1000, "#YElément Tonnerre#W paramètre #Y+1#W.\0\0\0" },
     { "Magie noire", 'U011', -1, 1000, "#YElément Ténèbres#W paramètre #Y+1#W.\0\0" },
     { "Secret : Force", 'U012', -1, 5000, "#YAttaque physique#W paramètre #Y+2#W.\0\0\0" },
-    { "Secret: Rigide", 'U013', -1, 5000, "#YDéfense physique#W paramètre #Y+2#W.\0\0" },
+    { "Secret : Rigide", 'U013', -1, 5000, "#YDéfense physique#W paramètre #Y+2#W.\0\0" },
     { "Secret : Eveil", 'U014', -1, 5000, "#YAttaque magique#W paramètre #Y+2#W." },
     { "Secret : Raison", 'U015', -1, 5000, "#YDéfense magique#W paramètre #Y+2#W.\0\0\0" },
     { "Secret : Divin", 'U016', -1, 5000, "#YPrécision physique#W paramètre #Y+2#W.\0" },

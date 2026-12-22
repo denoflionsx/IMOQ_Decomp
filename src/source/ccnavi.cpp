@@ -201,18 +201,14 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
     int gmp;
     int slp;
     int glp;
-#ifndef VERSION_JP
     int result;
-#endif
     unsigned char* temp;
     sceVu0FVECTOR sp;
     sceVu0FVECTOR gp;
     sceVu0FVECTOR tp;
     int i;
     int nn;
-#ifndef VERSION_JP
     result = 1;
-#endif
 
     smp = ccNaviSearchNearLandmark(start);
 
@@ -221,23 +217,16 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
     if (smp == gmp) {
         sceVu0CopyVector(sp, start);
         sceVu0CopyVector(gp, goal);
-#ifdef VERSION_JP
-        sp[2] += 75.0f;
-        gp[2] += 75.0f;
-        tp[0] = ccHitCheckLM2(sp, gp, 1);
-
-        temp = route;
-        *temp++ = 0xFE;
-        if (tp[0] != -1.0f) {
-            *temp++ = smp;
-        }
-        *temp++ = 0xFF;
-#else
         sp[2] += 150.0f;
         gp[2] += 150.0f;
         tp[0] = ccHitCheckLM2(sp, gp, result);
 
-#ifdef VERSION_PAL
+#ifdef VERSION_JP
+        temp = route;
+        *temp++ = 0xFE;
+        *temp++ = smp;
+        *temp++ = 0xFF;
+#elif defined(VERSION_PAL)
         temp = route;
         *temp++ = 0xFE;
         *temp++ = smp;
@@ -253,7 +242,6 @@ int ccNavi::RouteSearchByMap(float* start, float* goal)
         if (tp[0] == -1.0f) {
             result = 0;
         }
-#endif
     }
     else {
         for (i = 0; i < 8; i++) {
@@ -336,11 +324,7 @@ set:
 
     sceVu0CopyVector(goalPos, goal);
 
-#ifdef VERSION_JP
-    return 1;
-#else
     return result;
-#endif
 }
 
 unsigned char* ccNavi::SetRouteP2M(unsigned char* rt, int start, int goal)

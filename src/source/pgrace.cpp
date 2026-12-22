@@ -19,6 +19,7 @@
 #include "system/syshelper.h"
 #include "system/thread.h"
 #include "source/pgrace.h"
+#include "source/timing.h"
 
 // pgrider
 bool CheckRidePucciguso();
@@ -27,14 +28,6 @@ void ccPuccigusoSetPos(float* p, float* d);
 
 // Positions by server: the ride's start, the goal, the goal camera and the
 // player's place after the race.
-
-#ifdef VERSION_KR
-static sceVu0FVECTOR camPosStartDef[5];
-static sceVu0FVECTOR camViewStartDef[5];
-static short myRapTime[5][3];
-static char* pgName[9];
-#endif
-
 static sceVu0FVECTOR playerStartPos[5] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },          { -1053.387f, -6024.298f, 0.0f, 1.0f }, { -2902.544f, -3602.701f, 1.0f, 1.0f },
     { 0.0f, -6612.764f, -400.0f, 1.0f }, { 1000.0f, -3363.56f, 0.0f, 1.0f },
@@ -110,15 +103,33 @@ ccPgRace::ccPgRace()
     pgf[2] = pgflag[2];
 
     startLayer = new ccLayer(200, sysLayer.view);
+#ifdef VERSION_US
+    startLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+#else
     startLayer->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
+#endif
     timeLayer = new ccLayer(100, sysLayer.view);
+#ifdef VERSION_KR
     timeLayer->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
 
     start = ccStream::GetCCSAdrs("xp_text");
+#elif defined(VERSION_PAL)
+    timeLayer->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
+
+    start = ccStream::GetCCSAdrs("xp_text" LANGUAGE_SUFFIX);
+#else
+    timeLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+
+    start = ccStream::GetCCSAdrs("xp_text");
+#endif
     startAnm = new ccAnm;
     startAnm->SetAnm((ccAnmChunk*)start->GetChunkAdrsF("ANM_xp_count_a", 0), 0);
     startAnm->SetFogSw(0);
+#ifdef VERSION_PAL
+    cflag = ccStream::GetCCSAdrs("xp_cup" LANGUAGE_SUFFIX);
+#else
     cflag = ccStream::GetCCSAdrs("xp_cup");
+#endif
     cflagAnm = new ccAnm;
     cflagAnm->SetAnm((ccAnmChunk*)cflag->GetChunkAdrsF("ANM_xpchnut0", 0), 0);
     cflagAnm->SetFogSw(0);
@@ -127,28 +138,60 @@ ccPgRace::ccPgRace()
     outRankAnm = 0;
     toverAnm = 0;
 
+#ifdef VERSION_PAL
+    time = ccStream::GetCCSAdrs("xp_text" LANGUAGE_SUFFIX);
+#else
     time = ccStream::GetCCSAdrs("xp_text");
+#endif
     tdisp = new ccMask(8, 0);
     tdisp->SetDrawLayer(timeLayer);
+#ifdef VERSION_PAL
+    tdisp->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xp_tim_1", 1);
+#else
     tdisp->SetTex("xp_text", "TEX_xp_tim_1", 1);
+#endif
     flagTex[0] = new ccMask(1, 0);
     flagTex[0]->SetDrawLayer(timeLayer);
+#ifdef VERSION_PAL
+    flagTex[0]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xpflag02", 1);
+#else
     flagTex[0]->SetTex("xp_text", "TEX_xpflag02", 1);
+#endif
     flagTex[1] = new ccMask(1, 0);
     flagTex[1]->SetDrawLayer(timeLayer);
+#ifdef VERSION_PAL
+    flagTex[1]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xpflag03", 1);
+#else
     flagTex[1]->SetTex("xp_text", "TEX_xpflag03", 1);
+#endif
     flagTex[2] = new ccMask(1, 0);
     flagTex[2]->SetDrawLayer(timeLayer);
+#ifdef VERSION_PAL
+    flagTex[2]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xpflag04", 1);
+#else
     flagTex[2]->SetTex("xp_text", "TEX_xpflag04", 1);
+#endif
     rapTex[0] = new ccMask(8, 0);
     rapTex[0]->SetDrawLayer(timeLayer);
+#ifdef VERSION_PAL
+    rapTex[0]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xp_tim_1", 1);
+#else
     rapTex[0]->SetTex("xp_text", "TEX_xp_tim_1", 1);
+#endif
     rapTex[1] = new ccMask(8, 0);
     rapTex[1]->SetDrawLayer(timeLayer);
+#ifdef VERSION_PAL
+    rapTex[1]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xp_tim_1", 1);
+#else
     rapTex[1]->SetTex("xp_text", "TEX_xp_tim_1", 1);
+#endif
     rapTex[2] = new ccMask(8, 0);
     rapTex[2]->SetDrawLayer(timeLayer);
+#ifdef VERSION_PAL
+    rapTex[2]->SetTex("xp_text" LANGUAGE_SUFFIX, "TEX_xp_tim_1", 1);
+#else
     rapTex[2]->SetTex("xp_text", "TEX_xp_tim_1", 1);
+#endif
     selSpec = 0;
     selPg = 0;
 }
@@ -202,7 +245,7 @@ void ccPgRace::pgInit()
 
     ccPgBgmInit();
     fade = ccMenu->menuFade;
-    fadeNum = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
+    fadeNum = fade->EntryFade(GAME_FRAMES(30), 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNum));
@@ -240,7 +283,7 @@ void ccPgRace::pgInit()
     }
     selPg = pgNum;
 
-    fade->ContinueFade(fadeNum, 30, 0);
+    fade->ContinueFade(fadeNum, GAME_FRAMES(30), 0);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNum));
@@ -283,7 +326,7 @@ void ccPgRace::pgAdultCamera()
                 cameraSetView(pgKizokuCamView[townNum], camID);
             }
             adultSw++;
-            fade->ContinueFade(fadeNum, 30, 0);
+            fade->ContinueFade(fadeNum, GAME_FRAMES(30), 0);
             ccBgmPlay(3);
             break;
         case 1:
@@ -295,10 +338,18 @@ void ccPgRace::pgAdultCamera()
             actGoalCnt = 0;
             break;
         case 5:
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+            if (actGoalCnt == GAME_FRAMES(30)) {
+                fade = ccMenu->menuFade;
+                fadeNum = fade->EntryFade(GAME_FRAMES(30), 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
+            }
+#else
             if (actGoalCnt == 30) {
                 fade = ccMenu->menuFade;
-                fadeNum = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
+#pragma stale_hascall(0, 0, 0, 0, 0, 1, 1)
+                fadeNum = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
             }
+#endif
             if (actGoalCnt > 60) {
                 actGoalCnt = 0;
                 adultSw++;
@@ -379,7 +430,7 @@ void ccPgRace::pgMain()
             pgCountDown();
             break;
         case 1:
-            if (startCnt++ < 30) {
+            if (startCnt++ < GAME_FRAMES(30)) {
                 pgDispCamFront(p, d, -800.0f, cdz[townNum]);
                 ccLayer::active = startLayer;
                 startAnm->AnimateForward();
@@ -407,7 +458,7 @@ void ccPgRace::pgMain()
     } while (!endFlag);
 
     fade = ccMenu->menuFade;
-    fadeNum = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
+    fadeNum = fade->EntryFade(GAME_FRAMES(30), 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNum));
@@ -418,7 +469,7 @@ void ccPgRace::pgMain()
     SetPanelStatus(1, ccMenu);
     SetMapStatus(1, ccMenu);
     ccSnd->pgRaceFlag = 0;
-    ccSqPlayFadeIn(1, 0x100, 30);
+    ccSqPlayFadeIn(1, 0x100, GAME_FRAMES(30));
 
     for (i = 0; i < 3; i++) {
         pgf[i]->fadeFlag = 2;
@@ -437,7 +488,7 @@ void ccPgRace::pgMain()
     ccBreathThread(1);
     cameraSoftReset();
 
-    fade->ContinueFade(fadeNum, 30, 0);
+    fade->ContinueFade(fadeNum, GAME_FRAMES(30), 0);
     do {
         ccBreathThread(1);
     } while (fade->CheckFade(fadeNum));
@@ -453,14 +504,14 @@ void ccPgRace::pgGoal()
     switch (actGoalSw) {
     case 0:
         plw.pauseSW = 1;
-        if (actGoalCnt++ > 30) {
+        if (actGoalCnt++ > GAME_FRAMES(30)) {
             actGoalSw++;
             actGoalCnt = 0;
         }
         break;
     case 1:
         fade = ccMenu->menuFade;
-        fadeNum = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
+        fadeNum = fade->EntryFade(GAME_FRAMES(30), 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNum));
@@ -476,7 +527,7 @@ void ccPgRace::pgGoal()
         ccBgmStop();
         SetMapStatus(3, ccMenu);
 
-        fade->ContinueFade(fadeNum, 30, 0);
+        fade->ContinueFade(fadeNum, GAME_FRAMES(30), 0);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNum));
@@ -559,13 +610,21 @@ void ccPgRace::checkRanking()
     ranking = saveData->SetPgRaceResult(townNum, totalCnt, pgNum + 145);
     if (ranking) {
         if (ranking < 4) {
+#ifdef VERSION_PAL
+            cup = ccStream::GetCCSAdrs("xp_cup" LANGUAGE_SUFFIX);
+#else
             cup = ccStream::GetCCSAdrs("xp_cup");
+#endif
             if (!cupAnm) {
                 cupAnm = new ccAnm;
             }
             cupAnm->SetAnm((ccAnmChunk*)cup->GetChunkAdrsF(cupAnmTbl[ranking], 0), 0);
             cupAnm->SetFogSw(0);
+#ifdef VERSION_PAL
+            txt = ccStream::GetCCSAdrs("xp_cup" LANGUAGE_SUFFIX);
+#else
             txt = ccStream::GetCCSAdrs("xp_cup");
+#endif
             if (!txtAnm) {
                 txtAnm = new ccAnm;
             }
@@ -598,14 +657,19 @@ void ccPgRace::timeOver()
     switch (actGoalSw) {
     case 0:
         plw.pauseSW = 1;
-        if (actGoalCnt++ > 30) {
+        if (actGoalCnt++ > GAME_FRAMES(30)) {
             actGoalSw++;
             actGoalCnt = 0;
         }
         break;
     case 1:
         fade = ccMenu->menuFade;
-        fadeNum = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        fadeNum = fade->EntryFade(GAME_FRAMES(30), 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
+#else
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
+        fadeNum = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+#endif
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNum));
@@ -618,16 +682,23 @@ void ccPgRace::timeOver()
         SetMapStatus(3, ccMenu);
         ccBgmStop();
 
-        fade->ContinueFade(fadeNum, 30, 0);
+        fade->ContinueFade(fadeNum, GAME_FRAMES(30), 0);
         do {
             ccBreathThread(1);
         } while (fade->CheckFade(fadeNum));
         fade->DeleteFade(fadeNum);
 
+#ifdef VERSION_PAL
+        if (totalCnt < 15000) {
+            actGoalSw = 3;
+            goalFlag = 2;
+        }
+#else
         if (totalCnt < 18000) {
             actGoalSw = 3;
             goalFlag = 2;
         }
+#endif
         else {
             if (!toverAnm) {
                 toverAnm = new ccAnm;
@@ -682,11 +753,20 @@ void ccPgRace::timeDisp()
         if (startFlag) {
             totalCnt++;
         }
+
+#ifdef VERSION_PAL
+        if (totalCnt > 15000) {
+            startFlag = 0;
+            goalFlag = 1;
+            totalCnt = 15000;
+        }
+#else
         if (totalCnt > 18000) {
             startFlag = 0;
             goalFlag = 1;
             totalCnt = 18000;
         }
+#endif
     }
 
     index[2] = index[5] = 10;
@@ -828,10 +908,15 @@ unsigned char ccPgRaceStartCheck()
     if (game->area) {
         return 0;
     }
+
+#ifdef VERSION_US
+    return !(pgRace == 0);
+#else
     if (pgRace) {
         return 1;
     }
     return 0;
+#endif
 }
 
 void ccPgRaceInit()
@@ -895,15 +980,19 @@ static void pgDispCamFront(float* p, float* d, float dist, float zpos)
 
 pgRaceResultTbl pgRaceResultDefault[4][3] = {
 #ifdef VERSION_KR
-    { { "\x83o\x83\x8B\x83\x80\x83\x93\x83N", 0x267, 0x92 }, { "\x83K\x83\x8B\x83\x66\x83j\x83\x41", 0x28a, 0x92 }, { "\x83V\x81[\x83}", 0x29e, 0x93 } },
-    { { "\x83o\x83\x8B\x83\x80\x83\x93\x83N", 0x23f, 0x94 }, { "\x8C\x8E\x92\xB7\x90\xCE", 0x256, 0x95 }, { "\x83G\x83_\x83W\x83}", 0x265, 0x91 } },
-    { { "\x83o\x83\x8B\x83\x80\x83\x93\x83N", 0x1f4, 0x91 }, { "\x83j\x83\x85\x81[\x83N\x93\x65\x8A\xDB", 0x216, 0x96 }, { "\x83n\x83\x84\x83\x65", 0x21d, 0x97 } },
-    { { "\x83o\x83\x8B\x83\x80\x83\x93\x83N", 0xff, 0x98 }, { "\x83N\x83\x8A\x83\x80", 0x116, 0x98 }, { "\x83N\x83\x8B\x83t\x83t", 0x123, 0x99 } },
+    { { "발뭉크", 0x267, 0x92 }, { "가르데니아", 0x28a, 0x92 }, { "시마", 0x29e, 0x93 } },
+    { { "발뭉크", 0x23f, 0x94 }, { "문스톤", 0x256, 0x95 }, { "에다지마", 0x265, 0x91 } },
+    { { "발뭉크", 0x1f4, 0x91 }, { "뉴크 우사기마루", 0x216, 0x96 }, { "하야테", 0x21d, 0x97 } },
+    { { "발뭉크", 0xff, 0x98 }, { "크림", 0x116, 0x98 }, { "쿠루후후", 0x123, 0x99 } },
 #else
     { { "Balmung", 0x258, 0x92 }, { "Gardenia", 0x272, 0x92 }, { "Cima", 0x286, 0x93 } },
     { { "Balmung", 0x22F, 0x94 }, { "Moonstone", 0x241, 0x95 }, { "Edajima", 0x259, 0x91 } },
     { { "Balmung", 0x1F4, 0x91 }, { "Nuke Usagimaru", 0x216, 0x96 }, { "Hayate", 0x21D, 0x97 } },
+#ifdef VERSION_PAL
     { { "Balmung", 0xF8, 0x98 }, { "Crim", 0x102, 0x98 }, { "Culhwch", 0x10E, 0x99 } },
+#else
+    { { "Balmung", 0xFF, 0x98 }, { "Crim", 0x116, 0x98 }, { "Culhwh", 0x123, 0x99 } },
+#endif
 #endif
 };
 pgRaceStatusTbl pgRaceStatus[4][3] = {

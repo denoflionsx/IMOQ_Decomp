@@ -1,10 +1,12 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\strmsg.cpp"
 #include "source/message.h"
+#ifdef VERSION_JP
+#include "source/strtbl.h"
 
-#ifdef VERSION_KR
-ccEvMsgData strMsg1040p[24];
+extern ccEvMsgData strMsg123456789[9];
+extern ccEvMsgData strMsg123456789p[9];
 ccEvMsgData strMsg1200[3];
-extern ccEvMsgData strMsg1430a[4];
+ccEvMsgData strMsg1430a[3];
 ccEvMsgData strMsg1200p[3];
 ccEvMsgData strMsg1430ap[3];
 #endif
@@ -155,12 +157,22 @@ ccEvMsgData* evStrMsgTbl[140] = {
 };
 #elif defined(VERSION_US)
 ccEvMsgData* evStrMsgTbl[134] = {
-    0,          0,          0,          strMsg0090, strMsg0110, strMsg0120, 0,          strMsg0150, strMsg0240,
-    strMsg0250, strMsg0300, strMsg0301, strMsg0305, strMsg0350, strMsg0570, strMsg0580, strMsg0610,
+    0, 0, 0, 0, 0, 0, 0, 0,          0,          0,          0,          0,          0,          0,          0,          0,          0,          0,
+    0, 0, 0, 0, 0, 0, 0, strMsg0770, strMsg0780, strMsg0820, strMsg0880, strMsg0885, strMsg0932, strMsg1040, strMsg1041, strMsg1050, strMsg1070, strMsg1090,
+    0, 0, 0, 0, 0, 0, 0, 0,          0,          0,          0,          0,          0,          0,          0,          0,          0,          0,
+    0, 0, 0, 0, 0, 0, 0, 0,          0,          0,          0,          0,          0,          0,          0,          0,          0,          0,
+    0, 0, 0, 0, 0, 0, 0, 0,          0,          0,          0,          0,          0,          0,          0,          0,          0,          0,
+    0, 0, 0, 0, 0, 0, 0, 0,          0,          0,          0,          0,          0,          0,          0,          0,          0,          0,
+    0, 0, 0, 0, 0, 0, 0, 0,          0,          0,          0,          0,          0,          strMsg3010, strMsg3020, strMsg3030, strMsg3040,
 };
 
 ccEvMsgData* evStrMsgTblp[134] = {
-    0,           0,           0,           strMsg0090p, strMsg0110p, strMsg0120p, 0,           strMsg0150p, strMsg0240p,
-    strMsg0250p, strMsg0300p, strMsg0301p, strMsg0305p, strMsg0350p, strMsg0570p, strMsg0580p, strMsg0610p,
+    0, 0, 0, 0, 0, 0, 0, 0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,
+    0, 0, 0, 0, 0, 0, 0, strMsg0770p, strMsg0780p, strMsg0820p, strMsg0880p, strMsg0885p, strMsg0932p, strMsg1040p, strMsg1041p, strMsg1050p, strMsg1070p, strMsg1090p,
+    0, 0, 0, 0, 0, 0, 0, 0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,
+    0, 0, 0, 0, 0, 0, 0, 0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,
+    0, 0, 0, 0, 0, 0, 0, 0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,
+    0, 0, 0, 0, 0, 0, 0, 0,           0,           0,           0,           0,           0,           0,           0,           0,           0,           0,
+    0, 0, 0, 0, 0, 0, 0, 0,           0,           0,           0,           0,           0,           strMsg3010,  strMsg3020,  strMsg3030,  strMsg3040,
 };
 #endif

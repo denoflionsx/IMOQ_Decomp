@@ -95,9 +95,7 @@ public:
     void SetVolCcs();
     void Init();
     void Delete();
-#ifndef VERSION_US
     void ChackClFLG(int flg);
-#endif
     ccOpening_Control();
     ~ccOpening_Control();
     void PlayOpeningStream();

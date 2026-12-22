@@ -258,8 +258,16 @@ void ccMessage::Disp()
 
 #ifdef VERSION_JP
                         kanji[i]->SetPos(14.0f + x, ofs + (y + i * 21));
-#elif defined(VERSION_US)
-                        kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
+#elif defined(VERSION_PAL)
+                        if (msg.emode & 0x1000) {
+                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
+                        }
+                        else if (msg.emode & 0x2000) {
+                            kanji[i]->SetPos(6.0f + x, ofs + (y + i * 21));
+                        }
+                        else {
+                            kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
+                        }
 #else
                         if (!(msg.emode & 0x1000)) {
 #ifdef VERSION_KR

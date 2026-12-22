@@ -42,9 +42,9 @@ char* datadrainDemoMenuInfo[2] = {
 
 char* ctrlMenuHelp[4] = {
     "Aktuelle Einstellungen: #YA-1#W.\0\0\0",
-    "Aktuelle Einstellungen: #YA-2#W.\0Kameradrehung ist das Gegenteilvon A-1.\0",
+    "Aktuelle Einstellungen: #YA-2#W.\0Kameradrehung ist das Gegenteil von A-1.\0",
     "Aktuelle Einstellungen: #YB-1#W.\0\0\0",
-    "Aktuelle Einstellungen: #YB-2#W.\0Kameradrehung ist das Gegenteilvon B-1.\0",
+    "Aktuelle Einstellungen: #YB-2#W.\0Kameradrehung ist das Gegenteil von B-1.\0",
 };
 
 char* voiceMenuInfo[2] = {
@@ -59,13 +59,13 @@ char* strwinMenuInfo[2] = {
 
 char* ctrlMenuStr = "A-1             A-2             B-1             B-2           ";
 
-char* soundMenuStr = "GesamtlautstärkeBGM-Lautstärke  SE-Lautstärke   Output          Mono            Stereo          ";
+char* soundMenuStr = "GesamtlautstärkeHGM-Lautstärke  SE-Lautstärke   Output          Mono            Stereo          ";
 
 char* ctrlMenuStrBtn = " Persönl. Menü   Chat-Menü       Aktion/Ausf.    Abbrechen       Optionen        Kartenmodus    ";
 
 char* ctrlMenuStrCam = " Reinzoomen      Rauszoomen     Drehen          Ansicht ändern  Zurücksetzen    ";
 
-char* ctrlMenuStrMov = " Spieler bew.    Menüauswähl    ";
+char* ctrlMenuStrMov = " Spieler bew.    Menüauswahl    ";
 
 char* dialogDefault = "OK              Abbrechen ";
 
@@ -73,7 +73,7 @@ char* dialogOnOff = "AN              AUS             ";
 
 char* dialogVoice = "englisch        japanisch       ";
 
-char* chatMenuStr = "Skills!\0Erste Hilfe!\0Schwächen!\0Stärken!\0Keine Skills verwenden!\0Angriff!\0Magie!\0Geist-Okarina verwenden!\0Operation Wunder-Kampf\0Operation Unions-Kampf\0Operation Folge Mir\0Operation Erholung\0Ziel zuweisen\0Skill zuweisen\0Zusammensetzen\0Standby\0Alle sammeln!\0Aufteilen!\0Ausrüstung wechseln\0";
+char* chatMenuStr = "Skills!\0Erste Hilfe!\0Schwächen!\0Stärken!\0Keine Skills verwenden!\0Angriff!\0Magie!\0Geist-Okarina verwenden!\0Operation Wunder-Kampf\0Operation Unions-Kampf\0Operation Folge Mir\0Operation Erholung\0Ziel zuweisen\0Skill zuweisen\0Zusammensetzen\0Standby\0Alle sammeln!\0Aufteilen!\0Ausrüstung\0";
 
 char* chatMenuTag = "Skill-Verwendung\0Strategie       \0Mitglieder      \0";
 
@@ -141,7 +141,7 @@ char* targetMenuWarn = "Kein Ziel in Reichweite.\0\0\0";
 
 char* targetMenuDrainWarn = "Datenentzug nicht möglich!\0#YPROTECT BREAK#W muss auf \0Gegner angewendet werden!\0\0";
 
-char* dataDrainWarn = "#YVirus-Infektion#W ausgebreitet!\0#YData Drain außer Kontrolle!#W\0Alle haben ihre #YLP und SP erholt#W!\0#YPhysischer Angriff#W is down!\0#YPhysische Abwehr#W is down!\0#YPhysische Geneuigkeit#W is down!\0#YMagischer Angriff#W is down!\0#YMagische Abwehr#W is down!\0#YMagische Genauigkeit#W is down!\0#YDuk Lei#W wurde gezaubert!\0#YSuvi Lei#W wurde gezaubert!\0#YDek Do#W wurde gezaubert!\0#YMiu Lei#W wurde gezaubert!\0#YRanki Lei#W wurde gezaubert!\0#YMumyn Lei#W wurde gezaubert!\0#YMaj Lei#W wurde gezaubert!\0#YDuk Lei#W wurde auf alle gezaubert!\0#YSuvi Lei#W wurde auf alle gezaubert!\0#YDek Do#W wurde auf alle gezaubert!\0#YMiu Lei#W wurde auf alle gezaubert!\0#YRanki Lei#W wurde auf alle gezaubert!\0#YMumyn Lei#W wurde auf alle gezaubert!\0#YMaj Lei#W wurde auf alle gezaubert!\0#YLP werden entzogen #W von allen!\0#YSP werden entzogen #W von allen!\0#Y200 ERF#W verloren!\0#Y400 ERF#W verloren!\0#Y600 ERF#W verloren!\0#Y800 ERF#W verloren!\0#Y1000 ERF#W verloren!\0Alle #YLP und SP sind auf 1#W!\0 ist verschwunden!\0#RSYSTEMFEHLER#W\0Aber nichts ist passiert.\0";
+char* dataDrainWarn = "#YVirus-Infektion#W ausgebreitet!\0#YDatenentzug außer Kontrolle!#W\0Alle haben ihre #YLP und SP erholt#W!\0#YPhysischer Angriff#W is down!\0#YPhysische Abwehr#W is down!\0#YPhysische Geneuigkeit#W is down!\0#YMagischer Angriff#W is down!\0#YMagische Abwehr#W is down!\0#YMagische Genauigkeit#W is down!\0#YDuk Lei#W wurde gezaubert!\0#YSuvi Lei#W wurde gezaubert!\0#YDek Do#W wurde gezaubert!\0#YMiu Lei#W wurde gezaubert!\0#YRanki Lei#W wurde gezaubert!\0#YMumyn Lei#W wurde gezaubert!\0#YMaj Lei#W wurde gezaubert!\0#YDuk Lei#W wurde auf alle gezaubert!\0#YSuvi Lei#W wurde auf alle gezaubert!\0#YDek Do#W wurde auf alle gezaubert!\0#YMiu Lei#W wurde auf alle gezaubert!\0#YRanki Lei#W wurde auf alle gezaubert!\0#YMumyn Lei#W wurde auf alle gezaubert!\0#YMaj Lei#W wurde auf alle gezaubert!\0#YLP werden entzogen #W von allen!\0#YSP werden entzogen #W von allen!\0#Y200 ERF#W verloren!\0#Y400 ERF#W verloren!\0#Y600 ERF#W verloren!\0#Y800 ERF#W verloren!\0#Y1000 ERF#W verloren!\0Alle #YLP und SP sind auf 1#W!\0 ist verschwunden!\0#RSYSTEMFEHLER#W\0Aber nichts ist passiert.\0";
 
 char* dataDrainEvolutionStr[11][4] = {
     { "!!!!!\0Der Armreif leuchtet... !!!\0\0", "Armreif durch Buch der 1000\0verbessert!\0\0\0", "#GRyu Buch I#W wurde\0von dem Armreif erzeugt.\0\0", "#GRyu Buch I#W wurde zur Liste der\0#YSchlüsselgegenstände#W hinzugefügt.\0\0" },
@@ -356,10 +356,10 @@ char* itemDrawMenuHelp[4] = {
 char* recordMenuStr = "Steckplatz 1    Steckplatz 2    Nicht benutzt   Daten           MEMORY CARD-    ";
 
 char* clearFlagStr[4] = {
-    "Du hast nun eine Dateenflagge für\0.hack//INFECTION.\0Speichern?\0",
-    "Du hast nun eine Dateenflagge für\0.hack//MUTATION.\0Speichern?\0",
-    "Du hast nun eine Dateenflagge für\0.hack//OUTBREAK.\0Speichern?\0",
-    "Du hast nun eine Dateenflagge für\0.hack//QUARANTINE.\0Speichern?\0",
+    "Du hast nun eine Datenflagge für\0.hack//INFECTION.\0Speichern?\0",
+    "Du hast nun eine Datenflagge für\0.hack//MUTATION.\0Speichern?\0",
+    "Du hast nun eine Datenflagge für\0.hack//OUTBREAK.\0Speichern?\0",
+    "Du hast nun eine Datenflagge für\0.hack//QUARANTINE.\0Speichern?\0",
 };
 
 char* gateMenuHelp[5] = {
@@ -411,9 +411,9 @@ char* serverStr = "\x83\xA2\0\x83\xA6\0\x83\xA9\0\x83\xB0\0\x83\xB6\0";
 
 char* gtHackStr = "Drehen          Hinzuf./Abzieh. Ausführen       Abbrechen       ";
 
-char* gtTownMenuWarn = "Es wurden keine Serverregistriert.\0\0";
+char* gtTownMenuWarn = "Es wurden keine Server\0registriert.\0\0";
 
-char* gtListMenuWarn = "Es wurden keine Gebietscodesregistriert.\0\0";
+char* gtListMenuWarn = "Es wurden keine Gebietscodes\0registriert.\0\0";
 
 // Unused
 char* addAreaCodeStr;
@@ -455,7 +455,7 @@ char* pgRaceMenuHelp[8] = {
     "Rennen mit diesem Grunty starten?\0\0\0",
     "Rennen pausiert\0\0\0",
     "Willst du aufhören?\0\0\0",
-    "Der aktuelle Rekord ist \0:\0:\0",
+    "Dein letzter Rekord war\0:\0:\0",
 };
 
 char* dialogPgRace = "Weiter          Beenden         ";
@@ -463,7 +463,7 @@ char* dialogPgRace = "Weiter          Beenden         ";
 char* pgRaceStatusStr[4] = {
     "Rangliste       1. Platz        2. Platz        3. Platz        ",
     ":",
-    "Geschwindigkeit Beschleunigung  Drehung         ",
+    "Geschw.         Beschl.         Drehung         ",
     "\x81\x7E \x81\xA2 \x81\x9B %9%A        ",
 };
 
@@ -517,7 +517,7 @@ char* gateWordListMsg[133] = {
     "Gebiet, in dem du von Piros\0gebeten wurdest, Zeuge zu sein,\0wenn er das Monster besiegt.\0",
     "Gebiet in dem der Erholungs-Gegenstand\0zum Heilen von Piros versteckt ist.\0\0",
     "Laut dem Board ist hier\0das Kotetsuschwert zu finden.\0\0",
-    "Schlüsselwort aus Gardenias\0Fan. Club-Nachricht.\0\0",
+    "Schlüsselwort aus Gardenias\0Fan Club-Nachricht.\0\0",
     "Gebiet, in das Gardenia eingeladen hat.\0\0\0",
     "Laut dem Board ist hier\0die Spiralschneide zu finden.\0\0",
     "Es könnte einen versteckten Gegenstand\0geben.",
@@ -533,9 +533,9 @@ char* gateWordListMsg[133] = {
     "ZU untersuchendes Gebiet,\0wie von Lios gefordert. Daten-\0verschmutzung breitet sich aus.\0",
     "Gebiet aus Auras E-Mail.\0Ist sie hier?\0\0",
     "Gebiet aus Lindas E-Mail.\0Balmung kam hierher,\0als er Orcas Spur folgte.\0",
-    "Laut 01 ist Wiseman, der Informationen\0über den Epithaph der Dämmerung hat,in diesem Gebiet.\0",
-    "Gebiet, in dem das Funkenschwert versteckt ist.\0Tausche es mit Wisemann gegen\0Informationen über den Epithaph der Dämmerung.\0",
-    "Gebiet, geposted im Board,\0in dem eine mystreriöse Gestalt gesichtet wurde.\0\0",
+    "Laut 01 ist Wiseman, der Informationen\0über den Epithaph der Dämmerung hat,\0in diesem Gebiet.\0",
+    "Gebiet mit Funkenschwert. Tausche\0es mit Wisemann gegen Info\0über den Epithaph der Dämmerung.\0",
+    "Gebiet, geposted im Board,\0in dem eine mystreriöse Gestalt gesichtet\0wurde.\0\0",
     "Gebiet, das v durch wandernden KI-\0Plaid enthüllt wurde.\0Der Netz-Slum scheint hier zu sein...\0",
     "Gebiet, in dem der Goldgoblin\0zum Fangen herausgefordert hat.\0Sechste Runde\0",
     "Gebiet, in dem der Goldgoblin\0zum Fangen herausgefordert hat.\0Siebte Runde\0",
@@ -543,7 +543,7 @@ char* gateWordListMsg[133] = {
     "Gebiet, in dem der Goldgoblin\0zum Fangen herausgefordert hat.\0Neunte Runde\0",
     "Gebiet, in dem der Goldgoblin\0zum Fangen herausgefordert hat.\0Zehnte Runde\0",
     "Gebiet aus der Diskussion auf dem Board.\0Nuke Usagimaru Show wird aufgeführt.\0\0",
-    "Gebiet, zu dem Marlo\0#0 angewiesen hat, alleine zu kommen.\0\0",
+    "Gebiet, zu dem Marlo\0#0 angewiesen hat,\0alleine zu kommen.\0\0",
     "Laut der Diskussion auf dem Board\0wird im Stockwerk B1 des Dungeons\0ein Tausch-Treffen stattfinden.\0",
     "Gebiet aus Piros E-Mail.\0Die Katze, die ihn leiden ließ,\0ist hier.\0",
     "Gebiet, in das Gardenia eingeladen hat.\0\0\0",
@@ -556,8 +556,8 @@ char* gateWordListMsg[133] = {
     "Es könnte einen versteckten Gegenstand\0geben.",
     "Es könnte einen versteckten Gegenstand\0geben.",
     "Laut dem Board hat Orca\0dieses Gebiet untersucht.\0\0",
-    "Gebiet das von Helba gewählt wurde.\0Um sie zu treffen musst du alleine kommen.\0\0",
-    "Laut Helbas Nachforschungen,\0vergrößert sich die Kapazität dieses Gebiets.\0Vielleicht eine der 8 Phasen.\0",
+    "Gebiet das von Helba gewählt wurde.\0Um sie zu treffen musst du alleine\0kommen.",
+    "Laut Helbas Nachforschungen, vergrößert \0sich die Kapazität dieses Gebiets.\0Vielleicht eine der 8 Phasen.\0",
     "Gebiet, das Lios untersucht\0haben möchte.\0Datenverschmutzung breitet sich aus.\0",
     "Der Viruskern muss ohne Datenentzug\0gewonnen werden, um\0Hilfe von Lios zu erhalten.\0",
     "Aus einer Nachricht auf dem Board\0als verfluchtes Gebiet bekannt.\0\0",
@@ -567,10 +567,10 @@ char* gateWordListMsg[133] = {
     "Gebiet, in dem der Goldgoblin\0zum Fangen herausgefordert hat.\0Dreizehnte Runde\0",
     "Gebiet, in dem der Goldgoblin\0zum Fangen herausgefordert hat.\0Vierzehnte Runde\0",
     "Gebiet, in dem der Goldgoblin\0zum Fangen herausgefordert hat.\0Fünfzehnte Runde\0",
-    "Gebiet, in das Nuke Usagimaru eingeladen hat.\0\0\0",
+    "Gebiet, in das Nuke Usagimaru eingeladen\0hat.",
     "Schlüsselwort aus dem Board.\0Das Nekro-Auge, nach dem Marlo sucht,\0scheint hier zu sein.\0",
     "Gebiet aus Rachels E-Mail\0über die Gegenstands-Lieferung.\0Der Kunde wartet im Dungeon.\0",
-    "Gebiet, das Piros enthüllt hat.\0Ein seltener Gegenstand kann gefunden werden\0wenn du im Dungeon einen Zauber sprichst...\0",
+    "Gebiet, das Piros enthüllt hat. Ein\0seltener Gegenstand erscheint, wenn\0du im Dungeon einen Zauber sprichst...\0",
     "Gebiet, in das Gardenia eingeladen hat.\0\0\0",
     "Gebiet, in das Sanjuro eingeladen hat.\0Meister-Schwertquiz-Dungeon\0liegt hier.\0",
     "Gebiet, in das Moonstone eingeladen hat.\0Mondmesser ist hier versteckt.\0\0",
@@ -604,11 +604,11 @@ char* gateWordListMsg[133] = {
     "Gebiet, in das Piros eingeladenn hat,\0um einen bösen Spieler zu besiegen.\0\0",
     "Es könnte einen versteckten Gegenstand\0geben.",
     "Es könnte einen versteckten Gegenstand\0geben.",
-    "Schlüsselwort aus dem Board.\0Bear und Mimitu treffen sich hier.\0\0",
+    "Schlüsselwort aus dem Board.\0Bär und Mimiru treffen sich hier.\0\0",
     "Schlüsselwort aus dem Board.\0Eine rote Wand wurde hier gesichtet.\0\0",
     "Schlüsselwort aus dem Board.\0Ein Spieler ruft nach Subaru.\0Wird sie erscheinen?\0",
-    "Gebiet, in das Terajima Ryoko eingeladen hat.\0Dort ist ein interessanter Gegenstand.\0\0",
-    "Gebiet, in das sowohle BlackRose\0als auch Terajima Ryoko eingeladen haben.\0Die Schae gefällt mir nicht...\0",
+    "Gebiet, in das Terajima Ryoko eingeladen\0hat. Dort ist ein interessanter\0Gegenstand.\0\0",
+    "Gebiet, in das sowohle BlackRose\0als auch Terajima Ryoko eingeladen\0haben. Die Schae gefällt mir nicht...\0",
     "Schlüsselwort aus Auras E-Mail.\0Ein neues leben wird bald in diesem\0Gebiet geboren werden.\0",
     "Platzhaltermeldung\0\0\0",
     "Platzhaltermeldung\0\0\0",

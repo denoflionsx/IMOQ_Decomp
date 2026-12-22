@@ -56,7 +56,7 @@ StrData Stream[103] = {
     { "Filmato 52", "Fase 4 Fidchell\0Epitaffio pietra", 67 },
     { "Filmato 53", "Fase 4 Fidchell\0Profezia e rovina", 60 },
     { "Filmato 54", "Fort Ouph\0Cambiamento di Mia", 61 },
-    { "Filmato 55", "Riunione con ragazza\0Cubia ritorna", 62 },
+    { "Filmato 55", "Incontra la ragazza\0Cubia ritorna", 62 },
     { "Filmato 56", "Cubia 2\0Fiamma della rovina", 73 },
     { "Filmato 57", "Cubia 2\0Ritirata", 74 },
     { "Filmato 58", "Nel Ghetto di rete\0Condizioni", 63 },

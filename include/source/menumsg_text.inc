@@ -37,7 +37,7 @@ char* vibrationMenuInfo[2] = {
 
 char* datadrainDemoMenuInfo[2] = {
     "Demo will run during data drain.\0\0\0",
-    "Demo will not run during data\0drain.\0\0",
+    "Demo will not run during data drain.\0\0",
 };
 
 char* ctrlMenuHelp[4] = {
@@ -176,7 +176,7 @@ char* statusMenuStr[6] = {
 char* statusClassStr = "Twin Blade\0Blademaster\0Heavy Blade\0Heavy Axeman\0Long Arm\0Wavemaster\0";
 
 char* statusMenuHelp[5][15] = {
-    { "Equipped Weapon\0\x81\xA2 button: view status of weapon.\0", "Equipped Head Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Body Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Hand Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Leg Armor\0\x81\xA2 button: view status of armor.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evade opponent's attack.\0\0" },
+    { "Equipped Weapon\0\x81\xA2 button: view status of weapon.\0", "Equipped Head Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Body Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Hand Armor\0\x81\xA2 button: view status of armor.\0", "Equipped Leg Armor\0\x81\xA2 button: view status of armor.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evade opponent's attacks.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Magic power.\0\0", "Defense against opponent's\0magics.\0", "Magic accuracy.\0\0", "Evade opponent's magics.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Affects Earth Element\0attack and defense.\0", "Affects Water Element\0attack and defense.\0", "Affects Fire Element\0attack and defense.\0", "Affects Wood Element\0attack and defense.\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Affects Thunder Element\0attack and defense.\0", "Affects Darkness Element\0attack and defense.\0", "Prevents curse, sleep, charm,\0confusion, and magic down.\0", "Prevents poison, paralysis, slow,\0physical, and element down.\0" },
@@ -208,7 +208,7 @@ char* partyMenuHelp[3] = {
 char* partyMenuWarn[5] = {
     "You can only form parties in towns.\0\0",
     "You cannot use this command\0unless in a party.\0\0",
-    "Only 3 members to a party.\0Please remove current member by\0choosing \"Remove\" or \"Disband\".\0",
+    "Only 3 members to a party.\0Please remove current member by\0choosing \"Remove\" or \"Disband.\"\0",
     "There are no members to join\0your party.\0\0",
     "There is no response to the\0Flash Mail.\0Player is absent from The World.\0",
 };
@@ -242,7 +242,7 @@ char* timeIdolMenuHelp[4] = {
     "Current time: #R\0\0\0",
 };
 
-char* timeIdolMenuStr = "#YFirst Place\0#YSecond Place\0#YThird Place\0#YFourth Place\0#YFifth Place\0#YDivine Emperor#W.\0#YLightning Noble#W.\0#YSupersonic Hawk#W.\0#YQuicksilver Wolf#W.\0#YHigh Speed Tiger#W.\0";
+char* timeIdolMenuStr = "#YFirst Place\0#YSecond Place\0#YThird Place\0#YFourth Place\0#YFifth Place\0#YMaster Supreme#W.\0#YHyper Falcon#W.\0#YSonic Hawk#W.\0#YMach Wolf#W.\0#YFurious Tiger#W.\0";
 
 char* timeIdolRankDefStr[10] = {
     "Balmung",
@@ -280,7 +280,7 @@ char* fountainMenuHelp[29] = {
     "Hmmm...\0\0\0",
     "Let's see... then is it this?\0\0\0",
     "Just between us...\0\0\0",
-    "With a weapon of this level,\0There's nothing I can do.\0\0",
+    "With a weapon of this level,\0there's nothing I can do.\0\0",
     "You'll have to go to a spring\0in a stronger server.\0\0",
     "In consolation, take this...\0\0\0",
     "See you later, alligator...\0\0\0",
@@ -293,7 +293,7 @@ char* fountainMenuStr = "Neither         Golden Axe      Silver Axe      ";
 
 char* fountainNameStr = "Monsieur Lv. 1\0Monsieur Lv. 2\0Monsieur Lv. 3\0Monsieur Lv. 4\0Monsieur Lv. 5\0Grandpa Lv. 1\0Grandpa Lv. 2\0Grandpa Lv. 3\0Grandpa Lv. 4\0Grandpa Lv. 5\0";
 
-char* breederMenuStr = "About Grunties  \0About Food      \0About Breeding  \0";
+char* breederMenuStr = "About Grunties  \0About Food      \0About Breeding  \0Flag Race       \0Rankings        \0";
 
 char* breedingMenuStr = "Size            Body Odor       Rebel           Brutality       Intelligence    Purity          ";
 
@@ -332,7 +332,7 @@ char* sellMenuHelp[2] = {
 
 char* buyMenuHelp[5] = {
     "How many will you buy?\0\0\0",
-    "Buying \0 #Wat \0 GP.\0",
+    "Buying \0 #Wat \0GP.\0",
     "Not enough money.\0\0\0",
     "You cannot buy because you \0will exceed the item type limit\0of 40.\0",
     "You cannot buy because you \0will exceed the limit of 99 \0items of the same type.\0",
@@ -356,9 +356,9 @@ char* recordMenuStr = "slot 1          slot 2          Unused          Data     
 
 char* clearFlagStr[4] = {
     "You now have the Data Flag for\0.hack//INFECTION.\0Save?\0",
-    "You now have the Data Flag for\0.hack//???.\0Save?\0",
-    "You now have the Data Flag for\0.hack//???.\0Save?\0",
-    "You now have the Data Flag for\0.hack//???.\0Save?\0",
+    "You now have the Data Flag for\0.hack//MUTATION.\0Save?\0",
+    "You now have the Data Flag for\0.hack//OUTBREAK.\0Save?\0",
+    "You now have the Data Flag for\0.hack//QUARANTINE.\0Save?\0",
 };
 
 char* gateMenuHelp[5] = {
@@ -400,8 +400,8 @@ char* gtTownMenuStr = " \x83\xA2 Server\0 \x83\xA6 Server\0 \x83\xA9 Server\0 \x
 
 char* gtTownMenuHelp[5] = {
     "Warp to \x83\xA2 Server's root town,\0Aqua Capital Mac Anu.\0\0",
-    "Warp to \x83\xA6 Server's root town\0Highland City Dun Loireag.\0\0",
-    "Warp to \x83\xA9 Server's root town\0Cultural City Carmina Gadelica.\0\0",
+    "Warp to \x83\xA6 Server's root town,\0Highland City Dun Loireag.\0\0",
+    "Warp to \x83\xA9 Server's root town,\0Cultural City Carmina Gadelica.\0\0",
     "Warp to \x83\xB0 Server's root town,\0Aerial City Fort Ouph\0\0",
     "Warp to \x83\xB6 Server's root town,\0Relic City Lia Fail.\0\0",
 };
@@ -427,6 +427,8 @@ char* trapDischargeStr = "Disarmed trap.\0\0";
 
 char* puccigusoCallWarnStr = "There are no Grunties you can\0call in this server.\0\0";
 
+char* puccigusoCallHelpStr = "Please select the Grunty you would\0like to call.\0\0";
+
 char* installWarnStr = "#RINSTALLATION ERROR#W\0Character data overwrite is\0forbidden.\0";
 
 char* tpcTalkStr = "I'll trade \0 #Wfor \0\0";
@@ -443,6 +445,42 @@ char* cheatHpStr = "01*#4>67%:";
 char* newMailStr = "You have new mail.";
 
 char* kyviaStatusStr = "Physical Tol.\0Magic Tol.\0Earth Tol.\0Water Tol.\0Fire Tol.\0Wood Tol.\0Thunder Tol.\0Darkness Tol.\0";
+
+char* pgRaceMenuHelp[8] = {
+    "It costs 100GP to participate.\0Proceed?\0\0",
+    "I await for your returning\0challenge.\0\0",
+    "Unfortunately you do not have\0enough money to participate. I\0await for you to challenge again.\0",
+    "Select Grunty\0\0",
+    "Start the race with this Grunty?\0\0\0",
+    "Race Paused\0\0\0",
+    "Do you wish to quit?\0\0\0",
+    "The current record is\0:\0:\0",
+};
+
+char* dialogPgRace = "Continue        Quit            ";
+
+char* pgRaceStatusStr[4] = {
+    "Rankings        1st Place       2nd Place       3rd Place       ",
+    ":",
+    "Speed           Acceleration    Turning         ",
+    "\x81~ \x81\xA2 \x81\x9B %9%A        ",
+};
+
+char* itemCompleteMenuStr = "Weapons         Armors          Items           Key Items       ";
+
+char* itemCompleteMenuHelp[4] = {
+    "There are no items you can\0register.\0\0",
+    "Items were registered to the\0list from your possession.\0\0",
+    "Items were registered to the\0list from Elf's Haven.\0\0",
+    "Number of items registered:\0#Y more items need to be registered\0to complete the list.\0",
+};
+
+char* itemCompleteMenuTag[4] = {
+    "Twin Blade      \0Blademaster     \0Heavy Blade     \0Heavy Axeman    \0Long Arm        \0Wavemaster      ",
+    "Head            \0Body            \0Hand            \0Hand            \0                \0                ",
+    "Items           \0Scrolls         \0Treasure        \0                \0                \0                ",
+    "Grunty Food     \0Virus Core      \0                \0                \0                \0                ",
+};
 
 char* gateWordListMsg[133] = {
     "Dummy\0\0\0",
@@ -461,7 +499,7 @@ char* gateWordListMsg[133] = {
     "Dummy\0\0\0",
     "Area revealed by Orca.\0For beginners.\0\0",
     "Area revealed by BlackRose.\0Very suspicious...\0\0",
-    "Area written in e-mail from\0Roy@BANDAI. Unlock the mystery\0behind the Aerial Fleet!\0",
+    "Area written in e-mail from\0ROY@BANDAI. Unlock the mystery\0behind the Aerial Fleet!\0",
     "Area posted on the Board where\0the girl like figure was\0witnessed.\0",
     "Area from Mia's mail.\0Told to come alone.\0\0",
     "Area known as the \"Protected Area\"\0according to a post on the Board.\0\0",
@@ -495,7 +533,7 @@ char* gateWordListMsg[133] = {
     "Area written in Aura's e-mail.\0Is this where she is...?\0\0",
     "Area written in e-mail from Linda.\0Balmung headed there while\0investigating Orca's tracks.\0",
     "According to 01,  Wiseman, who has\0knowledge about the Epitaph of\0Twilight is in this area.\0",
-    "Area where Spark Blade is hidden.\0Trade it with Wiseman for info on\0Epitaph of Twilight.\0",
+    "Area where Spark Sword is hidden.\0Trade it with Wiseman for info on\0Epitaph of Twilight.\0",
     "Area posted on the Board where\0a mysterious figure was witnessed.\0\0",
     "Area revealed by wandering AI\0Plaird.\0Net Slum seems to be here...\0",
     "Area challenged by the Golden\0Goblin to play tag.\0Sixth Round\0",
@@ -507,11 +545,11 @@ char* gateWordListMsg[133] = {
     "Area where Marlo instructed\0#0 to come alone.\0\0",
     "According to the Board thread,\0Trading Convention will be held\0at B1 floor of the dungeon.\0",
     "Area written in Piros' e-mail.\0The cat that made him suffer\0is here.\0",
-    "Area invited to by Gardenia\0\0\0",
+    "Area invited to by Gardenia.\0\0\0",
     "Area invited to by Sanjuro.\0Good swords are located here.\0\0",
-    "According to the Board, Level 10\0Bind is located here...\0Seems like a hoax though...\0",
-    "Area invited to by Moonstone\0\0\0",
-    "Area written in e-mail from\0Roy@BANDAI. Unlock the mystery\0behind the Aerial Fleet!\0",
+    "According to the Board, Level 10\0Vine is located here...\0Seems like a hoax though...\0",
+    "Area invited to by Moonstone.\0\0\0",
+    "Area written in e-mail from\0RIKA@BANDAI. Unlock the mystery\0behind the Aerial City!\0",
     "Dummy\0\0\0",
     "There might be a hidden item.\0\0\0",
     "There might be a hidden item.\0\0\0",
@@ -536,7 +574,7 @@ char* gateWordListMsg[133] = {
     "Area invited to by Sanjuro.\0Master Sword Quiz Dungeon is\0located.\0",
     "Area invited to by Moonstone.\0Moon Knife is hidden here.\0\0",
     "Keyword in a post on the Board.\0Ryoko Terashima is waiting for\0help.\0",
-    "Area written in e-mail from\0Roy@BANDAI. Unlock the mystery\0of the Floating Creature!\0",
+    "Area written in e-mail from\0MIN@BANDAI. Unlock the mystery\0of the Floating Creature!\0",
     "There might be a hidden item.\0\0\0",
     "There might be a hidden item.\0\0\0",
     "There might be a hidden item.\0\0\0",

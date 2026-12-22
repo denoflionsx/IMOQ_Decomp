@@ -9,9 +9,7 @@
 #include "source/party.h"
 #include "source/player.h"
 #include "source/spcchar.h"
-#ifndef VERSION_JP
 #include "source/uprollstr.h"
-#endif
 #include "source/ccSaveData.h"
 #include "source/event.h"
 #include "source/gameover.h"
@@ -62,9 +60,7 @@ ccChar* cmndTargetPrev;
 int cmndTargetFix;
 int cmndTargetPriNum;
 int compulsionGameOver;
-#ifndef VERSION_JP
 int menuClrWait;
-#endif
 
 static int ccCheckTargetRange(ccChar* cmnd);
 static int Int2StrFF(char* str, int r, int k);
@@ -103,12 +99,10 @@ static inline void OpenTargetMenu(ccPlayer* player, int& command, int menu, int 
     command = 5;
 }
 
-#ifndef VERSION_JP
 inline void SetSaveMapMode(ccSaveData* s, int n, char v)
 {
     s->mapMode[n] = v;
 }
-#endif
 
 static inline ccSpcChar* SpcChar(int n)
 {
@@ -139,11 +133,9 @@ void ccThGameCtrl(ccTscb* tsm)
 
     ccInitRecoveryReq();
 
-#ifndef VERSION_JP
     worldman->townMapMode = saveData->GetMapMode(0);
     worldman->fieldMapMode = saveData->GetMapMode(1);
     worldman->dungeonMapMode = saveData->GetMapMode(2);
-#endif
 
     cmndPcRoot = 0;
     cmndPcLast = 0;
@@ -219,11 +211,7 @@ void ccThGameCtrl(ccTscb* tsm)
             ccSndGameOver();
             {
                 ccTscb* tscbG;
-#ifdef VERSION_US
-                int i;
-                ccSpcChar* ch;
-                int df;
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
                 int wcnt;
                 int i;
                 ccSpcChar* ch;
@@ -234,17 +222,14 @@ void ccThGameCtrl(ccTscb* tsm)
 
                 SetStatus(6, game);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
                 wcnt = 0;
 #endif
-
                 while (tscbG->param[0] <= 0) {
 #ifndef VERSION_JP
-#ifndef VERSION_US
                     if (wcnt++ == 20) {
                         compulsionGameOver = 2;
                     }
-#endif
                     for (i = 0; i < 5; i++) {
                         ch = SpcChar(i);
                         if (ch && ccCheckTarget(ch)) {
@@ -267,10 +252,9 @@ void ccThGameCtrl(ccTscb* tsm)
                     tsm->Breath(1);
                 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
                 compulsionGameOver = 2;
 #endif
-
                 game->InitScene();
                 tsm->mask |= 1;
                 ccDeleteAllThread();
@@ -300,29 +284,9 @@ void ccThGameCtrl(ccTscb* tsm)
 
 #ifdef VERSION_JP
         if (ccMenu->menu != 0x40) {
-            ccCharBaseParam* b;
-            int ib;
-            int i;
-            b = cmnd->base;
-            if (ccCheckTargetTypeId(b->type, b->id)) {
-                ib = 0;
-
-                   for (i = 0; i < 3; i++) {
-                       if (ccPartyManager.memberChar[i]) {
-                           if (ccCheckInAreaCmnd(ccPartyManager.memberChar[i], 0xE0, 6, game->GetInBattleDist())) {
-                               ib = 1;
-                               break;
-                           }
-                       }
-                   }
-                game->SetInBattle(ib);
-            }
-            else {
-                ResetInBattle(game);
-            }
-        }
 #else
         if (ccMenu->menu != 0x42) {
+#endif
             ccCharBaseParam* b;
             int ib;
             int i;
@@ -352,25 +316,21 @@ void ccThGameCtrl(ccTscb* tsm)
                 ResetInBattle(game);
             }
         }
-#endif
 
         if (ccCheckGtHackAnm()) {
             continue;
         }
 
-#ifndef VERSION_JP
         if (menuClrWait > 0) {
             menuClrWait--;
             continue;
         }
-#endif
         int an;
 
         if (ccSys->pad[0].push & saveData->assignPADmap) {
             if (eventMng->CheckOperate(13, 0)) {
                 worldman->ChangeMapMode();
 
-#ifndef VERSION_JP
                 an = game->GetArea();
                 switch (an) {
                 case 0:
@@ -383,7 +343,6 @@ void ccThGameCtrl(ccTscb* tsm)
                     SetSaveMapMode(saveData, 2, worldman->dungeonMapMode);
                     break;
                 }
-#endif
             }
         }
 
@@ -491,11 +450,7 @@ void ccThGameCtrl(ccTscb* tsm)
                                 break;
                             case 1:
                                 an = game->GetField();
-#ifdef VERSION_JP
-                                if (an > 0 && an <= 12) {
-#else
                                 if ((an > 0 && an <= 12) || an == 0x43 || (an == 13 && !eventMng->CheckOperate(14, 0))) {
-#endif
                                     i = 2;
                                 }
                                 else {
@@ -605,8 +560,7 @@ void ccThGameCtrl(ccTscb* tsm)
                             else if (fn & 0x1000000) {
                                 OpenTargetMenu(pl, cmndNum, 0x2C, 1);
                             }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
                             else if (fn & 0x10000000) {
                                 OpenTargetMenu(pl, cmndNum, 0x58, 1);
                             }
@@ -742,9 +696,7 @@ static ccChar* ccSelectTarget(int f)
     int tr;
     int cset;
     int fn;
-#ifndef VERSION_JP
     ccSpcChar* spc;
-#endif
     int cia;
     int cn;
     if (ccCheckTarget(plw.pw)) {
@@ -808,7 +760,6 @@ static ccChar* ccSelectTarget(int f)
                                 cset = 0;
                             }
 
-#ifdef VERSION_US
                             if (fn & 4) {
                                 spc = SpcCharOf(cmnd);
 
@@ -816,7 +767,6 @@ static ccChar* ccSelectTarget(int f)
                                     cset = 0;
                                 }
                             }
-#endif
                         }
                         else if (fn & 0xE0) {
                             // FAKEMATCH
@@ -1067,16 +1017,9 @@ static int ccCheckTargetRange(ccChar* cmnd)
                     ds = 400.0f;
                 }
             }
-
-#ifdef VERSION_US
-            else if (cmnd->base->type & 0x8001F00) {
-                ds = 300.0f;
-            }
-#else
             else if (cmnd->base->type & 0x18001F00) {
                 ds = 300.0f;
             }
-#endif
 
             if ((rd = cmnd->GetCmndDist()) <= base->width + (ds + plbase->width)) {
                 sceVu0CopyVector(dircPl, pl->dirc);
@@ -1660,29 +1603,6 @@ void ccInitFlyFont()
     }
 }
 
-#ifdef VERSION_JP
-void ccEntryFlyFont(int col, char* str, float* pos, float x, float y, int xofs)
-{
-    ccFlyFont* ff;
-    int i;
-    ff = flyFontCtrl;
-    for (i = 0; i < 16; i++, ff++) {
-        if (!ff->cnt) {
-            ff->cnt = 40;
-            ff->color = col;
-            strcpy(ff->str, str);
-            sceVu0CopyVector(ff->pos, pos);
-            ff->pos[2] += 140.0f;
-            ff->sx = x;
-            ff->sy = y;
-
-            ff->xofs = xofs;
-            break;
-        }
-    }
-}
-#endif
-
 static char ffMissStr[5] = "MISS";
 
 void ccEntryFlyFontNum(int col, int num, float* pos, float x, float y, int xofs)
@@ -1779,7 +1699,6 @@ void ccCtrlFlyFont(int t)
     ccSys->spadAdrs = (upointer)s;
 }
 
-#ifndef VERSION_JP
 // Fly-font digit glyphs, k wide; returns the length
 static int Int2StrFF(char* str, int r, int k)
 {
@@ -1860,4 +1779,3 @@ ccDamUprStr* ccEntryFlyFontNew(int col, int num, float*, ccChar* ch, float sx, f
 }
 
 #include "source/uprollstr.cpp"
-#endif

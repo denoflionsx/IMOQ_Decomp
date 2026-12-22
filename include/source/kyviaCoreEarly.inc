@@ -831,7 +831,7 @@ void KyviaCore::ActionDecision()
 {
     int CharFlg;
     do {
-        CharFlg = ccRand() % 11;
+        CharFlg = ccRand() % 15;
         targetChar = SelectTarget(CharFlg, 999999.0f);
     } while (!targetChar);
 }

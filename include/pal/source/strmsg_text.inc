@@ -43,7 +43,7 @@ ccEvMsgData strMsg0150[12] = {
 
 ccEvMsgData strMsg0240[7] = {
     { 0, "BlackRose", "What is that thing?\0\0\0" },
-    { 0, "BlackRose", "Stay back!\0\0\0" },
+    { 0, "BlackRose", "Stay back!\0\0" },
     { 0, "BlackRose", "Oh no!\0\0\0" },
     { 0, "BlackRose", "So that's it? Pretty weak, huh?\0\0\0" },
     { 0, "BlackRose", "What do you know. You didn't\0even need my help at all, did\0you?\0" },
@@ -83,7 +83,7 @@ ccEvMsgData strMsg0300[1] = {
 };
 
 ccEvMsgData strMsg0301[22] = {
-    { 0x800, 0, "\0    You now have #YVirus Core M#W.\0\0" },
+    { 2048, 0, "\0    You now have #YVirus Core M#W.\0\0" },
     { 0, "#0", "That was like the - like the\0time when Orca...\0\0" },
     { 0, "BlackRose", "......\0\0\0" },
     { 0, "Balmung", "That skill... Now I understand.\0\0\0" },
@@ -158,7 +158,7 @@ ccEvMsgData strMsg0610[28] = {
     { 0, "Balmung", "What has become of him?\0\0\0" },
     { 0, "#0", "Do you trust me?\0\0\0" },
     { 0, "Balmung", "What you say will determine.\0\0\0" },
-    { 0x800, 0, "#0 recounted how Orca\0was data drained.\0\0" },
+    { 2048, 0, "#0 recounted how Orca\0was data drained.\0\0" },
     { 0, "Balmung", "I see. How much of that is true,\0I do not know.\0\0" },
     { 0, "Balmung", "But do not dare to forget...\0\0\0" },
     { 0, "Balmung", "That bracelet's power is the same\0as the one... that placed Orca\0into a coma!\0" },
@@ -172,7 +172,7 @@ ccEvMsgData strMsg0610[28] = {
     { 0, "#0", "Lios?\0\0\0" },
     { 0, "Helba", "Lios is on the side of the\0System. With that bracelet,\0you'll be treated as a virus.\0" },
     { 0, "Helba", "Also, you'll need this.\0\0\0" },
-    { 0x800, 0, "\0     You now have #YVirus Core O#W.\0\0" },
+    { 2048, 0, "\0     You now have #YVirus Core O#W.\0\0" },
     { 0, "Helba", "You're thinking, \"How does she\0know?\" Right?\0\0" },
     { 0, "Helba", "It's not that hard to imagine.\0Like I said.\0\0" },
     { 0, "Helba", "Someone is always watching you.\0\0\0" },
@@ -244,14 +244,14 @@ ccEvMsgData strMsg0820[69] = {
     { 0, "BlackRose", "That's weird... Look, I can't Gate\0Out.\0\0" },
     { 0, "BlackRose", "What was that sound?!\0\0\0" },
     { 0, "Lios", "Welcome... I am Lios.\0\0\0" },
-    { 0, "Lios", "The System Administrator of \"The\0World.\"\0\0" },
+    { 0, "Lios", "The System Administrator of \"The\0World\".\0\0" },
     { 0, "Lios", "You have ignored our warnings...\0\0\0" },
     { 0, "Lios", "...and have gone too far.\0\0\0" },
     { 0, "Lios", "If you two hadn't interfered...\0then the situation would not have\0deteriorated.\0" },
     { 0, "#0", "You not only did nothing about the\0coma victims, but -\0\0" },
     { 0, "#0", "- you also tried to cover up that\0fact. What about your actions?\0\0" },
     { 0, "Lios", "Viruses that were spread by hackers\0caused the series of problems. If you\0want to blame someone, blame them.\0" },
-    { 0, "BlackRose", "Are you saying... that if I blame\0somone, those who are in comas\0will awake and return to normal?!\0" },
+    { 0, "BlackRose", "Are you saying... that if I blame\0someone, those who are in comas\0will awake and return to normal?!\0" },
     { 0, "BlackRose", "Then... okay! Sure! I'll accuse\0them all you want! \0\0" },
     { 0, "BlackRose", "Kazu's still in the hospital!\0\0\0" },
     { 0, "BlackRose", "Bring him back! Bring him back to\0normal!\0\0" },
@@ -316,7 +316,7 @@ ccEvMsgData strMsg0880[3] = {
 
 ccEvMsgData strMsg0885[3] = {
     { 0, "BlackRose", "Are you a shadow?! Or the real\0thing?! Will you just make up your\0mind!\0" },
-    { 0, "BlackRose", "It's as if... the thing's playing\0tag with us. And now we're \"it.\"\0\0" },
+    { 0, "BlackRose", "It's as if... the thing's playing\0tag with us. And now we're \"it\".\0\0" },
     { 0, "#0", "Playing or not... I'll chase it!\0\0\0" },
 };
 
@@ -333,7 +333,7 @@ ccEvMsgData strMsg0932[7] = {
 ccEvMsgData strMsg1040[29] = {
     { 0, "Tartarga", "Are you looking for Helba?\0\0\0" },
     { 0, "#0", "Yes.\0\0\0" },
-    { 0, "Tartarga", "It so happnes I briefly heard from\0her recently. The \"Epitaph of\0Twilight.\"\0" },
+    { 0, "Tartarga", "It so happens I briefly heard from\0her recently. The \"Epitaph of\0Twilight\".\0" },
     { 0, "Tartarga", "To sum it up in a nutshell... it\0is a tale.\0\0" },
     { 0, "#0", "The tale... of an end?\0\0\0" },
     { 0, "Tartarga", "Indeed.\0\0\0" },
@@ -341,7 +341,7 @@ ccEvMsgData strMsg1040[29] = {
     { 0, "Tartarga", "Yes. It'll be a very tricky\0business.\0\0" },
     { 0, "BlackRose", "Say, uh... There's something\0that's been bothering me.\0\0" },
     { 0, "BlackRose", "The people around here. They all\0look so different from anybody\0I've seen anywhere else.\0" },
-    { 0, "Tartarga", "This placed was once where all of\0the unsuccessful non-player\0characters drifted.\0" },
+    { 0, "Tartarga", "This place was once where all of\0the unsuccessful non-player\0characters drifted.\0" },
     { 0, "Tartarga", "Then players who considered them\0amusing came up with their own\0variations of failed characters.\0" },
     { 0, "Tartarga", "Some of them simply don't know\0which category they fall in to.\0\0" },
     { 0, "Tartarga", "Only their character data remains\0intact and active as they wander\0the network.\0" },
@@ -353,7 +353,7 @@ ccEvMsgData strMsg1040[29] = {
     { 0, 0, "Emma, please give me a little more\0courage.\0\0" },
     { 0, "#0", "Helba!\0\0\0" },
     { 0, "Helba", "They're the words of the creator\0of this world - Harald Hoerwick.\0\0" },
-    { 0x800, 0, "\0You received #GHarald's Note 2#W.\0\0" },
+    { 2048, 0, "\0You received #GHarald's Note 2#W.\0\0" },
     { 0, "Helba", "Well? You wanted to see me?\0\0\0" },
     { 0, "Tartarga", "Or to elaborate further, it is a\0saga that recounts how the Age of\0the Spirits came to an end.\0" },
     { 0, "Tartarga", "Sort of a sanctuary for failures.\0\0\0" },
@@ -370,7 +370,7 @@ ccEvMsgData strMsg1041[23] = {
     { 0, "Helba", "You sided with Lios, I see.\0\0\0" },
     { 0, "Helba", "You cracked easily for someone who\0was so sure of himself.\0\0" },
     { 0, "Balmung", "Don't judge! I'm not like you!\0\0\0" },
-    { 0, "Helba", "Stalking the boy is shameful\0behavior.\0\0" },
+    { 0, "Helba", "Stalking the boy is shameful\0behaviour.\0\0" },
     { 0, "Helba", "You've disgraced the name of the\0Descendent of Fianna.\0\0" },
     { 0, "#0", "What? Balmung... you used us?\0\0\0" },
     { 0, "Balmung", "It was necessary to restore order.\0\0\0" },
@@ -466,7 +466,7 @@ ccEvMsgData strMsg1280[34] = {
     { 0, "#0", "I want two things: to help Orca,\0and to play in \"The World\" that's\0not corrupted.\0" },
     { 0, "#0", "But... it's really not something I\0can accomplish alone. Could you lend\0me a hand?\0" },
     { 0, "Balmung", "You're... Of course!\0\0\0" },
-    { 0x800, 0, "You now have #YBalmung's\0#YMember Address#W.\0\0" },
+    { 2048, 0, "You now have #YBalmung's\0#YMember Address#W.\0\0" },
     { 0, "Balmung", "The reason Orca and I were\0investigating the rumour...\0\0" },
     { 0, "Balmung", "...was not because we wanted to\0find the source...\0\0" },
     { 0, "Balmung", "...but to prove that the rumour was\0indeed only that - a rumour.\0\0" },
@@ -611,11 +611,11 @@ ccEvMsgData strMsg1620[9] = {
     { 0, "Lios", "...I guess you've succeeded, for\0now.\0\0" },
     { 0, "Balmung", "Let us rejoice at our triumph.\0\0\0" },
     { 0, "BlackRose", "Kazu... Hold on, we're nearly\0there.\0\0" },
-    { 0, "Helba", "\x83\xA6 Server. Detecting fluctuation of\0massive data.\0\0" },
+    { 0, "Helba", "#Y\x83\xA6 Server#W. Detecting fluctuation of\0massive data.\0\0" },
     { 0, "Helba", "The immensity... There's a possibility\0that it's the \"Cursed Wave\" itself.\0It's moving...\0" },
     { 0, "Wiseman", "It's running... This marks the\0beginning of the counterattack.\0\0" },
     { 0, "#0", "Counterattack? No!\0\0\0" },
-    { 0, "#0", "We have just realized the true\0rule of the game Harald created.\0\0" },
+    { 0, "#0", "We have just realised the true\0rule of the game Harald created.\0\0" },
 };
 
 ccEvMsgData strMsg1800[2] = {
@@ -628,12 +628,12 @@ ccEvMsgData strMsg1930[14] = {
     { 0, "Elk", "You're Mia, of course!\0\0\0" },
     { 0, "Mia", "I have no memory.\0\0\0" },
     { 0, "Elk", "......\0\0\0" },
-    { 0, "Mia", "It's true... I only exist in \"The\0World.\"\0\0" },
+    { 0, "Mia", "It's true... I only exist in \"The\0World\".\0\0" },
     { 0, "Mia", "The only memory I have is when I\0am in \"The World\".\0\0" },
     { 0, "Mia", "No! Stop it!\0\0\0" },
     { 0, "Elk", "Mia!\0\0\0" },
     { 0, "Mia", "I... I want to stay as me!\0\0\0" },
-    { 0, "Mia", "Stay back!\0\0\0\0" },
+    { 0, "Mia", "Stay back!\0\0\0" },
     { 0, "Mia", "Don't! Don't look at me!\0\0\0" },
     { 0, "#0", "Mia!\0\0\0" },
     { 0, "Mia", "Elk... I'm sorry.\0\0\0" },
@@ -645,12 +645,12 @@ ccEvMsgData strMsg1931[14] = {
     { 0, "Elk", "You're Mia, of course!\0\0\0" },
     { 0, "Mia", "I have no memory.\0\0\0" },
     { 0, "Elk", "......\0\0\0" },
-    { 0, "Mia", "It's true... I only exist in \"The\0World.\"\0\0" },
+    { 0, "Mia", "It's true... I only exist in \"The\0World\".\0\0" },
     { 0, "Mia", "The only memory I have is in when\0I am in \"The World\".\0\0" },
     { 0, "Mia", "No! Stop it!\0\0\0" },
     { 0, "Elk", "Mia!\0\0\0" },
     { 0, "Mia", "I... I want to stay as me!\0\0\0" },
-    { 0, "Mia", "Stay back!\0\0\0\0" },
+    { 0, "Mia", "Stay back!\0\0\0" },
     { 0, "Mia", "Don't! Don't look at me!\0\0\0" },
     { 0, "#0", "Mia!\0\0\0" },
     { 0, "Mia", "Elk... I'm sorry.\0\0\0" },
@@ -810,12 +810,12 @@ ccEvMsgData strMsg2080[5] = {
 };
 
 ccEvMsgData strMsg3010[8] = {
-    { 0, "Tsukasa", "I'm afraid I can't tell you how my guardian\0came to me.\0\0" },
+    { 0, "Tsukasa", "I'm afraid I can't tell you how my\0guardian came to me.\0\0" },
     { 0, "Mimiru", "Hmm... Well, I was wondering about that, \0too, but... um... by any chance, would \0you happen to be a girl? \0" },
     { 0, "Mimiru", "You know what I mean, right? Are you, \0the player, a girl?\0\0" },
     { 0, "Tsukasa", "Not that it's any of your business... \0I'm a guy. Why are you asking that?\0You're weird. \0" },
-    { 0, "Tsukasa", "Just what are you up to? Why do you \0think that I'm a girl... and why would that \0really matter?\0" },
-    { 0, "Mimiru", "Because we wanted to know if you were \0okay in real life\x81" "c\0\0" },
+    { 0, "Tsukasa", "Just what are you up to? Why do you \0think that I'm a girl... and why would\0that really matter?\0" },
+    { 0, "Mimiru", "Because we wanted to know if you were \0okay in real life...\0\0" },
     { 0, "Tsukasa", "So you just went and snooped around?\0\0\0" },
     { 0, "Bear", "I'm sorry, but we did just that.\0\0\0" },
 };
@@ -838,7 +838,7 @@ ccEvMsgData strMsg3030[13] = {
     { 0, "BT", "So, you're the knight the Wavemaster \0defeated.\0\0" },
     { 0, "Silver Knight", "It wasn't him. It was a strange monster \0I've never seen before.\0\0" },
     { 0, "BT", "Hmm. That's too bad.\0\0\0" },
-    { 0, "\x83~\x83~\x83\x8B", "Well, wait a minute. \0He doesn't mean to do anything wrong. \0\0" },
+    { 0, "Mimiru", "Well, wait a minute. \0He doesn't mean to do anything wrong. \0\0" },
     { 0, "Mimiru", "Well, he's doing... he's doing something. \0wrong... but it's not really, he doesn't \0really mean, I... \0" },
     { 0, "BT", "Just spit it out!\0\0\0" },
     { 0, "Bear", "She means it's possible that he is also \0a victim, as much as we all are.\0\0" },
@@ -967,9 +967,9 @@ ccEvMsgData strMsg3450[20] = {
 
 ccEvMsgData strMsg0695[9] = {
     { 0, 0, "The day that he first played \0\"The World...\"\0\0" },
-    { 0, 0, "His friend, Orca, fell into a deep\0coma as a result of  Skeith's\0\"Data Drain.\"\0" },
+    { 0, 0, "His friend, Orca, fell into a deep\0coma as a result of Skeith's\0\"Data Drain.\"\0" },
     { 0, 0, "\"The World\" isn't just an online game.\0Something with another purpose is\0lurking within it.\0" },
-    { 0, 0, "The \"Book of Twilight\", handed to him by\0the girl Aura... transformed into a bracelet, \0giving him two extraorinary powers...\0" },
+    { 8192, 0, "The \"Book of Twilight\", handed to him by\0the girl Aura... transformed into a bracelet, \0giving him two extraordinary powers...\0" },
     { 0, 0, "\"Data Drain\", the power to alter \0Monster data...\0\0" },
     { 0, 0, "...and \"Gate Hacking\", which\0allows him to gain entrance into\0Protected Areas.\0" },
     { 0, 0, "And it was these very same powers\0that put Orca into a coma.\0\0" },
@@ -979,9 +979,9 @@ ccEvMsgData strMsg0695[9] = {
 
 ccEvMsgData strMsg1195[11] = {
     { 0, 0, "The day that he first played \0\"The World...\"\0\0" },
-    { 0, 0, "His friend, Orca, fell into a deep\0coma as a result of  Skeith's\0\"Data Drain.\"\0" },
+    { 0, 0, "His friend, Orca, fell into a deep\0coma as a result of Skeith's\0\"Data Drain.\"\0" },
     { 0, 0, "\"The World\" isn't just an online game.\0Something with another purpose is\0lurking within it.\0" },
-    { 0, 0, "The \"Book of Twilight\", handed to him by\0the girl Aura... transformed into a bracelet, \0giving him two extraorinary powers...\0" },
+    { 8192, 0, "The \"Book of Twilight\", handed to him by\0the girl Aura... transformed into a bracelet, \0giving him two extraordinary powers...\0" },
     { 0, 0, "\"Data Drain\", the power to alter \0Monster data...\0\0" },
     { 0, 0, "...and \"Gate Hacking\", which\0allows him to gain entrance into\0Protected Areas.\0" },
     { 0, 0, "And it was these very same powers\0that put Orca into a coma.\0\0" },
@@ -993,9 +993,9 @@ ccEvMsgData strMsg1195[11] = {
 
 ccEvMsgData strMsg1795[12] = {
     { 0, 0, "The day that he first played \0\"The World...\"\0\0" },
-    { 0, 0, "His friend, Orca, fell into a deep\0coma as a result of  Skeith's\0\"Data Drain.\"\0" },
+    { 0, 0, "His friend, Orca, fell into a deep\0coma as a result of Skeith's\0\"Data Drain.\"\0" },
     { 0, 0, "\"The World\" isn't just an online game.\0Something with another purpose is\0lurking within it.\0" },
-    { 0, 0, "The \"Book of Twilight\", handed to him by\0the girl Aura... transformed into a bracelet, \0giving him two extraorinary powers...\0" },
+    { 8192, 0, "The \"Book of Twilight\", handed to him by\0the girl Aura... transformed into a bracelet, \0giving him two extraordinary powers...\0" },
     { 0, 0, "\"Data Drain\", the power to alter \0Monster data...\0\0" },
     { 0, 0, "...and \"Gate Hacking\", which\0allows him to gain entrance into\0Protected Areas.\0" },
     { 0, 0, "And it was these very same powers\0that put Orca into a coma.\0\0" },

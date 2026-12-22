@@ -209,7 +209,7 @@ char* partyMenuHelp[3] = {
 char* partyMenuWarn[5] = {
     "You can only form parties in towns.\0\0",
     "You cannot use this command\0unless in a party.\0\0",
-    "Only 3 members to a party.\0Please remove current member by\0choosing \"Remove\" or \"Disband.\"\0",
+    "Only 3 members to a party.\0Please remove current member by\0choosing \"Remove\" or \"Disband\".\0",
     "There are no members to join\0your party.\0\0",
     "There is no response to the\0Flash Mail.\0Player is absent from The World.\0",
 };
@@ -455,7 +455,7 @@ char* pgRaceMenuHelp[8] = {
     "Start the race with this Grunty?\0\0\0",
     "Race Paused\0\0\0",
     "Do you wish to quit?\0\0\0",
-    "The current record is\0:\0:\0",
+    "Your current time is\0:\0:\0",
 };
 
 char* dialogPgRace = "Continue        Quit            ";

@@ -37,18 +37,12 @@
 #include "source/personal.h"
 #include "source/menumsg.h"
 
-#ifndef VERSION_JP
 inline void StopLattice(ccLattice* l)
 {
     l->cFlag = 1;
 }
-#endif
 
-#ifdef VERSION_JP
-int ccAISysMsgSendP(int name, short state, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
-#else
 int ccAISysMsgSendP(int name, short, unsigned short sender, unsigned short receiver, unsigned short priority, unsigned short delayTime, int param, void* ptr);
-#endif
 
 ccSPC ccSpcManager;
 STPOS StartPos[5];
@@ -80,40 +74,10 @@ ccFileList skillFileList[16];
 ccFileList equipFileList[41];
 ccFileList GateHackOutFileList = { 18, 0 };
 
-#ifdef VERSION_JP
-char* GateHackOutCcsName[25] = {
-    "7404cam",
-    "7407cam",
-    "7408cam",
-    "7410cam",
-    "7412cam",
-    "7424cam",
-    "7429cam",
-    "7430cam",
-    "7431cam",
-    "7433cam",
-    "7435cam",
-    "7437cam",
-    "7447cam",
-    "7429cam",
-    "7431cam",
-    "7433cam",
-    "7435cam",
-    "7437cam",
-    "7447cam",
-    "7429cam",
-    "7431cam",
-    "7433cam",
-    "7435cam",
-    "7437cam",
-    "7447cam",
-};
-#else
 char* GateHackOutCcsName[27] = {
     "7404cam", "7407cam", "7408cam", "7410cam", "7412cam", "7424cam", "7429cam", "7430cam", "7431cam", "7433cam", "7435cam", "7437cam", "7447cam", "7451cam",
     "7453cam", "7454cam", "7456cam", "7457cam", "7467cam", "7476cam", "7477cam", "7478cam", "7479cam", "7480cam", "7481cam", "7482cam", "7484cam",
 };
-#endif
 
 ccSpcChar::ccSpcChar()
 {
@@ -160,9 +124,7 @@ ccSpcChar::ccSpcChar()
     cycle = rand() >> 3;
 
     consecutiveCnt = 30;
-#ifndef VERSION_JP
     walkRunCnt = 0;
-#endif
 
     attack = 0;
 
@@ -368,10 +330,8 @@ void ccSpcChar::ArmsEffect()
         weaponEffPos[2][3] = 1.0f;
         weaponEffPos[3][3] = 1.0f;
 
-#ifndef VERSION_JP
         weaponEffR->ClearCnt();
         weaponEffL->ClearCnt();
-#endif
         asw = ccGetEquipParam(0, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
 
         if (trajectorySW || asw != -1) {
@@ -401,9 +361,7 @@ void ccSpcChar::ArmsEffect()
         weaponEffPos[1][3] = 1.0f;
         weaponEffPos[3][3] = 1.0f;
 
-#ifndef VERSION_JP
         weaponEffR->ClearCnt();
-#endif
         asw = ccGetEquipParam(4, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
 
         if (trajectorySW || asw != -1) {
@@ -438,9 +396,7 @@ void ccSpcChar::ArmsEffect()
         weaponEffPos[0][3] = 1.0f;
         weaponEffPos[1][3] = 1.0f;
 
-#ifndef VERSION_JP
         weaponEffR->ClearCnt();
-#endif
         if (trajectorySW || asw != -1) {
             weaponEffR->NextVertex();
             weaponEffR->SetPos(weaponEffPos[1], 0);
@@ -461,9 +417,7 @@ void ccSpcChar::ArmsEffect()
         weaponEffPos[0][3] = 1.0f;
         weaponEffPos[1][3] = 1.0f;
 
-#ifndef VERSION_JP
         weaponEffL->ClearCnt();
-#endif
         asw = ccGetEquipParam(3, ((ccSpcParam*)personality)->equipment.weapon)->auraSW;
 
         if (trajectorySW || asw != -1) {
@@ -486,7 +440,6 @@ void ccSpcChar::ArmsEffect()
     }
 }
 
-#ifndef VERSION_JP
 void ccSpcChar::ClearArmsEffect()
 {
     if (weaponPos[0] || weaponPos[1] || weaponPos[2] || weaponPos[3]) {
@@ -509,7 +462,6 @@ void ccSpcChar::ClearArmsEffect()
         }
     }
 }
-#endif
 
 void ccSpcChar::SetArmsEffectColor(int sid)
 {
@@ -590,12 +542,6 @@ int ccSpcChar::CheckAction(int actType)
 #ifdef VERSION_JP
         if (actNum < 7) {
             return 1;
-        }
-#elif defined(VERSION_US)
-        if (!skillStatus) {
-            if (actNum < 7) {
-                return 1;
-            }
         }
 #else
         if (skillID <= 1 || !skillStatus) {
@@ -719,11 +665,9 @@ void ccSpcChar::SetBootStatus(int cmd)
     if (cmd & 1) {
         actNum = 2;
 
-#ifndef VERSION_JP
         if (!condition.dead) {
             bodyHit.HitEnable();
         }
-#endif
     }
 
     if (cmd & 2) {
@@ -732,9 +676,7 @@ void ccSpcChar::SetBootStatus(int cmd)
         transparency = 0.0f;
         cloak = 0.0f;
 
-#ifndef VERSION_JP
         bodyHit.HitDisable();
-#endif
     }
 
     if (cmd & 8) {
@@ -743,9 +685,7 @@ void ccSpcChar::SetBootStatus(int cmd)
         transparency = 0.0f;
         cloak = 0.0f;
 
-#ifndef VERSION_JP
         bodyHit.HitDisable();
-#endif
     }
 }
 
@@ -805,9 +745,18 @@ void ccSpcChar::ManualModeAI(int ev)
     if (ev == 1 && checkPartyAnnihilation() == 0) {
         if (condition.dead) {
             condition.dead = 0;
+#ifdef VERSION_JP
+            if (!ai->manualSW || actNum != 14) {
+                cloak = 1.0f;
+                bodyHit.HitEnable();
+            }
+#else
             cloak = 1.0f;
+#endif
             ghostFlag = 0;
+#ifndef VERSION_JP
             bodyHit.HitEnable();
+#endif
         }
 
         if (actNum == 9 || actNum == 10 || actNum == 11) {
@@ -876,7 +825,6 @@ void ccSpcChar::ConditionAdjustment()
     }
 }
 
-#ifndef VERSION_JP
 inline float PlaneLength(float* p)
 {
     float v[4];
@@ -886,14 +834,11 @@ inline float PlaneLength(float* p)
     v[3] = 1.0f;
     return sqrtf(sceVu0InnerProduct(v, v));
 }
-#endif
 
 int ccSpcChar::HitCheck(float* movePos)
 {
     int result;
-#ifndef VERSION_JP
     int msk;
-#endif
     float dd;
     float spd;
     sceVu0FVECTOR ap;
@@ -913,15 +858,10 @@ int ccSpcChar::HitCheck(float* movePos)
     bodyHit.radius = base->width + nowSpeed;
 
 #ifdef VERSION_JP
-    if (!(base->type & 1) && DistanceToTarget(getPartyMenberChar(0)) > 7000.0f) {
-        return result;
-    }
-
-    if (actNum == 14 || condition.dead) {
-        bodyHit.HitDisable();
-    }
-    else {
-        bodyHit.HitEnable();
+    if (!(base->type & 1) && !worldman->CheckEventArea()) {
+        if (PlaneLength(posP) > 7000.0f) {
+            return result;
+        }
     }
 #else
     if (!(base->type & 1) && game->area == 1 && !worldman->CheckEventArea()) {
@@ -929,6 +869,7 @@ int ccSpcChar::HitCheck(float* movePos)
             return result;
         }
     }
+#endif
 
     if (actNum == 14 || condition.dead == 4) {
         bodyHit.HitDisable();
@@ -938,7 +879,6 @@ int ccSpcChar::HitCheck(float* movePos)
         msk = bodyHit.GetMask();
         bodyHit.mask = -8;
     }
-#endif
 
     if (bodyHit.CollisionDetection()) {
         if (hitResultCharType & 2) {
@@ -976,31 +916,16 @@ int ccSpcChar::HitCheck(float* movePos)
         dd = ccHitCheckLM2(ap, bp, 0x40000001);
 
         if (dd != -1.0f) {
-#ifdef VERSION_JP
-            dd -= bodyHit.radius;
-            if (dd > 0.0f) {
-                dd *= 0.5f;
-            }
-
-            sceVu0SubVector(ap, hp1, pos);
-            ap[2] = 0.0f;
-            sceVu0Normalize(ap, ap);
-            sceVu0ScaleVector(movePos, ap, dd);
-#else
             ZERO_VECTOR(movePos);
-#endif
         }
         else {
             sceVu0SubVector(movePos, hp1, pos);
 
-#ifndef VERSION_JP
             sceVu0SubVector(ap, hp1, pos);
             ap[2] = 0.0f;
             ap[3] = sqrtf(sceVu0InnerProduct(ap, ap));
-#endif
         }
 
-#ifndef VERSION_JP
         sceVu0CopyVector(ap, pos);
         sceVu0AddVector(bp, pos, movePos);
         ap[2] += bodyHit.height;
@@ -1011,7 +936,6 @@ int ccSpcChar::HitCheck(float* movePos)
         if (dd != -1.0f) {
             ZERO_VECTOR(movePos);
         }
-#endif
 
         if (runFlag) {
             spd = 8.0f;
@@ -1036,11 +960,9 @@ int ccSpcChar::HitCheck(float* movePos)
         }
     }
 
-#ifndef VERSION_JP
     if (CheckControlMode()) {
         bodyHit.mask = msk;
     }
-#endif
 
     return result;
 }
@@ -1054,7 +976,6 @@ int ccSpcChar::CheckSpRegeneSpeed()
     return 1;
 }
 
-#ifndef VERSION_JP
 int ccSpcChar::CheckChangeEquip()
 {
     if (condition.hold) {
@@ -1139,7 +1060,6 @@ int ccSpcChar::CheckControlMode()
 
     return result;
 }
-#endif
 
 ccSPC::~ccSPC()
 {
@@ -1609,9 +1529,7 @@ inline void AttachAI(ccSpcChar* sp, ccAI* ap)
 {
     sp->ai = ap;
     sp->ai->bodyPtr = sp;
-#ifndef VERSION_JP
     sp->ai->SetLevelOld(sp->base->level);
-#endif
     sp->ai->ChangeMode(1, 1);
     if (ccSpcManager.registry[sp->SpcListNum].bootParam & 4) {
         sp->ai->ManualMode();
@@ -1706,101 +1624,23 @@ inline void ResetArmsEffect(ccSpcChar* sp)
     }
 }
 
-#ifdef VERSION_US
-void ccSPC::Wakeup()
-{
-    int i;
-    int spcID;
-    ccSpcChar* sp;
-
-    for (i = 0; i < 5; i++) {
-        spcID = registry[i].id;
-        if (spcID != -1) {
-            sp = registry[i].charPtr;
-
-            if (sp->partyFlag == 1) {
-                sp->skillID = 0;
-                sp->skillStatus = 0;
-
-                sp->actNum = 0;
-                sp->actNumOld = -1;
-                sp->armsEffectSW = 0;
-                sp->restraintSW = 0;
-                sp->trajectorySW = 0;
-                sp->pauseSW = 0;
-
-                sp->moveFlag = 0;
-                sp->stopFlag = 1;
-                sp->runFlag = 0;
-
-                sp->ConditionAdjustment();
-
-                ResetArmsEffect(sp);
-
-                ccEntryCmnd(sp);
-
-                ccWakeThread(sp->tptr);
-            }
-        }
-    }
-
-    ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
-}
-#endif
-
 #ifdef VERSION_JP
 inline void ccSPC::Sleep()
+#else
+void ccSPC::Sleep(int p)
+#endif
 {
     int i;
+#ifndef VERSION_JP
+    int n;
+#endif
     int spcID;
     ccSpcChar* sp;
 
+#ifdef VERSION_JP
     for (i = 0; i < 5; i++) {
         spcID = GetSpcID(i);
         if (spcID != -1) {
-            sp = registry[i].charPtr;
-            ccDeleteCmnd(sp);
-            ccSleepThread(sp->tptr);
-        }
-    }
-}
-
-#pragma push
-#pragma auto_inline off
-void ccSPC::Wakeup()
-{
-    int i;
-    int spcID;
-    ccSpcChar* sp;
-
-    for (i = 0; i < 5; i++) {
-        spcID = GetSpcID(i);
-        if (spcID == -1) {
-            continue;
-        }
-
-        sp = registry[i].charPtr;
-        if (sp->partyFlag == 1) {
-            sp->skillID = 0;
-            sp->skillStatus = 0;
-
-            ResetArmsEffect(sp);
-
-            ccEntryCmnd(sp);
-
-            ccWakeThread(sp->tptr);
-        }
-    }
-}
-#pragma pop
-#elif defined(VERSION_US)
-void ccSPC::Sleep()
-{
-    int i;
-    ccSpcChar* sp;
-
-    for (i = 0; i < 5; i++) {
-        if (registry[i].id != -1) {
             sp = registry[i].charPtr;
             sp->moveFlag = 0;
             sp->stopFlag = 1;
@@ -1809,15 +1649,7 @@ void ccSPC::Sleep()
             ccSleepThread(sp->tptr);
         }
     }
-}
 #else
-void ccSPC::Sleep(int p)
-{
-    int i;
-    int n;
-    int spcID;
-    ccSpcChar* sp;
-
     if (p == 0) {
         n = 5;
     }
@@ -1826,7 +1658,11 @@ void ccSPC::Sleep(int p)
     }
 
     for (i = 0; i < n; i++) {
+#ifdef VERSION_US
+        spcID = registry[i].id;
+#else
         spcID = GetSpcID(i);
+#endif
         if (spcID != -1) {
             sp = registry[i].charPtr;
             if (sp->partyFlag == 1) {
@@ -1838,15 +1674,55 @@ void ccSPC::Sleep(int p)
             }
         }
     }
+#endif
 }
 
+#ifdef VERSION_JP
+void ccSPC::Wakeup()
+#else
 void ccSPC::Wakeup(int p)
+#endif
 {
     int i;
+#ifndef VERSION_JP
     int n;
+#endif
     int spcID;
     ccSpcChar* sp;
 
+#ifdef VERSION_JP
+    for (i = 0; i < 5; i++) {
+        spcID = GetSpcID(i);
+        if (spcID == -1) {
+            continue;
+        }
+
+        sp = registry[i].charPtr;
+        if (sp->partyFlag == 1) {
+            sp->skillID = 0;
+            sp->skillStatus = 0;
+
+            sp->actNum = 0;
+            sp->actNumOld = -1;
+            sp->armsEffectSW = 0;
+            sp->restraintSW = 0;
+            sp->trajectorySW = 0;
+            sp->pauseSW = 0;
+
+            sp->moveFlag = 0;
+            sp->stopFlag = 1;
+            sp->runFlag = 0;
+
+            ResetArmsEffect(sp);
+
+            ccEntryCmnd(sp);
+
+            ccWakeThread(sp->tptr);
+        }
+    }
+
+    ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
+#else
     if (p == 0) {
         n = 5;
     }
@@ -1857,7 +1733,11 @@ void ccSPC::Wakeup(int p)
     // The early continue matters: with Infection's nested test, MWCC's optimizer keeps the
     // dead case labels of ResetArmsEffect's switch and no longer turns num into a movn.
     for (i = 0; i < n; i++) {
+#ifdef VERSION_US
+        spcID = registry[i].id;
+#else
         spcID = GetSpcID(i);
+#endif
         if (spcID == -1) {
             continue;
         }
@@ -1896,8 +1776,8 @@ void ccSPC::Wakeup(int p)
     if (!p) {
         ccAISysMsgSend(0x1000E, -1, AIMsgIdOf(registry[0].charPtr), 0xFFFF, 0, 15);
     }
-}
 #endif
+}
 
 inline int InBattle()
 {
@@ -1988,17 +1868,7 @@ void rebootSpcManager()
     spcMotherFlag = 0;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-void ccSpcSleep(int p)
-{
-    ccSpcManager.Sleep(p);
-}
-
-void ccSpcWakeup(int p)
-{
-    ccSpcManager.Wakeup(p);
-}
-#else
+#ifdef VERSION_JP
 void ccSpcSleep()
 {
     ccSpcManager.Sleep();
@@ -2007,6 +1877,16 @@ void ccSpcSleep()
 void ccSpcWakeup()
 {
     ccSpcManager.Wakeup();
+}
+#else
+void ccSpcSleep(int p)
+{
+    ccSpcManager.Sleep(p);
+}
+
+void ccSpcWakeup(int p)
+{
+    ccSpcManager.Wakeup(p);
 }
 #endif
 
@@ -2116,9 +1996,7 @@ ccChar* inviteSpc(int spcID)
                 sw->recallFlag = 1;
             }
             else if (sw->partyFlag == -1) {
-#ifndef VERSION_JP
                 sw->recallFlag = 0;
-#endif
                 sw->partyFlag = 1;
             }
             else if (sw->partyFlag == 0) {
@@ -2177,11 +2055,7 @@ void ccAddRequestFileListSpc()
         }
     }
 
-#ifdef VERSION_JP
-    if (game->area == 1 && game->areaPrev == 0) {
-#else
     if ((game->GetArea() == 1 || (worldman->GetFieldType() == 4 && game->dungeon == 0)) && game->areaPrev == 0) {
-#endif
         info = worldman->GetEventAreaInfo();
 
         if (ccCheckGtHack()) {
@@ -2226,7 +2100,6 @@ void ccAddRequestFileListSpc()
             case 0x42:
                 gateHackingOutID = 12;
                 break;
-#ifndef VERSION_JP
             case 0x47:
                 gateHackingOutID = 13;
                 break;
@@ -2245,8 +2118,7 @@ void ccAddRequestFileListSpc()
             case 0x5B:
                 gateHackingOutID = 18;
                 break;
-#endif
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             case 0x64:
                 gateHackingOutID = 19;
                 break;
@@ -2273,11 +2145,7 @@ void ccAddRequestFileListSpc()
                 break;
 #endif
             default:
-#ifdef VERSION_JP
-                gateHackingOutID = 0;
-#else
                 gateHackingOutID = -1;
-#endif
                 break;
             }
 
@@ -2344,12 +2212,12 @@ void ccSpcCheckLevelUp()
         return;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    for (n = 1; n < 21; n++) {
+#ifdef VERSION_JP
+    for (n = 1; n < 18; n++) {
         if (saveData->IsPartyMember(n)) {
             if (CheckPartyMemberExp(saveData, n)) {
                 if (checkPartyMenberNum(n) == -1) {
-                    p = saveData->GetSpcParam(n);
+                    p = &saveData->spcParam[n];
                     tbl = &LevelUpParamTbl[p->base.id];
                     elm = &p->elm;
 
@@ -2375,11 +2243,11 @@ void ccSpcCheckLevelUp()
         }
     }
 #else
-    for (n = 1; n < 18; n++) {
+    for (n = 1; n < 21; n++) {
         if (saveData->IsPartyMember(n)) {
             if (CheckPartyMemberExp(saveData, n)) {
                 if (checkPartyMenberNum(n) == -1) {
-                    p = &saveData->spcParam[n];
+                    p = saveData->GetSpcParam(n);
                     tbl = &LevelUpParamTbl[p->base.id];
                     elm = &p->elm;
 
@@ -2493,7 +2361,6 @@ static inline int PlayerMsgID()
     return id;
 }
 
-#ifndef VERSION_JP
 void ccSpcMessageOpenTrapBox()
 {
     ccAISysMsgSend(0x1000F, -1, PlayerMsgID(), 0xFFFF, 0, 30);
@@ -2527,4 +2394,3 @@ void ccSpcMessagePresentOtherFellow(ccChar* target)
         }
     }
 }
-#endif

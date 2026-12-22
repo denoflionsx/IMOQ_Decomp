@@ -1,9 +1,9 @@
 [game]
 mwcc = "2.4"
 newlib = "2.96"
-source_root = 'C:\usr\rpg\progv1'
+source_root = 'C:\usr\rpg\progv2'
 split = "config/jp/split.tsv"
-main = "SLPS_251.21"
+main = "SLPS_251.43"
 origin = 0x100000
 gp_mode = "outbreak"
 
@@ -11,12 +11,13 @@ gp_mode = "outbreak"
 [mwcc_batches]
 graphics = ["system/fade", "system/libcc3d"]
 sprites = ["system/font", "system/sprite"]
-game = ["source/calc", "source/sdmng", "source/message"]
-town = ["source/camera", "source/fellow", "source/town01"]
-enemies = ["source/boss", "source/enesub"]
+game = ["source/calc", "source/sdmng", "source/message", "source/particle"]
+town = ["source/camera", "source/town01"]
+enemies = ["source/boss", "source/enesub", "source/boss02"]
 effects = ["source/effect2", "source/water", "source/BreakMirror"]
-field = ["source/player", "source/field", "source/fieldmesh", "source/fobject", "source/fractal"]
-desktop = ["source/DataControl", "source/audio", "source/NameEntry"]
+menu = ["source/gameover", "source/gamectrl"]
+field = ["source/player", "source/field", "source/fieldmesh", "source/fobject", "source/fractal", "source/tobj"]
+desktop = ["source/DataControl", "source/audio", "source/mailer", "source/NameEntry"]
 
 [symbols]
 # EE process startup defaults (-1 lets the kernel select stack/heap bounds).
@@ -25,10 +26,10 @@ _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
 [fonts]
-kf14x16 = { offset = 0xd3a80, size = 0x5e100 }
-kf20x20 = { offset = 0x131b80, size = 0xa7f80 }
-kfa20x20 = { offset = 0x1d9b00, size = 0x8980 }
-kfa14x16 = { offset = 0x1e2480, size = 0x4d00 }
+kf14x16 = { offset = 0xea600, size = 0x5e100 }
+kf20x20 = { offset = 0x148700, size = 0xa7f80 }
+kfa20x20 = { offset = 0x1f0680, size = 0x8980 }
+kfa14x16 = { offset = 0x1f9000, size = 0x4d00 }
 
 [align.text]
 "sdk/libc/memchr" = 8
@@ -60,15 +61,9 @@ kfa14x16 = { offset = 0x1e2480, size = 0x4d00 }
 ]
 
 [[pads]]
-target = "main"
+target = "demo"
 section = ".text"
-after = "source/calc"
-size = 0x80
-
-[[pads]]
-target = "desktop"
-section = ".text"
-after = "source/NameEntry"
+after = "source/mpeg"
 size = 0x80
 
 [targets]
@@ -159,6 +154,7 @@ main = [
     "sdk/libm/__ieee754_rem_pio2",
     "sdk/libm/__ieee754_sqrt",
     "sdk/libm/__ieee754_acosf",
+    "sdk/libm/__ieee754_asinf",
     "sdk/libm/__ieee754_atan2f",
     "sdk/libm/__ieee754_fmodf",
     "sdk/libm/__ieee754_rem_pio2f",
@@ -192,6 +188,7 @@ main = [
     "sdk/libm/fmod",
     "sdk/libm/sqrt",
     "sdk/libm/acosf",
+    "sdk/libm/asinf",
     "sdk/libm/atan2f",
     "sdk/libm/fmodf",
     "sdk/libm/sqrtf",
@@ -318,6 +315,8 @@ main = [
     "source/evmsg",
     "source/evWav1",
     "source/evWav2",
+    "source/evWav3",
+    "source/evWav4",
     "source/menumsg",
     "source/menuwin",
     "source/particle",
@@ -417,11 +416,7 @@ gcmn = [
     "source/kyvia04",
     "source/kyviaCore",
     "source/kyviaGomora",
-    "source/kyviaCore3",
     "source/kyviaCore4",
-    "source/kyviaCore2",
-    "source/kyviaGomora2",
-    "source/kyviaGomora3",
     "source/kyviaGomora4",
     "source/effect2",
     "source/water",
@@ -473,6 +468,7 @@ gcmn = [
     "source/BossSkilltbl",
     "source/voicetbl",
     "source/fetbl",
+    "source/trapitemlist",
 ]
 demo = [
     "source/demo",
@@ -584,6 +580,7 @@ units = [
     "sdk/libm/__ieee754_rem_pio2",
     "sdk/libm/__ieee754_sqrt",
     "sdk/libm/__ieee754_acosf",
+    "sdk/libm/__ieee754_asinf",
     "sdk/libm/__ieee754_atan2f",
     "sdk/libm/__ieee754_fmodf",
     "sdk/libm/__ieee754_rem_pio2f",
@@ -617,6 +614,7 @@ units = [
     "sdk/libm/fmod",
     "sdk/libm/sqrt",
     "sdk/libm/acosf",
+    "sdk/libm/asinf",
     "sdk/libm/atan2f",
     "sdk/libm/fmodf",
     "sdk/libm/sqrtf",
@@ -719,6 +717,8 @@ units = [
     "source/evmsg",
     "source/evWav1",
     "source/evWav2",
+    "source/evWav3",
+    "source/evWav4",
     "source/menumsg",
     "source/ptcltbl",
     "source/tradelst",
@@ -768,6 +768,7 @@ units = [
     "source/BossSkilltbl",
     "source/voicetbl",
     "source/fetbl",
+    "source/trapitemlist",
     "source/chartbl",
     "source/MediaTbl",
     "source/desktop",

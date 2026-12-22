@@ -85,17 +85,10 @@ void ccView::SetFrame(float x, float y, float w, float h, float cx, float cy, fl
     scx = x + cx;
     scy = y + cy;
 
-#ifdef VERSION_JP
-    bboxClipMin[0] = x;
-    bboxClipMin[1] = y;
-    bboxClipMax[0] = x + w;
-    bboxClipMax[1] = y + h;
-#else
     bboxClipMin[0] = (unsigned int)(0.5f + x);
     bboxClipMin[1] = (unsigned int)(0.5f + y);
     bboxClipMax[0] = (unsigned int)(0.5f + (x + w));
     bboxClipMax[1] = (unsigned int)(0.5f + (y + h));
-#endif
 
     SetAspect(ax, ay);
 }

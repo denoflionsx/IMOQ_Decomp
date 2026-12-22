@@ -69,7 +69,11 @@ public:
     void DispLineH(int h);
     void DispLineV(int v);
     void DispButton(int bn);
+#ifdef VERSION_PAL
+    void DispTarget(float sw, int df);
+#else
     void DispTarget(int sn, int df);
+#endif
     void DispPageCursol(int f);
 
     void SetScale(int w, int h)

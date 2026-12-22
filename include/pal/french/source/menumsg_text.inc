@@ -27,7 +27,7 @@ char* optionMenuHelp[8] = {
 
 char* resetMenuInfo[2] = {
     "#YQuitte#W et retourne à\0#Yl'écran titre#W.\0\0\0",
-    "#YLes données non sauvegardées\0#Yseront perdues.#W Continuer ?\0\0",
+    "#YLes données non sauvegardées#W\0#Yseront perdues.#W Continuer ?\0\0",
 };
 
 char* vibrationMenuInfo[2] = {
@@ -69,11 +69,11 @@ char* ctrlMenuStrMov = "Déplacer joueur Sélection menu  ";
 
 char* dialogDefault = "OK              Annuler          ";
 
-char* dialogOnOff = "Activé          Désactivé       ";
+char* dialogOnOff = "Activée         Désactivée      ";
 
 char* dialogVoice = "Anglais         Japonais        ";
 
-char* chatMenuStr = "Dons !\0" "1ers secours !\0Affaiblissez !\0Renforcez !\0N'utilisez pas de dons !\0Attaquez !\0Magique !\0Utilisez Ocarina lutin !\0Opération Super Combat\0Opération Combat Union\0Opération Suis-moi\0Opération Guérison\0Désignez la cible\0Désignez un don\0Rassemblez\0Halte !\0Réunion !\0Dispersion !\0Changer équipement\0";
+char* chatMenuStr = "Dons !\0" "1ers secours !\0Affaiblissez !\0Renforcez !\0N'utilisez pas de dons !\0Attaquez !\0Magique !\0Utilisez Ocarina lutin !\0Opération Super Combat\0Opération Combat Union\0Opération Suis-moi\0Opération Guérison\0Désignez cible\0Désignez un don\0Rassemblez\0Halte !\0Réunion !\0Dispersion !\0Ch. équipement\0";
 
 char* chatMenuTag = "Utilis. don   \0Stratégie     \0Membres       \0";
 
@@ -448,14 +448,14 @@ char* newMailStr = " Nouveau message reçu.";
 char* kyviaStatusStr = "Tol. physique.\0Tol. magique.\0Tol. Terre.\0Tol. Eau.\0Tol. Feu.\0Tol. Bois.\0Tol. Tonnerre.\0Tol. Ténèbres.\0Déf. suprême\0";
 
 char* pgRaceMenuHelp[8] = {
-    "Participation fixée à 100PO.\0Continuer ?\0\0",
+    "Participation fixée à 100 PO.\0Continuer ?\0\0",
     "J'attends ton défi\0en retour.\0\0",
     "Tu n'as pas assez d'argent\0pour participer. J'attends\0que tu reviennes me défier.\0",
     "Choisis un Grunty\0\0",
     "Commencer la course avec ce Grunty ?\0\0\0",
     "Course en pause\0\0\0",
     "Souhaites-tu quitter ?\0\0\0",
-    "Le record actuel est\0 :\0 :\0",
+    "Ton temps actuel est\0 :\0 :\0",
 };
 
 char* dialogPgRace = "Continuer       Quitter         ";
@@ -511,7 +511,7 @@ char* gateWordListMsg[133] = {
     "Zone révélée par Bob.\0\0\0",
     "Zone révélée par Linda.\0\0\0",
     "Zone désignée pour la rencontre avec\0l'ami d'Alf, qui a disparu et qui\0a été contacté par Rose noire.\0",
-    "Zone de laquelle l'ami de Meg\0a disparu. Effacée du Forum, mais\0Helba te l'a envoyée par mail.\0",
+    "Zone dans laquelle l'ami de Meg\0a disparu. Effacée du Forum, mais\0Helba te l'a envoyée par mail.\0",
     "Zone mise au défi par le Gobelin\0or pour jouer au loup.\0Premier tour\0",
     "Zone pour débutants décrite sur\0le Forum.\0\0",
     "Zone où Piros t'a demandé\0d'être témoin pour sa\0victoire sur le monstre.\0",
@@ -543,12 +543,12 @@ char* gateWordListMsg[133] = {
     "Zone mise au défi par le Gobelin\0or pour jouer au loup.\0Neuvième tour\0",
     "Zone mise au défi par le Gobelin\0or pour jouer au loup.\0Dixième tour\0",
     "Zone dans un sujet du Forum.\0Le spectacle Nuke Usagimaru aura lieu.\0\0",
-    "Zone où Marlo à ordonné à\0#0 de venir seul.\0\0",
-    "Selon le sujet du forum,\0la bourse d'échange aura lieu\0à l'étage B1 du donjon.\0",
+    "Zone où Marlo à ordonné a\0#0 de venir seul.\0\0",
+    "Selon le sujet du forum,\0la bourse d'échange aura lieu\0à l'étage S1 du donjon.\0",
     "Zone décrite dans un e-mail de Piros.\0Le chat qui l'a fait souffrir\0s'y trouve.\0",
     "Zone d'invitation de Gardenia.\0\0\0",
     "Zone d'invitation de Sanjuro.\0On y trouve de bonnes épées.\0\0",
-    "Selon le Forum, Vine se\0trouve au niveau 10...\0Ca a pourtant l'air d'un canular.\0",
+    "Selon le Forum, Liane\0Niveau 10 se trouve ici...\0Ca a pourtant l'air d'un canular.\0",
     "Zone d'invitation de Moonstone.\0\0\0",
     "Zone décrite dans un e-mail\0RIKA@BANDAI. Débloque le mystère\0d'Aerial City !\0",
     "Dummy\0\0\0",
@@ -591,7 +591,7 @@ char* gateWordListMsg[133] = {
     "Zone révélée par Sconk, un\0habitant de Cyberlouche.\0\0",
     "Zone révélée par Culhwch, un\0habitant de Cyberlouche.\0\0",
     "Zone révélée par Dorin, un\0habitant de Cyberlouche.\0\0",
-    "Selon Helba, une soudaine montée\0de données est confirmée dans cette zone.\0\0",
+    "Selon Helba, une soudaine montée\0de données est confirmée dans\0cette zone.\0\0",
     "Zone révélée par Tartarga, un\0habitant de Cyberlouche. L'IA errante\0Harald s'y est dirigée.\0",
     "Zone mise au défi par le Gobelin\0or pour jouer au loup.\0Seizième tour\0",
     "Zone mise au défi par le Gobelin\0or pour jouer au loup.\0Dix-septième tour\0",

@@ -25,9 +25,7 @@
 #include "system/libcc3d.h"
 #include "system/libccs2.h"
 
-#ifndef VERSION_JP
 #include "source/condition_time.inc"
-#endif
 
 #include "math.h"
 #include "stdlib.h"
@@ -52,13 +50,6 @@ inline void CopyVec(float* d, float* s)
     sceVu0CopyVector(d, s);
 }
 
-#ifdef VERSION_JP
-ccFellow::~ccFellow()
-{
-    delete anm;
-    delete clump;
-}
-#else
 ccFellow::~ccFellow()
 {
     int n;
@@ -75,7 +66,6 @@ ccFellow::~ccFellow()
         ccPartyManager.memberChar[n] = 0;
     }
 }
-#endif
 
 void ccFellow::Initialize(char** mtbl)
 {
@@ -140,14 +130,10 @@ void ccFellow::Initialize(char** mtbl)
     bodyHit.radius = ((ccSpcParam*)personality)->base.width;
 #ifdef VERSION_JP
     bodyHit.height = ((ccSpcParam*)personality)->base.height / 2.0f;
-    bodyHit.type = 2;
-#elif defined(VERSION_US)
-    bodyHit.height = ((ccSpcParam*)personality)->base.height / 2.0f;
-    bodyHit.type = 6;
 #else
     bodyHit.height = ((ccSpcParam*)personality)->base.height / 1.66f;
-    bodyHit.type = 6;
 #endif
+    bodyHit.type = 6;
     bodyHit.mask2 = 0x40000001;
 
     bodyHit.HitDisable();
@@ -171,14 +157,6 @@ void ccFellow::Initialize(char** mtbl)
             info = worldman->GetEventAreaInfo();
 
 #ifdef VERSION_JP
-            if (ccCheckGtHack() && volumeNum < 3) {
-                dispSW = 0;
-
-                dispWait = 0x41;
-
-                SetActNum(2);
-            }
-#elif defined(VERSION_US)
             if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
                 dispSW = 0;
 
@@ -208,16 +186,12 @@ void ccFellow::Initialize(char** mtbl)
         else if (game->areaPrev == 2) {
             SetActNum(2);
 
-#ifndef VERSION_JP
             EnableLivingBodyHit(this);
-#endif
         }
         else {
             SetActNum(2);
 
-#ifndef VERSION_JP
             EnableLivingBodyHit(this);
-#endif
         }
         break;
     case 0:
@@ -233,18 +207,14 @@ void ccFellow::Initialize(char** mtbl)
         else {
             SetActNum(2);
 
-#ifndef VERSION_JP
             EnableLivingBodyHit(this);
-#endif
         }
         break;
     default:
 
         SetActNum(2);
 
-#ifndef VERSION_JP
         EnableLivingBodyHit(this);
-#endif
         break;
     }
 
@@ -262,16 +232,12 @@ void ccFellow::Initialize(char** mtbl)
 
     objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
 
-#ifdef VERSION_JP
-    objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-#else
     if (((ccSpcParam*)personality)->job == 4) {
         objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_weaponr", 0, 0);
     }
     else {
         objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
     }
-#endif
 
     EquipWeapon();
 
@@ -294,13 +260,10 @@ void ccFellow::Initialize(char** mtbl)
 
 void ccFellow::Main()
 {
-#ifndef VERSION_JP
     int p;
-#endif
     sceVu0FVECTOR dc;
 
     nowFellowPtr = this;
-
     switch (weaponChangeSW) {
     case 1:
         EquipWeapon();
@@ -312,34 +275,6 @@ void ccFellow::Main()
         break;
     }
 
-#ifdef VERSION_JP
-    CalcReal(condition.dead);
-
-    if (condition.dead == 2 && cnt-- < 0) {
-        cnt = 0;
-        anmFlag = 1;
-        SetActNum(10);
-        SetActNumOld(10);
-        condition.dead = 3;
-        effOpenBox(pos);
-        effOpenBox(pos);
-    }
-
-    if (recallFlag && partyFlag < 0 && actNum == 14) {
-        recallFlag = 0;
-        partyFlag = 1;
-        SetActNum(13);
-        ai->Invite();
-    }
-
-    if (partyFlag == -2 && actNum == 14) {
-        ai->SysMsgWithdrawal();
-        ccDeleteCmnd(this);
-        bodyHit.~ccCharHit();
-        exitFlag = 1;
-        return;
-    }
-#else
     if (base->id == 8 && eventMng->puppetShow == 1 && CheckControlMode() == 1 && (unsigned char)noDeathFlag == 1) {
         p = -1;
     }
@@ -348,18 +283,13 @@ void ccFellow::Main()
     }
 
     CalcReal(p);
-#endif
-
     if (CheckLevelUp() && actNum != 14) {
         effLevelUp(this);
     }
 
     ccTransPosW2P(posP, pos);
-
     ccTransPosP2W(pos, posP);
-
     ZERO_VECTOR(movePos);
-
     if (!ai->manualSW && worldman->GetTransMode()) {
         worldman->GetTransCenter(dc);
         ccTransPosW2P(dc, dc);
@@ -368,25 +298,6 @@ void ccFellow::Main()
         ccTransPosP2W(pos, posP);
     }
 
-#ifdef VERSION_JP
-    if (ai) {
-        ai->Brains();
-    }
-#else
-#ifdef VERSION_US
-    if (condition.dead == 2) {
-        if (cnt-- < 0) {
-            cnt = 0;
-            anmFlag = 1;
-            SetActNum(10);
-            SetActNumOld(10);
-            condition.dead = 3;
-
-            effOpenBox(pos);
-            effOpenBox(pos);
-        }
-    }
-#else
     if (condition.dead == 2 && cnt-- < 0) {
         cnt = 0;
         anmFlag = 1;
@@ -396,7 +307,6 @@ void ccFellow::Main()
         effOpenBox(pos);
         effOpenBox(pos);
     }
-#endif
 
     if (recallFlag && partyFlag < 0 && actNum == 14) {
         recallFlag = 0;
@@ -407,7 +317,6 @@ void ccFellow::Main()
 
     if (partyFlag == -2 && actNum == 14) {
         ai->SysMsgWithdrawal();
-
         ccDeleteCmnd(this);
         bodyHit.~ccCharHit();
         exitFlag = 1;
@@ -417,7 +326,6 @@ void ccFellow::Main()
     if (ai && !ccCheckGtHackAnm()) {
         ai->Brains();
     }
-#endif
 
     if (condition.hold || condition.sleep || condition.paralysis) {
         moveFlag = 0;
@@ -428,29 +336,20 @@ void ccFellow::Main()
     }
 
     HitCheck(movePos);
-
     pos[0] += movePos[0];
     pos[1] += movePos[1];
-
     pos[2] = ccLandHitCheck(pos, 0x20000001);
     hitAttribute = checkHitResultAttlibute();
-
     ccTransPosW2P(posP, pos);
-
     ccTransPosP2W(pos, posP);
-
     Action();
-
     anm->NoteProcess();
-
     anm->SetMatrix_PosRotZYX(pos, dirc);
-
     setTransparency = transparency = cloak;
-
     if (dispSW) {
 #ifdef VERSION_JP
         Draw();
-        if ((condition.dead == 0 || condition.dead == 4) && actNum != 12 && actNum != 13 && actNum != 14) {
+        if ((condition.dead == 0 || (ghostFlag == 1 && condition.dead == 4)) && actNum != 12 && actNum != 13 && actNum != 14) {
             ArmsEffect();
         }
 #else
@@ -462,28 +361,17 @@ void ccFellow::Main()
                 ClearArmsEffect();
             }
         }
+#endif
         else {
             ClearArmsEffect();
         }
-#endif
     }
 
-#ifdef VERSION_US
-    if (dispWait) {
-        if (--dispWait <= 0) {
-            dispWait = 0;
-            dispSW = 1;
-
-            ccEntryCmnd(this);
-        }
-    }
-#else
     if (dispWait && --dispWait <= 0) {
         dispWait = 0;
         dispSW = 1;
         ccEntryCmnd(this);
     }
-#endif
 
     if (!ai->manualSW && worldman->GetTransMode()) {
         worldman->GetTransCenter(diskOffset);
@@ -492,9 +380,7 @@ void ccFellow::Main()
     }
 
     condition.hold = 0;
-
     Privately();
-
     if (moveFlag) {
         stopCnt = 0;
     }
@@ -561,11 +447,7 @@ void ccFellow::Influence()
     switch (affectType) {
     case 1:
     case 3:
-#ifdef VERSION_JP
-        ccEntryFlyFontNum(2, p0, pos, 1.4f, 1.5f, -20);
-#else
         ccEntryFlyFontNew(2, p0, pos, this);
-#endif
         if (p0 == -1) {
             break;
         }
@@ -576,42 +458,22 @@ void ccFellow::Influence()
             hp = 0;
         }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         ai->receiveDamage(p0);
 #endif
-
         if (condition.dead) {
             break;
         }
 
-#ifdef VERSION_US
-        if (partyFlag) {
-            if (ccMenu) {
-                ccMenu->SetPanelBure(checkPartyMenberNum(base->id), 10);
-            }
-        }
-
-        if (affectType == 1) {
-            if (!targetFlag) {
-                targetFlag = 1;
-                followSW = 0;
-                targetChar = affectPerson;
-            }
-        }
-#else
-#ifndef VERSION_JP
         if (partyFlag && ccMenu) {
             ccMenu->SetPanelBure(checkPartyMenberNum(base->id), 10);
         }
-#endif
-
 
         if (affectType == 1 && !targetFlag) {
             targetFlag = 1;
             followSW = 0;
             targetChar = affectPerson;
         }
-#endif
 
         if (hp > 0 && affectType != 1) {
             break;
@@ -658,17 +520,11 @@ void ccFellow::Influence()
         sp = 0;
         ClearConditionEffect();
         ai->ChatMessageResurrectPlz();
-#ifndef VERSION_JP
         ccAISysMsgSendP(0x1000C, -1, CheckSysMsgID(), 0xFFFF, 0, 30, -1, this);
-#endif
         break;
     case 2:
     case 4:
-#ifdef VERSION_JP
-        ccEntryFlyFontNum(3, p0, pos, 1.4f, 1.5f, -20);
-#else
         ccEntryFlyFontNew(3, p0, pos, this);
-#endif
         if (p0 == -1) {
             break;
         }
@@ -689,11 +545,7 @@ void ccFellow::Influence()
             p0 = -1;
         }
 
-#ifdef VERSION_JP
-        ccEntryFlyFontNum(20, p0, pos, 1.4f, 1.5f, -20);
-#else
         ccEntryFlyFontNew(20, p0, pos, this);
-#endif
         if (p0 == -1) {
             break;
         }
@@ -704,11 +556,7 @@ void ccFellow::Influence()
         }
 
         if (affectPerson->base->id != CharacterIDOf(this)) {
-#ifdef VERSION_JP
-            ai->AffectMessages(affectType, affectPerson);
-#else
             ai->AffectMessages(affectType, affectPerson, hp);
-#endif
         }
         break;
     case 8:
@@ -717,11 +565,7 @@ void ccFellow::Influence()
             p0 = -1;
         }
 
-#ifdef VERSION_JP
-        ccEntryFlyFontNum(5, p0, pos, 1.4f, 1.5f, -20);
-#else
         ccEntryFlyFontNew(5, p0, pos, this);
-#endif
         if (p0 == -1) {
             break;
         }
@@ -746,41 +590,21 @@ void ccFellow::Influence()
         bodyHit.HitEnable();
         cnt = 0;
         cloak = 0.0f;
-#ifdef VERSION_JP
-        if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
-            ai->AffectMessages(affectType, affectPerson);
-        }
-#elif defined(VERSION_US)
-        if (ccCheckTarget(affectPerson)) {
-            if (affectPerson->base->id != CharacterIDOf(this)) {
-                ai->AffectMessages(affectType, affectPerson, 0);
-            }
-        }
-
-        ccAISysMsgDeleteDelay(0x1000D, CheckSysMsgID(), CheckSysMsgID());
-#else
         if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
             ai->AffectMessages(affectType, affectPerson, 0);
         }
 
         ccAISysMsgDeleteDelay(0x1000D, CheckSysMsgID(), CheckSysMsgID());
-#endif
         break;
     case 16:
     case 17:
-#ifndef VERSION_JP
         if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
             ai->AffectMessages(affectType, affectPerson, 0);
         }
         break;
-#endif
     case 18:
         if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
-#ifdef VERSION_JP
-            ai->AffectMessages(affectType, affectPerson);
-#else
             ai->AffectMessages(affectType, affectPerson, Param1Of(this));
-#endif
         }
         break;
     case 14:
@@ -793,27 +617,6 @@ void ccFellow::Influence()
         effAfterDrain(this, 0);
         effDrainCtrl(affectPerson, this, 0, 5, 3);
         effDrainCtrl(affectPerson, this, 1, 5, 3);
-#ifdef VERSION_JP
-        {
-            short CURSE_TIME = 90.0f * 60;
-            short SLEEP_TIME = 10.0f * 60;
-            short CONFUSION_TIME = 5.0f * 60;
-            short CHARM_TIME = 5.0f * 60;
-            short POISON_TIME = 90.0f * 60;
-            short PARALYSIS_TIME = 10.0f * 60;
-            short SPEED_TIME = 150.0f * 60;
-
-            cd->poison = POISON_TIME;
-            cd->paralysis = PARALYSIS_TIME;
-            conditionNum = 1;
-            cd->sleep = SLEEP_TIME;
-            cd->confusion = CONFUSION_TIME;
-            cd->charm = CHARM_TIME;
-            cd->speed = SPEED_TIME;
-            cd->speedValue = 0.5f;
-            cd->curse = CURSE_TIME;
-        }
-#else
         cd->poison = POISON_TIME;
         cd->paralysis = PARALYSIS_TIME;
         conditionNum = 1;
@@ -823,7 +626,6 @@ void ccFellow::Influence()
         cd->speed = SPEED_DOWN_TIME;
         cd->speedValue = FRAME_STEP(0.5f);
         cd->curse = CURSE_TIME;
-#endif
         if (hp > GetMaxHP() / 2) {
             hp = GetMaxHP() / 2;
         }
@@ -832,17 +634,17 @@ void ccFellow::Influence()
             sp = this->GetMaxSP() / 2;
         }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
             ai->AffectMessages(affectType, affectPerson, Param1Of(this));
         }
 #endif
         break;
     case 0:
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        ai->EndOfTalk();
-#else
+#ifdef VERSION_JP
         ai->talkFlag = 0;
+#else
+        ai->EndOfTalk();
 #endif
         break;
     }
@@ -909,13 +711,18 @@ void ccFellow::Action()
     }
 
     if (skillStatus & 1) {
-#ifndef VERSION_JP
+#ifdef VERSION_JP
+        if (skillID != 180 && (!targetChar || ccCheckTarget(targetChar) == 0)) {
+            ccSkillRequest(this, 0, 0);
+            attack = 0;
+        }
+#else
         if (skillID != 180 && (!targetChar || ccCheckTarget(targetChar) == 0 || targetChar->condition.dead)) {
             ccSkillRequest(this, 0, 0);
             attack = 0;
         }
-        else {
 #endif
+        else {
             switch (skillID) {
             case 1:
                 if (actNum < 7) {
@@ -977,7 +784,6 @@ void ccFellow::Action()
                 SetArmsEffectColor(skillID);
 
                 StartArmsEffect(skillID);
-#ifndef VERSION_JP
 
                 if (!ai->manualSW && !condition.charm && !condition.confusion) {
                     int st = ccSkillCheckType(skillID);
@@ -986,13 +792,10 @@ void ccFellow::Action()
                         ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, skillID), targetChar);
                     }
                 }
-#endif
                 break;
             }
             }
-#ifndef VERSION_JP
         }
-#endif
     }
     else if (skillStatus & 2) {
         switch (skillID) {
@@ -1116,14 +919,14 @@ void ccFellow::Action()
             case 0:
                 SetActNum(1);
 
-#ifdef VERSION_US
-                if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                if (ai && game->GetArea() != 0 && game->inBattle != 1 && ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
 
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
                 }
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
-                if (ai && game->GetArea() != 0 && game->inBattle != 1 && ghostFlag == 0) {
+#else
+                if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
 
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
@@ -1134,18 +937,14 @@ void ccFellow::Action()
 
                 SetActNum(3);
 
-#ifdef VERSION_JP
-                if (ai && game->area) {
-                    ai->ChatMessageNeutral();
-                }
-#elif defined(VERSION_US)
-                if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+                if (ai && game->GetArea() != 0 && game->inBattle != 1 && ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
 
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
                 }
 #else
-                if (ai && game->GetArea() != 0 && game->inBattle != 1 && ghostFlag == 0) {
+                if (ai && game->area && game->inBattle != 1 && (unsigned char)ghostFlag == 0) {
                     ccAISysMsgDeleteDelay(0x10015, CheckSysMsgID(), CheckSysMsgID());
 
                     ccAISysMsgSendP(0x10015, -1, CheckSysMsgID(), CheckSysMsgID(), 0, (rand() >> 3) % 3 * 11, -1, this);
@@ -1225,13 +1024,9 @@ void ccFellow::Action()
                 ccEntryCmnd(this);
             }
 
-#ifdef VERSION_JP
-            bodyHit.HitEnable();
-#else
             if (!condition.dead) {
                 bodyHit.HitEnable();
             }
-#endif
             break;
         case 0:
         case 2:
@@ -1298,9 +1093,7 @@ void ccFellow::Action()
                     restraintSW = 0;
                     cnt = 0;
                     ghostFlag = 1;
-#ifndef VERSION_JP
                     ClearArmsEffect();
-#endif
                 }
 
                 cloak = t;
@@ -1333,9 +1126,7 @@ void ccFellow::Action()
             ghostFlag = 0;
 
             condition.dead = 0;
-#ifndef VERSION_JP
             ClearArmsEffect();
-#endif
         }
 
         cloak = t;
@@ -1370,14 +1161,12 @@ void ccFellow::Action()
         }
     }
 
-#ifndef VERSION_JP
     if (moveFlag) {
         walkRunCnt++;
     }
     else {
         walkRunCnt = 0;
     }
-#endif
 
     if (ai && ai->manualSW && actNum == 0) {
         SetActNum(1);
@@ -1389,18 +1178,11 @@ void ccFellow::Action()
 
     // frameSpd is 8.8 fixed point
     if (actNum == 5) {
-#ifdef VERSION_JP
-        anm->frameSpd = 256.0f * (speedRate * condition.speedValue);
-#else
         anm->frameSpd = 256.0f * (1.375f * speedRate * condition.speedValue);
-#endif
     }
-
-#ifndef VERSION_JP
     else if (actNum == 6) {
         anm->frameSpd = 256.0f * (speedRate * condition.speedValue);
     }
-#endif
     else {
 #ifdef VERSION_PAL
         anm->frameSpd = 307;
@@ -1423,9 +1205,7 @@ void ccFellow::Action()
         if (actCnt == waitTime) {
             effTransfer(this);
 
-#ifndef VERSION_JP
             bodyHit.HitDisable();
-#endif
         }
         else if (actCnt > exitTime) {
             anmFlag = 1;
@@ -1547,50 +1327,21 @@ void ccFellow::CheckNote(ccAnmNote* note)
     case 0x8004:
         break;
     case 0x8005:
-
-#ifdef VERSION_US
-        if (ccCheckTarget(targetChar)) {
-            if (!targetChar->condition.dead && targetChar->HP) {
-                if (ai->CheckArmsRange(DistanceToTarget(targetChar))) {
-                    dmg = CalcBattleDamage(targetChar, skillID, 1.0f, -1);
-                    targetChar->EntryAffect(this, 1, dmg, skillID, 0);
-
-                    if (ai && (targetChar->base->type & 0xE0)) {
-                        ai->ChatMessageAttack(targetChar, dmg, skillID);
-                    }
-                }
-                else {
-                    targetChar->EntryAffect(this, 1, -1, skillID, 0);
-                }
-            }
-        }
-#else
         if (ccCheckTarget(targetChar) && !targetChar->condition.dead && targetChar->HP) {
             if (ai->CheckArmsRange(DistanceToTarget(targetChar))) {
-#ifdef VERSION_JP
-                dmg = CalcBattleDamage(targetChar, skillID, -1);
-#else
                 dmg = CalcBattleDamage(targetChar, skillID, 1.0f, -1);
-#endif
                 targetChar->EntryAffect(this, 1, dmg, skillID, 0);
                 if (ai && (targetChar->base->type & 0xE0)) {
-#ifdef VERSION_JP
-                    ai->ChatMessageAttack(targetChar, dmg);
-#else
                     ai->ChatMessageAttack(targetChar, dmg, skillID);
-#endif
                 }
             }
             else {
                 targetChar->EntryAffect(this, 1, -1, skillID, 0);
             }
         }
-#endif
-
         break;
     case 1:
     case 2:
-
         if (dispSW) {
             ccSeSetParamSPC(note->param, this);
         }
@@ -1618,15 +1369,19 @@ void ccFellowCheckNote(ccAnmNote* note)
 
 int ccFellow::UseSkill(int sid, ccChar* tp)
 {
-#ifdef VERSION_JP
-    if (!CheckAction(3)) {
-        return 0;
-    }
-#else
     ccCondition* cp;
 
     cp = GetCondition();
 
+#ifdef VERSION_JP
+    if (cp->sleep || cp->hold || cp->paralysis || cp->charm || cp->confusion) {
+        return 0;
+    }
+
+    if (!CheckAction(3)) {
+        return 0;
+    }
+#else
     if (cp->sleep || cp->paralysis || cp->charm || cp->confusion) {
         return 0;
     }
@@ -1660,33 +1415,30 @@ int ccFellow::UseSkill(int sid, ccChar* tp)
     return 1;
 }
 
-// JP excludes items from the AI's attack choices.
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-int ccFellow::Attack(ccChar* tp, int strategy)
-#else
+// Normal attack, or an AI-chosen skill or item
+#ifdef VERSION_JP
 int ccFellow::Attack(ccChar* tp, int)
+#else
+int ccFellow::Attack(ccChar* tp, int strategy)
 #endif
 {
     int n;
-#ifndef VERSION_JP
+#ifdef VERSION_JP
+    int result = 1;
+    int itemUse = 0;
+#else
     int a;
-#endif
     int result;
-#ifndef VERSION_JP
     int itemUse;
 #endif
     float dist;
 
-    result = 1;
 #ifndef VERSION_JP
+    result = 1;
     itemUse = 0;
 #endif
     if (skillID > 1) {
-#ifdef VERSION_JP
-        return result;
-#else
         return 1;
-#endif
     }
 
 #ifdef VERSION_JP
@@ -1694,39 +1446,22 @@ int ccFellow::Attack(ccChar* tp, int)
         return 0;
     }
 
-    if (ai->firstTime) {
+    n = ai->firstTime;
+    if (n) {
         ai->firstTime = 0;
     }
-    else if (cycle % 180) {
-        goto target;
-    }
 
-    if (!condition.confusion && !condition.charm && (ai->CheckSkillMask() & 3)) {
+    if ((n || cycle % 180 == 0) && !condition.confusion && !condition.charm && (ai->CheckSkillMask() & 3)) {
         result = ai->SelectAttackSkill(tp);
         if (result == -1) {
-            result = 0;
+            result = 1;
         }
-    }
-
-target:
-#elif defined(VERSION_US)
-    if (ai->firstTime || !(cycle % 180)) {
-        if (!condition.confusion && !condition.charm) {
-            if (CheckAction(6) || CheckAction(7)) {
-                if (ai->CheckSkillMask() & 3) {
-                    result = ai->SelectAttackSkill(tp);
-                    if (result < 0) {
-                        result = 1;
-                    }
-                    else {
-                        if (result == 2) {
-                            itemUse = 1;
-                        }
-
-                        result = SelectAttackSkillResult;
-                    }
-                }
+        else {
+            if (result == 2) {
+                itemUse = 1;
             }
+
+            result = SelectAttackSkillResult;
         }
     }
 #else
@@ -1767,31 +1502,31 @@ target:
             return 0;
         }
 
-#ifdef VERSION_JP
-        n = ai->CheckArmsRange(dist);
-        if (n == 0) {
-            return -1;
-        }
-#else
         if (moveFlag) {
             if (!(dist - nowSpeed < 30.0f)) {
                 return -1;
             }
         }
         else {
+#ifdef VERSION_JP
+            n = ai->CheckArmsRange(dist);
+            if (n == 0) {
+                return -1;
+            }
+#else
             a = ai->CheckArmsRange(dist);
             if (a == 0) {
                 return -1;
             }
-        }
 #endif
+        }
     }
-
-#ifndef VERSION_JP
     else if (itemUse) {
+#ifndef VERSION_JP
         if (!CheckAction(7)) {
             return 0;
         }
+#endif
 
         if (!ccSkillRangeCheck(ccGetItemParam(result)->skillID, dist)) {
             return -1;
@@ -1801,14 +1536,17 @@ target:
             return 0;
         }
 
+#ifdef VERSION_JP
+        ai->UseItem(result, tp);
+#else
         n = ai->UseItem(result, tp);
         if (n == 1 && ai->firstTime) {
             ai->firstTime = 0;
         }
+#endif
 
         goto counted;
     }
-#endif
     else {
 #ifndef VERSION_JP
         if (!CheckAction(6)) {
@@ -1832,22 +1570,14 @@ target:
     }
 
     ccSkillRequest(this, targetChar, result);
-#ifndef VERSION_JP
 counted:
-#endif
     ai->atkTargetCnt++;
-#ifdef VERSION_JP
-    if (result != 1) {
-        ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, result), targetChar);
-    }
-#else
     if (itemUse) {
         ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, ccGetItemParam(result)->skillID), targetChar);
     }
     else if (result != 1) {
         ccAISysMsgSendP(0x10008, -1, CheckSysMsgID(), CheckSysMsgID(), 0, 0, ccSkillDamageValue(this, targetChar, result), targetChar);
     }
-#endif
 
     return 1;
 }

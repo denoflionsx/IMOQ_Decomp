@@ -1,8 +1,7 @@
 [game]
 mwcc = "3.0b38"
 newlib = "2.96"
-source_root = 'C:\Usr\RpgKR\progv1'
-main = "SLKA_250.80"
+main = "SLKA_251.38"
 origin = 0x100000
 gp_mode = "outbreak"
 
@@ -20,8 +19,8 @@ _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
 [fonts]
-cf20x20 = { offset = 0xda480, size = 0xafc80 }
-cf14x16 = { offset = 0x18a100, size = 0x62700 }
+cf20x20 = { offset = 0xe3880, size = 0xafc80 }
+cf14x16 = { offset = 0x193500, size = 0x62700 }
 
 [align.text]
 "sdk/libc/memchr" = 8
@@ -51,6 +50,12 @@ cf14x16 = { offset = 0x18a100, size = 0x62700 }
     "__ct__9ccBltDataFv",
     "AddBltGrp__10ccTexChunkFP12ccChunkIndex",
 ]
+
+[[pads]]
+target = "desktop"
+section = ".text"
+after = "source/NameEntry"
+size = 0x80
 
 [targets]
 main = [
@@ -280,7 +285,6 @@ main = [
     "source/strdemo",
     "source/stream",
     "source/strtbl",
-    "source/strtblp",
     "source/strmsg",
     "source/loaddisp",
     "source/world_man",
@@ -290,8 +294,8 @@ main = [
     "source/evmsg",
     "source/evWav1",
     "source/evWav2",
-    "source/menumsg",
     "source/evWav3",
+    "source/menumsg",
     "source/evWav4",
     "source/menuwin",
     "source/particle",

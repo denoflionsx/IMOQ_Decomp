@@ -129,7 +129,7 @@ ccEvMsgData breedTeachMsg1[5] = {
 };
 
 ccEvMsgData breedTeachMsg2[5] = {
-    { 0x1, 0, "Un Grunty se hará adulto si le\0alimentas lo bastante." },
+    { 0x1, 0, "Un Grunty se hará adulto si le\0alimentas lo suficiente." },
     { 0x1, 0, "Al ir madurando se incrementará su\0tamaño corporal y hablará de\0forma distinta.\0" },
     { 0x1, 0, "Al principio sus peticiones serán\0algo vagas, pero a medida que\0madure se harán más específicas." },
     { 0x1, 0, "Al comienzo solo dale de comer.\0" },
@@ -160,7 +160,7 @@ ccEvMsgData breedRaceMsg0[6] = {
     { 0x1, 0, "banderas del pueblo. Los controles\0básicos del Grunty no cambian.\0Descabalga pulsando el botón %5.\0" },
     { 0x1, 0, "Las banderas no están numeradas,\0cógelas en el orden que quieras." },
     { 0x1, 0, "Escoge entre los tres Gruntis\0mirando sus características y\0viendo cuál se te adapta mejor." },
-    { 0x1, 0, "Ten cuidado con los transeúntes\0durante la carrera.." },
+    { 0x1, 0, "Ten cuidado con los transeúntes\0durante la carrera..." },
     { 0, 0, "Evitarles te hará ir más rápido." },
 };
 
@@ -2925,7 +2925,7 @@ ccEvMsgData pcMsg17_01[2] = {
 
 ccEvMsgData pcMsg17_11[2] = {
     { 0x1, 0, "¿Tienes animales? ¡¡Yo tengo una\0una gata y es adorable!!" },
-    { 0, 0, "¡Oh no! ¡¡¡¡He olvidado darle de\0comer!!! ¡¡¡Adiós!!!" },
+    { 0, 0, "¡Oh no! ¡¡¡He olvidado darle de\0comer!!! ¡¡¡Adiós!!!" },
 };
 
 ccEvMsgData pcMsg17_21[1] = {
@@ -2947,11 +2947,11 @@ ccEvMsgData pcMsg17_22[1] = {
 };
 
 ccEvMsgData pcMsg17_03[1] = {
-    { 0, 0, "A veces veo una cosa extraña en el\0cielo... ¿sabes qué pude ser?" },
+    { 0, 0, "A veces veo una cosa extraña en el\0cielo... ¿sabes qué puede ser?" },
 };
 
 ccEvMsgData pcMsg17_13[1] = {
-    { 0, 0, "No me importa que se cayera el\0servidor, pero perdí mis datos y\0tuve que empezar de cero...En fin." },
+    { 0, 0, "No me importa que se cayera el\0servidor, pero perdí mis datos y\0tuve que empezar de cero... En fin." },
 };
 
 ccEvMsgData pcMsg17_23[1] = {
@@ -3567,7 +3567,7 @@ ccEvMsgData pcMsg21_03[1] = {
 };
 
 ccEvMsgData pcMsg21_13[2] = {
-    { 1, 0, "Uumm... Quizá no sea bueno tener\0demasiados amigos... no puedo\0recordar quién es quién... ." },
+    { 1, 0, "Uumm... Quizá no sea bueno tener\0demasiados amigos... no puedo\0recordar quién es quién..." },
     { 0, 0, "Oh, lo siento. Parece que tú no \0tienes muchos amigos, ¿sabes?\0\0" },
 };
 
@@ -3595,7 +3595,7 @@ ccEvMsgData pcMsg21_05[1] = {
 };
 
 ccEvMsgData pcMsg21_15[2] = {
-    { 0x1, 0, "Los únicos personajes masculinos\0que recuerdo son Balmung y Orga.\0\0" },
+    { 0x1, 0, "Los únicos personajes masculinos\0que recuerdo son Balmung y Orca.\0\0" },
     { 0, 0, "¿Cómo? ¿No se llama así? Qué \0más da. No tiene importancia." },
 };
 
@@ -3754,7 +3754,7 @@ ccEvMsgData pcMsg22_05[1] = {
 };
 
 ccEvMsgData pcMsg22_15[2] = {
-    { 0x1, 0, "¡He oído que el legendario objeto\0\"Grunty Dorado\", existe realmente!" },
+    { 0x1, 0, "¡He oído que el legendario objeto\0\"Grunty dorado\", existe realmente!" },
     { 0, 0, "Quería guardarlo en secreto, pero\0como informador tengo que\0decírselo a la gente." },
 };
 
@@ -3844,7 +3844,7 @@ ccEvMsgData pcMsg23_00[1] = {
 };
 
 ccEvMsgData pcMsg23_10[1] = {
-    { 0, 0, "Henako está cansada... Henako no\0tiene energía. Henako se va a\0dormir. Buenas noches, dice Henako" },
+    { 0, 0, "Henako está cansada... Henako no\0tiene energía. Henako se va a\0dormir. Buenas noches, dice Henako." },
 };
 
 ccEvMsgData pcMsg23_20[1] = {
@@ -3887,7 +3887,7 @@ ccEvMsgData pcMsg23_13[2] = {
 
 ccEvMsgData pcMsg23_23[2] = {
     { 0x1, 0, "¡¡Estoy tan feliz!! Por favor,\0conoce al padre de Henako!\0\"Así que tú eres el novio\"." },
-    { 0, 0, "Papá, ¿podemos casarnos esta\0noche? \"Vale\". ¡¡¡¡¡Guaaaay!!!!\0¡Gracias, papá!" },
+    { 0, 0, "Papá, ¿podemos casarnos esta\0noche? \"Vale\". ¡¡¡¡Guaaaay!!!!\0¡Gracias, papá!" },
 };
 
 ccEvMsgData pcMsg23_04[1] = {
@@ -4199,7 +4199,7 @@ ccEvMsgData pcMsg25_03[1] = {
 };
 
 ccEvMsgData pcMsg25_13[1] = {
-    { 0, 0, "Creo que algo va a ocurrir.\0Derramamiento de sangre. Créeme.\0Sin dolor no hay ganancia.." },
+    { 0, 0, "Creo que algo va a ocurrir.\0Derramamiento de sangre. Créeme.\0Sin dolor no hay ganancia." },
 };
 
 ccEvMsgData pcMsg25_23[1] = {
@@ -4617,11 +4617,11 @@ ccEvMsgData* pcMsg27[48] = {
 };
 
 ccEvMsgData pcMsg28_00[1] = {
-    { 0x100, 0, "¿Edad, sexo?... Oh, hola, #0.\0\0\0" },
+    { 0x100, 0, "¿Edad, sexo?... Oh, hola,\0#0." },
 };
 
 ccEvMsgData pcMsg28_10[2] = {
-    { 0x1, 0, "Tras hablar contigo, ansío\0investigar un poco... ." },
+    { 0x1, 0, "Tras hablar contigo, ansío\0investigar un poco..." },
     { 0, 0, "Eso es todo lo que ocupa mi\0mente ahora. Luego\0hablamos." },
 };
 
@@ -5078,7 +5078,7 @@ ccEvMsgData* pcMsg30[45] = {
 };
 
 ccEvMsgData pcMsg31_00[1] = {
-    { 0x100, 0, "¡¡Mi meta: Conquistar diez\0zonas en un día!!" },
+    { 0x100, 0, "¡¡Mi meta: conquistar diez\0zonas en un día!!" },
 };
 
 ccEvMsgData pcMsg31_10[2] = {
@@ -5636,7 +5636,7 @@ ccEvMsgData pcMsg34_26[2] = {
 };
 
 ccEvMsgData pcMsg34_07[1] = {
-    { 0, 0, "¡Tío, me emociono al venir a\0\"The World!\"" },
+    { 0, 0, "¡Tío, me emociono al venir a\0\"The World\"!" },
 };
 
 ccEvMsgData pcMsg34_17[2] = {
@@ -7512,7 +7512,7 @@ ccEvMsgData pcMsg43_16[1] = {
 };
 
 ccEvMsgData pcMsg43_26[1] = {
-    { 0, 0, "A-3 aún busca el Grunty Dorado.\0Debe fastidiarle que yo\0tenga uno..." },
+    { 0, 0, "A-3 aún busca el Grunty dorado.\0Debe fastidiarle que yo\0tenga uno..." },
 };
 
 ccEvMsgData pcMsg43_07[1] = {
@@ -7520,7 +7520,7 @@ ccEvMsgData pcMsg43_07[1] = {
 };
 
 ccEvMsgData pcMsg43_17[1] = {
-    { 0, 0, "¿Quieres cambiar conmigo? ¡Ah,\0pero no cambio el Grunty Dorado!\0" },
+    { 0, 0, "¿Quieres cambiar conmigo? ¡Ah,\0pero no cambio el Grunty dorado!\0" },
 };
 
 ccEvMsgData pcMsg43_27[1] = {

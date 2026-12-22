@@ -63,7 +63,7 @@ extern int camRevLR;
 extern int camRevUD;
 extern CAMERA ecam;
 extern CAMERA tcam;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 extern sceVu0FVECTOR vibrateOffset;
 extern sceVu0FMATRIX vibrateMatrix;
 #endif

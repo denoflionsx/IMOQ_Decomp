@@ -63,26 +63,18 @@ LIGHT_INFO town00Light[6] = {
 
 // Town map window origin on screen
 static const float mapX = 340.0f;
-#ifdef VERSION_JP
-static const float mapY = 48.0f;
-#elif defined(VERSION_US)
 static const float mapY = 36.0f;
 
+#ifdef VERSION_US
 #pragma stale_helper_args(a0, a1)
-#else
-static const float mapY = 36.0f;
 #endif
 
 inline void SetMapFrame(ccLayer* l)
 {
-#ifdef VERSION_JP
-    l->view->SetFrame(340.0f, 48.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
-#elif defined(VERSION_US)
+#ifdef VERSION_US
 #pragma stale_hascall(1, 0, 0, 1, 0, 1, 0, 1)
-    l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
-#else
-    l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 #endif
+    l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
 // Describes the null texture the water surfaces draw through
@@ -205,10 +197,9 @@ ROOTTOWN01::ROOTTOWN01()
     ChangeTexOf(obj, texChunk, 0);
     waterObj[0] = obj;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     map[3] = 0;
 #endif
-
     if (saveData->crisis) {
         map[0] = new ccMask(0x80, 0x20);
         map[0]->layer = worldman->mapLayer;

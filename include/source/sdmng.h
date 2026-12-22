@@ -59,7 +59,7 @@ enum SaveMessage {
 
     SAVE_BOOT_NO_CARD,
     SAVE_BOOT_CARD_FULL,
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     SAVE_BOOT_CARD_FULL_1,
     SAVE_BOOT_CARD_FULL_2,
 #endif
@@ -144,9 +144,7 @@ public:
     void InitInfo();
     int CheckRightInfo(ccSaveDataInfo* inf);
     void BootCheckProccess();
-#ifndef VERSION_US
     int ClearFlagCheck();
-#endif
     void MainProccess();
     ccSaveSys();
     void StartReq(int op);
@@ -172,9 +170,7 @@ char* ccGetItemComment(int category, int id);
 int ccGetItemTradeRate(short* tbl, int category, int id);
 int ccGetItemEditCode(int code);
 
-#ifndef VERSION_JP
 extern short f_limitTbl[];
-#endif
 
 void ccAddSkill(short* sl, int n);
 int ccCheckSkillCount(ccEquipment* eq, int sn, ccSpcParam* d);

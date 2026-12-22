@@ -7,7 +7,7 @@
 
 class ccEnemyT : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ ccEnemyWeaponCtrl* wc;
 #ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
 #endif
@@ -17,13 +17,9 @@ public:
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyT[sizeof(ccEnemyT) == 0x370 ? 1 : -1];
-#else
 typedef char check_size_ccEnemyT[sizeof(ccEnemyT) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 #pragma align(8)
@@ -37,8 +33,10 @@ ccChunkName etn1AnmTbl[13] = {
 };
 #pragma align
 
-#ifndef VERSION_JP
 static ccEnemyWpInfo etx1WpInfo[1] = {
+#ifdef VERSION_JP
+    { "", "EXT_etx1bod1", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -100.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } },
+#else
     { "",
       "EXT_etx1bod1",
       0x1992,
@@ -48,8 +46,8 @@ static ccEnemyWpInfo etx1WpInfo[1] = {
       1,
       1,
       { { 0.0f, -50.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } },
-};
 #endif
+};
 
 static ccEnemyWpInfo etn1WpInfo[2] = {
     { "",
@@ -126,9 +124,7 @@ ccEnemyT::ccEnemyT(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
-#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, etx1WpInfo, this);
-#endif
         break;
 
     case 1:

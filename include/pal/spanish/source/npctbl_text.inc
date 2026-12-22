@@ -140,7 +140,7 @@ ccNpcTable npcTbl[184] = {
     { { { "Nuke Usagimaru", "EVSPC05", 8, 130, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CLA1BODY.CCS" } } },
     { { { "Balmung", "EVSPC06", 8, 131, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CBU1BODY.CCS" } } },
     { { { "Moonstone", "EVSPC07", 8, 132, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CTU3BODY.CCS" } } },
-    { { { "Hombre sabio", "EVSPC09", 8, 133, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CWM3BODY.CCS" } } },
+    { { { "Hombre Sabio", "EVSPC09", 8, 133, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CWM3BODY.CCS" } } },
     { { { "Elk", "EVSPC10", 8, 134, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CWM1BODY.CCS" } } },
     { { { "Mistral", "EVSPC16", 8, 135, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 9, "CWM4BODY.CCS" } } },
     { { { "Aura", "EVSPC20", 8, 136, 0, 0, 0, 180.0f, 45.0f, pcMsg0 } }, { 0, ccEntryRtownPC, 1, 0, 0, 0, 0, "", { 10, "AUR1BODY.CCS" } } },

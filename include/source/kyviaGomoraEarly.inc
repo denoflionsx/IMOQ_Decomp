@@ -147,7 +147,7 @@ void KyviaGomora::Action()
             bodyHit.HitDisable();
             LifeFlg = 0;
             actProccess++;
-            gp = new ccParticleGenerator(&GomoraGenerator[(KyviaStage == 2 || KyviaStage == 3) ? 3 : 1], &GomoraGeneratorForceField[0], &GomoraGeneratorForceField[2], &GomoraGeneratorForceField[4], 0);
+            gp = new ccParticleGenerator(&GomoraGenerator[1], &GomoraGeneratorForceField[0], &GomoraGeneratorForceField[2], &GomoraGeneratorForceField[4], 0);
             sceVu0CopyVector(gp->pos, pos);
             startParticleGenerator(gp);
             state = 3;
@@ -262,7 +262,7 @@ void KyviaGomora::Think()
             OnDraw();
             state = 1;
             do {
-                targetChar = SelectTarget(ccRand() % 11, 999999.0f);
+                targetChar = SelectTarget(ccRand() % 15, 999999.0f);
             } while (!targetChar);
             ChangeAction(0, 1, 4);
         }

@@ -140,21 +140,12 @@ public:
     /* 0x61D0 */ int smokeSleepTime;
     /* 0x61D4 */ int smokeAlpha;
 
-#ifdef VERSION_JP
-    void DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos);
-    void DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos);
-#else
     void DrawKeyObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate);
     void DrawSubObjectOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate);
-#endif
     void DrawLakeOnMiniMap(int subx, int suby, int* xpos, int* ypos);
     void DrawCircleOnMiniMap(int subx, int suby, int* xpos, int* ypos);
     void DrawDungeonOnMiniMap(int subx, int suby, int* xpos, int* ypos);
-#ifdef VERSION_JP
-    void DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos);
-#else
     void DrawHeightOnMiniMap(int subx, int suby, int* xpos, int* ypos, float rate);
-#endif
     void DrawMiniMap();
     WORLD();
     ~WORLD();

@@ -73,7 +73,7 @@ char* dialogOnOff = "ACT.            DESACT.         ";
 
 char* dialogVoice = "Inglés          Japonés         ";
 
-char* chatMenuStr = "¡Técnicas!\0¡Curación!\0¡Debilitar!\0¡Fortalecer!\0¡No usar técnicas!\0¡Ataque!\0¡Magia!\0¡Usa la Ocarina Duende!\0Oper. Super Batalla\0Oper. Batalla Unida\0Oper. Seguidme\0Oper. Recuperación\0Designar Blanco\0Designar Técnica\0Unirse\0Reposar\0¡Reunión!\0¡Separémonos!\0Cambiar Equipamiento\0";
+char* chatMenuStr = "¡Técnicas!\0¡Curación!\0¡Debilitar!\0¡Fortalecer!\0¡No usar técnicas!\0¡Ataque!\0¡Magia!\0¡Usa la Ocarina Duende!\0Oper. Superbatalla\0Oper. Batalla Unida\0Oper. Seguidme\0Oper. Recuperación\0Designar Blanco\0Designar Técnica\0Unirse\0Reposar\0¡Reunión!\0¡Separémonos!\0Cambiar Equipamiento\0";
 
 char* chatMenuTag = "Uso Técnicas    \0Estrategia      \0Miembros        \0";
 
@@ -144,14 +144,14 @@ char* targetMenuDrainWarn = "¡No puedes absorber!\0¡Debes #YROMPER LA DEFENSA#
 char* dataDrainWarn = "¡#YEl virus#W se ha extendido!\0#Y¡Absorción datos fuera de control!#W\0¡Los #YPH y PS de todos al máximo#W!\0¡#YAtaque Físico#W inutilizado!\0¡#YDefensa Mágica#W inutilizada!\0¡#YPrecisión Física#W inutilizada!\0¡#YAtaque Mágico#W inutilizado!\0¡#YDefensa Mágica#W inutilizada!\0¡#YPrecisión Mágica #W inutilizada!\0¡Lanzado #YDuk Lei#W!\0¡Lanzado #YSuvi Lei#W!\0¡Lanzado #YDek Do#W!\0¡Lanzado #YMiu Lei#W!\0¡Lanzado #YRanki Lei#W!\0¡Lanzado #YMumyn Lei#W!\0¡Lanzado #YMaj Lei#W!\0¡#YDuk Lei#W sobre todos!\0¡#YSuvi Lei#W sobre todos!\0¡#YDek Do#W sobre todos!\0¡#YMiu Lei#W sobre todos!\0¡#YRanki Lei#W sobre todos!\0¡#YMumyn Lei#W sobre todos!\0¡#YMaj Lei#W sobre todos!\0¡#YPS absorbidos#W de todos!\0¡#YPH absorbidos#W de todos!\0¡#Y200 EXP#W perdidos!\0¡#Y400 EXP#W perdidos!\0¡#Y600 EXP#W perdidos!\0¡#Y800 EXP#W perdidos!\0¡#Y1000 EXP#W perdidos!\0¡Los #YPS y PH de todos 1#W!\0 ¡ desaparece!\0#RERROR DEL SISTEMA#W\0¡¡¡¡¡Pero no ha pasado nada\0";
 
 char* dataDrainEvolutionStr[11][4] = {
-    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu I#W.\0\0", "#GEl Libro Ryu I#W se une a la\0lista de #YObjetos Clave#W.\0¡¡¡¡¡\0\0" },
-    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu II#W.\0\0", "#GEl Libro Ryu II#W se une a la\0lista de #YObjetos Clave#W.\0¡¡¡¡¡\0\0" },
-    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu III#W.\0\0", "#GEl Libro Ryu III#W se une a la\0lista de #YObjetos Clave#W.\0¡¡¡¡¡\0\0" },
-    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu IV#W.\0\0", "#GEl Libro Ryu IV#W se une a la\0lista de #YObjetos Clave#W.\0¡¡¡¡¡\0\0" },
-    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu V#W.\0\0", "#GEl Libro Ryu V#W se une a la\0lista de #YObjetos Clave#W.\0¡¡¡¡¡\0\0" },
-    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu VI#W.\0\0", "#GEl Libro Ryu VI#W se une a la\0lista de #YObjetos Clave#W.\0¡¡¡¡¡\0\0" },
-    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu VII#W.\0\0", "#GEl Libro Ryu VII#W se une a la\0lista de #YObjetos Clave#W.\0¡¡¡¡¡\0\0" },
-    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu VIII#W.\0\0", "#GEl Libro Ryu VIII#W se une a la\0lista de #YObjetos Clave#W.\0¡¡¡¡¡\0\0" },
+    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu I#W.\0\0", "#GEl Libro Ryu I#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
+    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu II#W.\0\0", "#GEl Libro Ryu II#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
+    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu III#W.\0\0", "#GEl Libro Ryu III#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
+    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu IV#W.\0\0", "#GEl Libro Ryu IV#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
+    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu V#W.\0\0", "#GEl Libro Ryu V#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
+    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu VI#W.\0\0", "#GEl Libro Ryu VI#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
+    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu VII#W.\0\0", "#GEl Libro Ryu VII#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
+    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu VIII#W.\0\0", "#GEl Libro Ryu VIII#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
     { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "Puedes usar el #YArco de Absorción#W.\0\0\0", "Selecciónalo dentro de\0#YAbs. de Datos#W en \"Técnicas\"\0¡¡¡¡¡\0\0" },
     { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Nueva mejora del Libro\0de las 1.000!\0\0\0", "Puedes usar #Yla Abs. 2128#W.\0\0\0", "Selecciónalo dentro de\0#YAbs. de Datos#W en \"Técnicas\"\0¡¡¡¡¡\0\0" },
     { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Mejora final del Libro\0de las 1.000!\0\0\0", "Puedes usar el #YCorazón de Abs.#W.\0\0\0", "Selecciónalo dentro de\0#YAbs. de Datos#W en \"Técnicas\"\0\0" },
@@ -294,7 +294,7 @@ char* fountainMenuStr = "Ninguno         Hacha Dorada    Hacha Plateada  ";
 
 char* fountainNameStr = "Monsieur Nv. 1\0Monsieur Nv. 2\0Monsieur Nv. 3\0Monsieur Nv. 4\0Monsieur Nv. 5\0Abuelo Nv. 1\0Abuelo Nv. 2\0Abuelo Nv. 3\0Abuelo Nv. 4\0Abuelo Nv. 5\0";
 
-char* breederMenuStr = "Sobre los grunties\0Sobre la comida \0Sobre la crianza\0Carrera de banderas\0Ránkings        \0";
+char* breederMenuStr = "Sobre los grunties\0Sobre la comida \0Sobre la crianza\0Carr. banderas\0Ránkings        \0";
 
 char* breedingMenuStr = "Tamaño          Olor corporal   Rebeldía        Brutalidad      Inteligencia    Pureza          ";
 
@@ -455,7 +455,7 @@ char* pgRaceMenuHelp[8] = {
     "¿Correr con este grunty?\0\0\0",
     "Carrera detenida\0\0\0",
     "¿Quieres abandonar?\0\0\0",
-    "El récord actual es\0:\0:\0",
+    "Tu tiempo ha sido\0:\0:\0",
 };
 
 char* dialogPgRace = "Continuar       Abandonar       ";
@@ -504,7 +504,7 @@ char* gateWordListMsg[133] = {
     "Zona mencionada en el Foro;\0se vio la figura\0con forma de chica.\0",
     "Zona de un correo de Mia.\0Hay que ir solo.\0\0",
     "Área conocida como la \"Zona Protegida\"\0según un mensaje del Foro.\0\0",
-    "Zona mencionada en el Foro\0se vio la figura\0con forma de chica.\0",
+    "Zona mencionada en el Foro;\0se vio la figura\0con forma de chica.\0",
     "Invitado a esta zona por Elk.\0\0\0",
     "Zona revelada por Mistral.\0Se dice que es peligrosa.\0\0",
     "Zona revelada por la investigación\0de BlackRose.\0\0",
@@ -528,27 +528,27 @@ char* gateWordListMsg[133] = {
     "Zona en la que el Goblin Dorado\0quiere jugar al pilla pilla.\0Cuarta ronda.\0",
     "Zona en la que el Goblin Dorado\0quiere jugar al pilla pilla.\0Quinta ronda.\0",
     "Palabra en un mensaje anónimo.\0Quizá consigas información sobre \0los jugadores en coma...\0",
-    "Zona mencionada en el Foro\0se vio la figura\0con forma de chica.\0",
+    "Zona mencionada en el Foro;\0se vio la figura\0con forma de chica.\0",
     "Nueva zona protegida\0vista en el Foro.\0\0",
     "Zona para investigar, como te pidió\0Lios. Está avanzando la\0polución de datos.\0",
     "Zona escrita en el mensaje de Aura.\0¿Es aquí donde está ella?\0\0",
     "Zona escrita en el mensaje de Linda.\0Balmung se dirigía aquí\0mientras seguía la pista de Orca.\0",
-    "Según 01, el hombre sabio, quien\0sabe que el Epitafio del\0Crepúsculo está en esta zona.\0",
-    "Aquí se oculta la Espada Centelleante.\0Cámbiala con el hombre sabio\0por información del Epitafio del Crepúsculo.\0",
-    "Zona mencionada en el Foro\0se vio a una misteriosa figura.\0\0",
-    "Zona revelada por la IA\0errante Plaird.\0Éstos deben ser los Suburbios de la Red...\0",
+    "Según 01, el Hombre Sabio\0sabe que el Epitafio del\0Crepúsculo está en esta zona.\0",
+    "Aquí se oculta la Espada Centelleante.\0Cámbiala con el Hombre Sabio por\0información del Epitafio del Crepúsculo.\0",
+    "Zona mencionada en el Foro;\0se vio a una misteriosa figura.\0\0",
+    "Zona revelada por la IA\0errante Plaird. Estos deben ser los\0Suburbios de la Red...\0",
     "Zona en la que el Goblin Dorado\0quiere jugar al pilla pilla.\0Sexta ronda.\0",
     "Zona en la que el Goblin Dorado\0quiere jugar al pilla pilla.\0Séptima ronda.\0",
     "Zona en la que el Goblin Dorado\0quiere jugar al pilla pilla.\0Octava ronda.\0",
     "Zona en la que el Goblin Dorado\0quiere jugar al pilla pilla.\0Novena ronda.\0",
     "Zona en la que el Goblin Dorado\0quiere jugar al pilla pilla.\0Décima ronda.\0",
     "Zona vista en un hilo del Foro.\0Se verá el show de Nuke Usagimaru.\0\0",
-    "Zona donde Marlo dijo que\0#0 vinieras solo.\0\0",
-    "Según el hilo del Foro,\0la Convención de Intercambio\0será en el piso B1 de la mazmorra.\0",
+    "Zona donde Marlo dijo que\0#0 viniera solo.\0\0",
+    "Según el hilo del Foro,\0la Convención de Intercambio\0será en el piso S1 de la mazmorra.\0",
     "Zona escrita en el mensaje de Piros.\0Aquí está el gato que le\0hizo sufrir.\0",
     "Invitado a la zona por Gardenia.\0\0\0",
     "Invitado a la zona por Sanjuro.\0Hay buenas espadas aquí.\0\0",
-    "Según el Foro, la Vidde Nivel 10/0 está aquí...\0Pero parece un engaño...\0",
+    "Según el Foro, la Vid\0de Nivel 10 está aquí...\0Pero parece un engaño...\0",
     "Invitado a la zona por Moonstone.\0\0\0",
     "Zona escrita en un e-mail de\0RIKA@BANDAI. ¡Resuelve el misterio\0de la Ciudad Aérea!\0",
     "Muñeco\0\0\0",
@@ -561,7 +561,7 @@ char* gateWordListMsg[133] = {
     "Zona en la que Lios te\0pidió investigar.\0La polución de datos avanza.\0",
     "Debes conseguir el Núcleo del\0virus sin absorber datos para que\0Lios te ayude.\0",
     "Conocida como la Zona Maldita,\0según un mensaje del Foro.\0\0",
-    "Zona mencionada en el Foro\0donde existe una rara habitación.\0\0",
+    "Zona mencionada en el Foro;\0donde existe una rara habitación.\0\0",
     "Zona en la que el Goblin Dorado\0quiere jugar al pilla pilla.\0Ronda once.\0",
     "Zona en la que el Goblin Dorado\0quiere jugar al pilla pilla.\0Ronda doce.\0",
     "Zona en la que el Goblin Dorado\0quiere jugar al pilla pilla.\0Ronda trece.\0",
@@ -586,7 +586,7 @@ char* gateWordListMsg[133] = {
     "Quizá haya un objeto oculto.\0\0\0",
     "Zona en la que Lios te\0pidió investigar.\0\0",
     "Zona revelada por Spiritas, que vive\0en los Suburbios de la Red.\0Hay una sala misteriosa.\0",
-    "Según el plan del hombre sabio,\0zona designada para derrotar a la\0Ola usando el programa de vacuna.\0",
+    "Según el plan del Hombre Sabio,\0zona designada para derrotar a la\0Ola usando el programa de vacuna.\0",
     "Zona revelada por Jinn, que vive\0en los Suburbios de la Red.\0\0",
     "Zona revelada por Skonk, que vive\0en los Suburbios de la Red.\0\0",
     "Zona revelada por Culhwch, que vive\0en los Suburbios de la Red.\0\0",
@@ -607,8 +607,8 @@ char* gateWordListMsg[133] = {
     "Palabra vista en el Foro.\0Bear y Mimiru se reúnen aquí.\0\0",
     "Palabra vista en el Foro.\0Se ha visto una varita roja aquí.\0\0",
     "Palabra vista en el Foro.\0Un jugador llama a Subaru.\0¿Aparecerá?\0",
-    "Invitado a la zona por RyokoTerajima.\0Hay un objeto interesante.\0\0",
-    "Invitado a la zona por RyokoTerajima.\0y BlackRose. Tengo un mal\0presentimiento...\0",
+    "Invitado a la zona por Ryoko Terajima.\0Hay un objeto interesante.\0\0",
+    "Invitado a la zona por Ryoko Terajima.\0y BlackRose. Tengo un mal\0presentimiento...\0",
     "Palabra vista en el correo de Aura.\0Una nueva vida va a nacer en\0esta zona.\0",
     "Mensaje del muñeco\0\0\0",
     "Mensaje del muñeco\0\0\0",
@@ -620,5 +620,5 @@ char* gateWordListMsg[133] = {
 };
 
 char* epitaphStr0X[1] = {
-    "Es ilegiblee.\0\0\0",
+    "Es ilegible.\0\0\0",
 };

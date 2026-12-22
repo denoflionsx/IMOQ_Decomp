@@ -64,13 +64,9 @@ public:
 static unsigned int attrRgbTable[8] = {
     0x80FFFFFF, 0x80FFFF00, 0x800080FF, 0x80FF0000, 0x800000FF, 0x8000FF00, 0x8000FFFF, 0x80FF00FF,
 };
-#ifdef VERSION_JP
-static unsigned int attrHsvTable[8] = { 0x0080FFFF, 0x0080FFFF, 0x0021FFFF, 0x00AAFFFF, 0x0000FFFF, 0x0055FFFF, 0x002AFFFF, 0x00D5FFFF };
-#else
 static unsigned int attrHsvTable[8] = {
     0x0080FFFF, 0x0080FFFF, 0x001CFFFF, 0x0098FFFF, 0x0008FFFF, 0x0055FFFF, 0x002AFFFF, 0x00D5FFFF,
 };
-#endif
 // GIF tags (RGBAQ, XYZ2 pairs): alpha-blended Gouraud strips, lines
 static ulong cczGsPrimPoly[2] = { 0x4026400000008000, 0x5151 };
 static ulong cczGsPrimLine[2] = { 0x4024C00000008000, 0x5151 };
@@ -783,16 +779,12 @@ void ccPrimRadiate::create()
     sceVu0CopyVector(s->rot, rot);
 
     if (type & 1) {
-#ifdef VERSION_JP
-        cameraGetRot(s->vec, camID);
-#else
         if (checkCameraType() == 1) {
             cameraGetRot2(s->vec, camID);
         }
         else {
             cameraGetRot(s->vec, camID);
         }
-#endif
 
         s->rot[1] = -s->vec[0];
         ccPiLimit(&s->rot[1]);
@@ -1085,11 +1077,7 @@ void ccPrimRadiate::disp(ccPrimPart* ptop)
         return;
     }
 
-#ifdef VERSION_JP
-    worldman->SetActiveLayer(3);
-#else
     worldman->SetActiveLayer(6);
-#endif
 
     s = (S*)ccSpadAlloc(sizeof(S));
 
@@ -1173,11 +1161,7 @@ int ccCheckDustColor(ccChar* tp)
     case 0x507080:
     case 0x405060:
     case 0x304050:
-#ifdef VERSION_JP
-        c = 0x6C;
-#else
         c = 0x74;
-#endif
 
         break;
 
@@ -1187,11 +1171,7 @@ int ccCheckDustColor(ccChar* tp)
     case 0xC0D000:
     case 0xB0C000:
     default:
-#ifdef VERSION_JP
-        c = 0x6D;
-#else
         c = 0x75;
-#endif
         break;
     }
 
@@ -1200,11 +1180,7 @@ int ccCheckDustColor(ccChar* tp)
 
 void ccEnemyEffDust(float* lpos, int num, float scale)
 {
-#ifdef VERSION_JP
-    ccEnemyEffDust(lpos, num, scale, 30, 0x65);
-#else
     ccEnemyEffDust(lpos, num, scale, 30, 0x6D);
-#endif
 }
 
 void ccEnemyEffDust(float* lpos, int num, float scale, int life, int ptcl)
@@ -1827,9 +1803,7 @@ void ccEnemyBrPart::move()
     float hrw, hrf;
     S* s;
     float lrad, lrate;
-#ifndef VERSION_JP
     sceVu0FVECTOR lpp;
-#endif
 
     s = (S*)ccSpadAlloc(sizeof(S));
 
@@ -1921,10 +1895,8 @@ void ccEnemyBrPart::move()
 
     ccSys->spadAdrs = (upointer)s;
 
-#ifndef VERSION_JP
     ccTransPosW2P(lpp, eff->pos);
     ccTransPosP2W(eff->pos, lpp);
-#endif
 }
 
 void ccEnemyBrPart::explode()
@@ -2041,11 +2013,7 @@ void ccEnemyBreath::ctrlBreath()
     }
 }
 
-#ifdef VERSION_JP
-void ccEnemyBreath::setBreath(ccEnemyBrParam* pa)
-#else
 void ccEnemyBreath::entryPart(ccEnemyBrParam* pa)
-#endif
 {
     static float lrate;
     static float lnum;
@@ -2066,7 +2034,6 @@ void ccEnemyBreath::entryPart(ccEnemyBrParam* pa)
         bp = bp->next;
     }
 }
-#ifndef VERSION_JP
 
 void ccEnemyBreath::setBreath(ccEnemyBrParam* pa, ccEntryObj* en)
 {
@@ -2077,7 +2044,6 @@ void ccEnemyBreath::setBreath(ccEnemyBrParam* pa, ccEntryObj* en)
         entryPart(pa);
     }
 }
-#endif
 
 ccGimBoxRad::ccGimBoxRad(ccPrimRadInfo* info, ccChar* user)
     : ccPrimRadiate(info, user)
@@ -2177,11 +2143,7 @@ void ccEnemyWeaponRad::ctrl()
 
         hsv = attrHsvTable[attr] | 0x80000000;
 
-#ifdef VERSION_JP
-        col0 = ccFractionalHsv(hsv, 1.0f, 0.4f);
-#else
         col0 = ccFractionalHsv(hsv, 1.0f, 0.7f);
-#endif
         col1 = ccFractionalHsv(hsv, 0.0f, 0.0f);
 
         setColorRadiate(col0, col1);
@@ -2343,20 +2305,6 @@ void ccEnemyWeapon::setEdgeRate()
     yl = fabs(lv1[1] - lv0[1]);
     zl = fabs(lv1[2] - lv0[2]);
 
-#ifdef VERSION_JP
-    if (xl > yl && xl > zl) {
-        wl = xl;
-        ax = 0;
-    }
-    else if (yl > xl && yl > zl) {
-        wl = yl;
-        ax = 1;
-    }
-    else if (zl > xl && zl > yl) {
-        wl = zl;
-        ax = 2;
-    }
-#else
     if (xl >= yl && xl >= zl) {
         wl = xl;
         ax = 0;
@@ -2369,13 +2317,10 @@ void ccEnemyWeapon::setEdgeRate()
         wl = zl;
         ax = 2;
     }
-#endif
     else {
-#ifndef VERSION_JP
         for (i = 0; i < edgeNum; i++) {
             edgeRate[i] = 1.0f / edgeNum * i;
         }
-#endif
         return;
     }
 
@@ -2390,9 +2335,7 @@ void ccEnemyWeapon::initCell(ccEnemyCell* lc)
 {
     lc->life = 0;
     lc->alpha = 1.0f;
-#ifndef VERSION_JP
     lc->insert = 0;
-#endif
 
     initCellColorHSV(lc);
 
@@ -2420,16 +2363,9 @@ void ccEnemyWeapon::initCellColorHSV(ccEnemyCell* lc)
         }
         else if (type & 2) {
             rate = edgeRate[i];
-#ifdef VERSION_JP
-            per1 = 0.0f;
-            per0 = 0.0f;
-            ccSetDist(&per0, 1.0f, rate);
-            ccSetDist(&per1, 0.7f, rate);
-#else
             per0 = rate;
 
             per1 = 0.7f * rate;
-#endif
 
             lv->color = ccFractionalHsv(hsv, per0, per1);
         }
@@ -2481,9 +2417,7 @@ inline ccEnemyCell* ccEnemyWeapon::insertCell(ccEnemyCell* lpre, ccEnemyCell* ln
     }
 
     icp->life = life;
-#ifndef VERSION_JP
     icp->insert = 1;
-#endif
     return icp;
 }
 
@@ -2556,11 +2490,7 @@ inline unsigned int ccAlphaUp(unsigned int col)
     b = (col >> 16) & 0xFF;
     a = (col >> 24) & 0xFF;
     af = a;
-#ifdef VERSION_JP
-    af *= 0.1f;
-#else
     af *= 1.1f;
-#endif
     a = af;
     if (a < 0) {
         a = 0;
@@ -2865,11 +2795,7 @@ void ccEnemyWeapon::dispCell()
             }
         }
 
-#ifdef VERSION_JP
-        worldman->SetActiveLayer(3);
-#else
         worldman->SetActiveLayer(6);
-#endif
 
         c_edge = 0;
         for (i = 0; i < edgeNum - 1; i++) {

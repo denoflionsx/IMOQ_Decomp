@@ -535,7 +535,6 @@ void CLOUD::SetPos()
         rot = p;
         break;
 
-#ifndef VERSION_JP
     case 3:
         sceVu0CopyVector(ppos, plw.pw->pos);
 
@@ -568,7 +567,6 @@ void CLOUD::SetPos()
         p = fieldrand(360);
         rot = p;
         break;
-#endif
     }
 
     eff->rotate = CloudRad(rot);
@@ -585,9 +583,7 @@ void CLOUD::Init(ccStream* ccs, int t)
 
     switch (type) {
     case 0:
-#ifndef VERSION_JP
     case 3:
-#endif
         eff = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_srzsmo1", 0), 1);
         break;
     case 1:
@@ -659,29 +655,23 @@ void CLOUD::Move()
         if (l < 0.0f) {
             pos[2] = 0.0f;
         }
-
-#if defined(VERSION_KR) || defined(VERSION_PAL)
         break;
     case 3:
         pos[0] += speed;
         ccTransPosW2P(lp, pos);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         if (sqrtf(lp[0] * lp[0] + lp[1] * lp[1]) > 3000.0f) {
             SetPos();
         }
-#endif
-        break;
-#ifdef VERSION_US
-    case 3:
-        pos[0] += speed;
-        ccTransPosW2P(lp, pos);
+#else
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
 
         if (l > 3000.0f) {
             SetPos();
         }
-        break;
 #endif
+        break;
     }
 }
 

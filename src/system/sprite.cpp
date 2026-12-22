@@ -300,9 +300,7 @@ struct S {
     int wi;
     unsigned int cdi;
     int bvi;
-#ifndef VERSION_JP
     int rlim;
-#endif
     float bvf[2][2];
     sceVu0FVECTOR dv;
     sceVu0FVECTOR sv;
@@ -312,11 +310,7 @@ struct S {
     sceVu0IVECTOR svi;
     sceVu0FMATRIX m;
 };
-#ifdef VERSION_JP
-typedef char check_size_S[sizeof(S) == 0x220 ? 1 : -1];
-#else
 typedef char check_size_S[sizeof(S) == 0x230 ? 1 : -1];
-#endif
 
 void ccSprite::MakePacketStr(char* str, int t)
 {
@@ -591,9 +585,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                 }
 
                 if (ctrl & 2) {
-#ifndef VERSION_JP
                     s->rlim = 0;
-#endif
 
                     l->view->ApplyLayerScreenMatrix(s->dvi, s->dv);
 
@@ -601,7 +593,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                         s->rlim++;
                     }
-#elif defined(VERSION_US) || defined(VERSION_KR)
+#else
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         s->rlim++;
                     }
@@ -620,7 +612,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                         s->rlim++;
                     }
-#elif defined(VERSION_US) || defined(VERSION_KR)
+#else
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         s->rlim++;
                     }
@@ -639,7 +631,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                         s->rlim++;
                     }
-#elif defined(VERSION_US) || defined(VERSION_KR)
+#else
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         s->rlim++;
                     }
@@ -658,7 +650,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                         s->rlim++;
                     }
-#elif defined(VERSION_US) || defined(VERSION_KR)
+#else
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         s->rlim++;
                     }
@@ -667,18 +659,16 @@ void ccSprite::MakePacketStr(char* str, int t)
                     s->v04.ul32[0] = s->dvi[0];
                     s->v04.ul32[1] = s->dvi[1];
 
-#ifndef VERSION_JP
                     if (s->rlim >= 4) {
                         continue;
                     }
-#endif
                 }
                 else {
 #ifdef VERSION_PAL
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                         continue;
                     }
-#elif defined(VERSION_US) || defined(VERSION_KR)
+#else
                     if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                         continue;
                     }
@@ -770,7 +760,7 @@ void ccSprite::MakePacketStr(char* str, int t)
                 if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x9000 || s->dvi[1] + s->svi[1] < 0x7000) {
                     continue;
                 }
-#elif defined(VERSION_US) || defined(VERSION_KR)
+#else
                 if (s->dvi[0] > 0x9000 || s->dvi[0] + s->svi[0] < 0x7000 || s->dvi[1] > 0x8E00 || s->dvi[1] + s->svi[1] < 0x7200) {
                     continue;
                 }

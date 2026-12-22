@@ -35,10 +35,8 @@ ccEffect* effHitMark(float* pos);
 ccEffect* effHitRing(float* pos, float* rot);
 ccEffect* effHitPhoton(float* pos, float* rot);
 ccEffect* effHitMarkStr(float* pos, float* rot, ccLayer* layerPtr);
-#ifndef VERSION_JP
 ccEffect* effAttributeGuard(ccChar* target, ccChar* attacker);
 ccEffect* effAttributeCritical(ccChar* target);
-#endif
 ccEffect* effHeal(ccChar* target, int level);
 ccEffect* effFlareRing(float* pos, int col);
 ccEffect* effMeteoFireBall2(float* p, ccChar* t, int atr);
@@ -48,15 +46,9 @@ ccEffect* effResurrect(ccChar* tp);
 ccEffect* effCure(ccChar* tp);
 ccEffect* effSanity(ccChar* tp);
 int effMagicAttackSign(ccChar* tp, int atr);
-#ifdef VERSION_JP
-ccEffect* effSummonsRing(float* p, int atr, int lvl);
-ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr);
-void effSkillTornadeSmoke(ccChar* tp, float* offset, int atr, int);
-#else
 ccEffect* effSummonsRing(float* p, int atr, int lvl, int sw);
 ccEffect* effSummonsElement(float* p, float ofs, float dd, int atr, int sp);
 void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int);
-#endif
 ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n);
 ccEffect* effSkillChargeObject(ccChar* tp, int atr, int lvl);
 ccEffect* effSmokeIce(float* p, float* r, float v, float s, int n);
@@ -67,12 +59,10 @@ ccEffect* effSmokeSmoke(float* p, float* r, float v, float s, int n);
 ccEffect* effAbilityUp(ccChar* tp, int ab);
 ccEffect* effAbilityDown(ccChar* tp, int ab);
 void effSkillBreakSE(float* pos, int attr);
-#ifndef VERSION_JP
 ccEffect* effSBLockon(float* p);
 ccEffect* effTCDrillMissile(float* p, float* c, int size);
 int effCheckAttributeGuardEntry(ccChar* tp);
 int effAddAttributeGuardEntry(ccChar* tp);
-#endif
 ccEffect* effHealSkill(ccChar* target, int id);
 ccEffect* effAfterDrain(ccChar* target, int size);
 ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c);
@@ -88,9 +78,7 @@ int effGrowPG(ccChar* tp);
 ccEffect* effPhysicalSkillHitShockWave(float* p, int atr);
 ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
 
-#ifndef VERSION_JP
 extern ccLayer* effSBL;
-#endif
 extern int tableAbilityDownS1[7];
 extern int tableAbilityDownS2[7];
 extern int tableAbilityUpS1[7];
@@ -101,37 +89,24 @@ void ccThEffectStrDelete(void*);
 int checkEffAbilityColor(int ab);
 ccEffect* effBoneFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effDarkSmoke(float* p, float* r, float v, int n);
-#ifndef VERSION_JP
 int effDelAttributeGuardEntry(ccChar* tp);
-#endif
 ccEffect* effDrain(ccChar* ap, ccChar* bp, int type, int num);
 ccEffect* effEggshellFragment(float* p, float* d, float v, float r, int n, int c);
-#ifndef VERSION_JP
 ccEffect* effHugeFlareRing(float* pos, int col);
-#endif
 ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c);
+ccEffect* effSBLockonMark(float* p);
+ccEffect* effSBStackNum(float* p);
 #ifdef VERSION_JP
 void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait);
-#elif defined(VERSION_US)
-ccEffect* effSBLockonMark(float* p);
-ccEffect* effSBStackNum(float* p);
-void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait);
 #else
-ccEffect* effSBLockonMark(float* p);
-ccEffect* effSBStackNum(float* p);
 void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wait);
 #endif
 ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag);
 ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag);
 ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag);
-#ifdef VERSION_JP
-void effSkillTornadeObj(ccChar* tp, float* offset, float* v, int atr);
-ccEffect* effSmmonsFragment(float* p, float* r, float v, int lvl, int atr);
-#else
 void effSkillTornadeObjPos(float* tpos, float* offset, float* v, int atr);
 ccEffect* effSmmonsFragment(float* p, float* r, float v, int num, int atr);
 ccEffect* effStackRangeRing(float* pos, int range);
-#endif
 ccEffect* effSummonsShockWave(float* p, int atr, int lvl);
 ccEffect* effTransferRing(ccChar* t, float offZ);
 ccEffect* effWoodFragment(float* p, float* d, float v, float r, int n, int c);
@@ -141,18 +116,10 @@ ccEffect* effDrainCtrl(ccChar* ap, ccChar* bp, int type, int time, int num);
 ccEffect* effSkillStart(ccChar* tp, int id, int item, int sw);
 ccEffect* effSkillStart(ccChar* tp, ccSkillParam* skp, int item, int sw);
 ccEffect* effSkillStartEffect(ccChar* tp, int atr, int sw);
-#ifdef VERSION_JP
-void effSkillTornadeSmoke(ccChar* tp, int atr, int level);
-void effSkillTornadeObject(ccChar* tp, float* v, int atr, int level);
-void effSkillTornadeObject(ccChar* tp, float* offset, float* v, int atr, int level);
-void effSkillTornadeThunder(ccChar* tp, int level);
-void effSkillTornadeThunder(ccChar* tp, float* offset, int level);
-#else
 ccEffect* effSkillTornadeRingsPos(float* tpos, int atr, int level);
 void effSkillTornadeObjectPos(float* tpos, float* v, int atr, int level);
 void effSkillTornadeObjectPos(float* tpos, float* offset, float* v, int atr, int level);
 void effSkillTornadeThunderPos(float* tpos, int level);
 void effSkillTornadeThunderPos(float* tpos, float* offset, int level);
-#endif
 
 #endif

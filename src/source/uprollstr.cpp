@@ -217,8 +217,10 @@ void ccDamUprStr::CtrlAll()
     int f;
     int tpc;
     int meterOfsY;
+#ifndef VERSION_JP
     int n;
     int n1;
+#endif
     for (nowl = root.next; nowl != &root; nowl = nextl) {
         nextl = nowl->next;
         damupr = DamUprOf(nowl);
@@ -239,6 +241,7 @@ void ccDamUprStr::CtrlAll()
             meterOfsY = 0;
 
             if (chtype & 2) {
+#ifndef VERSION_JP
                 if (checkCameraID() == 1 && checkCameraType() == 1) {
                     n = checkPartyMenberNum(damupr->ch->base->id);
 
@@ -249,6 +252,7 @@ void ccDamUprStr::CtrlAll()
                     damupr->uproll.dispSw = 1;
                     goto ctrl;
                 }
+#endif
                 sceVu0CopyVector(vec, damupr->ch->pos);
             }
             else {
@@ -281,7 +285,10 @@ void ccDamUprStr::CtrlAll()
             }
             damupr->uproll.dispSw = f != 0;
         }
+
+#ifndef VERSION_JP
     ctrl:
+#endif
         damupr->uproll.Ctrl();
     }
 }
@@ -341,21 +348,21 @@ static inline ccSpcParam* SpcParamOf(ccChar* c)
 
 int ccConditionIconNum(ccChar* cmnd)
 {
-#ifdef VERSION_US
-    int n0;
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int n1;
+    int n0;
 #else
-    int n1;
     int n0;
+    int n1;
 #endif
     ccCondition* con;
     ccBattleAbility* bta;
     ccAttribute* atr;
 
-#ifdef VERSION_US
-    n0 = 0;
-#else
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     n1 = 0;
+#else
+    n0 = 0;
 #endif
     GetCondition(cmnd, con);
     bta = 0;
@@ -380,12 +387,7 @@ int ccConditionIconNum(ccChar* cmnd)
     }
 
     for (int i = 0; i < CONDITION_ICON_COUNT; i++) {
-#ifdef VERSION_US
-        n1 = IconNo(i, con, bta, atr);
-        if (n1 != -1) {
-            n0++;
-        }
-#else
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         n0 = -1;
         switch (i) {
 #include "source/condition_icon.inc"
@@ -393,12 +395,17 @@ int ccConditionIconNum(ccChar* cmnd)
         if (n0 != -1) {
             n1++;
         }
+#else
+        n1 = IconNo(i, con, bta, atr);
+        if (n1 != -1) {
+            n0++;
+        }
 #endif
     }
 
-#ifdef VERSION_US
-    return n0;
-#else
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     return n1;
+#else
+    return n0;
 #endif
 }

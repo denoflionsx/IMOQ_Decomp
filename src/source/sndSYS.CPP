@@ -73,11 +73,7 @@ public:
     /* 0x0C */ unsigned int bdSize;
     /* 0x10 */ unsigned int sqSize;
     /* 0x14 */ unsigned int spuAddr;
-#ifdef VERSION_JP
-    /* 0x18 */ char fileName[39];
-#else
     /* 0x18 */ char fileName[40];
-#endif
 }; /* size 0x40 */
 
 extern int pgRideFlag;
@@ -195,7 +191,7 @@ ccSound::ccSound()
     moviePlayerFlag = 0;
     staffRollFlag = 0;
     voiceCmdBuf[0] = voiceCmdBuf[1] = -1;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     rejectWavFlag = 0;
     pgRaceFlag = 0;
 #endif
@@ -224,10 +220,8 @@ void ccSoundMain(void* data)
     SetOutputMode(ccSnd, 1);
     ccSndCmd(0x100, 1);
 
-#ifndef VERSION_JP
     sewordCmd(0x130, 2);
     sewordCmd(0x140, 1);
-#endif
 
     ccSndCommSeLoad();
 
@@ -241,7 +235,6 @@ void ccSoundMain(void* data)
     loopid = -1;
     loopFlag = 0;
     while (1) {
-
         tsm->Breath(1);
 
         main_loop(iopMSINBuffAddr);
@@ -264,9 +257,7 @@ void ccSoundMain(void* data)
 
 static void main_loop(spointer iopMSINBuffAddr)
 {
-
     if (((MSIN_BUFF*)msinBf)->validsize) {
-
         ccTransToIOP((void*)iopMSINBuffAddr, msinBf, 0x100);
 
         ((MSIN_BUFF*)msinBf)->validsize = 0;
@@ -284,20 +275,7 @@ static void main_loop(spointer iopMSINBuffAddr)
 #endif
 }
 
-#ifdef VERSION_US
-void ccSound::gameInterrupt()
-{
-    if (ccSnd->stageParam == 2) {
-
-        if (game->CheckSceneReplace()) {
-            gameStart = 0;
-        }
-    }
-    else {
-        gameStart = 0;
-    }
-}
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 void ccSound::gameInterrupt()
 {
     if (ccSnd->stageParam == 2) {
@@ -313,10 +291,8 @@ void ccSound::gameInterrupt()
 
 void ccSound::ccFade()
 {
-
     if (fade[0].fadeSw) {
         if (fade[0].time == 0) {
-
             hdSynPortVol[1] = fade[0].endVol;
             ccPortVolSet(1, hdSynPortVol[1]);
             if ((fade[0].fadeSw & 2) && fade[0].rate >= 0) {
@@ -334,17 +310,14 @@ void ccSound::ccFade()
             }
             hdSynPortVol[1] = fade[0].volume >> 8;
             if (fade[0].time & 1) {
-
                 ccPortVolSet(1, hdSynPortVol[1]);
             }
             fade[0].time--;
         }
     }
     if (sqNum >= 2) {
-
         if (fade[1].fadeSw) {
             if (fade[1].time == 0) {
-
                 hdSynPortVol[2] = fade[1].endVol;
                 ccPortVolSet(2, hdSynPortVol[2]);
                 if ((fade[1].fadeSw & 2) && fade[1].rate >= 0) {
@@ -362,7 +335,6 @@ void ccSound::ccFade()
                 }
                 hdSynPortVol[2] = fade[1].volume >> 8;
                 if (!(fade[1].time & 1)) {
-
                     ccPortVolSet(2, hdSynPortVol[2]);
                 }
                 fade[1].time--;
@@ -373,10 +345,8 @@ void ccSound::ccFade()
 
 void ccSound::ccSceneFade()
 {
-
     if (fade[0].fadeSw) {
         if (fade[0].time == 0) {
-
             hdSynPortVol[1] = fade[0].endVol;
             ccPortVolSet(1, hdSynPortVol[1]);
             if ((fade[0].fadeSw & 2) && fade[0].rate > 0) {
@@ -400,10 +370,8 @@ void ccSound::ccSceneFade()
         }
     }
     if (sqNum >= 2) {
-
         if (fade[1].fadeSw) {
             if (fade[1].time == 0) {
-
                 hdSynPortVol[2] = fade[1].endVol;
                 ccPortVolSet(2, hdSynPortVol[2]);
                 if ((fade[1].fadeSw & 2) && fade[1].rate > 0) {
@@ -427,10 +395,8 @@ void ccSound::ccSceneFade()
             }
         }
         if (sqNum >= 3) {
-
             if (fade[2].fadeSw) {
                 if (fade[2].time == 0) {
-
                     hdSynPortVol[3] = fade[2].endVol;
                     ccPortVolSet(3, hdSynPortVol[3]);
                     if ((fade[2].fadeSw & 2) && fade[2].rate > 0) {
@@ -472,29 +438,10 @@ void ccSound::sdCommand()
         switch (command) {
         case 1:
 
-#ifdef VERSION_JP
-            sceSdRemote(1, 0x8010, 0x980, sdData[num]);
-            sceSdRemote(1, 0x8010, 0xA80, sdData[num]);
-#endif
-
             sceSdRemote(1, 0x8010, 0x981, sdData[num]);
             sceSdRemote(1, 0x8010, 0xA81, sdData[num]);
 
-#ifdef VERSION_US
-            if (sdData[num] == 0) {
-
-                mvolL = sceSdRemote(1, 0x8020, 0x1181);
-                if (mvolL) {
-
-                    sceSdRemote(1, 0x8010, 0x981, 0);
-                }
-                mvolR = sceSdRemote(1, 0x8020, 0x1281);
-                if (mvolR) {
-
-                    sceSdRemote(1, 0x8010, 0xA81, 0);
-                }
-            }
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             if (sdData[num] == 0) {
                 mvolL = sceSdRemote(1, 0x8020, 0x1181);
                 if (mvolL) {
@@ -566,7 +513,6 @@ int ccSndCmd(int command, spointer data)
         return -1;
     }
     if (ccSnd->rpcCmd == 1) {
-
         return -1;
     }
 
@@ -574,7 +520,6 @@ int ccSndCmd(int command, spointer data)
 
     if (command == 0x40 || command == 0x41 || command == 0x8090 || command == 0x80C0 || command == 0xB0 || command == 0xB1 || command == 0xB2 || command == 0xB3
         || command == 0x110 || command == 0x111) {
-
         mode = 1;
     }
     else {
@@ -644,7 +589,6 @@ static int ccTransToIOP(void* iopAddr, void* eeAddr, int size)
             font->MakePacketStr("WAIT:", 0);
             font->MakeNum(0, 2, wait);
 #endif
-
             sifDmaFalse = 1;
             break;
         }
@@ -678,9 +622,7 @@ static int rpcInit()
 
     sceSifInitRpc(0);
     do {
-
         if (sceSifBindRpc(&gCd, 0x12346, 0) < 0) {
-
             while (1) {
             }
         }
@@ -699,9 +641,7 @@ static int rpcInit3()
 
     sceSifInitRpc(0);
     do {
-
         if (sceSifBindRpc(&gCd3, 0x12348, 0) < 0) {
-
             while (1) {
             }
         }
@@ -712,9 +652,7 @@ static int rpcInit3()
     } while (gCd3.serve == 0);
 
     do {
-
         if (sceSifBindRpc(&gCd4, 0x12349, 0) < 0) {
-
             while (1) {
             }
         }
@@ -737,7 +675,6 @@ static void spuInit()
     sceSdRemote(1, 0x8000, 0);
 
     for (i = 0; i < 2; i++) {
-
         sceSdRemote(1, 0x8050, i | 0x1D00, 0x1FFFFF - (i << 17));
 
         r_attr.depth_L = 0x7FFF;
@@ -756,9 +693,7 @@ static void spuInit()
 
     sceSdRemote(1, 0x8010, 0x800, 0xFC0);
 
-#ifndef VERSION_JP
     sceSdRemote(1, 0x8010, 0x801, 0xFCC);
-#endif
 
     sceSdRemote(1, 0x8070, 2, 1);
     sceSdRemote(1, 0x8070, 3, 1);
@@ -780,7 +715,6 @@ int ccSndCommSeLoad()
 
     seHDaddrTop = (spointer)sceSifAllocIopHeap(commseTbl[CommonSeHeaderSize]);
     if (seHDaddrTop < 0) {
-
         return -1;
     }
 
@@ -802,7 +736,6 @@ int ccSndCommSeLoad()
 
     SetLoadFlag(1, ccSnd);
     while (1) {
-
         if (sbuff[0] == dataLoad.bdSize) {
             break;
         }
@@ -827,20 +760,14 @@ int ccSndCommSeLoad()
 int ccSndSQLoad(int param)
 {
     spointer sqHDaddrTop;
-#ifdef VERSION_US
-    unsigned int heapSize;
-#endif
     int i;
     SQTBL* sq;
     SQ_LOAD* sqData;
-#ifndef VERSION_US
     unsigned int heapSize;
-#endif
     char* playType;
 
     ccSnd->initBeforeLoad();
     do {
-
         ccBreathThread(1);
     } while (ccSnd->soundOffFlag);
 
@@ -868,19 +795,8 @@ int ccSndSQLoad(int param)
         break;
     case 4:
 
-#ifdef VERSION_JP
-        if (checkPartyMenberNum(8) != -1) {
-            sqData = sqDataField[11];
-            playType = playTypeTbl[11];
-        }
-        else {
-            sqData = &sqDataDungeon[worldman->GetDungeonType()];
-            playType = &dungeonPlayType[worldman->GetDungeonType()];
-        }
-#else
         sqData = &sqDataDungeon[worldman->GetDungeonType()];
         playType = &dungeonPlayType[worldman->GetDungeonType()];
-#endif
 
         ccSnd->battleField = 1;
         ccSnd->playtype = *playType;
@@ -890,10 +806,10 @@ int ccSndSQLoad(int param)
             sqData = &sqDataTown[worldman->GetTownType()];
         }
         else {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            sqData = &sqDataTown[worldman->GetTownType() + 6];
-#else
+#ifdef VERSION_JP
             sqData = &sqDataTown[worldman->GetTownType() + 5];
+#else
+            sqData = &sqDataTown[worldman->GetTownType() + 6];
 #endif
         }
         ccSnd->battleField = 0;
@@ -908,7 +824,7 @@ int ccSndSQLoad(int param)
             }
         }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         ccSnd->pgRaceFlag = 0;
 #endif
         break;
@@ -975,15 +891,8 @@ int ccSndSQLoad(int param)
     ccSndCmd3(0x300, ccSnd->playtype);
 
     if (!sqData) {
-
 #ifdef VERSION_JP
         for (i = 0; i < 60; i++) {
-            ccSnd->sqNum = 0;
-            ccBreathThread(1);
-        }
-#elif defined(VERSION_US)
-        for (i = 0; i < 60; i++) {
-
             ccSnd->sqNum = 0;
             ccBreathThread(1);
         }
@@ -995,15 +904,8 @@ int ccSndSQLoad(int param)
         return -1;
     }
     if (sqData->ofs == -1) {
-
 #ifdef VERSION_JP
         for (i = 0; i < 60; i++) {
-            ccSnd->sqNum = 0;
-            ccBreathThread(1);
-        }
-#elif defined(VERSION_US)
-        for (i = 0; i < 60; i++) {
-
             ccSnd->sqNum = 0;
             ccBreathThread(1);
         }
@@ -1021,13 +923,11 @@ int ccSndSQLoad(int param)
     ccSnd->fade[0].fadeSw = 0;
 
     if (ccSnd->iopSQAddrOld) {
-
         sceSifFreeIopHeap((void*)ccSnd->iopSQAddrOld);
     }
 
     sqHDaddrTop = (spointer)sceSifAllocIopHeap(heapSize);
     if (sqHDaddrTop < 0) {
-
         return -1;
     }
 
@@ -1061,7 +961,6 @@ int ccSndSQLoad(int param)
     ccSndCmd(0x40, sqHDaddrTop + dataLoad.hdSize);
     ccSnd->sqNum = 1;
     if (sqData->sqSize2) {
-
         ccSndCmd(0x9052, (spointer)&sndAddr);
         ccSndCmd(0xA2, 0x2010);
 
@@ -1069,7 +968,6 @@ int ccSndSQLoad(int param)
         ccSnd->sqNum = 2;
     }
     if (sqData->sqSize3) {
-
         ccSndCmd(0x9053, (spointer)&sndAddr);
         ccSndCmd(0xA3, 0x2010);
 
@@ -1095,26 +993,17 @@ int ccSndSQLoad(int param)
             sq = sqVolTblTown[worldman->GetTownType()];
         }
         else {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            sq = sqVolTblTown[worldman->GetTownType() + 6];
-#else
+#ifdef VERSION_JP
             sq = sqVolTblTown[worldman->GetTownType() + 5];
+#else
+            sq = sqVolTblTown[worldman->GetTownType() + 6];
 #endif
         }
 
         break;
     case 4:
 
-#ifdef VERSION_JP
-        if (checkPartyMenberNum(8) != -1) {
-            sq = sqVolTblField[11];
-        }
-        else {
-            sq = sqVolTblDungeon[worldman->GetDungeonType()];
-        }
-#else
         sq = sqVolTblDungeon[worldman->GetDungeonType()];
-#endif
 
         break;
     case 1:
@@ -1140,7 +1029,6 @@ int ccSndSQLoad(int param)
     }
     for (i = 1; i < 4; i++) {
         if (i == 2 && param == 3) {
-
             hdSynPortVol[i] = 0;
             continue;
         }
@@ -1168,7 +1056,6 @@ int ccSndSQLoad(int param)
 
 static int ccSetCSL()
 {
-
     msinCtx.extmod = 0;
 
     msinCtx.callBack = 0;
@@ -1210,7 +1097,6 @@ static int ccSetCSL()
 void ccSndSysWait()
 {
     while (!ccSnd->standby) {
-
         ccBreathThread(1);
     }
 }
@@ -1262,7 +1148,6 @@ void ccSoundRpc(void* data)
         }
 
         if (!ccSnd->gameStart) {
-
             ccSnd->ccSceneFade();
         }
 
@@ -1302,13 +1187,10 @@ static void sqStatusGet()
 
     for (i = 0; i < 3; i++) {
         if (sqStatus[i] == 2) {
-
             sqStatus[i] = 2;
         }
         else if (sqStatus[i] != 1) {
-
             if (!(sqPortStatus & (1 << i)) && sqStatus[i] == 3) {
-
                 sqStatus[i] = 0;
             }
         }
@@ -1346,9 +1228,7 @@ static int rpcInit2()
 
     sceSifInitRpc(0);
     do {
-
         if (sceSifBindRpc(&gCd2, 0x12347, 0) < 0) {
-
             while (1) {
             }
         }
@@ -1379,7 +1259,6 @@ int ccSndCmd3(int command, spointer data)
         return -1;
     }
     if (sifFlag < 0) {
-
         sifFlag = 0;
         return -1;
     }
@@ -1408,7 +1287,6 @@ int ccSndCmd3(int command, spointer data)
     }
 
     if (test < 0) {
-
         sifRpcFalse = 1;
         return -1;
     }
@@ -1417,7 +1295,6 @@ int ccSndCmd3(int command, spointer data)
         sifFlag = -1;
         sifCheck = sceSifCheckStatRpc(&gCd2.rpcd);
         if (sifCheck == 0) {
-
             sifFlag = 0;
             break;
         }
@@ -1435,10 +1312,8 @@ void ccSound::bgmChange()
         if (battleField) {
             if (sqNum >= 2) {
                 if (pgRideFlag != 1) {
-
                     if (bgmChangeFlag == 0) {
                         if (game->inBattle) {
-
                             ccSndCmd3(0x130, 0);
                             bgmChangeFlag = 1;
 
@@ -1452,7 +1327,6 @@ void ccSound::bgmChange()
                     }
                     if (bgmChangeFlag == 1) {
                         if (!game->inBattle) {
-
                             ccSndCmd3(0x130, 0);
                             bgmChangeFlag = 0;
 
@@ -1482,7 +1356,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     int i;
     SQTBL* sq;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     // Wave 0x33 plays as a streamed BGM wave
     if (wave->NO == 0x33) {
         ccSndRadioPlay(oldNum);
@@ -1503,9 +1377,7 @@ void ccSndChangeData(WaveData* wave, int oldNum)
         break;
     case 7:
     case 0x1B:
-#ifndef VERSION_JP
     case 0x2F:
-#endif
         ccSqFade(1, 0, 10, 3);
         ccBreathThread(10);
 
@@ -1554,7 +1426,6 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     heapSize = sqData->hdSize + sqData->sqSize1 + sqData->sqSize2 + sqData->sqSize3;
 
     if (ccSnd->iopSQAddrOld) {
-
         sceSifFreeIopHeap((void*)ccSnd->iopSQAddrOld);
     }
 
@@ -1599,7 +1470,6 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     ccSndCmd(0x40, sqHDaddrTop + dataLoad.hdSize);
     ccSnd->sqNum = 1;
     if (sqData->sqSize2) {
-
         ccSndCmd(0x9052, (spointer)&sndAddr);
         ccSndCmd(0xA2, 0x2010);
 
@@ -1607,7 +1477,6 @@ void ccSndChangeData(WaveData* wave, int oldNum)
         ccSnd->sqNum = 2;
     }
     if (sqData->sqSize3) {
-
         ccSndCmd(0x9053, (spointer)&sndAddr);
         ccSndCmd(0xA3, 0x2010);
 
@@ -1673,13 +1542,10 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     ccSnd->sqLoadParam = 1;
 
     if (oldNum != -1) {
-
         switch (wave->NO) {
         case 7:
         case 0x1B:
-#ifndef VERSION_JP
         case 0x2F:
-#endif
             ccSqPlay(1);
             break;
         default:
@@ -1702,7 +1568,6 @@ int sewordCmd(int command, spointer data)
     }
 
     if ((command & 0xFFF0) == 0x8020 || (command & 0xFFF0) == 0x80E0 || (command & 0xFFF0) == 0x80F0) {
-
         rpc3called = 1;
         sceSifCallRpc(&gCd3, command, 0, (void*)data, 0x40, sbuff3, rsize, 0, 0);
     }
@@ -1738,16 +1603,9 @@ int sewordCmd2(int command, void* dataAdrs, int dataSize)
     return sbuff4[0];
 }
 
-#ifdef VERSION_JP
-int sewordCmd2a(int command, spointer)
-#else
 int sewordCmd2a(int command, spointer data)
-#endif
 {
-
-#ifndef VERSION_JP
     sbuff4[0] = data;
-#endif
 
     if (rpc4called) {
         return sbuff4[0];
@@ -1778,7 +1636,6 @@ void ccSound::strSeEnd()
 
     for (i = 0; i < 4; i++) {
         if (loopNum[i][0] >= 0) {
-
             ccSeOffLoop(loopNum[i][1], loopNum[i][0]);
             loopNum[i][0] = -1;
             loopNum[i][1] = -1;
@@ -1788,7 +1645,6 @@ void ccSound::strSeEnd()
 
 void ccSndGetStatus()
 {
-
     ccSndCmd3(0x80C0, 0);
 
     mStatus = *(SND_STATUS*)sbuff2;

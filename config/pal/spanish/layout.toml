@@ -1,8 +1,8 @@
 # Differences from config/pal/layout.toml
 [game]
-main = "HACK.01S"
+main = "HACK.02S"
 language = "spanish"
 
 [fonts]
-ef12x20 = { offset = 0xe1280, size = 0x7080 }
-ef8x16 = { offset = 0xe8300, size = 0x3c00 }
+ef12x20 = { offset = 0xeb300, size = 0x7080 }
+ef8x16 = { offset = 0xf2380, size = 0x3c00 }

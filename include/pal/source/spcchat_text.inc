@@ -75,7 +75,7 @@ char* chatCmdUseAllAttackSkillAcceptMessages[SpcChatRowCount][SpcChatVariantCoun
     { "Here I come!! ;)", "You better watch out!", "Okay, let's go! :D" },
     { "...All right.", "...Then I'll go at full strength.", "...I will show you my true powers." },
     { "Yeah, but I don't want to be commanded by you.", "I know...", "I said I'll do it..." },
-    { "Crim, give me strength...", "For the honor of the Knights...", "In the name of order and justice!" },
+    { "Crim, give me strength...", "For the honour of the Knights...", "In the name of order and justice!" },
     { "I w0n'7 90 33333345Y!", "7h3n I'11 937 53Ri0u5!", "U d0n'7 h4v3 2 7311 M3!" },
     { "Hear oui goh!", "Eye mu oar 4 it!", "Let zave sum phan!" },
 };

@@ -7,12 +7,12 @@
 #include "system/libccs2.h"
 
 #ifdef VERSION_JP
-extern ccChunkName efe1AnmTbl[11];
+static ccEnemyWpInfo efe1WpInfo[5];
 #endif
 
 class ccEnemyF : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ ccEnemyWeaponCtrl* wc;
 #ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
 #endif
@@ -27,13 +27,9 @@ public:
     }
 
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyF[sizeof(ccEnemyF) == 0x370 ? 1 : -1];
-#else
 typedef char check_size_ccEnemyF[sizeof(ccEnemyF) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 #pragma align(8)
@@ -53,20 +49,17 @@ ccChunkName efs1AnmTbl[11] = {
     "ANM_efs1atc0", "ANM_efs1atc1", "ANM_efs1mag0", "ANM_efs1mag0", "", "", "ANM_efs1nut0", "ANM_efs1nut0", "ANM_efs1dmg0", "ANM_efs1dmg0", "ANM_efs1dwn0",
 };
 
-#ifndef VERSION_JP
 ccChunkName efe1AnmTbl[11] = {
     "ANM_efe1atc0", "ANM_efe1atc1", "ANM_efe1mag0", "ANM_efe1mag0", "", "", "ANM_efe1nut0", "ANM_efe1mov0", "ANM_efe1dmg0", "ANM_efe1dmg1", "ANM_efe1dwn0",
 };
-#endif
 #pragma align
 
-#ifdef VERSION_JP
-static ccEnemyWpInfo eff1WpInfo[1] = {
-    { "", "OBJ_eff1body", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -80.0f, 0.0f, 1.0f } } },
-};
-#else
 static ccEnemyWpInfo efx1WpInfo[1] = {
+#ifdef VERSION_JP
+    { "", "OBJ_efx1lite", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -100.0f, 100.0f, 1.0f } } },
+#else
     { "", "OBJ_efx1lite", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -25.0f, 25.0f, 1.0f } } },
+#endif
 };
 
 static ccEnemyWpInfo eff1WpInfo[3] = {
@@ -74,7 +67,6 @@ static ccEnemyWpInfo eff1WpInfo[3] = {
     { "", "OBJ_eff1body", 0x612, 0.6f, 0.0f, 0, 1, 1, { { 75.0f, 60.0f, 95.0f, 1.0f } } },
     { "", "OBJ_eff1body", 0x612, 0.6f, 0.0f, 0, 1, 1, { { -75.0f, 60.0f, 95.0f, 1.0f } } },
 };
-#endif
 
 static ccEnemyWpInfo efm1WpInfo[1] = {
     { "", "OBJ_efm1body", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -250.0f, -50.0f, 1.0f } } },
@@ -110,13 +102,15 @@ static ccEnemyDustInfo efs1DustInfo[1] = {
     { 10, 8, 30, 8, 8, 16, 3.0f, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
 };
 
-#ifndef VERSION_JP
 static ccEnemyDustInfo efe1DustInfo[3] = {
     { 10, 4, 20, 8, 32, 40, 3.0f, 0.0f, { 50.0f, 250.0f, 0.0f, 1.0f } },
     { 10, 8, 30, 8, 66, 74, 5.0f, 50.0f, { 0.0f, 200.0f, 0.0f, 1.0f } },
+#ifdef VERSION_JP
+    { 7, 8, 30, 1, 0, 40, 5.0f, 30.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
+#else
     { 7, 8, 30, 0, 0, 40, 5.0f, 30.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
-};
 #endif
+};
 
 static void ccDestEnemyF(ccEntryObj* obj);
 
@@ -184,17 +178,11 @@ ccEnemyF::ccEnemyF(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
-#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, efx1WpInfo, this);
-#endif
         break;
 
     case 1:
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(1, eff1WpInfo, this);
-#else
         wc = new ccEnemyWeaponCtrl(3, eff1WpInfo, this);
-#endif
         break;
 
     case 2:
@@ -397,11 +385,15 @@ void ccEnemyF::exclusive()
     case 3:
         ccEnemyGenerateDust(1, efs1DustInfo, this);
         break;
+    case 4:
+        ccEnemyGenerateDust(2, efe1DustInfo, this);
+        break;
     }
 #else
     if (dc) {
         dc->ctrl(this, 0);
     }
+#endif
 
     if (eneType == 2) {
         if (actNum == 6 && (atkNum == 2 || atkNum == 3)) {
@@ -416,7 +408,6 @@ void ccEnemyF::exclusive()
             SetYOffset(0.0f);
         }
     }
-#endif
 }
 
 void ccEnemyF::note(ccAnmNote* note)
@@ -425,14 +416,20 @@ void ccEnemyF::note(ccAnmNote* note)
         wc->note(this, note);
     }
 
-#ifndef VERSION_JP
     switch (note->event) {
     case 1:
     case 2:
+#ifdef VERSION_JP
+        switch (eneType) {
+        case 4:
+            ccEnemyGenerateDust(1, &efe1DustInfo[2], this);
+            break;
+        }
+#else
         if (dc) {
             dc->ctrl(this, 1);
         }
+#endif
         break;
     }
-#endif
 }

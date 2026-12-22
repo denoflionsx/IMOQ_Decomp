@@ -38,6 +38,10 @@ inline void SetNewsState(ccSaveData* s, int no, int state)
     s->webnewsList[no] = state;
 }
 
+#ifdef VERSION_US
+#pragma stale_helper_args(a0, a1)
+#endif
+
 int Web_control::MainWebNews()
 {
     switch (Webmode) {
@@ -624,15 +628,9 @@ void Web_control::DrawPage()
             ccSeOn(7);
         }
 
-#ifdef VERSION_JP
-        PreviwWeb();
-
-        WebMove();
-#else
         WebMove();
 
         PreviwWeb();
-#endif
 
         SetWebLength();
 

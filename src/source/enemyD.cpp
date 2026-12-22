@@ -6,12 +6,12 @@
 #include "source/enemy_cleanup.h"
 
 #ifdef VERSION_JP
-extern ccChunkName ede1AnmTbl[11];
+static ccEnemyWpInfo ede1WpInfo[6];
 #endif
 
 class ccEnemyD : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ ccEnemyWeaponCtrl* wc;
 #ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
 #endif
@@ -23,13 +23,9 @@ public:
     void moveEDD();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyD[sizeof(ccEnemyD) == 0x370 ? 1 : -1];
-#else
 typedef char check_size_ccEnemyD[sizeof(ccEnemyD) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 ccChunkName edx1AnmTbl[11] = {
@@ -48,18 +44,6 @@ ccChunkName edv1AnmTbl[11] = {
     "ANM_edv1atc0", "ANM_edv1atc1", "ANM_edv1mag0", "ANM_edv1mag0", "ANM_edv1ski0", "", "ANM_edv1nut0", "ANM_edv1mov0", "ANM_edv1dmg0", "ANM_edv1dmg1", "ANM_edv1dwn0",
 };
 
-#ifdef VERSION_JP
-static ccEnemyWpInfo edi1WpInfo[1] = {
-    { "", "OBJ_ediaxe0", 0x19D6, 1.0f, -1.0f, 1, 12, 4,
-      { { -60.0f, -40.0f, 0.0f, 1.0f }, { -90.0f, -80.0f, 0.0f, 1.0f }, { -90.0f, -120.0f, 0.0f, 1.0f }, { -50.0f, -180.0f, 0.0f, 1.0f } } },
-};
-
-static ccEnemyWpInfo edd1WpInfo[2] = {
-    { "", "OBJ_wingl6", 0x1FD6, 1.5f, -1.0f, 4, 12, 4,
-      { { -70.0f, 0.0f, 145.0f, 1.0f }, { -15.0f, 0.0f, 60.0f, 1.0f }, { -15.0f, 0.0f, -60.0f, 1.0f }, { -70.0f, 0.0f, -145.0f, 1.0f } } },
-    { "", "OBJ_wingr6", 0x1FD6, 1.5f, -1.0f, 4, 12, 4, { { 70.0f, 0.0f, -145.0f, 1.0f }, { 15.0f, 0.0f, -60.0f, 1.0f }, { 15.0f, 0.0f, 60.0f, 1.0f }, { 70.0f, 0.0f, 145.0f, 1.0f } } },
-};
-#else
 ccChunkName ede1AnmTbl[11] = {
     "ANM_ede1atc0", "", "ANM_ede1mag0", "ANM_ede1mag0", "", "", "ANM_ede1nut0", "ANM_ede1mov0", "ANM_ede1dmg0", "ANM_ede1dmg1", "ANM_ede1dwn0",
 };
@@ -69,6 +53,10 @@ static ccEnemyWpInfo edx1WpInfo[1] = {
 };
 
 static ccEnemyWpInfo edi1WpInfo[2] = {
+#ifdef VERSION_JP
+    { "", "OBJ_ediaxe0", 0x19D6, 1.0f, -1.0f, 1, 12, 4,
+      { { -60.0f, -40.0f, 0.0f, 1.0f }, { -90.0f, -80.0f, 0.0f, 1.0f }, { -90.0f, -120.0f, 0.0f, 1.0f }, { -50.0f, -180.0f, 0.0f, 1.0f } } },
+#else
     { "",
       "OBJ_ediaxe0",
       0x19D6,
@@ -78,9 +66,17 @@ static ccEnemyWpInfo edi1WpInfo[2] = {
       16,
       4,
       { { -12.0f, 72.0f, 0.0f, 1.0f }, { -60.0f, -40.0f, 0.0f, 1.0f }, { -70.0f, -120.0f, 0.0f, 1.0f }, { -50.0f, -180.0f, 0.0f, 1.0f } } },
+#endif
     { "", "OBJ_edi1shld", 0x1F92, 0.8f, 0.0f, 0, 1, 1, { { 0.0f, -35.0f, -17.0f, 1.0f } } },
 };
 
+#ifdef VERSION_JP
+static ccEnemyWpInfo edd1WpInfo[2] = {
+    { "", "OBJ_wingl6", 0x1FD6, 1.5f, -1.0f, 4, 12, 4,
+      { { -70.0f, 0.0f, 145.0f, 1.0f }, { -15.0f, 0.0f, 60.0f, 1.0f }, { -15.0f, 0.0f, -60.0f, 1.0f }, { -70.0f, 0.0f, -145.0f, 1.0f } } },
+    { "", "OBJ_wingr6", 0x1FD6, 1.5f, -1.0f, 4, 12, 4, { { 70.0f, 0.0f, -145.0f, 1.0f }, { 15.0f, 0.0f, -60.0f, 1.0f }, { 15.0f, 0.0f, 60.0f, 1.0f }, { 70.0f, 0.0f, 145.0f, 1.0f } } },
+};
+#else
 static ccEnemyWpInfo edd1WpInfo[4] = {
     { "",
       "OBJ_wingl6",
@@ -174,13 +170,20 @@ static ccEnemyDustInfo edv1DustInfo[1] = {
     { 1, 3, 20, 2, 38, 40, 4.0f, 0.0f, { 0.0f, -200.0f, 0.0f, 1.0f } },
 };
 
-#ifndef VERSION_JP
 static ccEnemyDustInfo ede1DustInfo[6] = {
+#ifdef VERSION_JP
+    { 10, 8, 30, 4, 40, 48, 4.0f, 0.0f, { -10.0f, 280.0f, 0.0f, 1.0f } },
+    { 10, 8, 8, 4, 88, 92, 5.0f, 0.0f, { 56.0f, -100.0f, 0.0f, 1.0f } },
+    { 0, 8, 30, 4, 38, 46, 4.5f, 0.0f, { 0.0f, -350.0f, 0.0f, 1.0f } },
+    { 6, 8, 25, 2, 42, 44, 4.0f, 100.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
+    { 6, 8, 25, 2, 113, 115, 4.0f, 100.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
+    { 7, 12, 30, 1, 0, 60, 4.0f, 100.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
+#else
     { 10, 8, 30, 4, 40, 48, 4.0f, 0.0f, { -10.0f, 280.0f, 0.0f, 1.0f } }, { 10, 8, 8, 4, 88, 92, 5.0f, 0.0f, { 56.0f, -100.0f, 0.0f, 1.0f } },
     { 0, 8, 30, 4, 38, 46, 4.5f, 0.0f, { 0.0f, -350.0f, 0.0f, 1.0f } },   { 6, 8, 25, 2, 42, 44, 4.0f, 100.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
     { 6, 8, 25, 2, 113, 115, 4.0f, 100.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },  { 7, 12, 30, 0, 0, 60, 4.0f, 100.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
-};
 #endif
+};
 
 static void ccDestEnemyD(ccEntryObj* obj);
 
@@ -247,17 +250,11 @@ ccEnemyD::ccEnemyD(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
-#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, edx1WpInfo, this);
-#endif
         break;
 
     case 1:
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(1, edi1WpInfo, this);
-#else
         wc = new ccEnemyWeaponCtrl(2, edi1WpInfo, this);
-#endif
         break;
 
     case 2:
@@ -418,7 +415,7 @@ void ccEnemyD::moveED()
         break;
     case 2:
 #ifdef VERSION_US
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
 #endif
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
@@ -447,7 +444,7 @@ void ccEnemyD::moveED()
         break;
     case 5:
 #ifdef VERSION_US
-#pragma stale_hascall(0, 1)
+#pragma stale_hascall(0, 1, 1)
 #endif
         if (targetFlag) {
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 1.0f);
@@ -515,7 +512,7 @@ void ccEnemyD::moveEDD()
         break;
     case 2:
 #ifdef VERSION_US
-#pragma stale_hascall(0, 0, 0, 0, 0, 1)
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
 #endif
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
@@ -610,6 +607,9 @@ void ccEnemyD::exclusive()
     case 3:
 #ifdef VERSION_JP
         ccEnemyGenerateDust(1, edv1DustInfo, this);
+        break;
+    case 4:
+        ccEnemyGenerateDust(5, ede1DustInfo, this);
 #else
         switch (actNum) {
         case 8:
@@ -643,6 +643,9 @@ void ccEnemyD::note(ccAnmNote* note)
         switch (eneType) {
         case 2:
             ccEnemyGenerateDust(1, &edd1DustInfo[2], this);
+            break;
+        case 4:
+            ccEnemyGenerateDust(1, &ede1DustInfo[5], this);
             break;
         }
 #else

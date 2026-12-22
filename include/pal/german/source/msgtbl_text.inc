@@ -157,7 +157,7 @@ ccEvMsgData* breedTeachMsgTbl2[3] = {
 
 ccEvMsgData breedRaceMsg0[6] = {
     { 0x1, 0, "Die Regeln im Flaggenrennen sind\0leicht. Reite den Grunty und hole\0dir die 3 Flaggen in der Stadt." },
-    { 0x1, 0, "Die normale Steuerung des Grunties\0bleibt. Das Rennen verlassen\0kannst du mit dem %5-Taste.\0" },
+    { 0x1, 0, "Die normale Steuerung des Grunties\0bleibt. Das Rennen verlassen\0kannst du mit der %5-Taste.\0" },
     { 0x1, 0, "Du kannst die Flaggen in jeder\0Reihenfolge einsammeln." },
     { 0x1, 0, "Suche dir deinen Grunty aus, indem\0du dir ihre Merkmale anschaust und\0das nimmst, das am besten passt." },
     { 0x1, 0, "Pass während des Rennens\0auf Spaziergänger auf.\0" },
@@ -170,7 +170,7 @@ ccEvMsgData breedRaceMsg1[2] = {
 };
 
 ccEvMsgData breedRaceRankMsg0[2] = {
-    { 0x1, 0, "Du bist nicht in der Ranglistet.\0Viel Glück beim nächsten Mal!\0\0" },
+    { 0x1, 0, "Du bist nicht in der Rangliste.\0Viel Glück beim nächsten Mal!" },
     { 0, 0, "Dies ist unser Trostpreis\0für dich." },
 };
 
@@ -3559,7 +3559,7 @@ ccEvMsgData pcMsg21_12[2] = {
 
 ccEvMsgData pcMsg21_22[2] = {
     { 0x1, 0, "Warte mal! Oh nein, mein Rücken!!\0Mein Rücken ist wieder ausgerenkt!" },
-    { 0, 0, "Oh Mann, das saugt..." },
+    { 0, 0, "Oh Mann, das nervt..." },
 };
 
 ccEvMsgData pcMsg21_03[1] = {
@@ -3595,7 +3595,7 @@ ccEvMsgData pcMsg21_05[1] = {
 };
 
 ccEvMsgData pcMsg21_15[2] = {
-    { 0x1, 0, "Die einzigen, an die ich mich\0erinnere, sind Balmung und Orga.\0\0" },
+    { 0x1, 0, "Die einzigen, an die ich mich\0erinnere, sind Balmung und Orca.\0\0" },
     { 0, 0, "Was? Der heißt anders?\0Auch egal. Spielt keine Rolle." },
 };
 
@@ -5255,7 +5255,7 @@ ccEvMsgData pcMsg32_11[1] = {
 };
 
 ccEvMsgData pcMsg32_21[1] = {
-    { 0, 0, "Ich hab so viel zu tun, ich hab\0keine Zeit, aufzuleveln.\0Das saugt!" },
+    { 0, 0, "Ich hab so viel zu tun, ich hab\0keine Zeit, aufzuleveln.\0Das nervt!" },
 };
 
 ccEvMsgData pcMsg32_02[1] = {
@@ -7175,7 +7175,7 @@ ccEvMsgData kusoRockerMsg[17] = {
     { 0, 0, "Samstag Nacht kannst du\0mich nicht mehr halten, Baby!\0" },
     { 0x1, 0, "Obwohl ich jetzt groß bin...\0Baby, brauchen wir doch keine\0zwei Steingrunties hier, Baby!" },
     { 0, 0, "Tschüss, Baby! Mein süßes Baby!\0\0" },
-    { 0, 0, "Sollen wir meine brennende\0Seele gegen was Heißes von\0 dir tauschen, Baby?" },
+    { 0, 0, "Sollen wir meine brennende\0Seele gegen was Heißes von\0dir tauschen, Baby?" },
     { 0, 0, "Was richtig Heißes, Baby..." },
     { 0, 0, "Ich verbrenne, Baby..." },
     { 0, 0, "Ich fang so richtig Feuer, Baby..." },

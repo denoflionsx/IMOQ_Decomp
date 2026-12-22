@@ -8,7 +8,7 @@
 #include "source/roottown.h"
 #include "source/snow.h"
 #include "source/sobj.h"
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 #include "source/pgrace.h"
 #endif
 #include "source/world_man.h"
@@ -55,15 +55,24 @@ LIGHT_INFO town04Light[6] = {
 
 // Town map window origin on screen
 static const float mapX = 340.0f;
-#ifdef VERSION_JP
-static const float mapY = 48.0f;
-#elif defined(VERSION_US)
 static const float mapY = 36.0f;
 
+#ifdef VERSION_US
 #pragma stale_helper_args(a0, a1)
-#else
-static const float mapY = 36.0f;
 
+// A world coordinate in map steps
+static inline int MapStep(float v, float step)
+{
+    int t = v / 100.0f;
+    return t * step;
+}
+
+// Whether a map y lies below the top edge of the map window
+static inline unsigned char InMapY(float y)
+{
+    return y > mapY;
+}
+#elif defined(VERSION_KR) || defined(VERSION_PAL)
 // A world coordinate in map steps
 static inline int MapStep(float v, float step)
 {
@@ -82,17 +91,20 @@ static inline void IconX(int& px, float x)
 
 inline void SetMapFrame(ccLayer* l)
 {
-#ifdef VERSION_JP
-    l->view->SetFrame(340.0f, 48.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
-#elif defined(VERSION_US)
+#ifdef VERSION_US
 #pragma stale_hascall(1, 0, 0, 0, 0, 0, 0, 1)
-    l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
-#else
-    l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 #endif
+    l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_US
+// The enlarged map covers the whole screen.
+inline void SetFullMapFrame(ccLayer* l)
+{
+#pragma stale_hascall(1, 1, 0, 1, 0, 1, 1, 1)
+    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+}
+#elif defined(VERSION_KR) || defined(VERSION_PAL)
 // The enlarged map covers the whole screen.
 inline void SetFullMapFrame(ccLayer* l)
 {
@@ -117,7 +129,7 @@ ROOTTOWN04::ROOTTOWN04()
 
     worldman->mapLayer = new ccLayer(50, 0);
     SetMapFrame(worldman->mapLayer);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     mapLayer2 = new ccLayer(40, 0);
     SetMapFrame(mapLayer2);
     flagLayer = new ccLayer(45, 0);
@@ -140,7 +152,7 @@ ROOTTOWN04::ROOTTOWN04()
     g = 0xF0;
     b = 0xC8;
 #ifdef VERSION_US
-#pragma stale_hascall(0, 0, 0, 1, 1, 1)
+#pragma stale_hascall(0, 0, 0, 0, 1, 1)
 #endif
 
     fogcolor = r | (g << 8) | (b << 16);
@@ -185,10 +197,9 @@ ROOTTOWN04::ROOTTOWN04()
     bg2[3]->SetFogSw(0);
     bg2[4]->SetFogSw(0);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     map[3] = 0;
 #endif
-
     if (saveData->crisis) {
 #if defined(VERSION_KR) || defined(VERSION_PAL)
         cbg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr4dat1_1"));
@@ -204,16 +215,16 @@ ROOTTOWN04::ROOTTOWN04()
         cbg[2]->SetFogSw(0);
 
         map[0] = new ccMask(0x80, 0x20);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        map[0]->layer = mapLayer2;
-#else
+#ifdef VERSION_JP
         map[0]->layer = worldman->mapLayer;
+#else
+        map[0]->layer = mapLayer2;
 #endif
         map[0]->SetTex("town04d", "TEX_sr4map1", 1);
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town04d", "TEX_sr4map1", 1);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         map[3] = new ccMask(0x80, 0x20);
         map[3]->layer = flagLayer;
         map[3]->SetTex("town04d", "TEX_sr4map1", 1);
@@ -221,16 +232,16 @@ ROOTTOWN04::ROOTTOWN04()
     }
     else {
         map[0] = new ccMask(0x80, 0x20);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        map[0]->layer = mapLayer2;
-#else
+#ifdef VERSION_JP
         map[0]->layer = worldman->mapLayer;
+#else
+        map[0]->layer = mapLayer2;
 #endif
         map[0]->SetTex("town04", "TEX_sr4map1", 1);
         map[1] = new ccMask(0x80, 0x20);
         map[1]->layer = fontLayer;
         map[1]->SetTex("town04", "TEX_sr4map1", 1);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         map[3] = new ccMask(0x80, 0x20);
         map[3]->layer = flagLayer;
         map[3]->SetTex("town04", "TEX_sr4map1", 1);
@@ -295,9 +306,7 @@ ROOTTOWN04::~ROOTTOWN04()
     delete bg2[3];
     delete bg2[4];
 
-#ifdef VERSION_US
-    delete lensflare;
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     delete lensflare;
     delete mapLayer2;
     delete flagLayer;
@@ -373,10 +382,10 @@ void ROOTTOWN04::DrawBG()
         cbg[2]->Draw();
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ccLayer::active = worldman->bgLayer[5];
-#else
+#ifdef VERSION_JP
     worldman->SetActiveLayer(3);
+#else
+    ccLayer::active = worldman->bgLayer[5];
 #endif
     bg2[1]->SetMatrix_PosRotZYX(pos, rot);
 
@@ -474,17 +483,22 @@ void ROOTTOWN04::DrawMap()
 #endif
     sceVu0FVECTOR direc;
     sceVu0FVECTOR pos;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     sceVu0FVECTOR flagPos;
 #endif
     int i;
     int addy;
     int cy;
+#ifdef VERSION_US
+    float y;
+    float x;
+#else
     float x;
     float y;
+#endif
     int alpha;
     int coveralpha;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     int pgX;
     int pgY;
     float fz;
@@ -512,7 +526,7 @@ void ROOTTOWN04::DrawMap()
     map[0]->transp = worldman->GetMapAlpha();
     map[1]->transp = worldman->GetMapAlpha();
     map[2]->transp = worldman->GetMapAlpha();
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     map[3]->transp = worldman->GetMapAlpha();
 #endif
 
@@ -564,15 +578,42 @@ void ROOTTOWN04::DrawMap()
     IconX(px, x);
     py = (int)(116.0f + y - 14.0f);
 
-    // Race flags fade at the top and bottom edges of the map.
+    // During a Grunty race the map shows its checkpoint flags, fading
+    // them out at the top and bottom edges of the map window.
 #endif
-
     map[1]->SetCenter(0.0f, 0.0f);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     if (ccPgRaceStartCheck()) {
         for (i = 0; i < 3; i++) {
             if (pgflag[i]) {
                 sceVu0CopyVector(flagPos, pgflag[i]->pos);
+#ifdef VERSION_US
+                pgX = MapStep(flagPos[0], stepw);
+                pgY = MapStep((int)(-1.0f * flagPos[1]), steph);
+                fz = 24.0f + (80.0f + (mapY + pgY) - cy - addy);
+
+                if (InMapY(fz) && fz < 196.0f) {
+                    map[3]->SetTexPos(0xE8, i * 24 + 0x90, 1);
+                    map[3]->SetDrawSize(24.0f, 24.0f);
+                    map[3]->SetTexelSize(24, 24);
+                    map[3]->SetPos(12.0f + (mapX + 80.0f + pgX - 24.0f), 12.0f + fz);
+                    map[3]->SetAlpha((int)(128.0f * pgflag[i]->getTransrate()));
+
+                    opacity = (int)(fz - mapY);
+                    if (opacity < 11) {
+                        map[3]->SetAlpha((int)((opacity * 12) * pgflag[i]->getTransrate()));
+                    }
+                    opacity = (int)(172.0f - fz);
+                    if (opacity < 0) {
+                        opacity = 0;
+                    }
+                    if (opacity < 11) {
+                        map[3]->SetAlpha((int)((opacity * 12) * pgflag[i]->getTransrate()));
+                    }
+                    map[3]->MakePacket(0, 1);
+                    map[3]->ctrl &= ~0x20;
+                }
+#else
                 pgX = (int)((int)(flagPos[0] / 100.0f) * stepw);
                 pgY = MapStep((int)(-1.0f * flagPos[1]), steph);
                 if (24.0f + (80.0f + (mapY + pgY) - cy - addy) > mapY) {
@@ -599,6 +640,7 @@ void ROOTTOWN04::DrawMap()
                         map[3]->ctrl &= ~0x20;
                     }
                 }
+#endif
             }
         }
     }
@@ -608,18 +650,18 @@ void ROOTTOWN04::DrawMap()
 #endif
     for (i = 0; i < sizeof(RT04ICONPOS) / sizeof(ICONPOS); i++) {
         if (cy + addy < RT04ICONPOS[i].y) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+            map[1]->SetTexPos(0xA4, 0, 1);
+            map[1]->SetTexelSize(54, 59);
+            map[0]->SetCenter(-27.0f, -29.0f);
+            map[1]->SetDrawSize(54.0f, 59.0f);
+#else
             if (ccPgRaceStartCheck() != 1) {
                 map[1]->SetTexPos(0xA4, 0, 1);
                 map[1]->SetTexelSize(54, 59);
                 map[0]->SetCenter(-27.0f, -29.0f);
                 map[1]->SetDrawSize(54.0f, 59.0f);
             }
-#else
-            map[1]->SetTexPos(0xA4, 0, 1);
-            map[1]->SetTexelSize(54, 59);
-            map[0]->SetCenter(-27.0f, -29.0f);
-            map[1]->SetDrawSize(54.0f, 59.0f);
 #endif
             if (RT04ICONPOS[i].x > mapw / 2) {
                 map[1]->SetPos(mapX + RT04ICONPOS[i].x, mapY + RT04ICONPOS[i].y - cy - addy - 59.0f);
@@ -630,12 +672,12 @@ void ROOTTOWN04::DrawMap()
                 map[1]->SetPos(6.0f + (mapX + RT04ICONPOS[i].x) - 54.0f, mapY + RT04ICONPOS[i].y - cy - addy - 59.0f);
                 RT04ICONPOS[i].tmpx = (int)(6.0f + (mapX + RT04ICONPOS[i].x) - 54.0f);
                 RT04ICONPOS[i].tmpy = (int)(mapY + RT04ICONPOS[i].y - cy - addy - 59.0f);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+                map[1]->ctrl |= 0x20;
+#else
                 if (ccPgRaceStartCheck() != 1) {
                     map[1]->ctrl |= 0x20;
                 }
-#else
-                map[1]->ctrl |= 0x20;
 #endif
             }
 
@@ -661,21 +703,6 @@ void ROOTTOWN04::DrawMap()
                 alpha2 = 128;
             }
 
-#ifdef VERSION_US
-            if (alpha2 == 128) {
-                map[1]->SetAlpha(RT04ICONPOS[i].alpha);
-            }
-            else {
-                map[1]->SetAlpha(alpha2);
-            }
-
-            map[1]->MakePacket(0, 1);
-            map[1]->ctrl &= ~0x20;
-
-            map[1]->SetTexPos(RT04ICONPOS[i].u, RT04ICONPOS[i].v, 1);
-            map[1]->SetDrawSize(25.0f, 24.0f);
-            map[1]->SetTexelSize(25, 24);
-#else
             if (ccPgRaceStartCheck() != 1) {
                 if (alpha2 == 128) {
                     map[1]->SetAlpha(RT04ICONPOS[i].alpha);
@@ -694,7 +721,6 @@ void ROOTTOWN04::DrawMap()
                 map[1]->SetTexelSize(25, 24);
             }
 #endif
-#endif
             if (RT04ICONPOS[i].x > mapw / 2) {
                 map[1]->SetPos(15.0f + (mapX + RT04ICONPOS[i].x), 14.0f + (mapY + RT04ICONPOS[i].y - cy - addy - 59.0f));
                 RT04ICONPOS[i].tmpx2 = (int)(15.0f + (mapX + RT04ICONPOS[i].x));
@@ -706,7 +732,18 @@ void ROOTTOWN04::DrawMap()
                 RT04ICONPOS[i].tmpy2 = (int)(14.0f + (mapY + RT04ICONPOS[i].y - cy - addy - 59.0f));
             }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+            map[1]->SetAlpha(RT04ICONPOS[i].alpha);
+
+            map[1]->MakePacket(0, 1);
+
+            if (RT04ICONPOS[i].alpha != 128) {
+                RT04ICONPOS[i].alpha += 4;
+                if (RT04ICONPOS[i].alpha > 128) {
+                    RT04ICONPOS[i].alpha = 128;
+                }
+            }
+#else
             if (ccPgRaceStartCheck() != 1) {
                 if (alpha2 == 128) {
                     map[1]->SetAlpha(RT04ICONPOS[i].alpha);
@@ -724,31 +761,32 @@ void ROOTTOWN04::DrawMap()
                     }
                 }
             }
-#else
-#ifdef VERSION_JP
-            map[1]->SetAlpha(RT04ICONPOS[i].alpha);
-#else
-            if (alpha2 == 128) {
-                map[1]->SetAlpha(RT04ICONPOS[i].alpha);
-            }
-            else {
-                map[1]->SetAlpha(alpha2);
-            }
-#endif
-
-            map[1]->MakePacket(0, 1);
-
-            if (RT04ICONPOS[i].alpha != 128) {
-                RT04ICONPOS[i].alpha += 4;
-                if (RT04ICONPOS[i].alpha > 128) {
-                    RT04ICONPOS[i].alpha = 128;
-                }
-            }
 #endif
         }
         else {
             if (RT04ICONPOS[i].alpha != 0 && RT04ICONPOS[i].tmpx != -1) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+                map[1]->SetTexPos(0xA4, 0, 1);
+                map[1]->SetTexelSize(54, 59);
+                map[1]->SetDrawSize(54.0f, 59.0f);
+                map[1]->SetDrawPos(RT04ICONPOS[i].tmpx, RT04ICONPOS[i].tmpy);
+                map[1]->SetAlpha(RT04ICONPOS[i].alpha);
+                if (RT04ICONPOS[i].x > mapw / 2) {
+                    map[1]->ctrl &= ~0x20;
+                }
+                else {
+                    map[1]->ctrl |= 0x20;
+                }
+                map[1]->MakePacket(0, 1);
+                map[1]->ctrl &= ~0x20;
+
+                map[1]->SetTexPos(RT04ICONPOS[i].u, RT04ICONPOS[i].v, 1);
+                map[1]->SetDrawSize(25.0f, 24.0f);
+                map[1]->SetTexelSize(25, 24);
+                map[1]->SetDrawPos(RT04ICONPOS[i].tmpx2, RT04ICONPOS[i].tmpy2);
+                map[1]->SetAlpha(RT04ICONPOS[i].alpha);
+                map[1]->MakePacket(0, 1);
+#else
                 if (ccPgRaceStartCheck() != 1) {
                     map[1]->SetTexPos(0xA4, 0, 1);
                     map[1]->SetTexelSize(54, 59);
@@ -771,27 +809,6 @@ void ROOTTOWN04::DrawMap()
                     map[1]->SetAlpha(RT04ICONPOS[i].alpha);
                     map[1]->MakePacket(0, 1);
                 }
-#else
-                map[1]->SetTexPos(0xA4, 0, 1);
-                map[1]->SetTexelSize(54, 59);
-                map[1]->SetDrawSize(54.0f, 59.0f);
-                map[1]->SetDrawPos(RT04ICONPOS[i].tmpx, RT04ICONPOS[i].tmpy);
-                map[1]->SetAlpha(RT04ICONPOS[i].alpha);
-                if (RT04ICONPOS[i].x > mapw / 2) {
-                    map[1]->ctrl &= ~0x20;
-                }
-                else {
-                    map[1]->ctrl |= 0x20;
-                }
-                map[1]->MakePacket(0, 1);
-                map[1]->ctrl &= ~0x20;
-
-                map[1]->SetTexPos(RT04ICONPOS[i].u, RT04ICONPOS[i].v, 1);
-                map[1]->SetDrawSize(25.0f, 24.0f);
-                map[1]->SetTexelSize(25, 24);
-                map[1]->SetDrawPos(RT04ICONPOS[i].tmpx2, RT04ICONPOS[i].tmpy2);
-                map[1]->SetAlpha(RT04ICONPOS[i].alpha);
-                map[1]->MakePacket(0, 1);
 #endif
 
                 RT04ICONPOS[i].alpha -= 4;
@@ -833,7 +850,7 @@ void ROOTTOWN04::DrawMap()
     map[0]->MakePacketS(0, 1);
 
     map[2]->SendPacketS();
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     map[3]->SendPacketS();
 #endif
     map[0]->SendPacketS();

@@ -1158,9 +1158,11 @@ void ccMenuWindow::DispButton(int bn)
 
 #ifdef VERSION_PAL
 static float targetWidthOfs = -12.0f;
-#endif
 
+void ccMenuWindow::DispTarget(float sw, int df)
+#else
 void ccMenuWindow::DispTarget(int sn, int df)
+#endif
 {
     float mx;
 
@@ -1172,6 +1174,25 @@ void ccMenuWindow::DispTarget(int sn, int df)
         MakePacket(0, 1);
         mx = 130.0f;
 
+#ifdef VERSION_PAL
+        if (sw) {
+            float ssx;
+            SetDrawSize(16.0f, 24.0f);
+            MakePacket(3, 1);
+
+            ssx = sw + targetWidthOfs;
+
+            if (ssx > 0.0f) {
+                SetDrawSize(ssx, 24.0f);
+                MakePacket(4, 1);
+            }
+
+            SetDrawSize(16.0f, 24.0f);
+            MakePacket(5, 1);
+
+            mx -= 32.0f + ssx;
+        }
+#else
         if (sn) {
             float ssx;
             SetDrawSize(16.0f, 24.0f);
@@ -1181,8 +1202,6 @@ void ccMenuWindow::DispTarget(int sn, int df)
             ssx = 14.0f * (sn - 1);
 #elif defined(VERSION_KR)
             ssx = 7.0f * (sn - 1);
-#elif defined(VERSION_PAL)
-            ssx = 8.0f * (sn - 1) - 7.0f;
 #else
             ssx = 8.0f * (sn - 1) - 10.0f;
 #endif
@@ -1197,6 +1216,7 @@ void ccMenuWindow::DispTarget(int sn, int df)
 
             mx -= 32.0f + ssx;
         }
+#endif
 
         if (mx > 0.0f) {
             SetDrawSize(mx, 24.0f);
@@ -1223,6 +1243,17 @@ void ccMenuWindow::DispTarget(int sn, int df)
         SetPos(90.0f + x - 40.0f, y);
         mx = 100.0f;
 
+#ifdef VERSION_PAL
+        if (sw) {
+            float ssx;
+            ssx = sw + targetWidthOfs;
+            if (ssx > 0.0f) {
+                SetDrawSize(ssx, 24.0f);
+                MakePacket(4, 1);
+                mx -= ssx;
+            }
+        }
+#else
         if (sn) {
             float ssx;
 #ifdef VERSION_JP
@@ -1238,6 +1269,7 @@ void ccMenuWindow::DispTarget(int sn, int df)
                 mx -= ssx;
             }
         }
+#endif
 
         SetDrawSize(16.0f, 24.0f);
         MakePacket(5, 1);
@@ -1501,11 +1533,7 @@ void ccNoiz::SetNoizBr(int br)
 void ccNoiz::SetNoiz(int rn, int bs, int br)
 {
     if (rn || bs || br) {
-#ifdef VERSION_JP
-        ccSeOn(0x5D);
-#else
         ccSeOn(0x5E);
-#endif
     }
     SetNoizRn(rn);
     SetNoizBs(bs);
@@ -1531,11 +1559,7 @@ void ccNoiz::Draw()
             cntBs = 0;
         }
 
-#ifdef VERSION_JP
-        noizLayer->MakePacketBufferSampling(bsample);
-#else
         bsample->MakePacket(noizLayer);
-#endif
     }
     else if (cntBsRem) {
         int col;
@@ -1543,11 +1567,7 @@ void ccNoiz::Draw()
         col <<= 24;
 
         bsample->SetReflex(1.028f, 0.0f, col | 0x808080);
-#ifdef VERSION_JP
-        noizLayer->MakePacketBufferSampling(bsample);
-#else
         bsample->MakePacket(noizLayer);
-#endif
         cntBsRem--;
     }
 
@@ -1567,7 +1587,7 @@ ccFacePanel::ccFacePanel(ccLayer* layer)
     face->SetPrim(2, 0);
     face->layer = layer;
 
-    face->SetTex("xwin_f00", "TEX_xwin_f18", 1);
+    face->SetTex("xwin_f00", "TEX_xwin_f00", 1);
 
     face->SetTexPos(0, 0, 1);
 
@@ -1588,10 +1608,10 @@ void ccFacePanel::Draw(float x, float y, int a)
     int n0;
     float hsx;
     int hp, mhp, sp, msp;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    n0 = ccKanjiStrlen(saveData->GetSpcParam(0)->base.name);
-#else
+#ifdef VERSION_JP
     n0 = ccKanjiStrlen(saveData->spcParam[0].base.name);
+#else
+    n0 = ccKanjiStrlen(saveData->GetSpcParam(0)->base.name);
 #endif
 
     win->SetColor(7);
@@ -1636,10 +1656,10 @@ void ccFacePanel::Draw(float x, float y, int a)
     win->SetTexPos(84, 128, 1);
     win->SetTexelSize(8, 8);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    hp = mhp = saveData->GetSpcParam(0)->maxHP;
-#else
+#ifdef VERSION_JP
     hp = mhp = saveData->spcParam[0].maxHP;
+#else
+    hp = mhp = saveData->GetSpcParam(0)->maxHP;
 #endif
     n0 = hp * 56 / mhp;
     win->SetDrawSize(n0, 8.0f);
@@ -1654,10 +1674,10 @@ void ccFacePanel::Draw(float x, float y, int a)
         win->MakePacket(0, 1);
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    sp = msp = saveData->GetSpcParam(0)->maxSP;
-#else
+#ifdef VERSION_JP
     sp = msp = saveData->spcParam[0].maxSP;
+#else
+    sp = msp = saveData->GetSpcParam(0)->maxSP;
 #endif
     n0 = sp * 56 / msp;
     win->SetDrawSize(n0, 8.0f);
@@ -1677,57 +1697,25 @@ void ccFacePanel::Draw(float x, float y, int a)
     font->SetColor(22);
     font->SetAlpha(a);
 
-#ifdef VERSION_JP
-    if (hp >= 1000) {
-        n0 = 4;
-    }
-    else if (hp >= 100) {
-        n0 = 3;
-    }
-    else {
-        n0 = 2;
-    }
-    font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 38.0f + y);
-    font->MakeNum(0, n0, hp);
-    font->MakePacketStr("/", 0);
-    font->MakeNum(0, n0, mhp);
-#elif defined(VERSION_US)
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 38.0f + y);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    font->MakePacketStr("---/---", 0);
+#else
     name = "---/---";
     font->MakePacketStr(name, 0);
-#else
-    font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 38.0f + y);
-
-    font->MakePacketStr("---/---", 0);
 #endif
 
     font->SetColor(22);
     font->SetAlpha(a);
 
-#ifdef VERSION_JP
-    if (sp >= 1000) {
-        n0 = 4;
-    }
-    else if (sp >= 100) {
-        n0 = 3;
-    }
-    else {
-        n0 = 2;
-    }
-    font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f * (n0 - 2), 66.0f + y);
-    font->MakeNum(0, n0, sp);
-    font->MakePacketStr("/", 0);
-    font->MakeNum(0, n0, msp);
-#elif defined(VERSION_US)
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 66.0f + y);
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+    font->MakePacketStr("---/---", 0);
+#else
     name = "---/---";
     font->MakePacketStr(name, 0);
-#else
-    font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 66.0f + y);
-
-    font->MakePacketStr("---/---", 0);
 #endif
 
     face->SetColor(7);

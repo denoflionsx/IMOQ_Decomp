@@ -664,13 +664,8 @@ unsigned char ccMagicCircle::main()
     switch (actNum) {
     case 0:
         if (ccCheckTarget(plw.pw) && plDist <= 3000.0f) {
-#ifdef VERSION_JP
-            ccSeOn3D(0xCE, pos);
-            ccSeOn3D(0xCF, pos);
-#else
             ccSeOn3D(0xD8, pos);
             ccSeOn3D(0xD9, pos);
-#endif
 
             actNum = 1;
             actCnt = 0;
@@ -691,11 +686,7 @@ unsigned char ccMagicCircle::main()
 
     case 2:
         if (actCnt++ > 20) {
-#ifdef VERSION_JP
-            ccSeOn3D(0xCD, pos);
-#else
             ccSeOn3D(0xD7, pos);
-#endif
 
             g_entCtrl->entryCircleObject(this);
 
@@ -714,11 +705,7 @@ unsigned char ccMagicCircle::main()
 
     case 4:
         if (actCnt++ > 64) {
-#ifdef VERSION_JP
-            if (entParam.entRoot != 2) {
-#else
             if (entParam.entRoot) {
-#endif
                 CountCircle(saveData);
 
                 if (g_entCtrl->mcNum == 1) {

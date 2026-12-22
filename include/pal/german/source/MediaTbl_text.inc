@@ -97,7 +97,7 @@ StrData Stream[103] = {
     { "Film 93", "Gedenken\0Crim und Sora", 130 },
     { "Film 94", "Sora\0Frei", 126 },
     { "Film 95", "Im Dungeon\0Elk wandert", 131 },
-    { "Film 96", "Im Dungeon\0Bear", 132 },
+    { "Film 96", "Im Dungeon\0Bär", 132 },
     { "Film 97", "Im Dungeon\0Terajima Ryoko", 133 },
     { "Film 98", "Im Dungeon\0Ryoko & BlackRose", 134 },
     { "Film 99", "Im Dungeon\0Machas Ankunft", 135 },

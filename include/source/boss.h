@@ -183,9 +183,7 @@ public:
     /* 0x1E0 */ ENTRYAFTERIMAGE_T m_eai;
     /* 0x230 */ int m_bDrawing;
     /* 0x240 */ sceVu0FMATRIX dbg_mat;
-#ifndef VERSION_JP
     /* 0x280 */ ccPreDrawCB m_preDrawCB;
-#endif
 
     ccBossAfterImageEx();
     ~ccBossAfterImageEx();
@@ -198,26 +196,20 @@ public:
     void Init(ccAnm* l_anm, float* p, float* d, ENTRYAFTERIMAGE_T* eai, unsigned int sw);
     void Release();
     int Draw();
-}; /* size 0x290, JP 0x280 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossAfterImageEx[sizeof(ccBossAfterImageEx) == 0x280 ? 1 : -1];
-#else
+}; /* size 0x290 */
 typedef char check_size_ccBossAfterImageEx[sizeof(ccBossAfterImageEx) == 0x290 ? 1 : -1];
-#endif
 
 class ccBossAfterImageManager {
 public:
     /* 0x00 */ ccBossAfterImageEx afterImgs[256];
-    /* 0x29000, JP 0x28000 */ sceVu0FVECTOR pos;
-    /* 0x29010, JP 0x28010 */ sceVu0FVECTOR dirc;
-    /* 0x29020, JP 0x28020 */ int maxAfterImgs;
-    /* 0x29024, JP 0x28024 */ int bInitialized;
-    /* 0x29028, JP 0x28028 */ int blendType;
-    /* 0x29030, JP 0x28030 */ sceVu0FVECTOR m_shadowVector;
-    /* 0x29040, JP 0x28040 */ float m_shadowLength;
-#ifndef VERSION_JP
+    /* 0x29000 */ sceVu0FVECTOR pos;
+    /* 0x29010 */ sceVu0FVECTOR dirc;
+    /* 0x29020 */ int maxAfterImgs;
+    /* 0x29024 */ int bInitialized;
+    /* 0x29028 */ int blendType;
+    /* 0x29030 */ sceVu0FVECTOR m_shadowVector;
+    /* 0x29040 */ float m_shadowLength;
     /* 0x29044 */ ccPreDrawCB m_setPreDrawCB;
-#endif
 
     ccBossAfterImageManager();
     virtual ~ccBossAfterImageManager();
@@ -249,13 +241,9 @@ public:
             }
         }
     }
-}; /* size 0x29050, JP 0x28050 */
+}; /* size 0x29050 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccBossAfterImageManager[sizeof(ccBossAfterImageManager) == 0x28050 ? 1 : -1];
-#else
 typedef char check_size_ccBossAfterImageManager[sizeof(ccBossAfterImageManager) == 0x29050 ? 1 : -1];
-#endif
 #endif
 
 class ccBossParamData {
@@ -269,11 +257,7 @@ public:
     /* 0x54 */ signed short pDefPP;
     /* 0x56 */ signed short mDefPP;
     /* 0x58 */ int item[3];
-#ifdef VERSION_JP
-    /* 0x64 */ signed short itemRate;
-#else
     /* 0x64 */ signed short Exdefense;
-#endif
 }; /* size 0x68 */
 typedef char check_size_ccBossParamData[sizeof(ccBossParamData) == 0x68 ? 1 : -1];
 
@@ -331,9 +315,9 @@ public:
     /* 0x2BC, JP 0x2AC */ int m_bEraseTarget;
     /* 0x2C0, JP 0x2B0 */ int m_bBodyHitOnErase;
     /* 0x2D0, JP 0x2C0 */ ccBossAfterImageManager m_aiMngr;
-    /* 0x29320, JP 0x28310 */ unsigned char m_bUseAfterImage;
-    /* 0x29321, JP 0x28311 */ char drawAfterImageSW;
-    /* 0x29324, JP 0x28314: vtable pointer; declarations below follow vtable order. */
+    /* 0x29320, JP 0x29310 */ unsigned char m_bUseAfterImage;
+    /* 0x29321, JP 0x29311 */ char drawAfterImageSW;
+    /* 0x29324, JP 0x29314: vtable pointer; declarations below follow vtable order. */
     virtual void PreDrawAnm();
     virtual ccChar* SelectTarget(int targetType, float radius);
     virtual int IsValidArea(float* _posP);
@@ -448,21 +432,17 @@ public:
     {
     }
 
-    /* 0x29328, JP 0x28318 */ int m_stopTime;
-    /* 0x2932C, JP 0x2831C */ int m_stopCounter;
-    /* 0x29330, JP 0x28320 */ char useBossEffect;
-    /* 0x29331, JP 0x28321 */ char effSW;
-#ifndef VERSION_JP
-    /* 0x29334 */ int bReserveForbidMenu;
-    /* 0x29338 */ int bReserveForbidChatExcept;
-#endif
-    /* 0x2933C, JP 0x28322 */ char stageSW;
-    /* 0x29340, JP 0x28324 */ ccLayer* stageLayer;
-    /* 0x29344, JP 0x28328 */ ccScFade* scStageFade;
-    /* 0x29348, JP 0x2832C */ char useStageEff;
-#ifndef VERSION_JP
-    /* 0x2934C */ int bStageEffFlag;
-#endif
+    /* 0x29328, JP 0x29318 */ int m_stopTime;
+    /* 0x2932C, JP 0x2931C */ int m_stopCounter;
+    /* 0x29330, JP 0x29320 */ char useBossEffect;
+    /* 0x29331, JP 0x29321 */ char effSW;
+    /* 0x29334, JP 0x29324 */ int bReserveForbidMenu;
+    /* 0x29338, JP 0x29328 */ int bReserveForbidChatExcept;
+    /* 0x2933C, JP 0x2932C */ char stageSW;
+    /* 0x29340, JP 0x29330 */ ccLayer* stageLayer;
+    /* 0x29344, JP 0x29334 */ ccScFade* scStageFade;
+    /* 0x29348, JP 0x29338 */ char useStageEff;
+    /* 0x2934C, JP 0x2933C */ int bStageEffFlag;
 
     ccBoss();
     void InitAfterImage(ccAnm* anm, int n);
@@ -470,9 +450,7 @@ public:
     void ReleaseAfterImage();
     ccBossAfterImageEx* EntryAfterImage(ENTRYAFTERIMAGE_T* eai);
     void DrawAfterImages();
-#if defined(VERSION_KR) || defined(VERSION_PAL)
     void SetPreDrawAfterImageCB(ccPreDrawCB func);
-#endif
     void SetBlendTypeAfterImage(unsigned char t);
     ccBossAfterImageEx* EntryAfterImageAnm(ccAnm* a, float* p, float* d, ENTRYAFTERIMAGE_T* eai);
     void EraseCmndTarget();
@@ -495,10 +473,10 @@ public:
     {
         return m_bEraseTarget;
     }
-}; /* size 0x29350, JP 0x28330 */
+}; /* size 0x29350, JP 0x29340 */
 #ifdef __MWERKS__
 #ifdef VERSION_JP
-typedef char check_size_ccBoss[sizeof(ccBoss) == 0x28330 ? 1 : -1];
+typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29340 ? 1 : -1];
 #else
 typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];
 #endif

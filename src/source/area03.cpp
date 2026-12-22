@@ -14,9 +14,7 @@
 #include "source/camera.h"
 
 #include "source/area03.h"
-#ifndef VERSION_US
 #include "source/menu.h"
-#endif
 #include "source/menuwin.h"
 #include "source/msgtbl.h"
 
@@ -67,7 +65,7 @@ EVENTAREA03::EVENTAREA03()
     g = 30;
     b = 30;
 #ifdef VERSION_US
-#pragma stale_hascall(0, 0, 0, 0, 1)
+#pragma stale_hascall(0, 0, 0, 1, 1)
 #endif
 
     unsigned int fogcolor = r | (g << 8) | (b << 16);
@@ -176,7 +174,6 @@ void EVENTAREA03::DrawFloor()
 void EVENTAREA03::Draw()
 {
     int i;
-#ifndef VERSION_JP
     sceVu0FVECTOR dirc;
     sceVu0FVECTOR area03CamViewStart = { 1322.0f, -1128.0f, 1014.0f, 0.0f };
     sceVu0FVECTOR area03CamPosStart = { 1678.0f, -1433.0f, 1188.0f, 0.0f };
@@ -185,22 +182,18 @@ void EVENTAREA03::Draw()
     sceVu0FVECTOR view;
     sceVu0FVECTOR pos;
     float time;
-#endif
 
     if (!flag) {
         if (cnt == 0) {
-#ifndef VERSION_JP
             changeCamera(3);
             cameraSetView(area03CamViewStart, camID);
             cameraSetPos(area03CamPosStart, camID);
             cameraGetRot(dirc, camID);
             cameraSetRot(dirc, camID);
-#endif
 
             eventMng->MenuBan();
         }
         if (cnt < 140) {
-#ifndef VERSION_JP
             time = cnt / 120.0f;
             if (time > 1.0f) {
                 time = 1.0f;
@@ -217,24 +210,21 @@ void EVENTAREA03::Draw()
             cameraSetPos(pos, camID);
             cameraGetRot(dirc, camID);
             cameraSetRot(dirc, camID);
-#endif
             cnt++;
         }
 
         if (cnt == 140) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            ccMsg->Open(kiteSelfTalk, kiteSelfTalk->GetName(), -1, -1);
-#else
+#ifdef VERSION_JP
             ccMsg->Open(kiteSelfTalk, 0, -1, -1);
+#else
+            ccMsg->Open(kiteSelfTalk, kiteSelfTalk->GetName(), -1, -1);
 #endif
             cnt++;
         }
         if (cnt == 141) {
             if (ccMsg->Check(0)) {
                 eventMng->MenuClr();
-#ifndef VERSION_JP
                 changeCamera(1);
-#endif
                 game->ChangeArea(0, 1);
             }
         }
@@ -250,7 +240,7 @@ void EVENTAREA03::Draw()
     }
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 EVENTAREA08::EVENTAREA08()
 {
     int i;

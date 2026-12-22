@@ -80,9 +80,7 @@ public:
     /* 0x0C bit 6 */ unsigned char conFlag : 1;
     /* 0x0C bit 7 */ unsigned char unwired : 1;
     /* 0x0D bit 0 */ unsigned char holdFlag : 1;
-#ifndef VERSION_JP
     /* 0x0D bit 1 */ unsigned char successFlag : 1;
-#endif
     /* 0x10 */ int level;
     /* 0x14 */ short count;
     /* 0x16 */ short trigger;
@@ -96,21 +94,19 @@ public:
     /* 0x30 */ sceVu0FVECTOR cPos;
     /* 0x40 */ sceVu0FVECTOR cDirc;
     /* 0x50 */ float cHeight;
-#ifndef VERSION_JP
     /* 0x54 */ short acFlag;
-#endif
     /* 0x60 */ sceVu0FVECTOR tPos;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     // Target position at the start, kept for the tornado
     /* 0x70 */ sceVu0FVECTOR tPos0;
 #endif
-    /* 0x70, KR/PAL 0x80 */ ccChar* creator;
-    /* 0x74, KR/PAL 0x84 */ ccChar* target;
-    /* 0x78, KR/PAL 0x88 */ ccClump* clump;
-    /* 0x7C, KR/PAL 0x8C */ ccStream* nCcs;
-    /* 0x80, KR/PAL 0x90 */ ccAnm* nTrack;
-    /* 0x84, KR/PAL 0x94 */ ccEffect* effPtr[8];
-    /* 0xA4, KR/PAL 0xB4 */ class ccEffectElement* m_effElm;
+    /* 0x80, JP 0x70 */ ccChar* creator;
+    /* 0x84, JP 0x74 */ ccChar* target;
+    /* 0x88, JP 0x78 */ ccClump* clump;
+    /* 0x8C, JP 0x7C */ ccStream* nCcs;
+    /* 0x90, JP 0x80 */ ccAnm* nTrack;
+    /* 0x94, JP 0x84 */ ccEffect* effPtr[8];
+    /* 0xB4, JP 0xA4 */ class ccEffectElement* m_effElm;
 
     ccSkill(int snum);
     ~ccSkill();
@@ -144,11 +140,11 @@ public:
     {
         return target;
     }
-}; /* size 0xB0, KR/PAL 0xC0 */
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-typedef char check_size_ccSkill[sizeof(ccSkill) == 0xC0 ? 1 : -1];
-#else
+}; /* size 0xC0, JP 0xB0 */
+#ifdef VERSION_JP
 typedef char check_size_ccSkill[sizeof(ccSkill) == 0xB0 ? 1 : -1];
+#else
+typedef char check_size_ccSkill[sizeof(ccSkill) == 0xC0 ? 1 : -1];
 #endif
 
 int ccSkillEntryCheck(ccSkill* ptr);
@@ -446,9 +442,7 @@ public:
     /* 0x5C0 */ ccAnm* m_anmRoots;
     /* 0x5D0 */ ccAnimateObject m_treeAnimate;
     /* 0x700 */ ccParticleGenerator* m_gpLeaf;
-#ifndef VERSION_JP
     /* 0x710 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccTreeUpheavalMngrElement(ccSkill* skillPtr, int level);
     void Main();
@@ -458,13 +452,9 @@ public:
     void _Level4();
     void _SetupLevel3();
     void _SetupLevel4();
-}; /* size 0x720, JP 0x710 */
+}; /* size 0x720 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccTreeUpheavalMngrElement[sizeof(ccTreeUpheavalMngrElement) == 0x710 ? 1 : -1];
-#else
 typedef char check_size_ccTreeUpheavalMngrElement[sizeof(ccTreeUpheavalMngrElement) == 0x720 ? 1 : -1];
-#endif
 #endif
 
 class ccRockElement : public ccDrawElement {
@@ -505,25 +495,15 @@ typedef char check_size_ccBlantchElement[sizeof(ccBlantchElement) == 0x1A0 ? 1 :
 
 class ccDarkBallElement : public ccDrawElement {
 public:
-#ifdef VERSION_JP
-    /* 0x190 */ ccParticleGenerator* m_gpConv;
-    /* 0x194 */ ccParticleGenerator* m_gpStar[7];
-    /* 0x1B0 */ ccEff* m_effDark;
-#else
     /* 0x190 */ ccParticleGenerator* m_gpStar;
     /* 0x194 */ ccParticleGenerator* m_gpConv;
     /* 0x198 */ ccEff* m_effDark;
-#endif
 
     ccDarkBallElement();
     void Draw();
     ~ccDarkBallElement();
-}; /* size 0x1A0, JP 0x1C0 */
-#ifdef VERSION_JP
-typedef char check_size_ccDarkBallElement[sizeof(ccDarkBallElement) == 0x1C0 ? 1 : -1];
-#else
+}; /* size 0x1A0 */
 typedef char check_size_ccDarkBallElement[sizeof(ccDarkBallElement) == 0x1A0 ? 1 : -1];
-#endif
 
 class ccStarElement : public ccDrawElement {
 public:
@@ -541,10 +521,7 @@ typedef char check_size_ccStarElement[sizeof(ccStarElement) == 0x210 ? 1 : -1];
 class ccPlasmaBallElement : public ccDrawElement {
 public:
     /* 0x190 */ ccAnm* m_anmBall;
-#ifdef VERSION_JP
-    /* 0x194 */ ccParticleGenerator* m_gp;
-#endif
-    /* 0x194, JP 0x198 */ float m_orgScale;
+    /* 0x194 */ float m_orgScale;
 
     ccPlasmaBallElement();
     void Draw();
@@ -557,9 +534,7 @@ typedef char check_size_ccPlasmaBallElement[sizeof(ccPlasmaBallElement) == 0x1A0
 class ccSoilUpheavalMngrElement : public ccMoveElement {
 public:
     /* 0x5A0 */ ccSkill* m_skillPtr;
-#ifndef VERSION_JP
     /* 0x5B0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccSoilUpheavalMngrElement(ccSkill* skillPtr, int level);
     void Main();
@@ -567,13 +542,9 @@ public:
     ccEffectElement* _Entry(int s);
     void _Level3();
     void _Level4();
-}; /* size 0x5C0, JP 0x5B0 */
+}; /* size 0x5C0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccSoilUpheavalMngrElement[sizeof(ccSoilUpheavalMngrElement) == 0x5B0 ? 1 : -1];
-#else
 typedef char check_size_ccSoilUpheavalMngrElement[sizeof(ccSoilUpheavalMngrElement) == 0x5C0 ? 1 : -1];
-#endif
 #endif
 
 class ccDarkElement : public ccDrawElement {
@@ -655,9 +626,6 @@ typedef char check_size_ccDarkHandElement[sizeof(ccDarkHandElement) == 0x1B0 ? 1
 class ccFireBallElement : public ccDrawElement {
 public:
     /* 0x190 */ ccAnm* m_anmBall;
-#ifdef VERSION_JP
-    /* 0x194 */ ccParticleGenerator* m_gp[2];
-#endif
 
     ccFireBallElement();
     void Draw();
@@ -715,23 +683,17 @@ public:
 }; /* size 0x200 */
 typedef char check_size_ccRingElement[sizeof(ccRingElement) == 0x200 ? 1 : -1];
 
-#ifndef VERSION_JP
 class ccResistantShieldElement : public ccEffectElement {
 public:
     /* 0x190 */ ccAnm* m_anmShield;
     /* 0x194 */ ccChar* m_targetChar;
 
-#ifdef VERSION_US
-    ccResistantShieldElement(ccChar* ch, int type);
-#else
     ccResistantShieldElement(ccChar* target, int type);
-#endif
     void Main();
     ~ccResistantShieldElement();
 }; /* size 0x1A0 */
 #ifdef __MWERKS__
 typedef char check_size_ccResistantShieldElement[sizeof(ccResistantShieldElement) == 0x1A0 ? 1 : -1];
-#endif
 #endif
 
 class ccBubbleElement : public ccDrawElement {
@@ -750,21 +712,15 @@ typedef char check_size_ccBubbleElement[sizeof(ccBubbleElement) == 0x1A0 ? 1 : -
 class ccDarkUpheavalMngrElement : public ccMoveElement {
 public:
     /* 0x5A0 */ ccSkill* m_skillPtr;
-#ifndef VERSION_JP
     /* 0x5B0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccDarkUpheavalMngrElement(ccSkill* skillPtr, int level);
     void Main();
     ~ccDarkUpheavalMngrElement();
     ccEffectElement* _Entry(int s);
-}; /* size 0x5C0, JP 0x5B0 */
+}; /* size 0x5C0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccDarkUpheavalMngrElement[sizeof(ccDarkUpheavalMngrElement) == 0x5B0 ? 1 : -1];
-#else
 typedef char check_size_ccDarkUpheavalMngrElement[sizeof(ccDarkUpheavalMngrElement) == 0x5C0 ? 1 : -1];
-#endif
 #endif
 
 class ccSoilUpheavalElement : public ccDrawElement {
@@ -793,9 +749,6 @@ public:
     /* 0x198 */ float m_kasaRot;
     /* 0x19C */ int m_syncSW;
     /* 0x1A0 */ int m_count;
-#ifdef VERSION_JP
-    /* 0x1A4 */ ccParticleGenerator* m_gp[3];
-#endif
 
     ccFireElement();
     void Draw();
@@ -807,28 +760,17 @@ typedef char check_size_ccFireElement[sizeof(ccFireElement) == 0x1B0 ? 1 : -1];
 
 int ccCheckParticleGenerator(ccParticleGenerator* gp);
 int ccCheckObjectSize(ccChar* tptr);
-#ifndef VERSION_JP
 ccEffectElement* effResistantShield(ccChar* ch, int type, float* scale);
-#endif
 ccEffect* effUpheavalFragment(float* p, float* r, float v, int n, int atr);
 ccEffect* effUpheavalFlash(float* p, float* r, float v, int n, int atr);
-#ifdef VERSION_JP
-void effSkillTornadeSmoke(ccChar* tp, float* offset, int atr, int level);
-ccEffect* effSkillTornadeRings(ccChar* tp, float* offset, int atr, int level);
-#else
 void effSkillTornadeSmoke(float* tpos, float* offset, int atr, int level);
 ccEffect* effSkillTornadeRingsPos(float* tpos, float* offset, int atr, int level);
 int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkill* sp);
 int ccSkillDamage(ccChar* attacker, float* tPos, int tType, int skillID);
-#endif
 ccEffect* effSmokeRock(float* p, float* r, float v, int, int n, int c);
 ccEffect* effRadiateSomething(float* p, float* r, float v, int atr, int n);
 ccEffect* effRadiateSomething2(float* p, float* r, float v, int atr, int n);
-#ifdef VERSION_JP
-void effExplode3(float* pos, float* spd, float scale, int attr);
-#else
 ccEffectElement* effExplode3(float* pos, float* spd, float scale, int attr);
-#endif
 void effSummonRingElement(float* pos, float* dirc, int type);
 void effThunderShock(float* pos, int type);
 ccEffectElement* effEnergyGrow(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int type);
@@ -839,26 +781,18 @@ public:
     /* 0x190 */ ccSkill* m_skillPtr;
     /* 0x1A0 */ sceVu0FVECTOR m_offsets[4];
     /* 0x1E0 */ int m_index;
-#ifndef VERSION_JP
     /* 0x1F0 */ sceVu0FVECTOR m_tPos;
     /* 0x200 */ signed short m_skillType;
-#endif
 
     ccTornadeElement(ccSkill* skillPtr, int level);
     void Main();
     void _Level3();
     void _Level4();
-#ifndef VERSION_JP
     void EntryRings(int index, ccSkillParam* param, int level);
     void EntrySmoke(int index, ccSkillParam* param, int level);
-#endif
-}; /* size 0x210, JP 0x1F0 */
+}; /* size 0x210 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccTornadeElement[sizeof(ccTornadeElement) == 0x1F0 ? 1 : -1];
-#else
 typedef char check_size_ccTornadeElement[sizeof(ccTornadeElement) == 0x210 ? 1 : -1];
-#endif
 #endif
 
 class ccDarkSummonsElement : public ccMoveElement {
@@ -867,25 +801,15 @@ public:
     public:
         /* 0x000 */ ccDarkBatElement elm;
         /* 0x1A0 */ int status;
-#ifdef VERSION_JP
-        /* 0x1B0 */ sceVu0FVECTOR cp[2];
-        /* 0x1D0 */ float splineTime;
-#else
         /* 0x1B0 */ sceVu0FVECTOR spP;
         /* 0x1C0 */ sceVu0FVECTOR epP;
         /* 0x1D0 */ sceVu0FVECTOR cpP[2];
         /* 0x1F0 */ float splineTime;
         /* 0x1F4 */ int timeMode;
-#endif
-    }; /* size 0x200, JP 0x1E0 */
+    }; /* size 0x200 */
     class BALL_T {
     public:
         /* 0x000 */ ccLightBallElement elm;
-#ifdef VERSION_JP
-        /* 0x1A0 */ sceVu0FVECTOR cp[2];
-        /* 0x1C0 */ int status;
-        /* 0x1C4 */ float splineTime;
-#else
         /* 0x1A0 */ sceVu0FVECTOR spP;
         /* 0x1B0 */ sceVu0FVECTOR epP;
         /* 0x1C0 */ sceVu0FVECTOR cpP;
@@ -893,8 +817,7 @@ public:
         /* 0x1D4 */ float splineTime;
         /* 0x1D8 */ float addTime;
         /* 0x1DC */ int timeMode;
-#endif
-    }; /* size 0x1E0, JP 0x1D0 */
+    }; /* size 0x1E0 */
 
     /* 0x5A0 */ ELEMENT_T* m_elements;
     /* 0x5A4 */ int m_batGenerateSE;
@@ -902,25 +825,17 @@ public:
     /* 0x5AC */ int m_smokeGenerateSEOne;
     /* 0x5B0 */ BALL_T* m_ballTbl;
     /* 0x5B4 */ ccDarkBallElement* m_darkBall;
-#ifndef VERSION_JP
     /* 0x5C0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccDarkSummonsElement(ccSkill* skillPtr, int level);
     void Main();
     ~ccDarkSummonsElement();
-#ifndef VERSION_JP
     void CalcSplinePoint(BALL_T* ball);
-#endif
     void EntryBat();
     void EntryBall(int num);
-}; /* size 0x5D0, JP 0x5C0 */
+}; /* size 0x5D0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccDarkSummonsElement[sizeof(ccDarkSummonsElement) == 0x5C0 ? 1 : -1];
-#else
 typedef char check_size_ccDarkSummonsElement[sizeof(ccDarkSummonsElement) == 0x5D0 ? 1 : -1];
-#endif
 #endif
 
 class ccFireSummonElement : public ccMoveElement {
@@ -932,20 +847,14 @@ public:
     }; /* size 0x8 */
 
     /* 0x5A0 */ ELEMENT_T* m_elements;
-#ifndef VERSION_JP
     /* 0x5B0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccFireSummonElement(ccSkill* skillPtr, int level);
     void Main();
     ~ccFireSummonElement();
-}; /* size 0x5C0, JP 0x5B0 */
+}; /* size 0x5C0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccFireSummonElement[sizeof(ccFireSummonElement) == 0x5B0 ? 1 : -1];
-#else
 typedef char check_size_ccFireSummonElement[sizeof(ccFireSummonElement) == 0x5C0 ? 1 : -1];
-#endif
 #endif
 
 class ccTreeSummonsElement : public ccMoveElement {
@@ -969,20 +878,14 @@ public:
     /* 0x634 */ ccClump* m_cmpTree;
     /* 0x638 */ ccAnm* m_anmRoots;
     /* 0x63C */ float m_treeAlpha;
-#ifndef VERSION_JP
     /* 0x640 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccTreeSummonsElement(ccSkill* skillPtr, int level);
     void Main();
     ~ccTreeSummonsElement();
-}; /* size 0x650, JP 0x640 */
+}; /* size 0x650 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccTreeSummonsElement[sizeof(ccTreeSummonsElement) == 0x640 ? 1 : -1];
-#else
 typedef char check_size_ccTreeSummonsElement[sizeof(ccTreeSummonsElement) == 0x650 ? 1 : -1];
-#endif
 #endif
 
 class ccGoblinSummonsElement : public ccMoveElement {
@@ -996,14 +899,10 @@ public:
         /* 0x240 */ float splineTime;
         /* 0x244 */ float splineSpd;
         /* 0x250 */ sceVu0FVECTOR cp[2];
-#ifdef VERSION_JP
-        /* 0x270 */ sceVu0FVECTOR ep;
-#else
         /* 0x270 */ sceVu0FVECTOR cpP[2];
         /* 0x290 */ sceVu0FVECTOR ep;
         /* 0x2A0 */ sceVu0FVECTOR epP;
-#endif
-    }; /* size 0x2B0, JP 0x280 */
+    }; /* size 0x2B0 */
     class STAR_T {
     public:
         /* 0x000 */ ccStarElement elm;
@@ -1012,27 +911,18 @@ public:
     }; /* size 0x220 */
 
     /* 0x5A0 */ sceVu0FVECTOR m_genPos;
-#ifdef VERSION_JP
-    /* 0x5B0 */ ELEMENT_T* m_elements;
-    /* 0x5B4 */ STAR_T* m_starTbl;
-#else
     /* 0x5B0 */ sceVu0FVECTOR m_genPosP;
     /* 0x5C0 */ ELEMENT_T* m_elements;
     /* 0x5C4 */ STAR_T* m_starTbl;
     /* 0x5D0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccGoblinSummonsElement(ccSkill* skillPtr, int level);
     void Main();
     ~ccGoblinSummonsElement();
     void _EntryElement(int n);
-}; /* size 0x5E0, JP 0x5C0 */
+}; /* size 0x5E0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccGoblinSummonsElement[sizeof(ccGoblinSummonsElement) == 0x5C0 ? 1 : -1];
-#else
 typedef char check_size_ccGoblinSummonsElement[sizeof(ccGoblinSummonsElement) == 0x5E0 ? 1 : -1];
-#endif
 #endif
 
 class ccSummonsSystemElement : public ccMoveElement {
@@ -1049,7 +939,6 @@ public:
 typedef char check_size_ccSummonsSystemElement[sizeof(ccSummonsSystemElement) == 0x5B0 ? 1 : -1];
 #endif
 
-#ifndef VERSION_JP
 class ccEffThunderData {
 public:
     /* 0x00 */ float DefaultAngle;
@@ -1109,24 +998,16 @@ public:
 #ifdef __MWERKS__
 typedef char check_size_ccThunderBoltElement[sizeof(ccThunderBoltElement) == 0x290 ? 1 : -1];
 #endif
-#endif
 
 class ccThunderElement : public ccDrawElement {
 public:
     class CONNECTION_T {
     public:
         /* 0x00 */ sceVu0FVECTOR pos;
-#ifdef VERSION_JP
-        /* 0x10 */ int index;
-#else
         /* 0x10 */ sceVu0FVECTOR posP;
-#endif
     }; /* size 0x20 */
 
-#ifdef VERSION_JP
-    /* 0x190 */ ccEff* m_thunder;
-#endif
-    /* 0x190, JP 0x194 */ ccClump* m_bow;
+    /* 0x190 */ ccClump* m_bow;
     /* 0x1A0 */ CONNECTION_T m_connection[20];
     /* 0x420 */ int m_anmIndex;
     /* 0x424 */ int m_bShock;
@@ -1152,31 +1033,20 @@ public:
         /* 0x4 */ int status;
     }; /* size 0x8 */
 
-#ifdef VERSION_JP
-    /* 0x5A0 */ THUNDER_T m_thunderTbl[12];
-    /* 0x38A0 */ S_THUNDER_T m_smallThunderTbl[16];
-    /* 0x3920 */ sceVu0FVECTOR m_basePos;
-    /* 0x3930 */ int m_shockSEOne;
-#else
     /* 0x5A0 */ THUNDER_T m_thunderTbl[6];
     /* 0x1F20 */ S_THUNDER_T m_smallThunderTbl[16];
     /* 0x1FA0 */ sceVu0FVECTOR m_basePos;
     /* 0x1FB0 */ int m_shockSEOne;
     /* 0x1FC0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccThunderSummonsElement(ccSkill* skillPtr, int level);
     void Main();
     ~ccThunderSummonsElement();
     void _EntryThunder(int num);
     void _Init();
-}; /* size 0x1FD0, JP 0x3940 */
+}; /* size 0x1FD0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccThunderSummonsElement[sizeof(ccThunderSummonsElement) == 0x3940 ? 1 : -1];
-#else
 typedef char check_size_ccThunderSummonsElement[sizeof(ccThunderSummonsElement) == 0x1FD0 ? 1 : -1];
-#endif
 #endif
 
 class ccThunderFallElement : public ccMoveElement {
@@ -1190,21 +1060,15 @@ public:
 
     /* 0x5A0 */ ELEMENT_T* m_elements;
     /* 0x5A4 */ ccSkill* m_skillPtr;
-#ifndef VERSION_JP
     /* 0x5B0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccThunderFallElement(ccSkill* skillPtr, int level);
     void Main();
     ~ccThunderFallElement();
     void Shock(float* pos);
-}; /* size 0x5C0, JP 0x5B0 */
+}; /* size 0x5C0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccThunderFallElement[sizeof(ccThunderFallElement) == 0x5B0 ? 1 : -1];
-#else
 typedef char check_size_ccThunderFallElement[sizeof(ccThunderFallElement) == 0x5C0 ? 1 : -1];
-#endif
 #endif
 
 class ccFallElement : public ccMoveElement {
@@ -1254,28 +1118,18 @@ public:
     /* 0x5A8 */ int m_generateSEOne;
     /* 0x5AC */ int m_moveSEOne;
     /* 0x5B0 */ int m_shockSEOne;
-#ifndef VERSION_JP
     /* 0x5C0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccConvergenceElement(ccSkill* skillPtr, int attr, int level);
     void Main();
     ~ccConvergenceElement();
     void MoveSE(float* pos);
     void ShockSE();
-#ifdef VERSION_JP
-    void Shock(float* pos, float* dirc);
-#else
     void Shock3(float* _pos);
     void Shock4(float* _pos);
-#endif
-}; /* size 0x5D0, JP 0x5C0 */
+}; /* size 0x5D0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccConvergenceElement[sizeof(ccConvergenceElement) == 0x5C0 ? 1 : -1];
-#else
 typedef char check_size_ccConvergenceElement[sizeof(ccConvergenceElement) == 0x5D0 ? 1 : -1];
-#endif
 #endif
 
 class ccWaterSummonsElement : public ccMoveElement {
@@ -1289,22 +1143,16 @@ public:
     /* 0x5A0 */ ELEMENT_T* m_elements;
     /* 0x5A4 */ ccParticleGenerator* m_gp;
     /* 0x5A8 */ ccFallElement* m_iceFall;
-#ifndef VERSION_JP
     /* 0x5B0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccWaterSummonsElement(ccSkill* skillPtr, int level);
     void Main();
     ~ccWaterSummonsElement();
     void Level3();
     void Level4();
-}; /* size 0x5C0, JP 0x5B0 */
+}; /* size 0x5C0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccWaterSummonsElement[sizeof(ccWaterSummonsElement) == 0x5B0 ? 1 : -1];
-#else
 typedef char check_size_ccWaterSummonsElement[sizeof(ccWaterSummonsElement) == 0x5C0 ? 1 : -1];
-#endif
 #endif
 
 class ccSoilSummonsElement : public ccMoveElement {
@@ -1317,25 +1165,17 @@ public:
     }; /* size 0x1B0 */
 
     /* 0x5A0 */ ELEMENT_T* m_elements;
-#ifndef VERSION_JP
     /* 0x5B0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccSoilSummonsElement(ccSkill* skillPtr, int level);
     void Main();
     ~ccSoilSummonsElement();
-}; /* size 0x5C0, JP 0x5B0 */
-#ifdef VERSION_JP
-#ifdef __MWERKS__
-typedef char check_size_ccSoilSummonsElement[sizeof(ccSoilSummonsElement) == 0x5B0 ? 1 : -1];
-#endif
-#else
+}; /* size 0x5C0 */
 #ifdef __MWERKS__
 typedef char check_size_ccSoilSummonsElement[sizeof(ccSoilSummonsElement) == 0x5C0 ? 1 : -1];
 #endif
 
 int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, short& acFlag, int skillID);
-#endif
 
 class ccIceUpheavalMngrElement : public ccMoveElement {
 public:
@@ -1349,9 +1189,7 @@ public:
     /* 0x5A4 */ ELEMENT_T m_elements[128];
     /* 0x9A4 */ ccEffectElement* m_bigIce;
     /* 0x9B0 */ ccAnimateObject m_animateBigIce;
-#ifndef VERSION_JP
     /* 0xAE0 */ sceVu0FVECTOR m_tPos;
-#endif
 
     ccIceUpheavalMngrElement(ccSkill* skillPtr, int level);
     void Main();
@@ -1362,13 +1200,9 @@ public:
     void _Level4();
     int _Entry(int elmMax, int cnt);
     void Delete();
-}; /* size 0xAF0, JP 0xAE0 */
+}; /* size 0xAF0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccIceUpheavalMngrElement[sizeof(ccIceUpheavalMngrElement) == 0xAE0 ? 1 : -1];
-#else
 typedef char check_size_ccIceUpheavalMngrElement[sizeof(ccIceUpheavalMngrElement) == 0xAF0 ? 1 : -1];
-#endif
 #endif
 
 ccEffectElement* ccConvergenceElementGenerate(ccSkill* skillPtr, int attr, int level);
@@ -1377,8 +1211,6 @@ ccEffectElement* ccSkillTornadeElementsGenerate(ccSkill* skillPtr, int level);
 ccEffectElement* ccSummonsElementGenerate(ccSkill* skillPtr, int attr, int level);
 ccEffectElement* ccUpheavalElementGenerate(ccSkill* skillPtr, int level);
 
-#ifndef VERSION_JP
 ccEffectElement* effResistantShield(ccChar* ch, int type, int size);
-#endif
 
 #endif

@@ -660,11 +660,7 @@ unsigned char ccGimSymbol::objMain()
 
         expSpd[2] += 2.5f;
 
-#ifdef VERSION_JP
-        effSmoke(expPos, expSpd, 1.0f, 8, 0xC4, 0x200, 0x20);
-#else
         effSmoke(expPos, expSpd, 1.0f, 8, 0xCC, 0x200, 0x20);
-#endif
     }
 
     return 0;

@@ -18,10 +18,6 @@
 
 class ccEnemyG : public ccEnemy {
 public:
-#ifdef VERSION_JP
-    /* 0x360 bit 0 */ unsigned char goldFlag : 1;
-    /* 0x364 */ ccEnemyWeaponCtrl* wc;
-#else
     /* 0x340 bit 0 */ unsigned short goldFlag : 1;
     /* 0x340 bit 1 */ unsigned short goldPreHold : 1;
     /* 0x340 bit 2 */ unsigned short goldDisHold : 2;
@@ -33,6 +29,9 @@ public:
     /* 0x354 */ float goldRotate;
     /* 0x358 */ float goldSpeed;
     /* 0x35C */ float goldAccel;
+#ifdef VERSION_JP
+    /* 0x360 */ ccEnemyWeaponCtrl* wc;
+#else
     /* 0x360 */ sceVu0FVECTOR goldEscPos;
     /* 0x370 */ int goldEscCnt;
     /* 0x374 */ ccEnemyWeaponCtrl* wc;
@@ -46,18 +45,12 @@ public:
     void think();
     void action();
     void moveEG();
-#ifdef VERSION_JP
-    void moveEGGiant();
-    void thinkEGGold();
-    void moveEGGold();
-#else
     void moveEGG();
     void checkGold();
     void setActGold(int act);
     void thinkGold();
     void moveGold();
     void actEscapeGold(float zoom);
-#endif
     void exclusive();
     void note(ccAnmNote* note);
 }; /* size 0x380, JP 0x370 */
@@ -75,30 +68,18 @@ ccChunkName egx1AnmTbl[12] = {
 };
 
 ccChunkName egn1AnmTbl[12] = {
-#ifdef VERSION_JP
-    "ANM_egn1atc0", "ANM_egn1atc1", "", "", "", "", "ANM_egn1nut0", "ANM_egn1mov0", "ANM_egn1dmg0", "ANM_egn1dmg1", "ANM_egn1dwn0", "ANM_egn1nut1",
-#else
     "ANM_egn1atc0", "ANM_egn1atc1", "ANM_egn1mag0", "ANM_egn1mag0", "", "", "ANM_egn1nut0", "ANM_egn1mov0",
     "ANM_egn1dmg0", "ANM_egn1dmg1", "ANM_egn1dwn0", "ANM_egn1nut1",
-#endif
 };
 
 ccChunkName egf1AnmTbl[12] = {
-#ifdef VERSION_JP
-    "ANM_egf1atc0", "ANM_egf1atc1", "", "", "", "", "ANM_egf1nut0", "ANM_egf1mov0", "ANM_egf1dmg0", "ANM_egf1dmg1", "ANM_egf1dwn0", "ANM_egf1nut1",
-#else
     "ANM_egf1atc0", "ANM_egf1atc1", "ANM_egf1mag0", "ANM_egf1mag0", "", "", "ANM_egf1nut0", "ANM_egf1mov0",
     "ANM_egf1dmg0", "ANM_egf1dmg1", "ANM_egf1dwn0", "ANM_egf1nut1",
-#endif
 };
 
 ccChunkName egk1AnmTbl[12] = {
-#ifdef VERSION_JP
-    "ANM_egk1atc0", "ANM_egk1atc1", "", "", "", "", "ANM_egk1nut0", "ANM_egk1mov0", "ANM_egk1dmg0", "ANM_egk1dmg1", "ANM_egk1dwn0", "ANM_egk1nut1",
-#else
     "ANM_egk1atc0", "ANM_egk1atc1", "ANM_egk1mag0", "ANM_egk1mag0", "", "", "ANM_egk1nut0", "ANM_egk1mov0",
     "ANM_egk1dmg0", "ANM_egk1dmg1", "ANM_egk1dwn0", "ANM_egk1nut1",
-#endif
 };
 
 ccChunkName egmfAnmTbl[12] = {
@@ -115,11 +96,6 @@ ccChunkName egg1AnmTbl[12] = {
 };
 #pragma align
 
-#ifdef VERSION_JP
-ccEnemyWpInfo egn1WpInfo[1] = {
-    { "", "OBJ_egn1swor", 0x19D6, 0.5f, -1.0f, 1, 10, 4, { { -5.0f, 20.0f, 0.0f, 1.0f }, { 0.0f, 50.0f, 0.0f, 1.0f }, { 5.0f, 60.0f, 0.0f, 1.0f }, { 20.0f, 70.0f, 0.0f, 1.0f } } },
-};
-#else
 static ccEnemyWpInfo egx1WpInfo[2] = {
     { "", "OBJ_dummy06", 0x92, 1.0f, 0.0f, 0, 1, 1, { { 100.0f, -50.0f, -60.0f, 1.0f } } },
     { "", "OBJ_dummy12", 0x112, 1.0f, 0.0f, 0, 1, 1, { { -70.0f, -50.0f, -10.0f, 1.0f } } },
@@ -136,13 +112,8 @@ static ccEnemyWpInfo egn1WpInfo[1] = {
       4,
       { { -5.0f, 20.0f, 0.0f, 1.0f }, { 0.0f, 50.0f, 0.0f, 1.0f }, { 5.0f, 60.0f, 0.0f, 1.0f }, { 20.0f, 70.0f, 0.0f, 1.0f } } },
 };
-#endif
 
 static ccEnemyWpInfo egf1WpInfo[1] = {
-#ifdef VERSION_JP
-    { "", "OBJ_egf1club", 0x19D6, 0.5f, -1.0f, 1, 10, 4,
-      { { -5.0f, -20.0f, 0.0f, 1.0f }, { -15.0f, -60.0f, 0.0f, 1.0f }, { -15.0f, -80.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f } } },
-#else
     { "",
       "OBJ_egf1club",
       0x1FD6,
@@ -152,13 +123,9 @@ static ccEnemyWpInfo egf1WpInfo[1] = {
       16,
       4,
       { { -5.0f, -20.0f, 0.0f, 1.0f }, { -15.0f, -60.0f, 0.0f, 1.0f }, { -15.0f, -80.0f, 0.0f, 1.0f }, { 0.0f, -100.0f, 0.0f, 1.0f } } },
-#endif
 };
 
 static ccEnemyWpInfo egk1WpInfo[1] = {
-#ifdef VERSION_JP
-    { "", "OBJ_egk1swor", 0x19D6, 0.5f, -1.0f, 1, 10, 4, { { -3.0f, -20.0f, 0.0f, 1.0f }, { -3.0f, -40.0f, 0.0f, 1.0f }, { -3.0f, -70.0f, 0.0f, 1.0f }, { 0.0f, -75.0f, 0.0f, 1.0f } } },
-#else
     { "",
       "OBJ_egk1swor",
       0x1FD6,
@@ -168,13 +135,9 @@ static ccEnemyWpInfo egk1WpInfo[1] = {
       16,
       4,
       { { -3.0f, -20.0f, 0.0f, 1.0f }, { -3.0f, -40.0f, 0.0f, 1.0f }, { -3.0f, -70.0f, 0.0f, 1.0f }, { 0.0f, -75.0f, 0.0f, 1.0f } } },
-#endif
 };
 
 static ccEnemyWpInfo egm1WpInfo[1] = {
-#ifdef VERSION_JP
-    { "", "OBJ_egmfrrod", 0x1FD6, 0.5f, -1.0f, 1, 12, 4, { { 0.0f, 20.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -40.0f, 0.0f, 1.0f }, { 7.0f, -75.0f, 0.0f, 1.0f } } },
-#else
     { "",
       "OBJ_egmfrrod",
       0x1FD6,
@@ -184,14 +147,9 @@ static ccEnemyWpInfo egm1WpInfo[1] = {
       16,
       4,
       { { 0.0f, 20.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -40.0f, 0.0f, 1.0f }, { 7.0f, -75.0f, 0.0f, 1.0f } } },
-#endif
 };
 
 static ccEnemyWpInfo ego1WpInfo[1] = {
-#ifdef VERSION_JP
-    { "", "OBJ_hammer", 0x1992, 1.0f, 0.0f, 0, 1, 4,
-      { { 0.0f, -125.0f, 0.0f, 1.0f }, { 0.0f, -150.0f, -75.0f, 1.0f }, { 0.0f, -200.0f, -75.0f, 1.0f }, { 0.0f, -225.0f, 0.0f, 1.0f } } },
-#else
     { "",
       "OBJ_hammer",
       0x19DE,
@@ -201,14 +159,9 @@ static ccEnemyWpInfo ego1WpInfo[1] = {
       16,
       4,
       { { 0.0f, 75.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -120.0f, 0.0f, 1.0f }, { 0.0f, -235.0f, 0.0f, 1.0f } } },
-#endif
 };
 
 static ccEnemyWpInfo egg1WpInfo[3] = {
-#ifdef VERSION_JP
-    { "", "OBJ_t0 l hand", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 150.0f, 0.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 r hand", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 150.0f, 0.0f, 0.0f, 1.0f } } },
-#else
     { "",
       "OBJ_t0 l hand",
       0x856,
@@ -227,7 +180,6 @@ static ccEnemyWpInfo egg1WpInfo[3] = {
       16,
       4,
       { { -170.0f, 0.0f, 0.0f, 1.0f }, { -20.0f, 0.0f, 0.0f, 1.0f }, { 100.0f, 0.0f, 0.0f, 1.0f }, { 160.0f, 0.0f, 0.0f, 1.0f } } },
-#endif
     { "", "OBJ_t0 r toe0", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 0.0f, 1.0f } } },
 };
 
@@ -291,10 +243,8 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
 {
     ccMaterialChunk* mater;
     ccClutChunk* clut;
-#ifndef VERSION_JP
     ccEnemySkill* lst;
     int i;
-#endif
     initEnemy(ent);
 
     if (eneId >= 154 && eneId < 158) {
@@ -313,7 +263,6 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
     frameNum = 0;
 
     goldFlag = 0;
-#ifndef VERSION_JP
     goldPreHold = 0;
     goldDisHold = 0;
 
@@ -325,6 +274,7 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
 
     goldDirc = goldRotate = goldSpeed = goldAccel = 0.0f;
 
+#ifndef VERSION_JP
     goldEscCnt = 0;
     ZERO_VECTOR(goldEscPos);
 #endif
@@ -398,19 +348,16 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
         break;
     }
 
-#ifndef VERSION_JP
     if (goldFlag) {
         checkGold();
     }
-#endif
 
     wc = 0;
+#ifndef VERSION_JP
     switch (eneType) {
     case 0:
-#ifndef VERSION_JP
 
         wc = new ccEnemyWeaponCtrl(2, egx1WpInfo, this);
-#endif
         break;
     case 1:
 
@@ -437,21 +384,57 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
         wc = new ccEnemyWeaponCtrl(3, egg1WpInfo, this);
         break;
     }
-#ifndef VERSION_JP
 
     dc = 0;
+#endif
     switch (eneType) {
+#ifdef VERSION_JP
+    case 0:
+
+        wc = new ccEnemyWeaponCtrl(2, egx1WpInfo, this);
+        break;
+#endif
     case 1:
+
+#ifdef VERSION_JP
+        wc = new ccEnemyWeaponCtrl(1, egn1WpInfo, this);
+        break;
+#endif
     case 2:
+
+#ifdef VERSION_JP
+        wc = new ccEnemyWeaponCtrl(1, egf1WpInfo, this);
+        break;
+#endif
     case 3:
+
+#ifdef VERSION_JP
+        wc = new ccEnemyWeaponCtrl(1, egk1WpInfo, this);
+        break;
+#endif
     case 4:
+
+#ifdef VERSION_JP
+        wc = new ccEnemyWeaponCtrl(1, egm1WpInfo, this);
+#else
         dc = new ccEnemyDustCtrl(1, egn1DustInfo, this);
+#endif
         break;
     case 5:
+
+#ifdef VERSION_JP
+        wc = new ccEnemyWeaponCtrl(1, ego1WpInfo, this);
+#else
         dc = new ccEnemyDustCtrl(3, ego1DustInfo, this);
+#endif
         break;
     case 6:
+
+#ifdef VERSION_JP
+        wc = new ccEnemyWeaponCtrl(3, egg1WpInfo, this);
+#else
         dc = new ccEnemyDustCtrl(5, egg1DustInfo, this);
+#endif
         break;
     }
 
@@ -473,7 +456,6 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
         }
         break;
     }
-#endif
 
     destFunc = ccDestEnemyG;
 }
@@ -499,11 +481,7 @@ unsigned char ccEnemyG::freeze()
 void ccEnemyG::think()
 {
     if (goldFlag) {
-#ifdef VERSION_JP
-        thinkEGGold();
-#else
         thinkGold();
-#endif
     }
     else {
         defaultThink();
@@ -575,9 +553,6 @@ void ccEnemyG::action()
     }
 
     if (goldFlag) {
-#ifdef VERSION_JP
-        moveEGGold();
-#else
         moveGold();
 
         if (anmNum == 7) {
@@ -589,18 +564,13 @@ void ccEnemyG::action()
         else {
             moveFlag = 0;
         }
-#endif
     }
     else {
         switch (eneType) {
         case 5:
         case 6:
 
-#ifdef VERSION_JP
-            moveEGGiant();
-#else
             moveEGG();
-#endif
             break;
         default:
 
@@ -608,24 +578,13 @@ void ccEnemyG::action()
             break;
         }
 
-#ifndef VERSION_JP
         if (anmNum == 7) {
             moveFlag = 1;
         }
         else {
             moveFlag = 0;
         }
-#endif
     }
-
-#ifdef VERSION_JP
-    if (anmNum == 7) {
-        moveFlag = 1;
-    }
-    else {
-        moveFlag = 0;
-    }
-#endif
 }
 
 void ccEnemyG::moveEG()
@@ -655,11 +614,7 @@ void ccEnemyG::moveEG()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-#ifdef VERSION_JP
-        actFollow(targetDirc, 0.004f, 0.5f * maxSpd, 0.02f, 1.0f);
-#else
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
-#endif
         break;
     case 3:
 #ifdef VERSION_US
@@ -713,279 +668,13 @@ void ccEnemyG::moveEG()
     }
 }
 
-#ifdef VERSION_JP
-void ccEnemyG::moveEGGiant()
-{
-    switch (actNum) {
-    case 0:
-
-        if (targetFlag) {
-            actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
-            ccSetDist(&speed, 0.0f, 0.3f);
-        }
-        break;
-    case 2:
-
-        if (!(actCnt & 0xF)) {
-            ccSetRadDisperse(&targetDirc, 1.5707964f);
-        }
-
-        actFollow(targetDirc, 0.004f, 0.6f * maxSpd, 0.2f, 1.0f);
-        break;
-    case 3:
-        if (targetFlag) {
-            actFollow(targetDirc, 0.0625f, maxSpd, 0.3f, 1.0f);
-        }
-        break;
-    case 1:
-
-        actEscape();
-        break;
-    case 4:
-
-        actFollow(baseDirc, 0.04f, 0.6f * maxSpd, 0.3f, 1.0f);
-        break;
-    case 5:
-        if (targetFlag) {
-            actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
-        }
-        else {
-            ccSetDist(&speed, 0.0f, 0.3f);
-        }
-        break;
-    case 6:
-
-        if (targetFlag) {
-            actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
-        }
-        break;
-    case 7:
-        ccSetDist(&speed, 0.0f, 0.5f);
-        break;
-    case 8:
-
-        ccSetDist(&speed, 0.0f, 0.5f);
-        break;
-    case 9:
-        break;
-    }
-}
-
-void ccEnemyG::thinkEGGold()
-{
-    switch (actNum) {
-    case 0:
-        actCnt++;
-        if (mycon->hold) {
-            break;
-        }
-        if (targetFlag) {
-            if (targetDist > tParam->atkRangeC) {
-                setAct(3);
-            }
-            else if (targetDist < tParam->atkRangeA) {
-                setAct(1);
-            }
-            else {
-                switch (eneType) {
-                case 4:
-                    if (!atkDellay) {
-                        setAct(6);
-                    }
-                    else {
-                        setAct(5);
-                    }
-                    break;
-                default:
-                    setAct(1);
-                    break;
-                }
-            }
-        }
-        else if (selectTarget()) {
-            setAct(3);
-        }
-        else if (!(actCnt & 0x3F) && (ccRand() & 1)) {
-            setAct(2);
-        }
-        break;
-    case 1:
-        actCnt++;
-        if (targetFlag) {
-            if (targetDist > tParam->atkRangeB) {
-                setAct(5);
-            }
-        }
-        else {
-            setAct(5);
-        }
-        break;
-    case 2:
-        actCnt++;
-        if (!(actCnt & 0xFF) && (ccRand() & 3)) {
-            setAct(5);
-        }
-        if (selectTarget()) {
-            setAct(3);
-        }
-        break;
-    case 3:
-        actCnt++;
-        if (targetFlag) {
-            if (targetDist < tParam->atkRangeB) {
-                setAct(0);
-            }
-        }
-        else {
-            setAct(5);
-        }
-        break;
-    case 4:
-        actCnt++;
-        if (baseDist < tParam->territory) {
-            setAct(5);
-        }
-        break;
-    case 5:
-        actCnt++;
-        if (speed < 1.0f) {
-            speed = 0.0f;
-            setAct(0);
-        }
-        if (actCnt > 32 && !(ccRand() & 3)) {
-            switch (ccRand() & 3) {
-            case 0:
-                setAct(3);
-                break;
-            case 1:
-                setAct(1);
-                break;
-            case 2:
-            case 3:
-                speed = 0.0f;
-                setAct(0);
-                break;
-            }
-        }
-        break;
-    case 6:
-        switch (eneType) {
-        case 4:
-            if (actCnt == 0) {
-                actionFlag = 0;
-            }
-            actCnt++;
-            if (actionFlag || actCnt > 300) {
-                setAct(0);
-                actionFlag = 0;
-                setInterval();
-            }
-            if (!targetFlag) {
-                setAct(0);
-            }
-            break;
-        default:
-            setAct(5);
-            break;
-        }
-        break;
-    case 7:
-        if (actCnt == 0) {
-            actionFlag = 0;
-        }
-        actCnt++;
-        if (actionFlag) {
-            setAct(0);
-            actionFlag = 0;
-        }
-        break;
-    case 8:
-    case 9:
-        actCnt++;
-        break;
-    }
-}
-
-void ccEnemyG::moveEGGold()
-{
-    int* ldircP;
-    int ldirc;
-
-    if ((actCnt & 1) && (ccRand() & 1)) {
-        selectTarget(0);
-    }
-
-    ldircP = (int*)&targetDirc;
-    ldirc = *ldircP;
-    ldirc &= 0xFFE00000;
-
-    *ldircP = ldirc;
-
-    switch (actNum) {
-    case 0:
-
-        if (targetFlag) {
-            actFollow(targetDirc, 0.125f, 0.0f, 0.2f, 1.0f);
-        }
-        else {
-            ccSetDist(&speed, 0.0f, 0.3f);
-        }
-        break;
-    case 2:
-
-        if (!(actCnt & 0xF)) {
-            ccSetRadDisperse(&targetDirc, 1.5707964f);
-        }
-
-        actFollow(targetDirc, 0.004f, 0.5f * maxSpd, 0.02f, 1.0f);
-        break;
-    case 3:
-        if (targetFlag) {
-            actFollow(targetDirc, 0.0625f, maxSpd, 0.03f, 1.0f);
-        }
-        break;
-    case 1:
-
-        actEscape(0.6f);
-        actEscape(0.8f);
-        break;
-    case 4:
-
-        actFollow(baseDirc, 0.04f, 0.5f * maxSpd, 0.03f, 1.0f);
-        break;
-    case 5:
-        if (targetFlag) {
-            actFollow(targetDirc, 0.125f, 0.0f, 0.05f, 1.0f);
-        }
-        else {
-            ccSetDist(&speed, 0.0f, 0.3f);
-        }
-        break;
-    case 6:
-
-        if (targetFlag) {
-            actFollow(targetDirc, 0.125f, 0.0f, 0.0f, 0.0f);
-        }
-        break;
-    case 7:
-        ccSetDist(&speed, 0.0f, 0.5f);
-        break;
-    case 8:
-
-        ccSetDist(&speed, 0.0f, 0.5f);
-        break;
-    case 9:
-        break;
-    }
-}
-#else
 void ccEnemyG::moveEGG()
 {
+#ifndef VERSION_JP
     int le;
     float ls;
     float dd;
+#endif
     switch (actNum) {
     case 0:
 #ifdef VERSION_US
@@ -1004,6 +693,9 @@ void ccEnemyG::moveEGG()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
+#ifdef VERSION_JP
+        actFollow(targetDirc, 0.004f, 0.6f * maxSpd, 0.2f, 1.0f);
+#else
 #ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1, 0, 1)
 #endif
@@ -1018,6 +710,7 @@ void ccEnemyG::moveEGG()
 
             break;
         }
+#endif
         break;
     case 3:
 #ifdef VERSION_US
@@ -1029,6 +722,9 @@ void ccEnemyG::moveEGG()
         break;
     case 1:
 
+#ifdef VERSION_JP
+        actEscape();
+#else
         if (actCnt == 0) {
             optFlag0 = ccRand() & 1;
         }
@@ -1057,6 +753,7 @@ void ccEnemyG::moveEGG()
         }
 
         actEscape(le, ls);
+#endif
 
         break;
     case 4:
@@ -1101,6 +798,7 @@ void ccEnemyG::moveEGG()
         break;
     }
 
+#ifndef VERSION_JP
     if (moveFlag == 1) {
         dd = fabs(ccPiLimit(mdirc[2] - dirc[2]));
         if (dd > 0.7853982f) {
@@ -1109,6 +807,7 @@ void ccEnemyG::moveEGG()
             ccSetRad(&dirc[2], mdirc[2], dd);
         }
     }
+#endif
 }
 
 void ccEnemyG::checkGold()
@@ -1180,14 +879,65 @@ void ccEnemyG::checkGold()
     }
 
     switch (goldVolume) {
+#ifdef VERSION_JP
+    case 1:
+        goldParam[0] = 0;
+        goldParam[1] = 0;
+        goldParam[2] = 0;
+        goldParam[3] = 80;
+        break;
+
+    case 2:
+        switch (goldType) {
+        case 1:
+            goldParam[0] = 1;
+            goldParam[1] = 1;
+            goldParam[2] = 32;
+            goldParam[3] = 120;
+            break;
+        case 2:
+            goldParam[0] = 2;
+            goldParam[1] = 1;
+            goldParam[2] = 64;
+            goldParam[3] = 150;
+            break;
+        case 3:
+            goldParam[0] = 2;
+            goldParam[1] = 1;
+            goldParam[2] = 16;
+            goldParam[3] = 150;
+            break;
+        case 4:
+            goldParam[0] = 2;
+            goldParam[1] = 1;
+            goldParam[2] = 16;
+            goldParam[3] = 160;
+            break;
+        case 5:
+            goldParam[0] = 2;
+            goldParam[1] = 1;
+            goldParam[2] = 16;
+            goldParam[3] = 140;
+            break;
+        }
+        break;
+#endif
     case 3:
     case 4:
+#ifdef VERSION_JP
+        goldParam[0] = ccRand() % 3;
+        goldParam[1] = ccRand() & 1;
+        goldParam[2] = 2 << (ccRand() % 4);
+        goldParam[3] = (ccRand() & 63) + 150;
+#else
         tParam->area = 50000.0f;
         tParam->territory = 50000.0f;
         tParam->viewRange = 50000.0f;
+#endif
         break;
     }
 
+#ifndef VERSION_JP
     switch (goldVolume) {
     case 1:
         goldParam[0] = 0;
@@ -1301,6 +1051,7 @@ void ccEnemyG::checkGold()
         }
         break;
     }
+#endif
 }
 
 void ccEnemyG::setActGold(int act)
@@ -1432,6 +1183,7 @@ void ccEnemyG::thinkGold()
             }
         }
 
+#ifndef VERSION_JP
         else if (goldVolume > 2) {
             if (mycon->hold) {
                 if (!goldPreHold) {
@@ -1461,6 +1213,7 @@ void ccEnemyG::thinkGold()
                 }
             }
         }
+#endif
         else {
             if (!mycon->hold && goldPreHold == 1) {
                 if (!goldDisHold) {
@@ -1660,10 +1413,18 @@ void ccEnemyG::moveGold()
 
         if (mycon->hold) {
             float lep;
+#ifndef VERSION_JP
             float ldg;
             float lcr;
+#endif
 
             lep = goldParam[3] / 100.0f;
+#ifdef VERSION_JP
+            if (lep > 2.5f) {
+                lep = 2.5f;
+            }
+            lep -= 2.5f;
+#else
             switch (goldVolume) {
             case 1:
             case 2:
@@ -1700,13 +1461,18 @@ void ccEnemyG::moveGold()
             }
 
             lep -= ldg;
+#endif
 
             actEscapeGold(lep);
         }
         else {
             float lep;
 
+#ifdef VERSION_JP
+            lep = goldParam[3] / 100.0f;
+#else
             lep = goldParam[2] / 100.0f;
+#endif
 
             actEscapeGold(lep);
         }
@@ -1733,7 +1499,11 @@ void ccEnemyG::moveGold()
     case 6: {
         float lep;
 
+#ifdef VERSION_JP
+        lep = goldParam[3] / 100.0f;
+#else
         lep = goldParam[2] / 100.0f;
+#endif
 
         if (lep > 1.6f) {
             lep = 1.6f;
@@ -1758,10 +1528,16 @@ void ccEnemyG::moveGold()
                 ccSetDist(&speed, 0.0f, 0.5f);
                 break;
             case 2:
+#ifdef VERSION_JP
+            case 3:
+            case 4:
+#else
             default:
+#endif
 
                 actEscapeGold(-0.8f);
                 break;
+#ifndef VERSION_JP
             case 3:
             case 4: {
                 float lep;
@@ -1784,6 +1560,7 @@ void ccEnemyG::moveGold()
                 }
                 break;
             }
+#endif
             }
         }
 
@@ -1797,14 +1574,14 @@ void ccEnemyG::moveGold()
     }
 }
 
-#ifdef VERSION_US
-#pragma opt_lifetimes on
-#else
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 // FAKEMATCH: preserve mul.s operand order in MWCC 3.0b38
 inline float MulF(float a, float b)
 {
     return a * b;
 }
+#else
+#pragma opt_lifetimes on
 #endif
 void ccEnemyG::actEscapeGold(float zoom)
 {
@@ -1887,8 +1664,13 @@ void ccEnemyG::actEscapeGold(float zoom)
         goldRotate = crisisRotate;
     }
 
+#ifdef VERSION_JP
+    switch (goldParam[2]) {
+    case 0:
+#else
     switch (goldVolume) {
     case 1:
+#endif
         if (zoom >= 0.0f) {
             crisisSpeed = maxSpd + zoom * (maxSpd * crisisRate);
         }
@@ -1898,6 +1680,10 @@ void ccEnemyG::actEscapeGold(float zoom)
         break;
 
     default:
+#ifdef VERSION_JP
+        lp = 10.0f * crisisRate * goldParam[2];
+        lp = lp * lp / (100.0f * goldParam[2] * goldParam[2]);
+#else
 #ifdef VERSION_US
         lp = 2.0f;
 
@@ -1906,6 +1692,7 @@ void ccEnemyG::actEscapeGold(float zoom)
         lp = MulF(10.0f * crisisRate, 2.0f);
 #endif
         lp = lp * lp / 400.0f;
+#endif
 
         crisisSpeed = maxSpd + zoom * (maxSpd * lp);
         break;
@@ -1919,12 +1706,12 @@ void ccEnemyG::actEscapeGold(float zoom)
         break;
 
     default:
-#ifdef VERSION_US
+#if defined(VERSION_KR) || defined(VERSION_PAL)
+        lp = MulF(10.0f * crisisRate, 2.0f);
+#else
         lp = 2.0f;
 
         lp = 10.0f * crisisRate * lp;
-#else
-        lp = MulF(10.0f * crisisRate, 2.0f);
 #endif
         crisisAccel = lp * lp / 400.0f;
         break;
@@ -1937,7 +1724,6 @@ void ccEnemyG::actEscapeGold(float zoom)
 
 #ifdef VERSION_US
 #pragma opt_lifetimes reset
-#endif
 #endif
 
 void ccEnemyG::exclusive()
@@ -1987,11 +1773,7 @@ void ccEnemyG::exclusive()
         }
         else if (spdper <= 1.0f) {
             if (!(actCnt & 0xF) && !(ccRand() & 7)) {
-#ifdef VERSION_JP
-                ccSeOn3D(0x9B, pos);
-#else
                 ccSeOn3D(0xA1, pos);
-#endif
             }
             lbr = 2;
             lsc = 4.0f;
@@ -2000,28 +1782,16 @@ void ccEnemyG::exclusive()
             if (!(actCnt & 0xF) && !(ccRand() & 3)) {
                 switch (ccRand() & 3) {
                 case 0:
-#ifdef VERSION_JP
-                    ccSeOn3D(0x9B, pos);
-#else
                     ccSeOn3D(0xA1, pos);
-#endif
                     break;
                 case 1:
-#ifdef VERSION_JP
-                    ccSeOn3D(0x9A, pos);
-#else
                     ccSeOn3D(0xA0, pos);
-#endif
                     break;
                 case 2:
                     ccSeOn3D(0x3C, pos);
                     break;
                 case 3:
-#ifdef VERSION_JP
-                    ccSeOn3D(0xAB, pos);
-#else
                     ccSeOn3D(0xB1, pos);
-#endif
                     break;
                 }
             }

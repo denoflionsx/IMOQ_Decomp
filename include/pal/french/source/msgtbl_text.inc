@@ -3595,7 +3595,7 @@ ccEvMsgData pcMsg21_05[1] = {
 };
 
 ccEvMsgData pcMsg21_15[2] = {
-    { 0x1, 0, "Les seuls persos homme dont je\0me souviens sont Balmung et Orga.\0\0" },
+    { 0x1, 0, "Les seuls persos homme dont je\0me souviens sont Balmung et Orca.\0\0" },
     { 0, 0, "Quoi ? Ce n'est pas son nom ? Et\0alors ? Peu importe." },
 };
 

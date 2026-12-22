@@ -28,43 +28,39 @@ public:
     /* 0x2B4 */ short posCnt;
     /* 0x2B6 */ short changeRouteCnt;
     /* 0x2B8 */ short chatCnt;
-#ifndef VERSION_JP
     /* 0x2BA */ short shopNum;
-#ifndef VERSION_US
+#ifndef VERSION_JP
     // signMode's fade phase
     /* 0x2BC */ short transDeg;
     // Row in the SIGN character's marker table
     /* 0x2BE */ short signRandPosNum;
 #endif
-#endif
-    /* 0x2BC, KR/PAL 0x2C0 */ float dist;
-    /* 0x2C0, KR/PAL 0x2C4 */ float walkSpd;
-    /* 0x2C4, KR/PAL 0x2C8 */ char markPos[4];
-    /* 0x2C8, KR/PAL 0x2CC */ char targetNum;
-    /* 0x2C9, KR/PAL 0x2CD */ char targetNumOld;
-    /* 0x2CA, KR/PAL 0x2CE */ char targetNumStart;
-    /* 0x2CC, KR/PAL 0x2D0 */ char** anmTbl;
-    /* 0x2D0, KR/PAL 0x2D4 */ unsigned char thinkType;
-    /* 0x2D1, KR/PAL 0x2D5 */ unsigned char changeRouteFlag;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+    /* 0x2C0, JP 0x2BC */ float dist;
+    /* 0x2C4, JP 0x2C0 */ float walkSpd;
+    /* 0x2C8, JP 0x2C4 */ char markPos[4];
+    /* 0x2CC, JP 0x2C8 */ char targetNum;
+    /* 0x2CD, JP 0x2C9 */ char targetNumOld;
+    /* 0x2CE, JP 0x2CA */ char targetNumStart;
+    /* 0x2D0, JP 0x2CC */ char** anmTbl;
+    /* 0x2D4, JP 0x2D0 */ unsigned char thinkType;
+    /* 0x2D5, JP 0x2D1 */ unsigned char changeRouteFlag;
+#ifndef VERSION_JP
     // Placed by ccSetRtownSIGN
     /* 0x2D6 */ unsigned char signFlag;
     // Leaves while the PG music plays
     /* 0x2D7 */ unsigned char pgRaceFlag;
 #endif
-    /* 0x2D4, KR/PAL 0x2D8 */ ccObj* objHandL;
-    /* 0x2D8, KR/PAL 0x2DC */ ccObj* objHandR;
-    /* 0x2DC, KR/PAL 0x2E0 */ ccModel* weaponL;
-    /* 0x2E0, KR/PAL 0x2E4 */ ccModel* weaponR;
-    /* 0x2E4, KR/PAL 0x2E8 */ ccStream* ccsWeapon;
+    /* 0x2D8, JP 0x2D4 */ ccObj* objHandL;
+    /* 0x2DC, JP 0x2D8 */ ccObj* objHandR;
+    /* 0x2E0, JP 0x2DC */ ccModel* weaponL;
+    /* 0x2E4, JP 0x2E0 */ ccModel* weaponR;
+    /* 0x2E8, JP 0x2E4 */ ccStream* ccsWeapon;
 
     ccRtownPC(ccEntry* ent);
     void move();
     unsigned char main();
     int normalMode();
-#ifndef VERSION_US
     int signMode();
-#endif
     int eventMode();
     int whatShop();
     void changeRoute(int changetype);
@@ -73,9 +69,7 @@ public:
 
 void ccAddRtpcWeapon(int id);
 ccChar* ccSetRtownPC(int npcId, int marker);
-#ifndef VERSION_US
 // Enters an event NPC at the position its event status selects
 ccChar* ccSetRtownSIGN(int signID);
-#endif
 
 #endif

@@ -5,13 +5,6 @@
 #include "source/enemy.h"
 #include "source/enemy_cleanup.h"
 
-#ifdef VERSION_JP
-extern ccChunkName ezx1AnmTbl[11];
-extern ccChunkName eza1AnmTbl[11];
-extern ccChunkName ezb1AnmTbl[11];
-extern ccChunkName ezc1AnmTbl[11];
-#endif
-
 class ccEnemyZ : public ccEnemy {
 public:
 #ifndef VERSION_JP
@@ -25,14 +18,13 @@ public:
     void moveEZ();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x360 */
+}; /* size 0x350, JP 0x340 */
+#ifdef __MWERKS__
 #ifdef VERSION_JP
-#ifdef __MWERKS__
-typedef char check_size_ccEnemyZ[sizeof(ccEnemyZ) == 0x360 ? 1 : -1];
-#endif
+typedef char check_size_ccEnemyZ[sizeof(ccEnemyZ) == 0x340 ? 1 : -1];
 #else
-#ifdef __MWERKS__
 typedef char check_size_ccEnemyZ[sizeof(ccEnemyZ) == 0x350 ? 1 : -1];
+#endif
 #endif
 
 ccChunkName ezx1AnmTbl[11] = {
@@ -51,6 +43,7 @@ ccChunkName ezc1AnmTbl[11] = {
     "ANM_ezc1atc0", "ANM_ezc1atc1", "ANM_ezc1mag0", "ANM_ezc1mag0", "", "", "ANM_ezc1nut0", "ANM_ezc1mov0", "ANM_ezc1dmg0", "ANM_ezc1dmg1", "ANM_ezc1dwn0",
 };
 
+#ifndef VERSION_JP
 static ccEnemyWpInfo ezx1WpInfo[1] = {
     { "", "OBJ_eza1bm03", 0x1992, 2.0f, 0.0f, 0, 1, 1, { { 0.0f, -200.0f, 0.0f, 1.0f } } },
 };

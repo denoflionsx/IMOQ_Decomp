@@ -47,7 +47,11 @@ void ccThDemo(void* data)
 {
     int cnt;
     ccTscb* tsm;
+#ifdef VERSION_PAL
+    int padOk = 0, flg = 0, ExitFlg = 0;
+#else
     int flg = 0, ExitFlg = 0;
+#endif
     char str[20] = "";
     ccOpening_Control* open;
     tsm = (ccTscb*)data;
@@ -58,21 +62,37 @@ void ccThDemo(void* data)
     open = new ccOpening_Control;
 
     open->SetVolCcs();
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+
+#ifdef VERSION_JP
+    while (!flg) {
+        tsm->Breath(1);
+        flg = open->PlayBootMemCard();
+    }
+
+    flg = 0;
+#else
+#ifdef VERSION_KR
     saveSys->StartReq(1);
-#endif
 
     while (!flg) {
         tsm->Breath(1);
         flg = open->PlayBootMemCard();
-#ifdef VERSION_PAL
-        ccCheckPadLost();
-#endif
     }
+#elif defined(VERSION_PAL)
+    saveSys->StartReq(1);
 
-#ifdef VERSION_JP
-    flg = 0;
+    while (!flg || !padOk) {
+        tsm->Breath(1);
+        flg = open->PlayBootMemCard();
+        padOk = ccCheckPadLost();
+    }
 #else
+    while (!flg) {
+        tsm->Breath(1);
+        flg = open->PlayBootMemCard();
+    }
+#endif
+
     if (!ResetOpFlg) {
         flg = 0;
         ResetOpFlg = 1;
@@ -88,8 +108,53 @@ void ccThDemo(void* data)
 #endif
 
     SetDeleteFunc(tsm, ccThDemoDelete, open);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
     open->ChackClFLG(saveSys->ClearFlagCheck());
+#ifdef VERSION_JP
+    dtMenu->dispFlag = 0;
+    do {
+        while (!flg) {
+            flg = open->LogoMain();
+            tsm->Breath(1);
+            if (flg) {
+                dtMenu->SetDispFlag(1);
+            }
+        }
+
+        open->PlayOpeningStream();
+
+        flg = 0;
+
+        while (!flg) {
+            tsm->Breath(1);
+            flg = cnt = open->Main();
+        }
+
+        switch (flg) {
+        case 2:
+            saveData->NewGame(0);
+            ExitFlg = 1;
+            break;
+
+        case 3:
+            saveData->LoadGame();
+            ExitFlg = 1;
+            break;
+
+        case 4:
+            ccStartEventConvert();
+            saveData->ConvGame();
+            ExitFlg = 1;
+            break;
+
+        case 5:
+            ccSqStop(0);
+            flg = 0;
+            dtMenu->dispFlag = 0;
+            open->m_LogoAct = 3;
+            break;
+        }
+    } while (!ExitFlg);
+#else
     while (1) {
         while (!flg) {
             flg = open->LogoMain();
@@ -137,63 +202,6 @@ void ccThDemo(void* data)
             break;
         }
     }
-#else
-#ifdef VERSION_JP
-    open->ChackClFLG(saveSys->ClearFlagCheck());
-    dtMenu->dispFlag = 0;
-#endif
-    do {
-        while (!flg) {
-            flg = open->LogoMain();
-            tsm->Breath(1);
-            if (flg) {
-                dtMenu->SetDispFlag(1);
-            }
-        }
-
-        open->PlayOpeningStream();
-
-        flg = 0;
-
-        while (!flg) {
-            tsm->Breath(1);
-            flg = cnt = open->Main();
-        }
-
-        switch (flg) {
-        case 2:
-#ifdef VERSION_JP
-            saveData->NewGame();
-#else
-            saveData->NewGame(0);
-#endif
-            ExitFlg = 1;
-            break;
-
-        case 3:
-            saveData->LoadGame();
-            ExitFlg = 1;
-            break;
-
-        case 4:
-            ccStartEventConvert();
-#ifdef VERSION_JP
-            saveData->LoadGame();
-            saveData->InitTradeItem();
-#else
-            saveData->ConvGame();
-#endif
-            ExitFlg = 1;
-            break;
-
-        case 5:
-            ccSqStop(0);
-            flg = 0;
-            dtMenu->dispFlag = 0;
-            open->m_LogoAct = 3;
-            break;
-        }
-    } while (!ExitFlg);
 #endif
 
     ccSqFade(0, 0, 8, 3);

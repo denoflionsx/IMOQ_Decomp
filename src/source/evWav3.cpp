@@ -3,7 +3,13 @@
 #endif
 #include "source/seWavTbl.h"
 
-#ifdef VERSION_KR
+#ifdef VERSION_JP
+VOICE_DATA* evVoiceDataVol3M[1] = { 0 };
+
+VOICE_DATA* evVoiceDataVol3S[1] = { 0 };
+
+VOICE_DATA* evVoiceDataVol3P[1] = { 0 };
+#elif defined(VERSION_KR)
 VOICE_DATA* evVoiceDataVol3M[1] = { 0 };
 
 VOICE_DATA* evVoiceDataVol3S[1] = { 0 };

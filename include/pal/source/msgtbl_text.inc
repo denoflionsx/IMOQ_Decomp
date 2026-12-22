@@ -872,7 +872,7 @@ ccEvMsgData pcMsg4_00[1] = {
 };
 
 ccEvMsgData pcMsg4_10[1] = {
-    { 0, 0, "Hey! You're not the sorceress! I\0was fooled by your red color.\0Sorry, but I'll be on my way now." },
+    { 0, 0, "Hey! You're not the sorceress! I\0was fooled by your red colour.\0Sorry, but I'll be on my way now." },
 };
 
 ccEvMsgData pcMsg4_20[1] = {
@@ -3595,7 +3595,7 @@ ccEvMsgData pcMsg21_05[1] = {
 };
 
 ccEvMsgData pcMsg21_15[2] = {
-    { 0x1, 0, "The only male characters that I\0remember are Balmung and Orga.\0\0" },
+    { 0x1, 0, "The only male characters that I\0remember are Balmung and Orca.\0\0" },
     { 0, 0, "What? That's not his name? Who\0cares. It doesn't matter." },
 };
 
@@ -7324,7 +7324,7 @@ ccEvMsgData pcMsg41_20[1] = {
 };
 
 ccEvMsgData pcMsg41_06[1] = {
-    { 0, 0, "Your friend looks like me. Maybe I\0should have chosen vivid colors\0when I created this character..." },
+    { 0, 0, "Your friend looks like me. Maybe I\0should have chosen vivid colours\0when I created this character..." },
 };
 
 ccEvMsgData pcMsg41_16[2] = {

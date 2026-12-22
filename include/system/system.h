@@ -103,12 +103,8 @@ public:
     /* 0x2E */ unsigned char actFlag;
     /* 0x2F */ unsigned char actCtrlNum;
     /* 0x30 */ ccPadActCtrl actCtrl[4];
-#ifdef VERSION_JP
-    /* 0x40 */ signed short actErr;
-#else
     /* 0x40 */ unsigned char actErr;
     /* 0x41 */ unsigned char press;
-#endif
     /* 0x42 */ unsigned char id;
     /* 0x43 */ unsigned char connect;
     /* 0x44 */ unsigned char repeatCnt;

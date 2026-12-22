@@ -2146,9 +2146,7 @@ void ccStream::Decode_Texture()
     j = 0;
 #endif
     if (!(s->desc.flag & 1)) {
-#ifdef VERSION_JP
-        chunk->bltData->LoadData();
-#elif defined(VERSION_US)
+#ifdef VERSION_US
         for (; j <= chunk->mipmap; j++) {
             chunk->bltData[j].LoadData();
         }
@@ -2186,9 +2184,8 @@ void ccStream::Decode_Pcm()
     readBuff->ReadStruct(&s, sizeof(s));
 
     state |= 0x80;
-#ifndef VERSION_JP
     pcm = ccPcmSound::GetActive();
-#ifndef VERSION_US
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (pcm && s.setPcm.readID != pcm->readID) {
         for (int i = 0; i < s.setPcm.dataNum * s.setPcm.dataSize; i++) {
             readBuff->ReadU32();
@@ -2201,16 +2198,12 @@ void ccStream::Decode_Pcm()
         pcm->NextData();
         pcmTransStream = this;
     }
-#endif
 
     for (i = 0; i < s.setPcm.dataNum; i++) {
-#ifdef VERSION_JP
-        pcm = ccPcmSound::GetActive();
-        adrs = 0;
-#elif defined(VERSION_US)
-        adrs = 0;
-#else
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         unsigned int* adrs = 0;
+#else
+        adrs = 0;
 #endif
 
         if (pcm) {
@@ -2485,11 +2478,9 @@ void ccStream::DecodeF_Pcm()
 
     readBuff->ReadStruct(&s, sizeof(s));
 
-#ifdef VERSION_US
-    pcm = ccPcmSound::GetActive();
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
     pcm = ccPcmSound::GetActive();
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (pcm && s.fsetPcm.readID != pcm->readID) {
         for (i = 0; i < s.fsetPcm.dataNum * s.fsetPcm.dataSize; i++) {
             readBuff->ReadU32();
@@ -2499,22 +2490,13 @@ void ccStream::DecodeF_Pcm()
 #endif
 
     for (i = 0; i < s.fsetPcm.dataNum; i++) {
-#ifdef VERSION_JP
-        pcm = ccPcmSound::GetActive();
-#endif
         adrs = 0;
 
-#ifdef VERSION_JP
-        if (pcm) {
-            adrs = (unsigned int*)pcm->GetWriteBlock();
-        }
-#else
         if (!pcmTransStream || pcmTransStream == this) {
             if (pcm) {
                 adrs = (unsigned int*)pcm->GetWriteBlock();
             }
         }
-#endif
         if (adrs) {
             for (j = 0; j < s.fsetPcm.dataSize; j++) {
                 *adrs++ = readBuff->ReadU32();

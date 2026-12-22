@@ -59,11 +59,7 @@ public:
 
     ~ccKanji();
     void Init(int l, int m);
-#ifdef VERSION_US
-    void Disp(char* str, int c = -1, float sx = 1.0f, float sy = 1.0f);
-#else
     void Disp(char* str, int c = -1, float s0 = 1.0f, float s1 = 1.0f);
-#endif
     void SetClm(int c, int u, int v, int wi);
     void Extract(char* str);
 }; /* size 0xe8, JP 0xE0 */

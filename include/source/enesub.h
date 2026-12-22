@@ -151,12 +151,8 @@ public:
     ~ccEnemyBreath();
     void ctrlBreath();
     void initBreath(ccEnemyBrInfo* bi);
-#ifdef VERSION_JP
-    void setBreath(ccEnemyBrParam* pa);
-#else
     void setBreath(ccEnemyBrParam* pa, ccEntryObj* en);
     void entryPart(ccEnemyBrParam* pa);
-#endif
 }; /* size 0x10 */
 typedef char check_size_ccEnemyBreath[sizeof(ccEnemyBreath) == 0x10 ? 1 : -1];
 
@@ -198,12 +194,8 @@ public:
 
 class ccEnemyCell {
 public:
-#ifdef VERSION_JP
-    /* 0x00 */ int life;
-#else
     /* 0x00 bit 0 */ signed short insert : 1;
     /* 0x02 */ signed short life;
-#endif
     /* 0x04 */ float alpha;
     /* 0x08 */ ccEnemyCell* pre;
     /* 0x0C */ ccEnemyCell* next;
@@ -281,31 +273,20 @@ class ccEnemyBrPart {
 public:
     /* 0x00 bit 0 */ unsigned char landFlag : 1;
     /* 0x00 bit 1 */ unsigned char wallFlag : 1;
-#ifndef VERSION_JP
     /* 0x02 */ unsigned short life;
     /* 0x04 */ unsigned short type;
     /* 0x06 */ unsigned short actNum;
     /* 0x08 */ unsigned short actCnt;
     /* 0x0A */ unsigned short effAnmPat;
     /* 0x0C */ float transparency;
-#endif
     /* 0x10 */ sceVu0FVECTOR mdirc;
     /* 0x20 */ sceVu0FVECTOR velocity;
-#ifdef VERSION_JP
-    /* 0x30 */ float transparency;
-    /* 0x34 */ unsigned short life;
-    /* 0x36 */ unsigned short type;
-    /* 0x38 */ unsigned short actNum;
-    /* 0x3A */ unsigned short actCnt;
-    /* 0x3C */ unsigned short effAnmPat;
-    /* 0x3E */ unsigned short dummy;
-#endif
-    /* 0x30, JP 0x40 */ int status;
-    /* 0x34, JP 0x44 */ float rate;
-    /* 0x38, JP 0x48 */ ccEff* eff;
-    /* 0x3C, JP 0x4C */ ccEnemyBrInfo* binfo;
-    /* 0x40, JP 0x50 */ ccEnemyBrParam* bparam;
-    /* 0x44, JP 0x54 */ ccEnemyBrPart* next;
+    /* 0x30 */ int status;
+    /* 0x34 */ float rate;
+    /* 0x38 */ ccEff* eff;
+    /* 0x3C */ ccEnemyBrInfo* binfo;
+    /* 0x40 */ ccEnemyBrParam* bparam;
+    /* 0x44 */ ccEnemyBrPart* next;
 
     void init(float (*lmat)[4], ccEnemyBrParam* pa);
     void move();
@@ -321,7 +302,7 @@ public:
 
         return false;
     }
-}; /* size 0x50, JP 0x60 */
+}; /* size 0x50 */
 
 unsigned int ccFractionalHsv(unsigned int c0, float per0, float per1);
 void eneSplineB(float* dp, float* p0, float* p1, float* p2, float* p3, float t);

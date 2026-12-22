@@ -9,10 +9,6 @@ class _sceDmaTag;
 class ccDLSortNode;
 class ccTexChunk;
 class ccLayer;
-#ifdef VERSION_JP
-class ccBufferSampling;
-class ccBufferSamplingPacket;
-#endif
 
 class ccDLSort {
 public:
@@ -59,9 +55,6 @@ public:
     static void OnFlipExcept(ccLayer** tbl, int num);
     void Add();
     void Del();
-#ifdef VERSION_JP
-    void MakePacketBufferSampling(ccBufferSampling* ref);
-#endif
     void MakePacketDrawBuffTrans(ccTexChunk* texChunk);
     static ccLayer* GetActive()
     {
@@ -90,30 +83,20 @@ public:
     /* 0x28 */ unsigned int color;
     /* 0x2C */ unsigned char page;
     /* 0x2D */ unsigned char blend;
-#ifndef VERSION_JP
     /* 0x2E */ unsigned char texuse;
     /* 0x30 */ signed short tbp;
     /* 0x32 */ signed short tw;
     /* 0x34 */ signed short th;
     /* 0x36 */ signed short psm;
-#endif
 
     ccBufferSampling();
     void Init();
     void SetReflex(float scale, float r, unsigned int abgr);
     void SetShade(int blockSize, float zpos, unsigned int abgr);
-#ifdef VERSION_JP
-    void MakePacket(ccBufferSamplingPacket* pk, ccView* view);
-#else
     void SetShade(int _psm, int fx, int fy, int _tw, int _th, float zpos, unsigned int abgr);
     void MakePacket(ccLayer* layer);
-#endif
-}; /* size 0x38, JP 0x30 */
-#ifdef VERSION_JP
-typedef char check_size_ccBufferSampling[sizeof(ccBufferSampling) == 0x30 ? 1 : -1];
-#else
+}; /* size 0x38 */
 typedef char check_size_ccBufferSampling[sizeof(ccBufferSampling) == 0x38 ? 1 : -1];
-#endif
 
 class ccDLSortNode {
 public:
@@ -138,48 +121,12 @@ public:
 
 class ccBufferSamplingBox {
 public:
-#ifdef VERSION_JP
-    /* 0x00 */ sceGsSt st;
-    /* 0x08 */ slong staddr;
-#else
     /* 0x00 */ sceGsUv uv;
     /* 0x08 */ slong uvaddr;
-#endif
     /* 0x10 */ sceGsXyz xyz;
     /* 0x18 */ slong xyzaddr;
 }; /* size 0x20 */
 
-#ifdef VERSION_JP
-class ccBufferSamplingPacket {
-public:
-    /* 0x00 */ sceDmaTag nextTag;
-    /* 0x10 */ sceGifTag giftag;
-    /* 0x20 */ sceGsTexflush texflush;
-    /* 0x28 */ slong texflushaddr;
-    /* 0x30 */ sceGsTex0 tex0;
-    /* 0x38 */ slong tex0addr;
-    /* 0x40 */ sceGsTex1 tex1;
-    /* 0x48 */ slong tex1addr;
-    /* 0x50 */ sceGsClamp clamp1;
-    /* 0x58 */ slong clamp1addr;
-    /* 0x60 */ sceGsAlpha alpha1;
-    /* 0x68 */ slong alpha1addr;
-    /* 0x70 */ sceGsPabe pabe;
-    /* 0x78 */ slong pabeaddr;
-    /* 0x80 */ sceGsTexa texa;
-    /* 0x88 */ slong texaaddr;
-    /* 0x90 */ sceGsFba fba1;
-    /* 0x98 */ slong fba1addr;
-    /* 0xA0 */ sceGsZbuf zbuf;
-    /* 0xA8 */ ulong zbufaddr;
-    /* 0xB0 */ sceGsTest test;
-    /* 0xB8 */ slong testaddr;
-    /* 0xC0 */ sceGsRgbaq rgbaq;
-    /* 0xC8 */ slong rgbaqaddr;
-    /* 0xD0 */ ccBufferSamplingBox box[4];
-}; /* size 0x150 */
-typedef char check_size_ccBufferSamplingPacket[sizeof(ccBufferSamplingPacket) == 0x150 ? 1 : -1];
-#else
 class ccBufferSamplingPacket0 {
 public:
     /* 0x00 */ sceDmaTag nextTag;
@@ -268,7 +215,6 @@ public:
     /* 0xB8 */ slong frame1addr;
     /* 0xC0 */ ccBufferSamplingBox box[4];
 }; /* size 0x140 */
-#endif
 
 typedef ulong ccGifTag[2];
 

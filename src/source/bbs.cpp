@@ -218,15 +218,9 @@ void ccThBBSCtrl::Init(ccThToppageCtrl* tc)
 
     m_iDrawState = 0;
 
-#ifdef VERSION_JP
-    for (i = 0; i < 58; i++) {
-        m_ThreadTbl[i] = 0;
-    }
-#else
     for (i = 0; i < 63; i++) {
         m_ThreadTbl[i] = 0;
     }
-#endif
     _CreateReadTable();
 
     InitWritingMsgPage();
@@ -289,33 +283,9 @@ void ccThBBSCtrl::_CreateReadTable()
 
     m_thNum = 0;
 
-#ifdef VERSION_JP
-    for (i = 0; i < 58; i++) {
-        for (k = 0; k < thTbl[i].msgNum; k++) {
-            if (BbsFlag(i, k)) {
-                m_ThreadTbl[m_thNum] = new ccBBSThreadObj;
-                m_ThreadTbl[m_thNum]->Init(&thTbl[i], i);
-                m_thNum++;
-
-                break;
-            }
-        }
-    }
-#elif defined(VERSION_US)
     for (i = 0; i < 63; i++) {
         for (k = 0; k < thTbl[i].msgNum; k++) {
-            if (BbsFlag(i, k)) {
-                m_ThreadTbl[m_thNum] = new ccBBSThreadObj;
-                m_ThreadTbl[m_thNum]->Init(&thTbl[i], i);
-                m_thNum++;
-
-                break;
-            }
-        }
-    }
-#else
-    for (i = 0; i < 63; i++) {
-        for (k = 0; k < thTbl[i].msgNum; k++) {
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             if (BbsFlagLocal(i, k)) {
                 m_ThreadTbl[m_thNum] = new ccBBSThreadObj;
                 m_ThreadTbl[m_thNum]->Init(&thTbl[i], i);
@@ -323,9 +293,17 @@ void ccThBBSCtrl::_CreateReadTable()
 
                 break;
             }
+#else
+            if (BbsFlag(i, k)) {
+                m_ThreadTbl[m_thNum] = new ccBBSThreadObj;
+                m_ThreadTbl[m_thNum]->Init(&thTbl[i], i);
+                m_thNum++;
+
+                break;
+            }
+#endif
         }
     }
-#endif
 }
 
 ccBBSThreadList* ccThBBSCtrl::CheckThreadData()

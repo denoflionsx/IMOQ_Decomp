@@ -1156,7 +1156,6 @@ float ccModelHitCheckQ(float* offset, float* pos, float radius, unsigned int mas
     return d;
 }
 
-#ifndef VERSION_JP
 float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int mask, int maskType)
 {
     struct SP {
@@ -1195,4 +1194,3 @@ float ccModelHitCheckQZ(float* offset, float* pos, float radius, unsigned int ma
     ccSys->spadAdrs = (upointer)sp;
     return d;
 }
-#endif

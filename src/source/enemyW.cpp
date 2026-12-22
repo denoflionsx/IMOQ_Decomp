@@ -8,7 +8,7 @@
 
 class ccEnemyW : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ ccEnemyWeaponCtrl* wc;
 #ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
 #endif
@@ -18,13 +18,9 @@ public:
     void action();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyW[sizeof(ccEnemyW) == 0x370 ? 1 : -1];
-#else
 typedef char check_size_ccEnemyW[sizeof(ccEnemyW) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 ccChunkName ewx1AnmTbl[11] = {
@@ -43,8 +39,10 @@ ccChunkName ewi1AnmTbl[11] = {
     "ANM_ewi1atc0", "ANM_ewi1atc1", "ANM_ewi1mag0", "ANM_ewi1mag0", "", "", "ANM_ewi1nut0", "ANM_ewi1mov0", "ANM_ewi1dmg0", "ANM_ewi1dmg1", "ANM_ewi1dwn0",
 };
 
-#ifndef VERSION_JP
 static ccEnemyWpInfo ewx1WpInfo[1] = {
+#ifdef VERSION_JP
+    { "", "OBJ_ewx1bod1", 0x1992, 1.0f, 0.0f, 0, 1, 1, { { -250.0f, 30.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } },
+#else
     { "",
       "OBJ_ewx1bod1",
       0x1992,
@@ -54,8 +52,8 @@ static ccEnemyWpInfo ewx1WpInfo[1] = {
       1,
       1,
       { { -200.0f, 30.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 1.0f } } },
-};
 #endif
+};
 
 static ccEnemyWpInfo eww1WpInfo[1] = {
     { "", "OBJ_eww1bod01", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { 0.0f, -200.0f, 300.0f, 1.0f } } },
@@ -169,9 +167,7 @@ ccEnemyW::ccEnemyW(ccEntry* ent)
     wc = 0;
     switch (eneType) {
     case 0:
-#ifndef VERSION_JP
         wc = new ccEnemyWeaponCtrl(1, ewx1WpInfo, this);
-#endif
         break;
     case 1:
         wc = new ccEnemyWeaponCtrl(1, eww1WpInfo, this);
@@ -275,6 +271,9 @@ void ccEnemyW::action()
             anmNum = 7;
         }
 
+#ifdef VERSION_US
+#pragma stale_hascall(1, 1, 0, 1)
+#endif
         actFollow(baseDirc, 0.06f, 0.8f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
@@ -304,7 +303,7 @@ void ccEnemyW::action()
             case 1:
                 if (atkNum == 0) {
 #ifdef VERSION_US
-#pragma stale_hascall(1, 1, 0, 1, 0, 0, 0, 1)
+#pragma stale_hascall(1, 1, 1, 1, 0, 0, 0, 1)
 #endif
                     actFollow(targetDirc, 0.08f, 1.2f * maxSpd, 0.2f, 1.0f);
                 }
@@ -356,9 +355,6 @@ void ccEnemyW::action()
             break;
         case 8:
         case 9:
-#ifdef VERSION_US
-#pragma stale_hascall(0, 1)
-#endif
 
             ccSetDist(&zoffs, 0.0f, 0.1f);
             break;

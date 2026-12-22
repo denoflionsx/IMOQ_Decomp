@@ -546,20 +546,6 @@ void SaveData_control::SlotSelect()
 #endif
     }
 
-#ifdef VERSION_JP
-    if (ccSys->pad[0].push & saveData->assignPADok) {
-        SaveMode = 2;
-        listNO = saveSys->fileNum + 1;
-
-        dialog = 0;
-        ccSeOn(4);
-        saveSys->LoadInfoReq(Slot);
-    }
-    else if (ccSys->pad[0].push & saveData->assignPADcancel) {
-        SaveMode = 7;
-    }
-#endif
-
     if (KeyRepeat(0x1000)) {
         Slot--;
         ccSeOn(6);
@@ -568,8 +554,6 @@ void SaveData_control::SlotSelect()
         Slot++;
         ccSeOn(6);
     }
-
-#ifndef VERSION_JP
     else if (ccSys->pad[0].push & saveData->assignPADok) {
         SaveMode = 2;
         listNO = saveSys->fileNum + 1;
@@ -581,7 +565,6 @@ void SaveData_control::SlotSelect()
     else if (ccSys->pad[0].push & saveData->assignPADcancel) {
         SaveMode = 7;
     }
-#endif
 
     if (Slot < 0) {
         Slot = 1;
@@ -647,11 +630,11 @@ void SaveData_control::SlotStateData()
 #else
 #ifdef VERSION_JP
         if (tempPN && (pn & 0xFFF) == 0x1D) {
-            ccSeOn(0x49);
+            ccSeOn(0x4A);
             tempPN = 0;
         }
         if (tempPN && (pn & 0xFFF) == 0x20) {
-            ccSeOn(0x49);
+            ccSeOn(0x4A);
             tempPN = 0;
         }
 #else
@@ -923,7 +906,7 @@ void SaveData_control::SaveData()
     if (pn & 0x3000) {
 #ifdef VERSION_JP
         if (tempPN && (pn & 0xFFF) == 0x18) {
-            ccSeOn(0x49);
+            ccSeOn(0x4A);
             tempPN = 0;
         }
 #else

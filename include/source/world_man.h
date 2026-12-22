@@ -92,7 +92,7 @@ public:
     /* 0x4C8 */ ccLayer* effLayer;
     /* 0x4CC */ ccLayer* charLayer;
     /* 0x4D0 */ ccLayer* refLayer;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     /* 0x4D4 */ ccLayer* cloudLayer; // Mutation
 #endif
 
@@ -121,9 +121,7 @@ public:
     void SleepDistantLight();
     void AwakeDistantLight();
     void SetLightDirection(ccDistantLight* light);
-#ifndef VERSION_US
     void SetLightDirection(float* light);
-#endif
     void SetStartPos(float* pos);
     void SetTransMode(int m);
     int GetTransMode();
@@ -138,9 +136,7 @@ public:
     int GetBG();
     void Init();
     void Quit();
-#ifndef VERSION_US
     int GetDungeonNum();
-#endif
     void SetEventData();
     void DeleteEvent();
     void RequestCCS(int f);
@@ -250,15 +246,10 @@ extern char* DungeonName2[];
 #ifdef VERSION_JP
 extern char* TownCCS[5];
 extern char* TownDCCS[5];
-extern char* tobjName[3];
-#elif defined(VERSION_US)
-extern char* TownCCS[5];
-extern char* TownDCCS[5];
-extern char* tobjName[5];
 #else
 extern char* TownCCS[6];
 extern char* TownDCCS[6];
-extern char* tobjName[5];
 #endif
+extern char* tobjName[5];
 
 #endif

@@ -8,7 +8,7 @@
 
 class ccEnemy2 : public ccEnemy {
 public:
-    /* 0x340, JP 0x360 */ ccEnemyWeaponCtrl* wc;
+    /* 0x340 */ ccEnemyWeaponCtrl* wc;
 
     ccEnemy2(ccEntry* ent);
     void think();
@@ -16,13 +16,9 @@ public:
     void moveE2();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x370 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemy2[sizeof(ccEnemy2) == 0x370 ? 1 : -1];
-#else
 typedef char check_size_ccEnemy2[sizeof(ccEnemy2) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 ccChunkName e2x1AnmTbl[11] = {
@@ -54,9 +50,9 @@ static ccEnemyWpInfo e2k1WpInfo[2] = {
 
 static ccEnemyWpInfo e2p1WpInfo[3] = {
 #ifdef VERSION_JP
-    { "", "OBJ_t0 l hand", 8150, 1.2f, -1.0f, 4, 12, 4, { { 30.0f, 0.0f, -40.0f, 1.0f }, { 65.0f, 0.0f, -160.0f, 1.0f }, { 40.0f, 0.0f, -240.0f, 1.0f }, { -10.0f, 0.0f, -300.0f, 1.0f } } },
-    { "", "OBJ_t0 r hand", 8150, 1.2f, -1.0f, 4, 12, 4, { { 30.0f, 0.0f, 40.0f, 1.0f }, { 65.0f, 0.0f, 160.0f, 1.0f }, { 40.0f, 0.0f, 240.0f, 1.0f }, { -10.0f, 0.0f, 300.0f, 1.0f } } },
-    { "DMY_xdummy_w05", "OBJ_t0", 6546, 1.2f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, -300.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } },
+    { "", "OBJ_t0 l hand", 8150, 1.2f, 0.0f, 4, 12, 4, { { 20.0f, 0.0f, -40.0f, 1.0f }, { 60.0f, 0.0f, -170.0f, 1.0f }, { 40.0f, 0.0f, -240.0f, 1.0f }, { -10.0f, 0.0f, -300.0f, 1.0f } } },
+    { "", "OBJ_t0 r hand", 8150, 1.2f, 0.0f, 4, 12, 4, { { 20.0f, 0.0f, 40.0f, 1.0f }, { 60.0f, 0.0f, 170.0f, 1.0f }, { 40.0f, 0.0f, 240.0f, 1.0f }, { -10.0f, 0.0f, 300.0f, 1.0f } } },
+    { "DMY_xdummy_w05", "OBJ_t0", 6546, 1.2f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, -400.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } },
 #else
     { "",
       "OBJ_t0 l hand",
@@ -81,9 +77,6 @@ static ccEnemyWpInfo e2p1WpInfo[3] = {
 };
 
 static ccEnemyWpInfo e2v1WpInfo[1] = {
-#ifdef VERSION_JP
-    { "", "OBJ_halberd01", 8150, 0.8f, -1.0f, 3, 12, 4, { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -60.0f, 0.0f, 1.0f }, { -12.0f, -80.0f, 0.0f, 1.0f }, { -3.0f, -120.0f, 0.0f, 1.0f } } },
-#else
     { "",
       "OBJ_halberd01",
       0x1FD6,
@@ -93,7 +86,6 @@ static ccEnemyWpInfo e2v1WpInfo[1] = {
       12,
       4,
       { { 0.0f, 0.0f, 0.0f, 1.0f }, { 0.0f, -60.0f, 0.0f, 1.0f }, { -12.0f, -80.0f, 0.0f, 1.0f }, { -3.0f, -120.0f, 0.0f, 1.0f } } },
-#endif
 };
 
 static void ccDestEnemy2(ccEntryObj* obj);
