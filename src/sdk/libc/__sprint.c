@@ -182,7 +182,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
     static const char blanks[PADSIZE] = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' };
     static const char zeroes[PADSIZE] = { '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0' };
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 #define PRINT(ptr, len)                                                                                                                                                  \
     {                                                                                                                                                                    \
         iovp->iov_base = (ptr);                                                                                                                                          \
@@ -628,7 +628,7 @@ int _VFPRINTF_R(struct _reent* data, FILE* fp, const char* fmt0, va_list ap)
                 }
                 else if (expt <= 0) {
                     PRINT("0", 1);
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
                     if (expt || ndig) {
                         PRINT(decimal_point, 1);
                         PAD(-expt, zeroes);

@@ -403,6 +403,12 @@ ccEvMsgData strMsg1090[2] = {
     { 0, "BlackRose", "Du machst Scherze, richtig?\0\0\0" },
 };
 
+ccEvMsgData strMsg1200[3] = {
+    { 2, 0, "Vielleicht war das der\0Wendepunkt.\0\0\0" },
+    { 2, 0, "Das Verhältnis zwischen mir und\0dem Spiel, \"The World,\" ist\0jetzt mehr als nur Spaß.\0" },
+    { 0, 0, "Und es hat die Grenzen des\0Netzwerks überschritten...\0\0" },
+};
+
 ccEvMsgData strMsg1210[11] = {
     { 0, "Mia", "Oh... Du bist's...\0\0\0" },
     { 0, "Mia", "Sind ja heute nicht gerade\0viele Leute hier...\0\0" },
@@ -521,6 +527,13 @@ ccEvMsgData strMsg1420[4] = {
     { 0, "Alle", "Bereit!\0\0\0" },
 };
 
+ccEvMsgData strMsg1430a[4] = {
+    { 0, 0, "Wie ein ausbrechendes Pferd jagt\0ein unsichtbarer Plagewind über\0die Grenze. Die Welt versinkt\0" },
+    { 0, 0, "in Chaos, Wehgeschrei und\0dem Gestank von Blut.\0\0" },
+    { 0, 0, "Es gibt kein Entkommen.\0Keinen Ort der Hoffnung.\0\0" },
+    { 0, 0, "Die Toten bleiben verschollen.\0Die Zeit ist unumkehrbar.\0\0" },
+};
+
 ccEvMsgData strMsg1430[3] = {
     { 0, "#0", "Oh, man! Was war das denn? Was\0soll das bedeuten?\0\0" },
     { 0, "BlackRose", "Ich habe auch keine Ahnung. Aber\0das klingt bedrohlich.\0\0" },
@@ -567,7 +580,7 @@ ccEvMsgData strMsg1500[37] = {
     { 0, "BlackRose", "Was...?!\0\0\0" },
     { 0, "Lios", "Diese Hacker... halten das Ganze\0für einen großen Spaß. Es scheint\0sie zu amüsieren.\0" },
     { 0, "Lios", "Was hast du vor mit ihnen? Sag\0mal, ich bin gespannt.\0\0" },
-    { 0, "#0", "Warum sagst du so etwas? Ist das\0so eine Art Unternehmenspoltik?\0\0" },
+    { 0, "#0", "Warum sagst du so etwas? Ist das\0so eine Art Unternehmenspolitik?\0\0" },
     { 0, "Lios", "Was? \0\0\0" },
     { 0, "#0", "Lios, du solltest begriffen haben,\0dass die Probleme nichts mit Helba\0zu tun haben.\0" },
     { 0, "Lios", "Was weißt du schon? Hältst du\0dich etwa für einen Helden wegen\0dieses Armbands? Lächerlich!\0" },

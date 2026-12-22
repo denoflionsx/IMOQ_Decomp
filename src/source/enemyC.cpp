@@ -15,9 +15,7 @@ public:
     /* 0x340 */ float driftAngle;
     /* 0x344 */ float driftBrake;
     /* 0x348 */ ccEnemyWeaponCtrl* wc;
-#ifndef VERSION_JP
     /* 0x34C */ ccEnemyDustCtrl* dc;
-#endif
 
     ccEnemyC(ccEntry* ent);
     void think();
@@ -118,10 +116,8 @@ static void ccDestEnemyC(ccEntryObj* obj)
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
-#ifndef VERSION_JP
     ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
-#endif
 }
 
 ccEnemyC::ccEnemyC(ccEntry* ent)
@@ -173,7 +169,6 @@ ccEnemyC::ccEnemyC(ccEntry* ent)
         break;
     }
 
-#ifndef VERSION_JP
     dc = 0;
     switch (eneType) {
     case 1:
@@ -184,7 +179,6 @@ ccEnemyC::ccEnemyC(ccEntry* ent)
         dc = new ccEnemyDustCtrl(4, ecs1DustInfo, this);
         break;
     }
-#endif
 
     destFunc = ccDestEnemyC;
 }
@@ -263,10 +257,6 @@ void ccEnemyC::action()
     switch (eneType) {
     case 0:
     case 1:
-#ifdef VERSION_JP
-        moveEC();
-        break;
-#endif
     case 2:
         moveEC();
         break;
@@ -287,7 +277,7 @@ void ccEnemyC::moveEC()
 {
     switch (actNum) {
     case 0:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
         if (targetFlag) {
@@ -298,7 +288,7 @@ void ccEnemyC::moveEC()
         }
         break;
     case 2:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 0, 1, 1)
 #endif
         if (!(actCnt & 0xF)) {
@@ -307,7 +297,7 @@ void ccEnemyC::moveEC()
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         if (targetFlag) {
@@ -320,14 +310,14 @@ void ccEnemyC::moveEC()
         break;
     case 4:
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
 
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         if (targetFlag) {
@@ -365,10 +355,9 @@ void ccEnemyC::moveECS()
     case 0:
 
         if (targetFlag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
-
             actSlide(targetDirc, 0.03f, 0.0f, 0.06f, 0.0f);
         }
         break;
@@ -378,32 +367,28 @@ void ccEnemyC::moveECS()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1, 1, 1)
 #endif
+
         actSlide(targetDirc, 0.03f, 0.5f * maxSpd, 0.06f, 1.0f);
         break;
     case 3:
 
         if (targetFlag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
-
             actSlide(targetDirc, 0.09f, maxSpd, 0.28f, 1.0f);
         }
         break;
     case 1:
 
-#ifdef VERSION_JP
-        actEscape(2, 1.5f);
-#else
         if (actCnt == 0) {
             ccSeOn3D(0xB3, pos);
         }
 
         actEscape(2, 1.8f);
-#endif
 
         break;
     case 4:
@@ -496,23 +481,13 @@ void ccEnemyC::exclusive()
         wc->ctrl(this);
     }
 
-#ifndef VERSION_JP
     if (dc) {
         dc->ctrl(this, 0);
     }
-#endif
 
     int i;
     switch (eneType) {
-#ifdef VERSION_JP
-    case 1:
-        ccEnemyGenerateDust(1, ecc1DustInfo, this);
-        break;
-#endif
     case 3:
-#ifdef VERSION_JP
-        ccEnemyGenerateDust(4, ecs1DustInfo, this);
-#endif
         if (actNum == 5 && (actCnt & 1)) {
             for (i = 0; i < 4; i++) {
                 sceVu0CopyMatrix(lmat, anm->lwMatrix);

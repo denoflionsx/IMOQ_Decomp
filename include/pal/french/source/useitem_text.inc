@@ -22,7 +22,8 @@ char* epitaphStr01p[1] = {
 char* epitaphStr02[3] = {
     "#RL'ensemble ne peut pas être modifié.\0#RNous avons déjà perdu cette chance.",
     "#RParce que le temps nous était compté,\0#RNous nous étions trompés de chemin.\0\0",
-    "#RMaintenant que nous le savons,\0#RNous devrions changer non pas l'ensemble,\0#RMais les parties séparées.\0",
+    "#RMaintenant que nous le savons,\0#RNous devrions changer non pas l'ensemble,\0"
+    "#RMais les parties séparées.\0",
 };
 char* epitaphStr02p[3] = {
     "",

@@ -210,10 +210,10 @@ void startDisplay(int waitEven);
 void endDisplay();
 int videoCallback(sceMpeg*, sceMpegCbDataStr* str, void* data);
 int pcmCallback(sceMpeg*, sceMpegCbDataStr* str, void* data);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-static void defMain(void*);
-#else
+#ifdef VERSION_JP
 static int defMain(void*);
+#else
+static void defMain(void*);
 #endif
 static int readMpeg(VideoDec* vd, ReadBuf* rb, StrFile* file);
 static int isAudioOK();
@@ -319,18 +319,18 @@ int ccDecodeMpeg(char* name, unsigned int flag)
     return retFlag;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-static void defMain(void*)
-{
-    readMpeg(videoDec, readBuf, &infile);
-    SleepThread();
-}
-#else
+#ifdef VERSION_JP
 static int defMain(void*)
 {
     readMpeg(videoDec, readBuf, &infile);
     SleepThread();
     return 0;
+}
+#else
+static void defMain(void*)
+{
+    readMpeg(videoDec, readBuf, &infile);
+    SleepThread();
 }
 #endif
 
@@ -687,10 +687,10 @@ int vblankHandler()
             if (oddeven == 0 && tag->status == 2) {
                 ccSys->SwapDoubleBuffer(0);
                 sceGsSyncPath(0, 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[0]);
-#else
+#ifdef VERSION_JP
                 sceDmaSend(dmaGif_loadimage, tag->v[0]);
+#else
+                sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[0]);
 #endif
                 tag->status = 1;
             }
@@ -698,10 +698,10 @@ int vblankHandler()
             else if (oddeven == 1 && tag->status == 1) {
                 ccSys->SwapDoubleBuffer(1);
                 sceGsSyncPath(0, 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[1]);
-#else
+#ifdef VERSION_JP
                 sceDmaSend(dmaGif_loadimage, tag->v[1]);
+#else
+                sceDmaSend(dmaGif_loadimage, (void*)(upointer)tag->v[1]);
 #endif
                 tag->status = 0;
                 isFrameEnd = 1;

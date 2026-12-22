@@ -204,10 +204,10 @@ void ccMcPart::main()
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            ZeroVector(lvec);
-#else
+#ifdef VERSION_JP
             *(u_long128*)lvec = 0;
+#else
+            ZeroVector(lvec);
 #endif
 
             lvec[2] = 6.0f * sinf(DEG2RAD(cnt * 0x567));
@@ -328,10 +328,10 @@ void ccMcPart::main()
 
             speed -= sinf(radCnt);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            ZeroVector(lvec);
-#else
+#ifdef VERSION_JP
             *(u_long128*)lvec = 0;
+#else
+            ZeroVector(lvec);
 #endif
             lvec[0] = speed;
 
@@ -339,10 +339,10 @@ void ccMcPart::main()
             sceVu0ApplyMatrix(lvec, lmat, lvec);
             sceVu0AddVector(eff->pos, eff->pos, lvec);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            ZeroVector(lvec);
-#else
+#ifdef VERSION_JP
             *(u_long128*)lvec = 0;
+#else
+            ZeroVector(lvec);
 #endif
             lvec[2] = -4.0f;
             sceVu0AddVector(eff->pos, eff->pos, lvec);
@@ -422,10 +422,10 @@ void ccMcPart::main()
     }
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-void ccMcPart::Create(ccStream*& s)
-#else
+#ifdef VERSION_JP
 inline void ccMcPart::Create(ccStream*& s)
+#else
+void ccMcPart::Create(ccStream*& s)
 #endif
 {
     status = 0;
@@ -552,10 +552,10 @@ ccMagicCircle::ccMagicCircle(ccEntry* ent)
 
     ccsc = ent->ccsc;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_xmagcir0"));
-#else
+#ifdef VERSION_JP
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_xmagcir0", 0));
+#else
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_xmagcir0"));
 #endif
 
     clump->SetFogSw(0);
@@ -615,7 +615,7 @@ inline void ccMagicCircle::DrawCircle()
     if (dispSW) {
         dispSW = ccCheckCameraDeg(pos, 0x3000) != 0;
         if (dispSW) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1, 0, 1)
 #endif
             rate = ccGetCameraTransparency(pos, 0.0f, 0.0f, 7000.0f, 600.0f);

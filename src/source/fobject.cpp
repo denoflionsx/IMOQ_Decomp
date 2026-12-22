@@ -10,7 +10,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 

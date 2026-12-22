@@ -49,11 +49,6 @@ static ccEnemyWpInfo e2k1WpInfo[2] = {
 };
 
 static ccEnemyWpInfo e2p1WpInfo[3] = {
-#ifdef VERSION_JP
-    { "", "OBJ_t0 l hand", 8150, 1.2f, 0.0f, 4, 12, 4, { { 20.0f, 0.0f, -40.0f, 1.0f }, { 60.0f, 0.0f, -170.0f, 1.0f }, { 40.0f, 0.0f, -240.0f, 1.0f }, { -10.0f, 0.0f, -300.0f, 1.0f } } },
-    { "", "OBJ_t0 r hand", 8150, 1.2f, 0.0f, 4, 12, 4, { { 20.0f, 0.0f, 40.0f, 1.0f }, { 60.0f, 0.0f, 170.0f, 1.0f }, { 40.0f, 0.0f, 240.0f, 1.0f }, { -10.0f, 0.0f, 300.0f, 1.0f } } },
-    { "DMY_xdummy_w05", "OBJ_t0", 6546, 1.2f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, -400.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } },
-#else
     { "",
       "OBJ_t0 l hand",
       0x1FD6,
@@ -73,7 +68,6 @@ static ccEnemyWpInfo e2p1WpInfo[3] = {
       4,
       { { 20.0f, 0.0f, 40.0f, 1.0f }, { 60.0f, 0.0f, 170.0f, 1.0f }, { 40.0f, 0.0f, 240.0f, 1.0f }, { -10.0f, 0.0f, 300.0f, 1.0f } } },
     { "DMY_xdummy_w05", "OBJ_t0", 0x1992, 1.2f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, -400.0f, 1.0f } } },
-#endif
 };
 
 static ccEnemyWpInfo e2v1WpInfo[1] = {
@@ -239,7 +233,6 @@ void ccEnemy2::action()
         moveFlag = 0;
     }
 
-#ifndef VERSION_JP
     switch (eneType) {
     case 0:
     case 1:
@@ -259,18 +252,15 @@ void ccEnemy2::action()
         }
         break;
     }
-#endif
 }
 
 void ccEnemy2::moveE2()
 {
-#ifndef VERSION_JP
     float ls;
-#endif
 
     switch (actNum) {
     case 0:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
         if (targetFlag) {
@@ -281,7 +271,7 @@ void ccEnemy2::moveE2()
         }
         break;
     case 2:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 0, 1, 1)
 #endif
         if (!(actCnt & 0xF)) {
@@ -292,7 +282,7 @@ void ccEnemy2::moveE2()
     case 3:
 
         if (targetFlag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
@@ -300,9 +290,6 @@ void ccEnemy2::moveE2()
         break;
     case 1:
 
-#ifdef VERSION_JP
-        actEscape();
-#else
         switch (eneType) {
         case 0:
         case 1:
@@ -328,18 +315,17 @@ void ccEnemy2::moveE2()
             actEscape();
             break;
         }
-#endif
 
         break;
     case 4:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1, 1)
 #endif
 
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(1, 0, 0, 1)
 #endif
         if (targetFlag) {

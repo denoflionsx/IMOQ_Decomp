@@ -217,13 +217,8 @@ public:
     void AddAreaCode(ccEvAreaCode* e);
     int CheckAreaCode(signed short c0, signed short c1, signed short c2);
     int AddTarget(ccEvTarget* e);
-#ifdef VERSION_JP
-    void AddOperate(int num, int except);
-    void DelOperate(int num, int except);
-#else
     void AddOperate(int num, int except, int sf);
     void DelOperate(int num, int except, int sf);
-#endif
     int AddEntry(ccEvEntry* e);
     int AddEntryMc(ccEvEntryMc* e);
     void MenuBan();

@@ -13,16 +13,16 @@ inline void sceVu0UnitVector(float* v)
 }
 
 // VU0 float to fixed point, 12 fraction bits
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-inline int Ftoi12(float f)
-#else
+#ifdef VERSION_JP
 inline slong Ftoi12(float f)
+#else
+inline int Ftoi12(float f)
 #endif
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int fixed_point = 0;
-#else
+#ifdef VERSION_JP
     slong fixed_point;
+#else
+    int fixed_point = 0;
 #endif
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(fixed_point) : "r"(f));
@@ -36,10 +36,10 @@ inline void ZeroVector(float* v)
 
 inline int Ftoi0(float f)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int i = 0;
-#else
+#ifdef VERSION_JP
     int i;
+#else
+    int i = 0;
 #endif
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vftoi0.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll32 %0, %0, 0; dsra32 %0, %0, 0" : "=r"(i) : "r"(f));

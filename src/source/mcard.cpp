@@ -13,38 +13,31 @@
 #include "libmc.h"
 #include "string.h"
 
-#ifdef VERSION_JP
-static char* mcDirName[4] = { "/BISLPS-25121DOTHACK", "/BISLPS-25143DOTHACK", "/BISLPS-00002DOTHACK", "/BISLPS-00003DOTHACK" };
-
-// "Dot hack Vol.1 ~infection~" etc. in Shift-JIS
-#elif defined(VERSION_KR)
 static const char* mcDirName[4] = {
+#ifdef VERSION_JP
+    "/BISLPS-25121DOTHACK",
+    "/BISLPS-25143DOTHACK",
+    "/BISLPS-25158DOTHACK",
+    "/BISLPS-00003DOTHACK",
+#elif defined(VERSION_KR)
     "/BKSLKA-25080DOTHACK",
     "/BKSLKA-25138DOTHACK",
+    "/BKSLKA-25145DOTHACK",
     "/BKSLKA-25000DOTHACK",
-    "/BKSLKA-25000DOTHACK",
-};
-
-// ".hack Vol.1" etc. in full-width Shift-JIS
 #elif defined(VERSION_PAL)
-static const char* mcDirName[4] = {
     "/BESLES-52237DOTHACK",
     "/BESLES-52467DOTHACK",
     "/BESLES-52469DOTHACK",
     "/BESLES-52468DOTHACK",
-};
-
-// ".hack//INFECTION" etc. in full-width Shift-JIS
 #else
-static const char* mcDirName[4] = {
     "/BASLUS-20267DOTHACK",
     "/BASLUS-20562DOTHACK",
     "/BASLUS-20563DOTHACK",
     "/BASLUS-20564DOTHACK",
+#endif
 };
 
-// ".hack INFECTION" etc. in full-width Shift-JIS
-#endif
+// Memory card titles in Shift-JIS.
 static char* mcTitleName[4] = {
 #ifdef VERSION_JP
     "ドットハック　Ｖｏｌ１～感染拡大～",
@@ -106,7 +99,11 @@ static sceVu0FVECTOR lightcol[3] = {
 static sceVu0FVECTOR ambient = { 0.5f, 0.5f, 0.5f, 0.0f };
 
 static char* mcFname[14] = {
+#ifdef VERSION_KR
+    "BKSLKA00000HUCKER", "dhdata01", "dhdata02", "dhdata03", "dhdata04", "dhdata05", "dhdata06",
+#else
     "BISLPS-00000HUCKER", "dhdata01", "dhdata02", "dhdata03", "dhdata04", "dhdata05", "dhdata06",
+#endif
     "dhdata07",           "dhdata08", "dhdata09", "dhdata10", "dhdata11", "dhdata12", "dhdata13",
 };
 // Unused
@@ -375,7 +372,7 @@ int ccMcard::MakeDir(int portNum, int slot)
     }
 
     ccFree(dummyData);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     saveSys->InitInfo();
 #endif
     ret = SaveSys(portNum, slot, saveSys->info, sizeof(saveSys->info));
@@ -778,13 +775,13 @@ int ccMcard::ReadSys(int portNum, int slot, void* buf, int size, int vol)
                 ccBreathThread(1);
             }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            if (result < size) {
+#ifdef VERSION_JP
+            if (result < 0) {
                 errorCheck(0, result);
                 errCode = -1;
             }
 #else
-            if (result < 0) {
+            if (result < size) {
                 errorCheck(0, result);
                 errCode = -1;
             }
@@ -952,19 +949,13 @@ start:
         entryName = (char*)mcDirName[volumeNum - 1];
 
         for (i = 0; i < dirNum; i++) {
-#ifdef VERSION_JP
             sceMcTblGetDir* d = &dirTbl[i];
+#if defined(VERSION_JP) || defined(VERSION_PAL)
             if (strcmp((char*)d->EntryName, entryName + 1) == 0) {
-#elif defined(VERSION_KR)
-            sceMcTblGetDir* d = &dirTbl[i];
+#else
             char* p = entryName + 1;
             // FAKEMATCH: keeps MWCC from scheduling a0 (d->EntryName) ahead of a1 (entryName + 1)
             if (strcmp((char*)d->EntryName, p ? p : p) == 0) {
-#elif defined(VERSION_PAL)
-            // FAKEMATCH: the integer sum sets the order of the two arguments
-            if (strcmp((char*)dirTbl[i].EntryName, (char*)((int)entryName + 1)) == 0) {
-#else
-            if (strcmp((char*)dirTbl[i].EntryName, entryName + 1) == 0) {
 #endif
                 totalA = 0;
 
@@ -1008,18 +999,19 @@ start:
 
                         total = totalA + totalB + 2;
 #ifdef VERSION_JP
+                        if (total == 0x292) {
+                            return -1;
+                        }
+
+                        if (info->free < 0x292 - total) {
+                            return 3;
+                        }
+#elif defined(VERSION_PAL)
                         if (total == 0x2AA) {
                             return -1;
                         }
 
                         if (info->free < 0x2AA - total) {
-                            return 3;
-#elif defined(VERSION_PAL)
-                        if (total == 0x2C2) {
-                            return -1;
-                        }
-
-                        if (info->free < 0x2C2 - total) {
                             // An interrupted save may have left a file behind; ReadSys clears it away
                             if (retry == 0) {
                                 ReadSys(portNum, slot, sysInfo, sizeof(sysInfo), volumeNum);
@@ -1027,15 +1019,16 @@ start:
                                 goto start;
                             }
                             return -1;
+                        }
 #else
-                        if (total == 0x2C2) {
+                        if (total == 0x2AA) {
                             return -1;
                         }
 
-                        if (info->free < 0x2C2 - total) {
+                        if (info->free < 0x2AA - total) {
                             return 3;
-#endif
                         }
+#endif
                         return -1;
                     }
                     else {
@@ -1057,11 +1050,11 @@ start:
         }
 
 #ifdef VERSION_JP
-        if (info->free < 0x2AA) {
+        if (info->free < 0x292) {
             return 3;
         }
 #else
-        if (info->free < 0x2C2) {
+        if (info->free < 0x2AA) {
             return 3;
         }
 #endif
@@ -1077,11 +1070,11 @@ start:
     }
 
 #ifdef VERSION_JP
-    if (info->free < 0x2AA) {
+    if (info->free < 0x292) {
         return 3;
     }
 #else
-    if (info->free < 0x2C2) {
+    if (info->free < 0x2AA) {
         return 3;
     }
 #endif

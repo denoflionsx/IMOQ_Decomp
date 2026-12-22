@@ -1,7 +1,7 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\water.cpp"
 #include "libvu0.h"
 #include "math.h"
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 #include "system/fade.h"
 #endif
 #include "system/libcc3d.h"
@@ -11,7 +11,7 @@
 
 #pragma optimization_level 4
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
@@ -64,9 +64,19 @@ void waterUVModifi(ccObj* obj)
 
             s->u = s->svec[0] / 16;
             s->v = s->svec[1] / 16;
-#ifdef VERSION_KR
-            s->u -= 2048.0f - LAYER_W / 2.0f;
+#ifdef VERSION_JP
+            s->u -= 1792.0f;
             s->v -= 1824.0f;
+
+            s->u /= 512.0f;
+            s->v /= 448.0f;
+#else
+            s->u -= 2048.0f - LAYER_W / 2.0f;
+#ifdef VERSION_PAL
+            s->v -= 1792.0f;
+#else
+            s->v -= 1824.0f;
+#endif
             if (s->u < 0.0f) {
                 s->u = 0.0f;
             }
@@ -75,25 +85,9 @@ void waterUVModifi(ccObj* obj)
             }
             if (s->v < 0.0f) {
                 s->v = 0.0f;
-            }
-            else if (s->v > 448.0f) {
-                s->v = 448.0f;
             }
 
-            s->u /= LAYER_W;
-            s->v /= 448.0f;
-#elif defined(VERSION_PAL)
-            s->u -= 2048.0f - LAYER_W / 2.0f;
-            s->v -= 1792.0f;
-            if (s->u < 0.0f) {
-                s->u = 0.0f;
-            }
-            else if (s->u > LAYER_W) {
-                s->u = LAYER_W;
-            }
-            if (s->v < 0.0f) {
-                s->v = 0.0f;
-            }
+#ifdef VERSION_PAL
             else if (s->v > 512.0f) {
                 s->v = 512.0f;
             }
@@ -101,11 +95,13 @@ void waterUVModifi(ccObj* obj)
             s->u /= LAYER_W;
             s->v /= 512.0f;
 #else
-            s->u -= 1792.0f;
-            s->v -= 1824.0f;
+            else if (s->v > 448.0f) {
+                s->v = 448.0f;
+            }
 
-            s->u /= 512.0f;
+            s->u /= LAYER_W;
             s->v /= 448.0f;
+#endif
 #endif
 
             s->stData[s->i].s = 256.0f * s->u;
@@ -181,9 +177,19 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
 
         s->u = s->svec[0] / 16;
         s->v = s->svec[1] / 16;
-#ifdef VERSION_KR
-        s->u -= 2048.0f - LAYER_W / 2.0f;
+#ifdef VERSION_JP
+        s->u -= 1792.0f;
         s->v -= 1824.0f;
+
+        s->u /= 512.0f;
+        s->v /= 448.0f;
+#else
+        s->u -= 2048.0f - LAYER_W / 2.0f;
+#ifdef VERSION_PAL
+        s->v -= 1792.0f;
+#else
+        s->v -= 1824.0f;
+#endif
         if (s->u < 0.0f) {
             s->u = 0.0f;
         }
@@ -192,25 +198,9 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
         }
         if (s->v < 0.0f) {
             s->v = 0.0f;
-        }
-        else if (s->v > 448.0f) {
-            s->v = 448.0f;
         }
 
-        s->u /= LAYER_W;
-        s->v /= 448.0f;
-#elif defined(VERSION_PAL)
-        s->u -= 2048.0f - LAYER_W / 2.0f;
-        s->v -= 1792.0f;
-        if (s->u < 0.0f) {
-            s->u = 0.0f;
-        }
-        else if (s->u > LAYER_W) {
-            s->u = LAYER_W;
-        }
-        if (s->v < 0.0f) {
-            s->v = 0.0f;
-        }
+#ifdef VERSION_PAL
         else if (s->v > 512.0f) {
             s->v = 512.0f;
         }
@@ -218,11 +208,13 @@ int waterUVModifi2(ccObj* obj, float* camPos, float clp)
         s->u /= LAYER_W;
         s->v /= 512.0f;
 #else
-        s->u -= 1792.0f;
-        s->v -= 1824.0f;
+        else if (s->v > 448.0f) {
+            s->v = 448.0f;
+        }
 
-        s->u /= 512.0f;
+        s->u /= LAYER_W;
         s->v /= 448.0f;
+#endif
 #endif
 
         s->stData[s->i].s = 256.0f * s->u;

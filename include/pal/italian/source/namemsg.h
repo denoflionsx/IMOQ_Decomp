@@ -29,9 +29,9 @@ static char* STR_SND_MODE = "Modalità audio";
 static char* STR_NOFLG_DETA = "Nessun marcatore dati";
 static char* STR_STR_LOCK = "#YFinisci il gioco#W\0per i filmati #YVol.\0#W.\0Guarda i filmati\0che hai ottenuto.\0"
                             "Cambia musica\0del Menu base.\0???\0#YFinisci il gioco#W.\0Non si può usare\0"
-                            "in modalità parodia.\0Questo filmato non si può\\0vedere in giapponese.\0"
+                            "in modalità parodia.\0Questo filmato non si può\0vedere in giapponese.\0"
                             "Per vedere i filmati di una parte\0precedente in giapponese, usa il\0disco corrispondente.\0"
-                            "Altrimenti, attiva le voci in\0inglese.\0";
+                            "Altrimenti, attiva le voci in\0inglese.\0\0";
 static char* STR_MAIL = "Hai \0 nuovo messaggio.\0Nessun nuovo messaggio.\0 nuovi messaggi.\0";
 static char* STR_WARNING = "???????????\0";
 // Original text unknown.
@@ -44,7 +44,7 @@ static char* STR_SURNAME_RESET = "Usa le impostazioni predefinite.\0\0";
 static char* STR_GAMENAME_RESET = "Usa le impostazioni predefinite.\0\0";
 static char* STR_ENTER2 = "\0\0";
 static char* STR_ALLNAME_RESET = "Inizia dal campo precedente.\0\0";
-static char* STR_ERR_NAME = "Inserisci il nome.\0Non si può indietreggiare ancora.\0Questo nome di personaggio è già\\0in uso. Scegline un altro.\0";
+static char* STR_ERR_NAME = "Inserisci il nome.\0Non si può indietreggiare ancora.\0Questo nome di personaggio è già\0in uso. Scegline un altro.\0";
 static char* STR_AFFIRMATION2 = "Registrazione del nome.\0Vuoi procedere?\0";
 static char* STR_ENTRY_NAME = "Tuo nome\0";
 static char* STR_ENTRY_GAME_NAME = "Nome personaggio\0";

@@ -1,8 +1,4 @@
-#ifdef VERSION_JP
-#line 2 "J:\\CW-2.7\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\MSLstring.h"
-#else
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\MSLstring.h"
-#endif
 #ifndef MSL_LIB_MSL_STRING
 #define MSL_LIB_MSL_STRING
 

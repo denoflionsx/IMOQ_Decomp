@@ -1,6 +1,6 @@
 #include "eeregs.h"
 #include "libgraph_c.h"
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 #include "eekernel.h"
 
 #define READ_VPU_STATUS(value) __asm__ volatile("cfc2 %0,$29" : "=r"(value))
@@ -46,7 +46,7 @@ int sceGsSyncPath(int mode, unsigned short timeout)
     if (mode == 0) {
         while (*D1_CHCR & 0x100) {
             if (count++ > 0x1000000) {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
                 scePrintf("sceGsSyncPath: DMA Ch.1 does not terminate\r\n");
 #else
                 printf("sceGsSyncPath: DMA Ch.1 does not terminate\r\n");
@@ -57,7 +57,7 @@ int sceGsSyncPath(int mode, unsigned short timeout)
 
         while (*D2_CHCR & 0x100) {
             if (count++ > 0x1000000) {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
                 scePrintf("sceGsSyncPath: DMA Ch.2 does not terminate\r\n");
 #else
                 printf("sceGsSyncPath: DMA Ch.2 does not terminate\r\n");
@@ -68,7 +68,7 @@ int sceGsSyncPath(int mode, unsigned short timeout)
 
         while (*VIF1_STAT & 0x1F000003) {
             if (count++ > 0x1000000) {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
                 scePrintf("sceGsSyncPath: VIF1 does not terminate\r\n");
 #else
                 printf("sceGsSyncPath: VIF1 does not terminate\r\n");
@@ -80,7 +80,7 @@ int sceGsSyncPath(int mode, unsigned short timeout)
         READ_VPU_STATUS(status);
         while (status & 0x100) {
             if (count++ > 0x1000000) {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
                 scePrintf("sceGsSyncPath: VU1 does not terminate\r\n");
 #else
                 printf("sceGsSyncPath: VU1 does not terminate\r\n");
@@ -93,7 +93,7 @@ int sceGsSyncPath(int mode, unsigned short timeout)
 
         while (*GIF_STAT & 0xC00) {
             if (count++ > 0x1000000) {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
                 scePrintf("sceGsSyncPath: GIF does not terminate\r\n");
 #else
                 printf("sceGsSyncPath: GIF does not terminate\r\n");

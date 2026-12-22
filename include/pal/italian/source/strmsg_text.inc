@@ -158,7 +158,7 @@ ccEvMsgData strMsg0610[28] = {
     { 0, "Balmung", "Cosa ne è stato di lui?\0\0\0" },
     { 0, "#0", "Ti fidi di me?\0\0\0" },
     { 0, "Balmung", "Dipende da ciò che dirai.\0\0\0" },
-    { 2048, 0, "#0 racconta come Orca è\\0stato colpito dalla Fuga di dati.\0\0" },
+    { 2048, 0, "#0 racconta come Orca è\0stato colpito dalla Fuga di dati.\0\0" },
     { 0, "Balmung", "Capisco. Ma non so ancora quanto\0sia vero.\0\0" },
     { 0, "Balmung", "E non azzardarti a dimenticare...\0\0\0" },
     { 0, "Balmung", "Il potere di quel braccialetto è\0lo stesso... che ha mandato Orca\0in coma!\0" },
@@ -213,7 +213,7 @@ ccEvMsgData strMsg0780[30] = {
     { 0, "#0", "Mi spiace.\0\0\0" },
     { 0, "#0", "Ma quel... disegno sulla parete,\0ecco...\0\0" },
     { 0, "BlackRose", "Dove, dove?\0\0\0" },
-    { 0, "#0", "È la mia immaginazione. Ma è\\0come se... per un attimo, si\0fosse trasformato.\0" },
+    { 0, "#0", "È la mia immaginazione. Ma è\0come se... per un attimo, si\0fosse trasformato.\0" },
     { 0, "BlackRose", "Non mi spaventare mai più in\0questo modo!\0\0\0" },
     { 0, "#0", ":-)\0\0\0" },
     { 0, "BlackRose", "Non è divertente! Non ti\0azzardare, eh? :-)\0\0" },
@@ -356,7 +356,7 @@ ccEvMsgData strMsg1040[29] = {
     { 0, "Helba", "Sono le parole del creatore di\0questo mondo: Harald Hoerwick.\0\0" },
     { 2048, 0, "\0Ricevi la #GNota 2 di Harald#W.\0\0" },
     { 0, "Helba", "Beh? Volevi vedermi?\0\0\0" },
-    { 0, "Tartarga", "Oppure, più precisamente, è una\0saga che racconta come finì\\0l'Era degli Spiriti.\0" },
+    { 0, "Tartarga", "Oppure, più precisamente, è una\0saga che racconta come finì\0l'Era degli Spiriti.\0" },
     { 0, "Tartarga", "Una specie di limbo dei falliti.\0\0\0" },
     { 0, "Tartarga", "Ora, il confine fra PG e PNG\0è piuttosto evanescente.\0" },
     { 0, "Tartarga", "Forse ci sono anche coloro\0che hanno perso il corpo.\0\0" },
@@ -401,6 +401,12 @@ ccEvMsgData strMsg1070[2] = {
 ccEvMsgData strMsg1090[2] = {
     { 0, "BlackRose", "Che diavolo è successo?!?\0\0\0" },
     { 0, "BlackRose", "Ti stai prendendo gioco di me,\0vero?\0\0\0" },
+};
+
+ccEvMsgData strMsg1200[3] = {
+    { 2, 0, "Forse era un punto di svolta.\0\0\0" },
+    { 2, 0, "Il rapporto fra me e il gioco,\0\"The World\", è andato oltre il\0puro divertimento.\0" },
+    { 0, 0, "E si è espanso al di là della\0rete...\0\0" },
 };
 
 ccEvMsgData strMsg1210[11] = {
@@ -452,7 +458,7 @@ ccEvMsgData strMsg1280[34] = {
     { 0, "Balmung", "Io... devo essere accecato\0dall'odio per il potere di quel\0braccialetto.\0" },
     { 0, "Balmung", "Il potere in sé non è né buono\0né malvagio. Di malvagio\0ci sono solo le intenzioni.\0" },
     { 0, "Balmung", "Sembra che sia stato io a\0comportarmi da egoista.\0\0" },
-    { 0, "#0", "\"Il potere che racchiude può\\0portare salvezza o distruzione,\0a scelta di chi lo possiede.\"\0" },
+    { 0, "#0", "\"Il potere che racchiude può\0portare salvezza o distruzione,\0a scelta di chi lo possiede.\"\0" },
     { 0, "Balmung", "Cosa sarebbe?\0\0\0" },
     { 0, "#0", "La ragazza, Aura. È ciò che mi\0disse dandomi il braccialetto.\0\0" },
     { 0, "Balmung", "Capisco... Sì, sei davvero colui\0che dovrebbe portarlo.\0\0" },
@@ -487,7 +493,7 @@ ccEvMsgData strMsg1310[32] = {
     { 0, "#0", "Sì.\0\0\0" },
     { 0, "BlackRose", "Volevo vedere con i miei occhi\0cos'era successo. Però, avevo\0troppa paura per andare da sola.\0" },
     { 0, "BlackRose", "E non è cambiato. Ho ancora molta,\0molta paura.\0\0" },
-    { 0, "BlackRose", "Ma... non sarei arrivata così\\0lontano senza di te.\0\0" },
+    { 0, "BlackRose", "Ma... non sarei arrivata così\0lontano senza di te.\0\0" },
     { 0, "BlackRose", "Cosa mai potrò fare se tu inizi\0a dubitare di te stesso?\0\0" },
     { 0, "BlackRose", "Come posso affrontare tutto ciò?\0\0\0" },
     { 0, "BlackRose", "Una sorella maggiore deve per\0forza essere felice?\0\0" },
@@ -503,7 +509,7 @@ ccEvMsgData strMsg1310[32] = {
     { 0, "#0", "Ora lo so. Non sono l'unico. Tutti\0vogliamo porre fine a questo\0orribile problema.\0" },
     { 0, "BlackRose", "Sì...\0\0\0" },
     { 0, "#0", "Ora, cosa possiamo fare per\0questa situazione?\0\0" },
-    { 0, "#0", "È semplice: dobbiamo fare ciò\\0che riteniamo giusto. Solo così\\0potremo fare dei progressi.\0" },
+    { 0, "#0", "È semplice: dobbiamo fare ciò\0che riteniamo giusto. Solo così\0potremo fare dei progressi.\0" },
     { 0, "BlackRose", "Sì. Facciamolo insieme. Tutto\0si sistemerà.\0\0" },
     { 0, "BlackRose", "Il mio intuito è piuttosto buono.\0\0\0" },
     { 0, "#0", ":-)\0\0\0" },
@@ -519,6 +525,13 @@ ccEvMsgData strMsg1420[4] = {
     { 0, "Helba", "Avvio del programma. Ora\0cesseranno le comunicazioni\0audio e video da qui.\0" },
     { 0, "Helba", "Il rumore bianco sul video\0annuncerà l'inizio della\0battaglia. Buona fortuna!\0" },
     { 0, "Tutti", "Pronti!\0\0\0" },
+};
+
+ccEvMsgData strMsg1430a[4] = {
+    { 0, 0, "Come un cavallo imbizzarrito,\0un invisibile vento di contagio\0supera urlando il confine.\0" },
+    { 0, 0, "L'aria è satura di grida, caos e\0fetori di carneficina.\0\0" },
+    { 0, 0, "Non ci sono posti dove fuggire.\0Non c'è speranza di fuga.\0\0" },
+    { 0, 0, "I compianti non torneranno più.\0Il tempo non si può invertire.\0\0" },
 };
 
 ccEvMsgData strMsg1430[3] = {
@@ -586,7 +599,7 @@ ccEvMsgData strMsg1500[37] = {
     { 0, "Lios", "Cosa?\0\0\0" },
     { 0, "#0", "I giocatori caduti in coma durante\0il gioco continuano a soffrire.\0Dobbiamo fare qualcosa subito.\0" },
     { 0, "Lios", "Va bene, lo farò, così la\0smetterai di tormentarmi con le\0tue richieste. A una condizione.\0" },
-    { 0, "Lios", "Dovrai dimostrarmi la serietà\\0dei tuoi intenti procurandoti...\0\0" },
+    { 0, "Lios", "Dovrai dimostrarmi la serietà\0dei tuoi intenti procurandoti...\0\0" },
     { 0, "Lios", "...un nucleo di virus al livello\0più basso del dungeon di\0#B%2 Infelice Accaldato Campo#W.\0" },
     { 0, "BlackRose", "Questo non è un problema!\0\0\0" },
     { 0, "Lios", "Ma... non puoi usare la Fuga di\0dati. Unirò le mie forze con Helba\0solo a questa condizione.\0" },
@@ -678,13 +691,13 @@ ccEvMsgData strMsg2020[20] = {
     { 0, "BlackRose", "Tu sei il responsabile\0dell'\"Onda maledetta\", vero?\0Ebbene, sistema questo pasticcio!\0" },
     { 0, "BlackRose", "Cosa? Che stai dicendo?\0\0\0" },
     { 0, "#0", "Aura!\0\0\0" },
-    { 0, "BlackRose", "È inutile. Questo tizio è\\0completamente perso.\0\0" },
+    { 0, "BlackRose", "È inutile. Questo tizio è\0completamente perso.\0\0" },
     { 0, "#0", "Aura, c'è qualcosa che voglio\0chiederti. Hai detto che non devo\0combattere Cubia, ma perché?\0" },
     { 0, "Aura", "Cubia è l'ombra. Quando c'è luce\0che risplende nelle tenebre,\0nasce un'ombra.\0" },
     { 0, "Aura", "Quando il braccialetto è apparso\0in questo mondo, è nato Cubia.\0\0" },
     { 0, "Aura", "Il braccialetto e Cubia sono le\0due facce della stessa medaglia.\0\0" },
     { 0, "Aura", "Dunque... se sconfiggerai Cubia,\0il braccialetto verrà distrutto.\0\0" },
-    { 0, "#0", "Cubia doveva saperlo. Ecco perché\\0ha continuato a fuggire...\0" },
+    { 0, "#0", "Cubia doveva saperlo. Ecco perché\0ha continuato a fuggire...\0" },
     { 0, "Aura", "Cubia non fuggirà più.\0Perché... finalmente sono\0stata liberata.\0" },
     { 0, "BlackRose", "Cosa vuoi dire?\0\0\0" },
     { 0, "Lios", "Una grossa mole di dati, che\0dovrebbe essere l'Onda, si dirige\0verso di te!\0\0" },
@@ -701,13 +714,13 @@ ccEvMsgData strMsg2021[20] = {
     { 0, "BlackRose", "Tu sei il responsabile\0dell'\"Onda maledetta\", vero?\0Ebbene, sistema questo pasticcio!\0" },
     { 0, "BlackRose", "Cosa? Che stai dicendo?\0\0\0" },
     { 0, "#0", "Aura!\0\0\0" },
-    { 0, "BlackRose", "È inutile. Quest'uomo è\\0completamente perso.\0\0" },
+    { 0, "BlackRose", "È inutile. Quest'uomo è\0completamente perso.\0\0" },
     { 0, "#0", "Aura, c'è qualcosa che voglio\0chiederti. Hai detto che non devo\0combattere Cubia, ma perché?\0" },
     { 0, "Aura", "Cubia è l'ombra. Quando c'è luce\0che risplende nelle tenebre,\0nasce un'ombra.\0" },
     { 0, "Aura", "Quando il braccialetto è apparso\0in questo mondo, è nato Cubia.\0\0" },
     { 0, "Aura", "Il braccialetto e Cubia sono le\0due facce della stessa medaglia.\0\0" },
     { 0, "Aura", "Dunque... se sconfiggerai Cubia,\0il braccialetto verrà distrutto.\0\0" },
-    { 0, "#0", "Cubia doveva saperlo. Ecco perché\\0ha continuato a fuggire...\0" },
+    { 0, "#0", "Cubia doveva saperlo. Ecco perché\0ha continuato a fuggire...\0" },
     { 0, "Aura", "Cubia non fuggirà più.\0Perché... finalmente sono\0stata liberata.\0" },
     { 0, "BlackRose", "Cosa vuoi dire?\0\0\0" },
     { 0, "Lios", "Una grossa mole di dati, che\0dovrebbe essere l'Onda, si dirige\0verso di te!\0\0" },
@@ -721,7 +734,7 @@ ccEvMsgData strMsg2021[20] = {
 ccEvMsgData strMsg2030[3] = {
     { 0, "BlackRose", "Credo che non stia fuggendo.\0\0\0" },
     { 0, "#0", "Bene. Allora risolviamo la\0questione.\0\0\0" },
-    { 0, "BlackRose", "Solo per questa volta, resterò\\0con te fino alla fine.\0\0" },
+    { 0, "BlackRose", "Solo per questa volta, resterò\0con te fino alla fine.\0\0" },
 };
 
 ccEvMsgData strMsg2031[10] = {
@@ -753,7 +766,7 @@ ccEvMsgData strMsg2060[10] = {
 ccEvMsgData strMsg2061[7] = {
     { 0, "Helba", "Il server!\0\0\0" },
     { 0, "Lios", "Cosa?\0\0\0" },
-    { 0, "Helba", "Sta per cedere! No! Non può\\0reggere...\0\0" },
+    { 0, "Helba", "Sta per cedere! No! Non può\0reggere...\0\0" },
     { 0, "#0", "Ci siamo quasi! Helba!\0\0\0" },
     { 0, "Balmung", "Si è ripreso?\0\0\0" },
     { 0, "Helba", "Chi lo sa? Una cosa è certa: il\0mio server è morto.\0\0" },
@@ -815,7 +828,7 @@ ccEvMsgData strMsg3010[8] = {
     { 0, "Mimiru", "Mmm... Me lo stavo chiedendo\0anch'io, ma... non è che tu per\0caso sei una ragazza?\0" },
     { 0, "Mimiru", "Sai cosa intendo, vero? Tu,\0giocatore, sei una ragazza?\0\0" },
     { 0, "Tsukasa", "Questo non è affar tuo. Io sono\0un maschio, comunque. Perché lo\0chiedi? Sei strana.\0" },
-    { 0, "Tsukasa", "Insomma, cosa pensi? Perché\\0credi che sia una ragazza? E\0poi è davvero importante?\0" },
+    { 0, "Tsukasa", "Insomma, cosa pensi? Perché\0credi che sia una ragazza? E\0poi è davvero importante?\0" },
     { 0, "Mimiru", "Perché volevamo sapere se la\0tua vita reale fosse OK.\0\0" },
     { 0, "Tsukasa", "E così avete fatto ricerche?\0\0\0" },
     { 0, "Orso", "Ci spiace, ma le abbiamo fatte.\0\0\0" },
@@ -833,7 +846,7 @@ ccEvMsgData strMsg3020[8] = {
 };
 
 ccEvMsgData strMsg3030[13] = {
-    { 0, "Cavaliere d'argento", "Se si potesse, l'avrei già\\0fatto da un pezzo.\0\0" },
+    { 0, "Cavaliere d'argento", "Se si potesse, l'avrei già\0fatto da un pezzo.\0\0" },
     { 0, "Cavaliere d'argento", "Per noi è molto più semplice\0contattare direttamente qualcuno\0invece di cercarlo in rete.\0" },
     { 0, "Subaru", "Cavaliere d'argento.\0\0\0" },
     { 0, "BT", "Dunque, tu sei il cavaliere\0sconfitto dallo Spirituale.\0\0" },
@@ -871,12 +884,12 @@ ccEvMsgData strMsg3110[3] = {
 ccEvMsgData strMsg3111[10] = {
     { 0, "Orso", "Ottimo lavoro. È stato un bel\0combattimento.\0\0\0" },
     { 0, "#0", "Eh? Orca?!?\0\0\0" },
-    { 0, "Orso", "No, no, questo vecchietto non è\\0affatto famoso. Sono Orso.\0Piacere di conoscerti.\0" },
+    { 0, "Orso", "No, no, questo vecchietto non è\0affatto famoso. Sono Orso.\0Piacere di conoscerti.\0" },
     { 0, "Orso", "Io aiuto i nuovi giocatori, ma\0voi non avete nessun bisogno\0di me.\0" },
     { 0, "Orso", "E tu...\0\0\0" },
     { 0, "Elk", "Chi? Io?\0\0\0" },
     { 0, "Orso", "Mi ricordi... un vecchio\0compagno...\0\0" },
-    { 0, "Orso", "Oh, sì. Non so se ti potrà\\0essere utile, ma vorrei che tu\0l'avessi. Tieni.\0" },
+    { 0, "Orso", "Oh, sì. Non so se ti potrà\0essere utile, ma vorrei che tu\0l'avessi. Tieni.\0" },
     { 0, "Orso", "Beh, tanti saluti e buona\0fortuna. Chissà, forse ci\0incontreremo ancora.\0" },
     { 0, "Elk", "Comunque qui Mia non c'è.\0Cercherò da qualche altra parte.\0\0" },
 };
@@ -957,7 +970,7 @@ ccEvMsgData strMsg3450[20] = {
     { 0, "Mia", "Anche se non puoi vederlo,\0finché sai che c'è è come se lo\0vedessi, giusto?\0" },
     { 0, "#0", "Sì, giusto.\0\0\0" },
     { 0, "Elk", "I ricordi di Mia...\0\0\0" },
-    { 0, "#0", "Va tutto bene. Perché... Perché\\0tu andrai con lei.\0\0" },
+    { 0, "#0", "Va tutto bene. Perché... Perché\0tu andrai con lei.\0\0" },
     { 0, "Elk", "Io? Va bene! Io andrò sempre\0con Mia. E ti aiuterò a\0ricordare.\0" },
     { 0, "Elk", "Ehi! Chiamami quando tornerai\0a giocare in \"The World\"!\0Non dimenticarci!\0" },
     { 0, "Elk", "Io e Mia... ti aspetteremo!\0\0\0" },

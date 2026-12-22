@@ -222,12 +222,12 @@ public:
 
     void Draw()
     {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         int i;
 #endif
         int n;
         ccBossAfterImageEx* ai;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
         int i;
 #endif
 
@@ -271,53 +271,51 @@ public:
     /* 0x150 */ int bossCamSW;
     /* 0x154 */ ccStream* ccscEff;
     /* 0x160 */ sceVu0FVECTOR targetPos;
-#ifndef VERSION_JP
     /* 0x170 */ sceVu0FVECTOR targetPosP;
-#endif
-    /* 0x180, JP 0x170 */ float targetDist;
-    /* 0x184, JP 0x174 */ float targetDirc;
-    /* 0x188, JP 0x178 */ float moveSpd;
-    /* 0x18C, JP 0x17C */ float moveDirc;
-    /* 0x190, JP 0x180 */ sceVu0FVECTOR moveVector;
-    /* 0x1A0, JP 0x190 */ signed short stopCount;
-    /* 0x1A2, JP 0x192 */ signed short actNum;
-    /* 0x1A4, JP 0x194 */ signed short actProccess;
-    /* 0x1A6, JP 0x196 */ signed short actCount;
-    /* 0x1A8, JP 0x198 */ char** actAnmTbl;
-    /* 0x1B0, JP 0x1A0 */ sceVu0FVECTOR actPos;
-    /* 0x1C0, JP 0x1B0 */ sceVu0FVECTOR actDirc;
-    /* 0x1D0, JP 0x1C0 */ char actForbid;
-    /* 0x1D1, JP 0x1C1 */ char anmStatus;
-    /* 0x1D2, JP 0x1C2 */ char stop;
-    /* 0x1D3, JP 0x1C3 */ char cheatHP;
-    /* 0x1D4, JP 0x1C4 */ char exit;
-    /* 0x1D5, JP 0x1C5 */ char drawSW;
-    /* 0x1D6, JP 0x1C6 */ char bodyHitSW;
-    /* 0x1D7, JP 0x1C7 */ char lockPlayer;
-    /* 0x1D8, JP 0x1C8 */ char epitaph;
-    /* 0x1DC, JP 0x1CC */ int menuForbid;
-    /* 0x1E0, JP 0x1D0 */ sceVu0FVECTOR centerPos;
-    /* 0x1F0, JP 0x1E0 */ sceVu0FVECTOR centerPosP;
-    /* 0x200, JP 0x1F0 */ float centerDist;
-    /* 0x204, JP 0x1F4 */ float centerDirc;
-    /* 0x208, JP 0x1F8 */ int* patTbl;
-    /* 0x20C, JP 0x1FC */ int patIndex;
-    /* 0x210, JP 0x200 */ int patNum;
-    /* 0x214, JP 0x204 */ int waitPatNum;
-    /* 0x220, JP 0x210 */ sceVu0FVECTOR dashPos;
-    /* 0x230, JP 0x220 */ sceVu0FVECTOR dashPrevPos;
-    /* 0x240, JP 0x230 */ ccCharHit bodyHit;
-    /* 0x290, JP 0x280 */ ccBoss* slaveCtrl[4];
-    /* 0x2A0, JP 0x290 */ int slaveNum[4];
-    /* 0x2B0, JP 0x2A0 */ ccBoss* master;
-    /* 0x2B4, JP 0x2A4 */ int slaveID;
-    /* 0x2B8, JP 0x2A8 */ int orderNum;
-    /* 0x2BC, JP 0x2AC */ int m_bEraseTarget;
-    /* 0x2C0, JP 0x2B0 */ int m_bBodyHitOnErase;
-    /* 0x2D0, JP 0x2C0 */ ccBossAfterImageManager m_aiMngr;
-    /* 0x29320, JP 0x29310 */ unsigned char m_bUseAfterImage;
-    /* 0x29321, JP 0x29311 */ char drawAfterImageSW;
-    /* 0x29324, JP 0x29314: vtable pointer; declarations below follow vtable order. */
+    /* 0x180 */ float targetDist;
+    /* 0x184 */ float targetDirc;
+    /* 0x188 */ float moveSpd;
+    /* 0x18C */ float moveDirc;
+    /* 0x190 */ sceVu0FVECTOR moveVector;
+    /* 0x1A0 */ signed short stopCount;
+    /* 0x1A2 */ signed short actNum;
+    /* 0x1A4 */ signed short actProccess;
+    /* 0x1A6 */ signed short actCount;
+    /* 0x1A8 */ char** actAnmTbl;
+    /* 0x1B0 */ sceVu0FVECTOR actPos;
+    /* 0x1C0 */ sceVu0FVECTOR actDirc;
+    /* 0x1D0 */ char actForbid;
+    /* 0x1D1 */ char anmStatus;
+    /* 0x1D2 */ char stop;
+    /* 0x1D3 */ char cheatHP;
+    /* 0x1D4 */ char exit;
+    /* 0x1D5 */ char drawSW;
+    /* 0x1D6 */ char bodyHitSW;
+    /* 0x1D7 */ char lockPlayer;
+    /* 0x1D8 */ char epitaph;
+    /* 0x1DC */ int menuForbid;
+    /* 0x1E0 */ sceVu0FVECTOR centerPos;
+    /* 0x1F0 */ sceVu0FVECTOR centerPosP;
+    /* 0x200 */ float centerDist;
+    /* 0x204 */ float centerDirc;
+    /* 0x208 */ int* patTbl;
+    /* 0x20C */ int patIndex;
+    /* 0x210 */ int patNum;
+    /* 0x214 */ int waitPatNum;
+    /* 0x220 */ sceVu0FVECTOR dashPos;
+    /* 0x230 */ sceVu0FVECTOR dashPrevPos;
+    /* 0x240 */ ccCharHit bodyHit;
+    /* 0x290 */ ccBoss* slaveCtrl[4];
+    /* 0x2A0 */ int slaveNum[4];
+    /* 0x2B0 */ ccBoss* master;
+    /* 0x2B4 */ int slaveID;
+    /* 0x2B8 */ int orderNum;
+    /* 0x2BC */ int m_bEraseTarget;
+    /* 0x2C0 */ int m_bBodyHitOnErase;
+    /* 0x2D0 */ ccBossAfterImageManager m_aiMngr;
+    /* 0x29320 */ unsigned char m_bUseAfterImage;
+    /* 0x29321 */ char drawAfterImageSW;
+    /* 0x29324: vtable pointer; declarations below follow vtable order. */
     virtual void PreDrawAnm();
     virtual ccChar* SelectTarget(int targetType, float radius);
     virtual int IsValidArea(float* _posP);
@@ -432,17 +430,17 @@ public:
     {
     }
 
-    /* 0x29328, JP 0x29318 */ int m_stopTime;
-    /* 0x2932C, JP 0x2931C */ int m_stopCounter;
-    /* 0x29330, JP 0x29320 */ char useBossEffect;
-    /* 0x29331, JP 0x29321 */ char effSW;
-    /* 0x29334, JP 0x29324 */ int bReserveForbidMenu;
-    /* 0x29338, JP 0x29328 */ int bReserveForbidChatExcept;
-    /* 0x2933C, JP 0x2932C */ char stageSW;
-    /* 0x29340, JP 0x29330 */ ccLayer* stageLayer;
-    /* 0x29344, JP 0x29334 */ ccScFade* scStageFade;
-    /* 0x29348, JP 0x29338 */ char useStageEff;
-    /* 0x2934C, JP 0x2933C */ int bStageEffFlag;
+    /* 0x29328 */ int m_stopTime;
+    /* 0x2932C */ int m_stopCounter;
+    /* 0x29330 */ char useBossEffect;
+    /* 0x29331 */ char effSW;
+    /* 0x29334 */ int bReserveForbidMenu;
+    /* 0x29338 */ int bReserveForbidChatExcept;
+    /* 0x2933C */ char stageSW;
+    /* 0x29340 */ ccLayer* stageLayer;
+    /* 0x29344 */ ccScFade* scStageFade;
+    /* 0x29348 */ char useStageEff;
+    /* 0x2934C */ int bStageEffFlag;
 
     ccBoss();
     void InitAfterImage(ccAnm* anm, int n);
@@ -473,13 +471,9 @@ public:
     {
         return m_bEraseTarget;
     }
-}; /* size 0x29350, JP 0x29340 */
+}; /* size 0x29350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29340 ? 1 : -1];
-#else
 typedef char check_size_ccBoss[sizeof(ccBoss) == 0x29350 ? 1 : -1];
-#endif
 #endif
 
 int ccBossSkillDamage(ccBoss* attacker, ccChar* target, int skillID);

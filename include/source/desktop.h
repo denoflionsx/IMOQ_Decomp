@@ -49,37 +49,33 @@ public:
     /* 0x138 */ ccAnm* Acces;
     /* 0x13C */ ccAnm* Audio;
     /* 0x140 */ ccAnm* Data;
-#ifndef VERSION_JP
     /* 0x144 */ ccAnm* NewIcon;
-#endif
-    /* 0x148, JP 0x144 */ ccMask* mask;
-    /* 0x14C, JP 0x148 */ WallData* tempWall;
-#ifndef VERSION_JP
+    /* 0x148 */ ccMask* mask;
+    /* 0x14C */ WallData* tempWall;
     /* 0x150 */ int TmpCou;
     /* 0x154 */ int fl;
     /* 0x160 */ sceVu0FVECTOR IconPos[2];
     /* 0x180 */ float IconY;
     /* 0x184 */ float tmpIrot;
-#endif
-    /* 0x188, JP 0x14C */ ccLayer* backlayer;
-    /* 0x18C, JP 0x150 */ ccLayer* kanjilayer;
-    /* 0x190, JP 0x154 */ int dsel;
-    /* 0x194, JP 0x158 */ int LRflg;
-    /* 0x198, JP 0x15C */ int App;
-    /* 0x19C, JP 0x160 */ int check;
-    /* 0x1A0, JP 0x164 */ int flg;
-    /* 0x1A4, JP 0x168 */ int NewMail;
-    /* 0x1A8, JP 0x16C */ int infoFlg;
-    /* 0x1AC, JP 0x170 */ int DrawFlg;
-    /* 0x1B0, JP 0x174 */ int alpha;
-    /* 0x1B4, JP 0x178 */ unsigned char StartFlg;
-    /* 0x1B5, JP 0x179 */ unsigned char OpenFlg;
-    /* 0x1B6, JP 0x17A */ unsigned char Lock;
-    /* 0x1B8, JP 0x17C */ MailList_control* Mailer;
-    /* 0x1BC, JP 0x180 */ Web_control* weber;
-    /* 0x1C0, JP 0x184 */ Acces_control* acces;
-    /* 0x1C4, JP 0x188 */ Audio_control* audio;
-    /* 0x1C8, JP 0x18C */ SaveData_control* save;
+    /* 0x188 */ ccLayer* backlayer;
+    /* 0x18C */ ccLayer* kanjilayer;
+    /* 0x190 */ int dsel;
+    /* 0x194 */ int LRflg;
+    /* 0x198 */ int App;
+    /* 0x19C */ int check;
+    /* 0x1A0 */ int flg;
+    /* 0x1A4 */ int NewMail;
+    /* 0x1A8 */ int infoFlg;
+    /* 0x1AC */ int DrawFlg;
+    /* 0x1B0 */ int alpha;
+    /* 0x1B4 */ unsigned char StartFlg;
+    /* 0x1B5 */ unsigned char OpenFlg;
+    /* 0x1B6 */ unsigned char Lock;
+    /* 0x1B8 */ MailList_control* Mailer;
+    /* 0x1BC */ Web_control* weber;
+    /* 0x1C0 */ Acces_control* acces;
+    /* 0x1C4 */ Audio_control* audio;
+    /* 0x1C8 */ SaveData_control* save;
 
     Desktop_control();
     ~Desktop_control();
@@ -89,9 +85,7 @@ public:
     void AddAllList();
     void SelectMode();
     void ChooseMode();
-#ifndef VERSION_JP
     void NewIconDraw();
-#endif
     void DrawBack();
     int DrawLogo();
     void DrawMailer();
@@ -99,12 +93,8 @@ public:
     void DrawAccess();
     void DrawAudio();
     void DrawData();
-}; /* size 0x1d0, JP 0x190 */
-#ifdef VERSION_JP
-typedef char check_size_Desktop_control[sizeof(Desktop_control) == 0x190 ? 1 : -1];
-#else
+}; /* size 0x1d0 */
 typedef char check_size_Desktop_control[sizeof(Desktop_control) == 0x1d0 ? 1 : -1];
-#endif
 
 extern unsigned char DESKTOP_FLG; // Set while the desktop thread runs
 

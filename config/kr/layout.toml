@@ -1,7 +1,9 @@
 [game]
 mwcc = "3.0b38"
-newlib = "2.96"
-main = "SLKA_251.38"
+newlib = "2.96-1"
+clear_registers = true
+bss_align = "after"
+main = "SLKA_251.45"
 origin = 0x100000
 gp_mode = "outbreak"
 
@@ -19,8 +21,8 @@ _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
 [fonts]
-cf20x20 = { offset = 0xe3880, size = 0xafc80 }
-cf14x16 = { offset = 0x193500, size = 0x62700 }
+cf14x16 = { offset = 0xeb780, size = 0x62700 }
+cf20x20 = { offset = 0x14de80, size = 0xafc80 }
 
 [align.text]
 "sdk/libc/memchr" = 8
@@ -52,6 +54,12 @@ cf14x16 = { offset = 0x193500, size = 0x62700 }
 ]
 
 [[pads]]
+target = "main"
+section = ".text"
+after = "source/calc"
+size = 0x80
+
+[[pads]]
 target = "desktop"
 section = ".text"
 after = "source/NameEntry"
@@ -62,9 +70,9 @@ main = [
     "source/crt0",
     "system/ccInitDL",
     "mw/gcc_wrapper",
-    "vu/cf20x20",
-    "source/mwUtils_PS2",
     "vu/cf14x16",
+    "source/mwUtils_PS2",
+    "vu/cf20x20",
     "system/system",
     "mw/arrcondes",
     "mw/delarrop",
@@ -130,6 +138,7 @@ main = [
     "sdk/libkernl/initsys",
     "sdk/libkernl/libosd",
     "sdk/libkernl/exit",
+    "sdk/libkernl/alarm",
     "sdk/libsdr/sceSdRemoteInit",
     "sdk/libm/__ieee754_atan2",
     "sdk/libsdr/_sce_sdr_gDMA0CB",
@@ -212,6 +221,7 @@ main = [
     "sdk/libc/ctype",
     "sdk/libc/abort",
     "sdk/libc/abs",
+    "sdk/libc/atoi",
     "sdk/libc/_calloc_r",
     "sdk/libc/_close_r",
     "sdk/libc/quorem",
@@ -237,7 +247,6 @@ main = [
     "sdk/libc/memset",
     "sdk/libc/__malloc_lock",
     "sdk/libc/_Balloc",
-    "sdk/libc/_printf_r",
     "sdk/libc/srand",
     "sdk/libc/_read_r",
     "sdk/libc/_sbrk_r",
@@ -254,6 +263,7 @@ main = [
     "sdk/libc/strncmp",
     "sdk/libc/strncpy",
     "sdk/libc/strstr",
+    "sdk/libc/strtol",
     "sdk/libc/strupr",
     "sdk/libc/__sprint",
     "sdk/libc/_write_r",
@@ -292,19 +302,20 @@ main = [
     "source/evmng",
     "source/evtbl",
     "source/evmsg",
-    "source/evWav1",
-    "source/evWav2",
-    "source/evWav3",
     "source/menumsg",
-    "source/evWav4",
     "source/menuwin",
     "source/particle",
     "source/effect",
     "source/ptcltbl",
     "source/tradelst",
     "source/calc",
-    "source/chartbl",
+    "source/evWav1",
+    "source/crt0_args",
+    "source/evWav2",
     "sdk/libc/errno",
+    "source/evWav3",
+    "source/evWav4",
+    "source/chartbl",
 ]
 gcmn = [
     "source/dfcomplete",
@@ -338,15 +349,11 @@ gcmn = [
     "source/fellow15",
     "source/fellow16",
     "source/fellow17",
-    "source/fellow18",
-    "source/fellow19",
-    "source/fellow20",
     "source/town01",
     "source/town02",
     "source/town03",
     "source/town04",
     "source/town05",
-    "source/town06",
     "source/entctrl",
     "source/enemy",
     "source/enesub",
@@ -425,7 +432,6 @@ gcmn = [
     "source/charitem",
     "source/shoplist",
     "source/itemlist",
-    "source/trapitemlist",
     "source/gameover",
     "source/gamectrl",
     "source/menu",
@@ -451,8 +457,13 @@ gcmn = [
     "source/BossSkilltbl",
     "source/voicetbl",
     "source/fetbl",
+    "source/trapitemlist",
+    "source/town06",
     "source/gmflag",
     "source/pgrace",
+    "source/fellow20",
+    "source/fellow18",
+    "source/fellow19",
 ]
 demo = [
     "source/demo",

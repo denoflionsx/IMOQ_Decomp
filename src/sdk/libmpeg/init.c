@@ -1,7 +1,7 @@
 #include "eekernel.h"
 #include "eeregs.h"
 #include "libmpeg.h"
-#ifndef VERSION_PAL
+#if defined(VERSION_US) || defined(VERSION_JP)
 #include "stdio.h"
 #endif
 #include "ipu_dma.h"
@@ -143,12 +143,12 @@ void _clearOnce(MpegDecoder* decoder)
 
 void _clearEach(MpegDecoder* decoder)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr;
 #endif
     decoder->isTop32dirty = 1;
     decoder->sp_dcr = 0;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     intr = DIntr();
 #else
     DIntr();
@@ -158,7 +158,7 @@ void _clearEach(MpegDecoder* decoder)
     *D4_CHCR = 0;
     *D9_CHCR = 0;
     *D_ENABLEW = *D_ENABLER & 0xFFFEFFFF;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (intr) {
         EIntr();
     }
@@ -174,7 +174,7 @@ void _clearEach(MpegDecoder* decoder)
 
 void _ErrMessage(char* msg)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     scePrintf("[MPEG ERROR]%s\n", msg);
 #else
     printf("[MPEG ERROR]%s\n", msg);
@@ -206,7 +206,7 @@ void _Error(MpegDecoder* decoder, char* msg)
 
 void _sendDataToIPU(MpegDecoder* decoder, unsigned int data, int size)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr;
 #endif
     IpuDmaTag* first = (IpuDmaTag*)(((upointer)decoder->ipuTags + 15) >> 4 << 4);
@@ -230,7 +230,7 @@ void _sendDataToIPU(MpegDecoder* decoder, unsigned int data, int size)
     }
 
     FlushCache(0);
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     intr = DIntr();
 #else
     DIntr();
@@ -238,7 +238,7 @@ void _sendDataToIPU(MpegDecoder* decoder, unsigned int data, int size)
     *D4_TADR = (upointer)first & 0x0FFFFFFF;
     *D4_QWC = 0;
     *D4_CHCR = 0x105;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (intr) {
         EIntr();
     }
@@ -395,7 +395,7 @@ static void _initRefImages(
 static void _setDefaultQM(MpegDecoder* decoder, unsigned int cmd, unsigned char* qm)
 {
     sceMpegCbData buf;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr;
 #endif
 
@@ -404,7 +404,7 @@ static void _setDefaultQM(MpegDecoder* decoder, unsigned int cmd, unsigned char*
     _waitIpuIdle(decoder);
     *IPU_CMD = 0;
     _waitIpuIdle(decoder);
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     intr = DIntr();
 #else
     DIntr();
@@ -412,7 +412,7 @@ static void _setDefaultQM(MpegDecoder* decoder, unsigned int cmd, unsigned char*
     *D4_MADR = (upointer)qm & 0x0FFFFFFF;
     *D4_QWC = 4;
     *D4_CHCR = 0x101;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (intr) {
         EIntr();
     }

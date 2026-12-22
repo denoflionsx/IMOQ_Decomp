@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs.cpp"
+
 #include "cchalt.h"
 #include "libvu0.h"
 #include "string.h"
@@ -682,30 +683,30 @@ static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, 
 // Groups of 16-bit vertex triples, each padded to a word
 static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     unsigned int mmatNum;
 #endif
     unsigned int i;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     unsigned int vertexNum;
 #endif
     unsigned int j;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     unsigned int n;
     unsigned int m;
 #endif
     unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
     *((unsigned int*&)dataPtr)++ = alc;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    mmatNum = CopyU32(readPtr, dataPtr);
-    for (i = 0; i < mmatNum; i++) {
-        vertexNum = CopyU32(readPtr, dataPtr);
-        for (j = 0; j < vertexNum; j++) {
-#else
+#ifdef VERSION_JP
     n = CopyU32(readPtr, dataPtr);
     for (i = 0; i < n; i++) {
         m = CopyU32(readPtr, dataPtr);
         for (j = 0; j < m; j++) {
+#else
+    mmatNum = CopyU32(readPtr, dataPtr);
+    for (i = 0; i < mmatNum; i++) {
+        vertexNum = CopyU32(readPtr, dataPtr);
+        for (j = 0; j < vertexNum; j++) {
 #endif
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
@@ -747,7 +748,6 @@ static void ConvALCNum_FsetMatCtrl(ccStreamReader* readPtr, unsigned char*& data
     }
 }
 
-#ifndef VERSION_JP
 // Header is tag, padding, size word; returns the tag
 static inline unsigned short ConvChunkHeader(ccStreamReader* readPtr, unsigned char*& dataPtr)
 {
@@ -759,7 +759,6 @@ static inline unsigned short ConvChunkHeader(ccStreamReader* readPtr, unsigned c
     *((unsigned int*&)dataPtr)++ = readPtr->ReadU32();
     return tag;
 }
-#endif
 
 // Count, then a target slot and weight word per entry
 static inline void ConvALCNum_Morpher(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
@@ -967,24 +966,10 @@ static inline void ConvALCNum_Material(ccStreamReader* readPtr, unsigned char*& 
 // Local chunk numbers become animation slots; builds keyed controllers
 void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num, unsigned short version)
 {
-#ifdef VERSION_JP
-    unsigned short ccstag;
-#endif
     unsigned int frame = 0;
 
-#ifdef VERSION_JP
-    unsigned int size;
-
-    while (frame < 0xFFFFFF00) {
-        *((unsigned short*&)dataPtr)++ = ccstag = readPtr->ReadU16();
-        readPtr->ReadPadding(4);
-        dataPtr = (unsigned char*)(((spointer)dataPtr + 3) & ~3);
-        *((unsigned int*&)dataPtr)++ = size = readPtr->ReadU32();
-        switch (ccstag) {
-#else
     do {
         switch (ConvChunkHeader(readPtr, dataPtr)) {
-#endif
         case 0x1901:
             ConvALCNum_Morpher(readPtr, dataPtr, tbl, num);
             break;
@@ -1057,11 +1042,7 @@ void ccAnmChunk::ConvLCNum2ALCNum(ccStreamReader* readPtr, unsigned char*& dataP
         if (num >= 1024) {
             ccHalt();
         }
-#ifdef VERSION_JP
-    }
-#else
     } while (frame < 0xFFFFFF00);
-#endif
 }
 
 #include "system/anmctrl.cpp"
@@ -1167,15 +1148,15 @@ void ccStream::CompleteIndexChunkAdrs()
             for (ccs = ccscRoot; ccs; ccs = ccs->next) {
                 if (ccs != this) {
                     for (j = 0; j < ccs->chunkIndexNum; j++) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                        if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2) != 0) {
+#ifdef VERSION_JP
+                        if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2)) {
                             index->ccstag = ccs->chunkIndex[j].ccstag;
                             index->chunk = ccs->chunkIndex[j].chunk;
 
                             goto resolved;
                         }
 #else
-                        if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2)) {
+                        if (ccCmpChunkPathName(index->path, index->name, &ccs->chunkIndex[j], 2) != 0) {
                             index->ccstag = ccs->chunkIndex[j].ccstag;
                             index->chunk = ccs->chunkIndex[j].chunk;
 
@@ -1924,12 +1905,12 @@ static int xx;
 int drawScene;
 inline void ccStreamDrawLayerList::OffFlip()
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ccStreamDrawLayer* dl;
+#ifdef VERSION_JP
     ccLayer* l;
+    ccStreamDrawLayer* dl;
 #else
-    ccLayer* l;
     ccStreamDrawLayer* dl;
+    ccLayer* l;
 #endif
 
     for (dl = root; dl; dl = dl->next) {
@@ -1942,12 +1923,12 @@ inline void ccStreamDrawLayerList::OffFlip()
 
 inline void ccStreamDrawLayerList::OnFlip()
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ccStreamDrawLayer* dl;
+#ifdef VERSION_JP
     ccLayer* l;
+    ccStreamDrawLayer* dl;
 #else
-    ccLayer* l;
     ccStreamDrawLayer* dl;
+    ccLayer* l;
 #endif
 
     for (dl = root; dl; dl = dl->next) {

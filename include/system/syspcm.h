@@ -19,7 +19,7 @@ public:
     /* 0x14 */ signed short pcmBuffMax;
     /* 0x16 */ signed short thPri;
     /* 0x18 */ int pcmErr0; // Writes refused (ring full)
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     /* 0x1C */ int readID; // Save data voice setting given to Open
 #endif
 
@@ -33,16 +33,16 @@ public:
         thPri = 5;
         pcmSema = -1;
         tscb = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         readID = 0;
 #endif
     }
 
     ~ccPcmSound();
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    void Open(int rn);
-#else
+#ifdef VERSION_JP
     void Open();
+#else
+    void Open(int rn);
 #endif
     void StartPlay();
     void NextData();
@@ -60,7 +60,7 @@ public:
     static ccPcmSound* active;
     static unsigned char pcmFlag;
     static int sbuff[16];
-}; /* size 0x1c, KR/PAL 0x20 */
+}; /* size 0x20, JP 0x1c */
 
 void ccPsmSoundPlayTh(ccTscb* tsm);
 

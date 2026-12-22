@@ -40,11 +40,19 @@ char* datadrainDemoMenuInfo[2] = {
     "La sequenza della Fuga di dati\0non viene visualizzata.\0\0",
 };
 
+// Second line of the controller help, shown under ctrlMenuHelp
+char* ctrlMenuCameraHelp[4] = {
+    "",
+    "Rotazione della visuale contraria alla A-1.",
+    "",
+    "Rotazione della visuale contraria alla B-1.",
+};
+
 char* ctrlMenuHelp[4] = {
-    "Configurazione attuale: #YA-1#W.\0\0\0",
-    "Configurazione attuale: #YA-2#W.\0Rotazione della visuale\0contraria alla A-1.\0",
-    "Configurazione attuale: #YB-1#W.\0\0\0",
-    "Configurazione attuale: #YB-2#W.\0Rotazione della visuale\0contraria alla B-1.\0",
+    "Configurazione attuale: #YA-1#W.",
+    "Configurazione attuale: #YA-2#W.",
+    "Configurazione attuale: #YB-1#W.",
+    "Configurazione attuale: #YB-2#W.",
 };
 
 char* voiceMenuInfo[2] = {
@@ -177,11 +185,11 @@ char* statusMenuStr[6] = {
 char* statusClassStr = "Due lame\0Spadista\0Grande lama\0Grande ascia\0Arma lunga\0Spirituale\0";
 
 char* statusMenuHelp[5][15] = {
-    { "Arma equipaggiata\0Tasto \x81\xA2: visualizza lo stato.\0", "Difesa per la testa equipaggiata\0Tasto \x81\xA2: visualizza lo stato.\0", "Difesa per il torso equipaggiata\0Tasto \x81\xA2: visualizza lo stato.\0", "Difesa per le mani equipaggiata\0Tasto \x81\xA2: visualizza lo stato.\0", "Difesa per le gambe equipaggiata\0Tasto \x81\xA2: visualizza lo stato.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Potenza di attacco fisico.\0\0", "Difesa contro gli attacchi\0fisici nemici.\0", "Precisione di attacco fisico.\0\0", "Capacità di sfuggire agli\0attacchi fisici nemici.\0\0" },
+    { "Arma equipaggiata\0Tasto %6: visualizza lo stato.\0", "Difesa per la testa equipaggiata\0Tasto %6: visualizza lo stato.\0", "Difesa per il torso equipaggiata\0Tasto %6: visualizza lo stato.\0", "Difesa per le mani equipaggiata\0Tasto %6: visualizza lo stato.\0", "Difesa per le gambe equipaggiata\0Tasto %6: visualizza lo stato.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Potenza di attacco fisico.\0\0", "Difesa contro gli attacchi\0fisici nemici.\0", "Precisione di attacco fisico.\0\0", "Capacità di sfuggire agli\0attacchi fisici nemici.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Potenza magica.\0\0", "Difesa contro gli attacchi\0magici nemici.\0", "Precisione di uso della magia.\0\0", "Capacità di sfuggire agli\0attacchi magici nemici.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Influenza l'attacco e la difesa\0usando l'elemento Terra.\0", "Influenza l'attacco e la difesa\0usando l'elemento Acqua.\0", "Influenza l'attacco e la difesa\0usando l'elemento Fuoco.\0", "Influenza l'attacco e la difesa\0usando l'elemento Legno.\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Influenza l'attacco e la difesa\0usando l'elemento Tuono.\0", "Influenza l'attacco e la difesa\0usando l'elemento Buio.\0", "Previene maledizioni, sonno,\0confusione e cali della magia.\0", "Previene lentezza, paralisi,\0veleno, cali fisici ed elementali.\0" },
-    { "Tasto \x81\xA2: visualizza lo stato.\0\0", "Tasto \x81\x7E: cambia equipaggiamento.\0Tasto \x81\xA2: visualizza lo stato.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Potenza di attacco fisico.\0\0", "Difesa contro gli attacchi\0fisici nemici.\0", "Precisione di attacco fisico.\0\0", "Capacità di sfuggire agli\0attacchi fisici nemici.\0\0" },
+    { "Tasto %6: visualizza lo stato.\0\0", "Tasto \x81\x7E: cambia equipaggiamento.\0Tasto %6: visualizza lo stato.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Potenza di attacco fisico.\0\0", "Difesa contro gli attacchi\0fisici nemici.\0", "Precisione di attacco fisico.\0\0", "Capacità di sfuggire agli\0attacchi fisici nemici.\0\0" },
 };
 
 char* equipChangeStr[5] = {
@@ -464,13 +472,13 @@ char* pgRaceStatusStr[4] = {
     "Classifiche     1° posto        2° posto        3° posto        ",
     ":",
     "Velocità         Accelerazione   Curva          ",
-    "\x81\x7E \x81\xA2 \x81\x9B %9%A        ",
+    "%8 %5 %6 %9%A        ",
 };
 
 char* itemCompleteMenuStr = "Armi            Difese          Oggetti         Oggetti speciali";
 
 char* itemCompleteMenuHelp[4] = {
-    "There are no items you can\0register.\0\0",
+    "Non possiedi alcun oggetto\0da registrare.\0\0",
     " items were registered to the\0list from your possession.\0\0",
     " items were registered to the\0list from Elf's Haven.\0\0",
     "Number of items registered:\0#Y more items need to be registered\0to complete the list.\0",

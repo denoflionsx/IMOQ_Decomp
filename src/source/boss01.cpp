@@ -50,27 +50,27 @@ typedef char check_size_RANDDRIVEINFO[sizeof(RANDDRIVEINFO) == 0x40 ? 1 : -1];
 
 class ccBoss01 : public ccBoss {
 public:
-    /* 0x29350, JP 0x29340 */ ccClump* m_clumpx;
-    /* 0x29354, JP 0x29344 */ ccClump* m_clumpw;
-    /* 0x29358, JP 0x29348 */ ccAnm* m_anmw;
-    /* 0x2935C, JP 0x2934C */ ccLattice* m_lattice;
-    /* 0x29360, JP 0x29350 */ ccDummyPosChunk* m_dmyW0;
-    /* 0x29364, JP 0x29354 */ ccDummyPosChunk* m_dmyW1;
-    /* 0x29368, JP 0x29358 */ ccObj* m_objDmyParent;
-    /* 0x2936C, JP 0x2935C */ ccEffect* m_effAfterDD;
-    /* 0x29370, JP 0x29360 */ ccIBossEff* m_effForce;
-    /* 0x29374, JP 0x29364 */ ccIBossEff* m_effIceBreak;
-    /* 0x29378, JP 0x29368 */ ccIBossEff* m_effDead;
-    /* 0x29380, JP 0x29370 */ ccAnimateObject m_animate;
-    /* 0x294B0, JP 0x294A0 */ ccAnimateObject m_animateDead;
-    /* 0x295E0, JP 0x295D0 */ ccLayer* m_revLayer;
-    /* 0x295E4, JP 0x295D4 */ ccBufferReverce* m_br;
-    /* 0x295F0, JP 0x295E0 */ ENTRYAFTERIMAGE_T m_eai;
-    /* 0x29640, JP 0x29630 */ int m_stageEffId;
-    /* 0x29644, JP 0x29634 */ int m_patMode;
-    /* 0x29650, JP 0x29640 */ sceVu0FVECTOR m_actDirc;
-    /* 0x29660, JP 0x29650 */ sceVu0FVECTOR m_actPos;
-    /* 0x29670, JP 0x29660 */ RANDDRIVEINFO m_rdInfo;
+    /* 0x29350 */ ccClump* m_clumpx;
+    /* 0x29354 */ ccClump* m_clumpw;
+    /* 0x29358 */ ccAnm* m_anmw;
+    /* 0x2935C */ ccLattice* m_lattice;
+    /* 0x29360 */ ccDummyPosChunk* m_dmyW0;
+    /* 0x29364 */ ccDummyPosChunk* m_dmyW1;
+    /* 0x29368 */ ccObj* m_objDmyParent;
+    /* 0x2936C */ ccEffect* m_effAfterDD;
+    /* 0x29370 */ ccIBossEff* m_effForce;
+    /* 0x29374 */ ccIBossEff* m_effIceBreak;
+    /* 0x29378 */ ccIBossEff* m_effDead;
+    /* 0x29380 */ ccAnimateObject m_animate;
+    /* 0x294B0 */ ccAnimateObject m_animateDead;
+    /* 0x295E0 */ ccLayer* m_revLayer;
+    /* 0x295E4 */ ccBufferReverce* m_br;
+    /* 0x295F0 */ ENTRYAFTERIMAGE_T m_eai;
+    /* 0x29640 */ int m_stageEffId;
+    /* 0x29644 */ int m_patMode;
+    /* 0x29650 */ sceVu0FVECTOR m_actDirc;
+    /* 0x29660 */ sceVu0FVECTOR m_actPos;
+    /* 0x29670 */ RANDDRIVEINFO m_rdInfo;
 
     ccBoss01();
     void PreDrawAnm();
@@ -98,13 +98,9 @@ public:
     void OnMagicAtk();
 
     void SetPatMode(int m);
-}; /* size 0x296b0, JP 0x296A0 */
+}; /* size 0x296b0 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccBoss01[sizeof(ccBoss01) == 0x296A0 ? 1 : -1];
-#else
 typedef char check_size_ccBoss01[sizeof(ccBoss01) == 0x296b0 ? 1 : -1];
-#endif
 #endif
 
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
@@ -344,9 +340,6 @@ void ccBoss01::Action()
             ccDeleteCmnd(this);
 
             m_effDead = BeginDeadEffect(2000.0f, 2000.0f);
-#ifdef VERSION_US
-#pragma stale_hascall(0, 1)
-#endif
 
             m_animateDead.SetFade(1.0f, 0.0f, 30.0f);
 
@@ -392,11 +385,7 @@ void ccBoss01::Action()
     case BOSS_ACT_MOV3:
     case 19:
     default:
-#ifdef VERSION_US
-        ccHalt();
-#else
         CC_HALT();
-#endif
         ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
         break;
     }
@@ -573,7 +562,7 @@ int ccBoss01::ExecPatternIndex(int* patTbl, int _index)
     case 10:
 
         if (action == 9 || action == 10) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(1)
 #endif
             targetChar = SelectTarget(*(&patTbl[index++]), 999999.0f);
@@ -772,9 +761,6 @@ void ccBoss01::OnThinkEpitaphWave()
 
 inline void FadeOutOf(ccAnimateObject* a, float s)
 {
-#ifdef VERSION_US
-#pragma stale_hascall(0, 1)
-#endif
     a->SetFade(s, 0.5f, 15.0f);
 }
 
@@ -924,13 +910,10 @@ void ccBoss01::OnThinkEscape()
 
 #ifdef VERSION_JP
         EntryCmndTarget();
-        return;
-#elif defined(VERSION_US)
-        ShowCommandTarget(this);
 #else
         ShowCommandTarget(this);
-        return;
 #endif
+        return;
     }
 }
 
@@ -948,6 +931,9 @@ static inline void ClearRandDrive(RANDDRIVEINFO* rd)
 
 void ccBoss01::OnThinkRandDrive()
 {
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+#endif
     float next;
     sceVu0FMATRIX mat;
     sceVu0FVECTOR offset;
@@ -1056,9 +1042,6 @@ void ccBoss01::OnThinkRandDrive()
                 actCount = 0;
             }
             else {
-#ifdef VERSION_US
-#pragma stale_hascall(0, 1)
-#endif
                 SpdDown(0.0f, 5.0f);
                 ChangeAction(BOSS_ACT_ATK2, 3, 4);
                 actCount = 0;
@@ -1077,6 +1060,9 @@ void ccBoss01::OnThinkRandDrive()
 
 void ccBoss01::OnThinkReturn()
 {
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 0, 1)
+#endif
     switch (actProccess) {
     case 0:
 #ifdef VERSION_JP
@@ -1105,9 +1091,7 @@ void ccBoss01::OnThinkReturn()
 #endif
 
             ChangeNextPattern();
-#ifndef VERSION_US
             return;
-#endif
         }
         break;
     }
@@ -1224,6 +1208,9 @@ void ccBoss01::OnThinkDash()
 
 void ccBoss01::OnCrossAtk()
 {
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+#endif
     if (anm->frameNow == 15) {
         ccSeOn3D(0xA9, pos);
     }
@@ -1254,7 +1241,9 @@ void ccBoss01::OnCrossAtk()
 
 void ccBoss01::OnWaveAtk()
 {
-#ifndef VERSION_JP
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+#else
     sceVu0FVECTOR v;
 #endif
     int aws;
@@ -1300,10 +1289,6 @@ void ccBoss01::OnWaveAtk()
         }
         break;
     }
-
-#ifdef VERSION_US
-#pragma stale_hascall(0, 1)
-#endif
     SpdDown(0.0f, 5.0f);
 }
 
@@ -1540,11 +1525,7 @@ void ccBoss01::OnMagicAtk()
             }
 
             ccLayer* revLayer = new ccLayer(1, sysLayer.view);
-#ifdef VERSION_US
-            revLayer->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
-#else
             revLayer->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
-#endif
             m_revLayer = revLayer;
 
             m_br = new ccBufferReverce;

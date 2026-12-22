@@ -18,13 +18,6 @@
 #include "source/menuwin.h"
 #include "source/msgtbl.h"
 
-#ifdef VERSION_US
-inline int GetGateMark(ccSaveData* sd, int server)
-{
-    return sd->gateListMark[server][1];
-}
-#endif
-
 STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
     { 0, "MDL_se2_1fl1", 0, 0, 100000.0f },
     { 0, "MDL_se2_1ba1", 0, 0, 100000.0f },
@@ -33,6 +26,7 @@ STATIC_MODEL_INFO EA_MODELTABLE03[2] = {
 LIGHT_INFO eventarea03Light[1] = {
     { 0, "LGT_se2_1lig1" },
 };
+
 #ifdef VERSION_JP
 inline int GetGateMark(ccSaveData* sd, int server)
 {
@@ -54,17 +48,17 @@ EVENTAREA03::EVENTAREA03()
 
     cnt = 0;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    flag = saveData->gateListMark[game->GetServer()][1] & 0x800;
-#else
+#ifdef VERSION_JP
     flag = GetGateMark(saveData, game->server) & 0x800;
+#else
+    flag = saveData->gateListMark[game->GetServer()][1] & 0x800;
 #endif
 
     ccs = ccStream::GetCCSAdrs("se2_1");
     r = 30;
     g = 30;
     b = 30;
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 1, 1)
 #endif
 
@@ -240,7 +234,6 @@ void EVENTAREA03::Draw()
     }
 }
 
-#ifndef VERSION_JP
 EVENTAREA08::EVENTAREA08()
 {
     int i;
@@ -266,4 +259,3 @@ void EVENTAREA08::Draw()
 {
     SetPanelStatus(3, ccMenu);
 }
-#endif

@@ -218,9 +218,10 @@ public:
 
     ccChar();
     ~ccChar();
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     sceVu0FVECTOR* CheckPosPtr();
 #endif
+
     ccCharBaseParam* GetBaseParam()
     {
         return base;
@@ -247,11 +248,7 @@ public:
     void SetBaseParam(ccGimmickParam* b);
     void SetBaseParam(ccNpcParam* b);
     void SetBaseParam(ccBossParamData* d, ccBossParam* b);
-#ifdef VERSION_JP
-    void Draw();
-#else
     int Draw();
-#endif
     int CalcBattleDamage(ccChar* t, int s, float mag, int h);
     int CalcBattleDamage(ccChar* t, class ccSkillParam* sk, float mag, int h);
     void LevelDown();

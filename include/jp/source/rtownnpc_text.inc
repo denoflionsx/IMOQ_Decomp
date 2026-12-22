@@ -1,18 +1,54 @@
 #line 2 "include/source/rtownnpc_text.inc"
+// Town players' speech bubbles: general, per shop, conversations
 
-static char* rtpcChatTbl[4] = { "こんにちは！", "ちょっとゴメン！", "どうも～", "やあ！" };
+static char* rtpcChatTbl[4] = {
+    "こんにちは！",
+    "ちょっとゴメン！",
+    "どうも～",
+    "やあ！",
+};
 
-static char* rtpcChatTblWeapon[4] = { "うーん、イマイチ！", "もう少しお金があれば…", "いっぱい買ってしまった…", "さっそく冒険%5" };
+static char* rtpcChatTblWeapon[4] = {
+    "うーん、イマイチ！",
+    "もう少しお金があれば…",
+    "いっぱい買ってしまった…",
+    "さっそく冒険%5",
+};
 
-static char* rtpcChatTblMagic[4] = { "これは買っておかないと…", "うーん、使うかな？", "いっぱい買ってしまった…", "絶対、高すぎ！" };
+static char* rtpcChatTblMagic[4] = {
+    "これは買っておかないと…",
+    "うーん、使うかな？",
+    "いっぱい買ってしまった…",
+    "絶対、高すぎ！",
+};
 
-static char* rtpcChatTblItem[4] = { "これだけ買っておけば充分！", "お金が足りない～！", "どうせアブク銭（泣）", "ちょっと高いかも…" };
+static char* rtpcChatTblItem[4] = {
+    "これだけ買っておけば充分！",
+    "お金が足りない～！",
+    "どうせアブク銭（泣）",
+    "ちょっと高いかも…",
+};
 
-static char* rtpcChatTblElf[4] = { "これで良し！", "いま何を預けたんだっけ？", "全部引き出してしまった…", "うーん%6" };
+static char* rtpcChatTblElf[4] = {
+    "これで良し！",
+    "いま何を預けたんだっけ？",
+    "全部引き出してしまった…",
+    "うーん%6",
+};
 
-static char* rtpcChatTblRecord[4] = { "これで全滅しても大丈夫！", "ああ、めんどくさい…", "ちょっと安心！", "よーし、また冒険開始！" };
+static char* rtpcChatTblRecord[4] = {
+    "これで全滅しても大丈夫！",
+    "ああ、めんどくさい…",
+    "ちょっと安心！",
+    "よーし、また冒険開始！",
+};
 
-static char* rtpcChatTblGate[4] = { "さーて、どこに行こう？", "ごめーん！遅れた～！", "おーい！今来たよー！", "あいつはまだ来てないのかな？" };
+static char* rtpcChatTblGate[4] = {
+    "さーて、どこに行こう？",
+    "ごめーん！遅れた～！",
+    "おーい！今来たよー！",
+    "あいつはまだ来てないのかな？",
+};
 
 static char* rtpc1ChatTbl[13] = {
     "こんにちわー",

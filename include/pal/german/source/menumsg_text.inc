@@ -40,11 +40,19 @@ char* datadrainDemoMenuInfo[2] = {
     "Kein Demo während Datenentzug.\0\0",
 };
 
+// Second line of the controller help, shown under ctrlMenuHelp
+char* ctrlMenuCameraHelp[4] = {
+    "",
+    "Kameradrehung ist das Gegenteil von A-1.",
+    "",
+    "Kameradrehung ist das Gegenteil von B-1.",
+};
+
 char* ctrlMenuHelp[4] = {
-    "Aktuelle Einstellungen: #YA-1#W.\0\0\0",
-    "Aktuelle Einstellungen: #YA-2#W.\0Kameradrehung ist das Gegenteil von A-1.\0",
-    "Aktuelle Einstellungen: #YB-1#W.\0\0\0",
-    "Aktuelle Einstellungen: #YB-2#W.\0Kameradrehung ist das Gegenteil von B-1.\0",
+    "Aktuelle Einstellungen: #YA-1#W.",
+    "Aktuelle Einstellungen: #YA-2#W.",
+    "Aktuelle Einstellungen: #YB-1#W.",
+    "Aktuelle Einstellungen: #YB-2#W.",
 };
 
 char* voiceMenuInfo[2] = {
@@ -139,9 +147,9 @@ char* targetMenuInfo = "Zu verwendendes Ziel auswählen \0.\0\0";
 
 char* targetMenuWarn = "Kein Ziel in Reichweite.\0\0\0";
 
-char* targetMenuDrainWarn = "Datenentzug nicht möglich!\0#YPROTECT BREAK#W muss auf \0Gegner angewendet werden!\0\0";
+char* targetMenuDrainWarn = "Datenentzug nicht möglich!\0#YSCHUTZ GEBROCHEN#W muss auf \0Gegner angewendet werden!\0\0";
 
-char* dataDrainWarn = "#YVirus-Infektion#W ausgebreitet!\0#YDatenentzug außer Kontrolle!#W\0Alle haben ihre #YLP und SP erholt#W!\0#YPhysischer Angriff#W is down!\0#YPhysische Abwehr#W is down!\0#YPhysische Geneuigkeit#W is down!\0#YMagischer Angriff#W is down!\0#YMagische Abwehr#W is down!\0#YMagische Genauigkeit#W is down!\0#YDuk Lei#W wurde gezaubert!\0#YSuvi Lei#W wurde gezaubert!\0#YDek Do#W wurde gezaubert!\0#YMiu Lei#W wurde gezaubert!\0#YRanki Lei#W wurde gezaubert!\0#YMumyn Lei#W wurde gezaubert!\0#YMaj Lei#W wurde gezaubert!\0#YDuk Lei#W wurde auf alle gezaubert!\0#YSuvi Lei#W wurde auf alle gezaubert!\0#YDek Do#W wurde auf alle gezaubert!\0#YMiu Lei#W wurde auf alle gezaubert!\0#YRanki Lei#W wurde auf alle gezaubert!\0#YMumyn Lei#W wurde auf alle gezaubert!\0#YMaj Lei#W wurde auf alle gezaubert!\0#YLP werden entzogen #W von allen!\0#YSP werden entzogen #W von allen!\0#Y200 ERF#W verloren!\0#Y400 ERF#W verloren!\0#Y600 ERF#W verloren!\0#Y800 ERF#W verloren!\0#Y1000 ERF#W verloren!\0Alle #YLP und SP sind auf 1#W!\0 ist verschwunden!\0#RSYSTEMFEHLER#W\0Aber nichts ist passiert.\0";
+char* dataDrainWarn = "#YVirus-Infektion#W ausgebreitet!\0#YDatenentzug außer Kontrolle!#W\0Alle haben ihre #YLP und SP erholt#W!\0#YPhysischer Angriff#W außer Betrieb!\0#YPhysische Abwehr#W außer Betrieb!\0#YPhysische Geneuigkeit#W außer Betrieb!\0#YMagischer Angriff#W außer Betrieb!\0#YMagische Abwehr#W außer Betrieb!\0#YMagische Genauigkeit#W außer Betrieb!\0#YDuk Lei#W wurde gezaubert!\0#YSuvi Lei#W wurde gezaubert!\0#YDek Do#W wurde gezaubert!\0#YMiu Lei#W wurde gezaubert!\0#YRanki Lei#W wurde gezaubert!\0#YMumyn Lei#W wurde gezaubert!\0#YMaj Lei#W wurde gezaubert!\0#YDuk Lei#W wurde auf alle gezaubert!\0#YSuvi Lei#W wurde auf alle gezaubert!\0#YDek Do#W wurde auf alle gezaubert!\0#YMiu Lei#W wurde auf alle gezaubert!\0#YRanki Lei#W wurde auf alle gezaubert!\0#YMumyn Lei#W wurde auf alle gezaubert!\0#YMaj Lei#W wurde auf alle gezaubert!\0#YLP werden entzogen #W von allen!\0#YSP werden entzogen #W von allen!\0#Y200 ERF#W verloren!\0#Y400 ERF#W verloren!\0#Y600 ERF#W verloren!\0#Y800 ERF#W verloren!\0#Y1000 ERF#W verloren!\0Alle #YLP und SP sind auf 1#W!\0 ist verschwunden!\0#RSYSTEMFEHLER#W\0Aber nichts ist passiert.\0";
 
 char* dataDrainEvolutionStr[11][4] = {
     { "!!!!!\0Der Armreif leuchtet... !!!\0\0", "Armreif durch Buch der 1000\0verbessert!\0\0\0", "#GRyu Buch I#W wurde\0von dem Armreif erzeugt.\0\0", "#GRyu Buch I#W wurde zur Liste der\0#YSchlüsselgegenstände#W hinzugefügt.\0\0" },
@@ -177,11 +185,11 @@ char* statusMenuStr[6] = {
 char* statusClassStr = "Twin Blade\0Blademaster\0Heavy Blade\0Heavy Axeman\0Long Arm\0Wavemaster\0";
 
 char* statusMenuHelp[5][15] = {
-    { "Ausgerüstete Waffe\0\x81\xA2-Taste: Waffenstatus einsehen.\0", "Ausgerüsteter Kopfschutz\0\x81\xA2-Taste: Rüstungsstatus einsehen.\0", "Ausgerüsteter Körperschutz\0\x81\xA2-Taste: Rüstungsstatus einsehen.\0", "Ausgerüsteter Handschutz\0\x81\xA2-Taste: Rüstungsstatus einsehen.\0", "Ausgerüsteter Beinschutz\0\x81\xA2-Taste: Rüstungsstatus einsehen.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Angriffskraft.\0\0", "Verteidige dich gegen die Angriffe\0des Gegners.\0", "Angriffsgenauigkeit.\0\0", "Weiche gegnerischen Angriffen aus.\0\0" },
+    { "Ausgerüstete Waffe\0%6-Taste: Waffenstatus einsehen.\0", "Ausgerüsteter Kopfschutz\0%6-Taste: Rüstungsstatus einsehen.\0", "Ausgerüsteter Körperschutz\0%6-Taste: Rüstungsstatus einsehen.\0", "Ausgerüsteter Handschutz\0%6-Taste: Rüstungsstatus einsehen.\0", "Ausgerüsteter Beinschutz\0%6-Taste: Rüstungsstatus einsehen.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Angriffskraft.\0\0", "Verteidige dich gegen die Angriffe\0des Gegners.\0", "Angriffsgenauigkeit.\0\0", "Weiche gegnerischen Angriffen aus.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Magische Kraft.\0\0", "Verteidige dich gegen die Magie\0des Gegners.\0", "Magiegenauigkeit.\0\0", "Weiche gegnerischer Magie aus.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Beinflusst des Erdelements\0Angriff und Verteidigung.\0", "Beinflusst des Wasserelements\0Angriff und Verteidigung.\0", "Beinflusst des Feuerelements\0Angriff und Verteidigung.\0", "Beinflusst des Waldelements\0Angriff und Verteidigung.\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Beinflusst des Donnerelements\0Angriff und Verteidigung.\0", "Beinflusst des Dunkelheitelements\0Angriff und Verteidigung.\0", "Verhindert Fluch, Schlaf, Charme,\0Verwirrung und magische Schwäche.\0", "Verhindert Gift, Lähmung, Verlangs.,\0physische und elementare Schwäche.\0" },
-    { "\x81\xA2-Taste: Status einsehen.\0\0", "\x81\x7E-Taste: Ausrüstung wechseln.\0\x81\xA2-Taste: Status einsehen.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Angriffskraft.\0\0", "Verteidige dich gegen die Angriffe\0des Gegners.\0", "Angriffsgenauigkeit.\0\0", "Ausweichen von gegnerischen\0Angriffe.\0" },
+    { "%6-Taste: Status einsehen.\0\0", "\x81\x7E-Taste: Ausrüstung wechseln.\0%6-Taste: Status einsehen.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Angriffskraft.\0\0", "Verteidige dich gegen die Angriffe\0des Gegners.\0", "Angriffsgenauigkeit.\0\0", "Ausweichen von gegnerischen\0Angriffe.\0" },
 };
 
 char* equipChangeStr[5] = {
@@ -464,10 +472,10 @@ char* pgRaceStatusStr[4] = {
     "Rangliste       1. Platz        2. Platz        3. Platz        ",
     ":",
     "Geschw.         Beschl.         Drehung         ",
-    "\x81\x7E \x81\xA2 \x81\x9B %9%A        ",
+    "%8 %5 %6 %9%A        ",
 };
 
-char* itemCompleteMenuStr = "WaffenRüstungGegenständeSchlüsselgegenstände";
+char* itemCompleteMenuStr = "Waffen          Rüstung         Gegenstände     Schlüsselgegens.";
 
 char* itemCompleteMenuHelp[4] = {
     "There are no items you can\0register.\0\0",

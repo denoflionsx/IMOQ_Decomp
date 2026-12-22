@@ -134,7 +134,7 @@ int ccOpening_Control::Main()
 
 int ccOpening_Control::LogoMain()
 {
-    static const char openingFile[13] = "opening2.pss";
+    static const char openingFile[13] = "opening3.pss";
     int br;
     switch (m_LogoAct) {
     case 0:
@@ -805,8 +805,7 @@ void ccOpening_Control::Init()
 
 #ifdef VERSION_JP
     saveSys->StartReq(1);
-#elif defined(VERSION_US)
-    saveSys->StartReq(1);
+
 #pragma stale_hascall(0, 0, 0, 1, 1, 1, 1, 1)
 #endif
 
@@ -814,11 +813,7 @@ void ccOpening_Control::Init()
     SetFrameOf(m_Layer, 0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f);
 
     m_Cur = new ccMask(10, 0);
-#ifdef VERSION_US
-    m_Cur->layer = m_Layer;
-#else
     m_Cur->SetDrawLayer(m_Layer);
-#endif
 
     switch (m_NowVol) {
     case 1:

@@ -215,11 +215,9 @@ void ccEnemy3::action()
         moveFlag = 1;
     }
 
-#ifndef VERSION_JP
     else if (anmNum == 2 || anmNum == 3) {
         moveFlag = 2;
     }
-#endif
     else {
         moveFlag = 0;
     }
@@ -229,7 +227,7 @@ void ccEnemy3::moveE3()
 {
     switch (actNum) {
     case 0:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
         if (targetFlag) {
@@ -240,7 +238,7 @@ void ccEnemy3::moveE3()
         }
         break;
     case 2:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 0, 1, 1)
 #endif
         if (!(actCnt & 0xF)) {
@@ -251,7 +249,7 @@ void ccEnemy3::moveE3()
     case 3:
 
         if (targetFlag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
@@ -263,14 +261,14 @@ void ccEnemy3::moveE3()
         break;
     case 4:
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(1, 0, 1, 1)
 #endif
 
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         if (targetFlag) {

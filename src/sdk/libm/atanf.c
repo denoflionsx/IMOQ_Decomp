@@ -14,7 +14,7 @@
 extern float fabsf(float x);
 
 static const float atanhi[4] = {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     4.6364760399e-01f,
     7.8539812565e-01f,
     9.8279368877e-01f,
@@ -28,7 +28,7 @@ static const float atanhi[4] = {
 };
 
 static const float atanlo[4] = {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     5.0121582440e-09f,
     3.7748947079e-08f,
     3.4473217170e-08f,
@@ -42,7 +42,7 @@ static const float atanlo[4] = {
 };
 
 static const float aT[11] = {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     3.3333334327e-01f,
     -2.0000000298e-01f,
     1.4285714924e-01f,
@@ -70,7 +70,7 @@ static const float aT[11] = {
 };
 
 static const float one = 1.0f;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static const float huge = 1.0e30f;
 #else
 static const float huge = 0x1.93e594p+99f;

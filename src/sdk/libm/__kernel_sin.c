@@ -9,7 +9,7 @@
 
 #include "ieee_words.h"
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static const double half = 0.5;
 static const double S1 = -1.66666666666666324348e-01;
 static const double S2 = 8.33333333332248946124e-03;
@@ -29,7 +29,7 @@ static const double S6 = 0x1.5d93a5acfd57cp-33;
 
 double __kernel_sin(double x, double y, int iy)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     const double S6 = 1.58969099521155010221e-10;
     const double S5 = -2.50507602534068634195e-08;
     const double S4 = 2.75573137070700676789e-06;

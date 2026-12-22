@@ -2,9 +2,7 @@
 #include "source/calc.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
-#ifndef VERSION_US
 #include "source/gamectrl.h"
-#endif
 #include "source/gimmick.h"
 #include "source/player.h"
 #include "source/sndlib.h"
@@ -129,10 +127,10 @@ ccGimFood::ccGimFood(ccEntry* ent)
 
     ccsc = lccsc = ent->ccsc;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    clump = lclump = new ccClump((ccClumpChunk*)GetChunk(lccsc, "CMP_trall"));
-#else
+#ifdef VERSION_JP
     clump = lclump = new ccClump((ccClumpChunk*)lccsc->GetChunkAdrsF("CMP_trall", 0));
+#else
+    clump = lclump = new ccClump((ccClumpChunk*)GetChunk(lccsc, "CMP_trall"));
 #endif
 
     lanm = anm = new ccAnm;
@@ -223,12 +221,12 @@ unsigned char ccGimFood::main()
             break;
         case 1:
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            if (actNum != 2 && !compulsionGameOver) {
+#ifdef VERSION_JP
+            if (actNum != 2) {
                 ccSeOn3D(0xA4, pos);
             }
 #else
-            if (actNum != 2) {
+            if (actNum != 2 && !compulsionGameOver) {
                 ccSeOn3D(0xA4, pos);
             }
 #endif

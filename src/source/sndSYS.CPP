@@ -18,27 +18,18 @@
 #include "source/snddtbl.h"
 #include "source/sndtbl.h"
 #include "system/cdvd.h"
-#ifdef VERSION_JP
-#include "system/font.h"
-#endif
 #include "system/thread.h"
 
 typedef struct {
     unsigned char ch[16];
 } sceHSynChStat;
 
-#ifndef VERSION_JP
 // A sceCslMidiStream plus a flag word
-#endif
 typedef struct {
     unsigned int buffsize;
     unsigned int validsize;
-#ifdef VERSION_JP
-    unsigned char data[0xF8];
-#else
     unsigned char data[0xF4];
     int flag;
-#endif
 } MSIN_BUFF;
 
 class SND_STATUS {
@@ -191,10 +182,8 @@ ccSound::ccSound()
     moviePlayerFlag = 0;
     staffRollFlag = 0;
     voiceCmdBuf[0] = voiceCmdBuf[1] = -1;
-#ifndef VERSION_JP
     rejectWavFlag = 0;
     pgRaceFlag = 0;
-#endif
 }
 
 static inline void SetOutputMode(ccSound* s, int m)
@@ -264,18 +253,8 @@ static void main_loop(spointer iopMSINBuffAddr)
         seNum++;
         seNum = seNum & 0xFF;
     }
-
-#ifdef VERSION_JP
-    if (sifDmaFalse) {
-        font->SetColor(2);
-        font->SetType(0);
-        font->SetLocate(20.0f, 27.0f);
-        font->MakePacketStr("IOP TRANS ERROR", 0);
-    }
-#endif
 }
 
-#ifndef VERSION_JP
 void ccSound::gameInterrupt()
 {
     if (ccSnd->stageParam == 2) {
@@ -287,7 +266,6 @@ void ccSound::gameInterrupt()
         gameStart = 0;
     }
 }
-#endif
 
 void ccSound::ccFade()
 {
@@ -429,10 +407,8 @@ void ccSound::sdCommand()
     sceSdEffectAttr r_attr;
     int i;
     int num;
-#ifndef VERSION_JP
     unsigned short mvolL;
     unsigned short mvolR;
-#endif
     for (num = 0; num < 8; num++) {
         command = sdRemote[num];
         switch (command) {
@@ -441,7 +417,6 @@ void ccSound::sdCommand()
             sceSdRemote(1, 0x8010, 0x981, sdData[num]);
             sceSdRemote(1, 0x8010, 0xA81, sdData[num]);
 
-#ifndef VERSION_JP
             if (sdData[num] == 0) {
                 mvolL = sceSdRemote(1, 0x8020, 0x1181);
                 if (mvolL) {
@@ -452,7 +427,6 @@ void ccSound::sdCommand()
                     sceSdRemote(1, 0x8010, 0xA81, 0);
                 }
             }
-#endif
 
             break;
         case 2:
@@ -582,13 +556,6 @@ static int ccTransToIOP(void* iopAddr, void* eeAddr, int size)
         }
         wait++;
         if (wait > 10000) {
-#ifdef VERSION_JP
-            font->SetColor(2);
-            font->SetType(0);
-            font->SetLocate(1.0f, 20.0f);
-            font->MakePacketStr("WAIT:", 0);
-            font->MakeNum(0, 2, wait);
-#endif
             sifDmaFalse = 1;
             break;
         }
@@ -823,10 +790,7 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
-
-#ifndef VERSION_JP
         ccSnd->pgRaceFlag = 0;
-#endif
         break;
     case 1:
         sqData = sqDataDesktop;
@@ -850,16 +814,6 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
-
-#ifdef VERSION_US
-        if (game->field == 0x30) {
-            ccSnd->playtype = 0;
-        }
-
-        else if (game->areaPrev == 2) {
-            ccSnd->playtype = 1;
-        }
-#else
         if (game->GetField() == 0x30) {
             ccSnd->playtype = 0;
         }
@@ -867,7 +821,6 @@ int ccSndSQLoad(int param)
         else if (game->GetAreaPrev() == 2) {
             ccSnd->playtype = 1;
         }
-#endif
         break;
     case 0:
         sqData = sqDataToppage;
@@ -1072,16 +1025,10 @@ static int ccSetCSL()
     msinBfCtx[0].sema = 0;
     msinBfCtx[0].buff = msinBf;
 
-#ifdef VERSION_JP
-    ((MSIN_BUFF*)msinBf)->buffsize = sizeof(msinBf);
-#else
     ((MSIN_BUFF*)msinBf)->buffsize = 0xF4;
-#endif
     ((MSIN_BUFF*)msinBf)->validsize = 0;
 
-#ifndef VERSION_JP
     ((MSIN_BUFF*)msinBf)->flag = 1;
-#endif
 
     if (sceMSIn_Init(&msinCtx)) {
         return 1;
@@ -1336,10 +1283,7 @@ void ccSound::bgmChange()
                             if (playtype != 2) {
                                 ccSqFade(0, 0x100, 30, 1);
                             }
-
-#ifndef VERSION_US
                             return;
-#endif
                         }
                     }
                 }

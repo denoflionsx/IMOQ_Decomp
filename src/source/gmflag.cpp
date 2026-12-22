@@ -22,7 +22,7 @@ static char* flagPosTbl3[3] = { "DMY_marker12", "DMY_marker34", "DMY_marker72" }
 static char* flagPosTbl4[3] = { "DMY_marker10", "DMY_marker44", "DMY_marker40" };
 static char** markPosTbl[5] = { 0, flagPosTbl1, flagPosTbl2, flagPosTbl3, flagPosTbl4 };
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 inline ccDummyPosChunk* GetMarker(char* name)
 {
     return (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(name, 0);
@@ -32,15 +32,15 @@ inline ccDummyPosChunk* GetMarker(char* name)
 void ccSetPgFlag(int num)
 {
     ccEntryParam ep;
-    ccDummyPosChunk* dmy;
-    sceVu0FVECTOR ldirc;
-#ifdef VERSION_US
+#ifdef VERSION_JP
     char** markPos;
 #endif
+    ccDummyPosChunk* dmy;
+    sceVu0FVECTOR ldirc;
 
     ccEntryParamClear(&ep);
-#ifdef VERSION_US
-    markPos = markPosTbl[game->town];
+#ifdef VERSION_JP
+    markPos = markPosTbl[game->GetTown()];
     dmy = GetMarker(markPos[num]);
 #else
     dmy = (ccDummyPosChunk*)worldman->roottown->ccs->GetChunkAdrsF(markPosTbl[game->GetTown()][num], 0);
@@ -53,15 +53,9 @@ void ccSetPgFlag(int num)
     ep.id = 0x2D;
     ep.type = 1;
     ep.area = 0;
-#ifdef VERSION_US
-    ep.areaNum = game->town;
-    ep.floor = game->floor;
-    ep.block = game->block;
-#else
     ep.areaNum = game->GetTown();
     ep.floor = game->GetFloor();
     ep.block = game->GetBlock();
-#endif
     ep.entRoot = -1;
     ep.param[0] = num;
     g_entCtrl->entryObject(&ep);
@@ -82,16 +76,16 @@ ccChar* ccEntryGimPgflag(ccEntry* ent)
 static void SetFlagClut(ccEntry* ent, ccClump* clump, int no)
 {
     char* clutName[3] = { 0, "CLT_xpflag01c1", "CLT_xpflag01c2" };
-#ifndef VERSION_US
-    ccStream* ccsc;
-    char* cp;
-#endif
+#ifdef VERSION_JP
     ccMaterialChunk* mater;
-    ccClutChunk* clut;
-#ifdef VERSION_US
     char* cp;
-    ccStream* ccsc;
 #endif
+    ccStream* ccsc;
+#ifndef VERSION_JP
+    char* cp;
+    ccMaterialChunk* mater;
+#endif
+    ccClutChunk* clut;
 
     if (no) {
         ccsc = ent->ccsc;
@@ -117,11 +111,7 @@ ccPgflag::ccPgflag(ccEntry* ent)
     SetBaseParam(ccGetGimmickParam(0x2D));
     pfNum = lep->param[0];
     ccsc = ent->ccsc;
-#ifdef VERSION_US
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
-#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
-#endif
     SetFlagClut(ent, clump, pfNum);
     anm = new ccAnm;
     anm->SetLightEnv(LIGHT_ENV_GLOBAL);
@@ -129,7 +119,11 @@ ccPgflag::ccPgflag(ccEntry* ent)
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xpflnut0", 0), 0);
     anm->SetFogSw(0);
     deleteCmnd(1);
+#ifdef VERSION_JP
+    actNum = 1;
+#else
     actNum = 2;
+#endif
     actProcess = 0;
     touch = 0;
     actCnt = 0;

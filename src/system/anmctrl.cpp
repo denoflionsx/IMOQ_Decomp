@@ -41,7 +41,7 @@ void ccAnmCtrlColor_Init(char*& work, void* ctrl, unsigned int flag)
 
 static inline void ccAnmCtrlColorFix_Set(float* val, ccAnmCtrlColorFixWork* w)
 {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(1)
 #endif
     ccSetColor(val, w->val, 1.0f);
@@ -51,13 +51,13 @@ static inline void ccAnmCtrlColorLiner_Set(float* val, ccAnmCtrlColorLinerWork* 
 {
     ccAnmCtrlColorLinerKey* key;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    key = w->key;
+#ifdef VERSION_JP
+    time += w->fcnt;
 #endif
 
-    time += w->fcnt;
-#if defined(VERSION_US) || defined(VERSION_JP)
     key = w->key;
+#ifndef VERSION_JP
+    time += w->fcnt;
 #endif
     while (time > key->time) {
         w->val = key->val;
@@ -91,7 +91,7 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
 {
     unsigned int i;
     void* fix;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     unsigned int keyNum;
 #endif
     unsigned int time;
@@ -106,29 +106,29 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         *((unsigned int*&)dataPtr)++ = val = readPtr->ReadU32();
         return fix;
     case 2: {
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
         ccAnmCtrlColorLiner inputHeader;
 #endif
         ccAnmCtrlColorLiner outputHeader;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        keyNum = readPtr->ReadU32();
-#else
+#ifdef VERSION_JP
         inputHeader.keyNum = readPtr->ReadU32();
+#else
+        keyNum = readPtr->ReadU32();
 #endif
         time = readPtr->ReadU32() << 8;
         val = readPtr->ReadU32();
         tf = time ? 1 : 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        liner = (ccAnmCtrlColorLiner*)ccMalloc((keyNum + tf + 1) * sizeof(ccAnmCtrlColorLinerKey) + sizeof(unsigned int));
-
-        key = liner->keyTbl;
-        outputHeader.keyNum = keyNum + tf;
-#else
+#ifdef VERSION_JP
         liner = (ccAnmCtrlColorLiner*)ccMalloc((inputHeader.keyNum + tf + 1) * sizeof(ccAnmCtrlColorLinerKey) + sizeof(unsigned int));
 
         key = liner->keyTbl;
         outputHeader.keyNum = inputHeader.keyNum + tf;
+#else
+        liner = (ccAnmCtrlColorLiner*)ccMalloc((keyNum + tf + 1) * sizeof(ccAnmCtrlColorLinerKey) + sizeof(unsigned int));
+
+        key = liner->keyTbl;
+        outputHeader.keyNum = keyNum + tf;
 #endif
         liner->keyTbl[0].time = 0;
         liner->keyTbl[0].val = val;
@@ -140,14 +140,14 @@ void* ccAnmCtrlColor_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
             key++;
         }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        for (i = 1; i < keyNum; i++) {
+#ifdef VERSION_JP
+        for (i = 1; i < inputHeader.keyNum; i++) {
             time += key->time = (readPtr->ReadU32() << 8) - time;
             key->val = val = readPtr->ReadU32();
             key++;
         }
 #else
-        for (i = 1; i < inputHeader.keyNum; i++) {
+        for (i = 1; i < keyNum; i++) {
             time += key->time = (readPtr->ReadU32() << 8) - time;
             key->val = val = readPtr->ReadU32();
             key++;
@@ -209,13 +209,13 @@ static inline void ccAnmCtrlFloatLiner_Set(float& val, ccAnmCtrlFloatLinerWork* 
 {
     ccAnmCtrlFloatLinerKey* key;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    key = w->key;
+#ifdef VERSION_JP
+    time += w->fcnt;
 #endif
 
-    time += w->fcnt;
-#if defined(VERSION_US) || defined(VERSION_JP)
     key = w->key;
+#ifndef VERSION_JP
+    time += w->fcnt;
 #endif
     while (time > key->time) {
         w->val += key->val;
@@ -250,7 +250,7 @@ void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
 {
     unsigned int i;
     void* fix;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     unsigned int keyNum;
 #endif
     ccAnmCtrlFloatLiner* liner;
@@ -265,27 +265,27 @@ void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         *((float*&)dataPtr)++ = val = readPtr->ReadFloat();
         return fix;
     case 2: {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        keyNum = readPtr->ReadU32();
-#else
+#ifdef VERSION_JP
         ccAnmCtrlFloatLiner inputHeader;
 
         inputHeader.keyNum = readPtr->ReadU32();
+#else
+        keyNum = readPtr->ReadU32();
 #endif
         ccAnmCtrlFloatLiner outputHeader;
         time = readPtr->ReadU32() << 8;
         val = readPtr->ReadFloat();
         tf = time ? 1 : 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        liner = (ccAnmCtrlFloatLiner*)ccMalloc((keyNum + tf + 1) * sizeof(ccAnmCtrlFloatLinerKey) + sizeof(unsigned int));
-
-        key = liner->keyTbl;
-        outputHeader.keyNum = keyNum + tf;
-#else
+#ifdef VERSION_JP
         liner = (ccAnmCtrlFloatLiner*)ccMalloc((inputHeader.keyNum + tf + 1) * sizeof(ccAnmCtrlFloatLinerKey) + sizeof(unsigned int));
 
         key = liner->keyTbl;
         outputHeader.keyNum = inputHeader.keyNum + tf;
+#else
+        liner = (ccAnmCtrlFloatLiner*)ccMalloc((keyNum + tf + 1) * sizeof(ccAnmCtrlFloatLinerKey) + sizeof(unsigned int));
+
+        key = liner->keyTbl;
+        outputHeader.keyNum = keyNum + tf;
 #endif
         liner->keyTbl[0].time = 0;
         liner->keyTbl[0].val = val;
@@ -297,14 +297,14 @@ void* ccAnmCtrlFloat_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
             key++;
         }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        for (i = 1; i < keyNum; i++) {
+#ifdef VERSION_JP
+        for (i = 1; i < inputHeader.keyNum; i++) {
             time += key->time = (readPtr->ReadU32() << 8) - time;
             val += key->val = readPtr->ReadFloat() - val;
             key++;
         }
 #else
-        for (i = 1; i < inputHeader.keyNum; i++) {
+        for (i = 1; i < keyNum; i++) {
             time += key->time = (readPtr->ReadU32() << 8) - time;
             val += key->val = readPtr->ReadFloat() - val;
             key++;
@@ -371,13 +371,13 @@ static inline void ccAnmCtrlFVec3Liner_Set(float* vec, ccAnmCtrlFVec3LinerWork* 
     ccAnmCtrlFVec3LinerKey* key;
     float t;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    key = w->key;
+#ifdef VERSION_JP
+    time += w->fcnt;
 #endif
 
-    time += w->fcnt;
-#if defined(VERSION_US) || defined(VERSION_JP)
     key = w->key;
+#ifndef VERSION_JP
+    time += w->fcnt;
 #endif
     while (time > key->time) {
         w->x += key->x;
@@ -426,13 +426,13 @@ static inline void ccAnmCtrlFVec3Liner_Set(float (*m1)[4], ccAnmCtrlFVec3LinerWo
     ccAnmCtrlFVec3LinerKey* key;
     float t;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    key = w->key;
+#ifdef VERSION_JP
+    time += w->fcnt;
 #endif
 
-    time += w->fcnt;
-#if defined(VERSION_US) || defined(VERSION_JP)
     key = w->key;
+#ifndef VERSION_JP
+    time += w->fcnt;
 #endif
     while (time > key->time) {
         w->x += key->x;
@@ -471,7 +471,7 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
 {
     unsigned int i;
     void* fix;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     unsigned int keyNum;
 #endif
     ccAnmCtrlFVec3Liner* liner;
@@ -488,12 +488,12 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         *((float*&)dataPtr)++ = readPtr->ReadFloat();
         return fix;
     case 2: {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        keyNum = readPtr->ReadU32();
-#else
+#ifdef VERSION_JP
         ccAnmCtrlFVec3Liner inputHeader;
 
         inputHeader.keyNum = readPtr->ReadU32();
+#else
+        keyNum = readPtr->ReadU32();
 #endif
         ccAnmCtrlFVec3Liner outputHeader;
         time = readPtr->ReadU32() << 8;
@@ -501,16 +501,16 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
         value.y = readPtr->ReadFloat();
         value.z = readPtr->ReadFloat();
         tf = time ? 1 : 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        liner = (ccAnmCtrlFVec3Liner*)ccMalloc((keyNum + tf + 1) * sizeof(ccAnmCtrlFVec3LinerKey) + sizeof(unsigned int));
-
-        key = liner->keyTbl;
-        outputHeader.keyNum = keyNum + tf;
-#else
+#ifdef VERSION_JP
         liner = (ccAnmCtrlFVec3Liner*)ccMalloc((inputHeader.keyNum + tf + 1) * sizeof(ccAnmCtrlFVec3LinerKey) + sizeof(unsigned int));
 
         key = liner->keyTbl;
         outputHeader.keyNum = inputHeader.keyNum + tf;
+#else
+        liner = (ccAnmCtrlFVec3Liner*)ccMalloc((keyNum + tf + 1) * sizeof(ccAnmCtrlFVec3LinerKey) + sizeof(unsigned int));
+
+        key = liner->keyTbl;
+        outputHeader.keyNum = keyNum + tf;
 #endif
         liner->keyTbl[0].time = 0;
         liner->keyTbl[0].x = value.x;
@@ -525,10 +525,10 @@ void* ccAnmCtrlFVec3_SetCtrl(ccStreamReader* readPtr, unsigned char*& dataPtr, u
             key++;
         }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        for (i = 1; i < keyNum; i++) {
-#else
+#ifdef VERSION_JP
         for (i = 1; i < inputHeader.keyNum; i++) {
+#else
+        for (i = 1; i < keyNum; i++) {
 #endif
             time += key->time = (readPtr->ReadU32() << 8) - time;
             value.x += key->x = readPtr->ReadFloat() - value.x;
@@ -603,13 +603,13 @@ static inline void ccAnmCtrlRotLiner_Set(float (*m0)[4], ccAnmCtrlRotLinerWork* 
     sceVu0FVECTOR axis;
     float rate;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    key = w->key;
+#ifdef VERSION_JP
+    time += w->fcnt;
 #endif
 
-    time += w->fcnt;
-#if defined(VERSION_US) || defined(VERSION_JP)
     key = w->key;
+#ifndef VERSION_JP
+    time += w->fcnt;
 #endif
     while (time > key->time) {
         a2m(m0, key->axis);

@@ -28,9 +28,6 @@
 #include "source/areab0.h"
 #include "source/effect2.h"
 #include "source/bosseff.h"
-#ifdef VERSION_JP
-#include "string.h"
-#endif
 
 inline void SetBlurFunc(ccBossBlur* b, ccBossBlurFunc f)
 {
@@ -39,94 +36,59 @@ inline void SetBlurFunc(ccBossBlur* b, ccBossBlurFunc f)
 
 class ccBoss06 : public ccBoss {
 public:
-    /* 0x29350, JP 0x29340 */ ccAnm* anmw;
-    /* 0x29354, JP 0x29344 */ ccAnm* anmBallCharge;
-    /* 0x29358, JP 0x29348 */ ccAnm* anmBall;
-    /* 0x2935C, JP 0x2934C */ ccIBossEff* m_effLaser;
-    /* 0x29360, JP 0x29350 */ ccIBossEff* m_effMagic;
-    /* 0x29364, JP 0x29354 */ ccIBossEff* m_effDead;
-#ifndef VERSION_JP
+    /* 0x29350 */ ccAnm* anmw;
+    /* 0x29354 */ ccAnm* anmBallCharge;
+    /* 0x29358 */ ccAnm* anmBall;
+    /* 0x2935C */ ccIBossEff* m_effLaser;
+    /* 0x29360 */ ccIBossEff* m_effMagic;
+    /* 0x29364 */ ccIBossEff* m_effDead;
     /* 0x29368 */ int m_prevActNum;
     /* 0x2936C */ int m_skillID;
     /* 0x29370 */ ccEffect* m_effStart;
     /* 0x29374 */ int m_patMode;
-#endif
-    /* 0x29378, JP 0x29358 */ ccOmniLight* m_light;
-    /* 0x2937C, JP 0x2935C */ float m_lightRot;
-    /* 0x29380, JP 0x29360 */ int m_stageEff;
-    /* 0x29390, JP 0x29370 */ sceVu0FVECTOR m_ballPos;
-    /* 0x293A0, JP 0x29380 */ int m_bLaserEnd;
-#ifdef VERSION_JP
-    /* 0x29384 */ int m_dmgCount;
-    /* 0x29388 */ int m_actPattern;
-    /* 0x2938C */ int m_patCount[8];
-    /* 0x293AC */ int m_forceCount;
-    /* 0x293B0 */ int m_bHighDrive;
-    /* 0x293B4 */ int m_bLightBallAtOne;
-#endif
-    /* 0x293B0, JP 0x293C0 */ sceVu0FVECTOR m_transferPos;
-#ifndef VERSION_JP
+    /* 0x29378 */ ccOmniLight* m_light;
+    /* 0x2937C */ float m_lightRot;
+    /* 0x29380 */ int m_stageEff;
+    /* 0x29390 */ sceVu0FVECTOR m_ballPos;
+    /* 0x293A0 */ int m_bLaserEnd;
+    /* 0x293B0 */ sceVu0FVECTOR m_transferPos;
     /* 0x293C0 */ float m_ballSpeed;
-#endif
-    /* 0x293C4, JP 0x293D0 */ ccBossBlurFunc m_orgBlurParamFunc;
+    /* 0x293C4 */ ccBossBlurFunc m_orgBlurParamFunc;
 
     ccBoss06();
-#ifdef VERSION_JP
-    ~ccBoss06();
-    void _InitPattern();
-    void Main();
-#endif
     void Action();
-#ifndef VERSION_JP
     void SetPatternMode(int m);
-#endif
     void Think();
     void Affect();
-#ifndef VERSION_JP
     void ChangeAction(short n, short forbid, int af);
     int ExecPatternIndex(int* _patTbl, int _index);
     void Main();
     ~ccBoss06();
-#endif
     void OnThinkNeutral();
-#ifndef VERSION_JP
     void OnThinkDashCenter();
+#ifndef VERSION_JP
     void MagicBossCamera(float* vp, float* d, float* offset);
 #endif
     void OnThinkDamage();
-#ifndef VERSION_JP
     void OnThinkChase();
     void OnThinkSkill();
     void OnThinkEscape();
-#endif
     void OnThinkTransfer();
     void OnThinkBackDash();
     void OnThinkLightBall();
     void OnThinkWave();
     void OnThinkCharm();
     void OnThinkEyeLaser();
-#ifdef VERSION_JP
-    void OnThinkChase();
-#endif
     void OnThinkDead();
     void OnThinkDrain();
     void OnThinkEpitaph();
     void OnThinkEpitaphWave();
-#ifndef VERSION_JP
     void OnThinkDataDrainAtk();
     void OnThinkMagic();
-#endif
-}; /* size 0x293d0, JP 0x293E0 */
-#ifdef VERSION_JP
-typedef char check_size_ccBoss06[sizeof(ccBoss06) == 0x293E0 ? 1 : -1];
-
-static char* BOSS06AnmTbl[18] = {
-    "ANM_ex61nut0", "ANM_ex61dmg0", "ANM_ex61dmg1", "ANM_ex61atc0", "ANM_ex61atc1", "ANM_ex61mag0", 0, 0, 0, 0, 0, 0, "ANM_ex6xnut0", "ANM_ex6xatc0", "ANM_ex6xdea0", 0,
-    0, 0,
-};
-#else
+}; /* size 0x293d0 */
 typedef char check_size_ccBoss06[sizeof(ccBoss06) == 0x293d0 ? 1 : -1];
 
+#ifndef VERSION_JP
 static inline void HideCommandTarget(ccBoss* bs)
 {
     bs->EraseCmndTarget();
@@ -142,12 +104,17 @@ static inline void ShowCommandTarget(ccBoss* bs)
         ccMenu->cursolOff = 0;
     }
 }
+#endif
 
 inline void OpenDrainMenu(ccMenuCtrl* m, int n)
 {
     m->streamNum = 98;
     m->streamFlag = 1 << n;
+#ifdef VERSION_JP
+    m->openReqNum = 0x1048;
+#else
     m->openReqNum = 0x104A;
+#endif
     m->mode = 0;
     m->firstTime = 1;
 }
@@ -187,7 +154,6 @@ static int boss06SuperActTbl[1] = { -1 };
 static int boss06ExpertActTbl[21] = { 2, 150, 17, 3, 10, -1, 2, 60, 4, 15, 3, 2, 120, 18, 3, 14, 2, 150, 4, 1, -1 };
 
 static int boss6EpitaphActTbl[18] = { 2, 90, 4, 1, 3, 2, 60, 18, 1, 2, 60, 10, -1, 2, 60, 11, 151, -1 };
-#endif
 
 static float g_sinRot;
 
@@ -222,9 +188,7 @@ void ccThBoss06(ccTscb* tscb)
     tscb->param[1] = (spointer)bs;
     do {
         tscb->Breath(1);
-#ifndef VERSION_JP
         font->SetType(0);
-#endif
 
         bs->Main();
     } while (!bs->CheckExit());
@@ -237,12 +201,8 @@ void ccThBoss06(ccTscb* tscb)
 
 ccBoss06::ccBoss06()
 {
-#ifdef VERSION_JP
-    SetBaseParam(ccGetBossParam(5), &param);
-#else
     SetBaseParam(ccGetBossParam(5), &param); // FAKEMATCH: the original expression that loads this before the table assignment is unknown.
     GetCondition();
-#endif
 
     actAnmTbl = BOSS06AnmTbl;
 
@@ -273,11 +233,7 @@ ccBoss06::ccBoss06()
 
     anm = new ccAnm;
 
-#ifdef VERSION_JP
-    ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
-#else
     ChangeAction(BOSS_ACT_NEUTRAL, 0, 1);
-#endif
 
     anmw = new ccAnm;
 
@@ -296,27 +252,10 @@ ccBoss06::ccBoss06()
     m_stageEff = -1;
     sceVu0UnitVector(m_ballPos);
     m_bLaserEnd = 0;
-#ifdef VERSION_JP
-    m_dmgCount = 0;
-    m_actPattern = 0;
-    for (int i = 0; i < 8; i++) {
-        m_patCount[i] = 0;
-    }
-    m_forceCount = 0;
-    m_bHighDrive = 0;
-    m_bLightBallAtOne = 0;
-    m_effDead = 0;
-    m_forceCount = 0;
-    m_actPattern = 0;
-    memset(m_patCount, 0, sizeof(m_patCount));
-    m_bHighDrive = 0;
-    m_dmgCount = 0;
-#else
     m_skillID = 0;
     m_effStart = 0;
     m_effDead = 0;
     m_prevActNum = 0;
-#endif
 
     m_orgBlurParamFunc = 0;
 
@@ -324,10 +263,6 @@ ccBoss06::ccBoss06()
     InitAfterImage(anm, 32);
     InitBossEffect(32);
     InitStageEffect();
-
-#ifdef VERSION_JP
-    _InitPattern();
-#endif
 
     InitBossCamera(250.0f, 1000.0f);
 
@@ -338,9 +273,7 @@ ccBoss06::ccBoss06()
 
     SetBlendTypeAfterImage(0);
 
-#ifndef VERSION_JP
     SetPatternMode(0);
-#endif
 }
 
 ccBoss06::~ccBoss06()
@@ -351,13 +284,6 @@ ccBoss06::~ccBoss06()
     delete anmBall;
 }
 
-#ifdef VERSION_JP
-void ccBoss06::_InitPattern()
-{
-    m_actPattern = 0;
-    memset(m_patCount, 0, 3 * sizeof(int));
-}
-#else
 void ccBoss06::SetPatternMode(int m)
 {
     int* tbl[4] = { boss06NormalActTbl, boss06SuperActTbl, boss06ExpertActTbl, boss6EpitaphActTbl };
@@ -509,18 +435,15 @@ int ccBoss06::ExecPatternIndex(int* _patTbl, int _index)
 
     return index;
 }
-#endif
 
 void ccBoss06::Main()
 {
     ccBoss::Main();
     condition.hold = 0;
 
-#ifndef VERSION_JP
     if ((lockPlayer || m_bEraseTarget) && !CheckEpitaph() && ((ccBossParam*)personality)->PPcount > 0) {
         ((ccBossParam*)personality)->PPcount++;
     }
-#endif
 }
 
 void ccBoss06::Action()
@@ -560,11 +483,7 @@ void ccBoss06::Think()
 
         OnThinkEyeLaser();
         break;
-#ifdef VERSION_JP
-    case 20:
-#else
     case BOSS_ACT_CHASE:
-#endif
 
         OnThinkChase();
         break;
@@ -584,22 +503,13 @@ void ccBoss06::Think()
 
         OnThinkEpitaphWave();
         break;
-#ifdef VERSION_JP
-    case 21:
-#else
     case 20:
-#endif
 
         OnThinkBackDash();
         break;
-#ifdef VERSION_JP
-    case 22:
-#else
     case 21:
-#endif
         OnThinkTransfer();
         break;
-#ifndef VERSION_JP
     case BOSS_ACT_ESCAPE:
 
         OnThinkEscape();
@@ -616,23 +526,15 @@ void ccBoss06::Think()
 
         OnThinkMagic();
         break;
-#endif
     default:
 
-#ifdef VERSION_JP
-        ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
-#else
         ChangeAction(BOSS_ACT_NEUTRAL, 0, 1);
-#endif
         break;
     }
 }
 
 void ccBoss06::Affect()
 {
-#ifdef VERSION_JP
-    ccBoss::Affect();
-#else
     signed short hp;
     signed short mhp;
     signed short p0;
@@ -641,19 +543,11 @@ void ccBoss06::Affect()
     hp = HP;
     mhp = GetMaxHP();
     p0 = GetAffectParam(0);
-#endif
 
     switch (affectType) {
     case 1:
     case 3:
 
-#ifdef VERSION_JP
-        m_dmgCount++;
-        if (!m_bHighDrive && GetPP() >= (GetMaxPP() >> 1)) {
-            m_bHighDrive = 1;
-            m_bLightBallAtOne = 1;
-        }
-#else
         if (checkPartyAnnihilation() || compulsionGameOver) {
             break;
         }
@@ -680,8 +574,10 @@ void ccBoss06::Affect()
             ccClearSpcCondition();
 
             ClearCondition();
+#ifndef VERSION_JP
             moveSpd = 0.0f;
             sceVu0UnitVector(moveVector);
+#endif
             ChangeAction(BOSS_ACT_DEAD, 2, 1);
         }
 
@@ -689,7 +585,11 @@ void ccBoss06::Affect()
             stopCounter = m_stopCounter;
             stopTime = m_stopTime;
 
+#ifdef VERSION_JP
+            ChangeAction((unsigned char)((ccSys->count & 1) ? 1 : 2), 0, 1);
+#else
             ChangeAction((ccSys->count & 1) ? (unsigned char)1 : (unsigned char)2, 0, 1);
+#endif
 
             m_stopTime = stopTime;
             m_stopCounter = stopCounter;
@@ -704,12 +604,10 @@ void ccBoss06::Affect()
     default:
 
         ccBoss::Affect();
-#endif
         break;
     }
 }
 
-#ifndef VERSION_JP
 void ccBoss06::ChangeAction(short n, short forbid, int af)
 {
     int chg = 0;
@@ -747,176 +645,14 @@ void ccBoss06::ChangeAction(short n, short forbid, int af)
         }
     }
 }
-#endif
 
 void ccBoss06::OnThinkNeutral()
 {
-#ifdef VERSION_JP
-    short type;
-#endif
     ccSetDirc(&dirc[2], targetDirc, 0x100);
 
     moveSpd = 0.0f;
     ZERO_VECTOR(moveVector);
 
-#ifdef VERSION_JP
-    if (stop || condition.hold) {
-        return;
-    }
-
-    type = GetPP() > (GetMaxPP() >> 1) ? 3 : 0;
-    targetChar = SelectTarget(type, 999999.0f);
-    if (!targetChar) {
-        SetStopTime(30);
-        return;
-    }
-    CalcTargetInfo();
-    if (!IsValidArea(posP)) {
-        ChangeAction(22, 3, 0);
-        return;
-    }
-
-    if (m_dmgCount > 30) {
-        if (m_bHighDrive) {
-            short act;
-            int r = abs(ccRand() & 255);
-            if (r < 128) {
-                act = 4;
-            }
-            else if (r < 192) {
-                act = 21;
-            }
-            else if (r < 250) {
-                act = 3;
-            }
-            else {
-                act = 5;
-            }
-            ChangeAction(act, 3, 4);
-            m_forceCount++;
-            if (m_forceCount >= 7) {
-                ChangeAction(BOSS_ACT_ATK0, 3, 4);
-                m_forceCount = 0;
-            }
-        }
-        else {
-            int r = abs(ccRand() & 15);
-            if (r < 8) {
-                ChangeAction(BOSS_ACT_ATK3, 3, 0);
-            }
-            else if (r < 13) {
-                ChangeAction(BOSS_ACT_ATK1, 3, 4);
-            }
-            else {
-                ChangeAction(BOSS_ACT_ATK0, 3, 4);
-            }
-        }
-        m_dmgCount = 0;
-        return;
-    }
-
-    if ((short)m_stopTime > 0) {
-        if (m_stopTime) {
-            m_stopTime--;
-        }
-        return;
-    }
-    if (m_bLightBallAtOne) {
-        m_bLightBallAtOne = 0;
-        ChangeAction(BOSS_ACT_ATK0, 3, 4);
-        return;
-    }
-
-    switch (m_actPattern) {
-    case 0:
-        SetStopTime(60);
-        m_actPattern = 1;
-        m_patCount[m_actPattern] = ccRand() % 2 + 2;
-        break;
-    case 1:
-        if (targetDist < 1000.0f) {
-            int r = abs(ccRand() & 255);
-            if (r > 200) {
-                ChangeAction(21, 3, 0);
-            }
-            else {
-                SetStopTime(60);
-            }
-        }
-        else {
-            int r = abs(ccRand() & 1);
-            if (r) {
-                ChangeAction(20, 3, 4);
-            }
-            else {
-                sceVu0FVECTOR tp;
-                sceVu0CopyVector(tp, targetChar->pos);
-                sceVu0CopyVector(m_transferPos, tp);
-                ChangeAction(22, 3, 0);
-            }
-        }
-        if (--m_patCount[m_actPattern] < 0) {
-            m_actPattern = 2;
-            if (m_bHighDrive) {
-                m_patCount[m_actPattern] = ccRand() % 4 + 2;
-            }
-            else {
-                m_patCount[m_actPattern] = 2;
-            }
-        }
-        break;
-    case 2: {
-        short act;
-        if (m_bHighDrive) {
-            if (targetDist < 700.0f) {
-                int r = ccRand() & 255;
-                if (r < 200) {
-                    act = 6;
-                }
-                else if (r < 230) {
-                    act = 4;
-                }
-                else if (r & 1) {
-                    act = 3;
-                }
-                else {
-                    act = 5;
-                }
-            }
-            else {
-                int r = ccRand() & 1;
-                act = r ? 3 : 20;
-            }
-            if (m_forceCount >= 7) {
-                int r = ccRand();
-                act = targetDist < 700.0f ? 3 : 5;
-            }
-        }
-        else {
-            int r = ccRand() & 1;
-            act = r ? 4 : 6;
-        }
-        if (act == 5 || act == 3) {
-            if (m_forceCount < 6) {
-                act = 20;
-            }
-            else {
-                m_forceCount = 0;
-            }
-        }
-        else {
-            m_forceCount++;
-        }
-        ChangeAction(act, 3, 4);
-        SetStopTime((ccRand() & 15) + 30);
-        if (--m_patCount[m_actPattern] < 0) {
-            m_actPattern = 1;
-            m_patCount[m_actPattern] = (ccRand() & 1) + 1;
-        }
-        break;
-    }
-    }
-#else
     if (m_stopTime > 0) {
         if (m_stopCounter++ <= m_stopTime) {
             return;
@@ -939,16 +675,24 @@ void ccBoss06::OnThinkNeutral()
 
         ChangeNextPattern();
     }
-#endif
 }
 
 void ccBoss06::OnThinkDamage()
 {
-#ifdef VERSION_JP
-    OnThinkNeutral();
-#else
     int stopCounter;
     int stopTime;
+#ifdef VERSION_JP
+    if (!actProccess) {
+        actProccess++;
+
+        if (ccSys->count & 1) {
+            ccSeOn3DNote(0xC2, pos, 0x37);
+        }
+        else {
+            ccSeOn3DNote(0xB3, pos, 0x32);
+        }
+    }
+#else
     if (!actProccess) {
         actProccess++;
 
@@ -959,6 +703,7 @@ void ccBoss06::OnThinkDamage()
             ccSeOn3D(0xF3, pos);
         }
     }
+#endif
 
     stopCounter = m_stopCounter;
     stopTime = m_stopTime;
@@ -966,22 +711,13 @@ void ccBoss06::OnThinkDamage()
     if (stopTime > 0 && stopTime != stopCounter) {
         stopCounter++;
     }
-#endif
     if (anmStatus) {
-#ifdef VERSION_JP
-        ChangeAction(BOSS_ACT_NEUTRAL, 0, 4);
-#else
         ChangeAction(BOSS_ACT_NEUTRAL, 0, 1);
-#endif
     }
-
-#ifndef VERSION_JP
     m_stopTime = stopTime;
     m_stopCounter = stopCounter;
-#endif
 }
 
-#ifndef VERSION_JP
 void ccBoss06::OnThinkChase()
 {
     int cnt = actCount++;
@@ -1004,7 +740,11 @@ void ccBoss06::OnThinkChase()
         }
         CalcTargetInfo();
 
+#ifdef VERSION_JP
+        EraseCmndTarget();
+#else
         HideCommandTarget(this);
+#endif
 
         moveDirc = targetDirc;
         moveSpd = 100.0f;
@@ -1015,19 +755,28 @@ void ccBoss06::OnThinkChase()
 
     case 1:
         if (targetDist < 300.0f || cnt > 300) {
+#ifdef VERSION_JP
+            EntryCmndTarget();
+#else
             ShowCommandTarget(this);
+#endif
             ChangeNextPattern();
             return;
         }
+
+#ifndef VERSION_JP
         if (!IsValidArea(posP)) {
             ShowCommandTarget(this);
             ExecPattern(6, 500, 0, 0);
             return;
         }
+#endif
         break;
     }
 
+#ifndef VERSION_JP
     moveDirc = targetDirc;
+#endif
     dirc[2] = moveDirc;
 }
 
@@ -1038,7 +787,11 @@ void ccBoss06::OnThinkDashCenter()
 
     switch (actProccess) {
     case 0:
+#ifdef VERSION_JP
+        EraseCmndTarget();
+#else
         HideCommandTarget(this);
+#endif
         actProccess++;
         ccSeOn3D(0xE5, pos);
         break;
@@ -1068,13 +821,40 @@ void ccBoss06::OnThinkDashCenter()
         actCount++;
         break;
     case 2:
+#ifdef VERSION_JP
+        EntryCmndTarget();
+#else
         ShowCommandTarget(this);
+#endif
         ChangeNextPattern();
         break;
     }
 }
 
 // MagicCamera through the boss camera's free mode.
+#ifdef VERSION_JP
+inline void MagicCamera(float* vp, float* d, float* offset)
+{
+    sceVu0FMATRIX mat;
+    sceVu0FVECTOR cp;
+    sceVu0FVECTOR op;
+    sceVu0FVECTOR vpP;
+    sceVu0FVECTOR cpP;
+
+    sceVu0UnitMatrix(mat);
+    sceVu0RotMatrixZ(mat, mat, -1.5707964f);
+    sceVu0RotMatrixX(mat, mat, d[0]);
+    sceVu0RotMatrixY(mat, mat, d[1]);
+    sceVu0RotMatrixZ(mat, mat, d[2]);
+    sceVu0ApplyMatrix(op, mat, offset);
+    ccTransPosW2P(vpP, vp);
+    sceVu0AddVector(cpP, op, vpP);
+    ccTransPosP2W(cp, cpP);
+    changeCamera(3);
+    cameraSetPos(cp, 3);
+    cameraSetView(vp, 3);
+}
+#else
 inline void ccBoss06::MagicBossCamera(float* vp, float* d, float* offset)
 {
     sceVu0FMATRIX mat;
@@ -1095,6 +875,7 @@ inline void ccBoss06::MagicBossCamera(float* vp, float* d, float* offset)
     bossCam->SetMode(5, 0.0f, 0, 0);
     bossCam->SetFreeCamPosView(cp, vp);
 }
+#endif
 
 void ccBoss06::OnThinkSkill()
 {
@@ -1129,9 +910,15 @@ void ccBoss06::OnThinkSkill()
         sceVu0UnitVector(offset);
         offset[0] = 1000.0f;
 
+#ifdef VERSION_JP
+        MagicCamera(vp, d, offset);
+
+        EraseCmndTarget();
+#else
         MagicBossCamera(vp, d, offset);
 
         HideCommandTarget(this);
+#endif
         LockPlayer(1);
         {
             int s[3] = { 0x9D, 0x9E, 0xA0 };
@@ -1156,10 +943,17 @@ void ccBoss06::OnThinkSkill()
             m_effStart = 0;
         }
         if (count >= 15 && !m_effStart) {
+#ifdef VERSION_JP
+            EntryCmndTarget();
+
+            ccItemSkillCompel(this, targetChar, m_skillID, 0);
+            EraseCmndTarget();
+#else
             ShowCommandTarget(this);
 
             ccItemSkillCompel(this, targetChar, m_skillID, 0);
             HideCommandTarget(this);
+#endif
 
             actCount = 0;
             actProccess++;
@@ -1178,9 +972,15 @@ void ccBoss06::OnThinkSkill()
 
         if (count == 15) {
             UnlockPlayer();
+#ifdef VERSION_JP
+            EntryCmndTarget();
+
+            changeCamera(2);
+#else
             ShowCommandTarget(this);
 
             bossCam->SetMode(6, 0.0f, 0, 0);
+#endif
 
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             if (_g_bossEffManager) {
@@ -1257,7 +1057,6 @@ void ccBoss06::OnThinkEscape()
 
     dirc[2] = moveDirc;
 }
-#endif
 
 void ccBoss06::OnThinkTransfer()
 {
@@ -1431,12 +1230,10 @@ void ccBoss06::OnThinkLightBall()
     switch (actProccess) {
     case 0: {
         ccOmniLight* light;
-#ifndef VERSION_JP
         sceVu0FVECTOR vp;
         sceVu0FVECTOR d;
         sceVu0FVECTOR offset;
         m_ballSpeed = 100.0f;
-#endif
         anmBallCharge->SetAnm(ccsc, "ANM_ex61efc0", 0);
         anmBall->SetAnm(ccsc, "ANM_ex61efc1", 0);
 
@@ -1455,29 +1252,33 @@ void ccBoss06::OnThinkLightBall()
 
         m_lightRot = ccRandF(3.1415927f);
 
-#ifdef VERSION_JP
-        LockPlayer(0);
-#else
         LockPlayer(1);
+#ifdef VERSION_JP
+        EraseCmndTarget();
+#else
         HideCommandTarget(this);
+#endif
         if (_g_bossEffManager) {
             _g_bossEffManager->OnCinemaMode(0x15);
         }
 
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
-#endif
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 30000);
 
-#ifndef VERSION_JP
         sceVu0CopyVector(vp, pos);
         sceVu0CopyVector(d, dirc);
         d[2] = targetDirc;
         sceVu0UnitVector(offset);
         offset[0] = 2000.0f;
         vp[2] += 300.0f;
+#ifdef VERSION_JP
+        MagicCamera(vp, d, offset);
+#else
         MagicBossCamera(vp, d, offset);
+#endif
 
         dirc[2] = targetDirc;
+#ifndef VERSION_JP
         ccSeOn(0xF2);
 #endif
 
@@ -1556,11 +1357,7 @@ void ccBoss06::OnThinkLightBall()
             tan -= 6.2831855f;
         }
 
-#ifdef VERSION_JP
-        v[0] = 100.0f;
-#else
         v[0] = m_ballSpeed;
-#endif
         sceVu0RotMatrixY(mat, mat, tan);
         sceVu0RotMatrixZ(mat, mat, targetDirc);
         sceVu0RotMatrixZ(mat, mat, -1.5707964f);
@@ -1574,7 +1371,6 @@ void ccBoss06::OnThinkLightBall()
         anmBall->SetMatrix_PosRotZYX(m_ballPos, dirc);
         anmBall->Draw();
 
-#ifndef VERSION_JP
         if (anm->frameNow == 140) {
             sceVu0FVECTOR vp;
             sceVu0FVECTOR d;
@@ -1584,7 +1380,11 @@ void ccBoss06::OnThinkLightBall()
             sceVu0UnitVector(offset);
             offset[0] = 1500.0f;
             offset[2] = 100.0f;
+#ifdef VERSION_JP
+            MagicCamera(vp, d, offset);
+#else
             MagicBossCamera(vp, d, offset);
+#endif
             vp[2] += 200.0f;
         }
 
@@ -1592,46 +1392,28 @@ void ccBoss06::OnThinkLightBall()
         if (m_ballSpeed > 500.0f) {
             m_ballSpeed = 500.0f;
         }
-#endif
         if (m_ballPos[2] <= 0.0f) {
             actProccess++;
 
-#ifdef VERSION_JP
-            for (int i = 0; i < 3; i++) {
-                ccChar* ch = ccPartyManager.GetMemberChar(i);
-                if (ch) {
-                    sceVu0FVECTOR tposP;
-                    sceVu0CopyVector(tposP, ch->posP);
-                    if (ccGetDist(posP, tposP) < 2000.0f) {
-                        ch->EntryAffect(this, 1, 0, 0, 0);
-                    }
-                }
-            }
-#else
             ccBossSkillDamage(this, targetPos, 21);
-#endif
 
             m_ballPos[2] = 0.0f;
             ccBossEffLightBallShockCreate(m_ballPos);
 #ifndef VERSION_JP
             ccSeOnNote(0x23, 0x3C);
+#endif
 
             actCount = 0;
-#endif
         }
         break;
     }
     case 3:
-#ifdef VERSION_JP
-        if (anmStatus) {
-            UnlockPlayer();
-            EndStageEffect(m_stageEff, 0x64000000, 15);
-            ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
-            ZERO_VECTOR(moveVector);
-        }
-#else
         if (actCount++ >= 60 && anmStatus) {
+#ifdef VERSION_JP
+            changeCamera(2);
+#else
             bossCam->SetMode(6, 0.0f, 0, 0);
+#endif
             EndStageEffect(m_stageEff, 0x64000000, 15);
             actCount = 0;
             actProccess++;
@@ -1645,11 +1427,14 @@ void ccBoss06::OnThinkLightBall()
             }
 
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
+#ifdef VERSION_JP
+            EntryCmndTarget();
+#else
             ShowCommandTarget(this);
+#endif
             UnlockPlayer();
             ChangeNextPattern();
         }
-#endif
         break;
     }
     worldman->SetActiveLayer(0);
@@ -1660,9 +1445,7 @@ void ccBoss06::OnThinkWave()
     int aws;
     sceVu0FVECTOR p;
     sceVu0FVECTOR s;
-#ifndef VERSION_JP
     sceVu0FVECTOR v;
-#endif
     switch (actProccess) {
     case 0:
 
@@ -1684,27 +1467,12 @@ void ccBoss06::OnThinkWave()
             scFadeDef->EntryFlash(15, 0x00E0FFFF);
         }
 
-#ifdef VERSION_JP
-        if (actCount++ == 15) {
-            for (int i = 0; i < 3; i++) {
-                ccChar* ch = ccPartyManager.GetMemberChar(i);
-                if (ch) {
-                    sceVu0FVECTOR tposP;
-                    sceVu0CopyVector(tposP, ch->posP);
-                    if (ccGetDist(posP, tposP) < 1800.0f) {
-                        ch->EntryAffect(this, 1, 0, 0, 0);
-                    }
-                }
-            }
-        }
-#else
         else if (actCount++ == 15) {
             condition.drainSP = 100;
             ccBossSkillDamage(this, pos, 22);
             condition.drainHP = 0;
             condition.drainSP = 0;
         }
-#endif
 
         aws = anmw->AnimateForward();
 
@@ -1716,14 +1484,9 @@ void ccBoss06::OnThinkWave()
         DrawParts(anmw, 0);
 
         if (aws && anmStatus) {
-#ifdef VERSION_JP
-            ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
-#else
             ChangeNextPattern();
-#endif
         }
 
-#ifndef VERSION_JP
         if (checkCameraShakeRange(pos)) {
             v[0] = 35.0f;
             v[1] = 35.0f;
@@ -1734,42 +1497,26 @@ void ccBoss06::OnThinkWave()
                 bossCam->QuakeCam(v);
             }
         }
-#endif
         break;
     }
 }
 
 void ccBoss06::OnThinkCharm()
 {
-#ifdef VERSION_JP
-    unsigned int col = 0x64000000;
-#else
     unsigned int col;
     col = 0x64FF7FFF;
-#endif
 
     if ((anm->frameNow & 7) == 0) {
         ENTRYAFTERIMAGE_T t;
         t.color = -1;
-#ifdef VERSION_JP
-        t.colorSpd = t.colorAlpha = 0.0f;
-        t.transparency = 1.0f;
-        t.transSpd = -1.0f / 30.0f;
-#else
         t.colorSpd = 0.0f;
         t.colorAlpha = 0.0f;
         t.transparency = 1.0f;
         t.transSpd = -0.033333335f;
-#endif
         EntryAfterImage(&t);
     }
 
     switch (actProccess) {
-#ifdef VERSION_JP
-    case 0:
-        m_stageEff = BeginStageEffect(col, 15, 15, 30000);
-        actProccess++;
-#else
     case 0: {
         ccChar* ch;
 
@@ -1790,7 +1537,11 @@ void ccBoss06::OnThinkCharm()
         }
 
         LockPlayer(1);
+#ifdef VERSION_JP
+        EraseCmndTarget();
+#else
         HideCommandTarget(this);
+#endif
         if (_g_bossEffManager) {
             _g_bossEffManager->OnCinemaMode(0x45);
         }
@@ -1807,7 +1558,11 @@ void ccBoss06::OnThinkCharm()
         offset[0] = 1000.0f;
         offset[2] = 150.0f;
         vp[2] += 200.0f;
+#ifdef VERSION_JP
+        MagicCamera(vp, d, offset);
+#else
         MagicBossCamera(vp, d, offset);
+#endif
 
         actProccess++;
 
@@ -1815,6 +1570,7 @@ void ccBoss06::OnThinkCharm()
     }
     case 1:
 
+#ifndef VERSION_JP
         if (anm->frameNow == 2) {
             ccSeOnNote(0xF2, 0x3B);
         }
@@ -1824,6 +1580,7 @@ void ccBoss06::OnThinkCharm()
         else if (anm->frameNow == 70) {
             ccSeOnNote(0xF2, 0x3C);
         }
+#endif
         if (anm->frameNow == 95) {
             ccChar* ch;
             int i;
@@ -1850,33 +1607,22 @@ void ccBoss06::OnThinkCharm()
 
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
 
+#ifdef VERSION_JP
+            changeCamera(2);
+
+            UnlockPlayer();
+            EntryCmndTarget();
+#else
             bossCam->SetMode(6, 0.0f, 0, 0);
 
             UnlockPlayer();
             ShowCommandTarget(this);
+#endif
 
             ChangeNextPattern();
         }
-#endif
         break;
     }
-
-#ifdef VERSION_JP
-    if (anmStatus) {
-        if (ccCheckTarget(targetChar)) {
-            ccSkillRequest(this, targetChar, 0x9F);
-        }
-        EndStageEffect(m_stageEff, col, 15);
-        ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
-    }
-    else if (ccCheckTarget(targetChar)) {
-        targetChar->EntryAffect(this, 6, 0, 0, 0);
-    }
-    else {
-        EndStageEffect(m_stageEff, col, 15);
-        ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
-    }
-#endif
 }
 
 void ccBoss06::OnThinkEyeLaser()
@@ -1917,41 +1663,6 @@ void ccBoss06::OnThinkEyeLaser()
     }
 }
 
-#ifdef VERSION_JP
-void ccBoss06::OnThinkChase()
-{
-    ccChar* ch;
-
-    if (stop || condition.hold) {
-        moveSpd = 0.0f;
-        ZERO_VECTOR(moveVector);
-        return;
-    }
-
-    ccSetDirc(&moveDirc, targetDirc, 0x100);
-    SpdUp(30.0f, 30.0f);
-    dirc[2] = moveDirc;
-    if (actCount++ == 10) {
-        actCount = 0;
-        SetBlendTypeAfterImage(1);
-        EntryAfterImage(0);
-        SetBlendTypeAfterImage(0);
-    }
-    ch = SelectTarget(0, 999999.0f);
-    if (ch) {
-        sceVu0FVECTOR p;
-        sceVu0CopyVector(p, ch->posP);
-        if (ccGetDist(p, posP) < 700.0f) {
-            SetStopTime(30);
-            ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
-        }
-    }
-    else {
-        ChangeAction(BOSS_ACT_NEUTRAL, 1, 4);
-    }
-}
-#endif
-
 void ccBoss06::OnThinkDead()
 {
     switch (actProccess) {
@@ -1970,15 +1681,6 @@ void ccBoss06::OnThinkDead()
     }
 }
 
-#ifdef VERSION_JP
-void ccBoss06::OnThinkDrain()
-{
-    _InitPattern();
-    cheatHP = 0;
-    ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
-    moveSpd = 0.0f;
-}
-#else
 void ccBoss06::OnThinkDrain()
 {
     cheatHP = 0;
@@ -1991,46 +1693,9 @@ void ccBoss06::OnThinkDrain()
     ChangeAction(BOSS_ACT_EPITAPH, 3, 1);
     moveSpd = 0.0f;
 }
-#endif
 
 void ccBoss06::OnThinkEpitaph()
 {
-#ifdef VERSION_JP
-    if (stop || condition.hold) {
-        return;
-    }
-
-    targetChar = SelectTarget(0, 999999.0f);
-    if (!targetChar) {
-        SetStopTime(30);
-        return;
-    }
-    CalcTargetInfo();
-    if ((short)m_stopTime > 0) {
-        if (m_stopTime) {
-            m_stopTime--;
-        }
-        return;
-    }
-    switch (m_actPattern) {
-    case 0:
-        SetStopTime(30);
-        m_actPattern = 1;
-        break;
-    case 1:
-        SetStopTime((ccRand() & 31) + 30);
-        if (m_patCount[m_actPattern]++ >= 3) {
-            m_patCount[m_actPattern] = 0;
-            m_actPattern = 2;
-        }
-        break;
-    case 2:
-        ChangeAction(BOSS_ACT_EPITAPH_ATK, 3, 4);
-        m_patCount[m_actPattern] = 0;
-        m_actPattern = 1;
-        break;
-    }
-#else
     int count = actCount++;
 
     moveSpd = 0.0f;
@@ -2059,15 +1724,12 @@ void ccBoss06::OnThinkEpitaph()
 
         ChangeNextPattern();
     }
-#endif
 }
 
 void ccBoss06::OnThinkEpitaphWave()
 {
     int aws;
-#ifndef VERSION_JP
     sceVu0FVECTOR v;
-#endif
     switch (actProccess) {
     case 0:
         anmw->SetAnm(ccscEff, "ANM_xx11wave", 0);
@@ -2095,36 +1757,18 @@ void ccBoss06::OnThinkEpitaphWave()
             scFadeDef->EntryFlash(15, 0x80E0FFFF);
         }
         else if (actCount == 15) {
-#ifdef VERSION_JP
-            for (int i = 0; i < 3; i++) {
-                ccChar* ch = ccPartyManager.GetMemberChar(i);
-                if (ch) {
-                    sceVu0FVECTOR tposP;
-                    sceVu0CopyVector(tposP, ch->posP);
-                    if (ccGetDist(tposP, posP) < 1800.0f) {
-                        ch->EntryAffect(this, 1, 0, 0, 0);
-                    }
-                }
-            }
-#else
             condition.drainSP = 100;
             ccBossSkillDamage(this, pos, 22);
             condition.drainSP = condition.drainHP = 0;
-#endif
         }
 
         aws = anmw->AnimateForward();
         anmw->SetMatrix_PosRotZYX(pos, dirc);
         anmw->Draw();
         if (anmStatus && aws) {
-#ifdef VERSION_JP
-            ChangeAction(BOSS_ACT_EPITAPH, 3, 4);
-#else
             ChangeAction(BOSS_ACT_EPITAPH, 3, 1);
-#endif
         }
 
-#ifndef VERSION_JP
         if (checkCameraShakeRange(pos)) {
             v[0] = 35.0f;
             v[1] = 35.0f;
@@ -2135,12 +1779,10 @@ void ccBoss06::OnThinkEpitaphWave()
                 bossCam->QuakeCam(v);
             }
         }
-#endif
         break;
     }
 }
 
-#ifndef VERSION_JP
 void ccBoss06::OnThinkDataDrainAtk()
 {
     int pn;
@@ -2157,7 +1799,11 @@ void ccBoss06::OnThinkDataDrainAtk()
         CalcTargetInfo();
 
         LockPlayer(0);
+#ifdef VERSION_JP
+        EraseCmndTarget();
+#else
         HideCommandTarget(this);
+#endif
         if (_g_bossEffManager) {
             _g_bossEffManager->OnCinemaMode(-1);
         }
@@ -2178,7 +1824,11 @@ void ccBoss06::OnThinkDataDrainAtk()
 
         if (ccMenu->CheckMenuType() == -1) {
             UnlockPlayer();
+#ifdef VERSION_JP
+            EntryCmndTarget();
+#else
             ShowCommandTarget(this);
+#endif
 
             if (ccCheckTarget(targetChar) && !targetChar->condition.dead) {
                 targetChar->EntryAffect(this, 13, 0, 0, 0);
@@ -2209,7 +1859,11 @@ void ccBoss06::OnThinkMagic()
         ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
         m_stageEff = BeginStageEffect(0x64000000, 15, 15, 3000);
         LockPlayer(1);
+#ifdef VERSION_JP
+        EraseCmndTarget();
+#else
         HideCommandTarget(this);
+#endif
         {
             int tbl[4] = { 0xE4, 0xDC, 0xCC, 0x104 };
 
@@ -2229,7 +1883,11 @@ void ccBoss06::OnThinkMagic()
         sceVu0UnitVector(offset);
         offset[0] = 2000.0f;
 
+#ifdef VERSION_JP
+        MagicCamera(vp, d, offset);
+#else
         MagicBossCamera(vp, d, offset);
+#endif
 
         actProccess++;
 
@@ -2275,14 +1933,22 @@ void ccBoss06::OnThinkMagic()
             if (_g_bossEffManager) {
                 _g_bossEffManager->OffCinemaMode();
             }
+
+#ifdef VERSION_JP
+            EntryCmndTarget();
+#else
             ShowCommandTarget(this);
+#endif
 
             ((EVENTAREAB0*)worldman->eventmap)->SwitchLayer();
             UnlockPlayer();
+#ifdef VERSION_JP
+            changeCamera(2);
+#else
             bossCam->SetMode(6, 0.0f, 0, 0);
+#endif
 
             ChangeNextPattern();
         }
     }
 }
-#endif

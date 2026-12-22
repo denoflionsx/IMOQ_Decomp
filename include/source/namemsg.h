@@ -86,8 +86,8 @@ static char* STR_PARODY = "패러디 모드";
 static char* STR_STR_MODE = "무비 모드";
 static char* STR_SND_MODE = "사운드 모드";
 static char* STR_NOFLG_DETA = "클리어 플래그 없음";
-static char* STR_STR_LOCK = "#YＶｏｌ．\0　\0#Y클리어 후#W에 관람가능\0지금까지 입수한 \0영상을 관람\\0바탕화면의 ＢＧＭ을 \0변경\\0？？？\0#Y클리어 후#W에 관람가능\0패러디모드에서는\0 사용할 수 없습니다\0음성을 영어로 설정한 상태에서는\0본 영상을 볼 수 없습니다\0본 영상을 보기 위해서는\0옵션 메뉴에서 「음성」을\0「일본어」로 설정하여 주십시오\0또는, 해당되는 영상이 들어있는\0디스크를 삽입해 주십시오\0";
-static char* STR_MAIL = "새로운 메일이 있습니다\0새로운 메일은 없습니다\0";
+static char* STR_STR_LOCK = "#YＶｏｌ．\0　\0#Y클리어 후#W에 관람가능\0지금까지 입수한 \0영상을 관람\0바탕화면의 ＢＧＭ을 \0변경\0？？？\0#Y클리어 후#W에 관람가능\0패러디모드에서는\0 사용할 수 없습니다\0음성을 영어로 설정한 상태에서는\0본 영상을 볼 수 없습니다\0본 영상을 보기 위해서는\0옵션 메뉴에서 「음성」을\0「일본어」로 설정하여 주십시오\0또는, 해당되는 영상이 들어있는\0디스크를 삽입해 주십시오\0";
+static char* STR_MAIL = "통의 새로운 메일이 있습니다\0새로운 메일은 없습니다\0";
 static char* STR_WARNING = "音?み入力してください\0";
 #else
 // Multiline prompts use NUL-separated lines. STR_WARNING is Shift-JIS.
@@ -113,14 +113,10 @@ static char* STR_STR_MODE = "Movie Mode";
 static char* STR_SND_MODE = "Sound Mode";
 static char* STR_NOFLG_DETA = "No Data Flag";
 static char* STR_STR_LOCK = "#YClear the game#W\0for #YVol.\0#W movies.\0Watch movies \0you've obtained.\0"
-#ifdef VERSION_PAL
                             "Change desktop \0music.\0???\0#YClear the game#W.\0Cannot be used in\0Parody Mode.\0"
                             "This movie cannot be viewed\0in Japanese.\0To view movies from a previous part\0"
                             "in Japanese, please use the\0corresponding disc.\0Otherwise switch the voiceover\0"
                             "to English.\0\0";
-#else
-                            "Change desktop \0music.\0???\0#YClear the game#W.\0Cannot be used in\0Parody Mode.\0";
-#endif
 static char* STR_MAIL = "You have \0 new mail.\0No new mail.\0 new mails.\0";
 static char* STR_WARNING = "\x89\xB9\x93\xC7\x82\xDD\x93\xFC\x97\xCD\x82\xB5\x82\xC4\x82\xAD\x82\xBE\x82\xB3\x82\xA2\0";
 #endif
@@ -223,8 +219,8 @@ static char* MenuBlock[4] = {
     "戻る　　　　#G決定",
 };
 #elif defined(VERSION_KR)
-static char* STR_NAME = "당신의 성을 입력해 주세요\\0\0";
-static char* STR_SUR_NAME = "당신의 이름을 입력해 주세요\\0\0";
+static char* STR_NAME = "당신의 성을 입력해 주세요\0\0";
+static char* STR_SUR_NAME = "당신의 이름을 입력해 주세요\0\0";
 static char* STR_GAME_NAME = "당신의 게임 캐릭터(ＰＣ)\0의 이름을 입력해주십시오\0";
 static char* STR_NAME_RESET = "성 입력을 리셋합니다\0\0";
 static char* STR_SURNAME_RESET = "이름 입력을 리셋합니다\0\0";
@@ -234,7 +230,7 @@ static char* STR_ALLNAME_RESET = "전 항목의 입력부터 다시합니다\0\0
 static char* STR_ERR_NAME = "문자를 입력하고 결정해 주십시오\0더 이상은 돌아갈 수 없습니다\0그 ＰＣ명은 이미 사용되고 있습니다\0다른 이름을 넣어주십시오\0";
 static char* STR_AFFIRMATION2 = "등록을 확인합니다\0괜찮습니까？\0";
 static char* STR_ENTRY_NAME = "당신의 이름\0";
-static char* STR_ENTRY_GAME_NAME = "당신의 ＰＣ명\\0";
+static char* STR_ENTRY_GAME_NAME = "당신의 ＰＣ명\0";
 static char* STR_INFO_MSG_0 = "더 월드의 유저등록을\0종료합니다\0";
 static char* STR_INFO_MSG_1 = "마지막으로 손님의 이름과 ＰＣ명을\0확인하겠습니다\0";
 static char* STR_INFO_MSG_2 = "유저등록이 승인되었습니다\0\0";

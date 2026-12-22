@@ -186,7 +186,7 @@ char* _dtoa_r(struct _reent* ptr, double _d, int mode, int ndigits, int* decpt, 
     }
 
     // Estimates floor(log10(d)); may be one too high
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     ds = (d2.d - 1.5) * 0.289529654602168 + 0.1760912590558 + i * 0.301029995663981;
 #else
     ds = (d2.d - 1.5) * 0x1.287a7636f4361p-2 + 0x1.68a288b60c8b3p-3 + i * 0.301029995663981;

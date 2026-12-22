@@ -38,7 +38,7 @@ inline void SetNewsState(ccSaveData* s, int no, int state)
     s->webnewsList[no] = state;
 }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
@@ -119,10 +119,8 @@ Web_control::Web_control()
     websize.hi = 206.0f;
     websize.wid = 376.0f;
 
-#ifndef VERSION_JP
     WebFlg = 0;
     NewWebNum = 0;
-#endif
 
     scrweb.x = 358.0f;
     scrweb.y = 12.0f;
@@ -170,11 +168,6 @@ void Web_control::AddHtmlList()
         Flg = saveData->webnewsList[checkListNo];
 
         if (Flg) {
-#ifdef VERSION_JP
-            if (Flg == 3) {
-                HtmlTbl[checkListNo].flg = 3;
-            }
-#else
             switch (Flg) {
             case 3:
 
@@ -187,7 +180,6 @@ void Web_control::AddHtmlList()
                 NewWebNum++;
                 break;
             }
-#endif
             htmllist.push_back(&HtmlTbl[checkListNo]);
             htmlnumber = htmllist.size();
         }
@@ -222,9 +214,10 @@ void Web_control::ResetWebNews()
     KillFlg = 0;
 }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(1)
 #endif
+
 void Web_control::SetData(ccStream* ccsc, ccLayer* layer)
 {
     Layer = layer;
@@ -281,21 +274,12 @@ HtmlData* Web_control::WebList()
     if (ccSys->pad[0].push & saveData->assignPADcancel) {
         Webmode = 4;
     }
-
-#ifdef VERSION_JP
-    else if ((ccSys->pad[0].push & saveData->assignPADok)) {
-        ccSeOn(4);
-        tempHtml = htmllist.at(listNO);
-        Webmode = 2;
-    }
-#else
     else if ((ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         ccSeOn(4);
         tempHtml = htmllist.at(listNO);
         Webmode = 2;
         game->enableReset = 0;
     }
-#endif
 
     return tempHtml;
 }
@@ -312,9 +296,7 @@ void Web_control::HtmlDataSet()
     if (Flg == 1) {
         Webmode = 3;
         pushcnt = pushflg = 0;
-#ifndef VERSION_JP
         game->enableReset = 1;
-#endif
     }
 }
 
@@ -448,19 +430,16 @@ void Web_control::WriteList()
 {
     int counter;
     int n = counter = 0;
-#ifdef VERSION_PAL
-    char colortitle[64] = "";
-#else
+#if defined(VERSION_JP) || defined(VERSION_KR)
     char colortitle[34] = "";
+#else
+    char colortitle[64] = "";
 #endif
     char colorfrom[20] = "";
     HtmlData* Temphtml;
     int csr;
 #ifdef VERSION_JP
     HtmlData** theIterator;
-#elif defined(VERSION_US)
-    HtmlData** theIterator;
-    float kh;
 #else
     std::vector<HtmlData*>::iterator theIterator;
     float kh;
@@ -570,7 +549,7 @@ void Web_control::TimeAlphaCurDraw(int x, int y, int Modeflg, ccMask* MaskData)
 
 void Web_control::SetLength()
 {
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     float h;
 #endif
     float T;
@@ -579,20 +558,20 @@ void Web_control::SetLength()
     float y;
     float moveY;
     float Len;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    T = static_cast<float>(Numremit << 4) / static_cast<float>(htmlnumber << 4);
-
-    Temp = scrsize.hi * T;
-    if (Temp > scrsize.hi) {
-        Temp = scrsize.hi;
-    }
-#else
+#ifdef VERSION_JP
     Len = static_cast<float>(htmlnumber << 4);
     T = static_cast<float>(Numremit << 4) / Len;
 
     h = scrsize.hi * T;
     Temp = h;
     if (h > scrsize.hi) {
+        Temp = scrsize.hi;
+    }
+#else
+    T = static_cast<float>(Numremit << 4) / static_cast<float>(htmlnumber << 4);
+
+    Temp = scrsize.hi * T;
+    if (Temp > scrsize.hi) {
         Temp = scrsize.hi;
     }
 #endif
@@ -659,16 +638,7 @@ void Web_control::SetWebLength()
     int moveY;
     breakRemit = Len = 0.0f;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int mp = MovePoint;
-    float wh = websize.hi;
-    T = mp * (wh / mp) / (float)(Html->hight / mp * mp);
-    Temp = scrweb.hi * T;
-
-    if (Html->hight <= wh) {
-        Temp = scrweb.hi;
-    }
-#else
+#ifdef VERSION_JP
     Len = Html->hight / MovePoint * MovePoint;
     T = Div(MovePoint * (websize.hi / MovePoint), Len);
 
@@ -676,6 +646,15 @@ void Web_control::SetWebLength()
     Temp = scrweb.hi * T;
 
     if (Html->hight <= websize.hi) {
+        Temp = scrweb.hi;
+    }
+#else
+    int mp = MovePoint;
+    float wh = websize.hi;
+    T = mp * (wh / mp) / (float)(Html->hight / mp * mp);
+    Temp = scrweb.hi * T;
+
+    if (Html->hight <= wh) {
         Temp = scrweb.hi;
     }
 #endif
@@ -703,7 +682,6 @@ void Web_control::SetWebLength()
 
     WebScrmask->MakePacket(0, 1);
 }
-
 void Web_control::SetWeb()
 {
     if (delflg) {
@@ -768,11 +746,9 @@ void Web_control::LoadHtml(ccTscb* tscb)
 
 void Web_control::DeleteWeb()
 {
-#ifndef VERSION_JP
     if (Html->flg == 0) {
         NewWebNum--;
     }
-#endif
 
     Html->flg = 1;
 

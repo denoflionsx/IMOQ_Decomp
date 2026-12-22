@@ -20,7 +20,6 @@ public:
 }; /* size 0x1cc */
 typedef char check_size_EVENTAREA03[sizeof(EVENTAREA03) == 0x1cc ? 1 : -1];
 
-#ifndef VERSION_JP
 // Event room 0x7E. It loads no scenery; drawing only sets the menu panel status.
 class EVENTAREA08 : public EVENTAREA {
 public:
@@ -29,6 +28,5 @@ public:
     virtual void Draw();
 }; /* size 0x1c4 */
 typedef char check_size_EVENTAREA08[sizeof(EVENTAREA08) == 0x1c4 ? 1 : -1];
-#endif
 
 #endif

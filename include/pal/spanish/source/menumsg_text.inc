@@ -40,11 +40,19 @@ char* datadrainDemoMenuInfo[2] = {
     "No se verá la demo durante\0la absorción.\0\0",
 };
 
+// Second line of the controller help, shown under ctrlMenuHelp
+char* ctrlMenuCameraHelp[4] = {
+    "",
+    "Rotación de la cámara opuesta a A-1.",
+    "",
+    "Rotación de la cámara opuesta a B-1.",
+};
+
 char* ctrlMenuHelp[4] = {
-    "Configuración actual: #YA-1#W.\0\0\0",
-    "Configuración act.: #YA-2#W.\0Rotación de la cámara opuestaa A-1.\0",
-    "Configuración act.: #YB-1#W.\0\0\0",
-    "Configuración act.: #YB-2#W.\0Rotación de la cámara opuestaa B-1.\0",
+    "Configuración act.: #YA-1#W.",
+    "Configuración act.: #YA-2#W.",
+    "Configuración act.: #YB-1#W.",
+    "Configuración act.: #YB-2#W.",
 };
 
 char* voiceMenuInfo[2] = {
@@ -177,11 +185,11 @@ char* statusMenuStr[6] = {
 char* statusClassStr = "Doble hoja\0Espadachín\0Espada pesada\0Blandidor hacha\0Brazo largo\0Amo de ondas\0";
 
 char* statusMenuHelp[5][15] = {
-    { "Arma equipada\0Botón \x81\xA2: ver estado arma.\0", "Incorporada prot. cabeza\0Botón \x81\xA2: ver estado armadura.\0", "Incorporada prot. cuerpo\0Botón \x81\xA2: ver estado armadura.\0", "Incorporada prot. mano\0Botón \x81\xA2: ver estado armadura.\0", "Incorporada prot. pierna\0Botón \x81\xA2: ver estado armadura.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Poder de ataque.\0\0", "Defensa contra los ataques\0enemigos.\0", "Precisión de ataque.\0\0", "Esquiva los ataques enemigos.\0\0" },
+    { "Arma equipada\0Botón %6: ver estado arma.\0", "Incorporada prot. cabeza\0Botón %6: ver estado armadura.\0", "Incorporada prot. cuerpo\0Botón %6: ver estado armadura.\0", "Incorporada prot. mano\0Botón %6: ver estado armadura.\0", "Incorporada prot. pierna\0Botón %6: ver estado armadura.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Poder de ataque.\0\0", "Defensa contra los ataques\0enemigos.\0", "Precisión de ataque.\0\0", "Esquiva los ataques enemigos.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Poder mágico.\0\0", "Defensa contra la magia\0enemiga.\0", "Precisión mágica.\0\0", "Evita la magia enemiga.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Afecta ataque y defensa\0del Elemento Tierra.\0", "Afecta ataque y defensa\0del Elemento Agua.\0", "Afecta ataque y defensa\0del Elemento Fuego.\0", "Afecta ataque y defensa\0del Elemento Madera.\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Afecta ataque y defensa\0del Elemento Trueno.\0", "Afecta ataque y defensa\0del Elemento Oscuridad.\0", "Evita maldición, sueño, hechizo,\0confusión, y bajada de magia.\0", "Evita veneno, parálisis, lentitud,\0y bajada de físico y elementos.\0" },
-    { "Botón \x81\xA2: ver estado.\0\0", "Botón \x81\x7E: cambiar equipamiento.\0Botón \x81\xA2: ver estado.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Poder de ataque.\0\0", "Defensa contra los ataques\0enemigos.\0", "Precisión de ataque.\0\0", "Esquiva los ataques\0enemigos.\0" },
+    { "Botón %6: ver estado.\0\0", "Botón \x81\x7E: cambiar equipamiento.\0Botón %6: ver estado.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Poder de ataque.\0\0", "Defensa contra los ataques\0enemigos.\0", "Precisión de ataque.\0\0", "Esquiva los ataques\0enemigos.\0" },
 };
 
 char* equipChangeStr[5] = {
@@ -464,16 +472,16 @@ char* pgRaceStatusStr[4] = {
     "Ránkings        1er puesto      2º puesto       3er puesto      ",
     ":",
     "Velocidad         Aceleración     Giro          ",
-    "\x81\x7E \x81\xA2 \x81\x9B %9%A        ",
+    "%8 %5 %6 %9%A        ",
 };
 
 char* itemCompleteMenuStr = "Armas           Protecciones    Objetos         Objetos clave   ";
 
 char* itemCompleteMenuHelp[4] = {
-    "There are no items you can\0register.\0\0",
-    " items were registered to the\0list from your possession.\0\0",
-    " items were registered to the\0list from Elf's Haven.\0\0",
-    "Number of items registered:\0#Y more items need to be registered\0to complete the list.\0",
+    "No tienes objetos para\0registrar.\0\0",
+    " de tus objetos han quedado\0registrados en la lista.\0\0",
+    " objetos del Refugio del elfo\0han quedado registrados en la\0lista.\0\0",
+    "Número de objetos registrados:\0#Y more items need to be registered\0to complete the list.\0",
 };
 
 char* itemCompleteMenuTag[4] = {

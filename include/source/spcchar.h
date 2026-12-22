@@ -136,13 +136,11 @@ public:
     void Initialise();
     int CheckSpc(int spcID);
     int EntrySpc(int spcID);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     int AddSpc(int spcID);
 #endif
     void DelSpc(int listNum);
-#ifndef VERSION_US
     ccStream* AddBodyCcs(int spcID);
-#endif
     void DelBodyCcs(int spcID);
     void DelWeaponCcs(int listNum, int weaponID);
     void ChangeEquip(int category, int listNum, int newEquipID);
@@ -156,13 +154,8 @@ public:
     void SetParty();
     void Reboot();
     void DeleteNoPartyMember();
-#ifdef VERSION_JP
-    void Wakeup();
-    void Sleep();
-#else
     void Wakeup(int p);
     void Sleep(int p);
-#endif
     ccSpcChar* GetCharPtr(int n)
     {
         return registry[n].charPtr;

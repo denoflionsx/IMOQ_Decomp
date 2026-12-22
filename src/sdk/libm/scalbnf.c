@@ -4,7 +4,7 @@
 float scalbnf(float x, int n)
 {
     // 1e30 and 1e-30
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     const float huge = 1.0e30f;
     const float tiny = 1.0e-30f;
 #else

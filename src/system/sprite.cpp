@@ -60,7 +60,7 @@ ulong ccSpriteColorTable[24] = {
     0x80086008, 0x80606000, 0x80006060, 0x80000000, 0x80606060, 0x80805030, 0x80383880, 0x80804080, 0x80488048, 0x80808048, 0x80488080, 0x80105080,
 };
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
@@ -184,14 +184,14 @@ static inline ccDma* PacketTop(ccSprite* s, ccLayer* l)
         }
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    return (s->ctrl & 8) ? (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0) : (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
-#else
+#ifdef VERSION_JP
     if (s->ctrl & 8) {
         return (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0);
     }
 
     return (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
+#else
+    return (s->ctrl & 8) ? (ccDma*)((char*)s->packet + (s->packetNum * (s->nreg + 1) << 4) + 0xA0) : (ccDma*)((char*)s->packet + (s->packetNum * s->nreg << 4) + 0xB0);
 #endif
 }
 
@@ -508,18 +508,10 @@ void ccSprite::MakePacketStr(char* str, int t)
                     s->dvi[0] += l->view->layer_screen[0][0];
                     s->dvi[1] += l->view->layer_screen[1][1];
                 }
-
-#ifdef VERSION_JP
-                s->rgba01 = s->srgba01;
-                s->rgba02 = s->srgba02;
-                s->rgba03 = s->srgba03;
-                s->rgba04 = s->srgba04;
-#else
                 s->rgba01.ul128 = s->srgba01.ul128;
                 s->rgba02.ul128 = s->srgba02.ul128;
                 s->rgba03.ul128 = s->srgba03.ul128;
                 s->rgba04.ul128 = s->srgba04.ul128;
-#endif
             }
             else {
                 if (ctrl & 0x10) {
@@ -532,18 +524,10 @@ void ccSprite::MakePacketStr(char* str, int t)
                         s->dvi[1] -= l->view->layer_screen[1][1];
                     }
                 }
-
-#ifdef VERSION_JP
-                s->rgba01 = s->trgba01;
-                s->rgba02 = s->trgba02;
-                s->rgba03 = s->trgba03;
-                s->rgba04 = s->trgba04;
-#else
                 s->rgba01.ul128 = s->trgba01.ul128;
                 s->rgba02.ul128 = s->trgba02.ul128;
                 s->rgba03.ul128 = s->trgba03.ul128;
                 s->rgba04.ul128 = s->trgba04.ul128;
-#endif
             }
 
             if (ctrl & 8) {
@@ -977,7 +961,7 @@ ccMask::~ccMask()
     }
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 static inline ccDma* PacketTopS(ccSprite* s, ccLayer* l)
 {
     if (!s->packet) {
@@ -1000,28 +984,29 @@ static inline void SendIf(ccSprite* p)
     }
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 // Preserves the packet reloads
 #pragma optimization_level 1
 #endif
+
 void ccMask::SendPacketS()
 {
     SendIf(msp);
     if (!packetNum) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+        (void)PacketTopS(this, LayerOf(this));
+#else
         ccLayer* l = LayerOf(this);
 
         if (!packet) {
             packet = (ccDma*)l->packetCtrl.GetWork((packetSize << 4) + 0x90);
         }
-#else
-        (void)PacketTopS(this, LayerOf(this));
 #endif
     }
     SendPacket();
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 #pragma optimization_level reset
 #endif
 
@@ -1046,7 +1031,7 @@ static inline void SetCtrl(ccSprite* s, int on, int bit)
     }
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 static inline int AlphaOf(ccSprite* s)
 {
     return (s->color[0][1] >> 32) & 0xFF;
@@ -1062,10 +1047,10 @@ void ccMask::MakePacketS(int code, int t)
     msp->SetDrawSize(sx, sy);
     SetPosOf(msp, dx, dy);
     msp->SetColor(ColorOf(this));
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    msp->SetAlpha(AlphaOf(this));
-#else
+#ifdef VERSION_JP
     msp->SetAlpha((color[0][1] >> 32) & 0xFF);
+#else
+    msp->SetAlpha(AlphaOf(this));
 #endif
     msp->transp = transp;
     msp->rot = rot;

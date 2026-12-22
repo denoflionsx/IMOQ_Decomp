@@ -78,7 +78,7 @@ static ccDog* inuPtr;
 static void dogAction(ccChar* p);
 static void inuCheckNote(ccAnmNote* note);
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
 inline ccNoteFunc& NoteFunc(ccAnm* a)
@@ -134,19 +134,19 @@ ccDog::ccDog(ccEntry* ent)
     anmTbl = inuAnmTbl;
 
     ccsc = ent->ccsc;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
-#else
+#ifdef VERSION_JP
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+#else
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 #endif
 
     anm = new ccAnm;
 
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[0], 0), 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    anm->funcNoteProcess = inuCheckNote;
-#else
+#ifdef VERSION_JP
     NoteFunc(anm) = inuCheckNote;
+#else
+    anm->funcNoteProcess = inuCheckNote;
 #endif
 
     actNum = actNumOld = 3;
@@ -391,14 +391,14 @@ inline void EntryDog(int id)
     ep.type = 2;
     ep.id = id;
     ep.area = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ep.areaNum = game->GetTown();
-    ep.floor = game->GetFloor();
-    ep.block = game->GetBlock();
-#else
+#ifdef VERSION_JP
     ep.areaNum = game->town;
     ep.floor = game->floor;
     ep.block = game->block;
+#else
+    ep.areaNum = game->GetTown();
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
 #endif
     ep.entRoot = -1;
     ep.param[0] = ccDog::inuNum;
@@ -408,12 +408,12 @@ inline void EntryDog(int id)
 
 void ccSetDog()
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (game->GetArea() == 0) {
-        switch (game->GetTown()) {
-#else
+#ifdef VERSION_JP
     if (game->area == 0) {
         switch (game->town) {
+#else
+    if (game->GetArea() == 0) {
+        switch (game->GetTown()) {
 #endif
         case 1:
             ccDog::inuNum = 0;

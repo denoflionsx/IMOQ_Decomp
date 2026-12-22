@@ -54,7 +54,11 @@ public:
     {
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    virtual void Modify(ccDrawModelParam* param)
+    {
+    }
+#else
 #ifdef LIBCC3D_IMPL
     virtual void Modify(ccDrawModelParam* param);
 #else
@@ -62,10 +66,6 @@ public:
     {
     }
 #endif
-#else
-    virtual void Modify(ccDrawModelParam* param)
-    {
-    }
 #endif
 }; /* size 0x10 */
 
@@ -628,10 +628,10 @@ public:
         Init(chunk, boneObjTbl, boneObjNum);
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ccObj(ccObjChunk* chunk, ccCoordChunk* coord, ccCoord** boneObjTbl, unsigned int boneObjNum);
-#else
+#ifdef VERSION_JP
     ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum);
+#else
+    ccObj(ccObjChunk* chunk, ccCoordChunk* coord, ccCoord** boneObjTbl, unsigned int boneObjNum);
 #endif
     ccObj(ccObj& orig);
     void SetBoneObjTbl(ccCoord** boneObjTbl, unsigned int boneObjNum);
@@ -1040,9 +1040,7 @@ public:
     ccEffObj(ccEffChunk* chunk, ccCoordChunk* coord);
     void Init(ccEffChunk* chunk);
     void ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk);
-#ifndef VERSION_JP
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
-#endif
     void DrawNoAnm();
     int Animate(int frame);
     void StartAnm();

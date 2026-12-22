@@ -148,7 +148,7 @@ void _printf(const char* fmt, char* ap)
     unsigned long long uval;
     unsigned long long d;
     float f;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr = DIntr();
 #endif
 
@@ -413,7 +413,7 @@ void _printf(const char* fmt, char* ap)
         fmt = p;
     }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (intr) {
         EIntr();
     }

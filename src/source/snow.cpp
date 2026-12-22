@@ -30,13 +30,8 @@ static void calcPos(float* pos, float* direc, float range, float speed)
 
     pos[0] = fieldrand(2600);
     pos[1] = fieldrand(2600);
-#ifdef VERSION_US
-    pos[0] = cp[0] + (pos[0] - 1300.0f);
-    pos[1] = cp[1] + (pos[1] - 1300.0f);
-#else
     pos[0] = cp[0] + (float)(pos[0] - 1300.0f);
     pos[1] = cp[1] + (float)(pos[1] - 1300.0f);
-#endif
     h = worldman->GetHeight(pos[0], pos[1]);
     if (h < 0.0f) {
         h = 0.0f;
@@ -67,13 +62,8 @@ static void calcPos2(float* pos, float* direc, float range, float speed)
 
     pos[0] = fieldrand(2600);
     pos[1] = fieldrand(2600);
-#ifdef VERSION_US
-    pos[0] = cp[0] + (pos[0] - 1300.0f);
-    pos[1] = cp[1] + (pos[1] - 1300.0f);
-#else
     pos[0] = cp[0] + (float)(pos[0] - 1300.0f);
     pos[1] = cp[1] + (float)(pos[1] - 1300.0f);
-#endif
     pos[2] = worldman->GetHeight(pos[0], pos[1]);
 
     pos[3] = 1.0f;
@@ -132,11 +122,7 @@ LENSFLARE::LENSFLARE(ccStream* ccs)
 
     for (i = 0; i < 6; i++) {
         eff[i]->SetRenderState(CCRS_ZENABLE, 0);
-#ifdef VERSION_US
-        eff[i]->prim = eff[i]->prim & ~0x20U;
-#else
         eff[i]->prim = eff[i]->GetPrim() & ~(ulong)0x20;
-#endif
     }
 }
 LENSFLARE::~LENSFLARE()
@@ -303,11 +289,7 @@ SNOW::SNOW(ccStream* ccs, int tp)
         calcPos2(pos, direc, range, speed);
     }
 
-#ifdef VERSION_US
-    eff->prim = eff->prim & ~0x20U;
-#else
     eff->prim = eff->GetPrim() & ~(ulong)0x20;
-#endif
 }
 
 SNOW::SNOW(ccStream* ccs, float* base)
@@ -325,11 +307,7 @@ SNOW::SNOW(ccStream* ccs, float* base)
     eff->scaleY = 0.5f;
     calcPos3(basePos, pos, direc, range, speed);
 
-#ifdef VERSION_US
-    eff->prim = eff->prim & ~0x20U;
-#else
     eff->prim = eff->GetPrim() & ~(ulong)0x20;
-#endif
 }
 
 SNOW::~SNOW()
@@ -444,22 +422,13 @@ CLOUD::~CLOUD()
     delete eff;
 }
 
-// Quantize to a 16-bit angle.
+// Quantize to a 16-bit angle
 static inline float CloudRad(float deg)
 {
-#ifdef VERSION_US
-    signed short t;
-    signed short* p;
-
-    p = &t;
-    *p = 182.04445f * deg;
-    return 9.58738e-05f * *p;
-#else
     volatile signed short t; // FAKEMATCH: retail stores the angle to the stack
 
     t = 182.04445f * deg;
     return 9.58738e-05f * t;
-#endif
 }
 
 void CLOUD::SetPos()
@@ -596,11 +565,7 @@ void CLOUD::Init(ccStream* ccs, int t)
     }
 
     eff->SetRenderState(CCRS_ZENABLE, 0);
-#ifdef VERSION_US
-    eff->prim = eff->prim & ~0x20U;
-#else
     eff->prim = eff->GetPrim() & ~(ulong)0x20;
-#endif
 
     SetPos();
 }
@@ -626,14 +591,14 @@ void CLOUD::Move()
         pos[0] += speed;
         ccTransPosW2P(lp, pos);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        if (sqrtf(lp[0] * lp[0] + lp[1] * lp[1]) > 5000.0f) {
-            SetPos();
-        }
-#else
+#ifdef VERSION_JP
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
 
         if (l > 5000.0f) {
+            SetPos();
+        }
+#else
+        if (sqrtf(lp[0] * lp[0] + lp[1] * lp[1]) > 5000.0f) {
             SetPos();
         }
 #endif
@@ -660,14 +625,14 @@ void CLOUD::Move()
         pos[0] += speed;
         ccTransPosW2P(lp, pos);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        if (sqrtf(lp[0] * lp[0] + lp[1] * lp[1]) > 3000.0f) {
-            SetPos();
-        }
-#else
+#ifdef VERSION_JP
         l = sqrt(lp[0] * lp[0] + lp[1] * lp[1]);
 
         if (l > 3000.0f) {
+            SetPos();
+        }
+#else
+        if (sqrtf(lp[0] * lp[0] + lp[1] * lp[1]) > 3000.0f) {
             SetPos();
         }
 #endif

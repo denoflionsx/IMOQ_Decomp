@@ -111,7 +111,7 @@ public:
 
     ROOMLIGHT();
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     void AddEffect(ccStream* ccs, unsigned int color, ccCoord* coord, char* name, float x, float y, float z);
 #endif
 

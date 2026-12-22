@@ -215,11 +215,11 @@ ccEvMsgData strMsg0780[30] = {
     { 0, "Rose noire", "Ne me fais plus jamais peur\0comme ça !\0\0\0" },
     { 0, "#0", ":-)\0\0\0" },
     { 0, "Rose noire", "Ce n'est pas drôle ! Plus jamais\0de :-) avec moi !\0\0" },
-    { 0, "#0", "Excuse-moi, mais ce genre de\0chose ne s'est-il pas déjà\\0produit ?\0\0" },
+    { 0, "#0", "Excuse-moi, mais ce genre de\0chose ne s'est-il pas déjà\0produit ?\0\0" },
     { 0, "Rose noire", "Ah...oui. Ok, j'avoue, je ne\0suis qu'une débutante qui joue\0les durs, c'est tout.\0" },
     { 0, "Rose noire", "Moque-toi de moi si tu veux !\0\0\0" },
     { 0, "#0", ":-)\0\0\0" },
-    { 0, "#0", "J'ai...quelque chose à\\0te demander.\0\0\0" },
+    { 0, "#0", "J'ai...quelque chose à\0te demander.\0\0\0" },
     { 0, "Rose noire", "Quoi encore ? Tu me fais suer !\0\0\0" },
     { 0, "#0", "Ma raison d'être ici...c'est\0d'aider Orca. Et toi, pourquoi\0es-tu là ?\0" },
     { 0, "Rose noire", "Parce que...\0\0\0" },
@@ -228,7 +228,7 @@ ccEvMsgData strMsg0780[30] = {
     { 0, "Rose noire", "Explique, mon œil !\0Tu sais rien !\0\0" },
     { 0, "#0", "Je lui ai déjà dit l'autre jour.\0\0\0" },
     { 0, "Rose noire", "Hein ? Vraiment ?\0\0\0" },
-    { 0, "Rose noire", "Maintenant que tu le sais, où\\0est le problème ? Tu ne\0comprends pas ce qu'on fait ?\0" },
+    { 0, "Rose noire", "Maintenant que tu le sais, où\0est le problème ? Tu ne\0comprends pas ce qu'on fait ?\0" },
     { 0, "Balmung", "Je comprends, mais vous devez\0savoir certaines choses.\0\0" },
     { 0, "Balmung", "Avec vous deux, les choses\0empirent. C'est mon opinion.\0Je me trompe ?\0" },
     { 0, "Rose noire", "Oh, je le déteste !\0\0\0" },
@@ -281,7 +281,7 @@ ccEvMsgData strMsg0820[69] = {
     { 0, "#0", "C'est vrai.\0\0\0" },
     { 0, "#0", "Comme je l'ai dit, je veux juste\0aider mon ami. C'est tout ce\0qui m'importe.\0" },
     { 0, "#0", "Helba...Administrateur système,\0j'ai besoin de vos conseils. Que\0dois-je faire ?\0" },
-    { 0, "Helba", "Excuse-moi, petit garçon, mais\0je n'ai pas la réponse à\\0ta question.\0" },
+    { 0, "Helba", "Excuse-moi, petit garçon, mais\0je n'ai pas la réponse à\0ta question.\0" },
     { 0, "Helba", "Même si...\0\0\0" },
     { 0, "Rose noire", "Même si ?\0\0\0" },
     { 0, "Helba", "Si ce jeu a été conçu sur\0la base de\0l'\"Epitaphe du Crépuscule\"...\0" },
@@ -362,7 +362,7 @@ ccEvMsgData strMsg1040[29] = {
 };
 
 ccEvMsgData strMsg1041[23] = {
-    { 0, "Helba", "L'\"Epitaphe du Crépuscule\"...\0Vous avez tous les deux réussi à\\0l'atteindre, à ce que je vois.\0" },
+    { 0, "Helba", "L'\"Epitaphe du Crépuscule\"...\0Vous avez tous les deux réussi à\0l'atteindre, à ce que je vois.\0" },
     { 0, "Helba", "Voici un invité inhabituel et\0inattendu. En tant que citoyen\0de Cyberlouche, je vous salue.\0" },
     { 0, "#0", "Hein ?\0\0\0" },
     { 0, "#0", "Balmung.\0\0\0" },
@@ -401,6 +401,12 @@ ccEvMsgData strMsg1090[2] = {
     { 0, "Rose noire", "C'est une blague, c'est ça..?\0\0\0" },
 };
 
+ccEvMsgData strMsg1200[3] = {
+    { 2, 0, "Ce fut peut-être le tournant.\0\0\0" },
+    { 2, 0, "Ma relation avec \"The World\"\0avait dépassé le stade du simple\0amusement. Et elle me\0" },
+    { 0, 0, "poursuivait au-delà du réseau.\0\0" },
+};
+
 ccEvMsgData strMsg1210[11] = {
     { 0, "Mia", "Oh...c'est toi...\0\0\0" },
     { 0, "Mia", "Il y a peu de monde ici\0aujourd'hui.\0\0" },
@@ -410,7 +416,7 @@ ccEvMsgData strMsg1210[11] = {
     { 0, "#0", "Mia ?\0\0\0" },
     { 0, "Mia", "Ne me touche pas !\0\0\0" },
     { 0, "#0", "? !\0\0\0" },
-    { 0, "Mia", "Dis-moi, sais-tu par hasard où\\0se trouve Elan ? L'ai-je encore\0laissé en plan ? Où est-il ?\0" },
+    { 0, "Mia", "Dis-moi, sais-tu par hasard où\0se trouve Elan ? L'ai-je encore\0laissé en plan ? Où est-il ?\0" },
     { 0, "#0", "Que se passe-t-il, Mia ? Tu te\0comportes...bizarrement.\0\0" },
     { 0, "Mia", "N'est-ce pas merveilleux ?\0\0\0" },
 };
@@ -424,8 +430,8 @@ ccEvMsgData strMsg1250[16] = {
     { 0, "#0", "Je ne sais plus si ce que nous\0faisons...est ce qu'il y a\0de mieux.\0\0" },
     { 0, "Rose noire", "Tu plaisantes ? Il est un peu\0tard pour changer d'avis.\0\0" },
     { 0, "#0", "Oui, mais...\0\0\0" },
-    { 0, "Rose noire", "Tu peux me le dire, je suis là\\0pour t'écouter...\0Crache le morceau.\0\0" },
-    { 0, "#0", "Chaque fois que nous passons à\\0l'action, quelque chose\0d'horrible arrive.\0\0" },
+    { 0, "Rose noire", "Tu peux me le dire, je suis là\0pour t'écouter...\0Crache le morceau.\0\0" },
+    { 0, "#0", "Chaque fois que nous passons à\0l'action, quelque chose\0d'horrible arrive.\0\0" },
     { 0, "#0", "C'est la vérité. Balmung a\0peut-être raison.\0\0" },
     { 0, "Rose noire", "On ne peut pas savoir si\0c'est bien ou mal.\0\0" },
     { 0, "#0", "Oui, mais...\0\0\0" },
@@ -481,11 +487,11 @@ ccEvMsgData strMsg1310[32] = {
     { 0, "Rose noire", "Tu veux savoir ? Mon frère est\0tombé inconscient ici.\0\0" },
     { 0, "#0", "Oh !\0\0\0" },
     { 0, "Rose noire", "Je ne t'ai l'ai pas dit, parce\0que je n'ai pas trouvé le bon\0moment. Désolée.\0" },
-    { 0, "Rose noire", "Quand je t'ai rencontré la\0première fois, je t'ai forcé à\\0venir ici, tu te souviens ?\0\0" },
+    { 0, "Rose noire", "Quand je t'ai rencontré la\0première fois, je t'ai forcé à\0venir ici, tu te souviens ?\0\0" },
     { 0, "#0", "Oui.\0\0\0" },
     { 0, "Rose noire", "Je voulais voir de mes yeux ce\0qui s'était passé, mais j'avais\0trop peur pour venir seule.\0" },
     { 0, "Rose noire", "Et j'ai toujours aussi peur.\0J'ai vraiment peur.\0\0" },
-    { 0, "Rose noire", "Mais je ne serais pas allé aussi\0loin sans toi.\0\0" },
+    { 0, "Rose noire", "Mais je ne serais pas allée\0aussi loin sans toi.\0\0" },
     { 0, "Rose noire", "Alors...que vais-je devenir si\0tu commences à douter ?\0\0" },
     { 0, "Rose noire", "Comment vais-je m'en sortir ?\0\0\0" },
     { 0, "Rose noire", "Est-ce qu'une grande sœur doit\0être heureuse ?\0\0" },
@@ -519,6 +525,13 @@ ccEvMsgData strMsg1420[4] = {
     { 0, "Tous", "Prêts !\0\0\0" },
 };
 
+ccEvMsgData strMsg1430a[4] = {
+    { 0, 0, "Tel un cheval emballé,\0Un vent invisible hurle\0à la frontière.\0" },
+    { 0, 0, "Fureur, plaintes et odeur\0de carnage emplissent l'air.\0\0" },
+    { 0, 0, "Nous n'avons nulle part où\0aller, nous ne pouvons pas\0nous échapper.\0\0" },
+    { 0, 0, "Les morts ne reviendront pas.\0Impossible de remonter le temps.\0\0" },
+};
+
 ccEvMsgData strMsg1430[3] = {
     { 0, "#0", "Oh là là, qu'est-ce que\0c'était ? Qu'est-ce que\0ça veut dire ?" },
     { 0, "Rose noire", "Désolée, pas la moindre idée,\0mais ça n'a pas l'air bon.\0\0" },
@@ -527,7 +540,7 @@ ccEvMsgData strMsg1430[3] = {
 
 ccEvMsgData strMsg1460[20] = {
     { 0, "Elan", "Je t'ai apporté\0de l'herbe aromatique.\0\0\0" },
-    { 0, "Mia", "Merci ! Et tant que ça ? Ca a dû\\0te prendre du temps.\0\0" },
+    { 0, "Mia", "Merci ! Et tant que ça ? Ca a dû\0te prendre du temps.\0\0" },
     { 0, "Elan", "Il n'y en a pas tant que ça.\0Et d'ailleurs...\0\0" },
     { 0, "Elan", "...il y a longtemps que je ne\0t'ai pas vue. Tu étais occupée ?\0\0" },
     { 0, "Mia", "Je ne sais plus. J'ai la mémoire\0troublée ces temps-ci.\0\0" },
@@ -540,7 +553,7 @@ ccEvMsgData strMsg1460[20] = {
     { 0, "Mia", "Je ne sais plus ce que je dis.\0Ce sera tout pour aujourd'hui." },
     { 0, "Elan", "Oui. C'est une bonne idée.\0\0\0" },
     { 0, "Mia", "A plus tard.\0\0\0" },
-    { 0, "Elan", "Eh bien, Mia m'a l'air exténuée.\0Au point de commencer à\\0perdre la mémoire.\0" },
+    { 0, "Elan", "Eh bien, Mia m'a l'air exténuée.\0Au point de commencer à\0perdre la mémoire.\0" },
     { 0, "#0", "Ca m'inquiète, Elan.\0\0\0" },
     { 0, "Elan", "......\0\0\0" },
     { 0, "Elan", "Ne te fatigue pas non plus.\0Je vais me déconnecter aussi.\0\0" },
@@ -573,7 +586,7 @@ ccEvMsgData strMsg1500[37] = {
     { 0, "#0", "Lios, ce n'est pas\0ce que je dis.\0\0\0" },
     { 0, "#0", "Je vous dis que si nous voulons\0les mêmes résultats, nous\0devrions travailler ensemble.\0" },
     { 0, "Lios", "Je ne travaille pas avec\0des pirates !\0\0\0" },
-    { 0, "Rose noire", "Tête de mule ! Ca me donne envie\0de vous décerveler, au cas où\\0vous auriez un cerveau.\0" },
+    { 0, "Rose noire", "Tête de mule ! Ca me donne envie\0de vous décerveler, au cas où\0vous auriez un cerveau.\0" },
     { 0, "Helba", "S'il n'avait pas une aussi\0grosse tête, \0je l'aurais déjà fait.\0\0" },
     { 0, "Lios", "Helba ! Je ne s...\0\0\0" },
     { 0, "Helba", "L'effacement d'un message\0en dit long.\0\0" },
@@ -660,7 +673,7 @@ ccEvMsgData strMsg1940[6] = {
     { 0, "#0", "Mia...\0\0\0" },
     { 0, "Elan", "Mia...qu'as-tu fait à Mia ?\0\0\0" },
     { 0, "Mia", "Oh Elan, merci !\0\0\0" },
-    { 0, "Lios", "Les données disparues sont là.\0L'opération reprend. Retournez à\\0#B%3 Cruel Vindicatif Balafres#W!\0" },
+    { 0, "Lios", "Les données disparues sont là.\0L'opération reprend. Retournez à\0#B%3 Cruel Vindicatif Balafres#W!\0" },
     { 0, "#0", "Elan...Mia est...\0\0\0" },
     { 0, "Elan", "Laisse-moi tranquille !\0\0\0" },
 };
@@ -911,7 +924,7 @@ ccEvMsgData strMsg3340[23] = {
     { 0, "Terajima Ryoko", "C'était donc ça...\0\0\0" },
     { 0, "#0", "Désolé. Tu crois que j'aurais\0dû n'en choisir qu'un ?\0\0" },
     { 0, "Rose noire", "Qui sait.\0\0\0" },
-    { 0, "Rose noire", "Je crois que tu es le seul à\\0pouvoir répondre à ta propre\0question.\0" },
+    { 0, "Rose noire", "Je crois que tu es le seul à\0pouvoir répondre à ta propre\0question.\0" },
     { 0, "Terajima Ryoko", "C'est vrai. Je pense que\0Rose noire a tout à fait\0raison !\0" },
     { 0, "#0", "Heu...\0\0\0" },
     { 0, "Rose noire", "Quoi qu'il en soit...Je n'en\0ai plus rien à faire maintenant.\0\0" },
@@ -965,7 +978,7 @@ ccEvMsgData strMsg3450[20] = {
 };
 
 ccEvMsgData strMsg0695[9] = {
-    { 0, 0, "La première fois qu'il a joué à\\0\"The World...\",\0\0" },
+    { 0, 0, "La première fois qu'il a joué à\0\"The World...\",\0\0" },
     { 0, 0, "son ami, Orca, est tombé dans le\0coma suite au \"Pompe données\"\0de Skeith.\0" },
     { 0, 0, "\"The World\" n'est pas qu'un jeu en\0ligne. Quelque chose dont le but\0est autre se cache à l'intérieur.\0" },
     { 0, 0, "Le \"Livre du Crépuscule\", que\0lui a donné Aura, s'est changé\0en bracelet, lui donnant deux\0" },
@@ -977,7 +990,7 @@ ccEvMsgData strMsg0695[9] = {
 };
 
 ccEvMsgData strMsg1195[11] = {
-    { 0, 0, "La première fois qu'il a joué à\\0\"The World...\",\0\0" },
+    { 0, 0, "La première fois qu'il a joué à\0\"The World...\",\0\0" },
     { 0, 0, "son ami, Orca, est tombé dans le\0coma suite au \"Pompe données\"\0de Skeith.\0" },
     { 0, 0, "\"The World\" n'est pas qu'un jeu en\0ligne. Quelque chose dont le but\0est autre se cache à l'intérieur.\0" },
     { 0, 0, "Le \"Livre du Crépuscule\", que\0lui a donné Aura, s'est changé\0en bracelet, lui donnant deux\0" },
@@ -991,7 +1004,7 @@ ccEvMsgData strMsg1195[11] = {
 };
 
 ccEvMsgData strMsg1795[12] = {
-    { 0, 0, "La première fois qu'il a joué à\\0\"The World...\",\0\0" },
+    { 0, 0, "La première fois qu'il a joué à\0\"The World...\",\0\0" },
     { 0, 0, "son ami, Orca, est tombé dans le\0coma suite au \"Pompe données\"\0de Skeith.\0" },
     { 0, 0, "\"The World\" n'est pas qu'un jeu en\0ligne. Quelque chose dont le but\0est autre se cache à l'intérieur.\0" },
     { 0, 0, "Le \"Livre du Crépuscule\", que\0lui a donné Aura, s'est changé\0en bracelet, lui donnant deux\0" },

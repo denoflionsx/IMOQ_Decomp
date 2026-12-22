@@ -453,6 +453,9 @@ static inline void StepSpring(ccGimEtc* e)
 
 unsigned char ccGimEtc::ctrlFountain()
 {
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1)
+#endif
     int i;
     sceVu0FVECTOR effPos;
     sceVu0FVECTOR expPos;
@@ -560,7 +563,7 @@ unsigned char ccGimEtc::ctrlFountain()
             }
         }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1)
 #endif
 
@@ -686,8 +689,8 @@ unsigned char ccGimEtc::ctrlFountain()
 
             break;
         case 90:
-#ifdef VERSION_US
-#pragma stale_hascall(0, 0, 1, 0, 1)
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
             scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, 512.0f, 384.0f);
 #else
             scFadeDef->EntryFlash(10, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
@@ -707,9 +710,6 @@ unsigned char ccGimEtc::ctrlFountain()
             bounceCnt = 0;
 
             ccSetDist(&scale0[0], 0.0f, 0.12f);
-#ifdef VERSION_US
-#pragma stale_hascall(0, 0, 1)
-#endif
             ccSetDist(&scale0[1], 0.0f, 0.12f);
             ccSetDist(&scale0[2], 0.0f, 0.12f);
         }
@@ -744,19 +744,16 @@ unsigned char ccGimEtc::ctrlFountain()
         expPos[0] += expSpd[0];
         expPos[1] += expSpd[1];
         expPos[2] = -50.0f;
-#ifdef VERSION_US
-#pragma stale_hascall(0, 1)
-#endif
 
         ccEnemyEffDustRing(expPos, 3.0f, 30.0f, 4, 35, 110);
     }
 
     sceVu0CopyVector(vpos, pos);
-#ifdef VERSION_US
-#pragma stale_hascall(0, 0, 0, 1, 0, 1)
-#endif
 
     if (actNum < 3 || actNum > 10) {
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 1, 0, 1)
+#endif
         ccSetDist(&windowOfs, 0.0f, 0.01f);
     }
     else {

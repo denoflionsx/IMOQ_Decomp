@@ -24,11 +24,11 @@ public:
     /* 0x000 */ ccSRData* data;
     /* 0x004 */ LINKELEMENT_T* next;
     /* 0x008 */ ccKanji kanji;
-    /* 0xF0, JP 0xE8 */ ccKanji kanjiBack;
-    /* 0x1D8, JP 0x1C8 */ int x;
-    /* 0x1DC, JP 0x1CC */ int y;
+    /* 0x0F0 */ ccKanji kanjiBack;
+    /* 0x1D8 */ int x;
+    /* 0x1DC */ int y;
 #ifdef VERSION_JP
-    /* 0x1D0 */ char convertBuffer[53];
+    /* 0x1E0 */ char convertBuffer[53];
 #elif defined(VERSION_KR)
     /* 0x1E0 */ char convertBuffer[65];
 #else
@@ -39,10 +39,10 @@ public:
     {
         return next;
     }
-}; /* size 0x210, JP 0x208, KR 0x228 */
+}; /* size 0x210, JP 0x218, KR 0x228 */
 #ifdef __MWERKS__
 #ifdef VERSION_JP
-typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x208 ? 1 : -1];
+typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x218 ? 1 : -1];
 #elif defined(VERSION_KR)
 typedef char check_size_LINKELEMENT_T[sizeof(LINKELEMENT_T) == 0x228 ? 1 : -1];
 #else
@@ -585,15 +585,15 @@ ccThStaffRollCtrl::~ccThStaffRollCtrl()
 
 void ccThStaffRollCtrl::Main()
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    if (m_pageNum > m_pageIndex) {
+#else
 #ifdef VERSION_PAL
     if (ccSys->pad[0].push & 0x800) {
         m_exit = 1;
     }
 #endif
     if (m_pageIndex < m_pageNum) {
-#else
-    if (m_pageNum > m_pageIndex) {
 #endif
         ccLayer::active = m_layer;
 
@@ -713,11 +713,7 @@ void ccThStaffRollCtrl::BuildPage(int page)
             lineIndex = 18;
         }
 
-#ifdef VERSION_US
-        m_lineTbl[lineIndex].SetLink(dataTbl);
-#else
         lineTbl[lineIndex].SetLink(dataTbl);
-#endif
 
         dataTbl++;
     }
@@ -1240,20 +1236,14 @@ void ccThStaffRollLine::StopChar(int n)
     while (n--) {
 #ifdef VERSION_JP
         tblNum = 26;
+#endif
         tbl = StopFlgTbl();
-#elif defined(VERSION_KR)
-        tbl = StopFlgTbl();
+#ifdef VERSION_KR
         tblNum = 64;
-#elif defined(VERSION_PAL)
-        tbl = StopFlgTbl();
-        tblNum = 44;
-#else
+#elif defined(VERSION_US) || defined(VERSION_PAL)
         tblNum = 44;
 #endif
         exitNum = tblNum;
-#ifdef VERSION_US
-        tbl = StopFlgTbl();
-#endif
         while (1) {
             if (exitNum--) {
 #ifdef VERSION_JP

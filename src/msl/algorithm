@@ -1,8 +1,4 @@
-#ifdef VERSION_JP
-#line 2 "J:\\CW-2.7\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\algorithm"
-#else
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\algorithm"
-#endif
 #ifndef MSL_LIB_ALGORITHM
 #define MSL_LIB_ALGORITHM
 
@@ -125,19 +121,13 @@ template <class T> inline void swap(T& a, T& b)
     b = tmp;
 }
 
-#ifdef VERSION_JP
-template <class OutputIterator, class Size, class T> inline void fill_n(OutputIterator first, Size n, const T& value)
-#else
 template <class OutputIterator, class Size, class T> inline OutputIterator fill_n(OutputIterator first, Size n, const T& value)
-#endif
 {
     for (; n > 0; ++first, --n) {
         *first = value;
     }
 
-#ifdef VERSION_US
     return first;
-#endif
 }
 
 template <class ForwardIterator, class T>

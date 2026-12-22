@@ -65,10 +65,8 @@ public:
     /* 0x158 */ WORDPARAM* wordparam;
     /* 0x15C */ int defSE;
     /* 0x160 */ int specialRoom;
-#ifndef VERSION_JP
     /* 0x164 */ int dungeonback;
-#endif
-    /* 0x168, JP 0x164 */ int warpFlag;
+    /* 0x168 */ int warpFlag;
     /* 0x170 */ WARP warpPoint[21];
     /* 0x410 */ ccShadowPacket* shadow;
     /* 0x414 */ ccShadowPacket* shadow2;
@@ -92,9 +90,7 @@ public:
     /* 0x4C8 */ ccLayer* effLayer;
     /* 0x4CC */ ccLayer* charLayer;
     /* 0x4D0 */ ccLayer* refLayer;
-#ifndef VERSION_JP
     /* 0x4D4 */ ccLayer* cloudLayer; // Mutation
-#endif
 
     WORLD_MAN();
     int CheckEventArea();

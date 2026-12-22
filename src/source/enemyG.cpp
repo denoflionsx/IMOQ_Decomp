@@ -29,19 +29,13 @@ public:
     /* 0x354 */ float goldRotate;
     /* 0x358 */ float goldSpeed;
     /* 0x35C */ float goldAccel;
-#ifdef VERSION_JP
-    /* 0x360 */ ccEnemyWeaponCtrl* wc;
-#else
     /* 0x360 */ sceVu0FVECTOR goldEscPos;
     /* 0x370 */ int goldEscCnt;
     /* 0x374 */ ccEnemyWeaponCtrl* wc;
     /* 0x378 */ ccEnemyDustCtrl* dc;
-#endif
 
     ccEnemyG(ccEntry* ent);
-#ifndef VERSION_JP
     unsigned char freeze();
-#endif
     void think();
     void action();
     void moveEG();
@@ -53,12 +47,8 @@ public:
     void actEscapeGold(float zoom);
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x380, JP 0x370 */
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyG[sizeof(ccEnemyG) == 0x370 ? 1 : -1];
-#else
+}; /* size 0x380 */
 typedef char check_size_ccEnemyG[sizeof(ccEnemyG) == 0x380 ? 1 : -1];
-#endif
 
 static const float sPi = 3.1415927f;
 
@@ -189,27 +179,14 @@ static ccEnemyDustInfo egn1DustInfo[1] = {
 
 static ccEnemyDustInfo ego1DustInfo[3] = {
     { 0, 8, 20, 1, 19, 20, 3.0f, 10.0f, { 50.0f, -450.0f, 0.0f, 1.0f } },
-#ifdef VERSION_JP
-    { 7, 6, 30, 1, 0, 30, 2.0f, 5.0f, { -40.0f, -100.0f, 0.0f, 1.0f } },
-    { 7, 6, 30, 1, 30, 60, 2.0f, 5.0f, { 40.0f, -100.0f, 0.0f, 1.0f } },
-#else
     { 7, 6, 30, 0, 0, 30, 2.0f, 5.0f, { -40.0f, -100.0f, 0.0f, 1.0f } },
     { 7, 6, 30, 0, 30, 60, 2.0f, 5.0f, { 40.0f, -100.0f, 0.0f, 1.0f } },
-#endif
 };
 
 static ccEnemyDustInfo egg1DustInfo[5] = {
-#ifdef VERSION_JP
-    { 10, 8, 30, 8, 56, 72, 4.0f, 80.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
-    { 0, 8, 20, 4, 44, 48, 4.0f, 30.0f, { 0.0f, -480.0f, 0.0f, 1.0f } },
-    { 4, 8, 20, 4, 90, 98, 4.0f, 80.0f, { 0.0f, -280.0f, 0.0f, 1.0f } },
-    { 7, 6, 30, 1, 0, 50, 3.0f, 10.0f, { 70.0f, -180.0f, 0.0f, 1.0f } },
-    { 7, 6, 30, 1, 50, 100, 3.0f, 10.0f, { -70.0f, -180.0f, 0.0f, 1.0f } },
-#else
     { 10, 8, 30, 8, 56, 72, 4.0f, 80.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },      { 0, 8, 20, 4, 44, 48, 4.0f, 30.0f, { 0.0f, -480.0f, 0.0f, 1.0f } },
     { 4, 8, 20, 4, 90, 98, 4.0f, 80.0f, { 0.0f, -280.0f, 0.0f, 1.0f } },    { 7, 6, 30, 0, 0, 50, 3.0f, 10.0f, { 70.0f, -180.0f, 0.0f, 1.0f } },
     { 7, 6, 30, 0, 50, 100, 3.0f, 10.0f, { -70.0f, -180.0f, 0.0f, 1.0f } },
-#endif
 };
 
 static void ccDestEnemyG(ccEntryObj* obj);
@@ -226,17 +203,13 @@ static void ccDestEnemyG(ccEntryObj* obj)
 {
     ccEnemyG* gw = (ccEnemyG*)obj;
     ccEnemyWeaponCtrl* wc;
-#ifndef VERSION_JP
     ccEnemyDustCtrl* dc;
-#endif
 
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
-#ifndef VERSION_JP
     dc = gw->dc;
     ccDeleteEnemyResource(dc);
-#endif
 }
 
 ccEnemyG::ccEnemyG(ccEntry* ent)
@@ -274,10 +247,8 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
 
     goldDirc = goldRotate = goldSpeed = goldAccel = 0.0f;
 
-#ifndef VERSION_JP
     goldEscCnt = 0;
     ZERO_VECTOR(goldEscPos);
-#endif
 
     switch (eneId) {
     case 129:
@@ -353,7 +324,6 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
     }
 
     wc = 0;
-#ifndef VERSION_JP
     switch (eneType) {
     case 0:
 
@@ -386,55 +356,18 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
     }
 
     dc = 0;
-#endif
     switch (eneType) {
-#ifdef VERSION_JP
-    case 0:
-
-        wc = new ccEnemyWeaponCtrl(2, egx1WpInfo, this);
-        break;
-#endif
     case 1:
-
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(1, egn1WpInfo, this);
-        break;
-#endif
     case 2:
-
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(1, egf1WpInfo, this);
-        break;
-#endif
     case 3:
-
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(1, egk1WpInfo, this);
-        break;
-#endif
     case 4:
-
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(1, egm1WpInfo, this);
-#else
         dc = new ccEnemyDustCtrl(1, egn1DustInfo, this);
-#endif
         break;
     case 5:
-
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(1, ego1WpInfo, this);
-#else
         dc = new ccEnemyDustCtrl(3, ego1DustInfo, this);
-#endif
         break;
     case 6:
-
-#ifdef VERSION_JP
-        wc = new ccEnemyWeaponCtrl(3, egg1WpInfo, this);
-#else
         dc = new ccEnemyDustCtrl(5, egg1DustInfo, this);
-#endif
         break;
     }
 
@@ -460,7 +393,6 @@ ccEnemyG::ccEnemyG(ccEntry* ent)
     destFunc = ccDestEnemyG;
 }
 
-#ifndef VERSION_JP
 unsigned char ccEnemyG::freeze()
 {
     if (freezeFlag) {
@@ -476,7 +408,6 @@ unsigned char ccEnemyG::freeze()
     }
     return 0;
 }
-#endif
 
 void ccEnemyG::think()
 {
@@ -617,7 +548,7 @@ void ccEnemyG::moveEG()
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
         break;
     case 3:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(1, 0, 1)
 #endif
         if (targetFlag) {
@@ -633,7 +564,7 @@ void ccEnemyG::moveEG()
         actFollow(baseDirc, 0.04f, 0.5f * maxSpd, 0.03f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 0, 0, 1)
 #endif
         if (targetFlag) {
@@ -650,14 +581,14 @@ void ccEnemyG::moveEG()
         }
         break;
     case 7:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
 
@@ -670,14 +601,12 @@ void ccEnemyG::moveEG()
 
 void ccEnemyG::moveEGG()
 {
-#ifndef VERSION_JP
     int le;
     float ls;
     float dd;
-#endif
     switch (actNum) {
     case 0:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
         if (targetFlag) {
@@ -694,9 +623,6 @@ void ccEnemyG::moveEGG()
         }
 
 #ifdef VERSION_JP
-        actFollow(targetDirc, 0.004f, 0.6f * maxSpd, 0.2f, 1.0f);
-#else
-#ifdef VERSION_US
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1, 0, 1)
 #endif
 
@@ -710,10 +636,9 @@ void ccEnemyG::moveEGG()
 
             break;
         }
-#endif
         break;
     case 3:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         if (targetFlag) {
@@ -722,9 +647,6 @@ void ccEnemyG::moveEGG()
         break;
     case 1:
 
-#ifdef VERSION_JP
-        actEscape();
-#else
         if (actCnt == 0) {
             optFlag0 = ccRand() & 1;
         }
@@ -753,11 +675,10 @@ void ccEnemyG::moveEGG()
         }
 
         actEscape(le, ls);
-#endif
 
         break;
     case 4:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1, 1)
 #endif
         actFollow(baseDirc, 0.04f, 0.6f * maxSpd, 0.3f, 1.0f);
@@ -765,10 +686,9 @@ void ccEnemyG::moveEGG()
     case 5:
 
         if (targetFlag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 0, 0, 1)
 #endif
-
             actFollow(targetDirc, 0.05f, 0.0f, 0.3f, 0.0f);
         }
         else {
@@ -782,13 +702,13 @@ void ccEnemyG::moveEGG()
         }
         break;
     case 7:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
 
@@ -798,7 +718,6 @@ void ccEnemyG::moveEGG()
         break;
     }
 
-#ifndef VERSION_JP
     if (moveFlag == 1) {
         dd = fabs(ccPiLimit(mdirc[2] - dirc[2]));
         if (dd > 0.7853982f) {
@@ -807,7 +726,6 @@ void ccEnemyG::moveEGG()
             ccSetRad(&dirc[2], mdirc[2], dd);
         }
     }
-#endif
 }
 
 void ccEnemyG::checkGold()
@@ -879,65 +797,14 @@ void ccEnemyG::checkGold()
     }
 
     switch (goldVolume) {
-#ifdef VERSION_JP
-    case 1:
-        goldParam[0] = 0;
-        goldParam[1] = 0;
-        goldParam[2] = 0;
-        goldParam[3] = 80;
-        break;
-
-    case 2:
-        switch (goldType) {
-        case 1:
-            goldParam[0] = 1;
-            goldParam[1] = 1;
-            goldParam[2] = 32;
-            goldParam[3] = 120;
-            break;
-        case 2:
-            goldParam[0] = 2;
-            goldParam[1] = 1;
-            goldParam[2] = 64;
-            goldParam[3] = 150;
-            break;
-        case 3:
-            goldParam[0] = 2;
-            goldParam[1] = 1;
-            goldParam[2] = 16;
-            goldParam[3] = 150;
-            break;
-        case 4:
-            goldParam[0] = 2;
-            goldParam[1] = 1;
-            goldParam[2] = 16;
-            goldParam[3] = 160;
-            break;
-        case 5:
-            goldParam[0] = 2;
-            goldParam[1] = 1;
-            goldParam[2] = 16;
-            goldParam[3] = 140;
-            break;
-        }
-        break;
-#endif
     case 3:
     case 4:
-#ifdef VERSION_JP
-        goldParam[0] = ccRand() % 3;
-        goldParam[1] = ccRand() & 1;
-        goldParam[2] = 2 << (ccRand() % 4);
-        goldParam[3] = (ccRand() & 63) + 150;
-#else
         tParam->area = 50000.0f;
         tParam->territory = 50000.0f;
         tParam->viewRange = 50000.0f;
-#endif
         break;
     }
 
-#ifndef VERSION_JP
     switch (goldVolume) {
     case 1:
         goldParam[0] = 0;
@@ -1051,7 +918,6 @@ void ccEnemyG::checkGold()
         }
         break;
     }
-#endif
 }
 
 void ccEnemyG::setActGold(int act)
@@ -1183,7 +1049,6 @@ void ccEnemyG::thinkGold()
             }
         }
 
-#ifndef VERSION_JP
         else if (goldVolume > 2) {
             if (mycon->hold) {
                 if (!goldPreHold) {
@@ -1213,7 +1078,6 @@ void ccEnemyG::thinkGold()
                 }
             }
         }
-#endif
         else {
             if (!mycon->hold && goldPreHold == 1) {
                 if (!goldDisHold) {
@@ -1384,7 +1248,7 @@ void ccEnemyG::moveGold()
     case 0:
 
         if (targetFlag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1, 1)
 #endif
             actFollow(targetDirc, 0.125f, 0.0f, 0.2f, 1.0f);
@@ -1402,7 +1266,7 @@ void ccEnemyG::moveGold()
         actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.02f, 1.0f);
         break;
     case 3:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1)
 #endif
         if (targetFlag) {
@@ -1413,18 +1277,10 @@ void ccEnemyG::moveGold()
 
         if (mycon->hold) {
             float lep;
-#ifndef VERSION_JP
             float ldg;
             float lcr;
-#endif
 
             lep = goldParam[3] / 100.0f;
-#ifdef VERSION_JP
-            if (lep > 2.5f) {
-                lep = 2.5f;
-            }
-            lep -= 2.5f;
-#else
             switch (goldVolume) {
             case 1:
             case 2:
@@ -1461,18 +1317,13 @@ void ccEnemyG::moveGold()
             }
 
             lep -= ldg;
-#endif
 
             actEscapeGold(lep);
         }
         else {
             float lep;
 
-#ifdef VERSION_JP
-            lep = goldParam[3] / 100.0f;
-#else
             lep = goldParam[2] / 100.0f;
-#endif
 
             actEscapeGold(lep);
         }
@@ -1480,7 +1331,7 @@ void ccEnemyG::moveGold()
         break;
     case 4:
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(1, 0, 0, 1)
 #endif
 
@@ -1499,11 +1350,7 @@ void ccEnemyG::moveGold()
     case 6: {
         float lep;
 
-#ifdef VERSION_JP
-        lep = goldParam[3] / 100.0f;
-#else
         lep = goldParam[2] / 100.0f;
-#endif
 
         if (lep > 1.6f) {
             lep = 1.6f;
@@ -1522,22 +1369,16 @@ void ccEnemyG::moveGold()
         else {
             switch (goldVolume) {
             case 1:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
                 ccSetDist(&speed, 0.0f, 0.5f);
                 break;
             case 2:
-#ifdef VERSION_JP
-            case 3:
-            case 4:
-#else
             default:
-#endif
 
                 actEscapeGold(-0.8f);
                 break;
-#ifndef VERSION_JP
             case 3:
             case 4: {
                 float lep;
@@ -1560,7 +1401,6 @@ void ccEnemyG::moveGold()
                 }
                 break;
             }
-#endif
             }
         }
 
@@ -1574,15 +1414,16 @@ void ccEnemyG::moveGold()
     }
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
 // FAKEMATCH: preserve mul.s operand order in MWCC 3.0b38
 inline float MulF(float a, float b)
 {
     return a * b;
 }
-#else
+
+#ifdef VERSION_JP
 #pragma opt_lifetimes on
 #endif
+
 void ccEnemyG::actEscapeGold(float zoom)
 {
     float lraise;
@@ -1623,7 +1464,7 @@ void ccEnemyG::actEscapeGold(float zoom)
                 lraise = 0.0f;
             }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
             // FAKEMATCH
             lraise = lraise;
 #endif
@@ -1664,13 +1505,8 @@ void ccEnemyG::actEscapeGold(float zoom)
         goldRotate = crisisRotate;
     }
 
-#ifdef VERSION_JP
-    switch (goldParam[2]) {
-    case 0:
-#else
     switch (goldVolume) {
     case 1:
-#endif
         if (zoom >= 0.0f) {
             crisisSpeed = maxSpd + zoom * (maxSpd * crisisRate);
         }
@@ -1681,10 +1517,6 @@ void ccEnemyG::actEscapeGold(float zoom)
 
     default:
 #ifdef VERSION_JP
-        lp = 10.0f * crisisRate * goldParam[2];
-        lp = lp * lp / (100.0f * goldParam[2] * goldParam[2]);
-#else
-#ifdef VERSION_US
         lp = 2.0f;
 
         lp = 10.0f * crisisRate * lp;
@@ -1692,7 +1524,6 @@ void ccEnemyG::actEscapeGold(float zoom)
         lp = MulF(10.0f * crisisRate, 2.0f);
 #endif
         lp = lp * lp / 400.0f;
-#endif
 
         crisisSpeed = maxSpd + zoom * (maxSpd * lp);
         break;
@@ -1706,12 +1537,12 @@ void ccEnemyG::actEscapeGold(float zoom)
         break;
 
     default:
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        lp = MulF(10.0f * crisisRate, 2.0f);
-#else
+#ifdef VERSION_JP
         lp = 2.0f;
 
         lp = 10.0f * crisisRate * lp;
+#else
+        lp = MulF(10.0f * crisisRate, 2.0f);
 #endif
         crisisAccel = lp * lp / 400.0f;
         break;
@@ -1722,36 +1553,15 @@ void ccEnemyG::actEscapeGold(float zoom)
     actMove(goldDirc, goldRotate, mdirc[2], 0.2f, goldSpeed, goldAccel, 1.0f);
 }
 
-#ifdef VERSION_US
-#pragma opt_lifetimes reset
-#endif
-
 void ccEnemyG::exclusive()
 {
     if (wc) {
         wc->ctrl(this);
     }
 
-#ifdef VERSION_JP
-    switch (eneType) {
-    case 1:
-    case 2:
-    case 3:
-    case 4:
-        ccEnemyGenerateDust(1, egn1DustInfo, this);
-        break;
-    case 5:
-        ccEnemyGenerateDust(1, ego1DustInfo, this);
-        break;
-    case 6:
-        ccEnemyGenerateDust(3, egg1DustInfo, this);
-        break;
-    }
-#else
     if (dc) {
         dc->ctrl(this, 0);
     }
-#endif
 
     if (goldFlag && anmNum == 7) {
         sceVu0FVECTOR lpos;
@@ -1816,20 +1626,9 @@ void ccEnemyG::note(ccAnmNote* note)
     switch (note->event) {
     case 1:
     case 2:
-#ifdef VERSION_JP
-        switch (eneType) {
-        case 5:
-            ccEnemyGenerateDust(2, &ego1DustInfo[1], this);
-            break;
-        case 6:
-            ccEnemyGenerateDust(2, &egg1DustInfo[3], this);
-            break;
-        }
-#else
         if (dc) {
             dc->ctrl(this, 1);
         }
-#endif
         break;
     }
 }

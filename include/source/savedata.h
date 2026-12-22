@@ -41,10 +41,8 @@ public:
     /* 0x048 */ int dialog;
     /* 0x04C */ int tempPN;
     /* 0x050 */ float MoveY;
-#ifndef VERSION_JP
     /* 0x054 */ unsigned char ParFlg;
-#endif
-    /* 0x56, JP 0x54 */ signed short RepeatCount;
+    /* 0x056 */ signed short RepeatCount;
     /* 0x058 */ int shiftRemit;
     /* 0x05C */ ccLayer* CurLayer;
     /* 0x060 */ ccLayer* Layer;

@@ -1,6 +1,6 @@
 #line 2 "include/source/gimtbl_text.inc"
 
-ccGimmickTable gimmickTbl[45] = {
+ccGimmickTable gimmickTbl[46] = {
     { { { "宝箱", "ITEM_T_BOX", 16384, 0, 0, 0, 0, 60.0f, 40.0f, 0 } }, { 0, ccEntryGimBox, 1, 0, 0, 0, 0, "", { 12, "XGBBOX0.CCS" } } },
     { { { "危険な宝箱", "TRAP_T_BOX", 32768, 1, 0, 0, 0, 60.0f, 40.0f, 0 } }, { 0, ccEntryGimBox, 1, 0, 0, 0, 0, "CLT_xgbbox00c1", { 12, "XGBBOX0.CCS" } } },
     { { { "木箱", "ITEM_W_BOX", 65536, 2, 0, 0, 0, 100.0f, 40.0f, 0 } }, { 0, ccEntryGimBox, 1, 0, 0, 0, 0, "", { 12, "XGBCONT0.CCS" } } },
@@ -46,4 +46,5 @@ ccGimmickTable gimmickTbl[45] = {
     { { { "宝箱", "IDOL_SOIL", 1048576, 42, 0, 0, 0, 60.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSEBOD1.CCS" } } },
     { { { "宝箱", "IDOL_DARK", 1048576, 43, 0, 0, 0, 60.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSDBOD1.CCS" } } },
     { { { "時の神像", "IDOL_TIME", 2097152, 44, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSTBOD1.CCS" } } },
+    { { { "旗じゃボケ", "PG_FLAG", 0, 45, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryGimPgflag, 1, 0, 0, 0, 0, "", { 15, "XP_FLAG.CCS" } } },
 };

@@ -9,39 +9,46 @@ ccParticleGeneratorParam g_pollenGenerator[1] = {
 };
 
 #ifdef VERSION_JP
-ccParticleForceFieldParam g_pollenFF[2] = { { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.6f, 1.0f } }, { 1, 0, 6, 0, 0.0f, { 10.0f, 50.0f, 50.0f, 1.0f } } };
-
-ccParticleGeneratorParam g_thunderGenerator = { 0, 0, 0, 0, 0, 0, 0, 30, 50.0f, 60, 158, 0, 0, 15.0f, 10.0f, 0.3f, 0.0f, 0.5f, -32768, 16384, 2048, 1024, { -1, -1, -1, -1 } };
-
-ccParticleForceFieldParam g_thunderForceField[2] = { { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.6f, 1.0f } }, { 1, 0, 6, 0, 0.0f, { 10.0f, 0.1f, 10.0f, 1.0f } } };
-
-ccParticleGeneratorParam g_eruptionGenerator = { 0, 0, 0, 0, 0, 0, 0, 30, 150.0f, 60, 102, 0, 16384, 15.0f, 50.0f, 0.3f, 0.0f, 0.0f, -32768, 16384, 2048, 1024, { -1, -1, -1, -1 } };
-
-ccParticleForceFieldParam g_eruptionForceField[2] = { { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.6f, 1.0f } }, { 1, 0, 6, 0, 0.0f, { 10.0f, 0.1f, 50.0f, 1.0f } } };
+ccParticleForceFieldParam g_pollenFF[2] =
 #else
-ccParticleForceFieldParam g_pollenFF[] = {
+ccParticleForceFieldParam g_pollenFF[] =
+#endif
+{
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.6f, 1.0f } },
     { 1, 0, 6, 0, 0.0f, { 10.0f, 50.0f, 50.0f, 1.0f } },
 };
 
+#ifdef VERSION_JP
+ccParticleGeneratorParam g_thunderGenerator = { 0, 0, 0, 0, 0, 0, 0, 30, 50.0f, 60, 158, 0, 0, 15.0f, 10.0f, 0.3f, 0.0f, 0.5f, -32768, 16384, 2048, 1024, { -1, -1, -1, -1 } };
+
+ccParticleForceFieldParam g_thunderForceField[2] =
+#else
 ccParticleGeneratorParam g_thunderGenerator = {
     0, 0, 0, 0, 0, 0, 0, 30, 50.0f, 60, 158, 0, 0, 15.0f, 10.0f, 0.3f, 0.0f, 0.5f, -32768, 16384, 2048, 1024, { -1, -1, -1, -1 }
 };
 
-ccParticleForceFieldParam g_thunderForceField[] = {
+ccParticleForceFieldParam g_thunderForceField[] =
+#endif
+{
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.6f, 1.0f } },
     { 1, 0, 6, 0, 0.0f, { 10.0f, 0.1f, 10.0f, 1.0f } },
 };
 
+#ifdef VERSION_JP
+ccParticleGeneratorParam g_eruptionGenerator = { 0, 0, 0, 0, 0, 0, 0, 30, 150.0f, 60, 102, 0, 16384, 15.0f, 50.0f, 0.3f, 0.0f, 0.0f, -32768, 16384, 2048, 1024, { -1, -1, -1, -1 } };
+
+ccParticleForceFieldParam g_eruptionForceField[2] =
+#else
 ccParticleGeneratorParam g_eruptionGenerator = {
     0, 0, 0, 0, 0, 0, 0, 30, 150.0f, 60, 102, 0, 16384, 15.0f, 50.0f, 0.3f, 0.0f, 0.0f, -32768, 16384, 2048, 1024, { -1, -1, -1, -1 }
 };
 
-ccParticleForceFieldParam g_eruptionForceField[] = {
+ccParticleForceFieldParam g_eruptionForceField[] =
+#endif
+{
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.6f, 1.0f } },
     { 1, 0, 6, 0, 0.0f, { 10.0f, 0.1f, 50.0f, 1.0f } },
 };
-#endif
 
 ccParticleGeneratorParam InisFieldGenerator[5] = {
     { 0, 1, 1, 1, 0, 1, 0, -1, 3000.0f, 50, 113, 0, 0, 2.0f, 20.0f, 0.8f, 0.0f, 0.0f, 0, 0, 256, 80, { -1, -1, -1, -1 } },
@@ -121,18 +128,15 @@ ccParticleForceFieldParam BossDeadForceField[7] = {
     { 0, 0, 2, 160, 0.0f, { 0.0f, 0.0f, -0.01f, 1.0f } },
     { 0, 0, 6, 0, 150.0f, { 10.0f, 30.0f, 40.0f, 1.0f } },
 };
-
-ccParticleGeneratorParam MissileSmokeGenerator[12] =
 #else
 ccParticleForceFieldParam BossDeadForceField[] = {
     { 0, 0, 2, 0, 0.0f, { 0.0f, 0.0f, 0.01f, 1.0f } },     { 0, 0, 6, 0, 150.0f, { 20.0f, 2.0f, 45.0f, 1.0f } }, { 0, 0, 1, 0, 150.0f, { 0.0f, 0.0f, 0.9f, 1.0f } },
     { 0, 0, 6, 0, 150.0f, { 30.0f, 10.0f, 30.0f, 1.0f } }, { 0, 0, 6, 0, 150.0f, { 5.0f, 10.0f, 30.0f, 1.0f } }, { 0, 0, 2, 160, 0.0f, { 0.0f, 0.0f, -0.01f, 1.0f } },
     { 0, 0, 6, 0, 150.0f, { 10.0f, 30.0f, 40.0f, 1.0f } },
 };
-
-ccParticleGeneratorParam MissileSmokeGenerator[30] =
 #endif
-{
+
+ccParticleGeneratorParam MissileSmokeGenerator[30] = {
     { 0, 0, 0, 1, 0, 0, 1, 600, 10.0f, 30, 110, 0, 0, 2.0f, 30.0f, 1.0f, 0.0f, 0.0f, 0, 0, 512, 80, { -1, -1, -1, -1 } },
     { 0, 2, 1, 1, 1, 1, 0, 600, 100.0f, 30, 158, 0, 0, 5.0f, 50.0f, 1.0f, 0.0f, 0.0f, 0, 0, 4352, 80, { -1, -1, -1, -1 } },
     { 0, 2, 1, 1, 0, 1, 0, 600, 2.0f, 20, 126, 0, 0, 8.0f, 25.0f, 0.0f, 0.0f, 0.0f, -1, -1, 4352, 80, { -1, -1, -1, -1 } },
@@ -143,13 +147,8 @@ ccParticleGeneratorParam MissileSmokeGenerator[30] =
     { 0, 2, 1, 1, 0, 0, 0, 300, 200.0f, 20, 109, 15, 0, 5.0f, 30.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 3, 1, 1, 0, 1, 0, 200, 350.0f, 10, 143, 0, 0, 10.0f, 200.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 128, { -1, -1, -1, -1 } },
     { 0, 2, 1, 1, 0, 1, 0, 150, 50.0f, 30, 110, 0, 0, 5.0f, 55.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-#ifdef VERSION_JP
-    { 0, 0, 1, 1, 0, 1, 0, 150, 10.0f, 30, 143, 0, 0, 0.0f, 1.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-#else
     { 0, 0, 1, 1, 0, 1, 5, 210, 10.0f, 20, 143, 0, 0, 0.0f, 30.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-#endif
     { 0, 2, 1, 1, 0, 0, 0, 300, 300.0f, 20, 4, 15, 0, 5.0f, 30.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-#ifndef VERSION_JP
     { 0, 2, 5, 1, 0, 0, 6, 210, 10.0f, 20, 190, 0, 0, 0.0f, 15.0f, 0.1f, 0.0f, 0.0f, 32767, -32768, 256, 256, { -1, -1, -1, -1 } },
     { 0, 2, 5, 1, 0, 0, 6, 20, 10.0f, 20, 190, 0, 0, 0.0f, 15.0f, 0.1f, 0.0f, 0.0f, 32767, -32768, 256, 256, { -1, -1, -1, -1 } },
     { 0, 2, 5, 1, 0, 0, 6, 40, 10.0f, 20, 190, 0, 0, 0.0f, 30.0f, 0.1f, 0.0f, 0.0f, 32767, -32768, 256, 256, { -1, -1, -1, -1 } },
@@ -168,11 +167,10 @@ ccParticleGeneratorParam MissileSmokeGenerator[30] =
     { 0, 0, 2, 1, 0, 1, 0, 90, 1.0f, 70, 169, 0, 0, 14.0f, 3.0f, 0.1f, 0.0f, 0.1f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 2, 1, 1, 0, 1, 0, 30, 300.0f, 60, 31, 0, 0, 10.0f, 60.0f, 0.0f, 0.0f, 0.0f, 127, -32768, 256, 256, { -1, -1, -1, -1 } },
     { 0, 0, 2, 1, 0, 1, 0, 70, 1.0f, 70, 173, 0, 0, 14.0f, 3.0f, 0.1f, 0.0f, 0.1f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-#endif
 };
 
 #ifdef VERSION_JP
-ccParticleForceFieldParam MissileSmokeForceField[13] = {
+ccParticleForceFieldParam MissileSmokeForceField[24] = {
     { 0, 0, 6, 0, 0.0f, { 1.0f, 7.0f, 10.0f, 1.0f } },
     { 0, 0, 6, 0, 0.0f, { 1.0f, 1.5f, 10.0f, 1.0f } },
     { 0, 0, 6, 0, 0.0f, { 3.0f, 1.5f, 10.0f, 1.0f } },
@@ -186,6 +184,17 @@ ccParticleForceFieldParam MissileSmokeForceField[13] = {
     { 0, 0, 6, 0, 0.0f, { 5.0f, 5.0f, 1.0f, 1.0f } },
     { 0, 0, 6, 0, 0.0f, { 5.0f, 1.0f, 15.0f, 1.0f } },
     { 0, 0, 6, 0, 0.0f, { 2.0f, 5.0f, 30.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 10.0f, 12.0f, 20.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 12.0f, 2.0f, 20.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 1.0f, 40.0f, 30.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 12.0f, 1.0f, 60.0f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.3f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 2.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 8.0f, 2.0f, 30.0f, 1.0f } },
+    { 0, 0, 2, 240, 0.0f, { 0.0f, 0.0f, 0.04f, 1.0f } },
+    { 0, 0, 3, 4080, 0.0f, { 0.1f, 0.1f, -0.1f, 1.0f } },
+    { 0, 0, 3, 4080, 0.0f, { 0.02f, 0.02f, -0.03f, 1.0f } },
+    { 0, 0, 3, 4080, 0.0f, { -0.02f, -0.02f, 0.03f, 1.0f } },
 };
 #else
 ccParticleForceFieldParam MissileSmokeForceField[] = {
@@ -305,19 +314,12 @@ ccParticleForceFieldParam g_IceSmokeForceField[] =
     { 1, 0, 11, 65280, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } },
 };
 
-#ifdef VERSION_JP
-ccParticleGeneratorParam g_energyChargeGenerator[4] =
-#else
-ccParticleGeneratorParam g_energyChargeGenerator[5] =
-#endif
-{
+ccParticleGeneratorParam g_energyChargeGenerator[5] = {
     { 0, 2, 2, 0, 0, 1, 0, -1, 100.0f, 35, 101, 0, 0, 0.0f, 10.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 1024, { -1, -1, -1, -1 } },
     { 0, 2, 2, 0, 0, 1, 0, -1, 300.0f, 20, 108, 0, 0, 0.0f, 25.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 1024, { -1, -1, -1, -1 } },
     { 0, 2, 2, 0, 0, 0, 0, -1, 1000.0f, 35, 109, 0, 0, 10.0f, 100.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 1024, { -1, -1, -1, -1 } },
     { 0, 2, 2, 0, 0, 0, 0, -1, 300.0f, 35, 109, 0, 0, 10.0f, 100.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 1024, { -1, -1, -1, -1 } },
-#ifndef VERSION_JP
     { 0, 2, 2, 0, 0, 0, 0, 150, 600.0f, 35, 108, 0, 0, 5.0f, 50.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 1024, { -1, -1, -1, -1 } },
-#endif
 };
 
 #ifdef VERSION_JP
@@ -353,16 +355,7 @@ ccParticleForceFieldParam g_energyOutForceField[] =
     { 1, 0, 6, 0, 0.0f, { 10.0f, 0.1f, 50.0f, 1.0f } },
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.5f, 1.0f } },
 };
-
-#ifdef VERSION_JP
-ccParticleGeneratorParam g_auraGenerator[3] = {
-    { 0, 1, 0, 1, 0, 1, 0, -1, 200.0f, 60, 104, 0, 16384, 0.0f, 50.0f, 0.5f, 0.5f, 5.0f, 0, 0, 512, 1024, { -1, -1, -1, -1 } },
-    { 0, 1, 0, 1, 0, 1, 0, -1, 200.0f, 60, 103, 0, 16384, 0.0f, 50.0f, 0.5f, 0.5f, 5.0f, 0, 0, 512, 1024, { -1, -1, -1, -1 } },
-    { 0, 1, 0, 1, 0, 1, 0, -1, 200.0f, 60, 102, 0, 16384, 0.0f, 50.0f, 0.5f, 0.5f, 5.0f, 0, 0, 512, 1024, { -1, -1, -1, -1 } },
-};
-
-ccParticleForceFieldParam g_auraFF[2] = { { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.5f, 1.0f } }, { 1, 0, 6, 0, 0.0f, { 10.0f, 10.0f, 10.0f, 1.0f } } };
-#else
+#ifndef VERSION_JP
 // Unused
 ccParticleGeneratorParam g_auraGenerator[3];
 ccParticleForceFieldParam g_auraFF[2];
@@ -448,18 +441,11 @@ ccParticleForceFieldParam CoreGeneratorForceField[] =
 };
 
 #ifdef VERSION_JP
-ccParticleGeneratorParam KyviaGenerator[8] = {
-    { 0, 2, 2, 1, 1, 0, 6, 60, 200.0f, 15, 125, 0, 0, 9.0f, 25.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-    { 0, 0, 2, 1, 0, 0, 6, 100, 50.0f, 20, 109, 0, 0, 3.0f, 60.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-    { 0, 1, 1, 1, 0, 1, 6, 30, 40.0f, 60, 101, 0, 0, 5.0f, 30.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-    { 2, 1, 0, 1, 1, 1, 6, 40, 10.0f, 50, 109, 0, 16384, 30.0f, 80.0f, 0.3f, 0.0f, 0.8f, -32768, 8192, 256, 256, { -1, -1, -1, -1 } },
-    { 0, 1, 1, 1, 0, 1, 0, -1, 400.0f, 30, 101, 16384, 0, 8.0f, 100.0f, 0.1f, 0.0f, 0.0f, 0, 0, 1280, 256, { -1, -1, -1, -1 } },
-    { 0, 0, 2, 1, 0, 0, 6, -1, 50.0f, 20, 109, 0, 0, 3.0f, 60.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-    { 0, 2, 2, 1, 0, 0, 6, -1, 90.0f, 40, 109, 0, 0, 8.0f, 30.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-    { 0, 2, 2, 1, 0, 0, 6, 20, 10.0f, 20, 190, 0, 16384, 0.0f, 20.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-};
+ccParticleGeneratorParam KyviaGenerator[28] =
 #else
-ccParticleGeneratorParam KyviaGenerator[30] = {
+ccParticleGeneratorParam KyviaGenerator[30] =
+#endif
+{
     { 0, 2, 2, 1, 1, 0, 6, 60, 200.0f, 15, 125, 0, 0, 9.0f, 25.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 0, 2, 1, 0, 0, 6, 100, 50.0f, 20, 109, 0, 0, 3.0f, 60.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 1, 1, 1, 0, 1, 6, 30, 40.0f, 60, 101, 0, 0, 5.0f, 30.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
@@ -471,14 +457,22 @@ ccParticleGeneratorParam KyviaGenerator[30] = {
     { 2, 2, 2, 1, 0, 0, 0, 40, 10.0f, 40, 228, 0, 0, 0.0f, 1.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 0, 1, 1, 0, 0, 0, -1, 1.0f, 40, 172, 0, 0, 0.0f, 1.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 0, 5, 1, 0, 0, 2, -1, 20.0f, 20, 194, 0, 0, 0.0f, 8.0f, 0.1f, 0.0f, 0.0f, -32768, 0, 256, 256, { -1, -1, -1, -1 } },
+#ifdef VERSION_JP
+    { 0, 4, 4, 1, 0, 1, 0, -1, 100.0f, 30, 110, 0, 0, 2.0f, 45.0f, 0.0f, 0.0f, 1.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
+#else
     { 0, 4, 4, 1, 0, 1, 0, -1, 100.0f, 30, 110, 0, 0, 2.0f, 45.0f, 0.0f, 0.0f, 1.0f, 0, 0, 256, 144, { -1, -1, -1, -1 } },
+#endif
     { 0, 2, 2, 1, 0, 1, 0, 400, 900.0f, 60, 104, 0, 0, 10.0f, 40.0f, 0.1f, 0.0f, 0.5f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 2, 1, 1, 0, 1, 0, 400, 400.0f, 60, 119, 0, 0, 30.0f, 50.0f, 0.0f, 0.0f, 0.2f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 2, 1, 1, 0, 1, 0, 360, 400.0f, 60, 123, 0, 0, 30.0f, 30.0f, 0.0f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 0, 5, 1, 0, 1, 1, 240, 2.0f, 30, 193, 0, 0, 0.0f, 10.0f, 0.0f, 0.0f, 0.0f, 32767, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 2, 2, 1, 0, 1, 0, 240, 700.0f, 60, 112, 0, 0, 2.0f, 30.0f, 0.1f, 0.0f, 0.5f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 1, 2, 1, 0, 1, 3, 240, 700.0f, 60, 112, 0, 0, 4.0f, 40.0f, 0.0f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
+#ifdef VERSION_JP
+    { 0, 4, 4, 1, 0, 1, 1, -1, 200.0f, 20, 31, 0, 0, 2.0f, 15.0f, 0.0f, 0.0f, 1.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
+#else
     { 0, 4, 4, 1, 0, 1, 1, -1, 200.0f, 20, 31, 0, 0, 2.0f, 20.0f, 0.0f, 0.0f, 1.0f, 0, 0, 256, 144, { -1, -1, -1, -1 } },
+#endif
     { 0, 0, 1, 1, 0, 1, 1, 10, 10.0f, 40, 228, 0, 0, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 2, 1, 1, 0, 1, 0, 120, 450.0f, 10, 158, 0, 0, 0.0f, 20.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 2, 0, 1, 0, 1, 1, 100, 450.0f, 30, 107, 0, 0, 10.0f, 30.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
@@ -488,10 +482,11 @@ ccParticleGeneratorParam KyviaGenerator[30] = {
     { 0, 1, 0, 1, 0, 1, 0, -1, 100.0f, 60, 31, 0, 16288, 7.5f, 20.0f, 0.1f, 0.0f, 0.0f, 32767, 4096, 256, 256, { -1, -1, -1, -1 } },
     { 0, 1, 0, 1, 0, 1, 0, -1, 100.0f, 35, 101, 0, 16288, 4.5f, 100.0f, 0.1f, 0.5f, 0.2f, 32767, 4096, 256, 256, { -1, -1, -1, -1 } },
     { 0, 2, 2, 1, 0, 1, 1, 80, 200.0f, 60, 110, 0, 0, 2.0f, 40.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
+#ifndef VERSION_JP
     { 0, 1, 1, 1, 0, 1, 0, 170, 50.0f, 70, 109, 0, 0, 4.0f, 25.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
     { 0, 1, 1, 1, 0, 1, 0, 170, 50.0f, 70, 31, 0, 0, 5.0f, 10.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
-};
 #endif
+};
 
 ccParticleGeneratorParam KyviaDmgGenerator[2] = {
     { 0, 1, 1, 1, 1, 0, 0, -1, 200.0f, 15, 31, 0, 0, 15.0f, 25.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
@@ -499,14 +494,15 @@ ccParticleGeneratorParam KyviaDmgGenerator[2] = {
 };
 
 #ifdef VERSION_JP
-ccParticleForceFieldParam KyviaDmgGeneratorForceField[4] = {
+ccParticleForceFieldParam KyviaDmgGeneratorForceField[5] = {
     { 0, 0, 6, 0, 0.0f, { 1.0f, 5.1f, 10.0f, 1.0f } },
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 1.0f, 1.0f } },
     { 0, 0, 6, 0, 0.0f, { 1.0f, 4.1f, 10.0f, 1.0f } },
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.5f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 2.0f, 8.1f, 15.0f, 1.0f } },
 };
 
-ccParticleForceFieldParam KyviaGeneratorForceField[13] = {
+ccParticleForceFieldParam KyviaGeneratorForceField[29] = {
     { 0, 0, 6, 0, 0.0f, { 5.0f, 1.1f, 10.0f, 1.0f } },
     { 0, 0, 6, 0, 0.0f, { 8.0f, 1.5f, 15.0f, 1.0f } },
     { 0, 0, 6, 0, 0.0f, { 2.0f, 8.1f, 20.0f, 1.0f } },
@@ -514,19 +510,29 @@ ccParticleForceFieldParam KyviaGeneratorForceField[13] = {
     { 0, 0, 6, 0, 150.0f, { 1.0f, 5.5f, 10.0f, 1.0f } },
     { 0, 0, 0, 240, 150.0f, { 0.0f, 0.1f, 10.0f, 1.0f } },
     { 0, 0, 6, 240, 0.0f, { 5.0f, 6.1f, 10.0f, 1.0f } },
-    { 0, 0, 1, 240, 0.0f, { 0.0f, 0.0f, 0.2f, 1.0f } },
+    { 0, 0, 1, 240, 0.0f, { 0.0f, 0.0f, 0.09f, 1.0f } },
     { 0, 0, 6, 0, 0.0f, { 3.0f, 1.5f, 15.0f, 1.0f } },
     { 0, 0, 6, 0, 0.0f, { 10.0f, 2.0f, 15.0f, 1.0f } },
     { 0, 0, 6, 0, 0.0f, { 1.0f, 7.0f, 30.0f, 1.0f } },
     { 0, 0, 13, 0, 0.0f, { 1.5707964f, 0.0f, 0.0f, 1.0f } },
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.5f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 1.0f, 10.0f, 50.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 10.0f, 1.0f, 50.0f, 1.0f } },
+    { 0, 0, 3, 0, 0.0f, { 0.0f, 0.0f, 0.01f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 3.0f, 5.0f, 90.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 2.0f, 3.0f, 20.0f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.3f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.4f, 1.0f } },
+    { 0, 0, 2, 240, 0.0f, { 0.0f, 0.0f, 0.02f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 20.0f, 5.0f, 60.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 10.0f, 15.0f, 30.0f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.5f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 5.0f, 15.0f, 30.0f, 1.0f } },
+    { 0, 0, 6, 0, 0.0f, { 8.0f, 2.0f, 40.0f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.1f, 1.0f } },
+    { 0, 0, 1, 0, 0.0f, { 0.0f, -10.5f, 0.0f, 1.0f } },
+    { 0, 0, 9, 0, 0.0f, { 4.0f, 4.0f, 10.0f, 1.0f } },
 };
-
-ccParticleGeneratorParam g_lightRainGenerator[1] = {
-    { 0, 0, 0, 1, 0, 0, 0, -1, 0.0f, 35, 139, 0, 0, 0.0f, 30.0f, 0.0f, 0.0f, 5.0f, 0, -32768, 1024, 256, { -1, -1, -1, -1 } },
-};
-
-ccParticleForceFieldParam g_lightRainFF[2] = { { 1, 0, 6, 0, 0.0f, { 10.0f, 0.0f, 10.0f, 1.0f } }, { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.5f, 1.0f } } };
 #else
 ccParticleForceFieldParam KyviaDmgGeneratorForceField[] = {
     { 0, 0, 6, 0, 0.0f, { 1.0f, 5.1f, 10.0f, 1.0f } }, { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 1.0f, 1.0f } },  { 0, 0, 6, 0, 0.0f, { 1.0f, 4.1f, 10.0f, 1.0f } },
@@ -545,7 +551,6 @@ ccParticleForceFieldParam KyviaGeneratorForceField[] = {
     { 0, 0, 6, 0, 0.0f, { 5.0f, 15.0f, 30.0f, 1.0f } },  { 0, 0, 6, 0, 0.0f, { 8.0f, 2.0f, 40.0f, 1.0f } },   { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, 0.1f, 1.0f } },
     { 0, 0, 1, 0, 0.0f, { 0.0f, -10.5f, 0.0f, 1.0f } },  { 0, 0, 9, 0, 0.0f, { 4.0f, 4.0f, 10.0f, 1.0f } },   { 0, 0, 6, 0, 0.0f, { 5.0f, 2.0f, 80.0f, 1.0f } },
 };
-
 // Unused
 ccParticleGeneratorParam KyviaTestGenerator[6];
 ccParticleGeneratorParam g_lightRainGenerator[1];
@@ -572,17 +577,15 @@ ccParticleForceFieldParam g_leafMarkerFF[] =
 #ifdef VERSION_JP
 ccParticleGeneratorParam g_leafDeadGen = { 0, 0, 0, 0, 0, 0, 0, 30, 150.0f, 60, 139, 0, 16384, 15.0f, 200.0f, 0.3f, 0.0f, 0.0f, -32768, 16384, 2048, 1024, { -1, -1, -1, -1 } };
 
-ccParticleForceFieldParam g_leafDeadFF[2] = { { 1, 0, 6, 0, 0.0f, { 10.0f, 0.1f, 50.0f, 1.0f } }, { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.6f, 1.0f } } };
-
-ccParticleGeneratorParam InisGenerator;
-ccParticleForceFieldParam InisForceField[2];
-ccParticleGeneratorParam KyviaTestGenerator[6];
+ccParticleForceFieldParam g_leafDeadFF[2] =
 #else
 ccParticleGeneratorParam g_leafDeadGen = {
     0, 0, 0, 0, 0, 0, 0, 30, 150.0f, 60, 139, 0, 16384, 15.0f, 200.0f, 0.3f, 0.0f, 0.0f, -32768, 16384, 2048, 1024, { -1, -1, -1, -1 }
 };
 
-ccParticleForceFieldParam g_leafDeadFF[] = {
+ccParticleForceFieldParam g_leafDeadFF[] =
+#endif
+{
     { 1, 0, 6, 0, 0.0f, { 10.0f, 0.1f, 50.0f, 1.0f } },
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.6f, 1.0f } },
 };
@@ -591,27 +594,40 @@ ccParticleGeneratorParam g_transEffGen[1] = {
     { 0, 1, 0, 0, 0, 0, 4, 50, 200.0f, 60, 72, 0, 16384, 20.0f, 15.0f, 0.3f, 0.0f, 0.0f, -32768, 16384, 2048, 2048, { -1, -1, -1, -1 } },
 };
 
+#ifdef VERSION_JP
+ccParticleForceFieldParam g_transEffFF[1] = { { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.8f, 1.0f } } };
+#else
 ccParticleForceFieldParam g_transEffFF[1] = {
     { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.8f, 1.0f } },
 };
+#endif
 
 ccParticleGeneratorParam g_phantomGen[2] = {
     { 0, 0, 2, 1, 0, 0, 0, -1, 0.0f, 20, 109, 0, 0, 3.0f, 60.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 1024, { -1, -1, -1, -1 } },
     { 0, 0, 0, 1, 1, 0, 0, -1, 50.0f, 20, 109, 0, 16384, 30.0f, 60.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
 };
 
+#ifdef VERSION_JP
+ccParticleForceFieldParam g_phantomFF[1] = { { 0, 0, 6, 0, 0.0f, { 8.0f, 1.5f, 15.0f, 1.0f } } };
+#else
 ccParticleForceFieldParam g_phantomFF[1] = {
     { 0, 0, 6, 0, 0.0f, { 8.0f, 1.5f, 15.0f, 1.0f } },
 };
 // Unused
 ccParticleGeneratorParam g_phantomRadiaterGen[1];
 ccParticleForceFieldParam g_phantomRadiaterFF[1];
+#endif
 
 ccParticleGeneratorParam g_seedShotSmokeGen[1] = {
     { 0, 1, 1, 1, 1, 0, 0, 60, 150.0f, 50, 116, 0, 0, 12.0f, 60.0f, 0.1f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
 };
 
-ccParticleForceFieldParam g_seedShotSmokeFF[] = {
+#ifdef VERSION_JP
+ccParticleForceFieldParam g_seedShotSmokeFF[2] =
+#else
+ccParticleForceFieldParam g_seedShotSmokeFF[] =
+#endif
+{
     { 0, 0, 6, 0, 0.0f, { 10.0f, 5.0f, 25.0f, 1.0f } },
     { 0, 0, 1, 240, 0.0f, { 0.0f, 0.0f, 0.1f, 1.0f } },
 };
@@ -622,24 +638,49 @@ ccParticleGeneratorParam g_rootDrainGen[3] = {
     { 0, 2, 1, 1, 1, 0, 0, 60, 20.0f, 40, 104, 0, 0, 20.0f, 100.0f, 0.3f, 0.0f, 0.0f, 0, 0, 256, 256, { -1, -1, -1, -1 } },
 };
 
+#ifdef VERSION_JP
+ccParticleForceFieldParam g_rootDrainFF[7] = {
+    { 0, 0, 2, 0, 0.0f, { 0.0f, 0.0f, 0.01f, 1.0f } },
+    { 0, 0, 6, 0, 150.0f, { 2.0f, 0.2f, 45.0f, 1.0f } },
+    { 0, 0, 1, 0, 150.0f, { 0.0f, 0.0f, 0.9f, 1.0f } },
+    { 0, 0, 6, 0, 150.0f, { 6.0f, 2.0f, 30.0f, 1.0f } },
+    { 0, 0, 6, 0, 150.0f, { 1.0f, 2.0f, 30.0f, 1.0f } },
+    { 0, 0, 2, 160, 0.0f, { 0.0f, 0.0f, -0.01f, 1.0f } },
+    { 0, 0, 6, 0, 150.0f, { 2.0f, 6.0f, 40.0f, 1.0f } },
+};
+#else
 ccParticleForceFieldParam g_rootDrainFF[] = {
     { 0, 0, 2, 0, 0.0f, { 0.0f, 0.0f, 0.01f, 1.0f } },   { 0, 0, 6, 0, 150.0f, { 2.0f, 0.2f, 45.0f, 1.0f } }, { 0, 0, 1, 0, 150.0f, { 0.0f, 0.0f, 0.9f, 1.0f } },
     { 0, 0, 6, 0, 150.0f, { 6.0f, 2.0f, 30.0f, 1.0f } }, { 0, 0, 6, 0, 150.0f, { 1.0f, 2.0f, 30.0f, 1.0f } }, { 0, 0, 2, 160, 0.0f, { 0.0f, 0.0f, -0.01f, 1.0f } },
     { 0, 0, 6, 0, 150.0f, { 2.0f, 6.0f, 40.0f, 1.0f } },
 };
+#endif
 
 ccParticleGeneratorParam g_transformGen[1] = {
     { 0, 2, 4, 1, 1, 1, 0, 240, 250.0f, 40, 116, 0, 16384, 5.0f, 30.0f, 0.3f, 0.0f, 0.8f, -32768, 16384, 256, 256, { -1, -1, -1, -1 } },
 };
 
+#ifdef VERSION_JP
+ccParticleForceFieldParam g_transformFF[1] = { { 0, 0, 6, 0, 150.0f, { 6.0f, 15.0f, 40.0f, 1.0f } } };
+#else
 ccParticleForceFieldParam g_transformFF[1] = {
     { 0, 0, 6, 0, 150.0f, { 6.0f, 15.0f, 40.0f, 1.0f } },
 };
+#endif
 
 ccParticleGeneratorParam g_generateEyeGen[1] = {
     { 0, 2, 4, 1, 1, 1, 0, 120, 200.0f, 40, 116, 0, 16384, 5.0f, 30.0f, 0.3f, 0.0f, 0.8f, -32768, 16384, 256, 256, { -1, -1, -1, -1 } },
 };
 
+#ifdef VERSION_JP
+ccParticleForceFieldParam g_generateEyeFF[1] = { { 0, 0, 6, 0, 150.0f, { 3.0f, 6.0f, 40.0f, 1.0f } } };
+
+ccParticleGeneratorParam InisGenerator;
+ccParticleForceFieldParam InisForceField[2];
+ccParticleGeneratorParam KyviaTestGenerator[6];
+ccParticleGeneratorParam g_phantomRadiaterGen[1];
+ccParticleForceFieldParam g_phantomRadiaterFF[1];
+#else
 ccParticleForceFieldParam g_generateEyeFF[1] = {
     { 0, 0, 6, 0, 150.0f, { 3.0f, 6.0f, 40.0f, 1.0f } },
 };

@@ -49,7 +49,7 @@ static const int npio2_hw[] = {
 };
 
 static const float zero = 0x0.0p+0f;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static const float half = 0.5f;
 static const float two8 = 256.0f;
 static const float invpio2 = 6.3661980629e-01f;

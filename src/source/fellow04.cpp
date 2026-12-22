@@ -56,47 +56,29 @@ ccSpcChar* ccFellow04Start(int listNum, int cmd)
 
 void ccThFellow04Delete(void*)
 {
+    int num;
 #ifdef VERSION_JP
-    ccFellow04* const fellow = fw;
-    int num = fellow->SpcListNum;
     int del;
-    int pf = fellow->partyFlag;
+#endif
+    int pf;
+#ifndef VERSION_JP
+    int rf;
+#endif
 
-    delete fellow;
+    num = fw->SpcListNum;
+    pf = fw->partyFlag;
+#ifndef VERSION_JP
+    rf = fw->recallFlag;
+#endif
+
+    delete fw;
     fw = 0;
 
+#ifdef VERSION_JP
     if ((del = pf) != 1) {
         ccSpcManager.DelSpc(num);
     }
-#elif defined(VERSION_US)
-    int num;
-    int del;
-    int pf;
-    int recall;
-
-    num = fw->SpcListNum;
-    del = fw->exitFlag; // FAKEMATCH: forces byte 0xE1 load before partyFlag
-    pf = fw->partyFlag;
-    recall = fw->recallFlag;
-
-    delete fw;
-    fw = 0;
-
-    if ((del = pf) != 1 && !recall) {
-        ccSpcManager.DelSpc(num);
-    }
 #else
-    int num;
-    int pf;
-    int rf;
-
-    num = fw->SpcListNum;
-    pf = fw->partyFlag;
-    rf = fw->recallFlag;
-
-    delete fw;
-    fw = 0;
-
     if (pf != 1 && !rf) {
         ccSpcManager.DelSpc(num);
     }

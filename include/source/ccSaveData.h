@@ -35,13 +35,11 @@ public:
 }; /* size 0x18 */
 typedef char check_size_GROWTH_PARAM[sizeof(GROWTH_PARAM) == 0x18 ? 1 : -1];
 
-#ifndef VERSION_JP
 class pgRaceResult {
 public:
     /* 0x0 */ signed short time; // Race ticks. Zero selects the course default.
     /* 0x2 */ signed short pgid;
 }; /* size 0x4 */
-#endif
 
 class ccSaveData {
 public:
@@ -91,11 +89,7 @@ public:
     /* 0x6774 */ char timeIdolRank;
     /* 0x6775 */ char timeIdolRankStr[5][2][20];
     /* 0x683D */ char hyProccess[8][4];
-#ifdef VERSION_JP
-    /* 0x685D */ char hyItem;
-#else
     /* 0x685D */ unsigned char hyItem;
-#endif
     /* 0x685E */ signed short drainCount;
     /* 0x6860 */ signed short drainEvolution;
     /* 0x6862 */ signed short areaCount;
@@ -141,7 +135,10 @@ public:
     /* 0x842B */ char parodyFlag;
 #ifdef VERSION_JP
     /* 0x842C */ char mapMode[3];
-    /* 0x842F */ char reserved[253];
+    /* 0x842F */ char cameraMode;
+    /* 0x8430 */ pgRaceResult pgRaceResultTown[4][3];
+    /* 0x8460 */ char pgRacePrize[4][3]; // Prize claims per course and place, up to three.
+    /* 0x846C */ char reserved[192];
 #else
     /* 0x842C */ char voice;
     /* 0x842D */ char mapMode[3];
@@ -188,11 +185,7 @@ public:
     void ReadNewMail(int num);
     ccSaveData();
     ~ccSaveData();
-#ifdef VERSION_JP
-    void Init();
-#else
     void Init(int flag);
-#endif
     void InitSpcParam();
     void SetSpcBaseMsg();
     void SetSpcItemTown();
@@ -203,6 +196,9 @@ public:
 
     void CheckWriteBbs(int& t, int& m);
     void SetSoundEnv();
+#ifdef VERSION_JP
+    int SetPgRaceResult(int tn, short time, short pgid);
+#endif
     int GetItemNum(int pid, int ca, int iid);
     int CheckMail(int num);
     int GetMailStatus(int number) const
@@ -570,6 +566,10 @@ inline short* SkillListOf(ccSaveData* s, int id)
     return s->GetSkillList(id);
 }
 
-// Each row holds present values by item kind and favorites padded with -1.
+#ifdef VERSION_JP
+// By party member (calc.cpp): present values per item kind, and the items one especially values, padded with -1.
+extern short spcPresentRateTbl[17][14];
+extern ccItemList spcPresentExceptList[17][16];
+#endif
 
 #endif

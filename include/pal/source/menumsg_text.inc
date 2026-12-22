@@ -40,11 +40,19 @@ char* datadrainDemoMenuInfo[2] = {
     "Demo will not run during Data Drain.\0\0",
 };
 
+// Second line of the controller help, shown under ctrlMenuHelp
+char* ctrlMenuCameraHelp[4] = {
+    "",
+    "Camera rotation is opposite A-1.",
+    "",
+    "Camera rotation is opposite B-1.",
+};
+
 char* ctrlMenuHelp[4] = {
-    "Current settings: #YA-1#W.\0\0\0",
-    "Current settings: #YA-2#W.\0Camera rotation is opposite A-1.\0",
-    "Current settings: #YB-1#W.\0\0\0",
-    "Current settings: #YB-2#W.\0Camera rotation is opposite B-1.\0",
+    "Current settings: #YA-1#W.",
+    "Current settings: #YA-2#W.",
+    "Current settings: #YB-1#W.",
+    "Current settings: #YB-2#W.",
 };
 
 char* voiceMenuInfo[2] = {
@@ -177,11 +185,11 @@ char* statusMenuStr[6] = {
 char* statusClassStr = "Twin Blade\0Blademaster\0Heavy Blade\0Heavy Axeman\0Long Arm\0Wavemaster\0";
 
 char* statusMenuHelp[5][15] = {
-    { "Equipped Weapon\0\x81\xA2 button: view status of weapon.\0", "Equipped Head Armour\0\x81\xA2 button: view status of armour.\0", "Equipped Body Armour\0\x81\xA2 button: view status of armour.\0", "Equipped Hand Armour\0\x81\xA2 button: view status of armour.\0", "Equipped Leg Armour\0\x81\xA2 button: view status of armour.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evade opponent's attacks.\0\0" },
+    { "Equipped Weapon\0%6 button: view status of weapon.\0", "Equipped Head Armour\0%6 button: view status of armour.\0", "Equipped Body Armour\0%6 button: view status of armour.\0", "Equipped Hand Armour\0%6 button: view status of armour.\0", "Equipped Leg Armour\0%6 button: view status of armour.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evade opponent's attacks.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Magic power.\0\0", "Defense against opponent's\0magics.\0", "Magic accuracy.\0\0", "Evade opponent's magics.\0\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Affects Earth Element\0attack and defense.\0", "Affects Water Element\0attack and defense.\0", "Affects Fire Element\0attack and defense.\0", "Affects Wood Element\0attack and defense.\0" },
     { "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Affects Thunder Element\0attack and defense.\0", "Affects Darkness Element\0attack and defense.\0", "Prevents curse, sleep, charm,\0confusion, and magic down.\0", "Prevents poison, paralysis, slow,\0physical, and element down.\0" },
-    { "\x81\xA2 button: view status.\0\0", "\x81\x7E button: change equipment.\0\x81\xA2 button: view status.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evasion against opponent's\0attacks.\0" },
+    { "%6 button: view status.\0\0", "\x81~ button: change equipment.\0%6 button: view status.\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "\0\0", "Attack power.\0\0", "Defend against opponent's\0attacks.\0", "Attack accuracy.\0\0", "Evasion against opponent's\0attacks.\0" },
 };
 
 char* equipChangeStr[5] = {
@@ -464,7 +472,7 @@ char* pgRaceStatusStr[4] = {
     "Rankings        1st Place       2nd Place       3rd Place       ",
     ":",
     "Speed           Acceleration    Turning         ",
-    "\x81\x7E \x81\xA2 \x81\x9B %9%A        ",
+    "%8 %5 %6 %9%A        ",
 };
 
 char* itemCompleteMenuStr = "Weapons         Armours         Items           Key Items       ";
@@ -473,7 +481,7 @@ char* itemCompleteMenuHelp[4] = {
     "There are no items you can\0register.\0\0",
     " items were registered to the\0list from your possession.\0\0",
     " items were registered to the\0list from Elf's Haven.\0\0",
-    "Number of items registered:\0#Y more items need to be registered\0to complete the list.\0",
+    "Number of items registered:\0 more items need to be registered\0to complete the list.\0",
 };
 
 char* itemCompleteMenuTag[4] = {

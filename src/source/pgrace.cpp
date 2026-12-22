@@ -28,6 +28,13 @@ void ccPuccigusoSetPos(float* p, float* d);
 
 // Positions by server: the ride's start, the goal, the goal camera and the
 // player's place after the race.
+
+#ifdef VERSION_JP
+static sceVu0FVECTOR camPosStartDef[5];
+static sceVu0FVECTOR camViewStartDef[5];
+static short myRapTime[5][3];
+static char* pgName[9];
+#endif
 static sceVu0FVECTOR playerStartPos[5] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },          { -1053.387f, -6024.298f, 0.0f, 1.0f }, { -2902.544f, -3602.701f, 1.0f, 1.0f },
     { 0.0f, -6612.764f, -400.0f, 1.0f }, { 1000.0f, -3363.56f, 0.0f, 1.0f },
@@ -103,22 +110,14 @@ ccPgRace::ccPgRace()
     pgf[2] = pgflag[2];
 
     startLayer = new ccLayer(200, sysLayer.view);
-#ifdef VERSION_US
-    startLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
-#else
     startLayer->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
-#endif
     timeLayer = new ccLayer(100, sysLayer.view);
-#ifdef VERSION_KR
-    timeLayer->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
-
-    start = ccStream::GetCCSAdrs("xp_text");
-#elif defined(VERSION_PAL)
+#ifdef VERSION_PAL
     timeLayer->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
 
     start = ccStream::GetCCSAdrs("xp_text" LANGUAGE_SUFFIX);
 #else
-    timeLayer->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+    timeLayer->SetFrame(0.0f, 0.0f, LAYER_W, LAYER_H);
 
     start = ccStream::GetCCSAdrs("xp_text");
 #endif
@@ -233,7 +232,11 @@ specTable pgSpecTbl[9] = {
     { 62.0f, 1.0f, 0.08f, 0.08f }, { 70.0f, 0.2f, 0.04f, 0.03f }, { 60.0f, 1.0f, 0.04f, 0.08f }, { 53.0f, 1.0f, 0.08f, 0.1f },
 };
 specTable pgKizokuSpecTbl[5] = {
+#ifdef VERSION_JP
+    { 0.0f, 0.0f, 0.0f, 0.0f }, { 55.0f, 0.6f, 0.06f, 0.09f }, { 52.0f, 0.4f, 0.06f, 0.09f }, { 65.0f, 0.8f, 0.05f, 0.05f }, { 58.0f, 0.6f, 0.06f, 0.125f },
+#else
     { 0.0f, 0.0f, 0.0f, 0.0f }, { 55.0f, 0.6f, 0.06f, 0.09f }, { 52.0f, 0.4f, 0.06f, 0.09f }, { 65.0f, 0.8f, 0.05f, 0.05f }, { 56.0f, 0.6f, 0.05f, 0.08f },
+#endif
 };
 
 void ccPgRace::pgInit()
@@ -338,16 +341,16 @@ void ccPgRace::pgAdultCamera()
             actGoalCnt = 0;
             break;
         case 5:
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            if (actGoalCnt == GAME_FRAMES(30)) {
-                fade = ccMenu->menuFade;
-                fadeNum = fade->EntryFade(GAME_FRAMES(30), 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
-            }
-#else
+#ifdef VERSION_JP
             if (actGoalCnt == 30) {
                 fade = ccMenu->menuFade;
 #pragma stale_hascall(0, 0, 0, 0, 0, 1, 1)
                 fadeNum = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+            }
+#else
+            if (actGoalCnt == GAME_FRAMES(30)) {
+                fade = ccMenu->menuFade;
+                fadeNum = fade->EntryFade(GAME_FRAMES(30), 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
             }
 #endif
             if (actGoalCnt > 60) {
@@ -664,11 +667,10 @@ void ccPgRace::timeOver()
         break;
     case 1:
         fade = ccMenu->menuFade;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        fadeNum = fade->EntryFade(GAME_FRAMES(30), 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
+#ifdef VERSION_JP
+        fadeNum = fade->EntryFade(30, 0, 0x80000000);
 #else
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 1)
-        fadeNum = fade->EntryFade(30, 0, 0x80000000, 0.0f, 0.0f, 512.0f, 448.0f);
+        fadeNum = fade->EntryFade(GAME_FRAMES(30), 0, 0x80000000, 0.0f, 0.0f, LAYER_W, 448.0f);
 #endif
         do {
             ccBreathThread(1);
@@ -909,7 +911,7 @@ unsigned char ccPgRaceStartCheck()
         return 0;
     }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
     return !(pgRace == 0);
 #else
     if (pgRace) {
@@ -978,28 +980,37 @@ static void pgDispCamFront(float* p, float* d, float dist, float zpos)
     d[3] = 1.0f;
 }
 
+#ifdef VERSION_JP
 pgRaceResultTbl pgRaceResultDefault[4][3] = {
-#ifdef VERSION_KR
+    { { "バルムンク", 0x267, 0x92 }, { "ガルデニア", 0x28A, 0x92 }, { "シーマ", 0x29E, 0x93 } },
+    { { "バルムンク", 0x23F, 0x94 }, { "月長石", 0x256, 0x95 }, { "エダジマ", 0x265, 0x91 } },
+    { { "バルムンク", 0x1F4, 0x91 }, { "ニューク兎丸", 0x216, 0x96 }, { "ハヤテ", 0x21D, 0x97 } },
+    { { "バルムンク", 0xFF, 0x98 }, { "クリム", 0x116, 0x98 }, { "クルフフ", 0x13E, 0x99 } },
+};
+#elif defined(VERSION_KR)
+pgRaceResultTbl pgRaceResultDefault[4][3] = {
     { { "발뭉크", 0x267, 0x92 }, { "가르데니아", 0x28a, 0x92 }, { "시마", 0x29e, 0x93 } },
     { { "발뭉크", 0x23f, 0x94 }, { "문스톤", 0x256, 0x95 }, { "에다지마", 0x265, 0x91 } },
     { { "발뭉크", 0x1f4, 0x91 }, { "뉴크 우사기마루", 0x216, 0x96 }, { "하야테", 0x21d, 0x97 } },
     { { "발뭉크", 0xff, 0x98 }, { "크림", 0x116, 0x98 }, { "쿠루후후", 0x123, 0x99 } },
+};
 #else
+pgRaceResultTbl pgRaceResultDefault[4][3] = {
     { { "Balmung", 0x258, 0x92 }, { "Gardenia", 0x272, 0x92 }, { "Cima", 0x286, 0x93 } },
     { { "Balmung", 0x22F, 0x94 }, { "Moonstone", 0x241, 0x95 }, { "Edajima", 0x259, 0x91 } },
     { { "Balmung", 0x1F4, 0x91 }, { "Nuke Usagimaru", 0x216, 0x96 }, { "Hayate", 0x21D, 0x97 } },
-#ifdef VERSION_PAL
     { { "Balmung", 0xF8, 0x98 }, { "Crim", 0x102, 0x98 }, { "Culhwch", 0x10E, 0x99 } },
-#else
-    { { "Balmung", 0xFF, 0x98 }, { "Crim", 0x116, 0x98 }, { "Culhwh", 0x123, 0x99 } },
-#endif
-#endif
 };
+#endif
 pgRaceStatusTbl pgRaceStatus[4][3] = {
     { { 0x92, 3, 1, 1 }, { 0x93, 1, 3, 3 }, { 0x91, 2, 2, 2 } },
     { { 0x94, 3, 0, 0 }, { 0x95, 1, 3, 3 }, { 0x91, 2, 1, 2 } },
     { { 0x96, 1, 3, 3 }, { 0x97, 3, 0, 0 }, { 0x91, 2, 2, 1 } },
+#ifdef VERSION_JP
+    { { 0x98, 3, 3, 0 }, { 0x99, 1, 2, 3 }, { 0x91, 2, 1, 3 } },
+#else
     { { 0x98, 3, 2, 0 }, { 0x99, 1, 3, 3 }, { 0x91, 2, 1, 3 } },
+#endif
 };
 
 pgRaceResultTbl* ccGetPgRaceResultTbl(int tn)

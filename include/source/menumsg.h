@@ -100,5 +100,8 @@ extern char* itemCompleteMenuHelp[];
 extern char* itemCompleteMenuTag[];
 extern char* gateWordListMsg[];
 extern char* epitaphStr0X[];
+#ifdef VERSION_PAL
+extern char* ctrlMenuCameraHelp[];
+#endif
 
 #endif

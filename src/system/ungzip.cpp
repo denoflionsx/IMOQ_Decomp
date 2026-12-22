@@ -49,13 +49,6 @@ inline unsigned char ccUngzip::get_byte()
     return inbuf[inptr++];
 }
 
-#ifdef VERSION_US
-static inline unsigned int AppendGzipFieldByte(unsigned int value, unsigned char byte, unsigned int shift)
-{
-    return value | (static_cast<unsigned int>(byte) << shift);
-}
-#endif
-
 #define NEEDBITS(n)                                                                                                                                                      \
     {                                                                                                                                                                    \
         while (k < (n)) {                                                                                                                                                \
@@ -241,15 +234,9 @@ int ccUngzip::GetMethod(int)
         flags = get_byte();
 
         stamp = get_byte();
-#ifdef VERSION_US
-        stamp = AppendGzipFieldByte(stamp, get_byte(), 8);
-        stamp = AppendGzipFieldByte(stamp, get_byte(), 16);
-        stamp = AppendGzipFieldByte(stamp, get_byte(), 24);
-#else
         stamp |= (unsigned int)get_byte() << 8;
         stamp |= (unsigned int)get_byte() << 16;
         stamp |= (unsigned int)get_byte() << 24;
-#endif
         if (stamp != 0) {
             time_stamp = stamp;
         }
@@ -259,11 +246,7 @@ int ccUngzip::GetMethod(int)
 
         if ((flags & EXTRA_FIELD) != 0) {
             len = get_byte();
-#ifdef VERSION_US
-            len = AppendGzipFieldByte(len, get_byte(), 8);
-#else
             len |= (unsigned int)get_byte() << 8;
-#endif
 
             while (len--) {
                 (void)get_byte();

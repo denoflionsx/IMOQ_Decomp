@@ -47,11 +47,7 @@ void ccRingBufferTh::OpenData(void* adrs)
 {
     CloseBuffer();
 
-#ifdef VERSION_US
-    blockSize = (0xFFFFFFFF - (upointer)adrs) & 0xFFFFFFBF;
-#else
     blockSize = (unsigned int)(0xFFFFFFFF - (unsigned long)adrs) & 0xFFFFFFBF;
-#endif
     blockNum = 1;
     buffSize = blockSize;
     buffMine = 0;
@@ -387,29 +383,16 @@ template <class T> static inline void CopyBlockValue(void*& data, char*& source,
 
 void ccRingBufferTh::ReadStruct(void* data, unsigned int size)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    unsigned int size1;
+#ifdef VERSION_JP
     unsigned int rsize;
+    unsigned int size1;
 #else
-    unsigned int rsize;
     unsigned int size1;
+    unsigned int rsize;
 #endif
     unsigned int i;
     while (size) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        if (rbptr < rbend || size <= (size1 = CheckReadBlock(0))) {
-            rsize = rbend - rbptr;
-            rsize = rsize < size ? rsize : size;
-            size -= rsize;
-            if (rsize) {
-                for (i = 0; i < rsize / 4; i++) {
-                    CopyBlockValue<unsigned int>(data, rbptr);
-                }
-                CopyBlockValue<unsigned short>(data, rbptr, (rsize >> 1) & 1);
-                CopyBlockValue<unsigned char>(data, rbptr, rsize & 1);
-            }
-        }
-#else
+#ifdef VERSION_JP
         if (rbptr < rbend || size <= (rsize = CheckReadBlock(0))) {
             size1 = rbend - rbptr;
             size1 = size1 < size ? size1 : size;
@@ -420,6 +403,19 @@ void ccRingBufferTh::ReadStruct(void* data, unsigned int size)
                 }
                 CopyBlockValue<unsigned short>(data, rbptr, (size1 >> 1) & 1);
                 CopyBlockValue<unsigned char>(data, rbptr, size1 & 1);
+            }
+        }
+#else
+        if (rbptr < rbend || size <= (size1 = CheckReadBlock(0))) {
+            rsize = rbend - rbptr;
+            rsize = rsize < size ? rsize : size;
+            size -= rsize;
+            if (rsize) {
+                for (i = 0; i < rsize / 4; i++) {
+                    CopyBlockValue<unsigned int>(data, rbptr);
+                }
+                CopyBlockValue<unsigned short>(data, rbptr, (rsize >> 1) & 1);
+                CopyBlockValue<unsigned char>(data, rbptr, rsize & 1);
             }
         }
 #endif

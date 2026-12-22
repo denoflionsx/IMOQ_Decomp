@@ -3,10 +3,12 @@
 #include "source/npcmsg.h"
 
 #ifdef VERSION_JP
-extern ccEvMsgData pcMsg6_04[2];
-extern ccEvMsgData pcMsg6_07[1];
 ccEvMsgData pcMsg22_05[1];
+ccEvMsgData pcMsg22_15[1];
+ccEvMsgData pcMsg22_25[1];
 ccEvMsgData pcMsg23_05[1];
+ccEvMsgData pcMsg23_15[1];
+ccEvMsgData pcMsg23_25[1];
 ccEvMsgData tpcMsg8_01[1];
 extern ccEvMsgData* tpcMsg8[1];
 ccEvMsgData tpcMsg9_01[1];

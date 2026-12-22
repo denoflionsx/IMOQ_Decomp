@@ -791,7 +791,7 @@ void ccCoord::_SetLWMatrix()
                      :
                      : "r"(this)
                      : "memory");
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     __asm__ volatile("nop");
 #endif
 #else
@@ -973,13 +973,23 @@ void ccCam::SetMatrix_PosTarget(float* pos, float* view)
     ccSys->spadAdrs = (upointer)s;
 }
 
-// FAKEMATCH forces ccCam::~ccCam() into its retail position.
+#ifdef VERSION_JP
+// FAKEMATCH: forces ccCam::~ccCam() emission at its retail text position
 static void EmitCcCamDtor()
 {
     ccCam cams[2];
 }
+#endif
 
-// vmm has 12 fractional bits.
+// vmm is 12-bit fixed point
+#ifndef VERSION_JP
+// FAKEMATCH: forces ccCam::~ccCam() emission at its retail text position.
+static void EmitCcCamDtor()
+{
+    ccCam cams[2];
+}
+#endif
+
 void ccBbox_SetBox(ccBbox* bbox, ccVertexMinMum* vmm, float scale)
 {
     bbox->center[0] = scale / 4096.0f * ((vmm->minx + vmm->maxx) >> 1);
@@ -1628,9 +1638,6 @@ inline ccModelDmaST* ccModelDmaST_Duplicate(ccModelDmaST* src, unsigned int num)
 
 void ccMmat::Duplicate(unsigned int dup, unsigned short type)
 {
-#ifdef VERSION_JP
-    ccMaterial* oldmat;
-#endif
     void* data;
     unsigned char f;
     __int128* dp0;
@@ -1640,9 +1647,6 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
     if (dup & 0x2000) {
         if (material) {
 #ifdef VERSION_JP
-            oldmat = material;
-            material = new ccMaterial(*oldmat);
-#elif defined(VERSION_US)
             data = material;
             material = new ccMaterial(*(ccMaterial*)data);
 #else
@@ -1651,8 +1655,6 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
 #endif
             if (dupFlag & 0x2000) {
 #ifdef VERSION_JP
-                delete oldmat;
-#elif defined(VERSION_US)
                 delete (ccMaterial*)data;
 #else
                 delete mat;
@@ -1670,7 +1672,24 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
 
     if (type & 4) {
         if (dup & 0xF) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+            if (data = csBoneData) {
+                dp1 = (__int128*)ccMalloc(csBoneSize * 16);
+                dp0 = (__int128*)data;
+
+                // Retail bug: copies the new, uninitialized buffer over the old
+                for (i = 0; i < csBoneSize; i++) {
+                    dp0[i] = dp1[i];
+                }
+
+                csBoneData = dp1;
+                if (dupFlag & 0xF) {
+                    ccFree(data);
+                }
+
+                dupFlag |= 0xF;
+            }
+#else
             void* bone;
             if (bone = csBoneData) {
                 dp1 = (__int128*)ccMalloc(csBoneSize * 16);
@@ -1684,23 +1703,6 @@ void ccMmat::Duplicate(unsigned int dup, unsigned short type)
                 csBoneData = dp1;
                 if (dupFlag & 0xF) {
                     ccFree(bone);
-                }
-
-                dupFlag |= 0xF;
-            }
-#else
-            if (data = csBoneData) {
-                dp1 = (__int128*)ccMalloc(csBoneSize * 16);
-                dp0 = (__int128*)data;
-
-                // Retail bug: copies the new, uninitialized buffer over the old
-                for (i = 0; i < csBoneSize; i++) {
-                    dp0[i] = dp1[i];
-                }
-
-                csBoneData = dp1;
-                if (dupFlag & 0xF) {
-                    ccFree(data);
                 }
 
                 dupFlag |= 0xF;
@@ -1973,17 +1975,17 @@ void ccModel::SetUV(int u, int v, ccMaterialChunk* check, int mask)
     for (i = 0; i < useMatNum; i++) {
         if (!check || check == useMatTbl[i]->chunk) {
             if (!(mask & 1)) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                useMatTbl[i]->u = u - useMatTbl[i]->chunk->cropU;
-#else
+#ifdef VERSION_JP
                 useMatTbl[i]->u = u - (short)useMatTbl[i]->chunk->cropU;
+#else
+                useMatTbl[i]->u = u - useMatTbl[i]->chunk->cropU;
 #endif
             }
             if (!(mask & 2)) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                useMatTbl[i]->v = v - useMatTbl[i]->chunk->cropV;
-#else
+#ifdef VERSION_JP
                 useMatTbl[i]->v = v - (short)useMatTbl[i]->chunk->cropV;
+#else
+                useMatTbl[i]->v = v - useMatTbl[i]->chunk->cropV;
 #endif
             }
         }
@@ -2038,31 +2040,29 @@ void ccModel::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     switch (state) {
     case CCRS_ZENABLE:
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        test = ((ulong)test & ~(ulong)0x10000) | ((slong)value << 16);
-#else
+#ifdef VERSION_JP
         test = (test & ~0x10000) | (value << 16);
+#else
+        test = ((ulong)test & ~(ulong)0x10000) | ((slong)value << 16);
 #endif
-
         break;
-
     case CCRS_ZWRITEENABLE:
         if (!value) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            test = ((ulong)test & ~(ulong)0x300F) | 0x1001;
-#else
+#ifdef VERSION_JP
             test = (test & ~0x300F) | 0x1001;
+#else
+            test = ((ulong)test & ~(ulong)0x300F) | 0x1001;
 #endif
         }
         else {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            test = ((ulong)test & ~(ulong)0x300F) | 0x100B;
-#else
+#ifdef VERSION_JP
             test = (test & ~0x300F) | 0x100B;
+#else
+            test = ((ulong)test & ~(ulong)0x300F) | 0x100B;
 #endif
         }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
         break;
     default:
 #endif
@@ -2083,10 +2083,10 @@ void ccMorpher::SetTargetNum(int num)
 
 inline float Itof0(int i)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    float f = 0.0f;
-#else
+#ifdef VERSION_JP
     float f;
+#else
+    float f = 0.0f;
 #endif
 
     __asm__ volatile("qmtc2.ni %1, $vf1; vitof0.x $vf1, $vf1; qmfc2.ni %0, $vf1" : "=r"(f) : "r"(i));
@@ -2204,25 +2204,25 @@ void ccMorpher::Modify(ccDrawModelParam* param)
 
             {
                 float frate;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                ulong lrate = 0;
-#else
+#ifdef VERSION_JP
                 ulong lrate;
+#else
+                ulong lrate = 0;
 #endif
 
                 frate = tbl[i].rate;
 
                 // 4.12 fixed-point rate in three halfwords
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni $9, $vf1; dsll $8, $9, 16; or $8, $8, $9; dsll $8, $8, 16; or %0, $8, $9"
-                                 : "=r"(lrate)
-                                 : "r"(frate)
-                                 : "$8", "$9");
-#else
+#ifdef VERSION_JP
                 __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni %0, $vf1; dsll $8, %0, 16; or $8, $8, %0; dsll $8, $8, 16; or %0, $8, %0"
                                  : "=r"(lrate)
                                  : "r"(frate)
                                  : "$8");
+#else
+                __asm__ volatile("qmtc2.ni %1, $vf1; vftoi12.x $vf1, $vf1; qmfc2.ni $9, $vf1; dsll $8, $9, 16; or $8, $8, $9; dsll $8, $8, 16; or %0, $8, $9"
+                                 : "=r"(lrate)
+                                 : "r"(frate)
+                                 : "$8", "$9");
 #endif
                 s->tbl[i].rate = lrate;
             }
@@ -2276,30 +2276,17 @@ void ccMorpher::Modify(ccDrawModelParam* param)
 
 void ccObj::Duplicate(unsigned int dup)
 {
-#ifdef VERSION_JP
-    ccModel* oldModel;
-    ccShadowModel* oldShadow;
-#else
     ccModel* m;
     ccShadowModel* s;
-#endif
     if (model) {
         if (dup & 0x4000) {
-#ifdef VERSION_JP
-            oldModel = model;
-#else
             m = model;
-#endif
 
             model = new ccModel(*model);
 
             if (dupModel) {
                 ccHalt();
-#ifdef VERSION_JP
-                delete oldModel;
-#else
                 delete m;
-#endif
             }
 
             dupModel = 1;
@@ -2310,21 +2297,13 @@ void ccObj::Duplicate(unsigned int dup)
 
     if (shadow) {
         if (dup & 0x4000) {
-#ifdef VERSION_JP
-            oldShadow = shadow;
-#else
             s = shadow;
-#endif
 
             shadow = new ccShadowModel(*shadow);
 
             if (dupShadow) {
                 ccHalt();
-#ifdef VERSION_JP
-                delete oldShadow;
-#else
                 delete s;
-#endif
             }
 
             dupShadow = 1;
@@ -2438,10 +2417,10 @@ void ccEff::Init(ccEffChunk* chunk, int fogSw)
     flag = chunk->flag;
     tex.Set((ccTexChunk*)chunk->texIndex->chunk);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    prim = ((ulong)fogSw << 5) | 0x54;
-#else
+#ifdef VERSION_JP
     prim = ((fogSw & 0xFFFF) << 5) | 0x54;
+#else
+    prim = ((ulong)fogSw << 5) | 0x54;
 #endif
     test = 0x50000;
 
@@ -2460,9 +2439,7 @@ void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
     switch (state) {
     case CCRS_ZENABLE:
         test = (test & ~0x10000) | ((slong)value << 16);
-
         break;
-
     case CCRS_ZWRITEENABLE:
         if (!value) {
             test = (test & ~0x300F) | 0x1001;
@@ -2471,7 +2448,7 @@ void ccEff::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
             test = (test & ~0x300F) | 0x100B;
         }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
         break;
     default:
 #endif
@@ -2510,7 +2487,7 @@ int ccModel::CheckBoundingBox(sceVu0FMATRIX lw)
             return 0;
         }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
         return 1;
 #endif
     }
@@ -2518,7 +2495,7 @@ int ccModel::CheckBoundingBox(sceVu0FMATRIX lw)
     return 1;
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 // FAKEMATCH: forces ccModifier::~ccModifier() emission before ccMorpher::~ccMorpher().
 static void EmitCcModifierDtor()
 {
@@ -2737,12 +2714,10 @@ void ccEffObj::ChangeClut(ccClutChunk* clutChunk, ccClutChunk* chunk)
     }
 }
 
-#ifndef VERSION_JP
 void ccEffObj::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     eff.SetRenderState(state, value);
 }
-#endif
 
 void ccEffObj::DrawNoAnm()
 {
@@ -2788,10 +2763,10 @@ int ccEffObj::CheckAnimate()
 }
 
 // chunk is shared; coord is per instance
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-inline ccObj::ccObj(ccObjChunk* chunk, ccCoordChunk* coord, ccCoord** boneObjTbl, unsigned int boneObjNum)
-#else
+#ifdef VERSION_JP
 inline ccObj::ccObj(ccCoordChunk* coord, ccObjChunk* chunk, ccCoord** boneObjTbl, unsigned int boneObjNum)
+#else
+inline ccObj::ccObj(ccObjChunk* chunk, ccCoordChunk* coord, ccCoord** boneObjTbl, unsigned int boneObjNum)
 #endif
 {
     Init(chunk, boneObjTbl, boneObjNum);
@@ -2869,10 +2844,10 @@ void ccClump::Init(ccClumpChunk* chunk)
             if ((baseIndex = ccGetExternalIndex(objIndex)) != 0) {
                 switch (baseIndex->ccstag) {
                 case 0x100:
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                    objTbl[i] = new ccObj((ccObjChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk, objTbl, objNum);
-#else
+#ifdef VERSION_JP
                     objTbl[i] = new ccObj((ccCoordChunk*)objIndex->chunk, (ccObjChunk*)baseIndex->chunk, objTbl, objNum);
+#else
+                    objTbl[i] = new ccObj((ccObjChunk*)baseIndex->chunk, (ccCoordChunk*)objIndex->chunk, objTbl, objNum);
 #endif
                     break;
                 case 0xE00:
@@ -3193,27 +3168,36 @@ void ccClump::ChangeClut(ccClutChunk* clutChunk, ccMaterialChunk* check)
     }
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-inline slong FogPrim(slong prim, int sw)
-{
-    return (prim & ~(ulong)0x20) | ((slong)sw << 5);
-}
-#else
+#ifdef VERSION_JP
 inline int FogPrim(int prim, int sw)
 {
     return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
+}
+#else
+inline slong FogPrim(slong prim, int sw)
+{
+    return (prim & ~(ulong)0x20) | ((slong)sw << 5);
 }
 #endif
 
 void ccClump::SetFogSw(int sw)
 {
     int i;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     ccCoord* obj;
 #endif
 
     for (i = 0; i < objNum; i++) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            ((ccObj*)objTbl[i])->fogSW = sw;
+            break;
+        case 0xE00:
+            ((ccEffObj*)objTbl[i])->eff.SetPrim(FogPrim(((ccEffObj*)objTbl[i])->eff.GetPrim(), sw));
+            break;
+        }
+#else
         obj = objTbl[i];
         switch (obj->ccstag) {
         case 0x100:
@@ -3221,15 +3205,6 @@ void ccClump::SetFogSw(int sw)
             break;
         case 0xE00:
             ((ccEffObj*)obj)->eff.prim = FogPrim(((ccEffObj*)obj)->eff.GetPrim(), sw);
-            break;
-        }
-#else
-        switch (objTbl[i]->ccstag) {
-        case 0x100:
-            ((ccObj*)objTbl[i])->fogSW = sw;
-            break;
-        case 0xE00:
-            ((ccEffObj*)objTbl[i])->eff.SetPrim(FogPrim(((ccEffObj*)objTbl[i])->eff.GetPrim(), sw));
             break;
         }
 #endif
@@ -3252,22 +3227,22 @@ void ccClump::SetShadowSw(int sw)
 void ccClump::SetTransparency(float t)
 {
     int i;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     ccCoord* obj;
 #endif
 
     for (i = 0; i < objNum; i++) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+        switch (objTbl[i]->ccstag) {
+        case 0x100:
+            objTbl[i]->SetTransparency(t);
+            break;
+        }
+#else
         obj = objTbl[i];
         switch (obj->ccstag) {
         case 0x100:
             obj->SetTransparency(t);
-            break;
-        }
-#else
-        switch (objTbl[i]->ccstag) {
-        case 0x100:
-            objTbl[i]->SetTransparency(t);
             break;
         }
 #endif
@@ -3420,56 +3395,49 @@ void ccModelDmaTag_SetVertex(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
 // Unlit-color models mask the fourth component with STMASK
 void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaNormal* normalData)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int num, sk2, n;
-#else
+#ifdef VERSION_JP
     int num, sk2, i, n;
+#else
+    int num, sk2, n;
 #endif
     if (!normalData) {
         return;
     }
 
     dp++;
-
     sk2 = ((type & 1) ? 0 : 1) + ((type & 0x400) ? 0 : 1) + 1;
 
-#ifdef VERSION_KR
-    num = vertexNum;
-    if (num > 0) {
-        // FAKEMATCH: MWCC 3.0b38 CSEs &normalData[i * 48] across the if/else; separate pointer tracks the unlit branch
-        ccModelDmaNormal* nd = normalData;
-        do {
-            n = (num < 48) ? num : 48;
+#ifdef VERSION_JP
+    for (i = 0, num = vertexNum; num > 0; num -= 48, i++) {
+        n = (num < 48) ? num : 48;
 
-            if (type & 1) {
-                *(u_long128*)&dp[4] = 0;
-                dp[4].id = 0x30;
-                dp[4].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
-                dp[4].next = (_sceDmaTag*)normalData;
-                dp[4].p[0] = 0x05000000;
-                dp[4].p[1] = 0x6E00800A | (n << 16);
-                dp += 5;
-            }
-            else {
-                *(u_long128*)&dp[4] = 0;
-                dp[4].id = 0x10;
-                dp[4].qwc = 0;
-                dp[4].p[0] = 0x20000000;
-                dp[4].p[1] = 0x3F3F3F3F;
+        if (type & 1) {
+            *(u_long128*)&dp[4] = 0;
+            dp[4].id = 0x30;
+            dp[4].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
+            dp[4].next = (_sceDmaTag*)&normalData[i * 48];
+            dp[4].p[0] = 0x05000000;
+            dp[4].p[1] = 0x6E00800A | (n << 16);
+            dp += 5;
+        }
+        else {
+            *(u_long128*)&dp[4] = 0;
+            dp[4].id = 0x10;
+            dp[4].qwc = 0;
+            dp[4].p[0] = 0x20000000;
+            dp[4].p[1] = 0x3F3F3F3F;
 
-                *(u_long128*)&dp[5] = 0;
-                dp[5].id = 0x30;
-                dp[5].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
-                dp[5].next = (_sceDmaTag*)nd;
-                dp[5].p[0] = 0x05000000;
-                dp[5].p[1] = 0x7E008009 | (n << 16);
-                dp += 6;
-            }
-            dp += sk2;
-            num -= 48;
-            normalData += 48;
-            nd += 48;
-        } while (num > 0);
+            *(u_long128*)&dp[5] = 0;
+            dp[5].id = 0x30;
+
+            dp[5].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
+            dp[5].next = (_sceDmaTag*)&normalData[i * 48];
+            dp[5].p[0] = 0x05000000;
+            dp[5].p[1] = 0x7E008009 | (n << 16);
+
+            dp += 6;
+        }
+        dp += sk2;
     }
 #elif defined(VERSION_PAL)
     num = vertexNum;
@@ -3513,41 +3481,48 @@ void ccModelDmaTag_SetNormal(_sceDmaTag* dp, unsigned int vertexNum, unsigned sh
         } while (num > 0);
     }
 #else
-    for (i = 0, num = vertexNum; num > 0; num -= 48, i++) {
-        n = (num < 48) ? num : 48;
+    num = vertexNum;
+    if (num > 0) {
+        // FAKEMATCH: MWCC 3.0b38 CSEs &normalData[i * 48] across the if/else; separate pointer tracks the unlit branch
+        ccModelDmaNormal* nd = normalData;
+        do {
+            n = (num < 48) ? num : 48;
 
-        if (type & 1) {
-            *(u_long128*)&dp[4] = 0;
-            dp[4].id = 0x30;
-            dp[4].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
-            dp[4].next = (_sceDmaTag*)&normalData[i * 48];
-            dp[4].p[0] = 0x05000000;
-            dp[4].p[1] = 0x6E00800A | (n << 16);
-            dp += 5;
-        }
-        else {
-            *(u_long128*)&dp[4] = 0;
-            dp[4].id = 0x10;
-            dp[4].qwc = 0;
-            dp[4].p[0] = 0x20000000;
-            dp[4].p[1] = 0x3F3F3F3F;
+            if (type & 1) {
+                *(u_long128*)&dp[4] = 0;
+                dp[4].id = 0x30;
+                dp[4].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
+                dp[4].next = (_sceDmaTag*)normalData;
+                dp[4].p[0] = 0x05000000;
+                dp[4].p[1] = 0x6E00800A | (n << 16);
+                dp += 5;
+            }
+            else {
+                *(u_long128*)&dp[4] = 0;
+                dp[4].id = 0x10;
+                dp[4].qwc = 0;
+                dp[4].p[0] = 0x20000000;
+                dp[4].p[1] = 0x3F3F3F3F;
 
-            *(u_long128*)&dp[5] = 0;
-            dp[5].id = 0x30;
-
-            dp[5].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
-            dp[5].next = (_sceDmaTag*)&normalData[i * 48];
-            dp[5].p[0] = 0x05000000;
-            dp[5].p[1] = 0x7E008009 | (n << 16);
-
-            dp += 6;
-        }
-        dp += sk2;
+                *(u_long128*)&dp[5] = 0;
+                dp[5].id = 0x30;
+                dp[5].qwc = (n * sizeof(ccModelDmaNormal) + 15) >> 4;
+                dp[5].next = (_sceDmaTag*)nd;
+                dp[5].p[0] = 0x05000000;
+                dp[5].p[1] = 0x7E008009 | (n << 16);
+                dp += 6;
+            }
+            dp += sk2;
+            num -= 48;
+            normalData += 48;
+            nd += 48;
+        } while (num > 0);
     }
 #endif
 }
 
 // Use the 48-color fallback when vertex colors are absent.
+
 void ccModelDmaTag_SetColor(_sceDmaTag* dp, unsigned int vertexNum, unsigned short type, ccModelDmaColor* colorData)
 {
     class colorTbl {
@@ -3650,6 +3625,10 @@ void ccModelDmaData_SetDmaTag(ccMmat* mmat, unsigned short type)
     ccModelDmaTag_SetST(mmat->dmaTagData, mmat->vertexNum, type, mmat->stData);
 }
 
+#ifdef VERSION_JP
+#pragma stale_helper_args(a0, a1)
+#endif
+
 // fog receives the GS fog coefficient, 0-255
 static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int flag)
 {
@@ -3697,7 +3676,18 @@ static void ccSetFogBlendColor(float& fog, unsigned int& fogCol, float zz, int f
 // Steps past payloads, selected by tag ID
 inline void AddPacketAfter(_sceDmaTag* head, _sceDmaTag* tail, _sceDmaTag* tag)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    if ((1 << (tag->id >> 4)) & 0x39) {
+        tag += tag->qwc + 1;
+    }
+
+    if ((1 << (tail->id >> 4)) & 0x39) {
+        tail += tail->qwc + 1;
+    }
+
+    tail->next = tag->next;
+    tag->next = head;
+#else
     _sceDmaTag* t = tag;
     _sceDmaTag* tl = tail;
     if ((1 << (t->id >> 4)) & 0x39) {
@@ -3710,17 +3700,6 @@ inline void AddPacketAfter(_sceDmaTag* head, _sceDmaTag* tail, _sceDmaTag* tag)
 
     tl->next = t->next;
     t->next = head;
-#else
-    if ((1 << (tag->id >> 4)) & 0x39) {
-        tag += tag->qwc + 1;
-    }
-
-    if ((1 << (tail->id >> 4)) & 0x39) {
-        tail += tail->qwc + 1;
-    }
-
-    tail->next = tag->next;
-    tag->next = head;
 #endif
 }
 
@@ -3986,9 +3965,10 @@ int _ccCheckBoundingBoxEx(sceVu0FVECTOR* vec, ccView* view, sceVu0FMATRIX localS
     scissorMin = &view->bboxClipMin;
     clipMax = &view->clipMax;
     clipMin = &view->clipMin;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
     __asm__ volatile(".set noreorder; \
         wait0: nop; \
+        nop; \
         nop; \
         nop; \
         nop; \
@@ -4008,11 +3988,11 @@ int _ccCheckBoundingBoxEx(sceVu0FVECTOR* vec, ccView* view, sceVu0FMATRIX localS
         lqc2 $vf18, 0x0(%7); \
         lqc2 $vf19, 0x10(%7); \
         lqc2 $vf20, 0x20(%7); \
-        nop; \
         vcallmsr $vi27; \
         nop; \
         nop; \
         wait1: nop; \
+        nop; \
         nop; \
         nop; \
         nop; \
@@ -4031,7 +4011,6 @@ int _ccCheckBoundingBoxEx(sceVu0FVECTOR* vec, ccView* view, sceVu0FMATRIX localS
         nop; \
         nop; \
         nop; \
-        nop; \
         bc2t wait0; \
         nop; \
         nop; \
@@ -4047,11 +4026,11 @@ int _ccCheckBoundingBoxEx(sceVu0FVECTOR* vec, ccView* view, sceVu0FMATRIX localS
         lqc2 $vf18, 0x0(%7); \
         lqc2 $vf19, 0x10(%7); \
         lqc2 $vf20, 0x20(%7); \
+        nop; \
         vcallmsr $vi27; \
         nop; \
         nop; \
         wait1: nop; \
-        nop; \
         nop; \
         nop; \
         nop; \
@@ -4247,7 +4226,7 @@ void ccModel::Draw(ccDrawModelParam* param)
     }
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 inline void ccModifier::Modify(ccDrawModelParam* param)
 {
 }
@@ -4500,19 +4479,19 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
         param->prim |= 0x40;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    dp[1].ul128 = 0;
+    dp[1].dmaTag.id = 0x20;
+    dp[1].dmaTag.next = &dp[2].dmaTag;
+    LoadUseMaterials(this, param->layer, &dp[1].dmaTag);
+    dp += 2;
+#else
     dp++;
     dp->ul128 = 0;
     dp->dmaTag.id = 0x20;
     dp->dmaTag.next = &dp[1].dmaTag;
     LoadUseMaterials(this, param->layer, &dp->dmaTag);
     dp++;
-#else
-    dp[1].ul128 = 0;
-    dp[1].dmaTag.id = 0x20;
-    dp[1].dmaTag.next = &dp[2].dmaTag;
-    LoadUseMaterials(this, param->layer, &dp[1].dmaTag);
-    dp += 2;
 #endif
     matOld = 0;
     for (i = 0; i < mmatNum; i++) {
@@ -4581,7 +4560,7 @@ void ccModel::DrawBoneType(ccDrawModelParam* param)
 
 #include "system/shadow.cpp"
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 // FAKEMATCH: forces ccModifier::~ccModifier() emission before ccMorpher::~ccMorpher().
 static void EmitCcModifierDtor()
 {

@@ -240,13 +240,10 @@ public:
     void setCell();
     void ctrlCell();
     void dispCell();
-#ifndef VERSION_JP
     void ctrlRadiate();
-#endif
     bool checkWeapon(int lact, int latk);
 }; /* size 0x74 */
 
-#ifndef VERSION_JP
 class ccEnemyDust {
 public:
     /* 0x00 */ ccEnemyDustInfo* info;
@@ -267,7 +264,6 @@ public:
         user = 0;
     }
 }; /* size 0x10 */
-#endif
 
 class ccEnemyBrPart {
 public:

@@ -833,10 +833,7 @@ void ccMenuWindow::DispSquareSB(int w, int h, int n0, int n1, int, char* str)
     DispScrollBar(w + 1, h, n0, n1);
 }
 
-#ifndef VERSION_US
 #pragma opt_arithtransformation off
-#endif
-
 void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
 {
     float x = dx + (w + 1) * su;
@@ -864,11 +861,7 @@ void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
         SetDrawSize(8.0f, 12.0f);
         SetPos(x, 8.0f + y);
         MakePacket(0, 1);
-#ifdef VERSION_JP
-        SetDrawSize(8.0f, len);
-#else
         SetDrawSize(8.0f, 0.5f + len);
-#endif
         SetPos(x, 20.0f + y);
         MakePacket(1, 1);
         SetDrawSize(8.0f, 12.0f);
@@ -883,11 +876,7 @@ void ccMenuWindow::DispScrollBar(int w, int h, int n, int m)
         SetDrawSize(8.0f, 12.0f);
         SetPos(x, 8.0f + y);
         MakePacket(0, 1);
-#ifdef VERSION_JP
-        SetDrawSize(8.0f, len);
-#else
         SetDrawSize(8.0f, 0.5f + len);
-#endif
         dx = x;
         dy = y = 20.0f + y;
         MakePacket(1, 1);
@@ -913,11 +902,11 @@ void ccMenuWindow::DispSlideBar(int w, int now, int m)
     SetScale(su, sv);
     MakePacket(13, 1);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    SetPos((x = 6.0f + x) - 5.0f + now * (su * w + 18) / m, 6.0f + y);
+#else
     x = 6.0f + x;
     SetPos(x - 5.0f + now * (su * w + 18) / m, 6.0f + y);
-#else
-    SetPos((x = 6.0f + x) - 5.0f + now * (su * w + 18) / m, 6.0f + y);
 #endif
     MakePacket(29, 1);
 
@@ -934,14 +923,14 @@ void ccMenuWindow::DispSlideBar(int w, int now, int m)
 
 void ccMenuWindow::DispLineH(int h)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    float y;
-#else
+#ifdef VERSION_JP
     float x = dx;
     float y = dy;
+#else
+    float y;
 #endif
     float len;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     float x;
     x = dx;
     y = dy;
@@ -964,14 +953,14 @@ void ccMenuWindow::DispLineH(int h)
 
 void ccMenuWindow::DispLineV(int v)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    float x;
-#else
+#ifdef VERSION_JP
     float x = dx;
     float y = dy;
+#else
+    float x;
 #endif
     float len;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     float y;
     x = dx;
     y = dy;
@@ -992,10 +981,7 @@ void ccMenuWindow::DispLineV(int v)
     MakePacket(DividerBottom, 1);
 }
 
-#ifndef VERSION_US
 #pragma opt_arithtransformation reset
-#endif
-
 void ccMenuWindow::DispButton(int bn)
 {
     float spd;
@@ -1026,6 +1012,16 @@ void ccMenuWindow::DispButton(int bn)
 
     x = dx;
     y = dy;
+
+#ifdef VERSION_PAL
+    // The PAL release swaps the circle and cross icons
+    if (bn == 1) {
+        bn = 0;
+    }
+    else if (bn == 0) {
+        bn = 1;
+    }
+#endif
 
     switch (bn) {
     case 4:
@@ -1699,11 +1695,11 @@ void ccFacePanel::Draw(float x, float y, int a)
 
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 38.0f + y);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    font->MakePacketStr("---/---", 0);
-#else
+#ifdef VERSION_JP
     name = "---/---";
     font->MakePacketStr(name, 0);
+#else
+    font->MakePacketStr("---/---", 0);
 #endif
 
     font->SetColor(22);
@@ -1711,11 +1707,11 @@ void ccFacePanel::Draw(float x, float y, int a)
 
     font->ccSprite::SetPos(16.0f + (6.0f + hsx) - 10.0f, 66.0f + y);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    font->MakePacketStr("---/---", 0);
-#else
+#ifdef VERSION_JP
     name = "---/---";
     font->MakePacketStr(name, 0);
+#else
+    font->MakePacketStr("---/---", 0);
 #endif
 
     face->SetColor(7);

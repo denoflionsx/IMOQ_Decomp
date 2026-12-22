@@ -252,7 +252,6 @@ int ccGetDrainId(int id)
     return drainId;
 }
 
-#ifndef VERSION_JP
 void ccClearConditionAllEnemy()
 {
     ccEnemy* lene;
@@ -266,7 +265,6 @@ void ccClearConditionAllEnemy()
         lene = (ccEnemy*)lene->next;
     }
 }
-#endif
 
 void ccGetNameBossAnm(char* sp, char* dp)
 {
@@ -414,10 +412,9 @@ void ccRegisterEnemyOne(int lid)
     ccRegisterDrain(did);
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 #pragma dont_inline on
 #endif
-
 void ccRegisterEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
@@ -458,10 +455,9 @@ void ccRegisterEnemyList(int lsv, int ltp, int lrk)
     }
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 #pragma dont_inline reset
 #endif
-
 int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
 {
     int i;
@@ -516,11 +512,7 @@ int ccAnalyzeEnemyList(int lsv, int ltp, int lrk)
     return ret;
 }
 
-#ifdef VERSION_JP
-int ccRegisterGimmickTbl[45];
-#else
 int ccRegisterGimmickTbl[46];
-#endif
 int ccRegisterGimmickNum = -1;
 
 void ccInitRegisterGimmick()
@@ -528,16 +520,6 @@ void ccInitRegisterGimmick()
     ccEntry* ent;
     int i;
 
-#ifdef VERSION_JP
-    for (i = 0; i < 45; i++) {
-        ent = &gimmickTbl[i].entry;
-        ent->exist = 0;
-    }
-
-    for (i = 0; i < 45; i++) {
-        ccRegisterGimmickTbl[i] = -1;
-    }
-#else
     for (i = 0; i < 46; i++) {
         ent = &gimmickTbl[i].entry;
         ent->exist = 0;
@@ -546,7 +528,6 @@ void ccInitRegisterGimmick()
     for (i = 0; i < 46; i++) {
         ccRegisterGimmickTbl[i] = -1;
     }
-#endif
     ccRegisterGimmickNum = 0;
 }
 
@@ -568,10 +549,10 @@ void ccRegisterGimmick(int lid)
     ccRegisterGimmickNum++;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-int ccRegisterNpcTbl[24];
-#else
+#ifdef VERSION_JP
 int ccRegisterNpcTbl[16];
+#else
+int ccRegisterNpcTbl[24];
 #endif
 int ccRegisterNpcNum = -1;
 
@@ -582,15 +563,6 @@ void ccInitRegisterNpc()
 
 #ifdef VERSION_JP
     for (i = 0; i < 175; i++) {
-        ent = &npcTbl[i].entry;
-        ent->exist = 0;
-    }
-
-    for (i = 0; i < 16; i++) {
-        ccRegisterNpcTbl[i] = -1;
-    }
-#elif defined(VERSION_US)
-    for (i = 0; i < 184; i++) {
         ent = &npcTbl[i].entry;
         ent->exist = 0;
     }
@@ -611,7 +583,25 @@ void ccInitRegisterNpc()
     ccRegisterNpcNum = 0;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+void ccRegisterNpc(int lid)
+{
+    ccEntry* ent;
+    int i;
+
+    ent = &npcTbl[lid].entry;
+    ent->exist = 1;
+
+    for (i = 0; i < ccRegisterNpcNum; i++) {
+        if (lid == ccRegisterNpcTbl[i]) {
+            return;
+        }
+    }
+
+    ccRegisterNpcTbl[ccRegisterNpcNum] = lid;
+    ccRegisterNpcNum++;
+}
+#else
 int ccRegisterNpc(int lid)
 {
     ccEntry* ent;
@@ -632,24 +622,6 @@ int ccRegisterNpc(int lid)
     ccRegisterNpcTbl[ccRegisterNpcNum] = lid;
     ccRegisterNpcNum++;
     return 0;
-}
-#else
-void ccRegisterNpc(int lid)
-{
-    ccEntry* ent;
-    int i;
-
-    ent = &npcTbl[lid].entry;
-    ent->exist = 1;
-
-    for (i = 0; i < ccRegisterNpcNum; i++) {
-        if (lid == ccRegisterNpcTbl[i]) {
-            return;
-        }
-    }
-
-    ccRegisterNpcTbl[ccRegisterNpcNum] = lid;
-    ccRegisterNpcNum++;
 }
 #endif
 
@@ -723,22 +695,6 @@ void ccAddRequestFileListEntry()
         }
     }
 
-#ifdef VERSION_JP
-    for (i = 0; i < 0x2D; i++) {
-        ent = &gimmickTbl[i].entry;
-        if (ent->exist) {
-            ccAddFileListOne(&ent->fileList);
-        }
-    }
-
-    for (i = 0; i < 175; i++) {
-        ent = &npcTbl[i].entry;
-        if (ent->exist) {
-            ccAddFileListOne(&ent->fileList);
-            ccAddRtpcWeapon(i);
-        }
-    }
-#else
     for (i = 0; i < 0x2E; i++) {
         ent = &gimmickTbl[i].entry;
         if (ent->exist) {
@@ -746,14 +702,17 @@ void ccAddRequestFileListEntry()
         }
     }
 
+#ifdef VERSION_JP
+    for (i = 0; i < 175; i++) {
+#else
     for (i = 0; i < 0xB8; i++) {
+#endif
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccAddFileListOne(&ent->fileList);
             ccAddRtpcWeapon(i);
         }
     }
-#endif
 }
 
 ccEntryObj::ccEntryObj()
@@ -943,25 +902,6 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 
-#ifdef VERSION_JP
-    for (i = 0; i < 0x2D; i++) {
-        ent = &gimmickTbl[i].entry;
-        if (ent->exist) {
-            ccGetNameCCS(ent->fileList.name, ccsName);
-
-            ent->ccsc = ccStream::GetCCSAdrs(ccsName);
-        }
-    }
-
-    for (i = 0; i < 175; i++) {
-        ent = &npcTbl[i].entry;
-        if (ent->exist) {
-            ccGetNameCCS(ent->fileList.name, ccsName);
-
-            ent->ccsc = ccStream::GetCCSAdrs(ccsName);
-        }
-    }
-#else
     for (i = 0; i < 0x2E; i++) {
         ent = &gimmickTbl[i].entry;
         if (ent->exist) {
@@ -971,7 +911,11 @@ void ccEntryCtrl::initEntryCCS()
         }
     }
 
+#ifdef VERSION_JP
+    for (i = 0; i < 175; i++) {
+#else
     for (i = 0; i < 0xB8; i++) {
+#endif
         ent = &npcTbl[i].entry;
         if (ent->exist) {
             ccGetNameCCS(ent->fileList.name, ccsName);
@@ -979,7 +923,6 @@ void ccEntryCtrl::initEntryCCS()
             ent->ccsc = ccStream::GetCCSAdrs(ccsName);
         }
     }
-#endif
 }
 
 ccEntryList g_entryList = { 0 };
@@ -1349,7 +1292,6 @@ ccEntryObj* ccEntryCtrl::entryObject(ccEntryParam* ep)
     return entryObject(ep, objNum);
 }
 
-#ifndef VERSION_US
 #pragma dont_inline on
 void ccEntryCtrl::ctrlAllObject()
 {
@@ -1360,8 +1302,6 @@ void ccEntryCtrl::ctrlAllObject()
 }
 
 #pragma dont_inline reset
-#endif
-
 void ccEntryCtrl::deleteAllObject()
 {
     deleteAllEnemy();
@@ -1929,13 +1869,13 @@ void ccThEntryCtrl(void* data)
     ccEntryEventMng();
     while (1) {
         tsm->Breath(1);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        entc->ctrlAllObject();
-#else
+#ifdef VERSION_JP
         entc->ctrlAllEnemy();
         entc->ctrlAllMagicCircle();
         entc->ctrlAllGimmick();
         entc->ctrlAllNpc();
+#else
+        entc->ctrlAllObject();
 #endif
     }
 }
@@ -2070,10 +2010,10 @@ void ccThDrainEnemy(void* data)
 
     entd = &enemyTbl[did].entry;
     ccsd = entd->ccsc;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    wk->cmp1 = new ccClump((ccClumpChunk*)GetChunk(ccs1, "CMP_trall"));
-#else
+#ifdef VERSION_JP
     wk->cmp1 = new ccClump((ccClumpChunk*)ccs1->GetChunkAdrsF("CMP_trall", 0));
+#else
+    wk->cmp1 = new ccClump((ccClumpChunk*)GetChunk(ccs1, "CMP_trall"));
 #endif
     ccEntryChangeCLUT(ent1, wk->cmp1);
     wk->anm1 = new ccAnm;
@@ -2083,10 +2023,10 @@ void ccThDrainEnemy(void* data)
     wk->anm1->SetShadowSw(0);
     if (wk->eflag) {
         ccGetNameBossAnm(ene->anmTbl[6], cname);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        wk->cmp2 = new ccClump((ccClumpChunk*)GetChunk(ccs2, "CMP_trall"));
-#else
+#ifdef VERSION_JP
         wk->cmp2 = new ccClump((ccClumpChunk*)ccs2->GetChunkAdrsF("CMP_trall", 0));
+#else
+        wk->cmp2 = new ccClump((ccClumpChunk*)GetChunk(ccs2, "CMP_trall"));
 #endif
         wk->anm2 = new ccAnm;
         wk->anm2->ApplyClump(wk->cmp2, ccs2);
@@ -2095,10 +2035,10 @@ void ccThDrainEnemy(void* data)
         wk->anm2->SetShadowSw(0);
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    wk->cmpd = new ccClump((ccClumpChunk*)GetChunk(ccsd, "CMP_trall"));
-#else
+#ifdef VERSION_JP
     wk->cmpd = new ccClump((ccClumpChunk*)ccsd->GetChunkAdrsF("CMP_trall", 0));
+#else
+    wk->cmpd = new ccClump((ccClumpChunk*)GetChunk(ccsd, "CMP_trall"));
 #endif
     ccEntryChangeCLUT(entd, wk->cmpd);
     wk->anmd = new ccAnm;

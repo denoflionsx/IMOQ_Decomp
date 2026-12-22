@@ -1,8 +1,8 @@
 # Differences from config/pal/layout.toml
 [game]
-main = "HACK.02I"
+main = "HACK.03I"
 language = "italian"
 
 [fonts]
-ef12x20 = { offset = 0xeb300, size = 0x7080 }
-ef8x16 = { offset = 0xf2380, size = 0x3c00 }
+ef12x20 = { offset = 0xf3480, size = 0x7080 }
+ef8x16 = { offset = 0xfa500, size = 0x3c00 }

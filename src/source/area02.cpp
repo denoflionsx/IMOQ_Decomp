@@ -103,11 +103,7 @@ EVENTAREA02::EVENTAREA02()
 
     for (i = 0; i < 6; i++) {
         LensFlare[i]->SetRenderState(CCRS_ZENABLE, 0);
-#ifdef VERSION_US
-        LensFlare[i]->prim = LensFlare[i]->prim & ~0x20U;
-#else
         LensFlare[i]->prim = LensFlare[i]->GetPrim() & ~(ulong)0x20;
-#endif
     }
 }
 
@@ -146,10 +142,10 @@ void EVENTAREA02::ChangeBlock(int block)
 
     if (lightNum) {
         for (i = lightNum - 1; i > 0; i--) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            cc3d->lightGrp.DelGrp(lightList[i]);
-#else
+#ifdef VERSION_JP
             RemoveLight(lightList[i]);
+#else
+            cc3d->lightGrp.DelGrp(lightList[i]);
 #endif
         }
     }
@@ -172,18 +168,7 @@ void EVENTAREA02::ChangeBlock(int block)
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE02[i]);
         }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2bg1_1"));
-        bg[3]->SetFogSw(0);
-
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2wa1_1"));
-        bg[2]->SetFogSw(0);
-
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2cl1_1"));
-        bg[1]->SetFogSw(0);
-
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2cl2_1"));
-#else
+#ifdef VERSION_JP
         bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_1", 0));
         bg[3]->SetFogSw(0);
 
@@ -194,6 +179,17 @@ void EVENTAREA02::ChangeBlock(int block)
         bg[1]->SetFogSw(0);
 
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2cl2_1", 0));
+#else
+        bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2bg1_1"));
+        bg[3]->SetFogSw(0);
+
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2wa1_1"));
+        bg[2]->SetFogSw(0);
+
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2cl1_1"));
+        bg[1]->SetFogSw(0);
+
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2cl2_1"));
 #endif
         bg[0]->SetFogSw(0);
 
@@ -235,7 +231,7 @@ void EVENTAREA02::ChangeBlock(int block)
         ccDummyPosRotChunk* dmy = (ccDummyPosRotChunk*)ccs->GetChunkAdrsF("DMY_marker02", 0);
         dmy->pos[3] = dmy->rot[2];
         worldman->SetStartPos(dmy->pos);
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(1, 0, 1)
 #endif
     }
@@ -252,10 +248,10 @@ void EVENTAREA02::ChangeBlock(int block)
             anmArray[i] = new STATICOBJECT(ccs, &EA_OBJTABLE0202[i]);
         }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2bg1_2"));
-#else
+#ifdef VERSION_JP
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_2bg1_2", 0));
+#else
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_2bg1_2"));
 #endif
         bg[0]->SetFogSw(0);
 

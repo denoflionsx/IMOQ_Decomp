@@ -1,9 +1,16 @@
 [game]
-mwcc = "3.0.1"
+mwcc = "3.0b38"
 newlib = "2.96"
-main = "SLUS_205.62"
+main = "SLUS_205.63"
 origin = 0x100000
-gp_mode = "mutation"
+gp_mode = "outbreak"
+
+# MWCC carries the helper-call argument registers across files compiled together.
+[mwcc_batches]
+graphics = ["system/fade", "system/sprite", "system/system"]
+enemies = ["source/bosscam", "source/bosseff", "source/boss01", "source/boss02", "source/boss03"]
+kyvia = ["source/kyvia02", "source/kyvia03"]
+field = ["source/player", "source/world"]
 
 [symbols]
 # EE process startup defaults (-1 lets the kernel select stack/heap bounds).
@@ -12,12 +19,12 @@ _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
 [fonts]
-kf14x16 = { offset = 0xf4300, size = 0x5e100 }
-kf20x20 = { offset = 0x152400, size = 0xa7f80 }
-kfa20x20 = { offset = 0x1fa380, size = 0x8980 }
-kfa14x16 = { offset = 0x202d00, size = 0x4d00 }
-ef12x20 = { offset = 0x207a00, size = 0x3480 }
-ef8x16 = { offset = 0x20ae80, size = 0x1c00 }
+kf14x16 = { offset = 0xeba80, size = 0x5e100 }
+kf20x20 = { offset = 0x149b80, size = 0xa7f80 }
+kfa20x20 = { offset = 0x1f1b00, size = 0x8980 }
+kfa14x16 = { offset = 0x1fa480, size = 0x4d00 }
+ef12x20 = { offset = 0x1ff180, size = 0x3480 }
+ef8x16 = { offset = 0x202600, size = 0x1c00 }
 
 [align.text]
 "sdk/libc/memchr" = 8
@@ -54,6 +61,12 @@ section = ".data"
 after = "source/charitem"
 size = 0x80
 
+[[pads]]
+target = "toppage"
+section = ".text"
+after = "source/bbs"
+size = 0x80
+
 [targets]
 main = [
     "source/crt0",
@@ -62,14 +75,8 @@ main = [
     "system/system",
     "mw/arrcondes",
     "mw/delarrop",
-    "mw/MWRTTI",
     "mw/newarrop",
-    "mw/NMWException",
     "mw/StaticInitializers",
-    "mw/__DecodeNumber",
-    "mw/ExceptionHandler",
-    "mw/ExceptionHandlerTS",
-    "msl/iostream",
     "sdk/libgraph/sceGsResetGraph",
     "sdk/libgraph/sceGsResetPath",
     "sdk/libgraph/sceGsSetDefDispEnv",
@@ -174,7 +181,6 @@ main = [
     "sdk/libm/asinf",
     "sdk/libm/atan2f",
     "sdk/libm/fmodf",
-    "sdk/libm/sqrtf",
     "sdk/libgcc/__muldi3",
     "sdk/libgcc/__divdi3",
     "sdk/libgcc/__moddi3",
@@ -187,10 +193,8 @@ main = [
     "sdk/libgcc/__fixsfdi",
     "sdk/libgcc/__pack_f",
     "sdk/libgcc/__unpack_f",
-    "sdk/libgcc/fptosi",
     "sdk/libgcc/__make_fp",
     "sdk/libgcc/fptodp",
-    "sdk/libgcc/fptoui",
     "sdk/libgcc/__pack_d",
     "sdk/libgcc/__unpack_d",
     "sdk/libgcc/_fpadd_parts",
@@ -289,7 +293,6 @@ main = [
     "source/strdemo",
     "source/stream",
     "source/strtbl",
-    "source/strtblp",
     "source/strmsg",
     "source/loaddisp",
     "source/world_man",
@@ -313,6 +316,7 @@ main = [
     "vu/ef12x20",
     "vu/ef8x16",
     "source/evWav3",
+    "source/chartbl",
     "source/evWav4",
     "sdk/libc/errno",
 ]
@@ -463,7 +467,6 @@ gcmn = [
 ]
 demo = [
     "source/demo",
-    "source/chartbl",
     "source/DataControl",
     "source/opening",
     "source/mpeg",

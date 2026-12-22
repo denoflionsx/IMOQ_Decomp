@@ -30,30 +30,26 @@ public:
     /* 0x30 */ int HtmlProccess;
     /* 0x34 */ int ChangeFlg;
     /* 0x38 */ int MinMax;
-#ifndef VERSION_JP
     /* 0x3C */ unsigned char WebFlg;
-#endif
-    /* 0x40, JP 0x3C */ int MovePoint;
-    /* 0x44, JP 0x40 */ char KillFlg;
-    /* 0x45, JP 0x41 */ char subkill;
-#ifndef VERSION_JP
+    /* 0x40 */ int MovePoint;
+    /* 0x44 */ char KillFlg;
+    /* 0x45 */ char subkill;
     /* 0x48 */ int NewWebNum;
-#endif
-    /* 0x4C, JP 0x44 */ ccLayer* Layer;
-    /* 0x50, JP 0x48 */ ccKanji* kanji;
-    /* 0x54, JP 0x4C */ ccMask* mask;
-    /* 0x58, JP 0x50 */ ccMask* WebMask;
-    /* 0x5C, JP 0x54 */ ccMask* WebScrmask;
-    /* 0x60, JP 0x58 */ HtmlData* Html;
-    /* 0x64, JP 0x5C */ RECT scrsize;
-    /* 0x74, JP 0x6C */ RECT laysize;
-    /* 0x84, JP 0x7C */ RECT scrweb;
-    /* 0x94, JP 0x8C */ RECT websize;
-    /* 0xA4, JP 0x9C */ ccAnm* PageBack;
-    /* 0xA8, JP 0xA0 */ ccTscb* tscb;
-    /* 0xAC, JP 0xA4 */ signed short RepeatCount;
-    /* 0xB0, JP 0xA8 */ int shiftRemit;
-    /* 0xB4, JP 0xAC */ int UpRemit;
+    /* 0x4C */ ccLayer* Layer;
+    /* 0x50 */ ccKanji* kanji;
+    /* 0x54 */ ccMask* mask;
+    /* 0x58 */ ccMask* WebMask;
+    /* 0x5C */ ccMask* WebScrmask;
+    /* 0x60 */ HtmlData* Html;
+    /* 0x64 */ RECT scrsize;
+    /* 0x74 */ RECT laysize;
+    /* 0x84 */ RECT scrweb;
+    /* 0x94 */ RECT websize;
+    /* 0xA4 */ ccAnm* PageBack;
+    /* 0xA8 */ ccTscb* tscb;
+    /* 0xAC */ signed short RepeatCount;
+    /* 0xB0 */ int shiftRemit;
+    /* 0xB4 */ int UpRemit;
 
     int MainWebNews();
     Web_control();
@@ -104,11 +100,7 @@ public:
 
         return 0;
     }
-}; /* size 0xb8, JP 0xB0 */
-#ifdef VERSION_JP
-typedef char check_size_Web_control[sizeof(Web_control) == 0xB0 ? 1 : -1];
-#else
+}; /* size 0xb8 */
 typedef char check_size_Web_control[sizeof(Web_control) == 0xb8 ? 1 : -1];
-#endif
 
 #endif

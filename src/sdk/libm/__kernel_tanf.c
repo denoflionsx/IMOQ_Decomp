@@ -14,7 +14,7 @@
 extern float fabsf(float x);
 
 static const float one = 1.0f;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static const float pio4 = 7.8539812565e-01f;
 static const float pio4lo = 3.7748947079e-08f;
 #else
@@ -22,7 +22,7 @@ static const float pio4 = 0x1.921fb4p-1f;
 static const float pio4lo = 0x1.4442dp-25f;
 #endif
 static const float T[13] = {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     3.3333334327e-01f,
     1.3333334029e-01f,
     5.3968254477e-02f,

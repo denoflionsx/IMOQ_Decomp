@@ -93,28 +93,20 @@ static void SetFloatRockParam(FLOATROCK* rock)
 
     rock->pos[0] = rock->x;
     rock->pos[0] -= 5.0f;
-#ifdef VERSION_JP
-    rock->pos[0] = 800.0f * rock->pos[0];
-#else
     if (worldman->eventAreaNumber == 10) {
         rock->pos[0] = 1500.0f * rock->pos[0];
     }
     else {
         rock->pos[0] = 800.0f * rock->pos[0];
     }
-#endif
     rock->pos[1] = rock->y;
     rock->pos[1] -= 5.0f;
-#ifdef VERSION_JP
-    rock->pos[1] = 800.0f * rock->pos[1];
-#else
     if (worldman->eventAreaNumber == 10) {
         rock->pos[1] = 1500.0f * rock->pos[1];
     }
     else {
         rock->pos[1] = 800.0f * rock->pos[1];
     }
-#endif
 
     i = fieldrand(15);
 
@@ -186,15 +178,7 @@ EVENTAREAB8::EVENTAREAB8()
         anmArray[0]->anm->SetHitMatrix();
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6bac1"));
-    bg[0]->SetFogSw(0);
-    bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_1"));
-    bg[1]->SetFogSw(0);
-    bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_2"));
-    bg[2]->SetFogSw(0);
-    bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6moo1"));
-#else
+#ifdef VERSION_JP
     bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6bac1", 0));
     bg[0]->SetFogSw(0);
     bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_1", 0));
@@ -202,6 +186,14 @@ EVENTAREAB8::EVENTAREAB8()
     bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6clo1_2", 0));
     bg[2]->SetFogSw(0);
     bg[3] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_6moo1", 0));
+#else
+    bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6bac1"));
+    bg[0]->SetFogSw(0);
+    bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_1"));
+    bg[1]->SetFogSw(0);
+    bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6clo1_2"));
+    bg[2]->SetFogSw(0);
+    bg[3] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_6moo1"));
 #endif
     bg[3]->SetFogSw(0);
 
@@ -318,14 +310,14 @@ EVENTAREAB8::EVENTAREAB8()
     else {
         worldman->SetStartPos(pos2);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        body[0] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit01"));
-        body[1] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit02"));
-        body[2] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit03"));
-#else
+#ifdef VERSION_JP
         body[0] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit01", 0));
         body[1] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit02", 0));
         body[2] = new ccClump((ccClumpChunk*)bodyccs->GetChunkAdrsF("CMP_hit03", 0));
+#else
+        body[0] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit01"));
+        body[1] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit02"));
+        body[2] = new ccClump((ccClumpChunk*)GetChunk(bodyccs, "CMP_hit03"));
 #endif
 
         pos2[0] = -1587.0f;
@@ -361,10 +353,10 @@ EVENTAREAB8::EVENTAREAB8()
 
     for (i = 0; i < 40; i++) {
         SetFloatRockParam(&rock[i]);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        rock[i].rock = new ccClump((ccClumpChunk*)GetChunk(ccs, rockname[fieldrand(6)]));
-#else
+#ifdef VERSION_JP
         rock[i].rock = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(rockname[fieldrand(6)], 0));
+#else
+        rock[i].rock = new ccClump((ccClumpChunk*)GetChunk(ccs, rockname[fieldrand(6)]));
 #endif
     }
 
@@ -639,61 +631,20 @@ void EVENTAREAB8::MoveDisc()
 
 void EVENTAREAB8::Draw()
 {
-#ifdef VERSION_JP
-    static int rockflg = 1;
-    sceVu0FVECTOR pos;
-    ccCoord* coord;
-#endif
     int flg;
 
-#ifdef VERSION_JP
-    switch (game->field) {
-    case 9:
-        cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera2_4", 0);
-        coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy2_4", 0);
-        break;
-    case 10:
-        cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera3_3", 0);
-        coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy3_3", 0);
-        break;
-    case 11:
-        cam = (ccCam*)discAnm->GetSubstAdrsF("CAM_camera4_4", 0);
-        coord = (ccCoord*)discAnm->GetSubstAdrsF("OBJ_dummy4_4", 0);
-        break;
-    }
-#else
     static int rockflg = 1;
-#endif
 
-    if (game->field != 12) {
-#ifdef VERSION_JP
-        coord->GetWorldPos(pos);
-        sceVu0AddVector(pos, pos, discPos);
-        pos[3] = 1.0f;
-        anmArray[0]->SetPos(pos);
-#else
-        DrawBG();
-        worldman->SetActiveLayer(3);
-        DrawObj();
-#endif
-    }
-
-#ifdef VERSION_JP
     if (game->field != 12) {
         DrawBG();
         worldman->SetActiveLayer(3);
         DrawObj();
     }
-#endif
     worldman->SetActiveLayer(1);
     if (game->field != 12) {
-#ifdef VERSION_JP
-        DrawRock();
-#else
         if (game->field != 11) {
             DrawRock();
         }
-#endif
         DrawFloor();
     }
 
@@ -768,24 +719,6 @@ void EVENTAREAB8::Draw()
         break;
     }
 
-#ifdef VERSION_JP
-    if (game->field != 12) {
-        anmArray[0]->anm->SetHitMatrix();
-        worldman->SetTransCenter(pos);
-        sceVu0SubVector(discPrevPos, pos, discPrevPos);
-        worldman->SetTransDiff(discPrevPos);
-    }
-    else {
-        bodyanm->AnimateForward();
-        bodyanm->Draw();
-
-        worldman->SetActiveLayer(1);
-
-        body[0]->Draw();
-        body[1]->Draw();
-        body[2]->Draw();
-    }
-#else
     if (game->field == 12) {
         bodyanm->AnimateForward();
         bodyanm->Draw();
@@ -800,7 +733,6 @@ void EVENTAREAB8::Draw()
     if (worldman->GetTransMode() == 1) {
         ((EVENTAREAB8*)worldman->eventmap)->MoveDisc();
     }
-#endif
 }
 
 void EVENTAREAB8::DrawRock()
@@ -830,13 +762,8 @@ void EVENTAREAB8::DrawRock()
         rock[i].life--;
 
         if (ccCheckCameraDeg(rock[i].pos, 0x3000)) {
-#ifdef VERSION_JP
-            rock[i].rock->Draw();
-            rock[i].rock->SetMatrix_PosRotXYZ(rock[i].pos, r);
-#else
             rock[i].rock->SetMatrix_PosRotXYZ(rock[i].pos, r);
             rock[i].rock->Draw();
-#endif
         }
 
         if (rock[i].life == 0) {

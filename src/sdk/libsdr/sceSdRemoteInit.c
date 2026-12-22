@@ -1,7 +1,7 @@
 #include "sif.h"
 #include "eekernel.h"
 #include "sifrpc.h"
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 #include "libsdr.h"
 #else
 #include "stdio.h"
@@ -17,7 +17,7 @@ static unsigned char stack[0x130];
 static upointer sbuff[16] __attribute__((aligned(64)));
 static sceSifClientData sceSd_gCd;
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static char __ps2_libinfo__[16] = "PsIIlibsdr  2530";
 #else
 static char __ps2_libinfo__[16] = "PsIIlibsdr  2400";
@@ -38,7 +38,7 @@ int sceSdRemoteInit(void)
     sceSifInitRpc(0);
     for (;;) {
         if (sceSifBindRpc(&sceSd_gCd, 0x80000701, 0) < 0) {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             scePrintf("sceSdRemoteInit() RPC bind error!\n");
 #else
             printf("sceSdRemoteInit() RPC bind error!\n");
@@ -101,7 +101,7 @@ int sceSdRemote(int arg, ...)
     unsigned int func;
     unsigned int mode;
     sceSifEndFunc callback = 0;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     unsigned int old;
 #else
     int result;
@@ -109,7 +109,7 @@ int sceSdRemote(int arg, ...)
 
     // FAKEMATCH
     int pad[4];
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     unsigned int result;
 #endif
 
@@ -128,7 +128,7 @@ int sceSdRemote(int arg, ...)
         callback = sceSd_gEnd_func;
     }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     old = 0;
     if (func == rSdSetTransIntrHandler) {
         if (sbuff[1] == 0) {
@@ -216,7 +216,7 @@ int sceSdRemote(int arg, ...)
         result = sbuff[0];
     }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (func == rSdSetTransIntrHandler || func == rSdSetSpu2IntrHandler) {
         result = old;
     }

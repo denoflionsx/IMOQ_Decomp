@@ -85,11 +85,7 @@ void ccDeleteThread(ccTscb* tscb);
 void ccDeleteAllThread();
 void ccSleepThread(ccTscb* tscb);
 void ccSleepAllThread();
-#ifdef VERSION_JP
-void ccSleepNoSleepThread(int mask);
-#else
 void ccSleepNoSleepThread(int mask, int compel);
-#endif
 void ccWakeThread(ccTscb* tscb);
 void ccWakeAllThread();
 void ccBreathThread(int cnt);

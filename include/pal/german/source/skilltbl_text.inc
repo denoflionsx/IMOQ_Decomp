@@ -4,7 +4,7 @@
 ccSkillParam skillTbl[304] = {
     { "NOTHING", 0, 0, 0, { 0, 0, 0, 0, 0, 0 }, 0, 500.0f, 0.0f, 230, 0, 0, 1, 100, 0 },
     { "ATTACK", 0, 0, 0, { 0, 0, 0, 0, 0, 0 }, 0, 500.0f, 0.0f, 224, 0, 1, 1, 100, 0 },
-    { "Datenentzug", 0, 0, 0, { 0, 0, 0, 0, 0, 0 }, 0, 2000.0f, 0.0f, 224, 10, 2, 1, 100, "Entziehe Daten und senke das Level.\0Wirkt nur auf #YPROTECT BREAK#W\0Gegner." },
+    { "Datenentzug", 0, 0, 0, { 0, 0, 0, 0, 0, 0 }, 0, 2000.0f, 0.0f, 224, 10, 2, 1, 100, "Entziehe Daten und senke den Level.\0Wirkt nur auf #YSCHUTZ GEBROCHEN#W\0Gegner." },
     { "Entzugsbogen", 0, 0, 0, { 0, 0, 0, 0, 0, 0 }, 0, 2000.0f, 600.0f, 224, 20, 16386, 1, 100, "Entzieht mehreren Gegnern Daten." },
     { "2128 Entzug", 0, 0, 0, { 0, 0, 0, 0, 0, 0 }, 0, 2000.0f, 0.0f, 224, 30, 2, 1, 100, "Entzieht einem Gegener Daten.\0Chance für seltenen Gegenstand\0ist hoch." },
     { "Entzugherz", 0, 0, 0, { 0, 0, 0, 0, 0, 0 }, 0, 2000.0f, 600.0f, 224, 40, 16386, 1, 100, "2128 Entzug für mehrere Gegner.\0" },
@@ -305,5 +305,5 @@ ccSkillParam skillTbl[304] = {
     { "Ap Torv", 0, 0, 150, { 0, 0, 0, 0, 0, 0 }, 0, 2000.0f, 1000.0f, 6, 15, 82434, 1, 100, "Erhöht für Ziel und nahe Freunde\0die Genauigkeit." },
     { "Ap Corma", 0, 50, 50, { 0, 0, 0, 0, 0, 0 }, 0, 2000.0f, 1000.0f, 6, 15, 82434, 1, 100, "Erhöht für Ziel und nahe Freunde\0die Magie.\0" },
     { "Ap Vorma", 0, 50, 50, { 0, 0, 0, 0, 0, 0 }, 0, 2000.0f, 1000.0f, 6, 15, 82434, 1, 100, "Erhöht für Ziel und nahe Freunde\0die Magie-Verteidigung." },
-    { "Ap Torma", 0, 0, 150, { 0, 0, 0, 0, 0, 0 }, 0, 2000.0f, 1000.0f, 6, 15, 82434, 1, 100, "Erhöht für Ziel und nahe Freunde\0die Magie-Genauigkeit.\0" },
+    { "Ap Torma", 0, 0, 150, { 0, 0, 0, 0, 0, 0 }, 0, 2000.0f, 1000.0f, 6, 15, 82434, 1, 100, "Erhöht für Ziel und nahe Freunde\0die Magie-Genauigkeit." },
 };

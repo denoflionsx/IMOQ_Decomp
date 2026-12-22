@@ -19,14 +19,7 @@ public:
     /* 0x02 */ signed short tblNum;
 }; /* size 0x4 */
 
-#ifdef VERSION_PAL
-extern STREAMDATA str7000TblPreE[];
-extern STREAMDATA str7000TblTownE[];
-extern STREAMDATA str7000TblTownCE[];
-extern STREAMDATA str7000TblAfterE[];
-extern STREAMDATA* streamTblE[];
-extern ccGateHackOut str7000Out[];
-#else
+#if defined(VERSION_JP) || defined(VERSION_KR)
 extern STREAMDATA str7000TblPre[];
 extern STREAMDATA str7000TblTown[];
 extern STREAMDATA str7000TblTownC[];
@@ -36,7 +29,7 @@ extern STREAMDATA* streamTbl[];
 extern STREAMDATA* streamTblp[];
 #endif
 extern ccGateHackOut str7000Out[];
-#ifndef VERSION_JP
+#ifdef VERSION_KR
 extern STREAMDATA str7000TblPreE[];
 extern STREAMDATA str7000TblTownE[];
 extern STREAMDATA str7000TblTownCE[];
@@ -146,6 +139,13 @@ extern STREAMDATA str3420Tbl[];
 extern STREAMDATA str3430Tbl[];
 extern STREAMDATA str3440Tbl[];
 extern STREAMDATA str3450Tbl[];
+#else
+extern STREAMDATA str7000TblPreE[];
+extern STREAMDATA str7000TblTownE[];
+extern STREAMDATA str7000TblTownCE[];
+extern STREAMDATA str7000TblAfterE[];
+extern STREAMDATA* streamTblE[];
+extern ccGateHackOut str7000Out[];
 #endif
 
 #endif

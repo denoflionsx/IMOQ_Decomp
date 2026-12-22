@@ -17,7 +17,7 @@ extern float fabsf(float x);
 
 float __ieee754_atan2f(float y, float x)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     const float pi_o_2 = 1.5707963705e+00f;
     const float pi = 3.1415925026e+00f;
     const float pi_lo = 1.5099578832e-07f;

@@ -58,16 +58,10 @@ void ccThDesktop(void* data)
     Desktop_control* desk = new Desktop_control;
     SetDeleteFunc(tsm, ccThDesktopDelete, desk);
 
-#ifdef VERSION_JP
-    ccBreathThread(1);
-#endif
-
     desk->SetStream(ccsc);
     desk->SetWall();
 
-#ifndef VERSION_JP
     ccBreathThread(1);
-#endif
 
     desk->PlayOpening();
 

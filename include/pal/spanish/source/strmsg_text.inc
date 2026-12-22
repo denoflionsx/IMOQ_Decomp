@@ -284,7 +284,7 @@ ccEvMsgData strMsg0820[69] = {
     { 0, "Helba", "Lo siento, pequeño... pero yo no\0tengo la respuesta a tu\0pregunta.\0" },
     { 0, "Helba", "Aunque...\0\0\0" },
     { 0, "BlackRose", "¿Aunque?\0\0\0" },
-    { 0, "Helba", "Si el diseño de este mundo se basó\\0en lo descrito en el\0\"Epitafio del Crepúsculo\"...\0" },
+    { 0, "Helba", "Si el diseño de este mundo se basó\0en lo descrito en el\0\"Epitafio del Crepúsculo\"...\0" },
     { 0, "Lios", "¡Olvídalo!\0\0\0" },
     { 0, "Helba", "Lios...\0\0\0" },
     { 0, "Lios", "Sí, ¿qué?\0\0\0" },
@@ -401,16 +401,22 @@ ccEvMsgData strMsg1090[2] = {
     { 0, "BlackRose", "Me tomas el pelo... ¿verdad...?\0\0\0" },
 };
 
+ccEvMsgData strMsg1200[3] = {
+    { 2, 0, "Quizá sea un punto de inflexión.\0\0\0" },
+    { 2, 0, "Mi relación con el juego,\0\"The World,\" ha ido más allá\0del mero entretenimiento.\0" },
+    { 0, 0, "Y se estaba extendiendo más\0allá de la red...\0\0" },
+};
+
 ccEvMsgData strMsg1210[11] = {
     { 0, "Mia", "Oh... eres tú...\0\0\0" },
-    { 0, "Mia", "No hay mucha gente por aquí\\0hoy...\0\0" },
+    { 0, "Mia", "No hay mucha gente por aquí\0hoy...\0\0" },
     { 0, "Mia", "¡Ya sé! ¡Es porque hay un\0festival!\0\0" },
     { 0, "#0", "¿Festival?\0\0\0" },
     { 0, "Mia", "Se han levantado las barreras.\0Ya no existen. Ahora podemos ir\0y venir libremente.\0" },
     { 0, "#0", "¿Mia?\0\0\0" },
     { 0, "Mia", "¡No me toques!\0\0\0" },
     { 0, "#0", "¡¿?!\0\0\0" },
-    { 0, "Mia", "Dime... ¿sabes dónde está\\0Elk? ¿Lo he dejado atrás\0otra vez? ¿Dónde está?\0" },
+    { 0, "Mia", "Dime... ¿sabes dónde está\0Elk? ¿Lo he dejado atrás\0otra vez? ¿Dónde está?\0" },
     { 0, "#0", "¿Qué te pasa, Mia? Estás\0actuando... de forma extraña.\0\0" },
     { 0, "Mia", "¿A que es estupendo?\0\0\0" },
 };
@@ -519,6 +525,13 @@ ccEvMsgData strMsg1420[4] = {
     { 0, "Todos", "¡Preparados!\0\0\0" },
 };
 
+ccEvMsgData strMsg1430a[4] = {
+    { 0, 0, "Como un caballo desbocado,\0un viento invisible de plaga\0aúlla por la frontera.\0" },
+    { 0, 0, "Pandemonio, lamento y peste a\0matanza impregnan el aire.\0\0" },
+    { 0, 0, "No hay dónde huir.\0No hay esperanzas de escapar.\0\0" },
+    { 0, 0, "Los llorados nunca volverán.\0El tiempo no puede retroceder.\0\0" },
+};
+
 ccEvMsgData strMsg1430[3] = {
     { 0, "#0", "Vaya, ¿qué es esto? ¿Qué\0significa?\0\0" },
     { 0, "BlackRose", "Lo siento, no tengo ni idea...\0pero creo que es algo malo.\0\0" },
@@ -583,7 +596,7 @@ ccEvMsgData strMsg1500[37] = {
     { 0, "#0", "Vale, pues entonces demuéstrame\0que no lo eres.\0\0" },
     { 0, "Lios", "¿Qué?\0\0\0" },
     { 0, "#0", "Los jugadores que cayeron en coma\0durante el juego están sufriendo.\0Lo que deberíamos estar haciendo...\0" },
-    { 0, "Lios", "Está bien. Si eso detendrá\\0vuestra insistente demanda, lo\0haré con una condición.\0" },
+    { 0, "Lios", "Está bien. Si eso detendrá\0vuestra insistente demanda, lo\0haré con una condición.\0" },
     { 0, "Lios", "Podéis demostrarme que vais\0en serio consiguiendo...\0\0" },
     { 0, "Lios", "...un Núcleo de Virus del nivel\0más bajo de la mazmorra de\0#B%2 Compungido Sofocante Arena#W.\0" },
     { 0, "BlackRose", "¡No hay problema!\0\0\0" },
@@ -676,7 +689,7 @@ ccEvMsgData strMsg2020[20] = {
     { 0, "BlackRose", "Eres el responsable de la \"Ola\0Maldita\", ¿verdad? Bueno, ¡pues\0entonces, arregla esto!\0" },
     { 0, "BlackRose", "¿Cómo? ¡¿Qué dices?!\0\0\0" },
     { 0, "#0", "¡Aura!\0\0\0" },
-    { 0, "BlackRose", "Es inútil. Este tío está\\0totalmente ido.\0\0" },
+    { 0, "BlackRose", "Es inútil. Este tío está\0totalmente ido.\0\0" },
     { 0, "#0", "Aura, hay algo que quiero\0preguntarte. Dijiste que no debía\0luchar con Cubia. ¿Pero por qué?\0" },
     { 0, "Aura", "Cubia es la sombra. Cuando hay\0luz brillando en la oscuridad,\0nace una sombra.\0" },
     { 0, "Aura", "Cuando el brazalete apareció en\0este mundo, también nació Cubia.\0\0" },
@@ -699,7 +712,7 @@ ccEvMsgData strMsg2021[20] = {
     { 0, "BlackRose", "Eres el responsable de la \"Ola\0Maldita\", ¿verdad? Bueno, ¡pues\0entonces, arregla esto!\0" },
     { 0, "BlackRose", "¿Cómo? ¡¿Qué dices?!\0\0\0" },
     { 0, "#0", "¡Aura!\0\0\0" },
-    { 0, "BlackRose", "Es inútil. Este tío está\\0totalmente ido.\0\0" },
+    { 0, "BlackRose", "Es inútil. Este tío está\0totalmente ido.\0\0" },
     { 0, "#0", "Aura, hay algo que quiero\0preguntarte. Dijiste que no debía\0luchar con Cubia. ¿Pero por qué?\0" },
     { 0, "Aura", "Cubia es la sombra. Cuando hay\0luz brillando en la oscuridad,\0nace una sombra.\0" },
     { 0, "Aura", "Cuando el brazalete apareció en\0este mundo, también nació Cubia.\0\0" },
@@ -874,8 +887,8 @@ ccEvMsgData strMsg3111[10] = {
     { 0, "Bear", "Y tú...\0\0\0" },
     { 0, "Elk", "¿Eh? ¿Yo?\0\0\0" },
     { 0, "Bear", "Tú me recuerdas... a un\0antiguo camarada...\0\0" },
-    { 0, "Bear", "Ah, sí. No sé si esto te servirá\\0de algo, pero me gustaría que\0la tuvieras. Toma.\0" },
-    { 0, "Bear", "En fin, hasta pronto y buena\0suerte. Quién sabe, quizá\\0nos veamos de nuevo.\0" },
+    { 0, "Bear", "Ah, sí. No sé si esto te servirá\0de algo, pero me gustaría que\0la tuvieras. Toma.\0" },
+    { 0, "Bear", "En fin, hasta pronto y buena\0suerte. Quién sabe, quizá\0nos veamos de nuevo.\0" },
     { 0, "Elk", "Aquí tampoco he encontrado a\0Mia. Iré a buscar a otra parte.\0\0" },
 };
 
@@ -900,7 +913,7 @@ ccEvMsgData strMsg3340[23] = {
     { 0, "Ryoko Terajima", "No. Deberíamos ir a la izquierda.\0\0\0" },
     { 0, "BlackRose", "¡Eh, tú! ¡Ya vale! ¡Hay que ir\0a la derecha!\0\0" },
     { 0, "Ryoko Terajima", "¡¿Cómo?! No pienso soportar esto.\0\0\0" },
-    { 0, "Ryoko Terajima", "¡Dime por qué! ¡¿Por qué\\0viniste a la mazmorra con\0nosotros en primer lugar?\0" },
+    { 0, "Ryoko Terajima", "¡Dime por qué! ¡¿Por qué\0viniste a la mazmorra con\0nosotros en primer lugar?\0" },
     { 0, "BlackRose", "¡Porque yo soy quien le\0invitó!\0\0" },
     { 0, "Ryoko Terajima", "Oh, ¿en serio?\0\0\0" },
     { 0, "#0", "Eh...\0\0\0" },
@@ -909,7 +922,7 @@ ccEvMsgData strMsg3340[23] = {
     { 0, "Ryoko Terajima y BlackRose", "¡ !\0\0\0" },
     { 0, "BlackRose", "Oh, ya veo...\0\0\0" },
     { 0, "Ryoko Terajima", "Así que era eso...\0\0\0" },
-    { 0, "#0", "Lo siento. ¿Creéis que debí\\0escoger a una de las dos?\0\0" },
+    { 0, "#0", "Lo siento. ¿Creéis que debí\0escoger a una de las dos?\0\0" },
     { 0, "BlackRose", "Quién sabe.\0\0\0" },
     { 0, "BlackRose", "Creo que tú eres el\0único que puede\0responder a esa pregunta.\0" },
     { 0, "Ryoko Terajima", "Muy cierto. Estoy de acuerdo.\0¡Creo que BlackRose ha expresado\0perfectamente mi opinión!\0" },

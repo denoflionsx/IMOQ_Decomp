@@ -28,31 +28,23 @@ enum {
 typedef int (*ccBossEffMissileCB)(float*, int);
 typedef int (*ccBossEffMeteoriteCB)(float*);
 typedef int (*ccBossEffMeteoCB)(float*);
-#ifndef VERSION_JP
 typedef int (*ccBossEffTeraLaserCB)(float*);
-#endif
 typedef void (*ccBossEffRefrectionLaserCB)(ccChar*);
-#ifndef VERSION_JP
 typedef void (*ccBossEffSpikeRainCB)(ccChar*, float*, int);
 typedef void (*ccBossEffWaveCB)(ccAnm*, float*);
-#endif
 
 class ccIBossEff {
 public:
     /* 0x00 */ unsigned char m_bEnabled;
-#ifndef VERSION_JP
     /* 0x04 */ int m_actCount;
     /* 0x08 */ int m_actProccess;
-#endif
-    /* 0x0C, JP 0x04: vtable pointer */
+    /* 0x0C: vtable pointer */
 
     ccIBossEff()
     {
         m_bEnabled = 0;
-#ifndef VERSION_JP
         m_actProccess = 0;
         m_actCount = 0;
-#endif
     }
 
     virtual void Draw() = 0;
@@ -60,15 +52,9 @@ public:
     {
     }
 
-#ifndef VERSION_JP
     static ccBossCam* cmn_bossCam;
-#endif
-}; /* size 0x10, JP 0x8 */
-#ifdef VERSION_JP
-typedef char check_size_ccIBossEff[sizeof(ccIBossEff) == 0x8 ? 1 : -1];
-#else
+}; /* size 0x10 */
 typedef char check_size_ccIBossEff[sizeof(ccIBossEff) == 0x10 ? 1 : -1];
-#endif
 
 class ccBossEffThunderbolt : public ccIBossEff {
 public:
@@ -138,7 +124,6 @@ public:
 }; /* size 0x80 */
 typedef char check_size_ccEffSamonRing[sizeof(ccEffSamonRing) == 0x80 ? 1 : -1];
 
-#ifndef VERSION_JP
 class CinemaDataSet {
 public:
     /* 0x00 */ float TopX;
@@ -183,38 +168,31 @@ public:
     }
 }; /* size 0x60 */
 typedef char check_size_ccBossEffCinemaFade[sizeof(ccBossEffCinemaFade) == 0x60 ? 1 : -1];
-#endif
 
 class ccBossEffFinalPhotonFlash : public ccIBossEff {
 public:
-    /* 0x10, JP 0x08 */ ccEff* m_corona;
-    /* 0x20, JP 0x10 */ sceVu0FVECTOR m_pos;
-    /* 0x30, JP 0x20 */ float m_scale;
-    /* 0x34, JP 0x24 */ int m_actCount;
-    /* 0x38, JP 0x28 */ int m_actProccess;
-#ifndef VERSION_JP
+    /* 0x10 */ ccEff* m_corona;
+    /* 0x20 */ sceVu0FVECTOR m_pos;
+    /* 0x30 */ float m_scale;
+    /* 0x34 */ int m_actCount;
+    /* 0x38 */ int m_actProccess;
     /* 0x3C */ int m_flashSE;
     /* 0x40 */ int m_expSE;
-#endif
-    /* 0x44, JP 0x2C */ ccClump* m_aura;
+    /* 0x44 */ ccClump* m_aura;
 
     ccBossEffFinalPhotonFlash(float* pos);
     void Explode();
     virtual void Draw();
     virtual ~ccBossEffFinalPhotonFlash();
-}; /* size 0x50, JP 0x30 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffFinalPhotonFlash[sizeof(ccBossEffFinalPhotonFlash) == 0x30 ? 1 : -1];
-#else
+}; /* size 0x50 */
 typedef char check_size_ccBossEffFinalPhotonFlash[sizeof(ccBossEffFinalPhotonFlash) == 0x50 ? 1 : -1];
-#endif
 
 class ccBossEffAutoSamonRing : public ccIBossEff {
 public:
-    /* 0x10, JP 0x08 */ ccEffSamonRing* m_ring;
-    /* 0x14, JP 0x0C */ float m_scale;
-    /* 0x18, JP 0x10 */ float m_maxScale;
-    /* 0x1C, JP 0x14 */ float m_scaleSpd;
+    /* 0x10 */ ccEffSamonRing* m_ring;
+    /* 0x14 */ float m_scale;
+    /* 0x18 */ float m_maxScale;
+    /* 0x1C */ float m_scaleSpd;
 
     ccBossEffAutoSamonRing(float* pos, float* dirc, float* param, int type)
     {
@@ -231,10 +209,7 @@ public:
 
     virtual void Draw();
     virtual ~ccBossEffAutoSamonRing();
-}; /* size 0x20, JP 0x18 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffAutoSamonRing[sizeof(ccBossEffAutoSamonRing) == 0x18 ? 1 : -1];
-#else
+}; /* size 0x20 */
 typedef char check_size_ccBossEffAutoSamonRing[sizeof(ccBossEffAutoSamonRing) == 0x20 ? 1 : -1];
 
 class ccBossEffWave : public ccIBossEff {
@@ -262,25 +237,20 @@ public:
     virtual ~ccBossEffFlush();
 }; /* size 0x30 */
 typedef char check_size_ccBossEffFlush[sizeof(ccBossEffFlush) == 0x30 ? 1 : -1];
-#endif
 
 class ccBossEffLaserShot : public ccIBossEff {
 public:
-    /* 0x10, JP 0x08 */ ccClump* m_laser;
-    /* 0x20, JP 0x10 */ sceVu0FVECTOR m_pos;
-    /* 0x30, JP 0x20 */ sceVu0FVECTOR m_sp;
-    /* 0x40, JP 0x30 */ sceVu0FVECTOR m_ep;
-    /* 0x50, JP 0x40 */ sceVu0FVECTOR m_velocity;
+    /* 0x10 */ ccClump* m_laser;
+    /* 0x20 */ sceVu0FVECTOR m_pos;
+    /* 0x30 */ sceVu0FVECTOR m_sp;
+    /* 0x40 */ sceVu0FVECTOR m_ep;
+    /* 0x50 */ sceVu0FVECTOR m_velocity;
 
     ccBossEffLaserShot(float* sp, float* ep, float v);
     virtual ~ccBossEffLaserShot();
     virtual void Draw();
-}; /* size 0x60, JP 0x50 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffLaserShot[sizeof(ccBossEffLaserShot) == 0x50 ? 1 : -1];
-#else
+}; /* size 0x60 */
 typedef char check_size_ccBossEffLaserShot[sizeof(ccBossEffLaserShot) == 0x60 ? 1 : -1];
-#endif
 
 class ccBossEffWaveShock : public ccIBossEff {
 public:
@@ -289,11 +259,7 @@ public:
     /* 0x30 */ ccAnm* anm;
     /* 0x34 */ float scale;
 
-#ifdef VERSION_US
-    ccBossEffWaveShock(float* p, float s);
-#else
     ccBossEffWaveShock(float* p, float* d, float s);
-#endif
     virtual ~ccBossEffWaveShock();
     virtual void Draw();
 }; /* size 0x40 */
@@ -301,19 +267,16 @@ typedef char check_size_ccBossEffWaveShock[sizeof(ccBossEffWaveShock) == 0x40 ? 
 
 class ccBossEffLightBallShock : public ccIBossEff {
 public:
-    /* 0x10, JP 0x08 */ ccClump* m_dome;
-    /* 0x14, JP 0x0C */ float m_transparency;
-    /* 0x20, JP 0x10 */ sceVu0FVECTOR m_pos;
-    /* 0x30, JP 0x20 */ float m_scale;
-    /* 0x34, JP 0x24 */ int m_actCount;
+    /* 0x10 */ ccClump* m_dome;
+    /* 0x14 */ float m_transparency;
+    /* 0x20 */ sceVu0FVECTOR m_pos;
+    /* 0x30 */ float m_scale;
+    /* 0x34 */ int m_actCount;
 
     ccBossEffLightBallShock(float* pos);
     virtual void Draw();
     virtual ~ccBossEffLightBallShock();
-}; /* size 0x40, JP 0x30 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffLightBallShock[sizeof(ccBossEffLightBallShock) == 0x30 ? 1 : -1];
-#else
+}; /* size 0x40 */
 typedef char check_size_ccBossEffLightBallShock[sizeof(ccBossEffLightBallShock) == 0x40 ? 1 : -1];
 
 class ccBossEffPhantom : public ccIBossEff {
@@ -353,7 +316,6 @@ public:
     virtual void Draw();
 }; /* size 0x4F0 */
 typedef char check_size_ccBossEffPhantom[sizeof(ccBossEffPhantom) == 0x4F0 ? 1 : -1];
-#endif
 
 class ccBossEffEnergyGrow : public ccIBossEff {
 public:
@@ -387,7 +349,6 @@ public:
 typedef char check_size_ccBossEffEnergyGrow[sizeof(ccBossEffEnergyGrow) == 0xF0 ? 1 : -1];
 
 // Sparks thrown off a sphere around the energy
-#ifndef VERSION_JP
 class ccBossEffSpark : public ccIBossEff {
 public:
     class SPARK_T {
@@ -433,7 +394,6 @@ public:
     virtual void Draw();
 }; /* size 0x60 */
 typedef char check_size_ccBossEffEnergyGrow2[sizeof(ccBossEffEnergyGrow2) == 0x60 ? 1 : -1];
-#endif
 
 class ccBossEffThunder3 : public ccIBossEff {
 public:
@@ -464,10 +424,10 @@ typedef char check_size_ccBossEffThunder3[sizeof(ccBossEffThunder3) == 0x110 ? 1
 
 class ccBossEffIceBreak : public ccIBossEff {
 public:
-    /* 0x10, JP 0x08 */ ccClump* m_cmpIce;
-    /* 0x14, JP 0x0C */ int m_count;
-    /* 0x18, JP 0x10 */ int m_proccess;
-    /* 0x1C, JP 0x14 */ float m_scale;
+    /* 0x10 */ ccClump* m_cmpIce;
+    /* 0x14 */ int m_count;
+    /* 0x18 */ int m_proccess;
+    /* 0x1C */ float m_scale;
     /* 0x20 */ sceVu0FVECTOR m_tPos;
     /* 0x30 */ float m_transparency;
     /* 0x34 */ ccParticleGenerator* m_gp;
@@ -478,7 +438,6 @@ public:
 }; /* size 0x40 */
 typedef char check_size_ccBossEffIceBreak[sizeof(ccBossEffIceBreak) == 0x40 ? 1 : -1];
 
-#ifndef VERSION_JP
 class HeDataSet {
 public:
     /* 0x00 */ ccBossBlur* blur;
@@ -525,70 +484,55 @@ public:
     int HellStartScene();
 }; /* size 0x1B0 */
 typedef char check_size_HellSpecialExpress[sizeof(HellSpecialExpress) == 0x1B0 ? 1 : -1];
-#endif
 
 class ccBossEffMagicalBall : public ccIBossEff {
 public:
-#ifndef VERSION_JP
     /* 0x10 */ ccBossEffMissileCB m_cbFunc;
-#endif
-    /* 0x14, JP 0x08 */ int Delay;
-    /* 0x18, JP 0x0C */ int NUM;
-    /* 0x1C, JP 0x10 */ ccStream* Effccsc;
-    /* 0x20, JP 0x14 */ ccClump* EffCmp;
-    /* 0x24, JP 0x18 */ ccAnm* EffAnm;
-    /* 0x28, JP 0x1C */ ccEff* PlaEff;
-    /* 0x2C, JP 0x20 */ int EffMode;
+    /* 0x14 */ int Delay;
+    /* 0x18 */ int NUM;
+    /* 0x1C */ ccStream* Effccsc;
+    /* 0x20 */ ccClump* EffCmp;
+    /* 0x24 */ ccAnm* EffAnm;
+    /* 0x28 */ ccEff* PlaEff;
+    /* 0x2C */ int EffMode;
     /* 0x30 */ sceVu0FVECTOR Pos;
     /* 0x40 */ sceVu0FVECTOR Rot;
     /* 0x50 */ sceVu0FVECTOR Scale;
-#ifndef VERSION_JP
     /* 0x60 */ ccBossBlur* blur;
     /* 0x64 */ unsigned int ABGR;
     /* 0x68 */ int DePoint;
     /* 0x6C */ float DeScale;
-#endif
-    /* 0x70, JP 0x60 */ sceVu0FVECTOR* SBpoint1;
-    /* 0x74, JP 0x64 */ sceVu0FVECTOR* SBpoint2;
-    /* 0x78, JP 0x68 */ sceVu0FVECTOR* SBpoint3;
-    /* 0x7C, JP 0x6C */ sceVu0FVECTOR* RndSBpoint1;
-    /* 0x80, JP 0x70 */ sceVu0FVECTOR* RndSBpoint2;
-    /* 0x84, JP 0x74 */ sceVu0FVECTOR* RndSBpoint3;
-    /* 0x88, JP 0x78 */ float* time;
-    /* 0x8C, JP 0x7C */ int* Mode;
-    /* 0x90, JP 0x80 */ float ScalePoint;
-    /* 0x94, JP 0x84 */ float MaxScale;
-    /* 0x98, JP 0x88 */ float* SetT;
-    /* 0x9C, JP 0x8C */ float* TempT;
-    /* 0xA0, JP 0x90 */ unsigned int color;
-    /* 0xA4, JP 0x94 */ float Transparency;
-    /* 0xA8, JP 0x98 */ int Count;
-    /* 0xAC, JP 0x9C */ int CFLG;
-#ifndef VERSION_JP
+    /* 0x70 */ sceVu0FVECTOR* SBpoint1;
+    /* 0x74 */ sceVu0FVECTOR* SBpoint2;
+    /* 0x78 */ sceVu0FVECTOR* SBpoint3;
+    /* 0x7C */ sceVu0FVECTOR* RndSBpoint1;
+    /* 0x80 */ sceVu0FVECTOR* RndSBpoint2;
+    /* 0x84 */ sceVu0FVECTOR* RndSBpoint3;
+    /* 0x88 */ float* time;
+    /* 0x8C */ int* Mode;
+    /* 0x90 */ float ScalePoint;
+    /* 0x94 */ float MaxScale;
+    /* 0x98 */ float* SetT;
+    /* 0x9C */ float* TempT;
+    /* 0xA0 */ unsigned int color;
+    /* 0xA4 */ float Transparency;
+    /* 0xA8 */ int Count;
+    /* 0xAC */ int CFLG;
     /* 0xB0 */ int BlurDelay;
-#endif
-    /* 0xB4, JP 0xA0 */ ccParticleGenerator** Plasma_gp;
-    /* 0xB8, JP 0xA4 */ ccParticleGenerator** Plasma_gp2;
-    /* 0xBC, JP 0xA8 */ sceVu0FVECTOR* PlaPos;
-    /* 0xC0, JP 0xAC */ sceVu0FVECTOR* PlaPos2;
+    /* 0xB4 */ ccParticleGenerator** Plasma_gp;
+    /* 0xB8 */ ccParticleGenerator** Plasma_gp2;
+    /* 0xBC */ sceVu0FVECTOR* PlaPos;
+    /* 0xC0 */ sceVu0FVECTOR* PlaPos2;
 
     ccBossEffMagicalBall(float ren, float* pos, ccBossBlur* blur, ccBossEffMissileCB cbFunc);
-#ifdef VERSION_JP
-    void InitData(float ren, float* pos, ccBossBlur* blur, ccBossEffMissileCB cbFunc);
-#else
     void InitData(float ran, float* Setpos, ccBossBlur* pblur, ccBossEffMissileCB func);
-#endif
     void SetSpPoint();
     void DrawPlasma();
     virtual ~ccBossEffMagicalBall();
     virtual void Draw();
     void Spline(float* pos, float* p1, float* p2, float* p3, float* p4, float time);
-}; /* size 0xD0, JP 0xB0 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffMagicalBall[sizeof(ccBossEffMagicalBall) == 0xB0 ? 1 : -1];
-#else
+}; /* size 0xD0 */
 typedef char check_size_ccBossEffMagicalBall[sizeof(ccBossEffMagicalBall) == 0xD0 ? 1 : -1];
-#endif
 
 class ccBossEffMeteoriteMissile : public ccIBossEff {
 public:
@@ -634,7 +578,6 @@ public:
 }; /* size 0x280 */
 typedef char check_size_ccBossEffMeteoriteMissile[sizeof(ccBossEffMeteoriteMissile) == 0x280 ? 1 : -1];
 
-#ifndef VERSION_JP
 class ccBossEffTeraLaser : public ccIBossEff {
 public:
     /* 0x10 */ ccParticleGenerator* m_gp;
@@ -743,7 +686,6 @@ public:
     void _Entry(int num);
 }; /* size 0x50 */
 typedef char check_size_ccBossEffLaserRain2[sizeof(ccBossEffLaserRain2) == 0x50 ? 1 : -1];
-#endif
 
 class ccBossEffThunder2 : public ccIBossEff {
 public:
@@ -755,27 +697,23 @@ public:
         /* 0x20 */ int index;
     }; /* size 0x30 */
 
-    /* 0x10, JP 0x08 */ ccEffChunk* m_eChunk;
-    /* 0x14, JP 0x0C */ ccClutChunk* m_eClut;
-    /* 0x20, JP 0x10 */ sceVu0FVECTOR m_pos;
-    /* 0x30, JP 0x20 */ float m_eTransparency;
-    /* 0x34, JP 0x24 */ float m_eScale;
-    /* 0x38, JP 0x28 */ int m_actProccess;
-    /* 0x3C, JP 0x2C */ int m_actCount;
-    /* 0x40, JP 0x30 */ int m_anmIndex;
-    /* 0x44, JP 0x34 */ int m_bShock;
-    /* 0x50, JP 0x40 */ CONNECTION_T m_connection[10];
+    /* 0x10 */ ccEffChunk* m_eChunk;
+    /* 0x14 */ ccClutChunk* m_eClut;
+    /* 0x20 */ sceVu0FVECTOR m_pos;
+    /* 0x30 */ float m_eTransparency;
+    /* 0x34 */ float m_eScale;
+    /* 0x38 */ int m_actProccess;
+    /* 0x3C */ int m_actCount;
+    /* 0x40 */ int m_anmIndex;
+    /* 0x44 */ int m_bShock;
+    /* 0x50 */ CONNECTION_T m_connection[10];
 
     ccBossEffThunder2(float* pos, float scale, int type);
     int Shock();
     virtual void Draw();
     virtual ~ccBossEffThunder2();
-}; /* size 0x230, JP 0x220 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffThunder2[sizeof(ccBossEffThunder2) == 0x220 ? 1 : -1];
-#else
+}; /* size 0x230 */
 typedef char check_size_ccBossEffThunder2[sizeof(ccBossEffThunder2) == 0x230 ? 1 : -1];
-#endif
 
 class NEEDLE_T {
 public:
@@ -786,27 +724,23 @@ typedef char check_size_NEEDLE_T[sizeof(NEEDLE_T) == 0x20 ? 1 : -1];
 
 class ccBossEffNeedle : private ccIBossEff {
 public:
-    /* 0x10, JP 0x08 */ NEEDLE_T* needle;
-    /* 0x20, JP 0x10 */ sceVu0FVECTOR pos;
-    /* 0x30, JP 0x20 */ float length;
-    /* 0x34, JP 0x24 */ float velocity;
-    /* 0x38, JP 0x28 */ float transparency;
-    /* 0x3C, JP 0x2C */ int needleNum;
-    /* 0x40, JP 0x30 */ float trans1;
-    /* 0x44, JP 0x34 */ float trans2;
-    /* 0x48, JP 0x38 */ float trans3;
-    /* 0x4C, JP 0x3C */ int actProccess;
-    /* 0x50, JP 0x40 */ char breturn;
+    /* 0x10 */ NEEDLE_T* needle;
+    /* 0x20 */ sceVu0FVECTOR pos;
+    /* 0x30 */ float length;
+    /* 0x34 */ float velocity;
+    /* 0x38 */ float transparency;
+    /* 0x3C */ int needleNum;
+    /* 0x40 */ float trans1;
+    /* 0x44 */ float trans2;
+    /* 0x48 */ float trans3;
+    /* 0x4C */ int actProccess;
+    /* 0x50 */ char breturn;
 
     ccBossEffNeedle(float* p, float l, float v, float a, int n, short t1, short t2, short t3);
     virtual ~ccBossEffNeedle();
     virtual void Draw();
-}; /* size 0x60, JP 0x50 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffNeedle[sizeof(ccBossEffNeedle) == 0x50 ? 1 : -1];
-#else
+}; /* size 0x60 */
 typedef char check_size_ccBossEffNeedle[sizeof(ccBossEffNeedle) == 0x60 ? 1 : -1];
-#endif
 
 class ccBossEffThunderStorm : public ccIBossEff {
 public:
@@ -817,21 +751,17 @@ public:
         /* 0x08 */ int interval;
     }; /* size 0xC */
 
-    /* 0x10, JP 0x08 */ THUNDER_T* m_tbl;
-    /* 0x20, JP 0x10 */ sceVu0FVECTOR m_pos;
-    /* 0x30, JP 0x20 */ float m_radius;
-    /* 0x34, JP 0x24 */ int m_num;
-    /* 0x38, JP 0x28 */ int m_actCount;
+    /* 0x10 */ THUNDER_T* m_tbl;
+    /* 0x20 */ sceVu0FVECTOR m_pos;
+    /* 0x30 */ float m_radius;
+    /* 0x34 */ int m_num;
+    /* 0x38 */ int m_actCount;
 
     ccBossEffThunderStorm(float* sp, float radius, int num);
     virtual ~ccBossEffThunderStorm();
     virtual void Draw();
-}; /* size 0x40, JP 0x30 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffThunderStorm[sizeof(ccBossEffThunderStorm) == 0x30 ? 1 : -1];
-#else
+}; /* size 0x40 */
 typedef char check_size_ccBossEffThunderStorm[sizeof(ccBossEffThunderStorm) == 0x40 ? 1 : -1];
-#endif
 
 class ccBossEffLight : public ccIBossEff {
 public:
@@ -890,13 +820,8 @@ public:
     /* 0x58 */ int m_maxLife;
 
     ccBossEffBrightMagicSquare(float* sp, float* dirc, float velocity, float genR, float outR, int num, int life, int type);
-#ifdef VERSION_US
-    virtual void Draw();
-    virtual ~ccBossEffBrightMagicSquare();
-#else
     virtual ~ccBossEffBrightMagicSquare();
     virtual void Draw();
-#endif
 }; /* size 0x60 */
 typedef char check_size_ccBossEffBrightMagicSquare[sizeof(ccBossEffBrightMagicSquare) == 0x60 ? 1 : -1];
 
@@ -911,38 +836,36 @@ public:
         /* 0x32 */ short interval;
         /* 0x34 */ float dist3D;
         /* 0x38 */ float scale;
-#ifndef VERSION_JP
         /* 0x3C */ float velocity;
-#endif
     }; /* size 0x40 */
 
 #ifndef VERSION_JP
     /* 0x10 */ int m_bAllUp;
 #endif
-    /* 0x14, JP 0x08 */ STAR_T* m_starTbl;
-    /* 0x20, JP 0x10 */ ccEff m_star;
-    /* 0x90, JP 0x80 */ int m_tblNum;
-    /* 0x94, JP 0x84 */ int m_actCount;
-    /* 0x98, JP 0x88 */ int m_actProccess;
-    /* 0x9C, JP 0x8C */ float m_scale;
-    /* 0xA0, JP 0x90 */ sceVu0FVECTOR m_pos;
-    /* 0xB0, JP 0xA0 */ sceVu0FVECTOR m_cp;
-    /* 0xC0, JP 0xB0 */ int m_energyUp;
-    /* 0xC4, JP 0xB4 */ float m_camV;
-    /* 0xC8, JP 0xB8 */ float m_camA;
-    /* 0xD0, JP 0xC0 */ sceVu0FVECTOR m_targetPos;
-    /* 0xE0, JP 0xD0 */ sceVu0FVECTOR m_camPos;
-    /* 0xF0, JP 0xE0 */ ccEff m_energy;
-    /* 0x160, JP 0x150 */ float m_transparency;
-    /* 0x164, JP 0x154 */ float m_eScale;
-    /* 0x168, JP 0x158 */ float m_camRot;
-    /* 0x16C, JP 0x15C */ int m_oldCamID;
-    /* 0x170, JP 0x160 */ ccIBossEff* m_effRain;
-    /* 0x174, JP 0x164 */ int m_blurEnabled;
-    /* 0x178, JP 0x168 */ float m_blurScale;
-    /* 0x17C, JP 0x16C */ float m_blurRot;
-    /* 0x180, JP 0x170 */ unsigned int m_blurABGR;
-    /* 0x184, JP 0x174 */ ccBossBlurFunc m_blurFunc;
+    /* 0x14, JP 0x10 */ STAR_T* m_starTbl;
+    /* 0x20 */ ccEff m_star;
+    /* 0x90 */ int m_tblNum;
+    /* 0x94 */ int m_actCount;
+    /* 0x98 */ int m_actProccess;
+    /* 0x9C */ float m_scale;
+    /* 0xA0 */ sceVu0FVECTOR m_pos;
+    /* 0xB0 */ sceVu0FVECTOR m_cp;
+    /* 0xC0 */ int m_energyUp;
+    /* 0xC4 */ float m_camV;
+    /* 0xC8 */ float m_camA;
+    /* 0xD0 */ sceVu0FVECTOR m_targetPos;
+    /* 0xE0 */ sceVu0FVECTOR m_camPos;
+    /* 0xF0 */ ccEff m_energy;
+    /* 0x160 */ float m_transparency;
+    /* 0x164 */ float m_eScale;
+    /* 0x168 */ float m_camRot;
+    /* 0x16C */ int m_oldCamID;
+    /* 0x170 */ ccIBossEff* m_effRain;
+    /* 0x174 */ int m_blurEnabled;
+    /* 0x178 */ float m_blurScale;
+    /* 0x17C */ float m_blurRot;
+    /* 0x180 */ unsigned int m_blurABGR;
+    /* 0x184 */ ccBossBlurFunc m_blurFunc;
 
     ccBossEffStarDustFlash(float* p, float* tp);
     virtual void Draw();
@@ -952,10 +875,7 @@ public:
     void _Birst();
     void _CameraDown();
     void _Fall();
-}; /* size 0x190, JP 0x180 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffStarDustFlash[sizeof(ccBossEffStarDustFlash) == 0x180 ? 1 : -1];
-#else
+}; /* size 0x190 */
 typedef char check_size_ccBossEffStarDustFlash[sizeof(ccBossEffStarDustFlash) == 0x190 ? 1 : -1];
 
 class ccBossEffTransform : public ccIBossEff {
@@ -981,7 +901,6 @@ public:
     void EntryLay(int n);
 }; /* size 0x140 */
 typedef char check_size_ccBossEffTransform[sizeof(ccBossEffTransform) == 0x140 ? 1 : -1];
-#endif
 
 class ccBossEffRefrectionLaser : public ccIBossEff {
 public:
@@ -1125,42 +1044,35 @@ typedef char check_size_ccBossEffLightningMissile[sizeof(ccBossEffLightningMissi
 
 class ccBossEffExplode : public ccIBossEff {
 public:
-    /* 0x10, JP 0x08 */ ccAnm* anm;
-    /* 0x14, JP 0x0C */ ccClump* cmpDome;
-    /* 0x20, JP 0x10 */ sceVu0FVECTOR pos;
-    /* 0x30, JP 0x20 */ sceVu0FVECTOR scale;
-    /* 0x40, JP 0x30 */ float transparency;
+    /* 0x10 */ ccAnm* anm;
+    /* 0x14 */ ccClump* cmpDome;
+    /* 0x20 */ sceVu0FVECTOR pos;
+    /* 0x30 */ sceVu0FVECTOR scale;
+    /* 0x40 */ float transparency;
 
     ccBossEffExplode(float* p);
     virtual ~ccBossEffExplode();
     virtual void Draw();
-}; /* size 0x50, JP 0x40 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffExplode[sizeof(ccBossEffExplode) == 0x40 ? 1 : -1];
-#else
+}; /* size 0x50 */
 typedef char check_size_ccBossEffExplode[sizeof(ccBossEffExplode) == 0x50 ? 1 : -1];
-#endif
 
 class ccBossEffDead : public ccIBossEff {
 public:
-    /* 0x10, JP 0x08 */ ccParticleGenerator* Pgp;
-    /* 0x14, JP 0x0C */ ccParticleGenerator* Pgp2;
-    /* 0x18, JP 0x10 */ ccParticleGenerator* Pgp3;
-    /* 0x1C, JP 0x14 */ ccParticleGenerator* Pgp4;
-    /* 0x20, JP 0x18 */ ccParticleGenerator* Pgp5;
-    /* 0x30, JP 0x20 */ sceVu0FVECTOR Pos;
-    /* 0x40, JP 0x30 */ sceVu0FVECTOR Ran;
-    /* 0x50, JP 0x40 */ float Time;
-    /* 0x54, JP 0x44 */ int EffStep;
-    /* 0x58, JP 0x48 */ int EffCount;
+    /* 0x10 */ ccParticleGenerator* Pgp;
+    /* 0x14 */ ccParticleGenerator* Pgp2;
+    /* 0x18 */ ccParticleGenerator* Pgp3;
+    /* 0x1C */ ccParticleGenerator* Pgp4;
+    /* 0x20 */ ccParticleGenerator* Pgp5;
+    /* 0x30 */ sceVu0FVECTOR Pos;
+    /* 0x40 */ sceVu0FVECTOR Ran;
+    /* 0x50 */ float Time;
+    /* 0x54 */ int EffStep;
+    /* 0x58 */ int EffCount;
 
     ccBossEffDead(float* pos, float* ran, int time);
     virtual ~ccBossEffDead();
     virtual void Draw();
-}; /* size 0x60, JP 0x50 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffDead[sizeof(ccBossEffDead) == 0x50 ? 1 : -1];
-#else
+}; /* size 0x60 */
 typedef char check_size_ccBossEffDead[sizeof(ccBossEffDead) == 0x60 ? 1 : -1];
 
 class ccBossEffDrain : public ccIBossEff {
@@ -1176,7 +1088,6 @@ public:
     virtual void Draw();
 }; /* size 0x50 */
 typedef char check_size_ccBossEffDrain[sizeof(ccBossEffDrain) == 0x50 ? 1 : -1];
-#endif
 
 class ccBossEffEruption : public ccIBossEff {
 public:
@@ -1185,19 +1096,15 @@ public:
     virtual void Draw()
     {
     }
-}; /* size 0x10, JP 0x8 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffEruption[sizeof(ccBossEffEruption) == 0x8 ? 1 : -1];
-#else
+}; /* size 0x10 */
 typedef char check_size_ccBossEffEruption[sizeof(ccBossEffEruption) == 0x10 ? 1 : -1];
-#endif
 
 class ccBossEffMeteo2 : public ccIBossEff {
 public:
-    /* 0x10, JP 0x08 */ ccBossEffMeteoCB m_cbFunc;
-    /* 0x14, JP 0x0C */ ccAnm* m_anmFire;
-    /* 0x18, JP 0x10 */ ccClump* m_cmpLight;
-    /* 0x1C, JP 0x14 */ ccStream* m_ccsc;
+    /* 0x10 */ ccBossEffMeteoCB m_cbFunc;
+    /* 0x14 */ ccAnm* m_anmFire;
+    /* 0x18 */ ccClump* m_cmpLight;
+    /* 0x1C */ ccStream* m_ccsc;
     /* 0x20 */ sceVu0FVECTOR m_pos;
     /* 0x30 */ sceVu0FVECTOR m_sp;
     /* 0x40 */ sceVu0FVECTOR m_ep;
@@ -1226,35 +1133,26 @@ public:
         /* 0x00 */ char enabled;
         /* 0x04 */ int interval;
         /* 0x10 */ ccBossEffMeteo2 meteo;
-#ifndef VERSION_JP
         /* 0xB0 */ char bSEOn;
         /* 0xB2 */ signed short pad;
-#endif
-    }; /* size 0xC0, JP 0xB0 */
+    }; /* size 0xC0 */
 
     /* 0x10 */ sceVu0FVECTOR m_startPos;
     /* 0x20 */ sceVu0FVECTOR m_endPos;
     /* 0x30 */ ccOmniLight* m_light;
     /* 0x34 */ sceVu0FVECTOR* m_syncPos;
-#ifndef VERSION_JP
     /* 0x40 */ sceVu0FVECTOR m_camPos;
     /* 0x50 */ sceVu0FVECTOR m_camView;
     /* 0x60 */ int m_camStatus;
-#endif
-    /* 0x64, JP 0x38 */ METEO_T* m_meteoTbl;
-    /* 0x68, JP 0x3C */ int m_meteoNum;
+    /* 0x64 */ METEO_T* m_meteoTbl;
+    /* 0x68 */ int m_meteoNum;
 
     ccBossEffMeteoSworm(float* sp, float* ep, int n, float radius, float v, float (*syncPos)[4]);
     virtual ~ccBossEffMeteoSworm();
     virtual void Draw();
-}; /* size 0x70, JP 0x40 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffMeteoSworm[sizeof(ccBossEffMeteoSworm) == 0x40 ? 1 : -1];
-typedef char check_size_ccBossEffMeteoSworm_METEO_T[sizeof(ccBossEffMeteoSworm::METEO_T) == 0xB0 ? 1 : -1];
-#else
+}; /* size 0x70 */
 typedef char check_size_ccBossEffMeteoSworm[sizeof(ccBossEffMeteoSworm) == 0x70 ? 1 : -1];
 typedef char check_size_ccBossEffMeteoSworm_METEO_T[sizeof(ccBossEffMeteoSworm::METEO_T) == 0xC0 ? 1 : -1];
-#endif
 
 class ccBossEffRockTower : private ccIBossEff {
 public:
@@ -1269,24 +1167,18 @@ public:
         /* 0xD8 */ int status;
     }; /* size 0xE0 */
 
-    /* 0x10, JP 0x08 */ TOWER_T* m_towerTbl;
-    /* 0x14, JP 0x0C */ int m_actCount;
-    /* 0x18, JP 0x10 */ int m_actProccess;
-    /* 0x1C, JP 0x14 */ int m_tblNum;
-#ifndef VERSION_JP
+    /* 0x10 */ TOWER_T* m_towerTbl;
+    /* 0x14 */ int m_actCount;
+    /* 0x18 */ int m_actProccess;
+    /* 0x1C */ int m_tblNum;
     /* 0x20 */ sceVu0FVECTOR m_camView;
     /* 0x30 */ sceVu0FVECTOR m_camShakeWidth;
-#endif
 
     ccBossEffRockTower(float* pos, int num);
     virtual void Draw();
     virtual ~ccBossEffRockTower();
-}; /* size 0x40, JP 0x18 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffRockTower[sizeof(ccBossEffRockTower) == 0x18 ? 1 : -1];
-#else
+}; /* size 0x40 */
 typedef char check_size_ccBossEffRockTower[sizeof(ccBossEffRockTower) == 0x40 ? 1 : -1];
-#endif
 typedef char check_size_ccBossEffRockTower_TOWER_T[sizeof(ccBossEffRockTower::TOWER_T) == 0xE0 ? 1 : -1];
 
 class ccBossEffSpikeRain : private ccIBossEff {
@@ -1308,16 +1200,13 @@ public:
     /* 0x1C30 */ sceVu0FVECTOR m_tposP;
     /* 0x1C40 */ signed short m_dmg;
     /* 0x1C44 */ ccChar* m_master;
-
-#ifdef VERSION_JP
-    ccBossEffSpikeRain(ccChar* ch, ccChar* master, short dmg);
-#else
     /* 0x1C48 */ ccBossEffSpikeRainCB m_funcCB;
     /* 0x1C4C */ int m_fallSEOne;
+#ifndef VERSION_JP
     /* 0x1C50 */ int m_movSE;
+#endif
 
     ccBossEffSpikeRain(ccChar* ch, ccChar* master, ccBossEffSpikeRainCB funcCB);
-#endif
     virtual void Draw();
 }; /* size 0x1C60, JP 0x1C50 */
 #ifdef VERSION_JP
@@ -1329,36 +1218,27 @@ typedef char check_size_ccBossEffSpikeRain_SPIKE_T[sizeof(ccBossEffSpikeRain::SP
 
 class ccBossEffManager {
 public:
-#ifndef VERSION_JP
     /* 0x0000 */ ccBossEffCinemaFade* m_cinema;
-#endif
-    /* 0x04, JP 0x00 */ ccBossBlur m_blur;
-    /* 0x34, JP 0x30 */ ccIBossEff* m_effTbl[1024];
-    /* 0x1034, JP 0x1030 */ unsigned char m_bInitialized;
+    /* 0x0004 */ ccBossBlur m_blur;
+    /* 0x0034 */ ccIBossEff* m_effTbl[1024];
+    /* 0x1034 */ unsigned char m_bInitialized;
 
     ccBossEffManager();
     ~ccBossEffManager();
     void Init();
     void Draw();
-#ifndef VERSION_JP
     void OnCinemaMode(int skillID);
     void OnSkillCinemaMode(int skillID);
     void OffCinemaMode();
-#endif
     void Release();
     void DeleteAllEffects();
     unsigned char IsEnabledEffect(ccIBossEff* eff);
     unsigned char IsValidAdrs(ccIBossEff* eff);
-}; /* size 0x1038, JP 0x1034 */
-#ifdef VERSION_JP
-typedef char check_size_ccBossEffManager[sizeof(ccBossEffManager) == 0x1034 ? 1 : -1];
-#else
+}; /* size 0x1038 */
 typedef char check_size_ccBossEffManager[sizeof(ccBossEffManager) == 0x1038 ? 1 : -1];
-#endif
 
 extern ccBossEffManager* _g_bossEffManager;
 
-#ifndef VERSION_JP
 // Shows a boss skill's name, looked up by skill ID for the current server.
 inline void ccBossCinemaSkill(int skillID)
 {
@@ -1366,7 +1246,6 @@ inline void ccBossCinemaSkill(int skillID)
         _g_bossEffManager->OnSkillCinemaMode(skillID);
     }
 }
-#endif
 
 inline unsigned char IsBossEffEnabled(ccIBossEff* eff)
 {
@@ -1389,38 +1268,26 @@ int ccBossEffLightningMissileCreate(float (*Bdata)[4], int flg, ccBossEffMissile
 int ccBossEffBlazeMissileCreate(float (*Bdata)[4], int flg, ccBossEffMissileCB cbFunc, ccBossCam* Cam);
 int ccBossEffMeteoriteMissileCreate(float (*Bdata)[4], float ren, int IN, int OUT, ccBossEffMeteoriteCB cbFunc, ccBossCam* Cam);
 int ccBossEffThunderboltCreate(float* vec, int time, int ran, short num, ThunderData* dat);
-#ifndef VERSION_JP
 int HellSpecialExpressCreate(float* pos, HeDataSet* func);
-#endif
 int ccBossEffWaveShockCreate(float* pos, float* dirc, float scale);
 int ccBossEffMagicSquareCreate(float* pos, int Mode);
 int ccBossEffNeedleCreate(float* p, float l, float v, float a, int n, short t1, short t2, short t3);
 int ccBossEffMeteoSwormCreate(float* sp, float* ep, int n, float radius, float v, float (*syncPos)[4]);
 int ccBossEffIceBreakCreate(float* tpos, float scale);
-#ifdef VERSION_JP
-int ccBossEffThunderStormCreate(ccChar* tch, float radius, int n);
-#else
 int ccBossEffThunderStormCreate(float* pos, float radius, int n);
 int ccBossEffMagicalBallCreate(float ren, float* pos, ccBossBlur* blur, ccBossEffMissileCB cbFunc);
-#endif
 int ccBossEffDeadCreate(float* pos, float* ran, int time);
 int ccBossEffRockTowerCreate(float* pos, int num);
 int ccBossEffForceGeneratorCreate(float* pos, float* dirc, float velocity, float genR, float outR, int num, int life, int type);
 int ccBossEffAutoSamonRingCreate(float* pos, float* dirc, float* param, int type);
 int ccBossEffFinalPhotonFlashCreate(float* pos);
-#ifdef VERSION_JP
-int ccBossEffAuraGeneratorCreate(ccChar* ch, int type);
-int ccBossEffSpikeRainCreate(ccChar* ch, ccChar* master, short dmg);
-#else
 int ccBossEffSpikeRainCreate(ccChar* ch, ccChar* master, ccBossEffSpikeRainCB funcCB);
-#endif
 int ccBossEffLaserShotCreate(float* sp, float* ep, float v);
 int ccBossEffLightBallShockCreate(float* pos);
 int ccBossEffStarDustFlashCreate(float* pos, float* targetPos);
 int ccBossEffPollenCreate(float* pos);
 int ccBossEffEnergyGrowCreate(float* pos, float* gp, float* vp, float* rp, float* fp, int life, int type);
 int ccBossEffRefrectionLaserCreate(float* sp, float* ep, ccChar** tp, int tpNum, ccBossEffRefrectionLaserCB func);
-#ifndef VERSION_JP
 int ccBossEffTransEffectCreate(float* pos);
 int ccBossEffPhantomCreate(float* pos, float dirc);
 int ccBossEffWaveCreate(float* pos, ccBossEffWaveCB func);
@@ -1432,13 +1299,10 @@ ccIBossEff* ccBossEffTransformCreate(float* pos);
 
 int ccBossEffExplode2Create(float* pos);
 int ccBossEffExplodeCreate(float* pos);
-#endif
 int ccBossEffLightCreate(float* vec, int mode, int time, int delay);
 int ccBossEffThunder3Create(float (*sp)[4], float (*ep)[4], float scale, int life, int sync, int col);
 void ccThBossEffectDelete(void* data);
 
-#ifndef VERSION_JP
 void ccBossEffGenerateEyeCreate(float* pos);
-#endif
 
 #endif

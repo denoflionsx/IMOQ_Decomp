@@ -10,7 +10,7 @@
 #include "ieee_words.h"
 
 static const double one = 1.0;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static const double C1 = 4.16666666666666019037e-02;
 static const double C2 = -1.38888888888741095749e-03;
 static const double C3 = 2.48015872894767294178e-05;

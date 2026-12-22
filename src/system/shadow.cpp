@@ -475,17 +475,11 @@ inline void CopyIVector(int* dst, int* src)
 
 inline void OuterProductIVector(int* dst, int* a, int* b)
 {
-#ifndef VERSION_JP
     slong x = (slong)a[1] * (slong)b[2] - (slong)a[2] * (slong)b[1];
-#endif
     slong y = (slong)a[2] * (slong)b[0] - (slong)a[0] * (slong)b[2];
     slong z = (slong)a[0] * (slong)b[1] - (slong)a[1] * (slong)b[0];
 
-#ifdef VERSION_JP
-    dst[0] = (slong)a[1] * (slong)b[2] - (slong)a[2] * (slong)b[1];
-#else
     dst[0] = x;
-#endif
     dst[1] = y;
     dst[2] = z;
 }
@@ -831,20 +825,12 @@ int DecodeShadowModel(ccMmatChunk* mmat, ccChunkIndex* index, ccStreamReader* re
             ccShadowDmaSide* sd;
             sdsVif2* sv2;
 
-#ifdef VERSION_US
-            i = 0;
-            sv1 = static_cast<sdsVif1*>(dp = static_cast<sdsVif0*>(dp) + 1);
-#endif
             sv0->vif[0] = 0x11000000;
             sv0->vif[1] = 0x1000404;
             sv0->vif[2] = 0x3000000;
             sv0->vif[3] = 0x20000C2;
-#ifdef VERSION_US
-            for (; i < s->wNum;) {
-#else
             sv1 = (sdsVif1*)(sv0 + 1);
             for (i = 0; i < s->wNum;) {
-#endif
                 unum = s->wNum - i;
                 if (unum > 24) {
                     unum = 24;
@@ -1110,9 +1096,7 @@ ccShadowPacket* ccShadowPacket::root;
 void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, short tpsm, unsigned char tw, unsigned char th)
 {
     gss_Packet* pk;
-#ifndef VERSION_US
     short w;
-#endif
     short h;
     short tbw0;
 
@@ -1132,16 +1116,9 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x51000008;
 
-#ifndef VERSION_US
     w = 1 << tw;
-#endif
-
     h = 1 << th;
-#ifdef VERSION_US
-    tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) / 64;
-#else
     tbw0 = w < 64 ? 1 : w / 64;
-#endif
 
     ((ulong*)&pk->gif0.g0Tag)[1] = 0xEEEEEEEEEEEEEEEE;
     ((ulong*)&pk->gif0.g0Tag)[0] = 0x8007 | ((ulong)0x10000000 << 32);
@@ -1158,15 +1135,9 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     pk->gif0.g0.zbufa = 0x4F;
     *(ulong*)&pk->gif0.g0.fba = 0;
     pk->gif0.g0.fbaa = 0x4B;
-#ifdef VERSION_US
-    *(ulong*)&pk->gif0.g0.xyoffset = (slong)(0x8000 - (short)(1 << tw) * 8) | ((slong)(0x8000 - h * 8) << 32);
-    pk->gif0.g0.xyoffseta = 0x19;
-    *(ulong*)&pk->gif0.g0.scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
-#else
     *(ulong*)&pk->gif0.g0.xyoffset = (slong)(0x8000 - w * 8) | ((slong)(0x8000 - h * 8) << 32);
     pk->gif0.g0.xyoffseta = 0x19;
     *(ulong*)&pk->gif0.g0.scissor = ((slong)(w - 1) << 16) | ((slong)(h - 1) << 48);
-#endif
     pk->gif0.g0.scissora = 0x41;
     *(ulong*)&pk->gif0.g0.rgbaq = ((ulong)0x8000 << 16) | 0x10 | ((ulong)0x3F800000 << 32);
     pk->gif0.g0.rgbaqa = 1;
@@ -1174,14 +1145,12 @@ void ccShadowPacket::SetShadowGSReg(ccLayer* layer, short tbp0, short zbp0, shor
     pk->gif0.g0.testa = 0x48;
 }
 
-#ifndef VERSION_US
 // The sampling helper in syslayer.cpp; retail adds the page offset in a second step
 static inline short FBuffAdrs(ccSystem* sys, int n)
 {
     n = sys->page + 1 + n;
     return sys->fbuffAdrs[n & 1];
 }
-#endif
 
 static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int flag, unsigned int mask)
 {
@@ -1191,9 +1160,7 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     short sbp0;
     short spsm;
     short sbw0;
-#ifndef VERSION_US
     short w;
-#endif
     short h;
     short tbw0;
 
@@ -1213,11 +1180,7 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->vif0Tag[3] = 0x51000010;
 
     if (!flag) {
-#ifdef VERSION_US
-        sbp0 = ccSys->fbuffAdrs[(ccSys->page + 1) & 1];
-#else
         sbp0 = FBuffAdrs(ccSys, 0);
-#endif
         spsm = ccSys->fbuffType;
     }
     else {
@@ -1228,16 +1191,9 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     layer->view->GetScreenClip(spos);
     layer->view->GetWindowPos(wpos);
 
-#ifndef VERSION_US
     w = 1 << tw;
-#endif
-
     h = 1 << th;
-#ifdef VERSION_US
-    tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) / 64;
-#else
     tbw0 = w < 64 ? 1 : w / 64;
-#endif
 
     ((ulong*)&pk->gif0.g0Tag)[1] = 0xEEEEEEEEEEEEEEEE;
     ((ulong*)&pk->gif0.g0Tag)[0] = 0x800F | ((ulong)0x118B4000 << 32);
@@ -1264,11 +1220,7 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->gif0.g1[0].texflusha = 0x3F;
     *(ulong*)&pk->gif0.g1[0].tex0 = ((slong)sbp0 | ((slong)sbw0 << 14) | ((slong)spsm << 20)) | (0x64000000 | ((slong)6 << 32));
     pk->gif0.g1[0].tex0a = 7;
-#ifdef VERSION_US
-    *(ulong*)&pk->gif0.g1[0].scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
-#else
     *(ulong*)&pk->gif0.g1[0].scissor = ((slong)(w - 1) << 16) | ((slong)(h - 1) << 48);
-#endif
     pk->gif0.g1[0].scissora = 0x41;
     *(ulong*)&pk->gif0.g1[0].uv0 = wpos[0] | ((slong)wpos[1] << 16);
     pk->gif0.g1[0].uv0a = 3;
@@ -1276,11 +1228,7 @@ static void TransFrameBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned ch
     pk->gif0.g1[0].xyz0a = 0xD;
     *(ulong*)&pk->gif0.g1[0].uv1 = wpos[2] | ((slong)wpos[3] << 16);
     pk->gif0.g1[0].uv1a = 3;
-#ifdef VERSION_US
-    *(ulong*)&pk->gif0.g1[0].xyz1 = ((short)(1 << tw) << 4) | ((slong)(h << 4) << 16);
-#else
     *(ulong*)&pk->gif0.g1[0].xyz1 = (w << 4) | ((slong)(h << 4) << 16);
-#endif
     pk->gif0.g1[0].xyz1a = 5;
 }
 
@@ -1298,9 +1246,7 @@ static inline void SetFillTag(sceGifTag* tag, int alpha)
 static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char tw, unsigned char th, unsigned int color, int alpha, unsigned int mask)
 {
     ftb_Packet* pk;
-#ifndef VERSION_US
     short w;
-#endif
     short h;
     short tbw0;
 
@@ -1318,12 +1264,8 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->vif0Tag[2] = 0x13000000;
     pk->vif0Tag[3] = 0x5100000B;
     h = 1 << th;
-#ifdef VERSION_US
-    tbw0 = (short)(1 << tw) < 64 ? 1 : (short)(1 << tw) >> 6;
-#else
     w = 1 << tw;
     tbw0 = w < 64 ? 1 : w >> 6;
-#endif
     SetFillTag(&pk->gif0.g0Tag, alpha);
     *(ulong*)&pk->gif0.g0.frame = (slong)(tbp0 / 32) | ((slong)tbw0 << 16) | ((slong)tpsm << 24) | ((ulong)mask << 32);
     pk->gif0.g0.framea = 0x4D;
@@ -1339,19 +1281,11 @@ static void FillTexBuffer(ccLayer* layer, short tbp0, short tpsm, unsigned char 
     pk->gif0.g0.alphaa = 0x43;
     *(ulong*)&pk->gif0.g0.rgbaq = color | ((ulong)0x3F800000 << 32);
     pk->gif0.g0.rgbaqa = 1;
-#ifdef VERSION_US
-    *(ulong*)&pk->gif0.g0.scissor = ((slong)((short)(1 << tw) - 1) << 16) | ((slong)(h - 1) << 48);
-#else
     *(ulong*)&pk->gif0.g0.scissor = ((slong)(w - 1) << 16) | ((slong)(h - 1) << 48);
-#endif
     pk->gif0.g0.scissora = 0x41;
     *(ulong*)&pk->gif0.g0.xyz0 = 0;
     pk->gif0.g0.xyz0a = 0xD;
-#ifdef VERSION_US
-    *(ulong*)&pk->gif0.g0.xyz1 = ((short)(1 << tw) << 4) | ((slong)(h << 4) << 16);
-#else
     *(ulong*)&pk->gif0.g0.xyz1 = (w << 4) | ((slong)(h << 4) << 16);
-#endif
     pk->gif0.g0.xyz1a = 5;
 }
 
@@ -1360,9 +1294,7 @@ void ccShadowPacket::TransShadowTex(int flag)
     static int zureTbl[10][2] = {
         { 0, 0 }, { 16, 16 }, { -16, -16 }, { 0, 14 }, { -14, -8 }, { 14, -8 }, { 16, 16 }, { -16, 16 }, { 16, -16 }, { -16, -16 },
     };
-#ifndef VERSION_US
     int num;
-#endif
     int ctrl;
     BuffTransShdPacket* pk;
     short w;
@@ -1373,14 +1305,10 @@ void ccShadowPacket::TransShadowTex(int flag)
     short tbw0;
     sceVu0IVECTOR spos;
     int i;
-#ifndef VERSION_US
     int n;
-#endif
     int zurex;
     int zurey;
-#ifdef VERSION_US
-    int num;
-#endif
+
     num = type < 2 ? multi : 1;
     ctrl = shift;
 
@@ -1443,14 +1371,9 @@ void ccShadowPacket::TransShadowTex(int flag)
             pk->gif0.f1.sp[i].uv1a = 3;
             pk->gif0.f1.sp[i].xyz1a = 5;
 
-#ifdef VERSION_US
-            zurex = zureTbl[i + num * (num - 1) / 2][0] * ctrl >> 4;
-            zurey = zureTbl[i + num * (num - 1) / 2][1] * ctrl >> 4;
-#else
             n = num * (num - 1) / 2;
             zurex = zureTbl[i + n][0] * ctrl >> 4;
             zurey = zureTbl[i + n][1] * ctrl >> 4;
-#endif
             *(ulong*)&pk->gif0.f1.sp[i].clamp = SCE_GS_SET_CLAMP(1, 1, 0, 0, 0, 0);
             *(ulong*)&pk->gif0.f1.sp[i].xyz0 = SCE_GS_SET_XYZ(spos[0] + zurex, spos[1] + zurex, 0);
             *(ulong*)&pk->gif0.f1.sp[i].xyz1 = SCE_GS_SET_XYZ(spos[2] + zurey, spos[3] + zurey, 0);
@@ -1554,13 +1477,8 @@ void ccShadowPacket::SetShadowPacket()
         }
 
         SetShadowGSReg(&layer, buffAdrs, zbuffAdrs, 0, buffTw, buffTh);
-
         FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0, -1, 0);
-
         TransFrameBuffer(&layer, zbuffAdrs, 0x30, buffTw, buffTh, 1, 0);
-#ifdef VERSION_US
-        plistRoot = 0;
-#endif
     }
     else {
         f = plistNum < 2 && plistRoot->alpha == 0x80 ? 0 : 1;
@@ -1570,7 +1488,6 @@ void ccShadowPacket::SetShadowPacket()
         for (pl = plistRoot; pl; pl = pl->next) {
             if (f) {
                 FillShadowBuff(pl->alpha);
-
                 FillTexBuffer(&layer, buffAdrs, 0, buffTw, buffTh, 0x80808080, 2, 0xFF000000);
             }
             else {
@@ -1578,7 +1495,6 @@ void ccShadowPacket::SetShadowPacket()
             }
 
             AddPacketFront(&layer.packetCtrl, pl->tags, pl->tage);
-
             SetShadowGSReg(&layer, buffAdrs, zbuffAdrs, 0, buffTw, buffTh);
 
             if (!pl->next) {
@@ -1590,15 +1506,8 @@ void ccShadowPacket::SetShadowPacket()
         }
 
         TransFrameBuffer(&layer, zbuffAdrs, 0x30, buffTw, buffTh, 1, 0);
-
-#ifdef VERSION_US
-        plistRoot = 0;
-#endif
     }
-
-#ifndef VERSION_US
     plistRoot = 0;
-#endif
     plistNum = 0;
     ccSys->spadAdrs = (upointer)s;
 }
@@ -1723,17 +1632,10 @@ void ccShadowPacket::SetBuffer(int x, int y, int w, int h)
 {
     buffAdrs = ccGetBuffAdrs(0, x, y);
     int tw, th;
-#ifdef VERSION_US
-    for (tw = 0; (w >> tw) >= 2; tw++) {
-    }
-    for (th = 0; (h >> th) >= 2; th++) {
-    }
-#else
     for (tw = 0; (w >> tw) > 1; tw++) {
     }
     for (th = 0; (h >> th) > 1; th++) {
     }
-#endif
     buffTw = tw;
     buffTh = th;
 }

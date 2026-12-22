@@ -1,5 +1,5 @@
 #include "eekernel.h"
-#ifndef VERSION_PAL
+#if defined(VERSION_US) || defined(VERSION_JP)
 #include "eeregs.h"
 
 typedef struct {
@@ -262,7 +262,7 @@ int iDisableDmac(int channel)
     return result;
 }
 
-#ifndef VERSION_PAL
+#if defined(VERSION_US) || defined(VERSION_JP)
 static void setup(int syscall, void* handler)
 {
     register int number __asm__("$4") = syscall;

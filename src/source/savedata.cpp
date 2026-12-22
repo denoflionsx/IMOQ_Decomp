@@ -14,7 +14,7 @@
 
 #include "source/namemsg.h"
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
@@ -72,7 +72,7 @@ void SaveData_control::SetData(ccStream* ccsc, ccLayer* TempLay)
 
     Layer = TempLay;
     SetFrameOf(0.0f, 0.0f, 512.0f, 448.0f, 256.0f, 224.0f, 1.0f, 1.0f, Layer);
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
 #endif
 
@@ -231,12 +231,8 @@ SaveData_control::SaveData_control()
     RecheckFlg = 0;
     menuWindow = 0;
     alpha = 0;
-#ifdef VERSION_JP
-    RepeatCount = 30;
-#else
     ParFlg = 1;
     RepeatCount = GAME_FRAMES(30);
-#endif
 
     tempPN = 1;
 }
@@ -382,22 +378,37 @@ void SaveData_control::DiaWindow()
     }
 
     if (!dialog) {
+#ifdef VERSION_KR
+        strcat(ColStr, STR_NO_J);
+
+        diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
+        diakanji[1].Disp(STR_YES_J, -1, 1.0f, 1.0f);
+#else
         strcat(ColStr, STR_NO);
 
         diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
         diakanji[1].Disp(STR_YES, -1, 1.0f, 1.0f);
+#endif
         diakanji[0].SetPos(YNpos.x + 50.0f, YNpos.y + 32.0f);
         diakanji[0].Disp(ColStr, -1, 1.0f, 1.0f);
 
         TimeAlphaCurDraw(YNpos.x + 35.0f, YNpos.y + 32.0f + 2.0f, 1);
     }
     else {
+#ifdef VERSION_KR
+        strcat(ColStr, STR_YES_J);
+#else
         strcat(ColStr, STR_YES);
+#endif
 
         diakanji[1].SetPos(YNpos.x + 50.0f, YNpos.y + 16.0f);
         diakanji[1].Disp(ColStr, -1, 1.0f, 1.0f);
         diakanji[0].SetPos(YNpos.x + 50.0f, YNpos.y + 32.0f);
+#ifdef VERSION_KR
+        diakanji[0].Disp(STR_NO_J, -1, 1.0f, 1.0f);
+#else
         diakanji[0].Disp(STR_NO, -1, 1.0f, 1.0f);
+#endif
 
         TimeAlphaCurDraw(YNpos.x + 35.0f, YNpos.y + 16.0f + 2.0f, 1);
     }
@@ -488,9 +499,6 @@ void SaveData_control::DispButton(int dx, int dy)
     int bn;
     float sp0;
     float sp1;
-#ifdef VERSION_US
-    int cc;
-#endif
     float x;
     float y;
     if (ccSys->GetFrameRate() == 2) {
@@ -509,12 +517,7 @@ void SaveData_control::DispButton(int dx, int dy)
     }
     spd = 16.0f + 112.0f * spd / sp0;
     bn = spd;
-#ifdef VERSION_US
-    cc = bn;
-    spd = 128.0f - cc;
-#else
     spd = 128.0f - bn;
-#endif
     spd /= 600.0f;
     spd += 0.9f;
 
@@ -580,6 +583,11 @@ void SaveData_control::SlotSelect()
     }
 }
 
+#ifdef VERSION_PAL
+// Set while a new card is being formatted, whose messages need no button
+extern slong mcFormatted;
+#endif
+
 void SaveData_control::SlotStateData()
 {
     int pn;
@@ -612,7 +620,7 @@ void SaveData_control::SlotStateData()
     }
 
     if (pn & 0x3000) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_KR
         if (tempPN && (pn & 0xFFF) == 0x22) {
             ccSeOn(0x4A);
             tempPN = 0;
@@ -626,6 +634,30 @@ void SaveData_control::SlotStateData()
             saveSys->NextProccess(0);
             alpha = 0;
             tempPN = 1;
+        }
+#elif defined(VERSION_PAL)
+        if (mcFormatted == 1) {
+            if ((pn & 0xFFF) == 0x22) {
+                ccSeOn(0x4A);
+                saveSys->NextProccess(0);
+            }
+            if ((pn & 0xFFF) == 0x26) {
+                ccSeOn(0x4A);
+                saveSys->NextProccess(0);
+                mcFormatted = 0;
+            }
+        }
+        else {
+            if (tempPN && (pn & 0xFFF) == 0x26) {
+                ccSeOn(0x4A);
+                tempPN = 0;
+            }
+            if (ccSys->pad[0].push & saveData->assignPADok) {
+                ccSeOn(4);
+                saveSys->NextProccess(0);
+                alpha = 0;
+                tempPN = 1;
+            }
         }
 #else
 #ifdef VERSION_JP
@@ -739,14 +771,9 @@ void SaveData_control::Slot_control()
 
 #ifdef VERSION_JP
     if (pn == 4 || pn == 0x16) {
-        ListMove();
-        fn = listNO - 1;
-        infoState = saveSys->GetInfo(fn);
-
-        if (SaveMode != 1) {
-            SetSavePar(infoState, fn);
 #else
     if (pn == 4 || pn == 0x19) {
+#endif
         ListMove();
         fn = listNO - 1;
         infoState = saveSys->GetInfo(fn);
@@ -758,7 +785,6 @@ void SaveData_control::Slot_control()
         }
         else {
             ParFlg = 1;
-#endif
         }
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
@@ -977,9 +1003,7 @@ void SaveData_control::ListMove()
             listNO = 12;
         }
         ccSeOn(6);
-#ifndef VERSION_JP
         ParFlg = 0;
-#endif
     }
     else if (KeyRepeat(0x4000)) {
         listNO++;
@@ -987,10 +1011,7 @@ void SaveData_control::ListMove()
         if (listNO > 12) {
             listNO = 1;
         }
-
-#ifndef VERSION_JP
         ParFlg = 0;
-#endif
     }
 }
 
@@ -1054,17 +1075,17 @@ void SaveData_control::ResWindow()
     int X;
     int Y;
     int na;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     X = 0;
 #endif
 
     info->SetSize(8, 8);
     Y = 0;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    for (X = 0; X < Windowsize.wid; X += 8) {
-#else
+#ifdef VERSION_JP
     for (; X < Windowsize.wid; X += 8) {
+#else
+    for (X = 0; X < Windowsize.wid; X += 8) {
 #endif
         if (X > 7) {
             info->SetTexPos(8, 31, 1);

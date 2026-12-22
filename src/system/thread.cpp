@@ -99,10 +99,9 @@ ccTscb* ccStartThread(void (*func)(void*), int pri, int size)
     return tscb;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 #pragma optimization_level 1
 #endif
-
 void ccDeleteThread(ccTscb* tscb)
 {
     if (!(tscb->mask & 1)) {
@@ -180,11 +179,7 @@ void ccSleepAllThread()
     }
 }
 
-#ifdef VERSION_JP
-void ccSleepNoSleepThread(int mask)
-#else
 void ccSleepNoSleepThread(int mask, int compel)
-#endif
 {
     ccTscb* tscb;
 
@@ -195,15 +190,9 @@ void ccSleepNoSleepThread(int mask, int compel)
             break;
         }
         if (!(mask & tscb->mask)) {
-#ifdef VERSION_JP
-            if (!tscb->sleep) {
-                tscb->sleep++;
-            }
-#else
             if (!tscb->sleep || compel) {
                 tscb->sleep++;
             }
-#endif
         }
     }
     tscb = ccCheckThreadMoving(GetThreadId());
@@ -214,10 +203,7 @@ void ccSleepNoSleepThread(int mask, int compel)
     }
 }
 
-#ifndef VERSION_US
 #pragma optimization_level reset
-#endif
-
 void ccWakeThread(ccTscb* tscb)
 {
     if (tscb->sleep) {
@@ -316,7 +302,6 @@ static inline int AdvanceDelete(ccTscb* tscb)
     return tscb->del;
 }
 
-#ifndef VERSION_US
 static inline void FixTscbEnd(ccTscb* t, ccTscb* p)
 {
     ccTscb* e = tscbEnd;
@@ -324,7 +309,6 @@ static inline void FixTscbEnd(ccTscb* t, ccTscb* p)
         e->SetLink(p);
     }
 }
-#endif
 
 void ccThControl(void*)
 {
@@ -354,12 +338,12 @@ void ccThControl(void*)
                     }
                     else if (tscb->del >= 3) {
                         prev->link = tscb->link;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                        FixTscbEnd(tscb, prev);
-#else
+#ifdef VERSION_JP
                         if (tscb == tscbEnd->link) {
                             tscbEnd->link = prev;
                         }
+#else
+                        FixTscbEnd(tscb, prev);
 #endif
                         if (tscb->func) {
                             tscb->func(tscb->tmng);
@@ -373,10 +357,10 @@ void ccThControl(void*)
                 }
 
                 if (tscb->mask & 8) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                    tscb->mask = *(volatile int*)&tscb->mask & ~8;
-#else
+#ifdef VERSION_JP
                     tscb->mask &= ~8;
+#else
+                    tscb->mask = *(volatile int*)&tscb->mask & ~8;
 #endif
                     ResumeThread(tscb->tid);
 

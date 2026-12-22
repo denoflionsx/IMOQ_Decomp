@@ -40,12 +40,8 @@ public:
     /* 0xD0 */ ccBltData* biT;
     /* 0xD4 */ signed short kt;
     /* 0xD6 */ signed short clm;
-#ifdef VERSION_JP
-    /* 0xD8 */ u_long128* texAdrs;
-#else
     /* 0xD8 */ int texAdrsIndex;
     /* 0xDC */ u_long128* texAdrs[2];
-#endif
 
     ccKanji()
     {
@@ -62,13 +58,9 @@ public:
     void Disp(char* str, int c = -1, float s0 = 1.0f, float s1 = 1.0f);
     void SetClm(int c, int u, int v, int wi);
     void Extract(char* str);
-}; /* size 0xe8, JP 0xE0 */
+}; /* size 0xe8 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccKanji[sizeof(ccKanji) == 0xE0 ? 1 : -1];
-#else
 typedef char check_size_ccKanji[sizeof(ccKanji) == 0xe8 ? 1 : -1];
-#endif
 #endif
 
 void fontInit();

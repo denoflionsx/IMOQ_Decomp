@@ -104,18 +104,14 @@ public:
     /* 0x136 */ unsigned char evVoiceFlag;
     /* 0x137 */ unsigned char sqReadyFlag;
     /* 0x138 */ unsigned char staffRollFlag;
-#ifndef VERSION_JP
     /* 0x139 */ unsigned char rejectWavFlag; // Mutation
     /* 0x13A */ unsigned char pgRaceFlag; // Mutation
-#endif
     /* 0x13C */ int wavCode;
     /* 0x140 */ int voiceCmdBuf[2];
     /* 0x148 */ int testVelocity;
 
     ccSound();
-#ifndef VERSION_JP
     void gameInterrupt();
-#endif
     void ccFade();
     void ccSceneFade();
     void sdCommand();

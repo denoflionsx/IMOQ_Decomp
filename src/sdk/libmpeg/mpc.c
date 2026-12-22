@@ -243,7 +243,7 @@ static inline void dmaRefImage(MpegDecoder* dec)
     int id;
     upointer second;
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr;
 
     i = 0;
@@ -274,7 +274,7 @@ static inline void dmaRefImage(MpegDecoder* dec)
     *D9_TADR = (upointer)_sprtagdata;
     *D9_QWC = 0;
     *D9_CHCR = 0x105;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (intr) {
         EIntr();
     }
@@ -285,7 +285,7 @@ static inline void dmaRefImage(MpegDecoder* dec)
 
 static inline void receiveDataFromIPU(void* dst, int size)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr = DIntr();
 #else
     DIntr();
@@ -293,7 +293,7 @@ static inline void receiveDataFromIPU(void* dst, int size)
     *D3_MADR = ((upointer)dst & 0x0FFFFFFF) | 0x80000000;
     *D3_QWC = size >> 4;
     *D3_CHCR = 0x100;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (intr) {
         EIntr();
     }
@@ -1648,7 +1648,7 @@ int _waitBdecOut(MpegDecoder* dec)
     int ret = 1;
     int bp;
     long long top;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr;
 #endif
 
@@ -1673,7 +1673,7 @@ int _waitBdecOut(MpegDecoder* dec)
     }
 
     if ((REG32(0x10002010) & 0x4000) != 0) {
-#ifndef VERSION_PAL
+#if defined(VERSION_US) || defined(VERSION_JP)
         ret = 0;
 #endif
         _Error(dec, "Error code detected(BDEC)");
@@ -1682,7 +1682,7 @@ int _waitBdecOut(MpegDecoder* dec)
         REG32(0x10002010) = 0x40000000;
         b.type = sceMpegCbRestartDMA;
         _dispatchMpegCallback(dec->mpeg, &b);
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         intr = DIntr();
 #else
         DIntr();
@@ -1690,7 +1690,7 @@ int _waitBdecOut(MpegDecoder* dec)
         REG32(0x1000F590) = REG32(0x1000F520) | 0x10000;
         REG32(0x1000B000) = 0;
         REG32(0x1000F590) = REG32(0x1000F520) & 0xFFFEFFFF;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         if (intr) {
             EIntr();
         }
@@ -1698,7 +1698,7 @@ int _waitBdecOut(MpegDecoder* dec)
         EIntr();
 #endif
         REG32(0x1000B020) = 0;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         ret = 0;
 #endif
     }
@@ -2772,7 +2772,7 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
     int qwc;
     int i;
     int j;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr;
 #endif
 
@@ -2801,7 +2801,7 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
         int d = dst;
 
         for (i = 0; i < im->mbWidth; i++) {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             intr = DIntr();
 #else
             DIntr();
@@ -2810,7 +2810,7 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
             REG32(0x1000D410) = src;
             REG32(0x1000D420) = qwc;
             REG32(0x1000D400) = 0x101;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             if (intr) {
                 EIntr();
             }
@@ -2820,7 +2820,7 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
             while (REG32(0x1000D400) & 0x100) {
             }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             intr = DIntr();
 #else
             DIntr();
@@ -2829,7 +2829,7 @@ void _cpr8(MpegDecoder* dec, RefImage* im)
             REG32(0x1000D010) = d;
             REG32(0x1000D020) = qwc;
             REG32(0x1000D000) = 0x100;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             if (intr) {
                 EIntr();
             }

@@ -11,10 +11,10 @@ ccPcmSound sysPcmSound;
 ccPcmSound* ccPcmSound::active = &sysPcmSound;
 // Unused
 unsigned char ccPcmSound::pcmFlag;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-int ccPcmSound::sbuff[16] __attribute__((aligned(64)));
-#else
+#ifdef VERSION_JP
 int ccPcmSound::sbuff[16];
+#else
+int ccPcmSound::sbuff[16] __attribute__((aligned(64)));
 #endif
 
 static int pcmSetData;
@@ -33,10 +33,10 @@ enum {
     PCM_CLOSE = 4,
 };
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-void ccPcmSound::Open(int rn)
-#else
+#ifdef VERSION_JP
 void ccPcmSound::Open()
+#else
+void ccPcmSound::Open(int rn)
 #endif
 {
     SemaParam semaParam;
@@ -49,7 +49,7 @@ void ccPcmSound::Open()
     pcmBuffCntNext = -1;
     pcmErr0 = 0;
     pcmBuff = (char*)ccMemalign(0x80, 0x40000);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     this->readID = rn;
 #endif
 

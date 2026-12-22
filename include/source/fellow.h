@@ -32,11 +32,7 @@ public:
     {
     }
     virtual void Main();
-#ifdef VERSION_JP
-    virtual int Attack(ccChar* tp, int);
-#else
     virtual int Attack(ccChar* tp, int strategy);
-#endif
     virtual void Influence();
     virtual void CheckNote(ccAnmNote* note);
     virtual int UseSkill(int sid, ccChar* tp);

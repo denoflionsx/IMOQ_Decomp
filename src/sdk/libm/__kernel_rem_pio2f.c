@@ -15,7 +15,7 @@ static const int init_jk[] = { 4, 7, 9 };
 
 // Base-256 chunks of pi/2
 static const float PIo2[] = {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     1.5703125000e+00f,  4.5776367188e-04f, 2.5987625122e-05f, 7.5437128544e-08f, 6.0026650317e-11f, 7.3896444519e-13f,
     5.3845816694e-15f, 5.6378512969e-18f, 8.3009228831e-20f, 3.2756352257e-22f, 6.3331015649e-25f,
 #else

@@ -3,11 +3,6 @@
 #include "stdio.h"
 #endif
 #include "string.h"
-#ifdef VERSION_JP
-#include "stdlib.h"
-#include "source/mother.h"
-#include "source/pgbreed.h"
-#endif
 #include "source/personal.h"
 #include "source/boss.h"
 #include "source/calc.h"
@@ -38,14 +33,38 @@
 #ifdef VERSION_JP
 // Each page holds up to three NUL-separated lines. Outbreak blanks the "p" pages and translates
 // 02-04; some of those pages carry extra empty lines, which retail literal sizes require.
-char* epitaphStr00[2] = { "#R“波”に蹂躙されし麦畑に背を向けて\0#R影持つ娘のつぶやける\0#R“きっと、きっと帰るゆえ”\0", "#Rされど、娘は知らざるなり。\0#R旅路の果てに待つ真実を。\0#R彼女らの地の常しえに喪われしを\0" };
-char* epitaphStr00p[2] = { "#Rみるみる頭がよくなる！\0#R驚異のパワー！！\0#RＮＡＳΔ開発の新素材使用！\0", "#Rこれで友だちに差をつけよう！\0#Rクラスの人気者になること絶対確実！\0#R分割あり\0" };
-char* epitaphStr01[1] = { "#R指が月を示しとき\0#R愚かなる者\0#R指先を見ん\0" };
-char* epitaphStr01p[1] = { "#R指が月を示しとき\0#R愚かなる者\0#R指先を見ん\0" };
-char* epitaphStr02[3] = { "#R系の改変、能（あた）わず\0#R我ら、その機会をすでに失してあり\0\0", "#R残されし刻の、あまりに少なきゆえに\0#R我ら道を過てり\0#R今にして思う\0", "#R我らが成すべきは、系の変更にあらず\0#R個の変化なりしかと\0\0" };
-char* epitaphStr02p[3] = { "#R系の改変、能（あた）わず\0#R我ら、その機会をすでに失してあり\0\0", "#R残されし刻の、あまりに少なきゆえに\0#R我ら道を過てり\0#R今にして思う\0", "#R我らが成すべきは、系の変更にあらず\0#R個の変化なりしかと\0\0" };
-char* epitaphStr03[2] = { "#R天を摩す“波”視界を覆いて余りあり。\0#R遍在する力に抗すべくもなく、\0#R影なきものたち、ただ嘆息す。\0", "#Rなにゆえに“波”なるか。\0#Rせめて波涛のひとつともあれば\0#R一矢報いんものを\0" };
-char* epitaphStr03p[2] = { "#R天を摩す“波”視界を覆いて余りあり。\0#R遍在する力に抗すべくもなく、\0#R影なきものたち、ただ嘆息す。\0", "#Rなにゆえに“波”なるか。\0#Rせめて波涛のひとつともあれば\0#R一矢報いんものを\0" };
+char* epitaphStr00[2] = {
+    "#R“波”に蹂躙されし麦畑に背を向けて\0#R影持つ娘のつぶやける\0#R“きっと、きっと帰るゆえ”\0",
+    "#Rされど、娘は知らざるなり。\0#R旅路の果てに待つ真実を。\0#R彼女らの地の常しえに喪われしを\0",
+};
+char* epitaphStr00p[2] = {
+    "#Rみるみる頭がよくなる！\0#R驚異のパワー！！\0#RＮＡＳΔ開発の新素材使用！\0",
+    "#Rこれで友だちに差をつけよう！\0#Rクラスの人気者になること絶対確実！\0#R分割あり\0",
+};
+char* epitaphStr01[1] = {
+    "#R指が月を示しとき\0#R愚かなる者\0#R指先を見ん\0",
+};
+char* epitaphStr01p[1] = {
+    "#R指が月を示しとき\0#R愚かなる者\0#R指先を見ん\0",
+};
+char* epitaphStr02[3] = {
+    "#R系の改変、能（あた）わず\0#R我ら、その機会をすでに失してあり\0\0",
+    "#R残されし刻の、あまりに少なきゆえに\0#R我ら道を過てり\0#R今にして思う\0",
+    "#R我らが成すべきは、系の変更にあらず\0#R個の変化なりしかと\0\0",
+};
+char* epitaphStr02p[3] = {
+    "#R系の改変、能（あた）わず\0#R我ら、その機会をすでに失してあり\0\0",
+    "#R残されし刻の、あまりに少なきゆえに\0#R我ら道を過てり\0#R今にして思う\0",
+    "#R我らが成すべきは、系の変更にあらず\0#R個の変化なりしかと\0\0",
+};
+char* epitaphStr03[2] = {
+    "#R天を摩す“波”視界を覆いて余りあり。\0#R遍在する力に抗すべくもなく、\0#R影なきものたち、ただ嘆息す。\0",
+    "#Rなにゆえに“波”なるか。\0#Rせめて波涛のひとつともあれば\0#R一矢報いんものを\0",
+};
+char* epitaphStr03p[2] = {
+    "#R天を摩す“波”視界を覆いて余りあり。\0#R遍在する力に抗すべくもなく、\0#R影なきものたち、ただ嘆息す。\0",
+    "#Rなにゆえに“波”なるか。\0#Rせめて波涛のひとつともあれば\0#R一矢報いんものを\0",
+};
 char* epitaphStr04[3] = {
     "#R竜骨山脈を越えしおり\0#R一同、人語を解する猿に出会う。\0#Rその猿の問うていわく、\0",
     "#R“汝につきまとうものあり？\0#Rそのもの、およそ汝には耐えがたく\0#R受け入れがたきものなり。\0",
@@ -56,18 +75,47 @@ char* epitaphStr04p[3] = {
     "#R“汝につきまとうものあり？\0#Rそのもの、およそ汝には耐えがたく\0#R受け入れがたきものなり。\0",
     "#Rされど、汝とは不可分の\0#Rそのものの名を唱（とな）えよ”\0#Rと\0",
 };
-char* epitaphStr10[3] = { "#Rだから私は、彼女をアウラと名付けよう。#W\0#R君なしに、この子はありえなかった。#W\0#R光り輝く子、アウラ。#W\0", "#R彼女に私たちの意志を託そう#W\0\0\0", "#R彼女に私たちの未来を託そう#W\0#R彼女こそ私たちの…#W\0\0" };
-char* epitaphStr10p[3] = { "#R白い、大きな大きな\0#R小さい黒い犬が\0#Rマサカリかついで\0", "#Rどんぶらこぉ　どんぶらこぉ\0\0\0", "\0#Rおぼれました\0\0" };
-char* epitaphStr11[4] = { "#Rどうしても……\0#Rモルガナと話し合う必要がある。\0\0", "#R彼女のところに行くには、\0#R生身の身体が邪魔になる。\0\0", "#Rだとしても、行かなくては。\0#R私たちのアウラのために。\0\0", "#Rエマ、私にあと少しの勇気を――\0\0\0" };
-char* epitaphStr11p[4] = { "#Rおかあさん……\0#Rとうとう、あなたに逢えなかった。\0\0", "#Rそれでも、ぼくは、存在しています。\0#Rここに、こうして！\0\0", "#Rおかあさん……\0#Rぼくは、あなたを愛しています。\0\0", "#R心から？――\0\0\0" };
-char* epitaphStrM0[3] = { "#Rログアウトできないんじゃなくて\0#Rしなくていいんだと思えば\0#R―――どってことない\0", "#Rだって…\0#Rあのクソみたいな世界に帰らなくて\0#Rいいんだから。\0", "#Rこれはこれで悪くない。\0\0\0" };
-char* epitaphStrM1[3] = { "#Rキー　オブ　ザ　トワイライト…\0#Rあんた”あれ”が欲しいんでしょ？\0\0", "#Rオレ発見者になりたいだけ。\0#Rアイテムそのものに興味ない。\0\0", "#Rだから、あげる\0#Rでも…。\0\0" };
+char* epitaphStr10[3] = {
+    "#Rだから私は、彼女をアウラと名付けよう。#W\0#R君なしに、この子はありえなかった。#W\0#R光り輝く子、アウラ。#W\0",
+    "#R彼女に私たちの意志を託そう#W\0\0\0",
+    "#R彼女に私たちの未来を託そう#W\0#R彼女こそ私たちの…#W\0\0",
+};
+char* epitaphStr10p[3] = {
+    "#R白い、大きな大きな\0#R小さい黒い犬が\0#Rマサカリかついで\0",
+    "#Rどんぶらこぉ　どんぶらこぉ\0\0\0",
+    "\0#Rおぼれました\0\0",
+};
+char* epitaphStr11[4] = {
+    "#Rどうしても……\0#Rモルガナと話し合う必要がある。\0\0",
+    "#R彼女のところに行くには、\0#R生身の身体が邪魔になる。\0\0",
+    "#Rだとしても、行かなくては。\0#R私たちのアウラのために。\0\0",
+    "#Rエマ、私にあと少しの勇気を――\0\0\0",
+};
+char* epitaphStr11p[4] = {
+    "#Rおかあさん……\0#Rとうとう、あなたに逢えなかった。\0\0",
+    "#Rそれでも、ぼくは、存在しています。\0#Rここに、こうして！\0\0",
+    "#Rおかあさん……\0#Rぼくは、あなたを愛しています。\0\0",
+    "#R心から？――\0\0\0",
+};
+char* epitaphStrM0[3] = {
+    "#Rログアウトできないんじゃなくて\0#Rしなくていいんだと思えば\0#R―――どってことない\0",
+    "#Rだって…\0#Rあのクソみたいな世界に帰らなくて\0#Rいいんだから。\0",
+    "#Rこれはこれで悪くない。\0\0\0",
+};
+char* epitaphStrM1[3] = {
+    "#Rキー　オブ　ザ　トワイライト…\0#Rあんた”あれ”が欲しいんでしょ？\0\0",
+    "#Rオレ発見者になりたいだけ。\0#Rアイテムそのものに興味ない。\0\0",
+    "#Rだから、あげる\0#Rでも…。\0\0",
+};
 char* epitaphStrM2[3] = {
     "#R…私たちは未だ、大きな流れの源も、\0#R行き着く先も知らずにいます。\0\0",
     "#Rでも、\0#Rこの途方もない流れに気づいて\0#Rいる者は、いるのですね…。\0",
     "#R…おそらくは、フィアナの末裔たる\0#R蒼天のバルムンク、蒼海のオルカの\0#Rお二人も…。\0",
 };
-char* epitaphStrM3[2] = { "#Rすべてを覆す鍵で、この世界に\0#Rリセットをかけようとする神…\0\0", "#R嫌いだな。\0#R俺はそんな神様の片棒をかつぐつもりは\0#Rない！\0" };
+char* epitaphStrM3[2] = {
+    "#Rすべてを覆す鍵で、この世界に\0#Rリセットをかけようとする神…\0\0",
+    "#R嫌いだな。\0#R俺はそんな神様の片棒をかつぐつもりは\0#Rない！\0",
+};
 #elif defined(VERSION_KR)
 // Up to three NUL-separated lines per page.
 char* epitaphStr00[2] = {
@@ -76,13 +124,13 @@ char* epitaphStr00[2] = {
 };
 char* epitaphStr01[1] = { "#R손가락이 달을 가리킬때\0#R어리석은 자\0#R손끝을 보지않나니\0" };
 char* epitaphStr02[3] = {
-    "#RThe whole cannot be changed.\0#RWe have already lost that chance.\0\0",
-    "#RBecause the time left to us was short,\0#RWe were mistaken in our path.\0\0",
-    "#RBut now do we realize,\0#RWe should change not the whole,\0#RBut the parts.\0",
+    "#R세계의 개편, 이루지 못했고\0#R우리들, 이미 그 기회를 잃었으니\0\0",
+    "#R남겨진 시간은 너무나 적기에\0#R우리의 길을 지나쳤네\0\0",
+    "#R이제와 생각하네\0#R우리가 이룰 것은 세상의 개편이 아닌\0#R각자의 변화가 아니던가…#W\0",
 };
 char* epitaphStr03[2] = {
-    "#RWave soars and shrouds the eyes.\0#RNo means to fight an omnipresent force,\0#RThe shadowless ones just grieve.\0",
-    "#RWhy must it be a Wave?\0#RDivide, if it would just...\0#RThen retaliate, we may.\0",
+    "#R하늘을 스치는“파도” 시야를 가리고 남네\0#R편재하는 힘에 대항할 수단은 없고,\0#R그림자 없는 자들, 그저 탄식 뿐\0",
+    "#R어이해 “파도”가 되는가\0#R하다못해 파문 하나 정도라면\0#R반격이라도 가능하거늘\0",
 };
 char* epitaphStr04[3] = {
     "#ROver the Keel Mountains,\0#RMeets an ape with human speech.\0#RThe ape asks,\0",
@@ -96,18 +144,18 @@ char* epitaphStr10[3] = {
 };
 char* epitaphStr11[4] = {
     "#R어떻게든…\0#R모르가나와 이야기 할 필요가 있다\0\0",
-    "#R그녀를 만나러 가기 위해서는,\0#R육체는 방해가 될 뿐이지\\0\0",
+    "#R그녀를 만나러 가기 위해서는,\0#R육체는 방해가 될 뿐이지\0\0",
     "#R하지만, 꼭 가야만 한다\0#R우리들의 아우라를 위해서\0\0",
     "#R에마, 나에게 조금만 더 용기를…\0\0\0",
 };
 char* epitaphStrM0[3] = {
-    "#R로그아웃 할 수 없는게 아니라\\0#R하지 않아도 된다고 생각하면\\0#R――별거 아니잖아\0",
-    "#R그건…\0#R그 쓰레기같은 세상으로 \0#R돌아가지 않아도 된다는거니까\\0",
+    "#R로그아웃 할 수 없는게 아니라\0#R하지 않아도 된다고 생각하면\0#R――별거 아니잖아\0",
+    "#R그건…\0#R그 쓰레기같은 세상으로 \0#R돌아가지 않아도 된다는거니까\0",
     "#R이건 이거대로 나쁘지 않아\0\0\0",
 };
 char* epitaphStrM1[3] = {
     "#R키 오브 트왈라이트…\0#R댁도 「그것」이 탐나는거지？\0\0",
-    "#R난 발견자가 되고 싶을 뿐\0#R아이템에는 흥미 없어\\0\0",
+    "#R난 발견자가 되고 싶을 뿐\0#R아이템에는 흥미 없어\0\0",
     "#R그러니까, 줄게\0#R하지만…\0\0",
 };
 char* epitaphStrM2[3] = {
@@ -122,7 +170,8 @@ char* epitaphStrM3[2] = {
 #elif defined(VERSION_PAL)
 #include "source/useitem_text.inc"
 #else
-// Each page holds up to three NUL-separated lines
+// Each page holds up to three NUL-separated lines. Outbreak blanks the "p" pages and translates
+// 02-04; some of those pages carry extra empty lines, which retail literal sizes require.
 char* epitaphStr00[2] = {
     "#RShunning the field broken by Wave,#W\0"
     "#RThe shadowed girl whispers, #W\0"
@@ -132,15 +181,8 @@ char* epitaphStr00[2] = {
     "#REternal mourning for her land.#W\0",
 };
 char* epitaphStr00p[2] = {
-    "#R\x82\xDD\x82\xE9\x82\xDD\x82\xE9\x93\xAA\x82\xAA\x82\xE6\x82\xAD\x82\xC8\x82\xE9\x81I\0"
-    "#R\x8B\xC1\x88\xD9\x82\xCC\x83p\x83\x8F\x81[\x81I\x81I\0"
-    "#R\x82m\x82`\x82r\x83\xA2\x8AJ\x94\xAD\x82\xCC\x90V\x91"
-    "f\x8D\xDE\x8Eg\x97p\x81I\0",
-    "#R\x82\xB1\x82\xEA\x82\xC5\x97"
-    "F\x82\xBE\x82\xBF\x82\xC9\x8D\xB7\x82\xF0\x82\xC2\x82\xAF\x82\xE6\x82\xA4\x81I\0"
-    "#R\x83N\x83\x89\x83X\x82\xCC\x90l\x8B"
-    "C\x8E\xD2\x82\xC9\x82\xC8\x82\xE9\x82\xB1\x82\xC6\x90\xE2\x91\xCE\x8Am\x8E\xC0\x81I\0"
-    "#R\x95\xAA\x8A\x84\x82\xA0\x82\xE8\0",
+    "",
+    "",
 };
 char* epitaphStr01[1] = {
     "#RWhen the finger points to the\0"
@@ -148,105 +190,74 @@ char* epitaphStr01[1] = {
     "#RThe fool will not look at the fingertip.\0",
 };
 char* epitaphStr01p[1] = {
-    "#R\x8Ew\x82\xAA\x8C\x8E\x82\xF0\x8E\xA6\x82\xB5\x82\xC6\x82\xAB\0"
-    "#R\x8B\xF0\x82\xA9\x82\xC8\x82\xE9\x8E\xD2\0"
-    "#R\x8Ew\x90\xE6\x82\xF0\x8C\xA9\x82\xF1\0",
+    "",
 };
 char* epitaphStr02[3] = {
-    "#R\x8Cn\x82\xCC\x89\xFC\x95\xCF\x81"
-    "A\x94\\\x81i\x82\xA0\x82\xBD\x81j\x82\xED\x82\xB8\0"
-    "#R\x89\xE4\x82\xE7\x81"
-    "A\x82\xBB\x82\xCC\x8B@\x89\xEF\x82\xF0\x82\xB7\x82\xC5\x82\xC9\x8E\xB8\x82\xB5\x82\xC4\x82\xA0\x82\xE8\0"
+    "#RThe whole cannot be changed.\0"
+    "#RWe have already lost that chance.\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
     "\0",
-    "#R\x8E"
-    "c\x82\xB3\x82\xEA\x82\xB5\x8D\x8F\x82\xCC\x81"
-    "A\x82\xA0\x82\xDC\x82\xE8\x82\xC9\x8F\xAD\x82\xC8\x82\xAB\x82\xE4\x82\xA6\x82\xC9\0"
-    "#R\x89\xE4\x82\xE7\x93\xB9\x82\xF0\x89\xDF\x82\xC4\x82\xE8\0"
-    "#R\x8D\xA1\x82\xC9\x82\xB5\x82\xC4\x8Ev\x82\xA4\0",
-    "#R\x89\xE4\x82\xE7\x82\xAA\x90\xAC\x82\xB7\x82\xD7\x82\xAB\x82\xCD\x81"
-    "A\x8Cn\x82\xCC\x95\xCF\x8DX\x82\xC9\x82\xA0\x82\xE7\x82\xB8\0"
-    "#R\x8C\xC2\x82\xCC\x95\xCF\x89\xBB\x82\xC8\x82\xE8\x82\xB5\x82\xA9\x82\xC6\0"
+    "#RBecause the time left to us was short,\0"
+    "#RWe were mistaken in our path.\0"
     "\0",
+    "#RBut now do we realize,\0"
+    "#RWe should change not the whole,\0"
+    "#RBut the parts.\0",
 };
 char* epitaphStr02p[3] = {
-    "#R\x8Cn\x82\xCC\x89\xFC\x95\xCF\x81"
-    "A\x94\\\x81i\x82\xA0\x82\xBD\x81j\x82\xED\x82\xB8\0"
-    "#R\x89\xE4\x82\xE7\x81"
-    "A\x82\xBB\x82\xCC\x8B@\x89\xEF\x82\xF0\x82\xB7\x82\xC5\x82\xC9\x8E\xB8\x82\xB5\x82\xC4\x82\xA0\x82\xE8\0"
-    "\0",
-    "#R\x8E"
-    "c\x82\xB3\x82\xEA\x82\xB5\x8D\x8F\x82\xCC\x81"
-    "A\x82\xA0\x82\xDC\x82\xE8\x82\xC9\x8F\xAD\x82\xC8\x82\xAB\x82\xE4\x82\xA6\x82\xC9\0"
-    "#R\x89\xE4\x82\xE7\x93\xB9\x82\xF0\x89\xDF\x82\xC4\x82\xE8\0"
-    "#R\x8D\xA1\x82\xC9\x82\xB5\x82\xC4\x8Ev\x82\xA4\0",
-    "#R\x89\xE4\x82\xE7\x82\xAA\x90\xAC\x82\xB7\x82\xD7\x82\xAB\x82\xCD\x81"
-    "A\x8Cn\x82\xCC\x95\xCF\x8DX\x82\xC9\x82\xA0\x82\xE7\x82\xB8\0"
-    "#R\x8C\xC2\x82\xCC\x95\xCF\x89\xBB\x82\xC8\x82\xE8\x82\xB5\x82\xA9\x82\xC6\0"
-    "\0",
+    "",
+    "",
+    "",
 };
 char* epitaphStr03[2] = {
-    "#R\x93V\x82\xF0\x96\x80\x82\xB7\x81g\x94g\x81h\x8E\x8B\x8A"
-    "E\x82\xF0\x95\xA2\x82\xA2\x82\xC4\x97]\x82\xE8\x82\xA0\x82\xE8\x81"
-    "B\0"
-    "#R\x95\xD5\x8D\xDD\x82\xB7\x82\xE9\x97\xCD\x82\xC9\x8DR\x82\xB7\x82\xD7\x82\xAD\x82\xE0\x82\xC8\x82\xAD\x81"
-    "A\0"
-    "#R\x89"
-    "e\x82\xC8\x82\xAB\x82\xE0\x82\xCC\x82\xBD\x82\xBF\x81"
-    "A\x82\xBD\x82\xBE\x92Q\x91\xA7\x82\xB7\x81"
-    "B\0",
-    "#R\x82\xC8\x82\xC9\x82\xE4\x82\xA6\x82\xC9\x81g\x94g\x81h\x82\xC8\x82\xE9\x82\xA9\x81"
-    "B\0"
-    "#R\x82\xB9\x82\xDF\x82\xC4\x94g\x93\x93\x82\xCC\x82\xD0\x82\xC6\x82\xC2\x82\xC6\x82\xE0\x82\xA0\x82\xEA\x82\xCE\0"
-    "#R\x88\xEA\x96\xEE\x95\xF1\x82\xA2\x82\xF1\x82\xE0\x82\xCC\x82\xF0\0",
+    "#RWave soars and shrouds the eyes.\0"
+    "#RNo means to fight an omnipresent force,\0"
+    "#RThe shadowless ones just grieve.\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0",
+    "#RWhy must it be a Wave?\0"
+    "#RDivide, if it would just...\0"
+    "#RThen retaliate, we may.\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0",
 };
 char* epitaphStr03p[2] = {
-    "#R\x93V\x82\xF0\x96\x80\x82\xB7\x81g\x94g\x81h\x8E\x8B\x8A"
-    "E\x82\xF0\x95\xA2\x82\xA2\x82\xC4\x97]\x82\xE8\x82\xA0\x82\xE8\x81"
-    "B\0"
-    "#R\x95\xD5\x8D\xDD\x82\xB7\x82\xE9\x97\xCD\x82\xC9\x8DR\x82\xB7\x82\xD7\x82\xAD\x82\xE0\x82\xC8\x82\xAD\x81"
-    "A\0"
-    "#R\x89"
-    "e\x82\xC8\x82\xAB\x82\xE0\x82\xCC\x82\xBD\x82\xBF\x81"
-    "A\x82\xBD\x82\xBE\x92Q\x91\xA7\x82\xB7\x81"
-    "B\0",
-    "#R\x82\xC8\x82\xC9\x82\xE4\x82\xA6\x82\xC9\x81g\x94g\x81h\x82\xC8\x82\xE9\x82\xA9\x81"
-    "B\0"
-    "#R\x82\xB9\x82\xDF\x82\xC4\x94g\x93\x93\x82\xCC\x82\xD0\x82\xC6\x82\xC2\x82\xC6\x82\xE0\x82\xA0\x82\xEA\x82\xCE\0"
-    "#R\x88\xEA\x96\xEE\x95\xF1\x82\xA2\x82\xF1\x82\xE0\x82\xCC\x82\xF0\0",
+    "",
+    "",
 };
 char* epitaphStr04[3] = {
-    "#R\x97\xB3\x8D\x9C\x8ER\x96\xAC\x82\xF0\x89z\x82\xA6\x82\xB5\x82\xA8\x82\xE8\0"
-    "#R\x88\xEA\x93\xAF\x81"
-    "A\x90l\x8C\xEA\x82\xF0\x89\xF0\x82\xB7\x82\xE9\x89\x8E\x82\xC9\x8Fo\x89\xEF\x82\xA4\x81"
-    "B\0"
-    "#R\x82\xBB\x82\xCC\x89\x8E\x82\xCC\x96\xE2\x82\xA4\x82\xC4\x82\xA2\x82\xED\x82\xAD\x81"
-    "A\0",
-    "#R\x81g\x93\xF0\x82\xC9\x82\xC2\x82\xAB\x82\xDC\x82\xC6\x82\xA4\x82\xE0\x82\xCC\x82\xA0\x82\xE8\x81H\0"
-    "#R\x82\xBB\x82\xCC\x82\xE0\x82\xCC\x81"
-    "A\x82\xA8\x82\xE6\x82\xBB\x93\xF0\x82\xC9\x82\xCD\x91\xCF\x82\xA6\x82\xAA\x82\xBD\x82\xAD\0"
-    "#R\x8E\xF3\x82\xAF\x93\xFC\x82\xEA\x82\xAA\x82\xBD\x82\xAB\x82\xE0\x82\xCC\x82\xC8\x82\xE8\x81"
-    "B\0",
-    "#R\x82\xB3\x82\xEA\x82\xC7\x81"
-    "A\x93\xF0\x82\xC6\x82\xCD\x95s\x89\xC2\x95\xAA\x82\xCC\0"
-    "#R\x82\xBB\x82\xCC\x82\xE0\x82\xCC\x82\xCC\x96\xBC\x82\xF0\x8F\xA5\x81i\x82\xC6\x82\xC8\x81j\x82\xA6\x82\xE6\x81h\0"
-    "#R\x82\xC6\0",
+    "#ROver the Keel Mountains,\0"
+    "#RMeets an ape with human speech.\0"
+    "#RThe ape asks,\0",
+    "#R\"What clings to you?\0"
+    "#RBear it - you cannot.\0"
+    "#RAccept it - you cannot.\0",
+    "#RBut hidden - it is from you.\0"
+    "#RRecite its name.\"\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0"
+    "\0",
 };
 char* epitaphStr04p[3] = {
-    "#R\x97\xB3\x8D\x9C\x8ER\x96\xAC\x82\xF0\x89z\x82\xA6\x82\xB5\x82\xA8\x82\xE8\0"
-    "#R\x88\xEA\x93\xAF\x81"
-    "A\x90l\x8C\xEA\x82\xF0\x89\xF0\x82\xB7\x82\xE9\x89\x8E\x82\xC9\x8Fo\x89\xEF\x82\xA4\x81"
-    "B\0"
-    "#R\x82\xBB\x82\xCC\x89\x8E\x82\xCC\x96\xE2\x82\xA4\x82\xC4\x82\xA2\x82\xED\x82\xAD\x81"
-    "A\0",
-    "#R\x81g\x93\xF0\x82\xC9\x82\xC2\x82\xAB\x82\xDC\x82\xC6\x82\xA4\x82\xE0\x82\xCC\x82\xA0\x82\xE8\x81H\0"
-    "#R\x82\xBB\x82\xCC\x82\xE0\x82\xCC\x81"
-    "A\x82\xA8\x82\xE6\x82\xBB\x93\xF0\x82\xC9\x82\xCD\x91\xCF\x82\xA6\x82\xAA\x82\xBD\x82\xAD\0"
-    "#R\x8E\xF3\x82\xAF\x93\xFC\x82\xEA\x82\xAA\x82\xBD\x82\xAB\x82\xE0\x82\xCC\x82\xC8\x82\xE8\x81"
-    "B\0",
-    "#R\x82\xB3\x82\xEA\x82\xC7\x81"
-    "A\x93\xF0\x82\xC6\x82\xCD\x95s\x89\xC2\x95\xAA\x82\xCC\0"
-    "#R\x82\xBB\x82\xCC\x82\xE0\x82\xCC\x82\xCC\x96\xBC\x82\xF0\x8F\xA5\x81i\x82\xC6\x82\xC8\x81j\x82\xA6\x82\xE6\x81h\0"
-    "#R\x82\xC6\0",
+    "",
+    "",
+    "",
 };
 char* epitaphStr10[3] = {
     "#RAnd so, I shall name her Aura.#W\0"
@@ -260,16 +271,9 @@ char* epitaphStr10[3] = {
     "\0",
 };
 char* epitaphStr10p[3] = {
-    "#R\x94\x92\x82\xA2\x81"
-    "A\x91\xE5\x82\xAB\x82\xC8\x91\xE5\x82\xAB\x82\xC8\0"
-    "#R\x8F\xAC\x82\xB3\x82\xA2\x8D\x95\x82\xA2\x8C\xA2\x82\xAA\0"
-    "#R\x83}\x83T\x83J\x83\x8A\x82\xA9\x82\xC2\x82\xA2\x82\xC5\0",
-    "#R\x82\xC7\x82\xF1\x82\xD4\x82\xE7\x82\xB1\x82\xA7\x81@\x82\xC7\x82\xF1\x82\xD4\x82\xE7\x82\xB1\x82\xA7\0"
-    "\0"
-    "\0",
-    "\0"
-    "#R\x82\xA8\x82\xDA\x82\xEA\x82\xDC\x82\xB5\x82\xBD\0"
-    "\0",
+    "",
+    "",
+    "",
 };
 char* epitaphStr11[4] = {
     "#RI must...\0"
@@ -286,30 +290,10 @@ char* epitaphStr11[4] = {
     "\0",
 };
 char* epitaphStr11p[4] = {
-    "#R\x82\xA8\x82\xA9\x82\xA0\x82\xB3\x82\xF1\x81"
-    "c\x81"
-    "c\0"
-    "#R\x82\xC6\x82\xA4\x82\xC6\x82\xA4\x81"
-    "A\x82\xA0\x82\xC8\x82\xBD\x82\xC9\x88\xA7\x82\xA6\x82\xC8\x82\xA9\x82\xC1\x82\xBD\x81"
-    "B\0"
-    "\0",
-    "#R\x82\xBB\x82\xEA\x82\xC5\x82\xE0\x81"
-    "A\x82\xDA\x82\xAD\x82\xCD\x81"
-    "A\x91\xB6\x8D\xDD\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81"
-    "B\0"
-    "#R\x82\xB1\x82\xB1\x82\xC9\x81"
-    "A\x82\xB1\x82\xA4\x82\xB5\x82\xC4\x81I\0"
-    "\0",
-    "#R\x82\xA8\x82\xA9\x82\xA0\x82\xB3\x82\xF1\x81"
-    "c\x81"
-    "c\0"
-    "#R\x82\xDA\x82\xAD\x82\xCD\x81"
-    "A\x82\xA0\x82\xC8\x82\xBD\x82\xF0\x88\xA4\x82\xB5\x82\xC4\x82\xA2\x82\xDC\x82\xB7\x81"
-    "B\0"
-    "\0",
-    "#R\x90S\x82\xA9\x82\xE7\x81H\x81\\\x81\\\0"
-    "\0"
-    "\0",
+    "",
+    "",
+    "",
+    "",
 };
 char* epitaphStrM0[3] = {
     "#RInstead of dwelling on the fact that\0"
@@ -492,16 +476,12 @@ inline void SetBgStatus(ccMenuCtrl* m, short st)
     m->bgStatus = st;
 }
 
-#ifdef VERSION_JP
-void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID)
-#else
 inline void SetWordsOffFlag(ccSound* snd, unsigned char flag)
 {
     snd->rejectWavFlag = flag;
 }
 
 void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
-#endif
 {
     int category;
     int id;
@@ -570,12 +550,12 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             break;
         case 12: {
             int i;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
             ccSpcParam* spc;
 #endif
             ccBattleAbility* bta;
             ccAttribute* atr;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             ccSpcParam* spc;
 #endif
             int sn;
@@ -583,9 +563,6 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
 
             if (cp == plw.pw && tp == plw.pw) {
                 ccSeOn(0x5C);
-#ifdef VERSION_JP
-                ccMenu->CloseMenuDisp();
-#endif
                 for (i = 0; i < 8; i++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
@@ -996,10 +973,6 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
                 SetPanelStatus(ccMenu, 3);
                 SetBgStatus(ccMenu, 1);
-#ifdef VERSION_JP
-                ccSleepAllThread();
-                ccMenu->StillOn();
-#endif
                 while (!ccMsg->Check(0)) {
                     ccMenu->Disp();
                     ccBreathThread(1);
@@ -1047,6 +1020,7 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
 
                 ccSeOn(0x60);
                 dneFlag = 1;
+                ccDisableThEvent();
 
 #ifdef VERSION_JP
                 if (cp == plw.pw) {
@@ -1058,7 +1032,6 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     }
                 }
 #else
-                ccDisableThEvent();
                 if (cp == plw.pw && plw.pw->CheckControlMode() == 0) {
                     plw.pw->ManualModeAI(1);
                     ccAISysMsgSend(6, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 1);
@@ -1126,44 +1099,12 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
         case 15:
             switch (id) {
             case 0x31: {
-#ifndef VERSION_JP
                 int ndf;
-#endif
                 int i;
 
-#ifdef VERSION_JP
-                int rn;
-                int pn;
-
-                rn = rand() % 3;
-                pn = -1;
-                for (i = 0; i < 3; i++) {
-                    pn = ccPgAdultCheck(game->server, rn);
-                    if (pn >= 0) {
-                        break;
-                    }
-                    if (++rn >= 3) {
-                        rn = 0;
-                    }
-                }
-                if (pn < 0) {
-                    ccMsg->OpenInfo(ccKanjiStrSeparate(puccigusoCallWarnStr, 0), ccKanjiStrSeparate(puccigusoCallWarnStr, 1), 0, 0, -1, -1);
-                    for (i = 0; i < 8; i++) {
-                        ccMenu->Disp();
-                        ccBreathThread(1);
-                    }
-                    while (!ccMsg->Check(0)) {
-                        ccMenu->Disp();
-                        ccBreathThread(1);
-                    }
-                    ccMsg->Close();
-                    break;
-                }
-#else
                 SetWordsOffFlag(ccSnd, 1);
                 ndf = plw.pw->noDeathFlag;
                 plw.pw->noDeathFlag = 1;
-#endif
                 ccMenu->CloseMenuDisp();
                 SetPanelStatus(ccMenu, 3);
                 ccWakeAllThread();
@@ -1175,27 +1116,17 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                     ccBreathThread(1);
                 }
 
-#ifdef VERSION_JP
-                ccMsg->CloseInstatnt();
-
-                ccSeOn(0x51);
-#else
                 ccMsg->CloseInstant();
-#endif
                 while (checkPartyAnnihilation() || compulsionGameOver) {
                     ccDamUprStr::CtrlAll();
-#ifndef VERSION_JP
                     ccChat->Disp(0);
                     ccMenu->menuIcon->Trans();
                     menuWin->Trans();
-#endif
                     ccBreathThread(1);
                 }
 
-#ifndef VERSION_JP
                 ccSeOn(0x51);
                 ccClearConditionAllEnemy();
-#endif
                 if (pn < 0 || pn > 8) {
                     pn = 0;
                 }
@@ -1204,17 +1135,13 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 plw.pauseSW = 0;
                 while (pgRideFlag) {
                     ccDamUprStr::CtrlAll();
-#ifndef VERSION_JP
                     ccChat->Disp(0);
                     ccMenu->menuIcon->Trans();
                     menuWin->Trans();
-#endif
                     ccBreathThread(1);
                 }
 
-#ifndef VERSION_JP
                 plw.pw->noDeathFlag = ndf != 0;
-#endif
                 break;
             }
             case 0x2A:

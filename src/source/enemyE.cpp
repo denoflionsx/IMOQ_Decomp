@@ -10,9 +10,7 @@
 class ccEnemyE : public ccEnemy {
 public:
     /* 0x340 */ ccEnemyWeaponCtrl* wc;
-#ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
-#endif
 
     ccEnemyE(ccEntry* ent);
     void think();
@@ -41,11 +39,7 @@ ccChunkName eet1AnmTbl[11] = {
 };
 
 static ccEnemyWpInfo eex1WpInfo[1] = {
-#ifdef VERSION_JP
-    { "", "OBJ_eex1body", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { -200.0f, -250.0f, 350.0f, 1.0f } } },
-#else
     { "", "OBJ_eex1body", 0x1F92, 1.0f, 0.0f, 0, 1, 1, { { -50.0f, -75.0f, 125.0f, 1.0f } } },
-#endif
 };
 
 static ccEnemyWpInfo eer1WpInfo[5] = {
@@ -110,10 +104,8 @@ static void ccDestEnemyE(ccEntryObj* obj)
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
-#ifndef VERSION_JP
     ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
-#endif
 }
 
 ccEnemyE::ccEnemyE(ccEntry* ent)
@@ -170,7 +162,6 @@ ccEnemyE::ccEnemyE(ccEntry* ent)
         break;
     }
 
-#ifndef VERSION_JP
     dc = 0;
     switch (eneType) {
     case 1:
@@ -181,7 +172,6 @@ ccEnemyE::ccEnemyE(ccEntry* ent)
         dc = new ccEnemyDustCtrl(8, eet1DustInfo, this);
         break;
     }
-#endif
 
     destFunc = ccDestEnemyE;
 }
@@ -211,17 +201,13 @@ void ccEnemyE::action()
             anmNum = 7;
         }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 0, 0, 1)
 #endif
 
         if (!(actCnt & 0xF)) {
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
-
-#ifdef VERSION_JP
-        actFollow(targetDirc, 0.01f, 0.6f * maxSpd, 0.06f, 1.0f);
-#else
         switch (eneType) {
         case 0:
             actFollow(targetDirc, 0.05f, 0.5f * maxSpd, 0.03f, 1.0f);
@@ -235,7 +221,6 @@ void ccEnemyE::action()
             actFollow(targetDirc, 0.005f, 0.5f * maxSpd, 0.03f, 0.5f);
             break;
         }
-#endif
 
         break;
     case 3:
@@ -311,7 +296,7 @@ void ccEnemyE::action()
                     actFollow(targetDirc, 0.125f, 40.0f, 0.1f, 0.0f);
                 }
                 else {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(1, 0, 0, 1)
 #endif
                     actFollow(targetDirc, 0.125f, 0.0f, 0.3f, 0.0f);
@@ -322,7 +307,7 @@ void ccEnemyE::action()
                 actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
                 break;
             default:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
 
@@ -370,20 +355,9 @@ void ccEnemyE::exclusive()
         wc->ctrl(this);
     }
 
-#ifdef VERSION_JP
-    switch (eneType) {
-    case 1:
-        ccEnemyGenerateDust(2, eer1DustInfo, this);
-        break;
-    case 3:
-        ccEnemyGenerateDust(8, eet1DustInfo, this);
-        break;
-    }
-#else
     if (dc) {
         dc->ctrl(this, 0);
     }
-#endif
 }
 
 inline ccObj* FindObj(const char* name, ccClump* c)

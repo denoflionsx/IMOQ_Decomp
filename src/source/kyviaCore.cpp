@@ -46,7 +46,7 @@ void ccThkyviaCore(ccTscb* tscb)
     } while (!bs->CheckExit());
 }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
@@ -54,9 +54,7 @@ void kyviaCore::InitData()
 {
     int no;
 
-#ifndef VERSION_JP
     KyviaExFlg = 0;
-#endif
     StFlg = 1;
     Alpha = 0.0f;
     endFlg = 1;
@@ -319,7 +317,6 @@ void kyviaCore::SetCoreBaseParam(int kLv, int attribute)
         SetBaseParam(BossParam, &param);
 
         break;
-#ifndef VERSION_JP
     case 5:
 
         if (attribute == -1) {
@@ -328,7 +325,6 @@ void kyviaCore::SetCoreBaseParam(int kLv, int attribute)
             SetBaseParam(BossParam, &param);
         }
         break;
-#endif
     }
 
     KyviaLV = kLv;
@@ -394,7 +390,7 @@ void kyviaCore::Action()
             ChangeAction(0, 0, 4);
         }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         SpdDown(0.0f, 5.0f);
@@ -417,7 +413,7 @@ void kyviaCore::Action()
                 ChangeAction(0, 1, 4);
             }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
             SpdDown(0.0f, 5.0f);
@@ -681,11 +677,7 @@ void kyviaCore::Affect()
         switch (affectType) {
         case 1:
         case 3:
-#ifdef VERSION_US
-            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
-#else
             ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
-#endif
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
@@ -710,16 +702,6 @@ void kyviaCore::Affect()
                 HP = hp;
             }
 
-#ifdef VERSION_JP
-            skillID = affectParam[1];
-            skillType = ccSkillCheckType(skillID);
-            if (!skillType && !Myattribute) {
-                effResistantShield(this, 0, -1);
-            }
-            else if (skillType == 1 && Myattribute == 1) {
-                effResistantShield(this, 1, -1);
-            }
-#else
             if (!KyviaExFlg) {
                 skillID = affectParam[1];
                 skillType = ccSkillCheckType(skillID);
@@ -730,7 +712,6 @@ void kyviaCore::Affect()
                     effResistantShield(this, 1, -1);
                 }
             }
-#endif
             break;
         case 7:
         case 9:
@@ -875,7 +856,6 @@ void kyviaCore::ActionStart()
 }
 
 // Final-form start: damage threshold by level and lost cores
-#ifndef VERSION_JP
 void kyviaCore::ActionStart_K()
 {
     ccEntryCmnd(this);
@@ -915,6 +895,9 @@ void kyviaCore::ActionStart_K()
         }
         break;
     case 5:
+#ifdef VERSION_JP
+        DmgWait = 900;
+#else
         DmgCount = maxHP;
         if (DeadCount == 3) {
             DmgWait = 0.3f * maxHP;
@@ -922,13 +905,12 @@ void kyviaCore::ActionStart_K()
         else if (DeadCount == 4) {
             DmgWait = 900;
         }
+#endif
         break;
     }
 }
-#endif
 
 // Final form at DMY_marker01; converts every slave
-#ifndef VERSION_JP
 void kyviaCore::KyviaExModeOn()
 {
     sceVu0FVECTOR OffSetPos;
@@ -970,7 +952,6 @@ void kyviaCore::KyviaExModeOn()
         }
     }
 }
-#endif
 
 void kyviaCore::CoreVoice(int Mode)
 {
@@ -1002,34 +983,6 @@ void kyviaCore::CoreVoice(int Mode)
 
 void kyviaCore::Think()
 {
-#ifdef VERSION_JP
-    if (StFlg == 1) {
-        CoreVoice(0);
-        if (0.0f == Alpha) {
-            StartInit();
-        }
-        Alpha += 0.02f;
-        if (Alpha >= 1.0f) {
-            StFlg = 0;
-            Alpha = 1.0f;
-            ActionStart();
-        }
-    }
-
-    dirc[2] += 0.03f;
-    if (dirc[2] > 3.1415927f) {
-        dirc[2] -= 6.2831855f;
-    }
-    if (dirc[2] < -3.1415927f) {
-        dirc[2] += 6.2831855f;
-    }
-
-    JudgmentDmgAnm();
-
-    CheckCountGomora();
-
-    CheckCountAtkTime();
-#else
     if (!KyviaExFlg) {
         if (StFlg == 1) {
             CoreVoice(0);
@@ -1075,7 +1028,6 @@ void kyviaCore::Think()
 
         CheckCountAtkTimeEX();
     }
-#endif
 
     switch (actNum) {
     case 0:
@@ -1166,26 +1118,6 @@ void kyviaCore::ThinkESCAPE()
 void kyviaCore::ChangeAttribute()
 {
     int TempDead;
-#ifdef VERSION_JP
-    TempDead = 0;
-    if (condition.dead == 1) {
-        TempDead = 1;
-    }
-
-    if (!Myattribute) {
-        Myattribute = 1;
-    }
-    else {
-        Myattribute = 0;
-    }
-
-    SetCoreBaseParam(KyviaLV, Myattribute);
-
-    HP = DmgCount;
-    if (TempDead) {
-        condition.dead = 1;
-    }
-#else
     if (!KyviaExFlg) {
         TempDead = 0;
         if (condition.dead == 1) {
@@ -1206,7 +1138,6 @@ void kyviaCore::ChangeAttribute()
             condition.dead = 1;
         }
     }
-#endif
 }
 
 void kyviaCore::CharHoldON(float* Vec, int RangeX, int RangeY)
@@ -1262,7 +1193,6 @@ void kyviaCore::FadeCore()
     }
 }
 
-#ifndef VERSION_JP
 void kyviaCore::EndFadeEX()
 {
     timeFlg = 1.0f;
@@ -1271,7 +1201,6 @@ void kyviaCore::EndFadeEX()
     FadeFlg = 1;
     EntryCmndTarget();
 }
-#endif
 
 // 0 while a living slave is still fading
 unsigned char kyviaCore::FadeCheck()
@@ -1282,12 +1211,11 @@ unsigned char kyviaCore::FadeCheck()
 
     slv = (kyviaGomora*)slaveCtrl[0];
     for (i = 0; i < slaveNum[0]; i++) {
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
         flg = slv->FadeFlg;
 #endif
-
         if (slv->state != 2 && slv->state != 3) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             flg = slv->FadeFlg;
 #endif
             if (!flg) {
@@ -1314,13 +1242,13 @@ unsigned char kyviaCore::GetGomoraState(int CheckCase)
         int i;
 
         for (i = 0; i < slaveNum[0]; i++) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            if (slv->actNum == 0 || slv->actNum == 14) {
+#ifdef VERSION_JP
+            GomoraActNum = slv->actNum;
+            if (GomoraActNum == 0 || GomoraActNum == 14) {
                 Gomorastate = 1;
             }
 #else
-            GomoraActNum = slv->actNum;
-            if (GomoraActNum == 0 || GomoraActNum == 14) {
+            if (slv->actNum == 0 || slv->actNum == 14) {
                 Gomorastate = 1;
             }
 #endif
@@ -1512,7 +1440,6 @@ void kyviaCore::CheckCountGomora()
 }
 
 // Slave phase: Dmgtime frames (kAtkFlg 2) or DmgWait damage (1)
-#ifndef VERSION_JP
 void kyviaCore::CheckCountAtkTimeEX()
 {
     int KillFlg;
@@ -1609,7 +1536,6 @@ void kyviaCore::CheckCountGomoraEX()
         }
     }
 }
-#endif
 
 void kyviaCore::SetCoreState(int ste)
 {
@@ -1697,46 +1623,10 @@ void kyviaCore::SwitchActionPattern()
     case 8:
 
         return;
-#ifndef VERSION_JP
     case 10:
         break;
-#endif
     }
 
-#ifdef VERSION_JP
-    if (time > 1.0f) {
-        time = 0.0f;
-        timeMode++;
-        if (CoreState == 4) {
-            EscapeCou++;
-        }
-        ThinkLock = 1;
-    }
-
-    switch (timeMode) {
-    case 1:
-
-        MoveSpline(SpVec1, SpVec1, SpVec2, SpVec3);
-        break;
-    case 2:
-
-        MoveSpline(SpVec1, SpVec2, SpVec3, SpVec4);
-        break;
-    case 3:
-
-        MoveSpline(SpVec2, SpVec3, SpVec4, SpVec4);
-        break;
-    case 4:
-
-        SetSpPoint();
-        timeMode = 1;
-        break;
-    }
-
-    if (timeFlg) {
-        time += timeCount;
-    }
-#else
     if (!KyviaExFlg) {
         if (time > 1.0f) {
             time = 0.0f;
@@ -1774,7 +1664,6 @@ void kyviaCore::SwitchActionPattern()
     else {
         EscapeCou = 2;
     }
-#endif
 }
 
 // Catmull-Rom through the four points at time
@@ -1929,16 +1818,12 @@ int kyviaCore::EntrySlave(int sn, int on)
     slv = (kyviaGomora*)slaveCtrl[sn];
     for (i = 0; i < slaveNum[sn]; i++) {
         if (slv->CheckExit()) {
-#ifdef VERSION_JP
-            slv->SetMasterPos(&pos);
-#else
             if (!KyviaExFlg) {
                 slv->SetMasterPos(&pos);
             }
             else {
                 slv->SetMasterPos(&GomoraKpos);
             }
-#endif
             slv->OffExit();
             slv->Order(on);
 

@@ -13,7 +13,7 @@
 extern double atan(double x);
 extern double fabs(double x);
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static const double tiny = 1.0e-300;
 static const double zero = 0.0;
 static const double pi_o_4 = 7.8539816339744827900e-01;

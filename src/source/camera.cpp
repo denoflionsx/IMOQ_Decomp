@@ -71,9 +71,10 @@ static void SetSysView(ccLayer* layer, ccCam* c)
     layer->view->SetView(*c, 0);
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 #pragma opt_propagation off
 #endif
+
 void ccThCamera(void* data)
 {
     int i;
@@ -90,21 +91,17 @@ void ccThCamera(void* data)
     camTypeLock = 0;
 
     for (i = 0; i < 8; i++) {
-#ifdef VERSION_JP
-        sfList[i].power = -1;
-#else
         sfList[(int)i].power = -1; // FAKEMATCH
-#endif
         sfList[i].cycle = 0;
         sfList[i].time = 0;
         sfList[i].dirc = 0;
     }
 
     vibrateForce = 0.0f;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ZeroVector(vibrateOffset);
-#else
+#ifdef VERSION_JP
     *(u_long128*)vibrateOffset = 0;
+#else
+    ZeroVector(vibrateOffset);
 #endif
 
     tcam.cptr->viewRange = 45.0f;
@@ -113,12 +110,7 @@ void ccThCamera(void* data)
     cameraInit(0);
 
     tcam.resetFlag = 0;
-#ifdef VERSION_JP
-    ecam = tcam;
-    bcam = ecam;
-#else
     bcam = ecam = tcam;
-#endif
 
     SetDeleteFunc(tsm, ccThCameraDelete, 0);
     while (1) {
@@ -127,7 +119,7 @@ void ccThCamera(void* data)
     }
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 #pragma opt_propagation reset
 #endif
 
@@ -136,9 +128,10 @@ void ccThCameraDelete(void*)
     delete tcam.cptr;
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 #pragma global_optimizer off
 #endif
+
 void cameraInit(int type)
 {
     sceVu0FVECTOR t;
@@ -154,16 +147,12 @@ void cameraInit(int type)
     switch (type) {
     case 0:
 
-#ifdef VERSION_JP
-        tcam.type = 3;
-#else
         if (saveData->cameraMode) {
             tcam.type = saveData->cameraMode;
         }
         else {
             tcam.type = 3;
         }
-#endif
     case 1:
 
         sceVu0CopyVector(t, StartPos[0].pos);
@@ -188,12 +177,12 @@ void cameraInit(int type)
             tcam.dist = camResetDist;
         }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        ZeroVector(tcam.rot2);
-        ZeroVector(tcam.rot3);
-#else
+#ifdef VERSION_JP
         *(u_long128*)tcam.rot2 = 0;
         *(u_long128*)tcam.rot3 = 0;
+#else
+        ZeroVector(tcam.rot2);
+        ZeroVector(tcam.rot3);
 #endif
 
         df = tcam.rot[0];
@@ -210,7 +199,7 @@ void cameraInit(int type)
     }
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 #pragma global_optimizer reset
 #endif
 
@@ -239,12 +228,14 @@ void cameraMain()
     }
 
 #ifdef VERSION_JP
-    if ((ccSys->pad[0].push & 1) || ((ccSys->pad[0].push & saveData->assignPADcancel) && activeCamPtr->type == 1)) {
+    if (ccSys->pad[0].push & 1) {
         if (ccMenu->CheckMenuType() == -1 && camID == 1 && !eventMng->puppetShow && !camResetFlag && !camTypeLock) {
             switch (activeCamPtr->type) {
             case 1:
 
                 activeCamPtr->type = 3;
+
+                saveData->cameraMode = activeCamPtr->type;
 
                 break;
             case 3:
@@ -252,6 +243,8 @@ void cameraMain()
                 tcam.rot2[0] = 0.0f;
                 tcam.rot2[2] = 0.0f;
                 activeCamPtr->type = 1;
+
+                saveData->cameraMode = activeCamPtr->type;
                 break;
             }
 
@@ -518,9 +511,10 @@ void cameraSetManual(float* target)
 
 static void avoidObstacle(float* np, float* tp, float* cp, CAMERA* cam);
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 #pragma global_optimizer off
 #endif
+
 void cameraPosCalc(float* target, CAMERA* cam)
 {
     sceVu0FVECTOR dist;
@@ -582,7 +576,7 @@ void cameraPosCalc(float* target, CAMERA* cam)
 
             if (pow) {
                 if (!camRevLR) {
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
                     pow = -pow;
 #else
                     pow *= -1;
@@ -639,11 +633,7 @@ void cameraPosCalc(float* target, CAMERA* cam)
         }
 
         dd = 1950.0f;
-#ifdef VERSION_JP
-        df = (dd - cam->dist) / (1950.0f - 280.0f);
-#else
         df = (dd - cam->dist) / (dd - 280.0f);
-#endif
         if (cam->deg[1] < (cofst = 896.0f - 896.0f * df)) {
             cam->deg[1] = cofst;
         }
@@ -696,19 +686,17 @@ void cameraPosCalc(float* target, CAMERA* cam)
         sceVu0FVECTOR mp;
         sceVu0FVECTOR pp;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        ZeroVector(mp);
-#else
+#ifdef VERSION_JP
         *(u_long128*)mp = 0;
-#endif
         sceVu0CopyVector(pp, cp);
 
-#ifdef VERSION_JP
         if (ccModelHitCheckQZ(mp, pp, 25.0f, 1, 0) != -1.0f) {
             sceVu0AddVector(cp, cp, mp);
             cp[3] = 1.0f;
         }
 #else
+        ZeroVector(mp);
+        sceVu0CopyVector(pp, cp);
         if (ccModelHitCheckQZ(mp, pp, 25.0f, 4, 0) != -1.0f) {
             sceVu0AddVector(cp, cp, mp);
             cp[3] = 1.0f;
@@ -721,87 +709,22 @@ end:
     sceVu0CopyVector(cam->view, target);
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 #pragma global_optimizer reset
 
 #pragma global_optimizer off
 #endif
+
 void cameraSetEyeLevel(float* pos, float* rot)
 {
     sceVu0FVECTOR view;
     float dd;
     float r0;
     float r2;
-#ifdef VERSION_JP
-    float rateLR;
-#endif
     float rateUD;
     short deg[4];
     short pow;
     if (camID == 1) {
-#ifdef VERSION_JP
-        deg[0] = RAD2DEG(tcam.rot2[2]);
-        deg[1] = RAD2DEG(tcam.rot2[0]);
-
-        rateLR = 1.5f;
-        if (camCtrlType) {
-            if (fabs(sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR) >= fabs(sinf(ccSys->pad[0].dircL) * ccSys->pad[0].powL)) {
-                pow = rateLR * sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR;
-            }
-            else {
-                pow = rateLR * sinf(ccSys->pad[0].dircL) * ccSys->pad[0].powL;
-            }
-
-            if (!pow) {
-                if (ccSys->pad[0].direct & 8) {
-                    if (ccSys->pad[0].pow[9] > 10) {
-                        pow = -384.0 - 1.5 * (ccSys->pad[0].pow[9] - 10);
-                    }
-                    else if (!ccSys->pad[0].pow[9]) {
-                        pow = -500;
-                    }
-                }
-
-                if (ccSys->pad[0].direct & 4) {
-                    if (ccSys->pad[0].pow[8] > 10) {
-                        pow = 384.0 + 1.5 * (ccSys->pad[0].pow[8] - 10);
-                    }
-                    else if (!ccSys->pad[0].pow[8]) {
-                        pow = 500;
-                    }
-                }
-            }
-
-            deg[0] += pow;
-        }
-        else {
-            if (fabs(sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR) >= fabs(sinf(ccSys->pad[0].dircL) * ccSys->pad[0].powL)) {
-                deg[0] += (int)(rateLR * sinf(ccSys->pad[0].dircR) * ccSys->pad[0].powR);
-            }
-            else {
-                deg[0] += (int)(rateLR * sinf(ccSys->pad[0].dircL) * ccSys->pad[0].powL);
-            }
-        }
-
-        rateUD = 1.5f;
-        if (fabs(cosf(ccSys->pad[0].dircR) * ccSys->pad[0].powR) >= fabs(cosf(ccSys->pad[0].dircL) * ccSys->pad[0].powL)) {
-            deg[1] -= (int)(rateUD * cosf(ccSys->pad[0].dircR) * ccSys->pad[0].powR);
-        }
-        else {
-            deg[1] -= (int)(rateUD * cosf(ccSys->pad[0].dircL) * ccSys->pad[0].powL);
-        }
-
-        if (deg[1] < 0x7FFF && deg[1] > 0x1F00) {
-            deg[1] = 0x1F00;
-        }
-        if (deg[1] > -0x7FFF && deg[1] < -0x1F00) {
-            deg[1] = -0x1F00;
-        }
-
-        tcam.rot2[2] = DEG2RAD(deg[0]);
-        tcam.rot2[0] = DEG2RAD(deg[1]);
-        tcam.rot2[1] = 0.0f;
-#else
         if (!eventMng->puppetShow) {
             deg[0] = RAD2DEG(rot[2]);
             deg[1] = RAD2DEG(rot[0]);
@@ -845,31 +768,21 @@ void cameraSetEyeLevel(float* pos, float* rot)
             rot[0] = DEG2RAD(deg[1]);
             rot[1] = 0.0f;
         }
-#endif
 
         sceVu0CopyVector(view, pos);
 
-#ifdef VERSION_JP
-        r0 = DEG2RAD(RAD2DEG(rot[0]) + RAD2DEG(tcam.rot2[0]));
-        r2 = DEG2RAD(RAD2DEG(rot[2]) + RAD2DEG(tcam.rot2[2]));
-
-        *(u_long128*)tcam.rot3 = 0;
-#elif defined(VERSION_US)
         r0 = rot[0];
         r2 = rot[2];
 
+#ifdef VERSION_JP
         *(u_long128*)tcam.rot3 = 0;
 #else
-        r0 = rot[0];
-        r2 = rot[2];
-
         ZeroVector(tcam.rot3);
 #endif
         tcam.rot3[0] = r0;
         tcam.rot3[2] = r2;
 
-#ifndef VERSION_JP
-#ifdef VERSION_US
+#ifdef VERSION_JP
         *(u_long128*)tcam.rot = 0;
 #else
         ZeroVector(tcam.rot);
@@ -881,7 +794,6 @@ void cameraSetEyeLevel(float* pos, float* rot)
         tcam.deg[0] = deg[0];
         tcam.deg[1] = 0x5E8;
         tcam.dist = camResetDist;
-#endif
 
         view[2] += 280.0f * sinf(r0);
         dd = 280.0f * cosf(r0);
@@ -894,7 +806,7 @@ void cameraSetEyeLevel(float* pos, float* rot)
     }
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 #pragma global_optimizer reset
 #endif
 
@@ -1249,16 +1161,16 @@ void cameraSoftResetParam(short dz, short dx, float dist)
             dx = 0x1FFF;
         }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        df = (1950.0f - dist) / 1670.0f;
-        if (dx < 896.0f - 896.0f * df) {
-            dx = 896.0f - 896.0f * df;
-        }
-#else
+#ifdef VERSION_JP
         df = 1950.0f;
         df = (df - dist) / 1670.0f;
         if (dx < (dd = 896.0f - 896.0f * df)) {
             dx = dd;
+        }
+#else
+        df = (1950.0f - dist) / 1670.0f;
+        if (dx < 896.0f - 896.0f * df) {
+            dx = 896.0f - 896.0f * df;
         }
 #endif
     }

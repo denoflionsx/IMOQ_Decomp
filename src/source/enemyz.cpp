@@ -7,10 +7,8 @@
 
 class ccEnemyZ : public ccEnemy {
 public:
-#ifndef VERSION_JP
     /* 0x340 */ ccEnemyWeaponCtrl* wc;
     /* 0x344 */ ccEnemyDustCtrl* dc;
-#endif
 
     ccEnemyZ(ccEntry* ent);
     void think();
@@ -18,13 +16,9 @@ public:
     void moveEZ();
     void exclusive();
     void note(ccAnmNote* note);
-}; /* size 0x350, JP 0x340 */
+}; /* size 0x350 */
 #ifdef __MWERKS__
-#ifdef VERSION_JP
-typedef char check_size_ccEnemyZ[sizeof(ccEnemyZ) == 0x340 ? 1 : -1];
-#else
 typedef char check_size_ccEnemyZ[sizeof(ccEnemyZ) == 0x350 ? 1 : -1];
-#endif
 #endif
 
 ccChunkName ezx1AnmTbl[11] = {
@@ -43,7 +37,6 @@ ccChunkName ezc1AnmTbl[11] = {
     "ANM_ezc1atc0", "ANM_ezc1atc1", "ANM_ezc1mag0", "ANM_ezc1mag0", "", "", "ANM_ezc1nut0", "ANM_ezc1mov0", "ANM_ezc1dmg0", "ANM_ezc1dmg1", "ANM_ezc1dwn0",
 };
 
-#ifndef VERSION_JP
 static ccEnemyWpInfo ezx1WpInfo[1] = {
     { "", "OBJ_eza1bm03", 0x1992, 2.0f, 0.0f, 0, 1, 1, { { 0.0f, -200.0f, 0.0f, 1.0f } } },
 };
@@ -163,7 +156,6 @@ static ccEnemyDustInfo ezc1DustInfo[3] = {
     { 7, 6, 30, 0, 0, 20, 2.0f, 10.0f, { 90.0f, -180.0f, 0.0f, 1.0f } },
     { 7, 6, 30, 0, 20, 40, 2.0f, 10.0f, { -100.0f, -180.0f, 0.0f, 1.0f } },
 };
-#endif
 
 static void ccDestEnemyZ(ccEntryObj* obj);
 
@@ -178,18 +170,14 @@ ccChar* ccEntryEnemyZ(ccEntry* ent)
 static void ccDestEnemyZ(ccEntryObj* obj)
 {
     ccEnemyZ* gw;
-#ifndef VERSION_JP
     ccEnemyWeaponCtrl* wc;
-#endif
     gw = (ccEnemyZ*)obj;
 
-#ifndef VERSION_JP
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
     ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
-#endif
 }
 
 ccEnemyZ::ccEnemyZ(ccEntry* ent)
@@ -227,7 +215,6 @@ ccEnemyZ::ccEnemyZ(ccEntry* ent)
         break;
     }
 
-#ifndef VERSION_JP
     wc = 0;
     switch (eneType) {
     case 0:
@@ -256,7 +243,6 @@ ccEnemyZ::ccEnemyZ(ccEntry* ent)
         dc = new ccEnemyDustCtrl(3, ezc1DustInfo, this);
         break;
     }
-#endif
 
     destFunc = ccDestEnemyZ;
 }
@@ -346,7 +332,7 @@ void ccEnemyZ::moveEZ()
 {
     switch (actNum) {
     case 0:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
         if (targetFlag) {
@@ -362,7 +348,7 @@ void ccEnemyZ::moveEZ()
             ccSetRadDisperse(&targetDirc, 1.5707964f);
         }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
         actFollow(targetDirc, 0.01f, 0.5f * maxSpd, 0.06f, 1.0f);
@@ -370,7 +356,7 @@ void ccEnemyZ::moveEZ()
     case 3:
 
         if (targetFlag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
@@ -385,7 +371,7 @@ void ccEnemyZ::moveEZ()
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         if (targetFlag) {
@@ -406,7 +392,7 @@ void ccEnemyZ::moveEZ()
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
 
@@ -419,7 +405,6 @@ void ccEnemyZ::moveEZ()
 
 void ccEnemyZ::exclusive()
 {
-#ifndef VERSION_JP
     if (wc) {
         wc->ctrl(this);
     }
@@ -427,12 +412,10 @@ void ccEnemyZ::exclusive()
     if (dc) {
         dc->ctrl(this, 0);
     }
-#endif
 }
 
 void ccEnemyZ::note(ccAnmNote* note)
 {
-#ifndef VERSION_JP
     if (wc) {
         wc->note(this, note);
     }
@@ -445,5 +428,4 @@ void ccEnemyZ::note(ccAnmNote* note)
         }
         break;
     }
-#endif
 }

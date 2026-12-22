@@ -9,10 +9,8 @@
 class ccEnemyH : public ccEnemy {
 public:
     /* 0x340 */ ccEnemyWeaponCtrl* wc;
-#ifndef VERSION_JP
     /* 0x344 */ ccEnemyDustCtrl* dc;
-#endif
-    /* 0x348, JP 0x344 */ ccEnemyBreath* br[2];
+    /* 0x348 */ ccEnemyBreath* br[2];
 
     ccEnemyH(ccEntry* ent);
     void think();
@@ -102,10 +100,8 @@ static void ccDestEnemyH(ccEntryObj* obj)
     wc = gw->wc;
     ccDeleteEnemyResource(wc);
 
-#ifndef VERSION_JP
     ccEnemyDustCtrl* dc = gw->dc;
     ccDeleteEnemyResource(dc);
-#endif
 
     ccEnemyBreath* br;
     for (i = 0; i < 2; i++) {
@@ -188,7 +184,6 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
         break;
     }
 
-#ifndef VERSION_JP
     dc = 0;
     switch (eneType) {
     case 2:
@@ -199,7 +194,6 @@ ccEnemyH::ccEnemyH(ccEntry* ent)
         dc = new ccEnemyDustCtrl(1, ehk1DustInfo, this);
         break;
     }
-#endif
 
     destFunc = ccDestEnemyH;
 }
@@ -289,7 +283,7 @@ void ccEnemyH::moveEH()
 {
     switch (actNum) {
     case 0:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
         if (targetFlag) {
@@ -300,7 +294,7 @@ void ccEnemyH::moveEH()
         }
         break;
     case 2:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 1, 1, 1)
 #endif
         if (!(actCnt & 0xF)) {
@@ -311,7 +305,7 @@ void ccEnemyH::moveEH()
     case 3:
 
         if (targetFlag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
@@ -323,14 +317,14 @@ void ccEnemyH::moveEH()
         break;
     case 4:
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1)
 #endif
 
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         if (targetFlag) {
@@ -351,7 +345,7 @@ void ccEnemyH::moveEH()
         ccSetDist(&speed, 0.0f, 0.5f);
         break;
     case 8:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
 
@@ -368,21 +362,9 @@ void ccEnemyH::exclusive()
         wc->ctrl(this);
     }
 
-#ifdef VERSION_JP
-    switch (eneType) {
-    case 2:
-        ccEnemyGenerateDust(1, ehh1DustInfo, this);
-        break;
-    case 3:
-    case 4:
-        ccEnemyGenerateDust(1, ehk1DustInfo, this);
-        break;
-    }
-#else
     if (dc) {
         dc->ctrl(this, 0);
     }
-#endif
 
     switch (eneType) {
     case 3:

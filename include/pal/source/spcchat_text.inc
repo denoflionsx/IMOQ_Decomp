@@ -740,7 +740,7 @@ char* dashForEnemyMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "Leave it to me!", "#0, let's go!", "Follow me!" },
     { "Die!!", "Go!", "Kill!" },
     { "Everyone! Follow me!!", "Let's go, #0!", "Strike first! Question later!" },
-    { "Leave it to me!", "Be calm.", "Analyze your opponent." },
+    { "Leave it to me!", "Be calm.", "Analyse your opponent." },
     { "OK, let's go!", "Monsters...", "Let's - let's go!" },
     { "Natsume attacking!", "Please watch!", "I'll test my powers!" },
     { "Just leave it to me!", "Give me money!", "Get out of my way!" },

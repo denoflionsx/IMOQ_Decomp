@@ -134,11 +134,7 @@ inline void IdolEffect(ccGimIdol* g)
     effStatueOfGod(p, &g->effsw);
 }
 
-#ifdef VERSION_JP
-inline void IdolDust(ccGimIdol* g, float radius, float scale)
-#else
 inline void IdolDust(ccGimIdol* g, float scale, float radius)
-#endif
 {
     float p[4];
 
@@ -217,16 +213,12 @@ unsigned char ccGimIdol::main()
                 effsw = 0;
             }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 1)
 #endif
             if (actCnt > 100) {
                 if (!(actCnt & 1)) {
-#ifdef VERSION_JP
-                    IdolDust(this, 100.0f, 4.0f);
-#else
                     IdolDust(this, 4.0f, 100.0f);
-#endif
                 }
             }
 

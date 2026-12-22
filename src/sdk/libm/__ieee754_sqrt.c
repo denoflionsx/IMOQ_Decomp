@@ -12,7 +12,7 @@
 double __ieee754_sqrt(double x)
 {
     const double one = 1.0;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     const double tiny = 1.0e-300;
 #else
     const double tiny = 0x1.56e1fc2f8f359p-997;

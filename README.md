@@ -1,13 +1,13 @@
-# .hack//Mutation
+# .hack//Outbreak
 
-The `mutation` branch matches the retail PS2 program and four overlays (`GCMN`, `DEMO`, `DESKTOP`, `TOPPAGE`). For the combined game and runtime languages, use `IMOQ`.
+The `outbreak` branch matches the retail PS2 program and four overlays (`GCMN`, `DEMO`, `DESKTOP`, `TOPPAGE`). For the combined game and runtime languages, use `IMOQ`.
 
 | Region (`--version`) | Define | Disc program | MWCC |
 | --- | --- | --- | --- |
-| `us` | `VERSION_US` | `SLUS_205.62` | 3.0.1 |
-| `jp` | `VERSION_JP` | `SLPS_251.43` | 2.4 |
-| `kr` | `VERSION_KR` | `SLKA_251.38` | 3.0b38 |
-| `pal` | `VERSION_PAL` | `HACK.02{E,F,G,I,S}` | 3.0b38 |
+| `us` | `VERSION_US` | `SLUS_205.63` | 3.0b38 |
+| `jp` | `VERSION_JP` | `SLPS_251.58` | 3.0.1 |
+| `kr` | `VERSION_KR` | `SLKA_251.45` | 3.0b38 |
+| `pal` | `VERSION_PAL` | `HACK.03{E,F,G,I,S}` | 3.0b52 |
 
 ## Build
 
@@ -19,22 +19,18 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python tools/setup.py
-python configure.py --version us --disc '/path/to/Mutation.iso'
+python configure.py --version us --disc '/path/to/Outbreak.iso'
 ninja
 ```
 
 US is the default. To change editions, reconfigure with the corresponding disc and run `ninja`. PAL accepts `--language english` (default), `french`, `german`, `italian` or `spanish`.
 
 ```sh
-python configure.py --version pal --language french --disc '/path/to/Mutation-PAL.iso'
+python configure.py --version pal --language french --disc '/path/to/Outbreak-PAL.iso'
 ninja
 ```
 
 Configure checks all five inputs against `iso.sha1`. Omit `--disc` after extraction. US uses `iso/` and `config/`. Other editions use subdirectories such as `iso/jp/` and `config/pal/french/`. Ninja verifies `build/*.rom` against `rom.sha1`. Add `--clean` to recreate `build/` and `assets/`.
-
-## Japanese build
-
-The original JP compiler remains unidentified. Setup patches MWCC 2.4 to save the return address with SD/LD and preserve array element types on assignment. The JP build links 276 source objects, four font objects and 145 objects extracted from the verified disc. See `[source]` in `config/jp/layout.toml` and `config/jp/split.tsv`. Use `ninja sources` to compile the remaining units too.
 
 ## Toolchain
 

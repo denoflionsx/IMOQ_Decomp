@@ -306,7 +306,7 @@ inline void* ccSpadAlloc(int size)
     return p;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 static inline char* ccSysMenuDash()
 {
     return "----";
@@ -320,10 +320,10 @@ inline ccSysMenuItem::ccSysMenuItem()
     event = 0;
     status = 0;
     next = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    name = ccSysMenuDash();
-#else
+#ifdef VERSION_JP
     name = "----";
+#else
+    name = ccSysMenuDash();
 #endif
 }
 
@@ -334,10 +334,10 @@ inline ccSysMenu::ccSysMenu()
     event = 0;
     status = 0;
     next = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    name = ccSysMenuDash();
-#else
+#ifdef VERSION_JP
     name = "----";
+#else
+    name = ccSysMenuDash();
 #endif
     root = 0;
     activeItem = 0;
@@ -351,10 +351,10 @@ inline ccSysSubMenu::ccSysSubMenu()
     event = 0;
     status = 0;
     next = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    name = ccSysMenuDash();
-#else
+#ifdef VERSION_JP
     name = "----";
+#else
+    name = ccSysMenuDash();
 #endif
     root = 0;
     activeItem = 0;
@@ -369,10 +369,10 @@ inline ccSysMenuItemPush::ccSysMenuItemPush()
     event = 0;
     status = 0;
     next = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    name = ccSysMenuDash();
-#else
+#ifdef VERSION_JP
     name = "----";
+#else
+    name = ccSysMenuDash();
 #endif
 }
 
@@ -383,10 +383,10 @@ inline ccSysMenuItemOnOff::ccSysMenuItemOnOff()
     event = 0;
     status = 0;
     next = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    name = ccSysMenuDash();
-#else
+#ifdef VERSION_JP
     name = "----";
+#else
+    name = ccSysMenuDash();
 #endif
     sw = 0;
 }
@@ -398,10 +398,10 @@ inline ccSysMenuItemSel::ccSysMenuItemSel()
     event = 0;
     status = 0;
     next = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    name = ccSysMenuDash();
-#else
+#ifdef VERSION_JP
     name = "----";
+#else
+    name = ccSysMenuDash();
 #endif
     sw = 0;
     swnum = 0;

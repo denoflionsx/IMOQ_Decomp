@@ -10,7 +10,7 @@
 
 // Not gp-relative in retail
 #ifndef VERSION_PAL
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 2;
+int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 3;
 #endif
 
 #include "source/camera.h"
@@ -73,7 +73,7 @@ static char* padLostMsg[] = {
               "en el puerto de mando 1."),
     0,
 };
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 2;
+int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 3;
 static ccLayer* padLostLayer;
 static slong padLostKanjiNum;
 static slong padLostDisp;
@@ -123,7 +123,7 @@ static inline void FlipOff(ccGame* g)
     g->layer->OffFlipExcept();
     DecFlip(&ccSys->stillLayer);
 #ifdef VERSION_JP
-    ccSleepNoSleepThread(1);
+    ccSleepNoSleepThread(1, 0);
 #else
     ccSleepNoSleepThread(1, 1);
 #endif
@@ -205,11 +205,7 @@ void ccGame::ChangeRequest(int num, int sf)
         InitScene();
     }
 
-#ifdef VERSION_JP
-    ccSnd->gameStart = 0;
-#else
     ccSnd->gameInterrupt();
-#endif
 
     gameCnt[0] = 0;
     if (CheckSceneReplace()) {
@@ -320,7 +316,7 @@ void ccGame::ChangeArea(int a, int n)
 
 static inline void FadeScreen(int& fn, int t, int c0, int c1)
 {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1, 1, 1)
     fn = game->fade->EntryFade(t, c0, c1, 0.0f, 0.0f, 512.0f, 384.0f);
 #else
@@ -629,9 +625,6 @@ restart:
     ccSys->SetClearColor(0);
     cc3d->Reset();
     tsm->Breath(2);
-#ifdef VERSION_JP
-    ccSys->SetDisplayOffset(0, 0);
-#endif
 
     font = fontDef;
     font->SetAlpha(0x80);
@@ -644,14 +637,10 @@ restart:
     ccFileExistCheck(0);
 
     game->Init();
-#ifdef VERSION_JP
-    saveData->Init();
-#else
     saveData->Init(1);
-#endif
     eventMng->Init();
 
-    ccStartEvent(2, 0);
+    ccStartEvent(3, 0);
     game->ChangeRequest(2, 7);
     while (1) {
         switch (PopRequest(game)) {
@@ -746,9 +735,6 @@ restart:
         default:
 
             if (eventMng->enablePhase >= 4) {
-#ifdef VERSION_US
-#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 1, 1, 1)
-#endif
                 if (!game->pauseFlag) {
                     if (PadConnected(&ccSys->pad[0]) == 0) {
                         FlipOff(game);
@@ -1112,13 +1098,9 @@ static void ccSetupGameCtrl()
     switch (area) {
     case 0:
         if (game->CheckSceneReplace()) {
-#ifdef VERSION_JP
-            saveData->SetSpcItemTown();
-#else
             if (game->areaPrev) {
                 saveData->SetSpcItemTown();
             }
-#endif
 
             saveData->SetTradeItemTown();
         }
@@ -1126,9 +1108,6 @@ static void ccSetupGameCtrl()
         break;
     case 1:
         if (game->CheckSceneReplace() && !game->areaPrev) {
-#ifdef VERSION_JP
-            saveData->SetSpcItemTown();
-#endif
             saveData->SetTradeItemTown();
         }
 
@@ -1137,9 +1116,6 @@ static void ccSetupGameCtrl()
         break;
     case 2:
         if (game->CheckSceneReplace() && !game->areaPrev) {
-#ifdef VERSION_JP
-            saveData->SetSpcItemTown();
-#endif
             saveData->SetTradeItemTown();
         }
 
@@ -1189,11 +1165,7 @@ static void ccSetupGameCtrl()
 
     if (game->setupMode) {
         tscb = ccStartThread(ccThExecuteStream, 0x41, 0x1000);
-#ifdef VERSION_JP
-        tscb->param[0] = 0x6B;
-#else
         tscb->param[0] = 0x71;
-#endif
         ccBreathThread(1);
         while (!strPtr) {
             ccBreathThread(1);
@@ -1270,15 +1242,9 @@ static void ccSetupGameCtrl()
 void ccThExecuteStream(ccTscb* tscb)
 {
     tscb->name = "EXECUTE STREAM";
-#ifdef VERSION_JP
-    if (tscb->param[0] == 0x6B) {
-        ccRequestLoadStreamGateHack(tscb->param[0], game->town, game->GetField());
-    }
-#else
     if (tscb->param[0] == 0x71) {
         ccRequestLoadStreamGateHack(tscb->param[0], game->town, game->GetField());
     }
-#endif
     else {
         ccRequestLoadStream(tscb->param[0]);
     }

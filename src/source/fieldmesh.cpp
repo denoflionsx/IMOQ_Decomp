@@ -9,7 +9,7 @@
 #include "system/syslayer.h"
 #include "system/system.h"
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
@@ -98,26 +98,6 @@ void FIELD_MESH::draw()
     }
 }
 
-#ifdef VERSION_US
-static inline void SetVertexHeightFirst(FIELD_MESH* m, ccModelDmaVertex* v, int x, int y)
-{
-    float h;
-
-    h = m->parent->GetHeight(x, y);
-    if (h > m->maxz) {
-        m->maxz = h;
-    }
-
-    if (h < m->minz) {
-        m->minz = h;
-    }
-
-    h = h / m->model->vertexScale;
-    h = 4096.0f * h;
-    v->z = h;
-}
-#endif
-
 static inline void SetVertexHeight(FIELD_MESH* m, ccModelDmaVertex* v, int x, int y)
 {
     float h;
@@ -182,10 +162,10 @@ void FIELD_MESH::SetMESH2(int x, int y, int, int)
     minz = 5000.0f;
     maxz = -5000.0f;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    SetVertexHeight(this, &vertexData[0], (x << 1), (y << 1) + 1);
-#else
+#ifdef VERSION_JP
     SetVertexHeightFirst(this, &vertexData[0], (x << 1), (y << 1) + 1);
+#else
+    SetVertexHeight(this, &vertexData[0], (x << 1), (y << 1) + 1);
 #endif
     SetVertexHeight(this, &vertexData[1], (x << 1), (y << 1));
     SetVertexHeight(this, &vertexData[2], (x << 1) + 1, (y << 1) + 1);

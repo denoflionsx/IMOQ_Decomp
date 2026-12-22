@@ -1,5 +1,5 @@
 #include "eekernel.h"
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 #include "string.h"
 
 typedef struct {
@@ -13,7 +13,7 @@ extern void _LoadExecPS2(const char* filename, int argc, char* argv[]);
 extern void _Exit(int status);
 extern void _ExecOSD(int argc, char* argv[]);
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 // Kernel memory that holds the arguments of the next program: pointers first, then the text
 extern char** _kExecArg;
 
@@ -86,31 +86,34 @@ static void TerminateLibrary(void)
     InitTLB();
 }
 
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 int ExecPS2(void* entry, void* gp, int argc, char* argv[])
 {
-#ifdef VERSION_PAL
     CopyArguments("", argc, argv);
-#endif
     TerminateLibrary();
-#ifdef VERSION_PAL
     return _ExecPS2(entry, gp, argc, _kExecArg + 1);
-#else
-    return _ExecPS2(entry, gp, argc, argv);
-#endif
 }
 
 void LoadExecPS2(const char* filename, int argc, char* argv[])
 {
-#ifdef VERSION_PAL
     char* name = CopyArguments(filename, argc, argv);
-#endif
+
     TerminateLibrary();
-#ifdef VERSION_PAL
     _LoadExecPS2(name, argc, _kExecArg + 1);
-#else
-    _LoadExecPS2(filename, argc, argv);
-#endif
 }
+#else
+int ExecPS2(void* entry, void* gp, int argc, char* argv[])
+{
+    TerminateLibrary();
+    return _ExecPS2(entry, gp, argc, argv);
+}
+
+void LoadExecPS2(const char* filename, int argc, char* argv[])
+{
+    TerminateLibrary();
+    _LoadExecPS2(filename, argc, argv);
+}
+#endif
 
 void Exit(int status)
 {
@@ -118,7 +121,7 @@ void Exit(int status)
     _Exit(status);
 }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 void ExecOSD(int argc, char* argv[])
 {
     CopyArguments("", argc, argv);

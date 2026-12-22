@@ -75,7 +75,7 @@ static ulong cczEffGSprim[10] = {
     0x1000000000000003, 0xE, 0x73001, 0x47, 0x100000000, 0x4E, 0x44, 0x42, 0, 0,
 };
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
@@ -387,7 +387,7 @@ void eneSplineH(float* dp, float* p0, float* p1, float* p2, float* p3, float t, 
     dp[3] = 1.0f;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 static const int clipAbsW = (int)((int)(LAYER_W / 2.0f) + 96.0f);
 static const int clipAbsH = (int)((int)(LAYER_H / 2.0f) + 96.0f);
 #endif
@@ -419,13 +419,13 @@ void ccPrimPacket::makePacket(cczQW v1, cczQW c1, cczQW v2, cczQW c2, int k)
         k = 0;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if ((abs(s->v1.i32[0] - 0x8000) > (clipAbsW << 4) && abs(s->v2.i32[0] - 0x8000) > (clipAbsW << 4))
-        || (abs(s->v1.i32[1] - 0x8000) > (clipAbsH << 4) && abs(s->v2.i32[1] - 0x8000) > (clipAbsH << 4))) {
+#ifdef VERSION_JP
+    if ((abs(s->v1.i32[0] - 0x8000) > 0x1600 && abs(s->v2.i32[0] - 0x8000) > 0x1600) || (abs(s->v1.i32[1] - 0x8000) > 0x1200 && abs(s->v2.i32[1] - 0x8000) > 0x1200)) {
         k = 0;
     }
 #else
-    if ((abs(s->v1.i32[0] - 0x8000) > 0x1600 && abs(s->v2.i32[0] - 0x8000) > 0x1600) || (abs(s->v1.i32[1] - 0x8000) > 0x1200 && abs(s->v2.i32[1] - 0x8000) > 0x1200)) {
+    if ((abs(s->v1.i32[0] - 0x8000) > (clipAbsW << 4) && abs(s->v2.i32[0] - 0x8000) > (clipAbsW << 4))
+        || (abs(s->v1.i32[1] - 0x8000) > (clipAbsH << 4) && abs(s->v2.i32[1] - 0x8000) > (clipAbsH << 4))) {
         k = 0;
     }
 #endif
@@ -605,10 +605,10 @@ ccPrimRadiate::~ccPrimRadiate()
 void ccPrimRadiate::init()
 {
     ZERO_VECTOR(pos);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ZeroVector(rot);
-#else
+#ifdef VERSION_JP
     *(u_long128*)rot = 0;
+#else
+    ZeroVector(rot);
 #endif
 
     type = info->type;
@@ -739,7 +739,7 @@ void ccPrimRadiate::setColorRadiate(unsigned int col0, unsigned int col1)
     if (lgt) {
         lgt->farDownStart = 0.0f;
         lgt->SetFar(1000.0f, 1000000.0f);
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
 
@@ -1302,56 +1302,6 @@ void ccEnemyEffDustRing(ccChar* chr, float* opos, float scale, float radius, int
     ccSys->spadAdrs = (upointer)s;
 }
 
-#ifdef VERSION_JP
-void ccEnemyGenerateDust(int num, ccEnemyDustInfo* info, ccEntryObj* chr)
-{
-    class S {
-    public:
-        sceVu0FVECTOR pos;
-        sceVu0FVECTOR vec;
-        sceVu0FMATRIX mat;
-    };
-    S* s;
-    ccEnemy* ene;
-    int i;
-
-    ene = (ccEnemy*)chr;
-    for (i = 0; i < num; i++, info++) {
-        if (ene->frameNum < info->frame0 || ene->frameNum > info->frame1) {
-            continue;
-        }
-        if ((ene->frameNum - info->frame0) % info->blank) {
-            continue;
-        }
-        if (info->anmNum == 2 || info->anmNum == 3) {
-            if (ene->anmNum != 2 && ene->anmNum != 3) {
-                continue;
-            }
-        }
-        if (ene->anmNum != info->anmNum) {
-            continue;
-        }
-
-        s = (S*)ccSpadAlloc(sizeof(S));
-
-        sceVu0CopyVector(s->vec, ene->dirc);
-        sceVu0UnitMatrix(s->mat);
-        sceVu0RotMatrix(s->mat, s->mat, s->vec);
-
-        sceVu0CopyVector(s->vec, info->opos);
-        sceVu0ApplyMatrix(s->vec, s->mat, s->vec);
-
-        sceVu0CopyVector(s->pos, ene->pos);
-        ccTransPosFW2LW(s->pos, s->pos);
-        sceVu0AddVector(s->pos, s->pos, s->vec);
-        s->pos[3] = 1.0f;
-
-        ccEnemyEffDustRing(s->pos, info->scale, info->radius, info->div, info->life, ene->eneSmoke);
-
-        ccSys->spadAdrs = (upointer)s;
-    }
-}
-#else
 ccEnemyDustCtrl::ccEnemyDustCtrl(int dn, ccEnemyDustInfo* di, ccEntryObj* op)
 {
     ccEnemyDust* lds;
@@ -1464,7 +1414,6 @@ void ccEnemyDustCtrl::ctrl(ccEntryObj* lobj, int note)
         }
     }
 }
-#endif
 
 void ccPiLimit(float* rot)
 {
@@ -1564,18 +1513,18 @@ static void mov2rot(float* mov, float* rot, float*)
     float xx0;
     float yy0;
     float zz0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    float xx;
-    float yy;
-    float zz;
-#endif
+#ifdef VERSION_JP
     float xx1;
     float yy1;
     float zz1;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#endif
     float xx;
     float yy;
     float zz;
+#ifndef VERSION_JP
+    float xx1;
+    float yy1;
+    float zz1;
 #endif
     float xd;
     float yd;
@@ -1596,18 +1545,7 @@ static void mov2rot(float* mov, float* rot, float*)
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    xx1 = lvec[0];
-    yy1 = lvec[1];
-    zz1 = lvec[2];
-
-    xd = 0.0f;
-
-    yd = atan2f(xx1, zz1) - 1.5707964f;
-    ccPiLimit(&yd);
-
-    ZeroVector(lrot);
-#else
+#ifdef VERSION_JP
     xx = lvec[0];
     yy = lvec[1];
     zz = lvec[2];
@@ -1618,31 +1556,34 @@ static void mov2rot(float* mov, float* rot, float*)
     ccPiLimit(&yd);
 
     *(u_long128*)lrot = 0;
+#else
+    xx1 = lvec[0];
+    yy1 = lvec[1];
+    zz1 = lvec[2];
+
+    xd = 0.0f;
+
+    yd = atan2f(xx1, zz1) - 1.5707964f;
+    ccPiLimit(&yd);
+
+    ZeroVector(lrot);
 #endif
     lrot[1] = -yd;
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    lvec[0] = xx1;
-    lvec[1] = yy1;
-    lvec[2] = zz1;
-#else
+#ifdef VERSION_JP
     lvec[0] = xx;
     lvec[1] = yy;
     lvec[2] = zz;
+#else
+    lvec[0] = xx1;
+    lvec[1] = yy1;
+    lvec[2] = zz1;
 #endif
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    xx1 = lvec[0];
-    yy1 = lvec[1];
-    zz1 = lvec[2];
-
-    zd = atan2f(yy1, xx1);
-
-    ZeroVector(lrot);
-#else
+#ifdef VERSION_JP
     xx = lvec[0];
     yy = lvec[1];
     zz = lvec[2];
@@ -1650,30 +1591,38 @@ static void mov2rot(float* mov, float* rot, float*)
     zd = atan2f(yy, xx);
 
     *(u_long128*)lrot = 0;
+#else
+    xx1 = lvec[0];
+    yy1 = lvec[1];
+    zz1 = lvec[2];
+
+    zd = atan2f(yy1, xx1);
+
+    ZeroVector(lrot);
 #endif
     lrot[2] = -zd;
     sceVu0UnitMatrix(lmat);
     sceVu0RotMatrix(lmat, lmat, lrot);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    lvec[0] = xx1;
-    lvec[1] = yy1;
-    lvec[2] = zz1;
-#else
+#ifdef VERSION_JP
     lvec[0] = xx;
     lvec[1] = yy;
     lvec[2] = zz;
+#else
+    lvec[0] = xx1;
+    lvec[1] = yy1;
+    lvec[2] = zz1;
 #endif
     lvec[3] = 0.0f;
     sceVu0ApplyMatrix(lvec, lmat, lvec);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    xx = lvec[0];
-    yy = lvec[1];
-    zz = lvec[2];
-#else
+#ifdef VERSION_JP
     xx1 = lvec[0];
     yy1 = lvec[1];
     zz1 = lvec[2];
+#else
+    xx = lvec[0];
+    yy = lvec[1];
+    zz = lvec[2];
 #endif
 
     lrot[0] = yd;
@@ -2666,12 +2615,6 @@ void ccEnemyWeapon::setCell()
 
             flashFlag = 0;
         }
-
-#ifdef VERSION_JP
-        if (flashType && wpRadiate) {
-            sceVu0CopyVector(wpRadiate->pos, lpos);
-        }
-#endif
     }
 }
 
@@ -2756,15 +2699,7 @@ void ccEnemyWeapon::dispCell()
         pnum = 0;
 
         for (i = 0; i < cellNum; i++) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            lc = &cell[i];
-
-            if (lc->life) {
-                for (j = 0; j < edgeNum - 1; j++) {
-                    pnum++;
-                }
-            }
-#else
+#ifdef VERSION_JP
             c_cell = &cell[i];
 
             if (c_cell->life) {
@@ -2772,13 +2707,21 @@ void ccEnemyWeapon::dispCell()
                     pnum++;
                 }
             }
+#else
+            lc = &cell[i];
+
+            if (lc->life) {
+                for (j = 0; j < edgeNum - 1; j++) {
+                    pnum++;
+                }
+            }
 #endif
 
             for (j = 0; j < edgeNum; j++) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                lv = &lc->vert[j];
-#else
+#ifdef VERSION_JP
                 lv = &c_cell->vert[j];
+#else
+                lv = &lc->vert[j];
 #endif
                 lv->calcFlag = 0;
             }
@@ -2822,7 +2765,6 @@ void ccEnemyWeapon::dispCell()
     }
 }
 
-#ifndef VERSION_JP
 void ccEnemyWeapon::ctrlRadiate()
 {
     ccEnemyCell llc;
@@ -2863,7 +2805,6 @@ void ccEnemyWeapon::ctrlRadiate()
         wpRadiate->main();
     }
 }
-#endif
 
 bool ccEnemyWeapon::checkWeapon(int lact, int latk)
 {
@@ -2975,13 +2916,7 @@ void ccEnemyWeaponCtrl::ctrl(ccEntryObj* lobj)
                 lwp->dispCell();
             }
 
-#ifdef VERSION_JP
-            if (lwp->wpRadiate) {
-                lwp->wpRadiate->main();
-            }
-#else
             lwp->ctrlRadiate();
-#endif
 
             lwp = lwp->next;
         }

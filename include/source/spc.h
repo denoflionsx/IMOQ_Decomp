@@ -7,13 +7,8 @@
 ccChar* inviteSpc(int spcID);
 void disbandSpc(int spcID);
 void ccSpcMessageOpenTrapBox();
-#ifdef VERSION_JP
-void ccSpcSleep();
-void ccSpcWakeup();
-#else
 void ccSpcSleep(int p);
 void ccSpcWakeup(int p);
-#endif
 ccChar* ccSpcGetCharPtr(int n);
 
 // SetCharPosition reads and writes the first five floats.

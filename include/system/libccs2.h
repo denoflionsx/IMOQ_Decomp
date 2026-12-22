@@ -100,9 +100,7 @@ public:
     int _AnimateFrame(unsigned int frame);
     void NoteProcess();
     void Draw();
-#ifndef VERSION_JP
     void SetRenderState(CC_RENDER_STATE_TYPE state, int value);
-#endif
 
     int AnimateForward()
     {
@@ -176,7 +174,7 @@ public:
     unsigned char type;
     unsigned char bitNum;
     unsigned char trackType;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     unsigned char readID;
 #endif
     unsigned int dataNum;
@@ -186,14 +184,14 @@ public:
 class CCSTRM_FSET_PCM {
 public:
     unsigned int myID;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    unsigned short dataNum;
+#else
     unsigned char readID;
     unsigned int dataNum;
-#else
-    unsigned short dataNum;
 #endif
     unsigned int dataSize;
-}; /* size 0xC, KR/PAL 0x10 */
+}; /* size 0x10, JP 0xC */
 
 class CCSTRM_EFF {
 public:

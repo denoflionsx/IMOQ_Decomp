@@ -1,12 +1,9 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\system.cpp"
+
 #include "system/libcc3d.h"
 #include "system/sysdl.h"
 
 #pragma optimization_level 4
-#ifdef VERSION_US
-#pragma stale_helper_args(a0, a1)
-#endif
-
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
 #include "system/syshelper.cpp"
@@ -582,9 +579,6 @@ void ccSystem::SetScreenModeMain()
 {
     int hf;
     unsigned short fh;
-#ifdef VERSION_JP
-    int size;
-#endif
     int adrs;
     unsigned int* clearBuff;
     int i;
@@ -607,24 +601,6 @@ void ccSystem::SetScreenModeMain()
     }
 
     screenAspect = 4.0f / 3.0f * screenH / screenW;
-
-#ifdef VERSION_JP
-    size = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
-    fbuffAdrs[0] = 0;
-    fbuffAdrs[1] = size;
-    adrs = ccGetFramePageNum(fbuffType, screenW, fh) * 64;
-
-    size = zbuffSw ? ccGetFramePageNum(fbuffType, screenW, fh) * 32 : 0;
-    zbuffAdrs = adrs;
-    adrs += size;
-
-    size = sbuffSw ? ccGetFramePageNum(sbuffType, screenW, fh) * 32 : 0;
-    sbuffAdrs = adrs;
-    adrs += size;
-
-    buffEndAdrs = adrs;
-    SetFreeTop(&frameBuffer, adrs);
-#else
     ccFBTex buffer;
 
     buffer.size = ccGetFramePageNum(fbuffType, screenW, screenH) * 32;
@@ -643,7 +619,6 @@ void ccSystem::SetScreenModeMain()
 
     buffEndAdrs = buffer.adrs;
     SetFreeTop(&frameBuffer, buffer.adrs);
-#endif
 
     if (changeScreen_h <= 256) {
 #ifdef VERSION_PAL
@@ -695,14 +670,6 @@ void ccSystem::SetScreenModeMain()
 
     tailAdrs = zbuffAdrs * 64;
 
-#ifdef VERSION_US
-    for (adrs = 0; adrs < tailAdrs; adrs += 0x800) {
-        sceGsSetDefLoadImage(&gs_limage, adrs / 64, 1, 0, 0, 0, 64, 32);
-        FlushCache(0);
-        sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
-        sceGsSyncPath(0, 0);
-    }
-#else
     int b;
     int a = 0;
     if (0 < tailAdrs) {
@@ -716,7 +683,6 @@ void ccSystem::SetScreenModeMain()
             b += 32;
         } while (a < tailAdrs);
     }
-#endif
 
     ccFree(clearBuff);
 

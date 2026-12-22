@@ -113,7 +113,7 @@ void ccRegisterMerchant()
 #endif
 }
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
 inline int GameArea()
 {
     return game->area;
@@ -130,22 +130,7 @@ static ccEntryObj* setMerchant(int npcId)
 
     ep.type = 2;
     ep.id = npcId;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ep.area = game->GetArea();
-    switch (game->GetArea()) {
-    case 0:
-        ep.areaNum = game->GetTown();
-        break;
-    case 1:
-        ep.areaNum = game->GetField();
-        break;
-    case 2:
-        ep.areaNum = game->GetDungeon();
-        break;
-    }
-    ep.floor = game->GetFloor();
-    ep.block = game->GetBlock();
-#else
+#ifdef VERSION_JP
     ep.area = GameArea();
     switch (game->area) {
     case 0:
@@ -160,6 +145,21 @@ static ccEntryObj* setMerchant(int npcId)
     }
     ep.floor = game->floor;
     ep.block = game->block;
+#else
+    ep.area = game->GetArea();
+    switch (game->GetArea()) {
+    case 0:
+        ep.areaNum = game->GetTown();
+        break;
+    case 1:
+        ep.areaNum = game->GetField();
+        break;
+    case 2:
+        ep.areaNum = game->GetDungeon();
+        break;
+    }
+    ep.floor = game->GetFloor();
+    ep.block = game->GetBlock();
 #endif
     ep.entRoot = -1;
 
@@ -245,7 +245,7 @@ ccEntryObj* ccSetMerchant(int flag)
 {
     ccEntryObj* e;
     e = 0;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     if (game->area == 0 && flag == 0) {
         switch (game->town) {
 #else
@@ -292,14 +292,10 @@ ccEntryObj* ccSetMerchant(int flag)
             e = setMerchant(28);
             break;
         }
-
 #ifndef VERSION_JP
+
         if (saveData->eventStatus[52]) {
-#ifdef VERSION_US
-            switch (game->town) {
-#else
             switch (game->GetTown()) {
-#endif
             case 0:
                 e = setMerchant(0xAF);
                 break;
@@ -362,15 +358,14 @@ ccMerchan::ccMerchan(ccEntry* ent)
     bodyHit.height = 120.0f;
 #ifdef VERSION_JP
     bodyHit.type = 2;
-#else
-    bodyHit.type = 0x10;
-#endif
 
     ccsc = ent->ccsc;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
-#else
     clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+#else
+    bodyHit.type = 0x10;
+
+    ccsc = ent->ccsc;
+    clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 #endif
 
     switch (npcNum) {

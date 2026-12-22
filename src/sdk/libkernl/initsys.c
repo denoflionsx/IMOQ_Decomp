@@ -1,6 +1,6 @@
 #include "eekernel.h"
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 typedef struct {
     int syscall;
     void* handler;
@@ -22,7 +22,7 @@ static void setup(int syscall, KernelSearch handler);
 
 extern int __sce_sema_id;
 extern int __sce_eh_sema_id;
-#ifndef VERSION_PAL
+#if defined(VERSION_US) || defined(VERSION_JP)
 extern void** _SyscallEntry;
 #endif
 
@@ -30,7 +30,7 @@ extern void InitAlarm(void);
 extern void InitExecPS2(void);
 extern void InitTLBFunctions(void);
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static void setup(int syscall, void* handler);
 
 static void** _SyscallEntry = 0;
@@ -47,7 +47,7 @@ static void supplement_crt0(void)
     __sce_eh_sema_id = CreateSema(&eh_sema);
 }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static int Copy(void* dst, const void* src, unsigned int size)
 {
     register int result __asm__("$2");
@@ -162,7 +162,7 @@ static void setup(int syscall, KernelSearch handler)
 #endif
 {
     register int number __asm__("$4") = syscall;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     register void* entry __asm__("$5") = handler;
 #else
     register KernelSearch entry __asm__("$5") = handler;
@@ -171,7 +171,7 @@ static void setup(int syscall, KernelSearch handler)
     __asm__ volatile("addiu $3, $0, 0x74\n\tsyscall" : : "r"(number), "r"(entry) : "$2", "$3", "memory");
 }
 
-#ifndef VERSION_PAL
+#if defined(VERSION_US) || defined(VERSION_JP)
 void** _setup(int syscall, KernelSearch handler)
 {
     register int call __asm__("$3") = 0x74;
@@ -186,7 +186,7 @@ void** _setup(int syscall, KernelSearch handler)
 void _InitSys(void)
 {
     supplement_crt0();
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     FindSystemCallTable();
 #else
     GetSystemCallTableEntry();
@@ -199,6 +199,6 @@ void _InitSys(void)
 
 int __sce_sema_id = 0;
 int __sce_eh_sema_id = 0;
-#ifndef VERSION_PAL
+#if defined(VERSION_US) || defined(VERSION_JP)
 void** _SyscallEntry = 0;
 #endif

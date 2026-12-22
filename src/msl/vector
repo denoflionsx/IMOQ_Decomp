@@ -1,8 +1,4 @@
-#ifdef VERSION_JP
-#line 2 "J:\\CW-2.7\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\vector"
-#else
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\vector"
-#endif
 // Partial MSL vector; pointer and 4-byte elements share one __vector_pod
 #ifndef MSL_LIB_VECTOR
 #define MSL_LIB_VECTOR
@@ -151,12 +147,6 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(iter
     if (size_ + n <= capacity())
     {
         iterator e = end();
-#ifdef VERSION_JP
-        size_type n1 = static_cast<size_type>(e - position);
-        if (n1 > 0)
-            copy_backward(position, e, e + n);
-        fill_n(position, n, x);
-#else
         size_type t1 = static_cast<size_type>(e - position);
         const value_type* xp = &x;
         if (e - (t1 - n) <= xp && xp < e)
@@ -164,7 +154,6 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(iter
         if (t1 > 0)
             copy_backward(position, e, e + n);
         fill_n(position, n, *xp);
-#endif
         size_ += n;
     }
     else
@@ -172,9 +161,6 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(iter
         size_type pos = static_cast<size_type>(position - begin());
         pointer olddata = data();
         size_type newsize = size_ + n;
-#ifdef VERSION_JP
-        size_type newcap = cap() ? cap() : 1;
-#else
         size_type newcap = cap();
         // FAKEMATCH for the branch and delay slot that set the minimum capacity.
 #ifdef __MWERKS__
@@ -189,26 +175,19 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(iter
             newcap = 1;
         }
 #endif
-#endif
         while (newsize > newcap)
             if (newcap < m / 2)
                 newcap *= 2;
             else
                 newcap = m;
         data() = alloc().allocate(newcap);
-#ifdef VERSION_US
         fill_n(data() + pos, n, x);
-#endif
         if (olddata != 0)
         {
             copy(olddata, olddata + pos, data());
             copy(olddata + pos, olddata + size_, data() + pos + n);
             alloc().deallocate(olddata, cap());
         }
-
-#ifdef VERSION_JP
-        fill_n(data() + pos, n, x);
-#endif
         size_ = newsize;
         cap() = newcap;
     }
@@ -361,30 +340,8 @@ template <class T, class Allocator> __vector_deleter<T, Allocator>::~__vector_de
 template <class T, class Allocator> class __vector_imp<T, Allocator, false> : private __vector_deleter<T, Allocator> {
 public:
     typedef __vector_deleter<T, Allocator> base;
-#ifdef VERSION_JP
-    T* begin()
-    {
-        return base::begin();
-    }
-
-    T* end()
-    {
-        return base::end();
-    }
-
-    const T* begin() const
-    {
-        return base::begin();
-    }
-
-    const T* end() const
-    {
-        return base::end();
-    }
-#else
     using base::begin;
     using base::end;
-#endif
 
     unsigned int size() const
     {
@@ -477,30 +434,8 @@ public:
     typedef const value_type* const_pointer;
     typedef pointer iterator;
     typedef const_pointer const_iterator;
-#ifdef VERSION_JP
-    T* begin()
-    {
-        return base::begin();
-    }
-
-    T* end()
-    {
-        return base::end();
-    }
-
-    const T* begin() const
-    {
-        return base::begin();
-    }
-
-    const T* end() const
-    {
-        return base::end();
-    }
-#else
     using base::begin;
     using base::end;
-#endif
 
     using base::size;
 

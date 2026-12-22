@@ -70,20 +70,12 @@ public:
     /* 0x24C */ int raceId;
     /* 0x250 bit 0 */ unsigned short targetFlag : 1;
     /* 0x250 bit 1 */ unsigned short actionFlag : 1;
-#ifdef VERSION_JP
-    /* 0x250 bit 2 */ unsigned short moveFlag : 2;
-    /* 0x250 bit 4 */ unsigned short madFlag : 1;
-    /* 0x250 bit 5 */ unsigned short virusFlag : 1;
-    /* 0x250 bit 6 */ unsigned short optFlag0 : 1;
-    /* 0x250 bit 7 */ unsigned short optFlag1 : 1;
-#else
     /* 0x250 bit 2 */ unsigned short drainFlag : 1;
     /* 0x250 bit 3 */ unsigned short moveFlag : 2;
     /* 0x250 bit 5 */ unsigned short madFlag : 1;
     /* 0x250 bit 6 */ unsigned short virusFlag : 1;
     /* 0x250 bit 7 */ unsigned short optFlag0 : 1;
     /* 0x250 bit 8 */ unsigned short optFlag1 : 1;
-#endif
     /* 0x252 */ signed short eneType;
     /* 0x254 */ signed short eneRand;
     /* 0x256 */ signed short eneSmoke;
@@ -125,17 +117,14 @@ public:
     ccEnemy();
     unsigned char main();
 
-#ifdef VERSION_US
     virtual unsigned char freeze()
     {
+#ifdef VERSION_JP
         return freezeFlag != 0;
-    }
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
-    virtual unsigned char freeze()
-    {
+#else
         return freezeFlag;
-    }
 #endif
+    }
     virtual void think()
     {
     }
@@ -156,9 +145,7 @@ public:
     unsigned char selectTarget(int lttype);
     unsigned char selectTarget();
     void initSkillList();
-#ifndef VERSION_JP
     void setSkillRate();
-#endif
     void actFollow(float tMd, float pMd, float tSpd, float pSpd, float pRed);
     void actEscape();
 
@@ -182,9 +169,7 @@ public:
     unsigned char checkSkillRange(ccChar* ch, float range);
     ccChar* selectSkillTarget(int sid, ccSkillParam* spp);
     unsigned char affectEnemy();
-#ifndef VERSION_JP
     void routineEnemy();
-#endif
     void entryDrainEnemy();
     void clearSkillList();
     void clearTarget();
@@ -233,9 +218,6 @@ public:
 }; /* size 0x20 */
 typedef char check_size_ccEnemyDustInfo[sizeof(ccEnemyDustInfo) == 0x20 ? 1 : -1];
 
-#ifdef VERSION_JP
-void ccEnemyGenerateDust(int num, ccEnemyDustInfo* info, ccEntryObj* chr);
-#else
 class ccEnemyDustCtrl {
 public:
     /* 0x00 */ int dsNum;
@@ -246,7 +228,6 @@ public:
     void ctrl(ccEntryObj* lobj, int note);
 }; /* size 0x8 */
 typedef char check_size_ccEnemyDustCtrl[sizeof(ccEnemyDustCtrl) == 0x8 ? 1 : -1];
-#endif
 
 void ccEnemyInfluence(ccChar* p);
 

@@ -402,6 +402,12 @@ ccEvMsgData strMsg1090[2] = {
     { 0, "BlackRose", "You're kidding me... right...?\0\0\0" },
 };
 
+ccEvMsgData strMsg1200[3] = {
+    { 2, 0, "Maybe this was a turning point.\0\0\0" },
+    { 2, 0, "The relationship between me and\0the game, \"The World\", has gone\0beyond pure amusement.\0" },
+    { 0, 0, "And it was spreading beyond the\0network...\0\0" },
+};
+
 ccEvMsgData strMsg1210[11] = {
     { 0, "Mia", "Oh... it's you...\0\0\0" },
     { 0, "Mia", "There aren't many people here\0today...\0\0" },
@@ -520,6 +526,13 @@ ccEvMsgData strMsg1420[4] = {
     { 0, "All", "Ready!\0\0\0" },
 };
 
+ccEvMsgData strMsg1430a[4] = {
+    { 0, 0, "Like a frenzied horse that is driven,\0An unseen wind of plague shrieks\0across the border.\0" },
+    { 0, 0, "Pandemonium, wailing, and stench\0of carnage fills the air.\0\0" },
+    { 0, 0, "There is no place to run.\0No hope of escape.\0\0" },
+    { 0, 0, "Those who are mourned will never return.\0The hands of time cannot be turned back.\0\0" },
+};
+
 ccEvMsgData strMsg1430[3] = {
     { 0, "#0", "Oh man, what was that? What does\0it mean?\0\0" },
     { 0, "BlackRose", "Sorry, I don't have a clue... but I\0think this is bad.\0\0" },
@@ -586,7 +599,7 @@ ccEvMsgData strMsg1500[37] = {
     { 0, "#0", "The players who fell into comas\0during the game continue to suffer.\0What we ought to be doing right now -\0" },
     { 0, "Lios", "All right. If it will stop your\0insistent demand, I will do it on\0one condition.\0" },
     { 0, "Lios", "You can prove to me how serious\0you are by obtaining... \0\0" },
-    { 0, "Lios", "...a Virus Core from the lowest\0level of the dungeon. The dungeon\0of #B\x83\xB0 Sorrowful Sweltering Arena#W.\0" },
+    { 0, "Lios", "...a Virus Core from the lowest\0level of the dungeon. The dungeon\0of #B\x83\xb0 Sorrowful Sweltering Arena#W.\0" },
     { 0, "BlackRose", "That's not a problem!\0\0\0" },
     { 0, "Lios", "But... you can not use Data Drain.\0Only under that condition will I\0join forces with Helba.\0" },
     { 0, "BlackRose", "Don't be ridiculous! What are we\0supposed to do if a Data Bug\0suddenly shows up?!\0" },
@@ -601,7 +614,7 @@ ccEvMsgData strMsg1500[37] = {
 };
 
 ccEvMsgData strMsg1610[3] = {
-    { 0, "Helba", "The area #B\x83\xB0 Chatting Snaring Twins#W\0is now quarantined. Communication\0will be offline.\0" },
+    { 0, "Helba", "The area #B\x83\xb0 Chatting Snaring Twins#W\0is now quarantined. Communication\0will be offline.\0" },
     { 0, "All", "Ready!\0\0\0" },
     { 0, "BlackRose", "Just who designs these freaky\0things anyway?!\0\0" },
 };
@@ -611,7 +624,7 @@ ccEvMsgData strMsg1620[9] = {
     { 0, "Lios", "...I guess you've succeeded, for\0now.\0\0" },
     { 0, "Balmung", "Let us rejoice at our triumph.\0\0\0" },
     { 0, "BlackRose", "Kazu... Hold on, we're nearly\0there.\0\0" },
-    { 0, "Helba", "#Y\x83\xA6 Server#W. Detecting fluctuation of\0massive data.\0\0" },
+    { 0, "Helba", "#Y\x83\xa6 Server#W. Detecting fluctuation of\0massive data.\0\0" },
     { 0, "Helba", "The immensity... There's a possibility\0that it's the \"Cursed Wave\" itself.\0It's moving...\0" },
     { 0, "Wiseman", "It's running... This marks the\0beginning of the counterattack.\0\0" },
     { 0, "#0", "Counterattack? No!\0\0\0" },
@@ -661,7 +674,7 @@ ccEvMsgData strMsg1940[6] = {
     { 0, "#0", "Mia...\0\0\0" },
     { 0, "Elk", "Mia... What have you done to Mia?!\0\0\0" },
     { 0, "Mia", "Oh Elk... thank you.\0\0\0" },
-    { 0, "Lios", "The data that vanished has returned.\0We're resuming the operation! Go\0back to #B\x83\xB6 Cruel Vindictive Scars#W!\0" },
+    { 0, "Lios", "The data that vanished has returned.\0We're resuming the operation! Go\0back to #B\x83\xb6 Cruel Vindictive Scars#W!\0" },
     { 0, "#0", "Elk... Mia is...\0\0\0" },
     { 0, "Elk", "Just leave me alone!\0\0\0" },
 };
@@ -942,7 +955,7 @@ ccEvMsgData strMsg3440[1] = {
     { 0, "#0", "It's ressurected!\0\0\0" },
 };
 
-ccEvMsgData strMsg3450[20] = {
+ccEvMsgData strMsg3450[22] = {
     { 0, "Elk", "Mia!\0\0\0" },
     { 0, "#0", "......\0\0\0" },
     { 0, "Elk", "I'm so happy that you came back!\0\0\0" },
@@ -963,6 +976,8 @@ ccEvMsgData strMsg3450[20] = {
     { 0, "#0", ":-)\0\0\0" },
     { 0, "Elk", "So long!\0\0\0" },
     { 0, "Mia", "I'll see you around.\0\0\0" },
+    { 0, 0, "Congratulations\0All episodes of \".hack\" have been\0completed.\0" },
+    { 0, 0, "Final Ending Last Epilogue.\0\"Resurrection\" \0The end \"And... to the new future.\"\0" },
 };
 
 ccEvMsgData strMsg0695[9] = {

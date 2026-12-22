@@ -11,7 +11,7 @@
 
 float __kernel_sinf(float x, float y, int iy)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     const float S1 = -1.6666667163e-01f;
     const float S2 = 8.3333337680e-03f;
     const float S3 = -1.9841270114e-04f;

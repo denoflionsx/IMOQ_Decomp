@@ -50,11 +50,7 @@ public:
     ~ccMessage();
     void Disp();
     void Close();
-#ifdef VERSION_JP
-    void CloseInstatnt();
-#else
     void CloseInstant();
-#endif
     void SetMsg(ccMsgData* m, char* n);
     void Open(ccMsgData* m, char* n, int grp, int msgnum);
     void Change(ccMsgData* m, char* n, int grp, int msgnum);
@@ -68,14 +64,13 @@ public:
     void OpenInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
     void ChangeInfo(char* m0, char* m1, char* m2, char* m3, int grp, int msgnum);
 
-#ifndef VERSION_US
     void ChangeInfoNw(char* m0, char* m1, char* m2, char* m3, int g, int n)
     {
         ChangeInfo(m0, m1, m2, m3, g, n);
         windowStatus = 0;
         windowAlpha = 0;
     }
-#endif
+
     void ChangeEpitaph(char* m0, char* m1, char* m2);
     void DispInfo(char* m0, char* m1, char* m2, char* m3);
 

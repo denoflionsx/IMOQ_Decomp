@@ -87,9 +87,7 @@ void kyviaGomora::InitData()
     StopMoveCount = 0;
     KyviaLV = 0;
     KyviaStep = 1;
-#ifndef VERSION_JP
     KyviaExFlg = 0;
-#endif
 
     ZERO_VECTOR(QuakeVector);
 
@@ -160,7 +158,6 @@ void kyviaGomora::ResetData()
     ZERO_VECTOR(SpVec4);
 }
 
-#ifndef VERSION_JP
 void kyviaGomora::KyviaExModeOn_G()
 {
     KyviaExFlg = 1;
@@ -177,7 +174,6 @@ void kyviaGomora::KyviaExModeOn_G()
         break;
     }
 }
-#endif
 
 void kyviaGomora::GomoraInit(int kLv)
 {
@@ -380,39 +376,6 @@ int kyviaGomora::StartInit()
 
     InitAfterImage(anm, 40);
 
-#ifdef VERSION_JP
-    sceVu0FMATRIX mat;
-    float Zrot;
-    ccParticleGenerator* gp;
-    flg = abs(ccRand() % 2);
-
-    if (flg) {
-        n = -1;
-    }
-
-    Zrot = ccRandF(1.5f);
-    sceVu0UnitMatrix(mat);
-
-    sceVu0CopyVector(DpVec1, *CorePos);
-
-    ZERO_VECTOR(Departure);
-    sceVu0RotMatrixZ(mat, mat, Zrot);
-
-    Departure[2] = 50.0 + fabs(ccRandF(100.0f));
-    Departure[0] = 0.0f;
-    sceVu0ApplyMatrix(DpVec2, mat, Departure);
-    sceVu0AddVector(DpVec2, DpVec2, *CorePos);
-
-    Departure[2] = 100.0 + fabs(ccRandF(100.0f));
-    Departure[0] = 0.0f;
-    sceVu0ApplyMatrix(DpVec3, mat, Departure);
-    sceVu0AddVector(DpVec3, DpVec3, *CorePos);
-
-    Departure[2] = fabs(ccRandF(50.0f));
-    Departure[0] = n * 200;
-    sceVu0ApplyMatrix(DpVec4, mat, Departure);
-    sceVu0AddVector(DpVec4, DpVec4, *CorePos);
-#else
     if (KyviaExFlg) {
         sceVu0FMATRIX mat;
         sceVu0FVECTOR OffSetPos;
@@ -474,20 +437,8 @@ int kyviaGomora::StartInit()
 
         startParticleGenerator(gp);
     }
-#endif
 
     timeMode = 1;
-
-#ifdef VERSION_JP
-    gp = new ccParticleGenerator(&GomoraGenerator[5], &GomoraGeneratorForceField[6], &GomoraGeneratorForceField[5], 0, 0);
-    sceVu0CopyVector(gp->pos, DmyPos);
-
-    startParticleGenerator(gp);
-    gp = new ccParticleGenerator(&GomoraGenerator[6], &GomoraGeneratorForceField[7], &GomoraGeneratorForceField[5], 0, 0);
-    sceVu0CopyVector(gp->pos, DmyPos);
-
-    startParticleGenerator(gp);
-#endif
     return 1;
 }
 
@@ -537,10 +488,10 @@ void kyviaGomora::Affect()
         switch (affectType) {
         case 1:
         case 3:
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
-#else
+#ifdef VERSION_JP
             ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+#else
+            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
 #endif
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
@@ -606,7 +557,7 @@ void kyviaGomora::Affect()
 static inline void ChangeActionAndSlow(ccBoss* boss, int action, int forbid, int anm)
 {
     boss->ChangeAction(action, forbid, anm);
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
     boss->SpdDown(0.0f, 5.0f);
@@ -635,9 +586,10 @@ void kyviaGomora::Action()
             ChangeAction(0, 0, 4);
         }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
+
         SpdDown(0.0f, 5.0f);
         break;
     case 2:
@@ -734,32 +686,16 @@ void kyviaGomora::Action()
                     if (ccCheckTarget(targetChar)) {
                         switch (KyviaLV) {
                         case 1:
-#ifdef VERSION_JP
-                            ccBossSkillDamage(this, targetChar, 0x18);
-#else
                             ccBossSkillDamage(this, targetChar, 0x23);
-#endif
                             break;
                         case 2:
-#ifdef VERSION_JP
-                            ccBossSkillDamage(this, targetChar, 0x1E);
-#else
                             ccBossSkillDamage(this, targetChar, 0x27);
-#endif
                             break;
                         case 3:
-#ifdef VERSION_JP
-                            ccBossSkillDamage(this, targetChar, 0x25);
-#else
                             ccBossSkillDamage(this, targetChar, 0x36);
-#endif
                             break;
                         case 4:
-#ifdef VERSION_JP
-                            ccBossSkillDamage(this, targetChar, 0x18);
-#else
                             ccBossSkillDamage(this, targetChar, 0x23);
-#endif
                             break;
                         }
 
@@ -974,19 +910,14 @@ void kyviaGomora::Move()
 }
 
 // Returns 1 when the departure path is finished
-#ifdef VERSION_JP
-#pragma auto_inline off
-#endif
 int kyviaGomora::DepartureMove()
 {
-#ifndef VERSION_JP
     if (KyviaExFlg) {
         if (Alpha >= 1.0f) {
             return 1;
         }
         return 0;
     }
-#endif
     if (time > 1.0f) {
         time = 0.0f;
         timeMode++;
@@ -1016,10 +947,6 @@ int kyviaGomora::DepartureMove()
 
     return 0;
 }
-
-#ifdef VERSION_JP
-#pragma auto_inline reset
-#endif
 
 void kyviaGomora::NextGList()
 {
@@ -1246,7 +1173,7 @@ void kyviaGomora::CheckCountAtkTime()
     AuraPos[2] += 230.0f;
     if (LifeFlg) {
         switch (actNum) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         default:
             return;
 #endif

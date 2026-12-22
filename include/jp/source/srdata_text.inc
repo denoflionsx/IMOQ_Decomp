@@ -1,16 +1,16 @@
 #line 2 "include/source/srdata_text.inc"
 
-ccSRData g_srDataCharacterDesign[] = {
+ccSRData g_srDataCharacterDesign[2] = {
     { 0, 6, "　　　キャラクターデザイン" },
     { -2, 14, "貞本　義行　　" },
 };
 
-ccSRData g_srDataScriptEditor[] = {
+ccSRData g_srDataScriptEditor[2] = {
     { 0, 6, "　　　脚本" },
     { -2, 14, "伊藤　和典　　" },
 };
 
-ccSRData g_srDataScenario[] = {
+ccSRData g_srDataScenario[6] = {
     { 0, 6, "　　　脚本" },
     { 0, 7, "　　　　　　シナリオ作成　　　森　木林" },
     { 0, 8, "　　　　　　世界観構築　　　　森　木林" },
@@ -19,7 +19,7 @@ ccSRData g_srDataScenario[] = {
     { 0, 12, "　　　　　　　　　　　　　　新里　裕人" },
 };
 
-ccSRData g_srDataRadioActor[] = {
+ccSRData g_srDataRadioActor[11] = {
     { 0, 2, "　　　声の出演" },
     { 0, 5, "　　　　　カイト　　　　　　相田　さやか　　" },
     { 0, 6, "　　　　　ブラックローズ　　浅野　真澄　　　" },
@@ -33,7 +33,7 @@ ccSRData g_srDataRadioActor[] = {
     { 0, 14, "　　　　　ミストラル　　　　榎本　温子　　　" },
 };
 
-ccSRData g_srDataRadioActor2[] = {
+ccSRData g_srDataRadioActor2[10] = {
     { 0, 2, "　　　声の出演" },
     { 0, 5, "　　　　　ワイズマン　　　山崎　たくみ" },
     { 0, 6, "　　　　　砂嵐三十郎　　　増谷　康紀　" },
@@ -46,7 +46,7 @@ ccSRData g_srDataRadioActor2[] = {
     { 0, 13, "　　　　　寺島良子　　　　名塚　佳織　" },
 };
 
-ccSRData g_srDataRadioActor3[] = {
+ccSRData g_srDataRadioActor3[13] = {
     { 0, 2, "　声の出演" },
     { 0, 5, "　　　エマ・ウィーラント　　　　冬馬　由美　" },
     { 0, 6, "　　　ハロルド・ヒューイック　　山崎　たくみ" },
@@ -62,7 +62,7 @@ ccSRData g_srDataRadioActor3[] = {
     { 0, 16, "　　　Ａ－２０　　　　　　　　　榎本　温子" },
 };
 
-ccSRData g_srDataRadioActorOne[] = {
+ccSRData g_srDataRadioActorOne[5] = {
     { 0, 2, "　　　声の出演" },
     { 0, 7, "　　　河野　智之　　　　　　　甲斐田　裕子" },
     { 0, 8, "　　　田中　完　　　　　　　　　鶴野　恭子" },
@@ -70,7 +70,7 @@ ccSRData g_srDataRadioActorOne[] = {
     { 0, 10, "　　　櫻井　孝宏　　ガブリエル・ユーデック" },
 };
 
-ccSRData g_srDataChorus[] = {
+ccSRData g_srDataChorus[11] = {
     { 0, 3, "歌（コーラス）　　　　　　　　　　　三谷　朋世" },
     { 0, 5, "音響監督・コーディネイト" },
     { 0, 6, "ＨＡＬＦ　Ｈ・Ｐ　ＳＴＵＤＩＯ　　　中野　徹　" },
@@ -84,19 +84,19 @@ ccSRData g_srDataChorus[] = {
     { 0, 15, "　　　　　　　　　　ライトリンク・ミュージック" },
 };
 
-ccSRData g_srDataMove[] = {
+ccSRData g_srDataMove[4] = {
     { 0, 7, "　　　ムービーミックスデザイン" },
     { 0, 8, "　　　　　ジェットグラフィクス　　井上　幸喜" },
     { 0, 10, "　　　プリントアートデザイン" },
     { 0, 11, "　　　　　　　　　　アーケイア　　大塚　泰史" },
 };
 
-ccSRData g_srDataCC_MainPlanning[] = {
+ccSRData g_srDataCC_MainPlanning[2] = {
     { 0, 6, "　　サイバーコネクト２　メインプランニング" },
     { 0, 14, "　　　　　　　　　　　　　　　　新里　裕人" },
 };
 
-ccSRData g_srDataCC_Program[] = {
+ccSRData g_srDataCC_Program[8] = {
     { 0, 4, "　　サイバーコネクト２　プログラムチーム" },
     { 0, 7, "　　メインプログラム　　征矢野　伸二" },
     { 0, 8, "　　プログラム　　　　　宇佐見　公介" },
@@ -107,7 +107,7 @@ ccSRData g_srDataCC_Program[] = {
     { 0, 13, "　　　　　　　　　　　　　太田　一輝" },
 };
 
-ccSRData g_srDataCC_Graphic[] = {
+ccSRData g_srDataCC_Graphic[7] = {
     { 0, 4, "　　サイバーコネクト２　グラフィックチーム" },
     { 0, 7, "　　アートディレクター　　磯部　孝幸　" },
     { 0, 8, "　　グラフィック　　　　　松山　洋　　" },
@@ -117,7 +117,7 @@ ccSRData g_srDataCC_Graphic[] = {
     { 0, 12, "　　　　　　　　　　　　　安部　泰造　" },
 };
 
-ccSRData g_srDataCC_Graphic2[] = {
+ccSRData g_srDataCC_Graphic2[9] = {
     { 0, 4, "　　サイバーコネクト２　グラフィックチーム" },
     { 0, 7, "　　モーションディレクター　　野口　泰弘　" },
     { 0, 8, "　　モーション＆デモ　　　　　河野　雅幸　" },
@@ -129,23 +129,24 @@ ccSRData g_srDataCC_Graphic2[] = {
     { 0, 14, "　　　　　　　　　　　　　　　　東　秀幸　" },
 };
 
-ccSRData g_srDataCC_Sound[] = {
+ccSRData g_srDataCC_Sound[4] = {
     { 0, 4, "　　サイバーコネクト２　サウンドチーム" },
     { 0, 7, "　　サウンドプログラム　　福田　憲克" },
     { 0, 8, "　　サウンド　　　　　　　福田　考代" },
     { 0, 9, "　　　　　　　　　　　　　中田　聖三" },
 };
 
-ccSRData g_srDataCC_BugChecker[] = {
+ccSRData g_srDataCC_BugChecker[7] = {
     { 0, 6, "　　バグチェック　協力" },
-    { 0, 8, "　　　　　　　ヒューマン・アカデミー" },
-    { 0, 9, "　　　　　廣津　瑳栄子　　福田　裕介　" },
-    { 0, 10, "　　　　　松本　宏淳　　　田上　盛義　" },
-    { 0, 11, "　　　　　犬塚　圭一　　　中尾　謙二　" },
-    { 0, 12, "　　　　　椎田　健太郎　　市村　直也　" },
+    { 0, 8, "　　　ヒューマン・アカデミー" },
+    { 0, 9, "　　　　　　　　　堀　怜史　　　小柳　豊　" },
+    { 0, 10, "　　　　　　　　工藤　宏則　　　西村　武志　" },
+    { 0, 12, "　　　福岡コミュニケーションアート専門学校" },
+    { 0, 13, "　　　　　　　　山口　幸憲　　　竹井　淳　" },
+    { 0, 14, "　　　　　　　　財津　尚典　　　松枝　圭太　" },
 };
 
-ccSRData g_srDataWebDesign[] = {
+ccSRData g_srDataWebDesign[8] = {
     { 0, 4, "　　Ｗｅｂデザイン" },
     { 0, 5, "　　　　　　　　　　ｄ３ｄ２　　荻野　英希　" },
     { 0, 6, "　　　　　　　　　　ｄ３ｄ２　　松岡　けい　" },
@@ -156,7 +157,7 @@ ccSRData g_srDataWebDesign[] = {
     { 0, 12, "　　シィーディーユナイテッド　　立原　伸一郎" },
 };
 
-ccSRData g_srDataPromotion[] = {
+ccSRData g_srDataPromotion[8] = {
     { 0, 4, "　　　　プロモーション" },
     { 0, 5, "　　　　　　ＢＡＮＤＡＩ　　渡辺　浩孝" },
     { 0, 6, "　　　　　　ＢＡＮＤＡＩ　　西澤　冬樹" },
@@ -167,8 +168,8 @@ ccSRData g_srDataPromotion[] = {
     { 0, 11, "　　　　　　　読売広告社　　佐藤　篤　" },
 };
 
-ccSRData g_srDataGrandDesign[] = {
-    { 0, 4, "　Ｐｒｏｊｅｃｔ\201ｭｈａｃｋ　グランドデザイン　" },
+ccSRData g_srDataGrandDesign[13] = {
+    { 0, 4, "　Ｐｒｏｊｅｃｔ\201\255ｈａｃｋ　グランドデザイン　" },
     { 0, 5, "　　　　　　　　　ＢＡＮＤＡＩ　　鵜之澤　伸　" },
     { 0, 6, "　　　　　　　　　ＢＡＮＤＡＩ　　青山　高　　" },
     { 0, 7, "　　　　　　　　　ＢＡＮＤＡＩ　　渡辺　浩孝　" },
@@ -183,63 +184,67 @@ ccSRData g_srDataGrandDesign[] = {
     { 0, 16, "　　　　　　　　　　読売広告社　　岩崎　誠　　" },
 };
 
-ccSRData g_srDataProducer[] = {
+ccSRData g_srDataProducer[3] = {
     { 0, 8, "　　　プロデューサー　　　　　渡辺　浩孝" },
     { 0, 9, "　　　　　　　　　　　　　　　内山　大輔" },
     { 0, 11, "　　　チーフプロデューサー　　青山　高　" },
 };
 
-ccSRData g_srDataExecutiveProducer[] = {
+ccSRData g_srDataExecutiveProducer[2] = {
     { 0, 6, "　　　　エグゼクティブプロデューサー" },
     { 0, 14, "　　　　　　　　　　　　　　鵜之澤　伸" },
 };
 
-ccSRData g_srDataManufacture[] = {
+ccSRData g_srDataManufacture[2] = {
     { 0, 6, "　　　　制作" },
     { 0, 14, "　　　　　　　　　サイバーコネクト２" },
 };
 
-ccSRData g_srDataManufacture2[] = {
+ccSRData g_srDataManufacture2[2] = {
     { 0, 6, "　　　　製作" },
     { 0, 14, "　　　　　　　　　　　　ＢＡＮＤＡＩ" },
 };
 
-ccSRData g_srDataPlayer[] = {
+ccSRData g_srDataPlayer[2] = {
     { 0, 6, "　　　　プレイヤー" },
     { -2, 14, "#0　　#1" },
 };
 
-ccSRData g_srDataProjectName[] = { { -1, 8, "　　　　Ｐｒｏｊｅｃｔ\201ｭｈａｃｋ" } };
+ccSRData g_srDataProjectName[1] = {
+    { -1, 8, "　　　　Ｐｒｏｊｅｃｔ\201\255ｈａｃｋ" },
+};
 
-ccSRData g_srDataTobeContinued[] = { { -2, 17, "Ｔｏ　ｂｅ　ｃｏｎｔｉｎｕｅｄ…" } };
+ccSRData g_srDataTobeContinued[1] = {
+    { -2, 17, "Ｔｏ　ｂｅ　ｃｏｎｔｉｎｕｅｄ…" },
+};
 
-ccSRDataGrp g_srDataGrp[] = {
+ccSRDataGrp g_srDataGrp[28] = {
     { 0, 1, "TEX_xdsbac00" },
-    { g_srDataCharacterDesign, sizeof(g_srDataCharacterDesign) / sizeof(ccSRData), "TEX_xdsbac01" },
-    { g_srDataScriptEditor, sizeof(g_srDataScriptEditor) / sizeof(ccSRData), "TEX_xdsbac02" },
-    { g_srDataScenario, sizeof(g_srDataScenario) / sizeof(ccSRData), "TEX_xdsbac03" },
-    { g_srDataRadioActor, sizeof(g_srDataRadioActor) / sizeof(ccSRData), "TEX_xdsbac04" },
-    { g_srDataRadioActor2, sizeof(g_srDataRadioActor2) / sizeof(ccSRData), "TEX_xdsbac05" },
-    { g_srDataRadioActor3, sizeof(g_srDataRadioActor3) / sizeof(ccSRData), "TEX_xdsbac06" },
-    { g_srDataRadioActorOne, sizeof(g_srDataRadioActorOne) / sizeof(ccSRData), "TEX_xdsbac07" },
-    { g_srDataChorus, sizeof(g_srDataChorus) / sizeof(ccSRData), "TEX_xdsbac08" },
-    { g_srDataMove, sizeof(g_srDataMove) / sizeof(ccSRData), "TEX_xdsbac09" },
-    { g_srDataCC_MainPlanning, sizeof(g_srDataCC_MainPlanning) / sizeof(ccSRData), "TEX_xdsbac10" },
-    { g_srDataCC_Graphic, sizeof(g_srDataCC_Graphic) / sizeof(ccSRData), "TEX_xdsbac11" },
-    { g_srDataCC_Graphic2, sizeof(g_srDataCC_Graphic2) / sizeof(ccSRData), "TEX_xdsbac12" },
-    { g_srDataCC_Program, sizeof(g_srDataCC_Program) / sizeof(ccSRData), "TEX_xdsbac13" },
-    { g_srDataCC_Sound, sizeof(g_srDataCC_Sound) / sizeof(ccSRData), "TEX_xdsbac14" },
-    { g_srDataCC_BugChecker, sizeof(g_srDataCC_BugChecker) / sizeof(ccSRData), "TEX_xdsbac15" },
-    { g_srDataWebDesign, sizeof(g_srDataWebDesign) / sizeof(ccSRData), "TEX_xdsbac16" },
-    { g_srDataPromotion, sizeof(g_srDataPromotion) / sizeof(ccSRData), "TEX_xdsbac17" },
-    { g_srDataGrandDesign, sizeof(g_srDataGrandDesign) / sizeof(ccSRData), "TEX_xdsbac18" },
-    { g_srDataProducer, sizeof(g_srDataProducer) / sizeof(ccSRData), "TEX_xdsbac19" },
-    { g_srDataExecutiveProducer, sizeof(g_srDataExecutiveProducer) / sizeof(ccSRData), "TEX_xdsbac20" },
-    { g_srDataManufacture, sizeof(g_srDataManufacture) / sizeof(ccSRData), "TEX_xdsbac21" },
-    { g_srDataManufacture2, sizeof(g_srDataManufacture2) / sizeof(ccSRData), "TEX_xdsbac22" },
-    { g_srDataPlayer, sizeof(g_srDataPlayer) / sizeof(ccSRData), "TEX_xdsbac23" },
-    { g_srDataProjectName, sizeof(g_srDataProjectName) / sizeof(ccSRData), "TEX_xdsbac24" },
-    { g_srDataTobeContinued, sizeof(g_srDataTobeContinued) / sizeof(ccSRData), "TEX_xdsbac25" },
+    { g_srDataCharacterDesign, 2, "TEX_xdsbac01" },
+    { g_srDataScriptEditor, 2, "TEX_xdsbac02" },
+    { g_srDataScenario, 6, "TEX_xdsbac03" },
+    { g_srDataRadioActor, 11, "TEX_xdsbac04" },
+    { g_srDataRadioActor2, 10, "TEX_xdsbac05" },
+    { g_srDataRadioActor3, 13, "TEX_xdsbac06" },
+    { g_srDataRadioActorOne, 5, "TEX_xdsbac07" },
+    { g_srDataChorus, 11, "TEX_xdsbac08" },
+    { g_srDataMove, 4, "TEX_xdsbac09" },
+    { g_srDataCC_MainPlanning, 2, "TEX_xdsbac10" },
+    { g_srDataCC_Graphic, 7, "TEX_xdsbac11" },
+    { g_srDataCC_Graphic2, 9, "TEX_xdsbac12" },
+    { g_srDataCC_Program, 8, "TEX_xdsbac13" },
+    { g_srDataCC_Sound, 4, "TEX_xdsbac14" },
+    { g_srDataCC_BugChecker, 7, "TEX_xdsbac15" },
+    { g_srDataWebDesign, 8, "TEX_xdsbac16" },
+    { g_srDataPromotion, 8, "TEX_xdsbac17" },
+    { g_srDataGrandDesign, 13, "TEX_xdsbac18" },
+    { g_srDataProducer, 3, "TEX_xdsbac19" },
+    { g_srDataExecutiveProducer, 2, "TEX_xdsbac20" },
+    { g_srDataManufacture, 2, "TEX_xdsbac21" },
+    { g_srDataManufacture2, 2, "TEX_xdsbac22" },
+    { g_srDataPlayer, 2, "TEX_xdsbac23" },
+    { g_srDataProjectName, 1, "TEX_xdsbac24" },
+    { g_srDataTobeContinued, 1, "TEX_xdsbac25" },
     { 0, 1, "TEX_xds_url0" },
     { 0, 0, 0 },
 };

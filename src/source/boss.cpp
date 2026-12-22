@@ -418,9 +418,7 @@ ccBoss::~ccBoss()
     if (bossCam) {
         delete bossCam;
         bossCam = 0;
-#ifndef VERSION_JP
         ccIBossEff::cmn_bossCam = 0;
-#endif
     }
 
     UnlockPlayer();
@@ -557,10 +555,10 @@ void ccBoss::Affect()
     case 3:
 
         if (!checkPartyAnnihilation() && !compulsionGameOver) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
-#else
+#ifdef VERSION_JP
             ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+#else
+            ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
 #endif
 
             if (p0 >= 0) {
@@ -1433,9 +1431,7 @@ void ccBoss::InitBossCamera(float height, float depth)
         changeCamera(2);
     }
 
-#ifndef VERSION_JP
     ccIBossEff::cmn_bossCam = bossCam;
-#endif
 }
 
 void ccBoss::InitCenterPos()
@@ -1466,12 +1462,15 @@ void ccBoss::UnlockPlayer()
 
 int ccBoss::BeginStageEffect(int rgba, int t0, int t1, int t2)
 {
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 0, 0, 1)
+#endif
     if (useStageEff) {
         bStageEffFlag = 1;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        return scStageFade->EntryFlash3(t0, t1, t2, rgba);
-#else
+#ifdef VERSION_JP
         return scStageFade->EntryFlash3(t0, t1, t2, rgba, 0.0f, 0.0f, 512.0f, 384.0f);
+#else
+        return scStageFade->EntryFlash3(t0, t1, t2, rgba);
 #endif
     }
     return -1;
@@ -1502,11 +1501,6 @@ void ccBoss::EndStageEffect(int& id, int rgba, int t)
 #ifdef VERSION_JP
 inline void SetStageFrame(ccLayer* l)
 {
-    l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
-}
-#elif defined(VERSION_US)
-inline void SetStageFrame(ccLayer* l)
-{
 #pragma stale_hascall(0, 1, 0, 1, 0, 1, 0, 1)
     l->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
 }
@@ -1523,10 +1517,10 @@ void ccBoss::InitStageEffect()
     scStageFade = new ccScFade;
 
     stageLayer->Init(2, sysLayer.view);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    SetStageFrame(stageLayer, LAYER_W, LAYER_H);
-#else
+#ifdef VERSION_JP
     SetStageFrame(stageLayer);
+#else
+    SetStageFrame(stageLayer, LAYER_W, LAYER_H);
 #endif
     scStageFade->Init();
     scStageFade->SetDrawLayer(stageLayer);
@@ -1542,18 +1536,6 @@ void ccBoss::DrawStageEffect()
     }
 }
 
-#ifdef VERSION_JP
-void ccBoss::CalcTargetInfo()
-{
-    sceVu0FVECTOR tposP;
-    if (ccCheckTarget(targetChar)) {
-        sceVu0CopyVector(tposP, targetChar->posP);
-        sceVu0CopyVector(targetPos, targetChar->pos);
-        targetDirc = ccGetDirc(posP, tposP);
-        targetDist = ccGetDist(posP, tposP);
-    }
-}
-#else
 void ccBoss::CalcTargetInfo()
 {
     if (ccCheckTarget(targetChar)) {
@@ -1563,7 +1545,6 @@ void ccBoss::CalcTargetInfo()
         targetDist = ccGetDist(posP, targetPosP);
     }
 }
-#endif
 
 void ccBoss::CalcEffectCameraPos(float* tpos, float d, float* p)
 {

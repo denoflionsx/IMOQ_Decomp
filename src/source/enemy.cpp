@@ -33,11 +33,9 @@ void ccEnemyInfluence(ccChar* p)
     ccEnemy* ew = (ccEnemy*)p;
     ew->affectFlag = 1;
 
-#ifndef VERSION_JP
     if (ew->affectEnemy()) {
         ew->drainFlag = 1;
     }
-#endif
 }
 
 #ifdef VERSION_JP
@@ -102,11 +100,7 @@ void ccEnemyCheckNote(ccAnmNote* note)
 
 ccEnemy::ccEnemy()
 {
-#ifdef VERSION_JP
-    targetFlag = actionFlag = moveFlag = madFlag = virusFlag = 0;
-#else
     targetFlag = actionFlag = drainFlag = moveFlag = madFlag = virusFlag = 0;
-#endif
 
     optFlag0 = optFlag1 = 0;
 
@@ -145,10 +139,6 @@ ccEnemy::ccEnemy()
 // Returns 1 when the enemy should be deleted
 unsigned char ccEnemy::main()
 {
-#ifdef VERSION_JP
-    float lhp;
-    float lmh;
-#endif
     mycon = &condition;
 
     if (drainCnt) {
@@ -167,48 +157,6 @@ unsigned char ccEnemy::main()
         return 1;
     }
 
-#ifdef VERSION_JP
-    if (freezeFlag) {
-        clearConditionEnemy();
-
-        if (cmndFlag == 1) {
-            return 1;
-        }
-
-        if (mycon->dead == 2 || mycon->dead == 3) {
-            return 1;
-        }
-
-        clearTarget();
-        setAct(0);
-
-        speed = 0.0f;
-
-        return 0;
-    }
-
-    CalcReal(0);
-
-    lhp = GetHP();
-    lmh = GetMaxHP();
-    lifeRate = lhp / lmh;
-
-    maxSpd = mycon->speedValue * (tParam->maxSpd * hitSpd);
-
-    if (atkDellay > 0) {
-        atkDellay--;
-    }
-
-    if (eventMng->puppetShow) {
-        if (atkDellay > 0) {
-            atkDellay--;
-        }
-    }
-
-    if (actNum != 7 && damageCnt > 0) {
-        damageCnt--;
-    }
-#else
     if (freeze()) {
         clearConditionEnemy();
 
@@ -232,33 +180,13 @@ unsigned char ccEnemy::main()
     }
 
     routineEnemy();
-#endif
 
     checkEnemy();
 
-#ifdef VERSION_JP
-    if (affectFlag && affectEnemy()) {
-        saveData->AddEnemyKill(eneId);
-
-        saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
-
-        clearConditionEnemy();
-
-        deleteCmnd(1);
-
-        entryDrainEnemy();
-
-        return 1;
-    }
-#else
     if (drainFlag) {
         saveData->AddEnemyKill(eneId);
 
-#ifdef VERSION_US
-        saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
-#else
         saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
-#endif
 
         clearConditionEnemy();
 
@@ -268,7 +196,6 @@ unsigned char ccEnemy::main()
 
         return 1;
     }
-#endif
 
     think();
 
@@ -291,15 +218,6 @@ unsigned char ccEnemy::main()
     return 0;
 }
 
-#ifdef VERSION_US
-typedef void (*ccNoteFunc)(ccAnmNote*);
-
-inline ccNoteFunc& NoteFunc(ccAnm* a)
-{
-    return a->funcNoteProcess;
-}
-#endif
-
 void ccEnemy::initEnemyCCS(ccEntry* ent)
 {
     int bid;
@@ -308,11 +226,7 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anmTbl = ent->anm;
 
-#ifdef VERSION_US
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
-#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
-#endif
 
     ccEntryChangeCLUT(ent, clump);
 
@@ -324,8 +238,6 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
 #ifdef VERSION_JP
     SetNoteProcess(anm, ccEnemyCheckNote);
-#elif defined(VERSION_US)
-    NoteFunc(anm) = ccEnemyCheckNote;
 #else
     anm->funcNoteProcess = ccEnemyCheckNote;
 #endif
@@ -334,11 +246,7 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
     if (bid >= 0) {
         ccsc2 = ent->ccsc2;
 
-#ifdef VERSION_US
-        clump2 = new ccClump((ccClumpChunk*)ccsc2->GetChunkAdrsF("CMP_trall", 0));
-#else
         clump2 = new ccClump((ccClumpChunk*)GetChunk(ccsc2, "CMP_trall"));
-#endif
 
         anm2 = new ccAnm;
         anm2->ApplyClump(clump2, ccsc2);
@@ -526,10 +434,8 @@ inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 }
 
 // Updates base and target direction and distance
-#ifndef VERSION_US
 // FAKEMATCH: preserve lbp load order in MWCC 3.0b38
 #pragma opt_propagation off
-#endif
 void ccEnemy::checkEnemy()
 {
     sceVu0FVECTOR mp;
@@ -590,13 +496,7 @@ void ccEnemy::checkEnemy()
     }
 }
 
-#ifdef VERSION_JP
 #pragma opt_propagation reset
-#else
-#ifndef VERSION_US
-#pragma opt_propagation reset
-#endif
-
 void ccEnemy::routineEnemy()
 {
     float lhp;
@@ -624,7 +524,6 @@ void ccEnemy::routineEnemy()
         damageCnt--;
     }
 }
-#endif
 
 // Returns 1 for affect 13 (drain)
 unsigned char ccEnemy::affectEnemy()
@@ -778,11 +677,7 @@ void ccEnemy::moveEnemy()
     sceVu0FVECTOR mvec;
     sceVu0FVECTOR lpos;
     sceVu0FVECTOR lposP;
-#ifdef VERSION_JP
-    int wall;
-#else
     int result;
-#endif
     int retry;
     correctRate = 128;
 
@@ -814,19 +709,11 @@ void ccEnemy::moveEnemy()
         lpos[2] = lposP[2] = zoffs + ccLandHitCheck(lpos, 0x20000002);
 
         sceVu0CopyVector(bodyHit.pos, lpos);
-#ifdef VERSION_JP
-        wall = bodyHit.CollisionDetection();
-
-        if (!wall) {
-            break;
-        }
-#else
         result = bodyHit.CollisionDetection();
 
         if (!result) {
             break;
         }
-#endif
 
         sceVu0AddVector(lpos, mvec, bodyHit.offset);
         sceVu0AddVector(lpos, lpos, pos);
@@ -838,9 +725,6 @@ void ccEnemy::moveEnemy()
 
         ss *= 1.0f - 0.0005f * bParam->width;
 
-#ifdef VERSION_JP
-        bodyHit.radius *= 0.9f;
-#else
         if (retry == 4 && bodyHit.radius > 200.0f) {
             bodyHit.radius = 200.0f;
 
@@ -853,7 +737,6 @@ void ccEnemy::moveEnemy()
         else {
             bodyHit.radius *= 0.9f;
         }
-#endif
 
         if (bParam->height >= 300.0f) {
             bodyHit.height *= 0.9f;
@@ -882,16 +765,6 @@ void ccEnemy::moveEnemy()
 
         if (-1.0f != lf) {
 #ifdef VERSION_JP
-            lf -= bParam->width;
-            if (lf > 0.0f) {
-                lf *= 0.5f;
-            }
-            sceVu0SubVector(ap, hp1, lpos);
-            ap[2] = 0.0f;
-            sceVu0Normalize(ap, ap);
-            sceVu0ScaleVector(mvec, ap, lf);
-            retry = wall = -1;
-#elif defined(VERSION_US)
             *(u_long128*)mvec = 0;
 #else
             ZeroVector(mvec);
@@ -900,41 +773,7 @@ void ccEnemy::moveEnemy()
         else {
             sceVu0SubVector(mvec, hp1, lpos);
         }
-
-#ifdef VERSION_JP
-        sceVu0AddVector(lpos, lpos, mvec);
-        sceVu0AddVector(lposP, lposP, mvec);
-
-        switch (retry) {
-        case 0:
-            break;
-        case -1:
-            ff = ccGetDirc(hp1, lpos);
-            ccSetRad(&mdirc[2], ff, 0.5f);
-            break;
-        default:
-            ccSetDirc(&mdirc[2], ff, correctRate >> 1);
-            break;
-        }
-#endif
     }
-
-#ifdef VERSION_JP
-    if (!retry) {
-        hitCnt = 0;
-        optFlag1 = ccRand() & 1;
-    }
-    else {
-        hitCnt++;
-    }
-
-    if (wall) {
-        ccSetDist(&hitSpd, 0.8f, 0.06f);
-    }
-    else {
-        ccSetDist(&hitSpd, 1.0f, 0.06f);
-    }
-#else
     sceVu0AddVector(lpos, lpos, mvec);
     sceVu0AddVector(lposP, lposP, mvec);
     {
@@ -1008,7 +847,7 @@ void ccEnemy::moveEnemy()
 
         if (retry) {
             for (i = 0; i < retry; i++) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 1)
 #endif
                 ccSetDist(&hitSpd, 0.8f, 0.06f);
@@ -1018,7 +857,6 @@ void ccEnemy::moveEnemy()
             ccSetDist(&hitSpd, 1.0f, 0.06f);
         }
     }
-#endif
 
     bodyHit.radius = bParam->width;
     bodyHit.height = bParam->height / 2.0f;
@@ -1193,7 +1031,7 @@ void ccEnemy::dispEnemy()
     ccSys->spadAdrs = (upointer)s;
 
     if (ccs2Flag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         ltrans = ccGetCameraTransparency(pos, bParam->width, bParam->height, 7000.0f, 600.0f);
@@ -1283,16 +1121,11 @@ void ccEnemy::defaultThink()
             }
 
             if (actCnt > 240 || (actCnt > 90 && hitCnt > 90)) {
-#ifdef VERSION_JP
-                hitCnt = 0;
-#endif
                 setAct(6);
 
-#ifndef VERSION_JP
                 if (actNum == 6) {
                     hitCnt = 0;
                 }
-#endif
             }
 
             if (!atkDellay && raceId && actCnt > 16) {
@@ -1554,47 +1387,10 @@ void ccEnemy::interruptThink()
         affectFlag = 0;
     }
 
-#ifdef VERSION_JP
-    switch (actNum) {
-    case 8:
-        if (!actCnt) {
-            mycon->dead = 2;
-
-            clearConditionEnemy();
-        }
-
-        if (actCnt > 90) {
-            setAct(9);
-
-            clearConditionEnemy();
-
-            deleteCmnd(1);
-
-            ccExpDistributor(base->level);
-
-            fadeFlag = 2;
-            fadeCnt = 30;
-
-            saveData->AddEnemyKill(eneId);
-
-            saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
-        }
-
-        break;
-
-    case 9:
-        if (actCnt > 30) {
-            mycon->dead = 3;
-        }
-        break;
-    }
-#endif
-
     if (HP <= 0 && actNum < 8) {
         setAct(8);
     }
 
-#ifndef VERSION_JP
     switch (actNum) {
     case 8:
         if (!actCnt) {
@@ -1617,7 +1413,7 @@ void ccEnemy::interruptThink()
 
             saveData->AddEnemyKill(eneId);
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
             saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
 #else
             saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
@@ -1632,7 +1428,6 @@ void ccEnemy::interruptThink()
         }
         break;
     }
-#endif
 }
 
 void ccEnemy::entryDrainEnemy()
@@ -1732,11 +1527,6 @@ void ccEnemy::initSkillList()
     ccEnemySkill* lst;
     int sid;
     ccSkillParam* spp;
-#ifdef VERSION_JP
-    float lrate[6];
-    float ltotal;
-    int i;
-#endif
 
     skillNum = 0;
 
@@ -1816,54 +1606,9 @@ void ccEnemy::initSkillList()
         }
     }
 
-#ifdef VERSION_JP
-    ltotal = 0.0f;
-    for (i = 0; i < skillNum; i++) {
-        lrate[i] = 1.0f / skillNum;
-
-        lst = &skillList[i];
-
-        switch (lst->skiId) {
-        case 0x9C:
-        case 0x9D:
-        case 0x9E:
-        case 0x9F:
-        case 0xA0:
-        case 0xA1:
-        case 0xA2:
-
-            lrate[i] *= 1.3f;
-            break;
-
-        case 0xAF:
-        case 0xB0:
-        case 0xB1:
-            lrate[i] *= 1.5f;
-            break;
-
-        case 0x96:
-        case 0x97:
-        case 0x98:
-        case 0x99:
-        case 0x9A:
-        case 0x9B:
-        case 0xB4:
-            lrate[i] *= 0.0f;
-            break;
-        }
-        ltotal += lrate[i];
-    }
-
-    for (i = 0; i < skillNum; i++) {
-        lst = &skillList[i];
-        lst->percentage = lrate[i] / ltotal;
-    }
-#else
     setSkillRate();
-#endif
 }
 
-#ifndef VERSION_JP
 void ccEnemy::setSkillRate()
 {
     ccEnemySkill* lst;
@@ -1913,7 +1658,6 @@ void ccEnemy::setSkillRate()
         lst->percentage = lrate[i] / ltotal;
     }
 }
-#endif
 
 // Returns the usable entry count
 int ccEnemy::checkSkillList()
@@ -1934,40 +1678,24 @@ int ccEnemy::checkSkillList()
 
             sid = -1;
 
-#ifdef VERSION_JP
-            spp = &sParam->atc0;
-#else
             spp = lst->skiParam;
-#endif
 
             break;
         case 1:
             sid = -1;
 
-#ifdef VERSION_JP
-            spp = &sParam->atc1;
-#else
             spp = lst->skiParam;
-#endif
 
             break;
         case 2:
 
-#ifdef VERSION_JP
-            sid = sParam->mag0;
-#else
             sid = lst->skiId;
-#endif
 
             spp = ccGetSkillParam(sid);
             break;
         case 3:
 
-#ifdef VERSION_JP
-            sid = sParam->mag1;
-#else
             sid = lst->skiId;
-#endif
 
             spp = ccGetSkillParam(sid);
             break;
@@ -1975,21 +1703,13 @@ int ccEnemy::checkSkillList()
         case 4:
             sid = -1;
 
-#ifdef VERSION_JP
-            spp = &sParam->ski0;
-#else
             spp = lst->skiParam;
-#endif
 
             break;
         case 5:
             sid = -1;
 
-#ifdef VERSION_JP
-            spp = &sParam->ski1;
-#else
             spp = lst->skiParam;
-#endif
             break;
         }
 
@@ -2253,22 +1973,22 @@ unsigned char ccEnemy::selectAttack()
     lper = 0.5f + ccRandF(0.5f);
 
     lpt = 0.0f;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    for (i = 0; i < skillNum; i++) {
-        if (lsp[i]) {
-            lpt += lsp[i];
-            if (lper < lpt) {
-                goto found;
-            }
-        }
-    }
-#else
+#ifdef VERSION_JP
     for (lsi = 0; lsi < skillNum; lsi++) {
         if (lsp[lsi]) {
             lpt += lsp[lsi];
             if (lper < lpt) {
                 i = lsi;
 
+                goto found;
+            }
+        }
+    }
+#else
+    for (i = 0; i < skillNum; i++) {
+        if (lsp[i]) {
+            lpt += lsp[i];
+            if (lper < lpt) {
                 goto found;
             }
         }
@@ -2365,9 +2085,7 @@ unsigned char ccEnemy::selectTarget(int lttype)
     if ((!alivenum || !pcnum) && !actNum) {
         clearTarget();
 
-#ifndef VERSION_JP
         clearConditionEnemy();
-#endif
 
         if (!pgRideFlag) {
             actCnt = 1;
@@ -2575,28 +2293,16 @@ void ccEnemy::actEscape()
 
     switch (ccCheckObjectSize(this)) {
     case 4:
-#ifdef VERSION_JP
-        escReduce = 0.8f;
-#else
         escReduce = 1.0f;
-#endif
         break;
 
     case 3:
-#ifdef VERSION_JP
-        escReduce = 0.5f;
-#else
         escReduce = 0.8f;
-#endif
         break;
 
     case 1:
     default:
-#ifdef VERSION_JP
-        escReduce = 0.3f;
-#else
         escReduce = 0.4f;
-#endif
         break;
     }
 
@@ -2628,20 +2334,18 @@ void ccEnemy::actEscape(int escType, float escReduce)
 {
     float crisisDirc;
     float crisisSpeed;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    float escapeParam;
+#ifdef VERSION_JP
     float crisisRaise;
+    float escapeParam;
 #else
-    float crisisRaise;
     float escapeParam;
+    float crisisRaise;
 #endif
     float lp;
 
-#ifndef VERSION_JP
     if (tParam->atkRangeA < 100.0f) {
         crisisRate = 0.8f;
     }
-#endif
 
     if (!raceId) {
         actEscapeX();
@@ -2652,18 +2356,18 @@ void ccEnemy::actEscape(int escType, float escReduce)
         escReduce /= 1.5f;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    escapeParam = 1.0f;
-
-    crisisRaise = 10.0f * crisisRate;
-    crisisRaise = escapeParam * (crisisRaise * crisisRaise) / 100.0f;
-    crisisSpeed = maxSpd + maxSpd * crisisRaise;
-#else
+#ifdef VERSION_JP
     crisisRaise = 1.0f;
 
     escapeParam = 10.0f * crisisRate;
     escapeParam = crisisRaise * (escapeParam * escapeParam) / 100.0f;
     crisisSpeed = maxSpd + maxSpd * escapeParam;
+#else
+    escapeParam = 1.0f;
+
+    crisisRaise = 10.0f * crisisRate;
+    crisisRaise = escapeParam * (crisisRaise * crisisRaise) / 100.0f;
+    crisisSpeed = maxSpd + maxSpd * crisisRaise;
 #endif
 
     crisisDirc = ccPiLimit(3.1415927f + targetDirc);
@@ -2691,7 +2395,7 @@ void ccEnemy::actEscape(int escType, float escReduce)
     switch (escType) {
     case 0:
     default:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         actMove(crisisDirc, crisisRate / 5.0f * escReduce, crisisDirc, 0.1f * escReduce, crisisSpeed, crisisRate / 10.0f * escReduce, escReduce);
@@ -2714,12 +2418,12 @@ void ccEnemy::actEscapeX()
 {
     float crisisDirc;
     float crisisSpeed;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    float crisisRaise;
+#ifdef VERSION_JP
     float crisisParam;
+    float crisisRaise;
 #else
-    float crisisParam;
     float crisisRaise;
+    float crisisParam;
 #endif
     float escapeParam;
     float lp;
@@ -2728,12 +2432,11 @@ void ccEnemy::actEscapeX()
         if (selectAttack()) {
             setAct(6);
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 1)
-            actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
-            actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
 #endif
+
+            actFollow(targetDirc, 0.3f, 0.0f, 0.3f, 0.0f);
         }
         else {
             setAct(5);
@@ -2742,19 +2445,20 @@ void ccEnemy::actEscapeX()
         return;
     }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
+
     escapeParam = 1.1f + ccRandF(0.2f);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    crisisRaise = 10.0f * crisisRate;
-    crisisRaise = escapeParam * (crisisRaise * crisisRaise) / 100.0f;
-    crisisSpeed = maxSpd + maxSpd * crisisRaise;
-#else
+#ifdef VERSION_JP
     crisisParam = 10.0f * crisisRate;
     crisisParam = escapeParam * (crisisParam * crisisParam) / 100.0f;
     crisisSpeed = maxSpd + maxSpd * crisisParam;
+#else
+    crisisRaise = 10.0f * crisisRate;
+    crisisRaise = escapeParam * (crisisRaise * crisisRaise) / 100.0f;
+    crisisSpeed = maxSpd + maxSpd * crisisRaise;
 #endif
 
     crisisDirc = ccPiLimit(3.1415927f + targetDirc);
@@ -2780,10 +2484,6 @@ void ccEnemy::actEscapeX()
     crisisDirc = ccPiLimit(crisisDirc + lp);
 
 #ifdef VERSION_JP
-    crisisRaise = 0.2f;
-
-    actMove(crisisDirc, crisisRaise, crisisDirc, 0.5f, crisisSpeed, crisisRate, 2.0f);
-#elif defined(VERSION_US)
     crisisRaise = 0.2f;
 
 #pragma stale_hascall(0, 1)

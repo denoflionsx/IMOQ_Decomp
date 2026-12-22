@@ -96,11 +96,7 @@ ccEffect* effHugeFlareRing(float* pos, int col);
 ccEffect* effPotFragment(float* p, float* d, float v, float r, int n, int c);
 ccEffect* effSBLockonMark(float* p);
 ccEffect* effSBStackNum(float* p);
-#ifdef VERSION_JP
-void effSkillChargeObj(ccChar* tp, float r, int atr, int* sw, int wait);
-#else
 void effSkillChargeObj(ccChar* tp, float* cp, float r, int atr, int* sw, int wait);
-#endif
 ccEffect* effSkillExecCircle(ccChar* tp, float* ofst, int atr, int flag);
 ccEffect* effSkillExecRing(ccChar* tp, float* ofst, int atr, int flag);
 ccEffect* effSkillExecSummonsCircle(ccChar* tp, float* ofst, int atr, int flag);

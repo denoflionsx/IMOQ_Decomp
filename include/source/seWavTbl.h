@@ -55,11 +55,9 @@ extern VOICE_DATA voiceRyoukoTblE[];
 extern VOICE_DATA voiceBlackTblE[];
 extern VOICE_DATA voiceMistTblE[];
 extern VOICE_DATA voiceHerubaTblE[];
-#ifndef VERSION_US
 extern VOICE_DATA voiceTsukasaTblE[];
 extern VOICE_DATA voiceSubaruTblE[];
 extern VOICE_DATA voiceSoraTblE[];
-#endif
 extern VOICE_DATA voiceFoodTblE[];
 #endif
 

@@ -1,4 +1,5 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\system\\libccs2.cpp"
+
 #include "cchalt.h"
 #include "math.h"
 #include "system/anmctrl.h"
@@ -53,11 +54,7 @@ public:
 
 inline ulong FogPrim(ulong prim, ulong sw)
 {
-#ifdef VERSION_US
-    return (prim & ~0x20) | ((sw & 0xFFFF) << 5);
-#else
     return (prim & ~0x20ULL) | (sw << 5);
-#endif
 }
 
 // VU1 skinned-model entry points, from ccInitDL.dsm
@@ -472,14 +469,7 @@ void ccStream::Decode_Bbox()
 }
 
 // In words, for n vertices
-#ifdef VERSION_US
-static inline int ccMmatPacketSize(int n)
-{
-    return n == 0 ? 0 : n + 6 + (n + 1 + (n * 3 + 12));
-}
-#else
 #define ccMmatPacketSize(n) ((n) == 0 ? 0 : (n) + 6 + ((n) + 1 + ((n) * 3 + 12)))
-#endif
 
 // A word command follows the packed halfword vertex weights.
 static inline unsigned int* ccMmatAlignWords(unsigned short* data)
@@ -498,9 +488,6 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
     unsigned int size;
     int i;
     int k;
-#ifdef VERSION_JP
-    int tcnt;
-#endif
 
     mmat->dmaTagData = 0;
     mmat->vertexData = 0;
@@ -537,12 +524,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         s->sc = model->vertexScale / 256.0f;
 
         size = mmat->vertexNum + 13 + (mmat->offsetNum + 1 + ((mmat->offsetNum * 3 + 1) / 2 + 6 + mmat->offsetNum * 3));
-#ifdef VERSION_JP
-        tcnt = (mmat->offsetNum * 3 + 1 + mmat->vertexNum * 3) / 248 + 1;
-        size += tcnt * 20;
-#else
         size += ((mmat->offsetNum * 3 + 1 + mmat->vertexNum * 3) / 248 + 1) * 20;
-#endif
         size = size * 11 / 10;
         size = (size + 3) & ~3;
 
@@ -745,7 +727,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         int i;
         int k;
         int vcnt;
-#ifndef VERSION_US
+#ifndef VERSION_JP
         int dcnt;
 #endif
 
@@ -771,15 +753,6 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
 
         vd32 = s->data;
         k = 0;
-#ifdef VERSION_JP
-        dcnt = s->vertexNum;
-        while (dcnt > 0) {
-            d32 = vd32;
-
-            i = dcnt > 82 ? 82 : dcnt;
-            vd32 += ccMmatPacketSize(i);
-            dcnt -= i;
-#else
         vcnt = s->vertexNum;
         while (vcnt > 0) {
             d32 = vd32;
@@ -787,7 +760,6 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             i = vcnt > 82 ? 82 : vcnt;
             vd32 += ccMmatPacketSize(i);
             vcnt -= i;
-#endif
 
             *d32++ = 0x03000000 | transAdrs[k++ % 3];
             *d32++ = 0x02000000;
@@ -805,29 +777,29 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         vd32 = s->data;
         vcnt = s->vertexNum;
         while (vcnt > 0) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            dcnt = vcnt > 82 ? 82 : vcnt;
-            d32 = vd32 + 8;
-            vd32 += ccMmatPacketSize(dcnt);
-            vcnt -= dcnt;
-#else
+#ifdef VERSION_JP
             k = vcnt > 82 ? 82 : vcnt;
             d32 = vd32 + 8;
             vd32 += ccMmatPacketSize(k);
             vcnt -= k;
+#else
+            dcnt = vcnt > 82 ? 82 : vcnt;
+            d32 = vd32 + 8;
+            vd32 += ccMmatPacketSize(dcnt);
+            vcnt -= dcnt;
 #endif
 
             *d32++ = 0x05000000;
             *d32++ = 0x20000000;
             *d32++ = 0x40404040;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            *d32++ = 0x7800C001 | (dcnt << 16);
-
-            for (i = 0; i < dcnt; i++) {
-#else
+#ifdef VERSION_JP
             *d32++ = 0x7800C001 | (k << 16);
 
             for (i = 0; i < k; i++) {
+#else
+            *d32++ = 0x7800C001 | (dcnt << 16);
+
+            for (i = 0; i < dcnt; i++) {
 #endif
                 s->vi0[0] = readBuff->ReadS16();
                 s->vi0[1] = readBuff->ReadS16();
@@ -865,18 +837,7 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         vd32 = s->data;
         vcnt = s->vertexNum;
         while (vcnt > 0) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            dcnt = vcnt > 82 ? 82 : vcnt;
-            d32 = vd32 + 8 + (dcnt * 3 + 4);
-
-            vd32 += ccMmatPacketSize(dcnt);
-            vcnt -= dcnt;
-
-            *d32++ = 0x6E008002 | (dcnt << 16);
-            for (i = 0; i < dcnt; i++) {
-                *d32++ = readBuff->ReadU32();
-            }
-#else
+#ifdef VERSION_JP
             k = vcnt > 82 ? 82 : vcnt;
             d32 = vd32 + 8 + (k * 3 + 4);
 
@@ -887,39 +848,50 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
             for (i = 0; i < k; i++) {
                 *d32++ = readBuff->ReadU32();
             }
+#else
+            dcnt = vcnt > 82 ? 82 : vcnt;
+            d32 = vd32 + 8 + (dcnt * 3 + 4);
+
+            vd32 += ccMmatPacketSize(dcnt);
+            vcnt -= dcnt;
+
+            *d32++ = 0x6E008002 | (dcnt << 16);
+            for (i = 0; i < dcnt; i++) {
+                *d32++ = readBuff->ReadU32();
+            }
 #endif
         }
 
         vd32 = s->data;
         vcnt = s->vertexNum;
         while (vcnt > 0) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            dcnt = vcnt > 82 ? 82 : vcnt;
-            d32 = vd32 + 8 + (dcnt * 3 + 4) + (dcnt + 1);
-
-            vd32 += ccMmatPacketSize(dcnt);
-            vcnt -= dcnt;
-#else
+#ifdef VERSION_JP
             k = vcnt > 82 ? 82 : vcnt;
             d32 = vd32 + 8 + (k * 3 + 4) + (k + 1);
 
             vd32 += ccMmatPacketSize(k);
             vcnt -= k;
+#else
+            dcnt = vcnt > 82 ? 82 : vcnt;
+            d32 = vd32 + 8 + (dcnt * 3 + 4) + (dcnt + 1);
+
+            vd32 += ccMmatPacketSize(dcnt);
+            vcnt -= dcnt;
 #endif
 
             *d32++ = 0x05000001;
             *d32++ = 0x20000000;
             *d32++ = 0x50505050;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            *d32++ = 0x7500C003 | (dcnt << 16);
-
-            for (i = 0; i < dcnt; i++) {
-                *d32++ = (readBuff->ReadU32() & 0x0FFF0FFF) * 16;
-            }
-#else
+#ifdef VERSION_JP
             *d32++ = 0x7500C003 | (k << 16);
 
             for (i = 0; i < k; i++) {
+                *d32++ = (readBuff->ReadU32() & 0x0FFF0FFF) * 16;
+            }
+#else
+            *d32++ = 0x7500C003 | (dcnt << 16);
+
+            for (i = 0; i < dcnt; i++) {
                 *d32++ = (readBuff->ReadU32() & 0x0FFF0FFF) * 16;
             }
 #endif
@@ -929,18 +901,18 @@ void ccStream::Decode_Mmat02(ccModelChunk* model, ccMmatChunk* mmat, unsigned sh
         vd32 = s->data;
         vcnt = s->vertexNum;
         while (vcnt > 0) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            dcnt = vcnt > 82 ? 82 : vcnt;
-            d32 = vd32 + 8 + (dcnt * 3 + 4) + (dcnt + 1) + (dcnt + 4);
-
-            vd32 += ccMmatPacketSize(dcnt);
-            vcnt -= dcnt;
-#else
+#ifdef VERSION_JP
             k = vcnt > 82 ? 82 : vcnt;
             d32 = vd32 + 8 + (k * 3 + 4) + (k + 1) + (k + 4);
 
             vd32 += ccMmatPacketSize(k);
             vcnt -= k;
+#else
+            dcnt = vcnt > 82 ? 82 : vcnt;
+            d32 = vd32 + 8 + (dcnt * 3 + 4) + (dcnt + 1) + (dcnt + 4);
+
+            vd32 += ccMmatPacketSize(dcnt);
+            vcnt -= dcnt;
 #endif
 
             *d32++ = 0x11000000;
@@ -1059,27 +1031,17 @@ void ccStream::Decode_Mmat01(ccModelChunk*, ccMmatChunk* mmat, unsigned short ty
 
 void ccStream::Decode_Model()
 {
-#ifndef VERSION_US
     ccChunkIndex* index;
-#endif
     float vertexScale;
     unsigned short mtype;
-#ifdef VERSION_US
-    unsigned short flag;
-    unsigned short mmatNum;
-#else
     unsigned short mmatNum;
     unsigned short flag;
-#endif
     short zoffs;
     ccModelChunk* chunk;
     ccMmatChunk* mmat;
     ccVertexMinMum vmm;
     ccChunkIndex* mmatIndex;
     int c;
-#ifdef VERSION_US
-    ccChunkIndex* index;
-#endif
 
     index = GetChunkIndex(readBuff->ReadU32());
     vertexScale = readBuff->ReadFloat();
@@ -1940,9 +1902,7 @@ void ccStream::Decode_Clut()
     int f;
     unsigned int d;
     unsigned int alpha;
-#ifndef VERSION_US
     int j;
-#endif
     ccChunkIndex* index;
     ccClutChunk* chunk;
 
@@ -2142,19 +2102,10 @@ void ccStream::Decode_Texture()
     }
 
     chunk->SetBuffAdrs(s->desc.pos);
-#ifdef VERSION_US
-    j = 0;
-#endif
     if (!(s->desc.flag & 1)) {
-#ifdef VERSION_US
-        for (; j <= chunk->mipmap; j++) {
-            chunk->bltData[j].LoadData();
-        }
-#else
         for (int j = 0; j <= chunk->mipmap; j++) {
             chunk->bltData[j].LoadData();
         }
-#endif
 
         chunk->DelBltData();
     }
@@ -2171,21 +2122,20 @@ void ccStream::Decode_Pcm()
     public:
         CCSTRM_PCM setPcm;
     } s;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     ccPcmSound* pcm;
 #endif
     int i;
     int j;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     unsigned int* adrs;
     ccPcmSound* pcm;
 #endif
 
     readBuff->ReadStruct(&s, sizeof(s));
-
     state |= 0x80;
     pcm = ccPcmSound::GetActive();
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     if (pcm && s.setPcm.readID != pcm->readID) {
         for (int i = 0; i < s.setPcm.dataNum * s.setPcm.dataSize; i++) {
             readBuff->ReadU32();
@@ -2200,12 +2150,11 @@ void ccStream::Decode_Pcm()
     }
 
     for (i = 0; i < s.setPcm.dataNum; i++) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        unsigned int* adrs = 0;
-#else
+#ifdef VERSION_JP
         adrs = 0;
+#else
+        unsigned int* adrs = 0;
 #endif
-
         if (pcm) {
             adrs = (unsigned int*)pcm->GetWriteBlock();
         }
@@ -2222,7 +2171,6 @@ void ccStream::Decode_Pcm()
         }
     }
 }
-
 void ccStream::DecodeFrameSection()
 {
     unsigned int nowf;
@@ -2232,7 +2180,7 @@ void ccStream::DecodeFrameSection()
     noteRoot->DelAll();
     noteRoot = 0;
 
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     switch (ctrl & 0x20) {
     default: {
 #else
@@ -2252,7 +2200,7 @@ void ccStream::DecodeFrameSection()
 
         return;
     }
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     case 0: {
         nowf = decf = frameNow;
 #else
@@ -2311,7 +2259,7 @@ void ccStream::DecodeFrameSection()
             }
         }
         else {
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
             if (decf < static_cast<unsigned int>(1 - add)) {
 #else
             if (nowf < static_cast<unsigned int>(1 - add)) {
@@ -2342,7 +2290,7 @@ void ccStream::DecodeFrameSection()
                 }
             }
         }
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
         break;
     }
     }
@@ -2468,19 +2416,19 @@ void ccStream::DecodeF_Pcm()
     } s;
     int i;
     int j;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ccPcmSound* pcm;
+#ifdef VERSION_JP
     unsigned int* adrs;
+    ccPcmSound* pcm;
 #else
-    unsigned int* adrs;
     ccPcmSound* pcm;
+    unsigned int* adrs;
 #endif
 
     readBuff->ReadStruct(&s, sizeof(s));
 
     pcm = ccPcmSound::GetActive();
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     if (pcm && s.fsetPcm.readID != pcm->readID) {
         for (i = 0; i < s.fsetPcm.dataNum * s.fsetPcm.dataSize; i++) {
             readBuff->ReadU32();
@@ -2536,13 +2484,8 @@ void ccStream::DecodeF_Material()
     if (mma) {
         for (i = 0; i < mma->substNum; i++) {
             material = mma->substTbl[i];
-#ifdef VERSION_US
-            material->u = static_cast<short>(s.u) - material->chunk->cropU;
-            material->v = static_cast<short>(s.v) - material->chunk->cropV;
-#else
             material->u = static_cast<unsigned short>(s.u) - material->chunk->cropU;
             material->v = static_cast<unsigned short>(s.v) - material->chunk->cropV;
-#endif
         }
     }
 }
@@ -3470,7 +3413,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         sceVu0CopyVector(light0->color, s0->color);
         light0->intensity = s0->inten;
         ccSys->spadAdrs = (upointer)s0;
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1)
 #endif
         break;
@@ -3498,7 +3441,7 @@ void ccAnm::SetAnmCtrlWork(ccAnmCtrlWork* wp, int time)
         light1->fallOff = s1->falof;
         light1->fallOff2 = light1->fallOff * light1->fallOff;
         ccSys->spadAdrs = (upointer)s1;
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
         break;
@@ -3578,9 +3521,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
 {
     unsigned int i;
     unsigned int j;
-#ifndef VERSION_JP
     unsigned int matNo;
-#endif
     ccAnmClumpList* cl;
     ccObj* obj;
     ccModel* model;
@@ -3591,17 +3532,9 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
     ccAnmIndex* l_anmIndex;
     ccCoord* coord;
     ccModel** modelTblP0;
-#ifdef VERSION_JP
-    int k;
-    ccEffObj* eff;
-    ccPart* part;
-#endif
     ccLight* light;
     ccModel** modelTblP1;
     ccModelChunk* modelChunk;
-#ifdef VERSION_JP
-    short pn;
-#endif
     static ccModel* modelTbl[64];
 
     if (anmIndex) {
@@ -3686,11 +3619,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
     }
 
     modelTblP0 = modelTbl;
-#ifdef VERSION_JP
-    k = 0;
-#else
     matNo = 0;
-#endif
     for (i = 0; i < l_indexNum; i++) {
         if (l_anmIndex[i].flag & 1) {
             index = l_indexTbl[i];
@@ -3713,21 +3642,11 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
                 }
                 break;
             case 0xE00:
-#ifdef VERSION_JP
-                eff = new ccEffObj((ccEffChunk*)index->chunk);
-                l_anmIndex[i].subst = eff;
-#else
                 l_anmIndex[i].subst = new ccEffObj((ccEffChunk*)index->chunk);
-#endif
                 l_anmIndex[i].flag |= 6;
                 break;
             case 0xD00:
-#ifdef VERSION_JP
-                part = new ccPart((ccPartChunk*)index->chunk);
-                l_anmIndex[i].subst = part;
-#else
                 l_anmIndex[i].subst = new ccPart((ccPartChunk*)index->chunk);
-#endif
                 l_anmIndex[i].flag |= 2;
                 break;
             case 0x800:
@@ -3754,11 +3673,7 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
                 }
                 break;
             case 0x200:
-#ifdef VERSION_JP
-                l_anmIndex[i].subst = &modifyMat->modifyMatTbl[k++];
-#else
                 l_anmIndex[i].subst = &modifyMat->modifyMatTbl[matNo++];
-#endif
                 break;
             }
         }
@@ -3782,16 +3697,9 @@ void ccAnm::SetAnm(ccAnmChunk* l_anmChunk, unsigned int)
 
     for (i = 0; i < l_indexNum; i++) {
         if (l_anmIndex[i].flag & 2) {
-#ifdef VERSION_JP
-            pn = l_anmChunk->parentTbl[i];
-            if (pn != -1) {
-                ((ccCoord*)l_anmIndex[i].subst)->parent = (ccCoord*)l_anmIndex[pn].subst;
-            }
-#else
             if (l_anmChunk->parentTbl[i] != -1) {
                 ((ccCoord*)l_anmIndex[i].subst)->parent = (ccCoord*)l_anmIndex[l_anmChunk->parentTbl[i]].subst;
             }
-#endif
             else {
                 ((ccCoord*)l_anmIndex[i].subst)->parent = this;
             }
@@ -4112,11 +4020,7 @@ void ccAnm::SetShadowSw(int sw)
 
 static inline void SetEffectFog(ccEffObj* object, int sw)
 {
-#ifdef VERSION_US
-    object->eff.SetPrim(FogPrim(object->eff.GetPrim(), sw));
-#else
     object->eff.prim = (object->eff.prim & ~0x20ULL) | ((ulong)sw << 5);
-#endif
 }
 
 void ccAnm::SetFogSw(int sw)
@@ -4135,7 +4039,6 @@ void ccAnm::SetFogSw(int sw)
     }
 }
 
-#ifndef VERSION_JP
 void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
 {
     for (int i = 0; i < anmChunk->indexNum; i++) {
@@ -4149,7 +4052,6 @@ void ccAnm::SetRenderState(CC_RENDER_STATE_TYPE state, int value)
         }
     }
 }
-#endif
 
 inline void ccModel::SetBlendType(int type)
 {
@@ -4164,7 +4066,6 @@ inline void ccModel::SetBlendType(int type)
     }
 }
 
-#ifndef VERSION_US
 // FAKEMATCH: pass alphaBlendTbl[type] before type so MWCC 3.0b38 assigns $s2 to &alphaBlendTbl[type] and $s1 to type.
 static inline void SetModelBlendType(ccModel* m, ulong alphaVal, int type)
 {
@@ -4178,7 +4079,6 @@ static inline void SetModelBlendType(ccModel* m, ulong alphaVal, int type)
         m->flag |= 0x20;
     }
 }
-#endif
 
 void ccAnm::SetBlendType(unsigned char type)
 {
@@ -4187,11 +4087,7 @@ void ccAnm::SetBlendType(unsigned char type)
         switch (anmIndex[i].ccstag) {
         case 0x100:
             if (((ccObj*)anmIndex[i].subst)->model) {
-#ifdef VERSION_US
-                ((ccObj*)anmIndex[i].subst)->model->SetBlendType(type);
-#else
                 SetModelBlendType(((ccObj*)anmIndex[i].subst)->model, alphaBlendTbl[type], type);
-#endif
             }
             break;
         case 0xE00:

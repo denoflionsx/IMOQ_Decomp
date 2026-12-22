@@ -34,10 +34,6 @@ ccChunkName e4w1AnmTbl[11] = {
 };
 
 static ccEnemyWpInfo e4x1WpInfo[2] = {
-#ifdef VERSION_JP
-    { "", "OBJ_e4x1rod1", 214, 1.0f, 0.0f, 1, 16, 4, { { 0.0f, -10.0f, 0.0f, 1.0f }, { 0.0f, -30.0f, 0.0f, 1.0f }, { 0.0f, -50.0f, 0.0f, 1.0f }, { 0.0f, -70.0f, 0.0f, 1.0f } } },
-    { "", "OBJ_t0 r foot", 342, 1.0f, 0.0f, 1, 16, 4, { { 0.0f, 0.0f, 0.0f, 1.0f }, { 50.0f, -20.0f, 0.0f, 1.0f }, { 100.0f, -60.0f, 0.0f, 1.0f }, { 150.0f, -120.0f, 0.0f, 1.0f } } },
-#else
     { "",
       "OBJ_e4x1rod1",
       0xD6,
@@ -56,23 +52,14 @@ static ccEnemyWpInfo e4x1WpInfo[2] = {
       16,
       4,
       { { 0.0f, 0.0f, 0.0f, 1.0f }, { 30.0f, 40.0f, 0.0f, 1.0f }, { 60.0f, 40.0f, 0.0f, 1.0f }, { 90.0f, 0.0f, 0.0f, 1.0f } } },
-#endif
 };
 
 static ccEnemyWpInfo e4m1WpInfo[1] = {
-#ifdef VERSION_JP
-    { "", "OBJ_e4m1rod1", 8082, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 50.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } },
-#else
     { "", "OBJ_e4m1rod1", 0x1F92, 0.6f, 0.0f, 0, 1, 1, { { 0.0f, 0.0f, 60.0f, 1.0f } } },
-#endif
 };
 
 static ccEnemyWpInfo e4w1WpInfo[1] = {
-#ifdef VERSION_JP
-    { "", "OBJ_e4w1rod1", 8082, 0.7f, 0.0f, 0, 1, 1, { { 10.0f, 0.0f, 100.0f, 1.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f, 0.0f } } },
-#else
     { "", "OBJ_e4w1rod1", 0x1F92, 0.7f, 0.0f, 0, 1, 1, { { 20.0f, 0.0f, 150.0f, 1.0f } } },
-#endif
 };
 
 static void ccDestEnemy4(ccEntryObj* obj);
@@ -242,16 +229,13 @@ void ccEnemy4::action()
         moveFlag = 1;
     }
 
-#ifndef VERSION_JP
     else if (anmNum == 2 || anmNum == 3) {
         moveFlag = 2;
     }
-#endif
     else {
         moveFlag = 0;
     }
 
-#ifndef VERSION_JP
     if (moveFlag == 1) {
         float dd;
         dd = fabs(ccPiLimit(mdirc[2] - dirc[2]));
@@ -264,17 +248,13 @@ void ccEnemy4::action()
             ccSetRad(&dirc[2], mdirc[2], dd);
         }
     }
-#endif
 }
 
 void ccEnemy4::moveE4()
 {
-#ifdef VERSION_JP
-    float dd;
-#endif
     switch (actNum) {
     case 0:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
         if (targetFlag) {
@@ -285,7 +265,7 @@ void ccEnemy4::moveE4()
         }
         break;
     case 2:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 0, 1, 1)
 #endif
         if (!(actCnt & 0xF)) {
@@ -296,7 +276,7 @@ void ccEnemy4::moveE4()
     case 3:
 
         if (targetFlag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
             actFollow(targetDirc, 0.03f, maxSpd, 0.02f, 1.5f);
@@ -317,26 +297,17 @@ void ccEnemy4::moveE4()
             break;
         }
 
-#ifdef VERSION_JP
-        dd = fabs(ccPiLimit(mdirc[2] - dirc[2]));
-        if (dd > 0.7853982f) {
-            ccSetRad(&dirc[2], mdirc[2], 0.5f);
-            dd /= 1.4137167f;
-            ccSetDist(&speed, 0.0f, 0.5f * dd);
-        }
-#endif
-
         break;
     case 4:
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 1, 1)
 #endif
 
         actFollow(baseDirc, 0.06f, 0.5f * maxSpd, 0.1f, 1.0f);
         break;
     case 5:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1, 1, 0, 0, 1)
 #endif
         if (targetFlag) {
@@ -349,10 +320,9 @@ void ccEnemy4::moveE4()
     case 6:
 
         if (targetFlag) {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 1)
 #endif
-
             actFollow(targetDirc, 0.08f, 0.0f, 0.3f, 0.0f);
         }
 

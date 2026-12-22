@@ -47,7 +47,7 @@ short Skill_VARIOUS_INIS[7] = { 156, 157, 158, 159, 160, 161, 162 };
 
 short Skill_DOWNER_INIS[12] = { 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174 };
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
@@ -98,13 +98,11 @@ void ccThBoss02(ccTscb* tscb)
     }
 }
 
-#ifndef VERSION_US
 // FAKEMATCH: preserve v0/v1 load order in MWCC 3.0b38
 static inline void SetBlurAbgr(ccBossBlur* b, unsigned int c)
 {
     b->m_abgr = c;
 }
-#endif
 
 ccBoss02::ccBoss02()
 {
@@ -154,11 +152,7 @@ ccBoss02::ccBoss02()
     MAXRangeY = 2200.0f;
 
     Num = 0;
-#ifdef VERSION_JP
-    PAT_NUM = sizeof(Pattern) / sizeof(Pattern[0]);
-#else
     PAT_NUM = 150;
-#endif
 
     PatEndMode[0] = -1;
     PatEndMode[1] = -1;
@@ -228,11 +222,7 @@ ccBoss02::ccBoss02()
 
     bossBlur = &_g_bossEffManager->m_blur;
     bossBlur->Enable();
-#ifdef VERSION_US
-    bossBlur->m_abgr = DefaultARGB;
-#else
     SetBlurAbgr(bossBlur, DefaultARGB);
-#endif
     bossBlur->SetScale(1.01f);
     bossBlur->SetRot(0.02f);
 
@@ -390,23 +380,23 @@ void ccBoss02::Action()
         case 0:
             anm->frameSpd = 0xF00;
             actProccess++;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            SetBlurAbgr(bossBlur, ExARGB);
-#else
+#ifdef VERSION_JP
             bossBlur->m_abgr = ExARGB;
+#else
+            SetBlurAbgr(bossBlur, ExARGB);
 #endif
             return;
         case 1:
 
             if (actCount++ < 121) {
                 if (anmStatus) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+                    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
+#else
                     {
                         const char* anmName = actAnmTbl[actNum];
                         anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmName, 0), 0);
                     }
-#else
-                    anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(actAnmTbl[actNum], 0), 0);
 #endif
                     dirCou = RandDir();
                     ccSeOn3DNote(195, pos, dirCou + 67);
@@ -415,10 +405,10 @@ void ccBoss02::Action()
                 break;
             }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            SetBlurAbgr(bossBlur, DefaultARGB);
-#else
+#ifdef VERSION_JP
             bossBlur->m_abgr = DefaultARGB;
+#else
+            SetBlurAbgr(bossBlur, DefaultARGB);
 #endif
             anm->frameSpd = 256;
             actProccess++;
@@ -428,7 +418,7 @@ void ccBoss02::Action()
         }
         break;
     case BOSS_ACT_ATK0:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
 
@@ -481,7 +471,7 @@ void ccBoss02::Action()
         SetCameraEyes();
         switch (actProccess) {
         case 0:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
             SpdDown(0.0f, 5.0f);
@@ -491,7 +481,7 @@ void ccBoss02::Action()
 
         break;
     case BOSS_ACT_ATK2:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
 
@@ -632,7 +622,7 @@ void ccBoss02::Action()
         NO = -1;
         return;
     case BOSS_ACT_EPITAPH_ATK:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
 
@@ -735,26 +725,7 @@ void ccBoss02::Main()
     centerDist = ccGetDist(posP, centerPosP);
     centerDirc = ccGetDirc(posP, centerPosP);
 
-    if (stop) {
-        stopCount++;
-        if (stopCount > 60) {
-            stopCount = 0;
-            stop = 0;
-        }
-        moveSpd = 0.0f;
-    }
-    else {
-        stopCount = 0;
-    }
-
-    Think();
-
-    Action();
-
-#ifndef VERSION_JP
-    Move();
-#endif
-
+#ifdef VERSION_JP
     if (lockPlayer) {
         for (i = 0; i < 3; i++) {
             ch = ccPartyManager.GetMemberChar(i);
@@ -779,9 +750,51 @@ void ccBoss02::Main()
         bReserveForbidMenu = 0;
         bReserveForbidChatExcept = 0;
     }
+#endif
 
-#ifdef VERSION_JP
+    if (stop) {
+        stopCount++;
+        if (stopCount > 60) {
+            stopCount = 0;
+            stop = 0;
+        }
+        moveSpd = 0.0f;
+    }
+    else {
+        stopCount = 0;
+    }
+
+    Think();
+
+    Action();
+
     Move();
+
+#ifndef VERSION_JP
+    if (lockPlayer) {
+        for (i = 0; i < 3; i++) {
+            ch = ccPartyManager.GetMemberChar(i);
+            if (ccCheckTarget(ch)) {
+                ch->EntryAffect(this, 5, 0x7FFF, 0, 0);
+            }
+        }
+
+        if ((bReserveForbidMenu == 1 ? 1 : 0) && !ccMenu->forbid && ccMenu->CheckMenuType() == -1) {
+            ccMenu->SetMenuForbid(1);
+            if (bReserveForbidChatExcept) {
+                ccMenu->forbidChatExcept = 1;
+            }
+            bReserveForbidMenu = 0;
+            bReserveForbidChatExcept = 0;
+        }
+    }
+
+    else if ((bReserveForbidMenu == -1 ? 1 : 0) && ccMenu->CheckMenuType() == -1) {
+        ccMenu->forbid = 0;
+        ccMenu->forbidChatExcept = 0;
+        bReserveForbidMenu = 0;
+        bReserveForbidChatExcept = 0;
+    }
 #endif
 
     if (bossCam && bossCamSW) {
@@ -833,11 +846,7 @@ void ccBoss02::Affect()
     case 3:
 
         if (!checkPartyAnnihilation() && !compulsionGameOver) {
-#ifdef VERSION_US
-            ccEntryFlyFontNew(2, (int)p0, pos, this);
-#else
             ccEntryFlyFontNew(2, p0, pos, this);
-#endif
 
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
@@ -1568,9 +1577,6 @@ void ccBoss02::Pattern05(int dist)
         }
     }
 
-#ifdef VERSION_US
-#pragma stale_hascall(0, 1)
-#endif
     SpdUp(200.0f, 30.0f);
 
     if (CheckRange(pos) == 1) {
@@ -1590,7 +1596,7 @@ void ccBoss02::Pattern05(int dist)
 void ccBoss02::Pattern06()
 {
     moveDirc = targetDirc;
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 0, 0, 1)
 #endif
     if (targetDist <= 500.0f) {
@@ -1611,19 +1617,13 @@ void ccBoss02::Pattern07()
     sceVu0FMATRIX Mat;
     sceVu0FVECTOR Test;
     sceVu0FVECTOR sub;
-#ifdef VERSION_JP
-    const float RotPoint = 18.0f;
-#else
     float RotPoint;
-#endif
     sceVu0UnitVector(Test);
     sceVu0UnitVector(sub);
 
     sceVu0UnitMatrix(Mat);
 
-#ifndef VERSION_JP
     RotPoint = 18.0f;
-#endif
 
     if (EnyFlg) {
         moveSpd = 0.0f;
@@ -1732,15 +1732,9 @@ void ccBoss02::Pattern10()
     sceVu0FMATRIX Mat;
     sceVu0FVECTOR Test;
     sceVu0FVECTOR sub;
-#ifdef VERSION_JP
-    const int WaitCount = 40;
-    const float RotPoint = 3.1415927f / 8.0f;
-    const float APoint = 0.02f;
-#else
     int WaitCount;
     float RotPoint;
     float APoint;
-#endif
     float Zrot;
 
     sceVu0UnitVector(Test);
@@ -1748,34 +1742,26 @@ void ccBoss02::Pattern10()
 
     sceVu0UnitMatrix(Mat);
 
+    WaitCount = 40;
+
+    RotPoint = 8.0f;
+    APoint = 0.02f;
 #ifdef VERSION_JP
     Zrot = 0.0f;
-#elif defined(VERSION_US)
-    WaitCount = 40;
-
-    RotPoint = 8.0f;
-    APoint = 0.02f;
-    Zrot = 0.0f;
-#else
-    WaitCount = 40;
-
-    RotPoint = 8.0f;
-    APoint = 0.02f;
 #endif
-
     switch (EscapeActCou) {
     case 0:
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        moveSpd = 0.0f;
-        moveDirc = 0.0f;
-        Rot = dirc[2];
-        SubRot = 0.0f;
-#else
+#ifdef VERSION_JP
         moveSpd = Zrot;
         moveDirc = Zrot;
         Rot = dirc[2];
         SubRot = Zrot;
+#else
+        moveSpd = 0.0f;
+        moveDirc = 0.0f;
+        Rot = dirc[2];
+        SubRot = 0.0f;
 #endif
         EnyFlg = 0;
         Alpha = 1.0f;
@@ -1826,9 +1812,7 @@ void ccBoss02::Pattern10()
         break;
     case 2:
 
-#ifndef VERSION_JP
         RotPoint = 3.1415927f / RotPoint;
-#endif
         Rot += RotPoint;
 
         if (!(Rot <= 3.1415927f)) {
@@ -1858,9 +1842,7 @@ void ccBoss02::Pattern10()
     case 3:
 
         Alpha += APoint;
-#ifndef VERSION_JP
         RotPoint = 3.1415927f / RotPoint;
-#endif
         Rot += RotPoint;
 
         if (!(Rot <= 3.1415927f)) {
@@ -1970,19 +1952,17 @@ void ccBoss02::Pattern11(int dist)
         return;
     }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
 #endif
     SpdUp(250.0f, 5.0f);
 }
 
-#ifndef VERSION_US
 // FAKEMATCH: preserve add.s operand order in MWCC 3.0b38
 static inline float AddF(float a, float b)
 {
     return a + b;
 }
-#endif
 
 void ccBoss02::SkillAttack()
 {
@@ -2003,11 +1983,6 @@ void ccBoss02::SkillAttack()
     }
     if (cou++ == 90) {
 #ifdef VERSION_JP
-        bossBlur->m_abgr = DefaultARGB;
-#elif defined(VERSION_US)
-        if (_g_bossEffManager) {
-            _g_bossEffManager->OffCinemaMode();
-        }
         bossBlur->m_abgr = DefaultARGB;
 #else
         if (_g_bossEffManager) {
@@ -2043,7 +2018,7 @@ void ccBoss02::SkillAttack()
         ccSeOn3D(225, targetPos);
         ccSeOn3D(225, targetPos);
 #ifdef VERSION_JP
-        ccSeOn3D(235, targetPos);
+        ccSeOn3D(241, targetPos);
 #else
         ccSeOn3D(257, targetPos);
 #endif
@@ -2098,10 +2073,10 @@ void ccBoss02::SkillAttack()
         }
     }
     else {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bossCam->Xrot = AddF(0.01f, bossCam->Xrot);
-#else
+#ifdef VERSION_JP
         bossCam->Xrot = 0.01f + bossCam->Xrot;
+#else
+        bossCam->Xrot = AddF(0.01f, bossCam->Xrot);
 #endif
     }
 }
@@ -2212,11 +2187,7 @@ void ccBoss02::ParticularCount()
     case 14:
     case 15:
         cou++;
-#ifdef VERSION_US
-        return;
-#else
         break;
-#endif
     }
 }
 
@@ -2250,12 +2221,12 @@ void ccBoss02::CharALLHold()
 
 void ccBoss02::CharRangeHold()
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int range;
+#ifdef VERSION_JP
     int i;
+    int range;
 #else
-    int i;
     int range;
+    int i;
 #endif
 
     range = SkAtk->targetRange;
@@ -2359,10 +2330,10 @@ void ccBoss02::MagicSquare()
 
         cou = 1;
         EnyFlg = 0;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        SetBlurAbgr(bossBlur, ExARGB);
-#else
+#ifdef VERSION_JP
         bossBlur->m_abgr = ExARGB;
+#else
+        SetBlurAbgr(bossBlur, ExARGB);
 #endif
 
         CamDist = ccGetDist(CamPos, pos);
@@ -2394,9 +2365,6 @@ void ccBoss02::MagicSquare()
 #ifdef VERSION_JP
             bossBlur->m_abgr = DefaultARGB;
             EraseCmndTarget();
-#elif defined(VERSION_US)
-            bossBlur->m_abgr = DefaultARGB;
-            HideCommandTarget(this);
 #else
             SetBlurAbgr(bossBlur, DefaultARGB);
             HideCommandTarget(this);
@@ -2557,6 +2525,9 @@ void ccBoss02::EnemyAttack()
 
 void ccBoss02::AllAttack()
 {
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+#endif
     ccEffSamonRing* Sub1;
     sceVu0FVECTOR Trot, Tsca;
     sceVu0FVECTOR Spoint;
@@ -2592,10 +2563,6 @@ void ccBoss02::AllAttack()
         if (actCount < 51) {
             bossCam->QuakeCam(QuakeVector);
         }
-
-#ifdef VERSION_US
-#pragma stale_hascall(0, 0, 0, 1, 0, 1)
-#endif
         if (actCount == 3) {
             scFadeDef->EntryFlash(30, 0x80FFFFFF, 0.0f, 0.0f, LAYER_W, LAYER_H);
             ccBossEffWaveShockCreate(pos, dirc, 1.0f);
@@ -2675,16 +2642,7 @@ void ccBoss02::IceAttack()
     sceVu0UnitVector(Vec[2]);
     sceVu0UnitVector(Vec[3]);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    Rot = dirc[2] + ccRandF(0.2f);
-
-    if (!(Rot <= 3.1415927f)) {
-        Rot -= 6.2831855f;
-    }
-    if (Rot < -3.1415927f) {
-        Rot += 6.2831855f;
-    }
-#else
+#ifdef VERSION_JP
     Y = dirc[2] + ccRandF(0.2f);
 
     if (!(Y <= 3.1415927f)) {
@@ -2693,6 +2651,15 @@ void ccBoss02::IceAttack()
     if (Y < -3.1415927f) {
         Y += 6.2831855f;
     }
+#else
+    Rot = dirc[2] + ccRandF(0.2f);
+
+    if (!(Rot <= 3.1415927f)) {
+        Rot -= 6.2831855f;
+    }
+    if (Rot < -3.1415927f) {
+        Rot += 6.2831855f;
+    }
 #endif
 
     sceVu0CopyVector(Vec[0], pos);
@@ -2700,11 +2667,7 @@ void ccBoss02::IceAttack()
     for (n = 0; n < 3; n++) {
         sceVu0UnitMatrix(Mat);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        Vec[1][0] = abs((float)((ccRand() % 5) * 100 + 1200));
-
-        Vec[2][0] = abs((float)((ccRand() % 6) * 100));
-#else
+#ifdef VERSION_JP
         Y = (ccRand() % 5) * 100 + 1200;
         Y = abs(Y);
         Vec[1][0] = Y;
@@ -2712,6 +2675,10 @@ void ccBoss02::IceAttack()
         Z = (ccRand() % 6) * 100;
         Z = abs(Z);
         Vec[2][0] = Z;
+#else
+        Vec[1][0] = abs((float)((ccRand() % 5) * 100 + 1200));
+
+        Vec[2][0] = abs((float)((ccRand() % 6) * 100));
 #endif
 
         Y = (ccRand() % 5) * 100;
@@ -2798,11 +2765,7 @@ void ccBoss02::ThunderAttack()
     for (n = 0; n < 3; n++) {
         sceVu0UnitMatrix(Mat);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        Vec[1][0] = abs((float)((ccRand() % 5) * 100 + 1200));
-
-        Vec[2][0] = abs((float)((ccRand() % 6) * 100));
-#else
+#ifdef VERSION_JP
         Y = (ccRand() % 5) * 100 + 1200;
         Y = abs(Y);
         Vec[1][0] = Y;
@@ -2810,6 +2773,10 @@ void ccBoss02::ThunderAttack()
         Z = (ccRand() % 6) * 100;
         Z = abs(Z);
         Vec[2][0] = Z;
+#else
+        Vec[1][0] = abs((float)((ccRand() % 5) * 100 + 1200));
+
+        Vec[2][0] = abs((float)((ccRand() % 6) * 100));
 #endif
 
         Y = (ccRand() % 5) * 100;
@@ -2893,11 +2860,7 @@ void ccBoss02::BlazeAttack()
     for (n = 0; n < 3; n++) {
         sceVu0UnitMatrix(Mat);
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        Vec[1][0] = abs((float)((ccRand() % 5) * 100 + 1200));
-
-        Vec[2][0] = abs((float)((ccRand() % 6) * 100));
-#else
+#ifdef VERSION_JP
         Y = (ccRand() % 5) * 100 + 1200;
         Y = abs(Y);
         Vec[1][0] = Y;
@@ -2905,6 +2868,10 @@ void ccBoss02::BlazeAttack()
         Z = (ccRand() % 6) * 100;
         Z = abs(Z);
         Vec[2][0] = Z;
+#else
+        Vec[1][0] = abs((float)((ccRand() % 5) * 100 + 1200));
+
+        Vec[2][0] = abs((float)((ccRand() % 6) * 100));
 #endif
 
         Y = (ccRand() % 5) * 100;
@@ -3092,11 +3059,7 @@ void ccBoss02Slave::EnemyAttackStream(int ID)
 
     case 2:
         OpenBossMenuStream(ccMenu, 41);
-#ifdef VERSION_US
-        return;
-#else
         break;
-#endif
     }
 }
 
@@ -3118,21 +3081,7 @@ void ccBoss02Slave::SetStartPosition()
     sceVu0FMATRIX Mat;
     sceVu0FVECTOR spd;
     sceVu0FVECTOR CamRot;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    float Yrot;
-    float ObjRot;
-
-    cameraGetRot(CamRot, camID);
-    ObjRot = 3.1415927f + CamRot[2];
-    if (!(ObjRot <= 3.1415927f)) {
-        ObjRot -= 6.2831855f;
-    }
-    if (ObjRot < -3.1415927f) {
-        ObjRot += 6.2831855f;
-    }
-
-    dirc[2] = ObjRot;
-#else
+#ifdef VERSION_JP
     float ObjRot;
     float Yrot;
 
@@ -3146,6 +3095,20 @@ void ccBoss02Slave::SetStartPosition()
     }
 
     dirc[2] = Yrot;
+#else
+    float Yrot;
+    float ObjRot;
+
+    cameraGetRot(CamRot, camID);
+    ObjRot = 3.1415927f + CamRot[2];
+    if (!(ObjRot <= 3.1415927f)) {
+        ObjRot -= 6.2831855f;
+    }
+    if (ObjRot < -3.1415927f) {
+        ObjRot += 6.2831855f;
+    }
+
+    dirc[2] = ObjRot;
 #endif
     sceVu0UnitMatrix(Mat);
     sceVu0UnitVector(spd);
@@ -3154,10 +3117,10 @@ void ccBoss02Slave::SetStartPosition()
     case 0:
         spd[2] += 500.0f;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        sceVu0RotMatrixZ(Mat, Mat, ObjRot);
-#else
+#ifdef VERSION_JP
         sceVu0RotMatrixZ(Mat, Mat, Yrot);
+#else
+        sceVu0RotMatrixZ(Mat, Mat, ObjRot);
 #endif
         sceVu0ApplyMatrix(spd, Mat, spd);
         sceVu0AddVector(pos, pos, spd);
@@ -3184,10 +3147,10 @@ void ccBoss02Slave::SetStartPosition()
         spd[2] += 500.0f;
 
         sceVu0RotMatrixZ(Mat, Mat, -3.1415927f);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        sceVu0RotMatrixZ(Mat, Mat, ObjRot);
-#else
+#ifdef VERSION_JP
         sceVu0RotMatrixZ(Mat, Mat, Yrot);
+#else
+        sceVu0RotMatrixZ(Mat, Mat, ObjRot);
 #endif
         sceVu0ApplyMatrix(spd, Mat, spd);
         sceVu0AddVector(pos, spd, pos);
@@ -3211,10 +3174,10 @@ void ccBoss02Slave::SetStartPosition()
         spd[2] = 500.0f;
 
         sceVu0RotMatrixZ(Mat, Mat, -3.1415927f);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        sceVu0RotMatrixZ(Mat, Mat, ObjRot);
-#else
+#ifdef VERSION_JP
         sceVu0RotMatrixZ(Mat, Mat, Yrot);
+#else
+        sceVu0RotMatrixZ(Mat, Mat, ObjRot);
 #endif
         sceVu0ApplyMatrix(spd, Mat, spd);
         sceVu0AddVector(pos, spd, pos);
@@ -3231,11 +3194,7 @@ void ccBoss02Slave::SetStartPosition()
 
         sceVu0CopyVector(Pos, pos);
         Pos[2] += 150.0f;
-#ifdef VERSION_US
-        return;
-#else
         break;
-#endif
     }
 }
 
@@ -3343,12 +3302,7 @@ void ccBoss02Slave::Think()
                 actAnmTbl = 0;
             }
         }
-
-#ifdef VERSION_US
-        return;
-#else
         break;
-#endif
     }
 }
 

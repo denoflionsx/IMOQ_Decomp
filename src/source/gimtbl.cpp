@@ -9,7 +9,7 @@ ccChar* ccEntryGimSymbol(ccEntry* ent);
 ccChar* ccEntryGimEtc(ccEntry* ent);
 ccChar* ccEntryGimFood(ccEntry* ent);
 ccChar* ccEntryGimIdol(ccEntry* ent);
-ccChar* ccEntryGimPgflag(ccEntry* entry);
+ccChar* ccEntryGimPgflag(ccEntry* ent);
 #endif
 
 #include "source/gimtbl_text.inc"

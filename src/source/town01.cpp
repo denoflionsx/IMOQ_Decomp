@@ -65,13 +65,13 @@ LIGHT_INFO town00Light[6] = {
 static const float mapX = 340.0f;
 static const float mapY = 36.0f;
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
 inline void SetMapFrame(ccLayer* l)
 {
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(1, 0, 0, 1, 0, 1, 0, 1)
 #endif
     l->view->SetFrame(340.0f, 36.0f, 160.0f, 160.0f, 80.0f, 80.0f, 1.0f, 1.0f);
@@ -138,10 +138,10 @@ ROOTTOWN01::ROOTTOWN01()
         anmArray[i] = new STATICOBJECT(ccs, &RT_OBJTABLE00[i]);
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    bg = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1bac1"));
-#else
+#ifdef VERSION_JP
     bg = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1bac1", 0));
+#else
+    bg = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1bac1"));
 #endif
     bg->SetFogSw(0);
 
@@ -150,14 +150,14 @@ ROOTTOWN01::ROOTTOWN01()
     cbg[2] = 0;
 
     if (saveData->crisis) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        cbg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_1"));
-        cbg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_2"));
-        cbg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_3"));
-#else
+#ifdef VERSION_JP
         cbg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_1", 0));
         cbg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_2", 0));
         cbg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_sr1dat1_3", 0));
+#else
+        cbg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_1"));
+        cbg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_2"));
+        cbg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_sr1dat1_3"));
 #endif
         cbg[0]->SetFogSw(0);
         cbg[1]->SetFogSw(0);
@@ -197,9 +197,7 @@ ROOTTOWN01::ROOTTOWN01()
     ChangeTexOf(obj, texChunk, 0);
     waterObj[0] = obj;
 
-#ifndef VERSION_JP
     map[3] = 0;
-#endif
     if (saveData->crisis) {
         map[0] = new ccMask(0x80, 0x20);
         map[0]->layer = worldman->mapLayer;
@@ -664,12 +662,12 @@ inline void ObjPos(ccObj* o, float* pos)
 
 inline int NearestWater(ccObj** obj, float* pos, float* cpos)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    int n;
+#ifdef VERSION_JP
     int k;
+    int n;
 #else
-    int k;
     int n;
+    int k;
 #endif
     float d;
     float dist;
@@ -691,7 +689,7 @@ inline int NearestWater(ccObj** obj, float* pos, float* cpos)
 void ROOTTOWN01::Draw()
 {
     static float u = 0.0f;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     int k;
     int n;
 #endif
@@ -718,7 +716,9 @@ void ROOTTOWN01::Draw()
     cpos[0] = cx;
     cpos[1] = cy;
     cpos[2] = 0.0f;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    ObjPos(waterObj[NearestWater(waterObj, pos, cpos)], pos);
+#else
     {
         float d;
         n = 0;
@@ -733,8 +733,6 @@ void ROOTTOWN01::Draw()
         }
         ObjPos(waterObj[n], pos);
     }
-#else
-    ObjPos(waterObj[NearestWater(waterObj, pos, cpos)], pos);
 #endif
 
     worldman->SetActiveLayer(1);

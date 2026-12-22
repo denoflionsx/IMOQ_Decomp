@@ -17,27 +17,23 @@ public:
     /* 0x04 */ int cloudFlag;
     /* 0x08 */ float cx;
     /* 0x0C */ float cy;
-#ifdef VERSION_JP
-    /* 0x10 */ ccMask* map[3];
-#else
     /* 0x10 */ ccMask* map[4];
-#endif
-    /* 0x20, JP 0x1C */ int lightNum;
-    /* 0x24, JP 0x20 */ ccLight* lightList[20];
-    /* 0x74, JP 0x70 */ ccClump* cbg[3];
-    /* 0x80, JP 0x7C */ int mapw;
-    /* 0x84, JP 0x80 */ int maph;
-    /* 0x88, JP 0x84 */ float stepw;
-    /* 0x8C, JP 0x88 */ float steph;
-    /* 0x90, JP 0x8C */ ccBltGrpChunk* bgTexGrp;
-    /* 0x94, JP 0x90 */ ccBltGrpChunk* objTexGrp;
-    /* 0x98, JP 0x94 */ ccBltGrpChunk* objTexGrp2;
-    /* 0x9C, JP 0x98 */ ccBltGrpChunk* floorTexGrp;
-    /* 0xA0, JP 0x9C */ ccAnm* lgtAnm;
-    /* 0xA4, JP 0xA0 */ STATICMODEL* modelArray[50];
-    /* 0x16C, JP 0x168 */ STATICOBJECT* anmArray[15];
-    /* 0x1A8, JP 0x1A4 */ ccStream* ccs;
-    /* 0x1AC, JP 0x1A8 */ ccClump* bg;
+    /* 0x20 */ int lightNum;
+    /* 0x24 */ ccLight* lightList[20];
+    /* 0x74 */ ccClump* cbg[3];
+    /* 0x80 */ int mapw;
+    /* 0x84 */ int maph;
+    /* 0x88 */ float stepw;
+    /* 0x8C */ float steph;
+    /* 0x90 */ ccBltGrpChunk* bgTexGrp;
+    /* 0x94 */ ccBltGrpChunk* objTexGrp;
+    /* 0x98 */ ccBltGrpChunk* objTexGrp2;
+    /* 0x9C */ ccBltGrpChunk* floorTexGrp;
+    /* 0xA0 */ ccAnm* lgtAnm;
+    /* 0xA4 */ STATICMODEL* modelArray[50];
+    /* 0x16C */ STATICOBJECT* anmArray[15];
+    /* 0x1A8 */ ccStream* ccs;
+    /* 0x1AC */ ccClump* bg;
 
     ~ROOTTOWN();
     void SetCenter(float x, float y);
@@ -70,14 +66,9 @@ public:
     virtual void DrawFloor(float*)
     {
     }
-
-    /* 0x1B0, JP 0x1AC: vtable pointer */
-}; /* size 0x1b4, JP 0x1B0 */
-#ifdef VERSION_JP
-typedef char check_size_ROOTTOWN[sizeof(ROOTTOWN) == 0x1B0 ? 1 : -1];
-#else
+    /* 0x1B0: vtable pointer */
+}; /* size 0x1b4 */
 typedef char check_size_ROOTTOWN[sizeof(ROOTTOWN) == 0x1b4 ? 1 : -1];
-#endif
 
 class ICONPOS {
 public:

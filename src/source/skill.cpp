@@ -115,23 +115,13 @@ int ccSkillCheck(ccChar* cp)
 
         if (sp->creator == cp && sp->ID && sp->endFlag == 0) {
             if (TypeOf(cp) & 0x0700000F) {
-#ifdef VERSION_JP
-                if (sp->unwired == 1 || (ccGetSkillParam(sp->ID)->type & 1) ||
-                    ((ccGetSkillParam(sp->ID)->type & 2) && plw.pw->actNum == 17) || plw.pw->actNum == 18) {
-                    return sp->ID;
-                }
-#else
                 if (sp->ID == cp->skillID) {
                     return sp->ID;
                 }
-#endif
             }
-
-#ifndef VERSION_JP
             else {
                 return sp->ID;
             }
-#endif
         }
 
         sp = np;
@@ -202,18 +192,18 @@ int ccSkillAttributeCheck(ccSkillParam* param)
 
 int ccSkillCostConsume(ccChar* cp, ccSkillParam* param)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    if (param->cost > cp->SP) {
-        return 0;
-    }
-
-    cp->SP = cp->SP - param->cost;
-#else
+#ifdef VERSION_JP
     if (cp->SP < param->cost) {
         return 0;
     }
 
     cp->SP -= param->cost;
+#else
+    if (param->cost > cp->SP) {
+        return 0;
+    }
+
+    cp->SP = cp->SP - param->cost;
 #endif
     return 1;
 }
@@ -812,7 +802,11 @@ int ccSkill::Main()
         }
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    else if (ID) {
+        endFlag = 1;
+    }
+#else
     else {
         // FAKEMATCH: a switch gives this body the aligned label retail has
         switch (ID) {
@@ -822,10 +816,6 @@ int ccSkill::Main()
             endFlag = 1;
             break;
         }
-    }
-#else
-    else if (ID) {
-        endFlag = 1;
     }
 #endif
 
@@ -1092,7 +1082,7 @@ int ccSkillDamage(ccChar* attacker, ccChar* target, ccSkillParam* skillParam, sh
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             tType = 0xE0;
 #endif
         }
@@ -1230,7 +1220,7 @@ int ccSkillDamage(ccChar* attacker, float* tPos, int tType, ccSkillParam* skillP
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             tType = 0xE0;
 #endif
         }
@@ -1314,7 +1304,7 @@ int ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos, int tType, ccS
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             tType = 0xE0;
 #endif
         }
@@ -1627,7 +1617,7 @@ int ccSkillRecovery(ccChar* creator, float* tPos, int id, int param)
         }
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     else {
         result = 0;
     }
@@ -1677,7 +1667,7 @@ int ccSkillHold(ccChar* attacker, ccChar* target, ccSkillParam* skillParam)
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             tType = 0xE0;
 #endif
         }
@@ -1755,7 +1745,7 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             tType = 0xE0;
 #endif
         }
@@ -1786,7 +1776,7 @@ int ccSkillHold(ccChar* caster, float* tPos, int tType, ccSkillParam* skillParam
         }
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     else {
         result = 0;
     }
@@ -1827,7 +1817,7 @@ int ccSkillModifyCondition(ccChar* caster, ccChar* target, int skillID, int item
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             tType = 0xE0;
 #endif
         }
@@ -1931,7 +1921,7 @@ int ccSkillModifyCondition(ccChar* caster, float* tPos, int tType, int skillID, 
         }
         else if (tType & 0xE0) {
             cmnd = cmndEneRoot;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             tType = 0xE0;
 #endif
         }
@@ -2700,15 +2690,6 @@ void ccSkill::RecoverySystem()
 
 void ccSkill::TornadoSystem()
 {
-#ifdef VERSION_JP
-    const int START_1 = 20;
-    const int START_2 = 30;
-    const int BLUR = START_2 + 10;
-    const int LAG = 5;
-    const int TC1 = START_2 + LAG, TC2 = TC1 + LAG, TC3 = TC2 + LAG;
-    const int TC4 = TC3 + LAG;
-    int TC5 = TC4 + LAG, TC6 = TC5 + LAG, TC7 = TC6 + LAG, TC8 = TC7 + LAG, TC9 = TC8 + LAG;
-#else
     int START_1 = 20;
     int START_2 = 30;
     int BLUR = START_2 + 10;
@@ -2716,7 +2697,6 @@ void ccSkill::TornadoSystem()
     int TC1 = START_2 + LAG, TC2 = TC1 + LAG, TC3 = TC2 + LAG;
     int TC4 = TC3 + LAG, TC5 = TC4 + LAG, TC6 = TC5 + LAG;
     int TC7 = TC6 + LAG, TC8 = TC7 + LAG, TC9 = TC8 + LAG;
-#endif
     sceVu0FVECTOR offset;
 
     if (count == 0) {
@@ -2789,11 +2769,6 @@ void ccSkill::TornadoSystem()
             ccSeOn3D(sndcode[level - 1], tPos);
 
             effSkillTornadeRingsPos(tPos, param->type & 0xFC, level);
-
-            if (creator != 0 && (type == 0 || type == 2)) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
-            }
 #else
             ccSeOn3D(sndcode[level - 1], tPos0);
 
@@ -2801,12 +2776,12 @@ void ccSkill::TornadoSystem()
 #endif
         }
         else if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            if (ccCheckTarget(target) && !target->GetCondition()->dead) {
+#ifdef VERSION_JP
+            if (ccCheckTarget(target) && !target->condition.dead) {
                 ccSkillDamage(creator, target, acFlag, ID);
             }
 #else
-            if (ccCheckTarget(target) && !target->condition.dead) {
+            if (ccCheckTarget(target) && !target->GetCondition()->dead) {
                 ccSkillDamage(creator, target, acFlag, ID);
             }
 #endif
@@ -2839,12 +2814,10 @@ void ccSkill::TornadoSystem()
             holdFlag = 0;
 
             endFlag = 1;
-#ifndef VERSION_JP
             if (creator != 0 && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
-#endif
         }
     }
 }
@@ -2858,9 +2831,7 @@ void ccSkill::FallSystem()
     int LAG;
     int TC2;
     int TC3;
-#ifndef VERSION_JP
     int FREE;
-#endif
     sceVu0FVECTOR p;
     int n;
     float f;
@@ -2872,9 +2843,7 @@ void ccSkill::FallSystem()
     LAG = 1;
     TC2 = TC1 + LAG;
     TC3 = TC2 + LAG;
-#ifndef VERSION_JP
     FREE = 120;
-#endif
     if (count == 0) {
         if (ccCheckTarget(target)) {
             effMagicAttackSign(target, param->type & 0xFC);
@@ -2940,13 +2909,11 @@ void ccSkill::FallSystem()
                 p[3] = 1.0f;
 
                 p[2] += 500.0f + (zz + target->base->height);
-#ifndef VERSION_JP
                 if (!(p[2] < 900.0f)) {
                     if ((worldman->GetFieldType() == 4 && game->dungeon == 0) || game->area == 2) {
                         p[2] = 890.0f;
                     }
                 }
-#endif
 
                 effPtr[effNum] = effMeteoFireBall2(p, target, param->type & 0xFC);
                 effNum++;
@@ -2958,41 +2925,35 @@ void ccSkill::FallSystem()
 #endif
             }
             else {
-#ifndef VERSION_JP
                 if (count < FREE) {
                     if (creator && (type == 0 || type == 2)) {
                         creator->skillID = 0;
                         creator->skillStatus = 0;
                     }
                 }
-#endif
 
                 endFlag = 1;
             }
         }
     }
 
-#ifndef VERSION_JP
     if (count == FREE) {
         if (creator && (type == 0 || type == 2)) {
             creator->skillID = 0;
             creator->skillStatus = 0;
         }
     }
-#endif
 
     if (level >= 3) {
         if (m_effElm) {
             if (m_effElm->m_delFlag) {
                 m_effElm = 0;
-#ifndef VERSION_JP
                 if (count < FREE) {
                     if (creator && (type == 0 || type == 2)) {
                         creator->skillID = 0;
                         creator->skillStatus = 0;
                     }
                 }
-#endif
 
                 holdFlag = 0;
                 endFlag = 1;
@@ -3014,14 +2975,12 @@ void ccSkill::FallSystem()
 
         if (tempCnt == 0 && step >= FallSystemLevelTbl[level - 1]) {
             holdFlag = 0;
-#ifndef VERSION_JP
             if (count < FREE) {
                 if (creator && (type == 0 || type == 2)) {
                     creator->skillID = 0;
                     creator->skillStatus = 0;
                 }
             }
-#endif
 
             endFlag = 1;
         }
@@ -3032,12 +2991,8 @@ void ccSkill::ConvergenceSystem()
 {
     int START = 20;
     int MOVE = 45;
-#ifdef VERSION_JP
-    int FIRE = 40;
-#else
     int FIRE = START + 20;
     int FREE = 93;
-#endif
     sceVu0FVECTOR tp;
     sceVu0FVECTOR sp;
     int maxFragmentTbl[4] = { 6, 8, 10, 12 };
@@ -3122,31 +3077,20 @@ void ccSkill::ConvergenceSystem()
         if (level < 3 && effPtr[0]) {
             effPtr[0]->temp[0].i = 1;
         }
-
-#ifdef VERSION_JP
-        if (creator && (type == 0 || type == 2)) {
-            creator->skillID = 0;
-            creator->skillStatus = 0;
-        }
-#endif
     }
     else {
         if (level >= 3) {
-#ifndef VERSION_JP
             if (count == FREE && creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
-#endif
 
             if (m_effElm && m_effElm->m_delFlag) {
                 endFlag = 1;
-#ifndef VERSION_JP
                 if (creator && count < FREE && (type == 0 || type == 2)) {
                     creator->skillID = 0;
                     creator->skillStatus = 0;
                 }
-#endif
 
                 if (ccCheckTarget(target)) {
                     ccSkillDamage(creator, target, acFlag, ID);
@@ -3175,7 +3119,7 @@ void ccSkill::ConvergenceSystem()
                         break;
 
                     case 64:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
                         effSmokeElectric(tp, sp, 30.0f, 1.0f, maxSmokeObjTbl[level - 1]);
 #else
@@ -3184,7 +3128,7 @@ void ccSkill::ConvergenceSystem()
                         break;
 
                     case 128:
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_hascall(0, 1)
                         effSmokeSmoke(tp, sp, 30.0f, 2.0f, maxSmokeObjTbl[level - 1]);
 #else
@@ -3221,22 +3165,18 @@ void ccSkill::ConvergenceSystem()
                 tempCnt = maxChargeObjTbl[level - 1] + 1;
             }
 
-#ifndef VERSION_JP
             if (count == FREE && creator && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
-#endif
 
             if (effPtr[0] && effPtr[0]->temp[0].i >= tempCnt) {
                 holdFlag = 0;
                 endFlag = 1;
-#ifndef VERSION_JP
                 if (creator && (type == 0 || type == 2)) {
                     creator->skillID = 0;
                     creator->skillStatus = 0;
                 }
-#endif
             }
         }
     }
@@ -3268,19 +3208,8 @@ static inline void ccSkillDamage2(ccChar* attacker, ccChar* target, float* tPos,
 
 void ccSkill::UpheavalSystem()
 {
-#ifdef VERSION_JP
-    int START = 20;
-    const int TC1 = 35;
-    const int TC2 = 55;
-    const int TC3 = 75;
-    const int TC4 = 95;
-    const int TS = 2;
-    const int TD = 14;
-    const int TE = TS * 3 + 30;
-#else
     int START = 20, TC1 = START + 15, TC2 = TC1 + 20, TC3 = TC2 + 20, TC4 = TC3 + 20, TS = 2, TE = TS * 3 + 30, RELEASE = 93;
     int TD = 14;
-#endif
     int s = 0;
     int dmg;
     int s1;
@@ -3425,31 +3354,20 @@ void ccSkill::UpheavalSystem()
 #endif
     }
 
-#ifdef VERSION_JP
-    if (count == TC1) {
-        if (creator && (type == 0 || type == 2)) {
-            creator->skillID = 0;
-            creator->skillStatus = 0;
-        }
-    }
-#else
     if (count == RELEASE) {
         if (creator && (type == 0 || type == 2)) {
             creator->skillID = 0;
             creator->skillStatus = 0;
         }
     }
-#endif
 
     if ((level == 1 && count == TC1 + TE) || (level == 2 && count == TC2 + TE) || (level >= 3 && m_effElm && m_effElm->m_delFlag)) {
         holdFlag = 0;
         endFlag = 1;
-#ifndef VERSION_JP
         if (creator && count < RELEASE && (type == 0 || type == 2)) {
             creator->skillID = 0;
             creator->skillStatus = 0;
         }
-#endif
     }
 }
 
@@ -3457,35 +3375,23 @@ void ccSkill::SummonsSystem()
 {
     int START = 30;
     int DAMAGE = 52, END = 62;
-#ifdef VERSION_JP
-    int sp = 0, FREE = 150;
-#else
     int sp = 0, FREE = 60;
-#endif
     sceVu0FVECTOR vp;
     int s;
 
-#ifndef VERSION_JP
     if (count > 0 && level >= 3 && ID != 289 && ID != 290) {
         FREE = 100;
     }
-#endif
 
     if (ID == 289) {
-#ifdef VERSION_JP
-        DAMAGE = FREE;
-#else
         DAMAGE = 150;
         FREE = 100;
-#endif
         END = 190;
     }
 
     if (ID == 290) {
         DAMAGE = 115;
-#ifndef VERSION_JP
         FREE = 100;
-#endif
         END = 125;
     }
 
@@ -3605,22 +3511,14 @@ void ccSkill::SummonsSystem()
         }
 
         if (level >= 3) {
-#ifndef VERSION_JP
             if (count == FREE && ccCheckTarget(creator) && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
-#endif
 
             if (m_effElm) {
                 if (m_effElm->m_delFlag) {
                     holdFlag = 0;
-#ifdef VERSION_JP
-                    if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
-                        creator->skillID = 0;
-                        creator->skillStatus = 0;
-                    }
-#endif
                     endFlag = 1;
                 }
             }
@@ -3644,22 +3542,14 @@ void ccSkill::SummonsSystem()
                 }
             }
 
-#ifndef VERSION_JP
             if (count == FREE && ccCheckTarget(creator) && (type == 0 || type == 2)) {
                 creator->skillID = 0;
                 creator->skillStatus = 0;
             }
-#endif
 
             if (count == END) {
                 holdFlag = 0;
                 endFlag = 1;
-#ifdef VERSION_JP
-                if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
-                    creator->skillID = 0;
-                    creator->skillStatus = 0;
-                }
-#endif
             }
         }
     }
@@ -3672,22 +3562,14 @@ void ccSkill::SummonsSystem()
 #endif
         }
 
-#ifndef VERSION_JP
         if (count == FREE && ccCheckTarget(creator) && (type == 0 || type == 2)) {
             creator->skillID = 0;
             creator->skillStatus = 0;
         }
-#endif
 
         if (count == END) {
             holdFlag = 0;
             endFlag = 1;
-#ifdef VERSION_JP
-            if (ccCheckTarget(creator) && (type == 0 || type == 2)) {
-                creator->skillID = 0;
-                creator->skillStatus = 0;
-            }
-#endif
         }
     }
 }

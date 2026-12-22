@@ -34,7 +34,9 @@ char* epitaphStr02[3] = {
     "#RBecause the time left to us was short,\0"
     "#RWe were mistaken in our path.\0"
     "\0",
-    "#RBut now do we realize,\0#RWe should change not the whole,\0#RBut the parts.\0",
+    "#RBut now do we realise,\0"
+    "#RWe should change not the whole,\0"
+    "#RBut the parts.\0",
 };
 char* epitaphStr02p[3] = {
     "",

@@ -1,5 +1,5 @@
 #include "libgraph_c.h"
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 #include "eekernel.h"
 #include "sifdev.h"
 #include "stdlib.h"
@@ -15,7 +15,7 @@
 
 typedef long long s_long;
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static int hasDisplayOffset(void)
 {
     char version[ROM_VERSION_LENGTH];
@@ -55,7 +55,7 @@ static inline int displayScale(int width)
 
 void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short dx, short dy)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int offsetX;
     int offsetY;
     int offsetW;
@@ -63,7 +63,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
 #endif
     sceGsGParam* gp = sceGsGetGParam();
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (gp->sceGsOutMode != 2 && gp->sceGsOutMode != 3 && hasDisplayOffset()) {
         GetGsDxDyOffset(gp->sceGsOutMode, &offsetX, &offsetY, &offsetW, &offsetH);
     }
@@ -89,7 +89,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
 
     if (gp->sceGsOutMode == 2) {
         if (gp->sceGsInterMode == 1) {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             s_long ddy = (s_long)((dy + offsetY + 0x32) & 0xFFF) << 12;
             int q = displayScale(w);
             s_long left = (s_long)offsetX + 0x27C;
@@ -120,7 +120,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
             *(u_long*)&disp->display = display;
         }
         else {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             int width = displayScale(w) * w;
             int magh = displayScale(w) - 1;
             int x = dx * displayScale(w);
@@ -140,7 +140,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
     }
     else if (gp->sceGsOutMode == 3) {
         if (gp->sceGsInterMode == 1) {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             s_long ddy = (s_long)((dy + offsetY + 0x48) & 0xFFF) << 12;
             int q = displayScale(w);
             s_long left = (s_long)offsetX + 0x290;
@@ -171,7 +171,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
             *(u_long*)&disp->display = display;
         }
         else {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
             int width = displayScale(w) * w;
             int magh = displayScale(w) - 1;
             int x = dx * displayScale(w);
@@ -190,7 +190,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
         }
     }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     else if (gp->sceGsOutMode == 0x50) {
         int margin = (720 - w) / 2 * 2;
         s_long left = (s_long)(dx * 2) + 0xE8;
@@ -200,7 +200,7 @@ void sceGsSetDefDispEnv(sceGsDispEnv* disp, short psm, short w, short h, short d
     }
 #endif
     else {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         scePrintf("sceGsDefDispEnv:Not support displaymode for 0x%x!!\n", gp->sceGsOutMode);
 #else
         printf("sceGsDefDispEnv:Not support displaymode for %d!!\n", gp->sceGsOutMode);

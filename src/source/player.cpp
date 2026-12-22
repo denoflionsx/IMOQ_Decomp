@@ -34,12 +34,6 @@
 #include "stdlib.h"
 #include "string.h"
 
-#ifdef VERSION_JP
-float mapScale;
-float raOAK;
-short daOAK;
-#endif
-
 #include "source/condition_time.inc"
 
 PLWORK plw;
@@ -55,18 +49,12 @@ ccObj* ghoCamPosV;
 float ghoCamArmsT;
 int dneFlag;
 int pgRideFlag;
-#ifdef VERSION_JP
-int TimeStopFlag;
-#else
 // Unused
 float mapScale;
-#endif
 float tsp = 3.1f;
-#ifndef VERSION_JP
 // Unused
 float raOAK;
 short daOAK;
-#endif
 
 extern int pgR;
 
@@ -155,9 +143,7 @@ ccSpcChar* ccPlayerStart(int listNum, int cmd)
 void ccThPlayerDelete(void*)
 {
     delete plw.pw;
-#ifndef VERSION_JP
     plw.pw = 0;
-#endif
 }
 
 ccPlayer::ccPlayer(int listNum)
@@ -189,14 +175,12 @@ ccPlayer::ccPlayer(int listNum)
     stressMeter = 0;
     ghoFlag = 0;
 
-#ifndef VERSION_JP
     if (HP == 0) {
         SP = 0;
         condition.dead = 4;
         ghostFlag = 1;
         cloak = 0.5f;
     }
-#endif
 
     switch (condition.dead) {
     case 5:
@@ -206,9 +190,7 @@ ccPlayer::ccPlayer(int listNum)
         break;
     case 2:
     case 3:
-#ifndef VERSION_JP
     case 4:
-#endif
 
         condition.dead = 4;
         ghostFlag = 1;
@@ -219,10 +201,10 @@ ccPlayer::ccPlayer(int listNum)
     skillID = 0;
     skillStatus = 0;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    ZeroVector(diskOffset);
-#else
+#ifdef VERSION_JP
     *(u_long128*)diskOffset = 0;
+#else
+    ZeroVector(diskOffset);
 #endif
 
     sceVu0CopyVector(posP, FZeroPosition);
@@ -444,15 +426,11 @@ void ccPlayer::Main()
             effOpenBox(pos);
         }
 
-#ifdef VERSION_JP
-        if (ai->manualSW || condition.charm || condition.confusion) {
-#else
         if (checkPartyAnnihilation()) {
             moveFlag = 0;
             runFlag = 0;
         }
         else if (ai->manualSW || condition.charm || condition.confusion) {
-#endif
             ai->Brains();
             if (condition.hold || condition.sleep || condition.paralysis) {
                 moveFlag = 0;
@@ -485,25 +463,15 @@ void ccPlayer::Main()
             movePos[1] = -sp * cosf(ff);
         }
         else {
-#ifdef VERSION_JP
-            if (activeCamPtr->type != 1 && !checkPartyAnnihilation() && !progCtrlFlag && !TimeStopFlag && (condition.dead == 0 || condition.dead == 4 || condition.dead == 5)) {
-                ControlMove();
-            }
-#else
             if (!progCtrlFlag && (condition.dead == 0 || condition.dead == 4 || condition.dead == 5)) {
                 ControlMove();
             }
-#endif
 
             ai->targetFlag = 0;
             ai->ReadSysMsg2();
         }
 
-#ifdef VERSION_JP
-        if (!progCtrlFlag && !TimeStopFlag) {
-#else
         if (!progCtrlFlag) {
-#endif
             n = HitCheck(movePos);
             if ((n & 3) == 3) {
                 stressMeter += 2;
@@ -529,13 +497,7 @@ void ccPlayer::Main()
 
     CameraPosCalc();
     CameraPosSet();
-#ifdef VERSION_JP
-    if (!TimeStopFlag) {
-        AnimCtrl();
-    }
-#else
     AnimCtrl();
-#endif
     anm->SetMatrix_PosRotZYX(pos, dirc);
     plw.attack = attack;
     plw.pauseSW = pauseSW;
@@ -554,12 +516,6 @@ void ccPlayer::Main()
     }
 
     if (dispSW) {
-#ifdef VERSION_JP
-        Draw();
-        if ((condition.dead == 0 || (ghostFlag == 1 && condition.dead == 4)) && actNum != 12 && actNum != 13 && actNum != 14 && actNum != 24) {
-            ArmsEffect();
-        }
-#else
         if (Draw()) {
             if ((condition.dead == 0 || (ghostFlag == 1 && condition.dead == 4)) && actNum != 12 && actNum != 13 && actNum != 14 && actNum != 24) {
                 ArmsEffect();
@@ -568,7 +524,6 @@ void ccPlayer::Main()
                 ClearArmsEffect();
             }
         }
-#endif
         else {
             ClearArmsEffect();
         }
@@ -726,15 +681,9 @@ int ccPlayer::ControlMove()
         break;
     }
 
-#ifdef VERSION_JP
-    if (pow) {
-        dirc[2] = DEG2RAD(deg);
-    }
-#else
     if (checkCameraType() != 1 && pow) {
         dirc[2] = DEG2RAD(deg);
     }
-#endif
 
     return 1;
 }
@@ -1272,11 +1221,10 @@ void ccPlayer::AnimCtrl()
         else if (actCnt > endTime) {
             anmFlag = 1;
 
-            t = 1.0f;
-        }
 #else
         else if (actCnt > endWaitTime) {
             anmFlag = 1;
+#endif
             if (ghostFlag) {
                 t = 0.5f;
             }
@@ -1284,18 +1232,15 @@ void ccPlayer::AnimCtrl()
                 t = 1.0f;
             }
         }
-#endif
         else if (actCnt > startTime) {
             t = (float)(actCnt - startTime) / (endTime - startTime);
             if (!(t <= 1.0f)) {
                 t = 1.0f;
             }
 
-#ifndef VERSION_JP
             if (ghostFlag) {
                 t *= 0.5f;
             }
-#endif
         }
 
         if (actCnt < startTime) {
@@ -1340,13 +1285,9 @@ void ccPlayer::SetTargetDirc()
                 sceVu0CopyVector(tp, targetChar->pos);
 
                 dircTg = Atan2(tp[0] - pos[0], -1.0f * (tp[1] - pos[1]));
-#ifdef VERSION_JP
-                dirc[2] = dircTg;
-#else
                 if (checkCameraType() != 1) {
                     dirc[2] = dircTg;
                 }
-#endif
 
                 if (ai->manualSW == 1) {
                     ai->SetDircZ(RAD2DEG(dirc[2]));
@@ -1419,9 +1360,7 @@ static void Influence(ccChar* p)
                 hp = 0;
             }
 
-#ifndef VERSION_JP
             plw.pw->ai->receiveDamage(p0);
-#endif
             if (hp > 0 && p->affectType != 1) {
                 break;
             }
@@ -1542,20 +1481,20 @@ static void Influence(ccChar* p)
     }
 
     if (pw->noDeathFlag) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        if (hp > p->HP) {
-            p->HP = hp;
-        }
-
-        if (sp > p->SP) {
-            p->SP = sp;
-        }
-#else
+#ifdef VERSION_JP
         if (p->HP < hp) {
             p->HP = hp;
         }
 
         if (p->SP < sp) {
+            p->SP = sp;
+        }
+#else
+        if (hp > p->HP) {
+            p->HP = hp;
+        }
+
+        if (sp > p->SP) {
             p->SP = sp;
         }
 #endif
@@ -1706,48 +1645,40 @@ float ccSetGroundHeight(float x, float y)
 
 int ccTransPosW2M(float* m, float* w)
 {
-#ifndef VERSION_JP
     if (!plw.pw) {
         sceVu0CopyVector(m, w);
         return 0;
     }
-#endif
 
     return plw.pw->W2MPos(m, w);
 }
 
 int ccTransPosW2P(float* p, float* w)
 {
-#ifndef VERSION_JP
     if (!plw.pw) {
         sceVu0CopyVector(p, w);
         return 0;
     }
-#endif
 
     return plw.pw->W2PPos(p, w);
 }
 
 int ccTransPosP2W(float* w, float* p)
 {
-#ifndef VERSION_JP
     if (!plw.pw) {
         sceVu0CopyVector(w, p);
         return 0;
     }
-#endif
 
     return plw.pw->P2WPos(w, p);
 }
 
 int ccTransPosFW2LW(float* lw, float* fw)
 {
-#ifndef VERSION_JP
     if (!plw.pw) {
         sceVu0CopyVector(lw, fw);
         return 0;
     }
-#endif
 
     plw.pw->W2PPos(lw, fw);
     return plw.pw->P2WPos(lw, lw);
@@ -1755,9 +1686,6 @@ int ccTransPosFW2LW(float* lw, float* fw)
 
 void ccPlayer::CameraPosCalc()
 {
-#ifdef VERSION_JP
-    ccObj* op;
-#endif
     float playerCamOffset = 140.0f;
 
     if (!cameraFlag) {
@@ -1765,14 +1693,8 @@ void ccPlayer::CameraPosCalc()
         posView[2] += playerCamOffset;
         posView[3] = 1.0f;
 
-#ifdef VERSION_JP
-        op = (ccObj*)clump->GetObjAdrsF("OBJ_t0 head", 0, 0);
-        op->GetWorldPos(posEye);
-        posEye[2] += 5.0f;
-#else
         sceVu0CopyVector(posEye, pos);
         posEye[2] += playerCamOffset;
-#endif
         posEye[3] = 1.0f;
 
         angle[2] = dirc[2];
@@ -1786,12 +1708,6 @@ void ccPlayer::CameraPosSet()
         case 1:
             cameraSetEyeLevel(posEye, angle);
 
-#ifdef VERSION_JP
-            lostHeadFlag = 1;
-            if (moveFlag == 1) {
-                moveFlag = 0;
-            }
-#else
             if (checkCameraID() == 1) {
                 lostHeadFlag = 1;
                 dirc[2] = angle[2];
@@ -1799,7 +1715,6 @@ void ccPlayer::CameraPosSet()
             else {
                 lostHeadFlag = 0;
             }
-#endif
 
             break;
 
@@ -1823,9 +1738,8 @@ void ccPlayer::CameraPosSet()
 
 void ccPlayer::GateHackingOut()
 {
-#ifndef VERSION_US
     ccCoord* p;
-#endif
+
     switch (progCtrlFlag) {
     case 0: {
         char tempName[20];
@@ -1854,30 +1768,18 @@ void ccPlayer::GateHackingOut()
 
         ghoCam->AnimateForward();
 
-#ifdef VERSION_US
-        sceVu0ApplyMatrix(tt, ghoCamPosC->parent->matrix, ghoCamPosC->matrix[3]);
-#else
         p = ghoCamPosC->parent;
         sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosC->matrix[3]);
-#endif
         cameraSetPos(tt, camID);
         sceVu0CopyVector(posCam, tt);
 
-#ifdef VERSION_US
-        sceVu0ApplyMatrix(tt, ghoCamPosV->parent->matrix, ghoCamPosV->matrix[3]);
-#else
         p = ghoCamPosV->parent;
         sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosV->matrix[3]);
-#endif
         cameraSetView(tt, camID);
         sceVu0CopyVector(posView, tt);
 
-#ifdef VERSION_US
-        sceVu0ApplyMatrix(tt, ghoCamPosM->parent->matrix, ghoCamPosM->matrix[3]);
-#else
         p = ghoCamPosM->parent;
         sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosM->matrix[3]);
-#endif
         sceVu0CopyVector(pos, tt);
 
         cameraParamChange(posCam, posView);
@@ -1907,30 +1809,18 @@ void ccPlayer::GateHackingOut()
             objHandR->dispSW = 3;
         }
 
-#ifdef VERSION_US
-        sceVu0ApplyMatrix(tt, ghoCamPosC->parent->matrix, ghoCamPosC->matrix[3]);
-#else
         p = ghoCamPosC->parent;
         sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosC->matrix[3]);
-#endif
         cameraSetPos(tt, camID);
         sceVu0CopyVector(posCam, tt);
 
-#ifdef VERSION_US
-        sceVu0ApplyMatrix(tt, ghoCamPosV->parent->matrix, ghoCamPosV->matrix[3]);
-#else
         p = ghoCamPosV->parent;
         sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosV->matrix[3]);
-#endif
         cameraSetView(tt, camID);
         sceVu0CopyVector(posView, tt);
 
-#ifdef VERSION_US
-        sceVu0ApplyMatrix(tt, ghoCamPosM->parent->matrix, ghoCamPosM->matrix[3]);
-#else
         p = ghoCamPosM->parent;
         sceVu0ApplyMatrix(tt, p->matrix, ghoCamPosM->matrix[3]);
-#endif
         sceVu0CopyVector(pos, tt);
 
         cameraParamChange(posCam, posView);
@@ -1947,7 +1837,6 @@ void ccPlayer::GateHackingOut()
         }
         break;
     case 3:
-
         if (cnt > 110) {
             progCtrlFlag++;
         }
@@ -1956,7 +1845,6 @@ void ccPlayer::GateHackingOut()
         }
         break;
     case 4:
-
         if (speedRate == 1.0f) {
             progCtrlFlag++;
             cnt = 0;
@@ -1969,7 +1857,6 @@ void ccPlayer::GateHackingOut()
         }
         break;
     case 5:
-
         if (camOfsZ == 120.0f) {
             progCtrlFlag++;
             cnt = 0;
@@ -1982,12 +1869,10 @@ void ccPlayer::GateHackingOut()
         }
         break;
     case 6:
-
         progCtrlFlag++;
         cnt = 0;
         break;
     case 7:
-
         if (actNum == 23 && ghoCamArmsT >= 1.0f) {
             progCtrlFlag++;
             cnt = 0;
@@ -2001,7 +1886,6 @@ void ccPlayer::GateHackingOut()
         }
         break;
     case 8:
-
         changeCamera(1);
         cameraSetPos(posCam, camID);
         cameraSetView(posView, camID);
@@ -2085,19 +1969,9 @@ int ccPlayer::Attack(ccChar* tp, int)
         return 1;
     }
 
-#ifdef VERSION_JP
-    if (!CheckAction(3)) {
-        return 0;
-    }
-
-    if (cycle % 180 == 0 && !condition.confusion && !condition.charm && (ai->CheckSkillMask() & 3)) {
-        result = ai->SelectAttackSkill(tp);
-        if (result == -1) {
-#else
     if (cycle % 180 == 0 && !condition.confusion && !condition.charm && (CheckAction(6) || CheckAction(7)) && (ai->CheckSkillMask() & 3)) {
         result = ai->SelectAttackSkill(tp);
         if (result < 0) {
-#endif
             result = 1;
         }
         else {
@@ -2112,11 +1986,9 @@ int ccPlayer::Attack(ccChar* tp, int)
     targetChar = tp;
     dist = DistanceToTarget(targetChar);
     if (result == 1) {
-#ifndef VERSION_JP
         if (!CheckAction(3)) {
             return 0;
         }
-#endif
 
         if (skillID == 1) {
             if (tp->condition.dead == 1) {
@@ -2143,11 +2015,9 @@ int ccPlayer::Attack(ccChar* tp, int)
         }
     }
     else if (itemUse) {
-#ifndef VERSION_JP
         if (!CheckAction(7)) {
             return 0;
         }
-#endif
 
         if (!ccSkillRangeCheck(ccGetItemParam(result)->skillID, dist)) {
             return -1;
@@ -2161,11 +2031,9 @@ int ccPlayer::Attack(ccChar* tp, int)
         goto counted;
     }
     else {
-#ifndef VERSION_JP
         if (!CheckAction(6)) {
             return 0;
         }
-#endif
 
         if (!ccSkillRangeCheck(result, dist)) {
             return -1;
@@ -2269,9 +2137,5 @@ int ccPlayerMenuCheck()
         return 0;
     }
 
-#ifdef VERSION_JP
-    return checkCameraType() != 1;
-#else
     return 1;
-#endif
 }

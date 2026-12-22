@@ -556,9 +556,6 @@ void Data_Control::DispButton(int dx, int dy)
     int bn;
     float sp0;
     float sp1;
-#ifdef VERSION_US
-    int cc;
-#endif
     float x;
     float y;
     if (ccSys->GetFrameRate() == 2) {
@@ -577,12 +574,7 @@ void Data_Control::DispButton(int dx, int dy)
     }
     spd = 16.0f + 112.0f * spd / sp0;
     bn = spd;
-#ifdef VERSION_US
-    cc = bn;
-    spd = 128.0f - cc;
-#else
     spd = 128.0f - bn;
-#endif
     spd /= 600.0f;
     spd += 0.9f;
 
@@ -753,10 +745,17 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
 #endif
 
     if (!dialog) {
+#ifdef VERSION_KR
+        strcat(ColStr, STR_NO_J);
+
+        m_KanjiDia[1].SetDrawPos(Info_X, Info_Y + Y * m_hi);
+        m_KanjiDia[1].Disp(STR_YES_J, -1, 1.0f, 1.0f);
+#else
         strcat(ColStr, STR_NO);
 
         m_KanjiDia[1].SetDrawPos(Info_X, Info_Y + Y * m_hi);
         m_KanjiDia[1].Disp(STR_YES, -1, 1.0f, 1.0f);
+#endif
 
         m_KanjiDia[0].SetDrawPos(Info_X, Info_Y + Y2 * m_hi);
         m_KanjiDia[0].Disp(ColStr, -1, 1.0f, 1.0f);
@@ -765,13 +764,21 @@ void Data_Control::YesNoDialogue(int dialog, bool FLG)
         m_CurXY.Y = Info_Y + Y2 * m_hi + 3;
     }
     else {
+#ifdef VERSION_KR
+        strcat(ColStr, STR_YES_J);
+#else
         strcat(ColStr, STR_YES);
+#endif
 
         m_KanjiDia[1].SetDrawPos(Info_X, Info_Y + Y * m_hi);
         m_KanjiDia[1].Disp(ColStr, -1, 1.0f, 1.0f);
 
         m_KanjiDia[0].SetDrawPos(Info_X, Info_Y + Y2 * m_hi);
+#ifdef VERSION_KR
+        m_KanjiDia[0].Disp(STR_NO_J, -1, 1.0f, 1.0f);
+#else
         m_KanjiDia[0].Disp(STR_NO, -1, 1.0f, 1.0f);
+#endif
 
         m_CurXY.X = Info_X - 12;
         m_CurXY.Y = Info_Y + Y * m_hi + 3;
@@ -1376,8 +1383,8 @@ void BootMem_Control::Init()
     m_SlotProc = 0;
 
     m_KanjiLayer = new ccLayer(0x82, 0);
-#ifdef VERSION_US
-#pragma stale_hascall(0, 1, 0, 0, 0, 0, 1)
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 1, 0, 0, 0, 0, 1, 0)
 #endif
     SetFrameOf(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 0.85714287f, m_KanjiLayer);
 

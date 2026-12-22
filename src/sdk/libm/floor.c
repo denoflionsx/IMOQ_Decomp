@@ -9,7 +9,7 @@
 
 #include "ieee_words.h"
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static const double huge = 1.0e300;
 #else
 static const double huge = 0x1.7e43c8800759cp+996;

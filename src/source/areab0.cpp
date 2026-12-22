@@ -8,9 +8,6 @@
 #endif
 #include "source/fractal.h"
 #include "source/mother.h"
-#ifdef VERSION_JP
-#include "source/player.h"
-#endif
 #include "source/sobj.h"
 #include "source/world_man.h"
 #include "system/libcc3d.h"
@@ -154,9 +151,7 @@ EVENTAREAB0::EVENTAREAB0()
         ccs2 = ccStream::GetCCSAdrs("se4_8");
         lastStage = new ccAnm;
         lastStage->SetAnm((ccAnmChunk*)ccs2->GetChunkAdrsF("ANM_se4_8bac1a", 0), 0);
-#ifdef VERSION_US
-        lastStage2 = new ccClump((ccClumpChunk*)ccs2->GetChunkAdrsF("CMP_se4_8f01", 0));
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
         lastStage2 = new ccClump((ccClumpChunk*)GetChunk(ccs2, "CMP_se4_8f01"));
 #endif
         break;
@@ -203,98 +198,98 @@ EVENTAREAB0::EVENTAREAB0()
     switch (game->field) {
     case 1:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se1_5bac1a", 0), 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5clo2"));
-#else
+#ifdef VERSION_JP
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_5bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_5clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se1_5clo2", 0));
+#else
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se1_5clo2"));
 #endif
         break;
     case 2:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_3bac1a", 0), 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3clo2"));
-#else
+#ifdef VERSION_JP
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_3bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_3clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_3clo2", 0));
+#else
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_3clo2"));
 #endif
         break;
     case 3:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se2_4bac1a", 0), 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4clo2"));
-#else
+#ifdef VERSION_JP
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_4bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_4clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se2_4clo2", 0));
+#else
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se2_4clo2"));
 #endif
         break;
     case 4:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se3_2bac1a", 0), 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2clo2"));
-#else
+#ifdef VERSION_JP
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_2bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_2clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_2clo2", 0));
+#else
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_2clo2"));
 #endif
         break;
     case 5:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se3_4bac1a", 0), 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4clo2"));
-#else
+#ifdef VERSION_JP
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_4bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_4clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se3_4clo2", 0));
+#else
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se3_4clo2"));
 #endif
         break;
     case 6:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se4_3bac1a", 0), 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3clo2"));
-#else
+#ifdef VERSION_JP
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_3bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_3clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_3clo2", 0));
+#else
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_3clo2"));
 #endif
         break;
     case 7:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se4_5bac1a", 0), 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5clo2"));
-#else
+#ifdef VERSION_JP
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_5bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_5clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_5clo2", 0));
+#else
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_5clo2"));
 #endif
         break;
     case 8:
         lgtAnm->SetAnm((ccAnmChunk*)ccs->GetChunkAdrsF("ANM_se4_7bac1a", 0), 0);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7bac1"));
-        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7clo1"));
-        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7clo2"));
-#else
+#ifdef VERSION_JP
         bg[0] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_7bac1", 0));
         bg[1] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_7clo1", 0));
         bg[2] = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF("CMP_se4_7clo2", 0));
+#else
+        bg[0] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7bac1"));
+        bg[1] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7clo1"));
+        bg[2] = new ccClump((ccClumpChunk*)GetChunk(ccs, "CMP_se4_7clo2"));
 #endif
         break;
     }
@@ -536,9 +531,6 @@ void EVENTAREAB0::Draw()
         }
     }
     else {
-#ifdef VERSION_JP
-        sceVu0CopyVector(pos, plw.pw->pos);
-#endif
         sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
 #ifndef VERSION_JP
         worldman->SetActiveLayer(1);
@@ -581,10 +573,10 @@ void EVENTAREAB0::NextStage()
             anmArray[i] = 0;
         }
         for (i = lightNum - 1; i > 0; i--) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            cc3d->lightGrp.DelGrp(lightList[i]);
-#else
+#ifdef VERSION_JP
             RemoveLight(lightList[i]);
+#else
+            cc3d->lightGrp.DelGrp(lightList[i]);
 #endif
         }
         stageSW = 1;

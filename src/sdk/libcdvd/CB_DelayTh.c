@@ -13,7 +13,7 @@ typedef void (*AlarmCallback)(int, unsigned short, void*);
 typedef struct {
     unsigned char bytes[0x24];
 } CdFileBytes; /* size 0x24, byte-aligned wire entry */
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 typedef struct {
     CdFileBytes file;
     char name[256];
@@ -60,7 +60,7 @@ static sceSifClientData cddr;
 static int _i_mode __attribute__((aligned(64)));
 static int _dr_mode __attribute__((aligned(16)));
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static char __ps2_libinfo__[16] = "PsIIlibcdvd 2530";
 #else
 static char __ps2_libinfo__[16] = "PsIIlibcdvd 2420";
@@ -134,7 +134,7 @@ void sceCdDelayThread(unsigned short ticks)
 int* sceCdCallback(CdCallback func)
 {
     CdCallback ret;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr;
 #endif
 
@@ -142,14 +142,14 @@ int* sceCdCallback(CdCallback func)
         return 0;
     }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     intr = DIntr();
 #else
     DIntr();
 #endif
     ret = sceCdCbfunc;
     sceCdCbfunc = func;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (intr) {
         EIntr();
     }
@@ -272,7 +272,7 @@ static void cmd_sem_init(void)
 
 static void cdvd_exit(void)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr;
 #endif
     if (cb_thid != 0) {
@@ -284,7 +284,7 @@ static void cdvd_exit(void)
     DeleteSema(_sceCd_ncmd_semid);
     DeleteSema(_sceCd_scmd_semid);
     DeleteSema(cb_semid);
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     intr = DIntr();
     sceSifRemoveCmdHandler(0x80000012);
     if (intr) {
@@ -300,7 +300,7 @@ static void cdvd_exit(void)
 int* sceCdPOffCallback(CdPowerCallback func, void* arg)
 {
     CdPowerCallback ret;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr;
 #endif
 
@@ -308,7 +308,7 @@ int* sceCdPOffCallback(CdPowerCallback func, void* arg)
         PowerOffCB();
     }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     intr = DIntr();
 #else
     DIntr();
@@ -316,7 +316,7 @@ int* sceCdPOffCallback(CdPowerCallback func, void* arg)
     ret = sceCdPoffCbfunc;
     sceCdPoffCbdata = arg;
     sceCdPoffCbfunc = func;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if (intr) {
         EIntr();
     }
@@ -335,11 +335,11 @@ static void _sceCd_Poff_Intr(void* packet, void* data)
 
 static int PowerOffCB(void)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int intr;
 #endif
     CD_SHARED(Init_seq) = 1;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     intr = DIntr();
     sceSifAddCmdHandler(0x80000012, _sceCd_Poff_Intr, 0);
     if (intr) {
@@ -355,7 +355,7 @@ static int PowerOffCB(void)
     return 1;
 }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 int sceCdLayerSearchFile(sceCdlFILE* fp, const char* name, int layer)
 {
     CdSearchReq* req;
@@ -444,7 +444,7 @@ int sceCdLayerSearchFile(sceCdlFILE* fp, const char* name, int layer)
 
 int sceCdSearchFile(sceCdlFILE* fp, const char* name)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     return sceCdLayerSearchFile(fp, name, 0);
 #else
     CdSearchReq* req;

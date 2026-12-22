@@ -22,13 +22,14 @@
 #include "source/menumsg.h"
 #include "source/msgtbl.h"
 #include "source/itemtbl.h"
+#ifdef VERSION_PAL
+#include "source/mailtbl.h"
+#endif
 #include "source/pgrace.h"
 
-#ifndef VERSION_JP
 short f_limitTbl[20] = {
     5, 15, 26, 38, 51, 11, 21, 36, 52, 69, 9, 19, 30, 42, 55, 15, 25, 40, 56, 73,
 };
-#endif
 
 #ifdef VERSION_JP
 // NUL-separated lines
@@ -44,7 +45,10 @@ static char* saveSysMsgMEMFULL =
     "”ＰｌａｙＳｔａｔｉｏｎ　２”専用\0"
     "メモリーカード（８ＭＢ）の\0"
     "空き容量が不足しています\0\0";
-static char* saveSysMsgMEMFULL2 = "このゲームのデータをセーブするには\000６８２ＫＢ以上の空き容量が\0必要です。\0\0";
+static char* saveSysMsgMEMFULL2 =
+    "このゲームのデータをセーブするには\0"
+    "６５８ＫＢ以上の空き容量が\0"
+    "必要です。\0\0";
 static char* saveSysMsgNOFORMAT =
     "”ＰｌａｙＳｔａｔｉｏｎ　２”専用\0"
     "メモリーカード（８ＭＢ）が\0"
@@ -171,15 +175,25 @@ static char* saveSysMsgNODIR_40_LD =
     "ドットハックＶｏｌ．４の\0"
     "データがありません。\0\0\0";
 static char* saveSysMsgDATA_BRK = "データが壊れています\0\0\0\0";
-static char* saveSysMsgNOCARD_Boot = "”ＰｌａｙＳｔａｔｉｏｎ　２”専用メモリーカード（８ＭＢ）が\0差されていません。\0このゲームのデータをセーブするには６８２ＫＢ以上の空き容量が\0必要です。\0このままで開始しますか？\0";
-static char* saveSysMsgMEMFULL_Boot = "”ＰｌａｙＳｔａｔｉｏｎ　２”専用メモリーカード（８ＭＢ）の\0空き容量が不足しています。\0このゲームのデータをセーブするには６８２ＫＢ以上の空き容量が\0必要です。\0このままで開始しますか？\0";
+static char* saveSysMsgNOCARD_Boot =
+    "”ＰｌａｙＳｔａｔｉｏｎ　２”専用メモリーカード（８ＭＢ）が\0"
+    "差されていません。\0"
+    "このゲームのデータをセーブするには６５８ＫＢ以上の空き容量が\0"
+    "必要です。\0"
+    "このままで開始しますか？\0";
+static char* saveSysMsgMEMFULL_Boot =
+    "”ＰｌａｙＳｔａｔｉｏｎ　２”専用メモリーカード（８ＭＢ）の\0"
+    "空き容量が不足しています。\0"
+    "このゲームのデータをセーブするには６５８ＫＢ以上の空き容量が\0"
+    "必要です。\0"
+    "このままで開始しますか？\0";
 #elif defined(VERSION_KR)
 // NUL-separated lines
 static char* saveSysMsgNOCARD1 = "메모리 카드(PS2)가\0MEMORY CARD(메모리 카드) 슬롯 1에\0삽입되지 않았습니다\0\0";
 static char* saveSysMsgNOCARD2 = "메모리 카드(PS2)가\0MEMORY CARD(메모리 카드) 슬롯 2에\0삽입되지 않았습니다\0\0";
 static char* saveSysMsgTYPE = "전용 메모리 카드(PS2)가\0아닙니다\0\0\0";
 static char* saveSysMsgMEMFULL = "메모리 카드(PS2)의\0빈 용량이 부족합니다\0\0\0";
-static char* saveSysMsgMEMFULL2 = "이 게임의 데이터를 저장하기 위해서는\000７０６ＫＢ 이상의\0빈 용량이 필요합니다.\0\0";
+static char* saveSysMsgMEMFULL2 = "이 게임의 데이터를 저장하기 위해서는\000６８２ＫＢ 이상의\0빈 용량이 필요합니다.\0\0";
 static char* saveSysMsgNOFORMAT = "메모리 카드(PS2)가\0포맷되지 않았습니다\0\0\0";
 static char* saveSysMsgNOFORMAT2 = "메모리 카드(PS2)를\0포맷하겠습니까?\0\0\0";
 static char* saveSysMsgSLOTSEL = "MEMORY CARD(메모리 카드) 슬롯을\0선택해 주십시오\0\0\0";
@@ -226,21 +240,20 @@ static char* saveSysMsgNODIR_20_LD = ".hack Vol.2의 데이터가 없습니다.\
 static char* saveSysMsgNODIR_30_LD = ".hack Vol.3의 데이터가 없습니다.\0\0\0\0";
 static char* saveSysMsgNODIR_40_LD = ".hack Vol.4의 데이터가 없습니다.\0\0\0\0";
 static char* saveSysMsgDATA_BRK = "데이터가 파손되어 있습니다\0\0\0\0";
-static char* saveSysMsgNOCARD_Boot = "메모리 카드(PS2)가\0삽입되지 않았습니다.\0이 게임의 데이터를 저장하기 위해서는\000７０６ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
-static char* saveSysMsgMEMFULL_Boot = "메모리 카드(PS2)의\0빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000７０６ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
-static char* saveSysMsgMEMFULL_Boot_1 = "메모리 카드(PS2)의\0빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000７０６ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
-static char* saveSysMsgMEMFULL_Boot_2 = "메모리 카드(PS2)의\0빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000７０６ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
+static char* saveSysMsgNOCARD_Boot = "메모리 카드(PS2)가\0삽입되지 않았습니다.\0이 게임의 데이터를 저장하기 위해서는\000６８２ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
+static char* saveSysMsgMEMFULL_Boot = "메모리 카드(PS2)의\0빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000６８２ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
+static char* saveSysMsgMEMFULL_Boot_1 = "메모리 카드(PS2) 슬롯 1에 삽입된\0메모리 카드(PS2)의 빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000６８２ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
+static char* saveSysMsgMEMFULL_Boot_2 = "메모리 카드(PS2) 슬롯 2에 삽입된\0메모리 카드(PS2)의 빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000６８２ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
 #elif defined(VERSION_PAL)
 #include "source/sdmng_text.inc"
 #else
-
 // NUL-separated lines
-static char* saveSysMsgNOCARD1 = "memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
-static char* saveSysMsgNOCARD2 = "memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
+static char* saveSysMsgNOCARD1 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 1.\0\0";
+static char* saveSysMsgNOCARD2 = "Memory card (8MB) (for\0PlayStation%E2) is not inserted\0in MEMORY CARD slot 2.\0\0";
 static char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
 static char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
 static char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
-                                  "706KB is needed.\0\0\0";
+                                  "682KB is needed.\0\0\0";
 static char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
 static char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
 static char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
@@ -288,9 +301,9 @@ static char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved data.\0
 static char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
 static char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
 static char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
-static char* saveSysMsgNOCARD_Boot = "memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 706KB is needed to\0save this game.\0Start the game anyway?\0";
+static char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 682KB is needed to\0save this game.\0Start the game anyway?\0";
 static char* saveSysMsgMEMFULL_Boot =
-    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 706KB\0is needed to save this game.\0Start the game anyway?\0";
+    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 682KB\0is needed to save this game.\0Start the game anyway?\0";
 #endif
 
 // Indexed by message number
@@ -390,6 +403,7 @@ typedef char check_size_saveSysMsg[sizeof(saveSysMsg) / sizeof(saveSysMsg[0]) ==
 #ifdef VERSION_PAL
 const slong LOAD_WAIT = 6;
 static slong loadWait;
+slong mcFormatted; // the card was formatted just now: make its save data next
 #endif
 
 ccSaveSys* saveSys;
@@ -409,7 +423,7 @@ static void ccThSaveSys(ccTscb* tscb)
     }
 }
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
@@ -493,14 +507,14 @@ void ccSaveSys::EndReq()
         tscb = 0;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     game->pauseFlag = 0;
 #endif
 }
 
 void ccSaveSys::SlotSelectReq()
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     game->pauseFlag = 0;
 #endif
     proccess = 2;
@@ -509,7 +523,7 @@ void ccSaveSys::SlotSelectReq()
 
 void ccSaveSys::LoadInfoReq(int pn)
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     game->pauseFlag = 1;
 #endif
     InitInfo();
@@ -607,7 +621,7 @@ static int ccCheckVolumeClear(int vol, int portNum)
 // The same for every volume
 static inline bool ccCheckVolumeClearAll(int portNum)
 {
-    for (int vol = 1; vol <= 2; vol++) {
+    for (int vol = 1; vol <= 3; vol++) {
         ccCheckVolumeClear(vol, portNum);
     }
     return volumeClearFlag;
@@ -747,15 +761,7 @@ int ccSaveSys::ClearFlagCheck()
     return 0;
 }
 
-#ifdef VERSION_US
-static inline void SlotChecksum(unsigned short& sum, const void* sdc, int size)
-{
-    sum = 0;
-    for (int i = 0; i < size; i++) {
-        sum += *(unsigned char*)((spointer)sdc + i);
-    }
-}
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 static inline void SlotChecksum(unsigned short& sum, const void* data, int size)
 {
     const unsigned char* sdc = static_cast<const unsigned char*>(data);
@@ -852,17 +858,12 @@ void ccSaveSys::MainProccess()
         return;
     }
 
-#ifdef VERSION_US
-    SetPauseFlag(1, game);
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     if ((result & 0xFFF) == SAVE_READ_DONE) {
         return;
     }
 #endif
     chk = ccMc->CheckPort(port, 0);
-#ifdef VERSION_US
-    SetPauseFlag(0, game);
-#endif
     if (chk == 0) {
 #ifdef VERSION_JP
         result = 0x2000 | SAVE_NO_CARD_1;
@@ -967,9 +968,6 @@ void ccSaveSys::MainProccess()
         }
     }
 
-#ifdef VERSION_US
-    SetPauseFlag(1, game);
-#endif
     memset(infoTemp, -1, sizeof(infoTemp));
 
     switch (proccess) {
@@ -1161,10 +1159,8 @@ void ccSaveSys::MainProccess()
 
 #ifdef VERSION_KR
         sd = static_cast<unsigned char*>(ccMalloc(SAVE_SLOT_BYTES));
-#elif defined(VERSION_PAL)
-        sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
 #else
-        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
+        sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
 #endif
 #endif
         vol = volumeNum - 1;
@@ -1172,7 +1168,7 @@ void ccSaveSys::MainProccess()
             vol = 1;
         }
 
-#if defined(VERSION_JP) || defined(VERSION_US)
+#ifdef VERSION_JP
         if ((ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData), vol)) == 5) {
             result = 0x2000 | SAVE_READ_FAILED;
         }
@@ -1186,10 +1182,10 @@ void ccSaveSys::MainProccess()
             unsigned short sum0;
 #endif
             info = saveSys->GetInfoPrev(fileNum);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-            SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
-#else
+#ifdef VERSION_JP
             SlotChecksum(sum0, sd, sizeof(ccSaveData));
+#else
+            SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
 #endif
             unsigned short sum1 = info->sum;
             if (sum1 == sum0) {
@@ -1198,7 +1194,7 @@ void ccSaveSys::MainProccess()
                 *saveData4 = *reinterpret_cast<ccSaveData4*>(sd + sizeof(ccSaveData));
 #else
                 *saveData = *sd;
-#ifdef VERSION_PAL
+#ifndef VERSION_JP
                 *saveData4 = *(ccSaveData4*)(sd + 1);
 #endif
 #endif
@@ -1356,28 +1352,33 @@ void ccSaveSys::MainProccess()
 
         if (ccMc->Format(port, 0) == 8) {
             result = 0x2000 | SAVE_FORMAT_FAILED;
+#ifdef VERSION_PAL
+            mcFormatted = 0;
+#endif
         }
         else {
             result = 0x1000 | SAVE_CARD_FORMATTED;
+#ifdef VERSION_PAL
+            mcFormatted = 1;
+            fileNum = 0;
+#endif
         }
         break;
     case 15: {
-#ifndef VERSION_JP
         int mkdirres;
-#endif
+
         proccess = 1;
 
-#ifdef VERSION_JP
-        if (ccMc->MakeDir(port, 0) == 9) {
-#else
         mkdirres = ccMc->MakeDir(port, 0);
         if (mkdirres == 9 || mkdirres == 6) {
-#endif
             result = 0x2000 | SAVE_DIRECTORY_FAILED;
+#ifdef VERSION_PAL
+            mcFormatted = 0;
+#endif
             break;
         }
 
-#if defined(VERSION_JP) || defined(VERSION_US)
+#ifdef VERSION_JP
         InitInfo();
         info = saveSys->GetInfo(0);
         if (ccMc->SaveSys(port, 0, info, sizeof(infoTemp)) == 5) {
@@ -1392,10 +1393,6 @@ void ccSaveSys::MainProccess()
         break;
     }
     }
-
-#ifdef VERSION_US
-    SetPauseFlag(0, game);
-#endif
 }
 
 void ccSaveSys::NextProccess(int sel)
@@ -1451,8 +1448,18 @@ void ccSaveSys::NextProccess(int sel)
         proccess = 0xE;
         return;
     case SAVE_CARD_FORMATTED:
+#ifdef VERSION_PAL
+        if (port == 0) {
+            result = 0x10000 | SAVE_CREATING_DIRECTORY_1;
+        }
+        else {
+            result = 0x10000 | SAVE_CREATING_DIRECTORY_2;
+        }
+        proccess = 0xF;
+#else
         result = 2;
         proccess = 1;
+#endif
         return;
     case SAVE_MISSING_INFECTION:
         result = 0x8000 | SAVE_CREATE_INFECTION;
@@ -1493,8 +1500,13 @@ void ccSaveSys::NextProccess(int sel)
         proccess = 0xF;
         return;
     case SAVE_DIRECTORY_CREATED:
+#ifdef VERSION_PAL
+        result = 4;
+        proccess = 0xC;
+#else
         result = 2;
         proccess = 1;
+#endif
         return;
     case SAVE_CONFIRM_NEW:
         if (sel == 0) {
@@ -1542,11 +1554,10 @@ void ccSaveSys::NextProccess(int sel)
     case SAVE_BOOT_CARD_FULL_2:
 #endif
         if (sel == 0) {
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
             // FAKEMATCH
             sel = 0;
 #endif
-
             return;
         }
         result = 1;
@@ -1624,12 +1635,7 @@ ccSaveData::ccSaveData()
     for (i = 0; i < sizeof(ccSaveData); i++) {
         sdc[i] = 0;
     }
-
-#ifdef VERSION_JP
-    Init();
-#else
     Init(0);
-#endif
 }
 
 ccSaveData::~ccSaveData()
@@ -1644,15 +1650,13 @@ ccSaveData* saveData;
 #ifdef VERSION_JP
 static char ccsNameList[18][32];
 static char spcNameList[17][24];
-
-void ccSaveData::Init()
 #else
 ccSaveData4* saveData4;
 static char ccsNameList[21][32];
 static char spcNameList[20][24];
+#endif
 
 void ccSaveData::Init(int flag)
-#endif
 {
     int i;
     int j;
@@ -1710,51 +1714,41 @@ void ccSaveData::Init(int flag)
     townMoveFlag = 1;
     lastTown = 0;
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-    assignPADaction = 0x20;
-#else
+#ifdef VERSION_PAL
     assignPADaction = 0x40;
-#endif
+#elif defined(VERSION_US)
+    assignPADaction = 0x40;
     assignPADpersonal = 0x10;
+#else
+    assignPADaction = 0x20;
+    assignPADpersonal = 0x10;
+#endif
     assignPADchat = 0x80;
     assignPADoption = 0x800;
     assignPADmap = 0x100;
 
-#if defined(VERSION_JP) || defined(VERSION_KR)
-    assignPADok = 0x20;
-    assignPADcancel = 0x40;
-#else
+#ifdef VERSION_PAL
+    assignPADok = 0x40;
+    assignPADcancel = 0x10;
+    assignPADpersonal = 0x20;
+#elif defined(VERSION_US)
     assignPADok = 0x40;
     assignPADcancel = 0x20;
+#else
+    assignPADok = 0x20;
+    assignPADcancel = 0x40;
 #endif
     assignPADcamIn = 8;
     assignPADcamOut = 2;
     assignPADcamReset = 4;
     assignPADcamMode = 1;
-
-#ifdef VERSION_JP
-    camType = 0;
-    vibration = 1;
-#endif
     newGameFlag = 0;
-
-#ifdef VERSION_JP
-    screenX = 0;
-    screenY = 0;
-
-    mainVol = ccSnd->GetMainVol();
-    seVol = SeVolOf(ccSnd);
-    bgmVol = BgmVolOf(ccSnd);
-    output = ccSnd->GetOutputMode();
-
-    drainDemo = 1;
-#else
     if (!flag) {
         camType = 0;
         vibration = 1;
 #ifdef VERSION_KR
         voice = 0;
-#else
+#elif defined(VERSION_US) || defined(VERSION_PAL)
         voice = 1;
 #endif
         screenX = 0;
@@ -1765,7 +1759,6 @@ void ccSaveData::Init(int flag)
         output = ccSnd->GetOutputMode();
         drainDemo = 1;
     }
-#endif
     playTime = 0;
     clearFlag = 0;
     parodyFlag = 0;
@@ -1799,12 +1792,7 @@ void ccSaveData::Init(int flag)
             eventEntry[i][j] = -1;
         }
     }
-
-#ifdef VERSION_JP
-    dtWallpaper = MAX_WALL_NUM;
-#else
     dtWallpaper = ORIGINAL_WALL_1;
-#endif
     for (i = 0; i < 3; i++) {
         dtWallpaperList[i] = 0;
     }
@@ -1957,6 +1945,7 @@ void ccSaveData::Init(int flag)
     if (!flag) {
         strWinMode = 1;
     }
+#endif
     cameraMode = 3;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; j++) {
@@ -1965,12 +1954,22 @@ void ccSaveData::Init(int flag)
             pgRacePrize[i][j] = 0;
         }
     }
+
+#ifndef VERSION_JP
     saveData4->InitItemComplete();
 #endif
 }
 
-#ifdef VERSION_JP
-static int levelBackup = 1;
+#ifdef VERSION_PAL
+// Clears the mail table's flags and puts cancel on triangle and the personal menu on circle
+static inline void ResetMailAndPad()
+{
+    for (int i = 0; i < 375; i++) {
+        MailTbl[i].mailFlg = 0;
+    }
+    saveData->assignPADcancel = 0x10;
+    saveData->assignPADpersonal = 0x20;
+}
 #endif
 
 void ccSaveData::NewGame(int f)
@@ -1988,6 +1987,9 @@ void ccSaveData::NewGame(int f)
 
         d = &spcParam[i];
 #else
+#ifdef VERSION_PAL
+    ResetMailAndPad();
+#endif
     for (i = 0; i < 21; i++) {
         s = &charTbl[i];
 
@@ -2038,9 +2040,6 @@ void ccSaveData::NewGame(int f)
         base->ccsname = nl;
 
         if (!f && !i && parodyFlag) {
-#ifdef VERSION_JP
-            levelBackup = base->level;
-#endif
             switch (volumeNum) {
             default:
                 base->level = 20;
@@ -2063,8 +2062,22 @@ void ccSaveData::NewGame(int f)
     SetDefaultWord();
 
     InitTradeItem();
+
     if (!f) {
         AddItem(0, 15, 5, 1);
+    }
+    if (!f) {
+#ifdef VERSION_JP
+        AddItem(0, 15, 70, 1);
+#else
+        AddItem(0, 15, 0x46, 1);
+        for (i = 0; i <= 5; i++) {
+            AddItem(0, 15, i, 2);
+        }
+        for (i = 0x1A; i <= 0x29; i++) {
+            AddItem(0, 15, i, 5);
+        }
+#endif
     }
 
     setCameraCtrlType(camType);
@@ -2112,6 +2125,9 @@ void ccSaveData::LoadGame()
         spcParam[i].velocity = s->velocity;
     }
 #else
+#ifdef VERSION_PAL
+    ResetMailAndPad();
+#endif
     for (i = 0; i < 21; i++) {
         base = &GetSpcParam(i)->base;
         if (i == 0) {
@@ -2191,6 +2207,9 @@ void ccSaveData::ConvGame()
         }
     }
 #else
+#ifdef VERSION_PAL
+    ResetMailAndPad();
+#endif
     for (i = 1; i < 21; i++) {
         if (!(partyMemberFlag & (1 << i))) {
             s = &charTbl[i];
@@ -2474,12 +2493,10 @@ void ccSaveData::InitSpcParam()
         }
 
         if (parodyFlag) {
-#ifdef VERSION_JP
-            spcParam[0].base.level = levelBackup;
-#endif
             switch (volumeNum) {
             default:
 #ifdef VERSION_JP
+                spcParam[0].base.level = 1;
                 ccSetLevelParam(&spcParam[0], 20);
 #else
                 GetSpcParam(0)->base.level = 1;
@@ -2488,6 +2505,7 @@ void ccSaveData::InitSpcParam()
                 break;
             case 2:
 #ifdef VERSION_JP
+                spcParam[0].base.level = 30;
                 ccSetLevelParam(&spcParam[0], 50);
 #else
                 GetSpcParam(0)->base.level = 30;
@@ -2496,6 +2514,7 @@ void ccSaveData::InitSpcParam()
                 break;
             case 3:
 #ifdef VERSION_JP
+                spcParam[0].base.level = 50;
                 ccSetLevelParam(&spcParam[0], 70);
 #else
                 GetSpcParam(0)->base.level = 50;
@@ -2504,6 +2523,7 @@ void ccSaveData::InitSpcParam()
                 break;
             case 4:
 #ifdef VERSION_JP
+                spcParam[0].base.level = 70;
                 ccSetLevelParam(&spcParam[0], 90);
 #else
                 GetSpcParam(0)->base.level = 70;
@@ -2595,7 +2615,6 @@ void ccSaveData::SetSpcItemTown()
                                 continue;
                             }
 
-#ifndef VERSION_JP
                             if (il->category == 10 && il->id >= 18 && il->id <= 23) {
                                 continue;
                             }
@@ -2604,7 +2623,6 @@ void ccSaveData::SetSpcItemTown()
                                 continue;
                             }
 
-#endif
                             if (i == 1) {
                                 if (il->category == 14 && il->id == 10) {
                                     continue;
@@ -3193,26 +3211,8 @@ void ccDelSkill(short* sl, int n)
 
 // Category, item ID
 static short addItemCategoryTbl[15][2] = {
-#ifdef VERSION_JP
-    { 10, 24 },
-    { 13, 3 },
-    { 11, 72 },
-    { 12, 34 },
-    { 14, 22 },
-    { 0, 81 },
-    { 1, 75 },
-    { 2, 95 },
-    { 3, 73 },
-    { 4, 72 },
-    { 5, 74 },
-    { 6, 69 },
-    { 7, 68 },
-    { 8, 67 },
-    { 9, 68 },
-#else
     { 10, 24 }, { 13, 3 }, { 11, 72 }, { 12, 34 }, { 14, 22 }, { 0, 83 }, { 1, 77 }, { 2, 97 },
     { 3, 76 },  { 4, 74 }, { 5, 77 },  { 6, 69 },  { 7, 68 },  { 8, 67 }, { 9, 68 },
-#endif
 };
 
 void ccSaveData::AddItem(int pid, int ca, int iid, int n)
@@ -4030,19 +4030,13 @@ void ccSaveData::ReadNewMail(int num)
     }
 }
 
-#ifndef VERSION_JP
 // Ranks 1 to 3 update the records. A tie or less than 30 ticks behind third returns 4.
 int ccSaveData::SetPgRaceResult(int tn, short time, short pgid)
 {
     int ret;
-#ifndef VERSION_US
     int rtime;
-#endif
     int drn;
     pgRaceResult* pgr;
-#ifdef VERSION_US
-    int rtime;
-#endif
     pgRaceResultTbl* pgrt;
     int i;
     int j;
@@ -4080,6 +4074,7 @@ int ccSaveData::SetPgRaceResult(int tn, short time, short pgid)
     return ret;
 }
 
+#ifndef VERSION_JP
 ccItemList* ccSaveData::GetItemList(int id)
 {
     ccItemList* il;
@@ -4186,22 +4181,16 @@ void ccSaveData::SetTalkNum(int id, int n)
     }
 }
 
-#ifndef VERSION_US
 static inline int GetPartyTimeEx(ccSaveData4* ex, int n)
 {
     return ex->partyTime[n];
 }
-#endif
 
 int ccSaveData::CheckPartyTime(int id)
 {
     int pt;
     if (id >= 18) {
-#ifdef VERSION_US
-        pt = saveData4->partyTime[id - 18];
-#else
         pt = GetPartyTimeEx(saveData4, id - 18);
-#endif
     }
     else {
         pt = partyTime[id - 1];
@@ -4241,22 +4230,16 @@ void ccSaveData::AddPartyTime(int id)
     }
 }
 
-#ifndef VERSION_US
 static inline int GetSpcPresentEx(ccSaveData4* ex, int n)
 {
     return ex->spcPresent[n];
 }
-#endif
 
 int ccSaveData::CheckSpcPresent(int id)
 {
     int pt;
     if (id >= 18) {
-#ifdef VERSION_US
-        pt = saveData4->spcPresent[id - 18];
-#else
         pt = GetSpcPresentEx(saveData4, id - 18);
-#endif
     }
     else {
         pt = spcPresent[id - 1];
@@ -4704,61 +4687,37 @@ int ccGetItemEditCode(int code)
         hi = 0;
 
         ep = ccGetEquipParam(0 << 16);
-#ifdef VERSION_JP
-        ipn = 81;
-#else
         ipn = 83;
-#endif
         break;
     case '2':
         hi = 1;
 
         ep = ccGetEquipParam(1 << 16);
-#ifdef VERSION_JP
-        ipn = 75;
-#else
         ipn = 77;
-#endif
         break;
     case '3':
         hi = 2;
 
         ep = ccGetEquipParam(2 << 16);
-#ifdef VERSION_JP
-        ipn = 95;
-#else
         ipn = 97;
-#endif
         break;
     case '4':
         hi = 3;
 
         ep = ccGetEquipParam(3 << 16);
-#ifdef VERSION_JP
-        ipn = 73;
-#else
         ipn = 76;
-#endif
         break;
     case '5':
         hi = 4;
 
         ep = ccGetEquipParam(4 << 16);
-#ifdef VERSION_JP
-        ipn = 72;
-#else
         ipn = 74;
-#endif
         break;
     case '6':
         hi = 5;
 
         ep = ccGetEquipParam(5 << 16);
-#ifdef VERSION_JP
-        ipn = 74;
-#else
         ipn = 77;
-#endif
         break;
     }
 

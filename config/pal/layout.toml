@@ -1,9 +1,9 @@
 [game]
-mwcc = "3.0b38"
+mwcc = "3.0b52"
 newlib = "2.96-1"
 clear_registers = true
-bss_align = "before"
-main = "HACK.02E"
+bss_align = "after"
+main = "HACK.03E"
 origin = 0x100000
 gp_mode = "outbreak"
 
@@ -22,8 +22,8 @@ _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
 [fonts]
-ef12x20 = { offset = 0xeb200, size = 0x7080 }
-ef8x16 = { offset = 0xf2280, size = 0x3c00 }
+ef12x20 = { offset = 0xf3380, size = 0x7080 }
+ef8x16 = { offset = 0xfa400, size = 0x3c00 }
 
 [align.text]
 "sdk/libc/memchr" = 8
@@ -295,9 +295,6 @@ main = [
     "source/evmng",
     "source/evtbl",
     "source/evmsg",
-    "vu/ef12x20",
-    "vu/ef8x16",
-    "source/menumsg",
     "source/menuwin",
     "source/particle",
     "source/effect",
@@ -307,12 +304,31 @@ main = [
     "source/crt0_args",
     "source/evWav1",
     "source/evWav2",
-    "source/chartbl",
-    "source/DataControl",
-    "sdk/libc/errno",
-    "source/gimtbl",
+    "vu/ef12x20",
+    "vu/ef8x16",
     "source/evWav3",
     "source/evWav4",
+    "source/DataControl",
+    "source/bbsmsg",
+    "source/BossSkilltbl",
+    "source/bosstbl",
+    "source/enemytbl",
+    "source/equiptbl",
+    "source/gimtbl",
+    "source/htmltbl",
+    "source/itemtbl",
+    "source/mailtbl",
+    "source/MediaTbl",
+    "source/menumsg",
+    "source/msgtbl",
+    "source/npctbl",
+    "source/skilltbl",
+    "source/spcchat",
+    "source/srdata",
+    "source/walltbl",
+    "source/wavetbl",
+    "source/chartbl",
+    "sdk/libc/errno",
 ]
 
 gcmn = [
@@ -416,16 +432,9 @@ gcmn = [
     "source/ccnavi",
     "source/BreakMirror",
     "source/efftblB",
-    "source/enemytbl",
-    "source/bosstbl",
     "source/navitbl",
-    "source/npctbl",
-    "source/skilltbl",
-    "source/itemtbl",
     "source/seWavTbl",
-    "source/msgtbl",
     "source/setbl",
-    "source/equiptbl",
     "source/charitem",
     "source/shoplist",
     "source/itemlist",
@@ -437,7 +446,6 @@ gcmn = [
     "source/skill",
     "source/lattice",
     "source/useitem",
-    "source/spcchat",
     "source/personal",
     "source/player",
     "source/party",
@@ -451,7 +459,6 @@ gcmn = [
     "source/dungeon",
     "source/sobj",
     "source/tobj",
-    "source/BossSkilltbl",
     "source/voicetbl",
     "source/fetbl",
     "source/trapitemlist",
@@ -470,7 +477,6 @@ demo = [
 ]
 
 desktop = [
-    "source/MediaTbl",
     "source/desktop",
     "source/desktopMode",
     "source/acces",
@@ -478,13 +484,8 @@ desktop = [
     "source/mailer",
     "source/webnews",
     "source/savedata",
-    "source/htmltbl",
-    "source/mailtbl",
     "source/mailtblp",
-    "source/walltbl",
-    "source/wavetbl",
     "source/stfroll",
-    "source/srdata",
     "source/NameEntry",
     "source/NameCodeTbl",
 ]
@@ -492,6 +493,5 @@ desktop = [
 toppage = [
     "source/toppage",
     "source/bbs",
-    "source/bbsmsg",
     "source/bbsmsgP",
 ]

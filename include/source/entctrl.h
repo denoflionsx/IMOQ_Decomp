@@ -124,9 +124,7 @@ public:
     ccEntryObj* entryNpc(ccEntryParam* param);
     void restoreEntry();
     ccEntryObj* entryMagicCircle(ccEntryParam* param);
-#ifndef VERSION_US
     void ctrlAllObject();
-#endif
     void deleteAllObject();
     void deleteEnemy(ccEntryObj* en);
     void ctrlAllEnemy();
@@ -147,10 +145,10 @@ extern ccEntryCtrl* g_entCtrl;
 
 void ccEntryParamCopy(ccEntryParam* dst, ccEntryParam* src);
 void ccEntryParamClear(ccEntryParam* p);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-int ccRegisterNpc(int lid);
-#else
+#ifdef VERSION_JP
 void ccRegisterNpc(int lid);
+#else
+int ccRegisterNpc(int lid);
 #endif
 void ccEntryChangeCLUT(ccEntry* ent, ccClump* clump);
 
@@ -167,9 +165,7 @@ int ccCheckMiddleBoss(int lid);
 void ccGetEnemyRace(int id, int* race, int* raceId);
 unsigned char ccCheckDrainEnemy(int id);
 int ccGetDrainId(int id);
-#ifndef VERSION_JP
 void ccClearConditionAllEnemy();
-#endif
 void ccGetNameBossAnm(char* sp, char* dp);
 void ccInitRegisterAll();
 void ccRegisterEnemyOne(int lid);

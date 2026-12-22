@@ -5,9 +5,7 @@
 #include "source/sndlib.h"
 #include "source/stream.h"
 #include "source/world_man.h"
-#ifndef VERSION_US
 #include "system/fade.h"
-#endif
 #include "system/font.h"
 #include "system/libccs.h"
 #include "system/libccs2.h"
@@ -44,21 +42,7 @@ public:
     /* 0x198 */ float y3;
     /* 0x19C */ int loadDispFlag;
 
-#ifdef VERSION_US
-    ccLoadDisp()
-    {
-        loadLayer = new ccLayer(0xFF, 0);
-        backLayer = new ccLayer(0xFF, 0);
-        back = ccStream::GetCCSAdrs("xdl_load");
-        backAnm = new ccAnm;
-        backAnm->SetAnm((ccAnmChunk*)back->GetChunkAdrsF("ANM_xdl_lod1", 0), 0);
-        backAnm->SetFogSw(0);
-        alpha = 0;
-        loadDispFlag = 1;
-    }
-#else
     ccLoadDisp();
-#endif
 
     ~ccLoadDisp();
     void setupInit();
@@ -88,7 +72,6 @@ inline void SetKt(ccKanji* k, int kt)
 
 static ccLoadDisp* ld;
 
-#ifndef VERSION_US
 ccLoadDisp::ccLoadDisp()
 {
     loadLayer = new ccLayer(0xFF, 0);
@@ -100,7 +83,6 @@ ccLoadDisp::ccLoadDisp()
     alpha = 0;
     loadDispFlag = 1;
 }
-#endif
 
 ccLoadDisp::~ccLoadDisp()
 {
@@ -239,16 +221,11 @@ void ccLoadDisp::townSetup()
     y1 = LAYER_H / 2.0f - 24.0f;
     x2 = 256.0f - ccKanjiStrWidth(dest2, 1) / 2.0f;
     y2 = LAYER_H / 2.0f + 4.0f;
-#elif defined(VERSION_PAL)
+#else
     x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
     y1 = LAYER_H / 2.0f - 24.0f;
     x2 = 256.0f - ccKanjiStrWidth(dest2, 2) / 2.0f;
     y2 = LAYER_H / 2.0f + 4.0f;
-#else
-    x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
-    y1 = 168.0f;
-    x2 = 256.0f - ccKanjiStrWidth(dest2, 2) / 2.0f;
-    y2 = 196.0f;
 #endif
 
     loadType = 0;
@@ -333,14 +310,10 @@ void ccLoadDisp::fieldSetup()
     x1 = LAYER_W / 2.0f - ccKanjiStrWidth(dest1, 1) / 2.0f;
 
     y1 = LAYER_H / 2.0f - 10.0f;
-#elif defined(VERSION_PAL)
+#else
     x1 = LAYER_W / 2.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
 
     y1 = LAYER_H / 2.0f - 10.0f;
-#else
-    x1 = 256.0f - ccKanjiStrWidth(dest1, 2) / 2.0f;
-
-    y1 = 182.0f;
 #endif
 
     loadType = 1;
@@ -372,71 +345,44 @@ void ccLoadDisp::allDisp(int sw)
         serverDisp();
         break;
     case 1:
-#ifdef VERSION_JP
-        if (ccGetStreamCode() != 0x6B) {
-            fieldDisp();
-            serverDisp();
-        }
-#else
         if (ccGetStreamCode() != 0x71) {
             fieldDisp();
             serverDisp();
         }
-#endif
         break;
     }
 
-#ifdef VERSION_JP
-    if (loadType < 2 && ccGetStreamCode() != 0x6B) {
-        wakuMask->SetTexPos(0, 0, 1);
-        wakuMask->SetDrawSize(256.0f, 128.0f);
-        wakuMask->SetTexelSize(0x100, 0x80);
-        wakuMask->SetPos(56.0f, 128.0f);
-        wakuMask->SetCenter(0.0f, 0.0f);
-        wakuMask->SetAlpha(alpha);
-        wakuMask->MakePacket(0, 1);
-
-        wakuMask->SetTexPos(0, 0x80, 1);
-        wakuMask->SetDrawSize(144.0f, 128.0f);
-        wakuMask->SetTexelSize(0x90, 0x80);
-        wakuMask->SetPos(312.0f, 128.0f);
-        wakuMask->SetCenter(0.0f, 0.0f);
-        wakuMask->SetAlpha(alpha);
-        wakuMask->MakePacket(0, 1);
-
-        wakuMask->SendPacketS();
-    }
-#else
     if (loadType < 2 && ccGetStreamCode() != 0x71) {
         wakuMask->SetTexPos(0, 0, 1);
         wakuMask->SetDrawSize(256.0f, 128.0f);
         wakuMask->SetTexelSize(0x100, 0x80);
-#ifdef VERSION_US
-        wakuMask->SetPos(256.0f, 192.0f);
+#ifdef VERSION_JP
+        wakuMask->SetPos(56.0f, 128.0f);
+        wakuMask->SetCenter(0.0f, 0.0f);
 #else
         wakuMask->SetPos(LAYER_W / 2.0f, LAYER_H / 2.0f);
-#endif
         wakuMask->SetCenter(-200.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
+#endif
         wakuMask->SetAlpha(alpha);
         wakuMask->MakePacket(0, 1);
 
         wakuMask->SetTexPos(0, 0x80, 1);
         wakuMask->SetDrawSize(144.0f, 128.0f);
         wakuMask->SetTexelSize(0x90, 0x80);
-#ifdef VERSION_US
-        wakuMask->SetPos(256.0f, 192.0f);
+#ifdef VERSION_JP
+        wakuMask->SetPos(312.0f, 128.0f);
+        wakuMask->SetCenter(0.0f, 0.0f);
 #else
         wakuMask->SetPos(LAYER_W / 2.0f, LAYER_H / 2.0f);
-#endif
         wakuMask->SetCenter(56.0f, -64.0f);
         wakuMask->Scale(1.2f, 1.0f);
+#endif
         wakuMask->SetAlpha(alpha);
         wakuMask->MakePacket(0, 1);
 
         wakuMask->SendPacketS();
     }
-#endif
 }
 
 void ccLoadDisp::townDisp()
@@ -551,15 +497,9 @@ void ccLoadDispTh(void* data)
     while (ccSnd->gameStart == 0) {
         ccBreathThread(1);
         ld->allDisp(0);
-#ifdef VERSION_JP
-        if (ccGetStreamCode() != 0x6B) {
-            ld->DrawBack();
-        }
-#else
         if (ccGetStreamCode() != 0x71) {
             ld->DrawBack();
         }
-#endif
     }
     if (ld->loadType < 2) {
         for (i = 0; i < 30; i++) {

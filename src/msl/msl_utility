@@ -1,8 +1,4 @@
-#ifdef VERSION_JP
-#line 2 "J:\\CW-2.7\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\msl_utility"
-#else
 #line 2 "C:\\CodeWarrior\\2.4_FE_Based_4.2.5\\PS2 Support\\Msl\\MSL_C++\\MSL_Common\\Include\\msl_utility"
-#endif
 #ifndef MSL_LIB_MSL_UTILITY
 #define MSL_LIB_MSL_UTILITY
 
@@ -111,91 +107,7 @@ template <> struct is_POD<long double> {
     static const bool value = true;
 };
 
-#ifdef VERSION_JP
-namespace details {
-template <class T1, class T2, int> class compressed_pair_imp;
 
-// An empty first element is stored as a base class.
-template <class T1, class T2> class compressed_pair_imp<T1, T2, 1> : private T1 {
-public:
-    /* 0x0 */ T2 second_;
-
-    compressed_pair_imp(T2 y)
-        : second_(y)
-    {
-    }
-
-    compressed_pair_imp(const T1& x, const T2& y)
-        : T1(x)
-        , second_(y)
-    {
-    }
-
-    T1& first()
-    {
-        return *this;
-    }
-    const T1& first() const
-    {
-        return *this;
-    }
-    const T2& second() const
-    {
-        return second_;
-    }
-    T2& second()
-    {
-        return second_;
-    }
-
-    void swap(compressed_pair_imp& y)
-    {
-        std::swap(second_, y.second_);
-    }
-}; /* size 0x4 */
-
-}
-
-template <class T1, class T2> class compressed_pair : private details::compressed_pair_imp<T1, T2, 1> {
-    typedef details::compressed_pair_imp<T1, T2, 1> base;
-
-public:
-    compressed_pair(T2 y)
-        : base(y)
-    {
-    }
-
-    compressed_pair(const T1& x, T2 y)
-        : base(x, y)
-    {
-    }
-
-    T1& first()
-    {
-        return base::first();
-    }
-
-    const T1& first() const
-    {
-        return base::first();
-    }
-
-    T2& second()
-    {
-        return base::second();
-    }
-
-    const T2& second() const
-    {
-        return base::second();
-    }
-
-    void swap(compressed_pair& x)
-    {
-        base::swap(x);
-    }
-}; /* size 0x4 */
-#else
 // The empty T1 is a base, so it takes no space
 template <class T1, class T2> class compressed_pair_imp : private T1 {
 public:
@@ -257,7 +169,6 @@ public:
         base::swap(x);
     }
 }; /* size 0x4 */
-#endif
 
 template <class T1, class T2> inline void swap(compressed_pair<T1, T2>& x, compressed_pair<T1, T2>& y)
 {

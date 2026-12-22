@@ -108,7 +108,7 @@ int sceSifLoadIopHeap(const char* filename, void* addr)
     return rdata[0];
 }
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 unsigned int sceSifQueryMemSize(void)
 {
     if (_bind < 0) {

@@ -66,7 +66,7 @@ Boston, MA 02111-1307, USA.  */
    SMALL_MACHINE: Useful when operations on QIs and HIs are faster
      than on an SI */
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 /* The EE's FPU only rounds toward zero, and this matches it.  */
 #define ROUND_TOWARD_ZERO
 #endif
@@ -267,7 +267,7 @@ pack_d ( fp_number_type *  src)
 	  exp = EXPMAX;
 	  fraction = 0;
 	}
-#if defined(LARGEST_EXPONENT_IS_NORMAL) && (defined(VERSION_PAL))
+#if defined(LARGEST_EXPONENT_IS_NORMAL) && (defined(VERSION_KR) || defined(VERSION_PAL))
       else if (src->normal_exp == NORMAL_EXPMAX && fraction >= IMPLICIT_2)
 	{
 	  exp = EXPMAX;
@@ -391,14 +391,14 @@ unpack_d (FLO_union_type * src, fp_number_type * dst)
   else if (exp == EXPMAX)
     {
       /* Huge exponent*/
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
       dst->normal_exp = EXPBIAS;
 #endif
       if (fraction == 0)
 	{
 	  /* Attached to a zero fraction - means infinity */
 	  dst->class = CLASS_INFINITY;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 	  dst->fraction.ll = IMPLICIT_1;
 #endif
 	}

@@ -3,7 +3,7 @@
 
 ccEvMsgData weaponMsg_01[3] = {
     { 0x100, 0, "Willkommen im Waffenladen." },
-    { 0x1, 0, "Besondere Skills gibt es\0Durch Waffen und Rüstungen." },
+    { 0x1, 0, "Besondere Skills gibt es\0durch Waffen und Rüstungen." },
     { 0, 0, "Wenn du dir Ausrüstung kaufst,\0achte auf die Skills und auf die\0Parameter." },
 };
 
@@ -319,8 +319,9 @@ ccEvMsgData pcMsg0_16[2] = {
     { 0, 0, "Aber fühl mich allein... :-( Cima!\0Bitte fauch mich wieder an!!!" },
 };
 
-ccEvMsgData pcMsg0_26[1] = {
-    { 0, 0, "Ich glaube, auf Hackern wurde in\0ihrer Kindheit rumgehackt. Ich\0kann verstehen, dass sie sich" },
+ccEvMsgData pcMsg0_26[2] = {
+    { 0x1, 0, "Ich glaube, auf Hackern wurde in\0ihrer Kindheit rumgehackt. Ich\0kann verstehen, dass sie sich" },
+    { 0, 0, "rächen wollen. In letzter \0Zeit macht mir das Spiel \0einfach Spaß!" },
 };
 
 ccEvMsgData pcMsg0_07[1] = {
@@ -476,7 +477,7 @@ ccEvMsgData pcMsg1_16[1] = {
 };
 
 ccEvMsgData pcMsg1_26[2] = {
-    { 1, 0, "Ich bin echt schlapp.\0Die Jungs meinen, ich\0ne Wampe." },
+    { 1, 0, "Ich bin echt schlapp.\0Die Jungs meinen, ich\0bekomme ne Wampe." },
     { 0, 0, "Fühlt sich nicht schlecht an...\0" },
 };
 
@@ -6946,7 +6947,7 @@ ccEvMsgData inuMsg3[7] = {
     { 0, 0, "Heh heh heh.. Das geht dich\0gar nichts an." },
     { 0x1, 0, "Hm...Sag mal, worauf\0glotzt du denn da so?" },
     { 0, 0, "Du kannst glotzen, wie du willst,\0aber mit dir tausche ich nichts." },
-    { 0x1, 0, "Kennst du Aquagrunty?" },
+    { 0x1, 0, "Kennst du Wassergrunty?" },
     { 0, 0, "Nein? Na dann ist auch egal." },
 };
 

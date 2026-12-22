@@ -16,7 +16,7 @@ extern float __ieee754_sqrtf(float x);
 
 float __ieee754_acosf(float x)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     const float one = 1.0f;
     const float pi = 3.1415925026e+00f;
     const float pio2_hi = 1.5707962513e+00f;

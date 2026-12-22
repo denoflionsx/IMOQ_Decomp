@@ -6994,7 +6994,7 @@ ccEvMsgData chibiMsgB[35] = {
     { 0, 0, "¡Tengo hambre, oink! ¡Dame algo\0de comer, oink!\0" },
     { 0x1, 0, "¡Quiero comer mentolados, oink!\0" },
     { 0, 0, "¡Crecen junto a una cara cuadrada\0muy caliente, oink!" },
-    { 0x1, 0, "¡Quiero Cebollas del Ocaso!" },
+    { 0x1, 0, "¡Quiero Cebolla ocaso!" },
     { 0, 0, "¡Crecen junto a un arma muy\0antigua y rara, oink!" },
     { 0x1, 0, "¡Quiero Cactus Serpenteante, oink!" },
     { 0, 0, "¡Crece junto a unas costillas que\0solían ser un océano, oink!" },

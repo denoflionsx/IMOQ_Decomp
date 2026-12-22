@@ -14,7 +14,7 @@ char* epitaphStr00p[2] = {
     "",
 };
 char* epitaphStr01[1] = {
-    "#RCuando el dedo apunte a la\0#Rluna lejana, el tonto mirará\\0#Ra la punta del dedo.\0",
+    "#RCuando el dedo apunte a la\0#Rluna lejana, el tonto mirará\0#Ra la punta del dedo.\0",
 };
 char* epitaphStr01p[1] = {
     "",

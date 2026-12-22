@@ -158,12 +158,8 @@ inline int ccSysMenu::ItemFunc(short x, short y)
         item->x = x;
         item->y = y;
         if (i == activeItem) {
-#ifdef VERSION_US
-            item->event = event & (slong)0xFFFFFFFF;
-#else
             unsigned int mask = 0xFFFFFFFFU;
             item->event = event & mask;
-#endif
             item->status = 1;
         }
         else {

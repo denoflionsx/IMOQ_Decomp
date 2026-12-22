@@ -87,12 +87,12 @@ int getPartyMenberNum()
 
 inline int ccParty::CheckAnnihilation()
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     int n;
 #endif
     int i;
     int dead;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     int n;
 #endif
 
@@ -122,12 +122,12 @@ unsigned char checkPartyAnnihilation()
 // Exclude members counted as dead by CheckAnnihilation.
 inline int ccParty::GetAliveNum()
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     int n;
 #endif
     int i;
     int dead;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
     int n;
 #endif
 

@@ -5,7 +5,11 @@ dlabel __ps2_klibinfo__
 .ifdef VERSION_PAL
     .ascii "PsIIlibkernl2550"
 .else
+.ifdef VERSION_KR
+    .ascii "PsIIlibkernl2550"
+.else
     .ascii "PsIIlibkernl2430"
+.endif
 .endif
 
 .set noat

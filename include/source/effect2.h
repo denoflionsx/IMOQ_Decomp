@@ -190,11 +190,11 @@ public:
         ZERO_VECTOR(m_accel);
         ZERO_VECTOR(m_startSpeed);
         ZERO_VECTOR(m_endSpeed);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+        m_transparency = m_scale[0] = m_scale[1] = m_scale[2] = m_scale[3] = 1.0f;
+#else
         m_scale[0] = m_scale[1] = m_scale[2] = m_scale[3] = 1.0f;
         m_transparency = 1.0f;
-#else
-        m_transparency = m_scale[0] = m_scale[1] = m_scale[2] = m_scale[3] = 1.0f;
 #endif
         m_fadeFlag = 0;
         m_scaleFlag = 0;
@@ -205,13 +205,12 @@ public:
         m_fadeAccel = 0.0f;
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     void SetTransparency(float t)
     {
         m_transparency = t;
     }
 #endif
-
     void SetFade(float st, float et, float time);
     void SetScale(float s)
     {
@@ -248,7 +247,7 @@ public:
     /* 0x180 */ sceVu0FVECTOR* m_syncPos;
     /* 0x184 */ sceVu0FVECTOR* m_syncDirc;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     void SetSyncPos(sceVu0FVECTOR* p)
     {
         m_syncPos = p;
@@ -271,17 +270,17 @@ public:
         m_life = -1;
         m_proccess = m_count = m_attr = 0;
         memset(m_status, 0, sizeof(m_status));
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+        m_syncDirc = m_syncPos = 0;
+        m_proccess = m_count = 0;
+        m_skillPtr = 0;
+        ZERO_VECTOR(m_accel);
+#else
         SetSyncPos(0);
         SetSyncDirc(0);
         m_proccess = m_count = 0;
         SetSkillPtr(0);
         sceVu0UnitVector(m_accel);
-#else
-        m_syncDirc = m_syncPos = 0;
-        m_proccess = m_count = 0;
-        m_skillPtr = 0;
-        ZERO_VECTOR(m_accel);
 #endif
     }
 
@@ -360,12 +359,12 @@ public:
 
     inline void Main();
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    ~ccMoveElement();
+#else
     ~ccMoveElement()
     {
     }
-#else
-    ~ccMoveElement();
 #endif
 }; /* size 0x5A0 */
 #ifdef __MWERKS__

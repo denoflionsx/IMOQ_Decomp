@@ -22,7 +22,7 @@ public:
     {
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     T1& first()
     {
         return *this;
@@ -30,7 +30,7 @@ public:
 #endif
 
     T2& second()
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     {
         return second_;
     }
@@ -49,7 +49,7 @@ public:
     {
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     T1& first()
     {
         return compressed_pair_imp<T1, T2>::first();
@@ -57,7 +57,7 @@ public:
 #endif
 
     T2& second()
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     {
         return compressed_pair_imp<T1, T2>::second();
     }
@@ -71,7 +71,9 @@ public:
 }
 
 namespace std {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+template <class T> class allocator { };
+#else
 template <class T> class allocator {
 public:
     T* allocate(unsigned int n, const void* = 0)
@@ -157,8 +159,6 @@ inline bool operator!=(const __wrap_iterator<C, T>& x, const __wrap_iterator<C, 
 {
     return !(x == y);
 }
-#else
-template <class T> class allocator { };
 #endif
 
 template <class T, class Allocator> class __vector_pod {
@@ -188,10 +188,10 @@ public:
 
     T* end()
     {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        return data() + size_;
-#else
+#ifdef VERSION_JP
         return begin() + size();
+#else
+        return data() + size_;
 #endif
     }
 
@@ -202,23 +202,14 @@ public:
 
     T& operator[](unsigned int n)
     {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        return *(data() + n);
-#else
+#ifdef VERSION_JP
         return data_[n];
+#else
+        return *(data() + n);
 #endif
     }
 
-#ifdef VERSION_JP
-    void reserve(unsigned int n);
-    void push_back(const T& x)
-    {
-        if (size_ == capacity_.second()) {
-            reserve(size_ ? size_ * 2 : 1);
-        }
-        data_[size_++] = x;
-    }
-#elif defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     Allocator& alloc()
     {
         return capacity_.first();
@@ -249,33 +240,8 @@ public:
     void insert(T* position, unsigned int n, const T& x);
 }; /* size 0xc */
 
-#ifdef VERSION_JP
-template <class T, class Allocator> void __vector_pod<T, Allocator>::reserve(unsigned int n)
-{
-    if (capacity_.second() < n) {
-        if (n > 0xFFFFFFFFU / sizeof(T)) {
-            __msl_error("vector::reserve length error\n");
-        }
-        T* old = data_;
-        T* p = (T*)::operator new(n * sizeof(T));
-        if (!p) {
-            __msl_error("Memory allocation failure");
-        }
-        data_ = p;
-        if (old) {
-            T* dest = data_;
-            for (T* src = old; src < old + size_; src++) {
-                *dest++ = *src;
-            }
-            ::operator delete(old);
-        }
-        capacity_.second() = n;
-    }
-}
-#endif
-
 template <class T, class Allocator> T& __vector_pod<T, Allocator>::at(unsigned int n)
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 {
     if (n >= size_)
 #ifndef _MSL_NO_EXCEPTIONS
@@ -319,7 +285,15 @@ template <class T> inline void __msl_fill_n(T* first, unsigned int n, const T& v
 template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* position, unsigned int n, const T& x)
 #endif
 {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    if (n >= size_)
+#ifndef _MSL_NO_EXCEPTIONS
+        throw out_of_range("vector::at index out of range");
+#else
+        __msl_error("vector::at index out of range");
+#endif
+    return *(data_ + n);
+#else
     if (n == 0)
         return;
     const unsigned int m = max_size();
@@ -362,14 +336,6 @@ template <class T, class Allocator> void __vector_pod<T, Allocator>::insert(T* p
         size_ = newsize;
         cap() = newcap;
     }
-#else
-    if (n >= size_)
-#ifndef _MSL_NO_EXCEPTIONS
-        throw out_of_range("vector::at index out of range");
-#else
-        __msl_error("vector::at index out of range");
-#endif
-    return *(data_ + n);
 #endif
 }
 
@@ -382,9 +348,6 @@ public:
     using __vector_pod<unsigned int, allocator<unsigned int> >::operator[];
     using __vector_pod<unsigned int, allocator<unsigned int> >::at;
     using __vector_pod<unsigned int, allocator<unsigned int> >::insert;
-#ifdef VERSION_JP
-    using __vector_pod<unsigned int, allocator<unsigned int> >::push_back;
-#endif
 
     ~__vector_imp()
     {
@@ -394,27 +357,28 @@ public:
 // Only four-byte POD and pointer elements
 template <class T> class vector : private __vector_imp<T> {
 public:
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     typedef __wrap_iterator<vector<T>, T> iterator;
 #endif
+
     using __vector_imp<T>::insert;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    iterator insert(iterator position, const T& x)
-#else
+#ifdef VERSION_JP
     T* insert(T* position, const T& x)
+#else
+    iterator insert(iterator position, const T& x)
 #endif
     {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        unsigned int* pos = (unsigned int*)position.base();
-        unsigned int offset = pos - __vector_imp<T>::begin();
-        __vector_imp<T>::insert(pos, 1, (const unsigned int&)x);
-        return iterator((T*)__vector_imp<T>::begin() + offset);
-#else
+#ifdef VERSION_JP
         unsigned int offset = position - begin();
 
         __vector_imp<T>::insert((unsigned int*)position, 1, (const unsigned int&)x);
         return begin() + offset;
+#else
+        unsigned int* pos = (unsigned int*)position.base();
+        unsigned int offset = pos - __vector_imp<T>::begin();
+        __vector_imp<T>::insert(pos, 1, (const unsigned int&)x);
+        return iterator((T*)__vector_imp<T>::begin() + offset);
 #endif
     }
 
@@ -422,29 +386,29 @@ public:
     {
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    iterator begin()
-#else
+#ifdef VERSION_JP
     T* begin()
+#else
+    iterator begin()
 #endif
     {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        return iterator((T*)__vector_imp<T>::begin());
-#else
+#ifdef VERSION_JP
         return (T*)__vector_imp<T>::begin();
+#else
+        return iterator((T*)__vector_imp<T>::begin());
 #endif
     }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-    iterator end()
-#else
+#ifdef VERSION_JP
     T* end()
+#else
+    iterator end()
 #endif
     {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-        return iterator((T*)__vector_imp<T>::end());
-#else
+#ifdef VERSION_JP
         return (T*)__vector_imp<T>::end();
+#else
+        return iterator((T*)__vector_imp<T>::end());
 #endif
     }
 
@@ -465,11 +429,7 @@ public:
 
     void push_back(const T& x)
     {
-#ifdef VERSION_JP
-        __vector_imp<T>::push_back((const unsigned int&)x);
-#else
         this->insert(__vector_imp<T>::end(), 1, (const unsigned int&)x);
-#endif
     }
 }; /* size 0xc */
 }

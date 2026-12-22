@@ -7,7 +7,7 @@ typedef union {
     u_long128 value;
 } IpuQuadword;
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 static char __ps2_libinfo__[16] = "PsIIlibipu  2500";
 #else
 static char __ps2_libinfo__[16] = "PsIIlibipu  2400";

@@ -10,7 +10,7 @@ static char* saveSysMsgTYPE_2 = "Ninguna memory card (8MB)\0(para PlayStation%E2
 static char* saveSysMsgMEMFULL = "No hay espacio suficiente en\0esta memory card (8MB) (para\0PlayStation%E2).\0\0";
 static char* saveSysMsgMEMFULL_1 = "No hay espacio suficiente en\0esta memory card (8MB) (para\0PlayStation%E2)\0de la ranura para MEMORY CARD 1.\0\0";
 static char* saveSysMsgMEMFULL_2 = "No hay espacio suficiente en\0esta memory card (8MB) (para\0PlayStation%E2)\0de la ranura para MEMORY CARD 2.\0\0";
-static char* saveSysMsgMEMFULL2 = "Para guardar esta partida,\0se necesitan al menos\0" "709 KB libres.\0\0\0";
+static char* saveSysMsgMEMFULL2 = "Para guardar esta partida,\0se necesitan al menos\0" "682 KB libres.\0\0\0";
 static char* saveSysMsgNOFORMAT = "Esta memory card (8MB) (para\0PlayStation%E2) no tiene formato.\0\0";
 static char* saveSysMsgNOFORMAT_1 = "Esta memory card (8MB) (para\0PlayStation%E2) no tiene formato.\0\0";
 static char* saveSysMsgNOFORMAT_2 = "Esta memory card (8MB) (para\0PlayStation%E2) no tiene formato.\0\0";
@@ -75,7 +75,7 @@ static char* saveSysMsgNODIR_30_LD = "No hay datos guardados de\0.hack//OUTBREAK
 static char* saveSysMsgNODIR_40_LD = "No hay datos guardados de\0.hack//QUARANTINE.\0\0\0";
 static char* saveSysMsgDATA_BRK = "Los datos están dañados.\0\0\0\0";
 static char* saveSysMsgNOCARD_Boot =
-    "No hay memory card (8MB) (para PlayStation%E2).\0Se necesitan al menos 709 KB para\0guardar esta partida.\0¿Deseas empezar a jugar de todos modos?\0";
+    "No hay memory card (8MB) (para PlayStation%E2).\0Se necesitan al menos 682 KB para\0guardar esta partida.\0¿Deseas empezar a jugar de todos modos?\0";
 static char* saveSysMsgMEMFULL_Boot =
     "No hay espacio suficiente en la memory card (8MB) (para\0"
     "PlayStation%E2) de la ranura para MEMORY CARD 1 o en la\0"
@@ -86,12 +86,12 @@ char* saveSysMsgMEMFULL_Boot2 = "espacio usando el navegador interno de la conso
 static char* saveSysMsgMEMFULL_Boot_1 =
     "No hay espacio suficiente en la memory card (8MB)\0"
     "(para PlayStation%E2) de la ranura para MEMORY CARD 1.\0"
-    "Se necesitan al menos 709 KB para guardar\0"
+    "Se necesitan al menos 682 KB para guardar\0"
     "esta partida. ¿Deseas empezar a jugar de todos modos?\0";
 static char* saveSysMsgMEMFULL_Boot_2 =
     "No hay espacio suficiente en la memory card (8MB)\0"
     "(para PlayStation%E2) de la ranura para MEMORY CARD 2.\0"
-    "Se necesitan al menos 709 KB para guardar\0"
+    "Se necesitan al menos 682 KB para guardar\0"
     "esta partida. ¿Deseas empezar a jugar de todos modos?\0";
 
 // The texts that name the slot

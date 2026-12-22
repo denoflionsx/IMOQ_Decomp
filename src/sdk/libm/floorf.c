@@ -11,7 +11,7 @@
 
 float floorf(float x)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     const float huge = 1.0e30f;
 #else
     const float huge = 0x1.93e594p+99f;

@@ -11,7 +11,7 @@
 
 float __kernel_cosf(float x, float y)
 {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     const float C1 = 4.1666667908e-02f;
     const float C2 = -1.3888889225e-03f;
     const float C3 = 2.4801587642e-05f;

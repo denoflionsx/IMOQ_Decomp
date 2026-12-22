@@ -52,7 +52,9 @@ enum {
 #endif
 };
 
-#ifdef VERSION_KR
+#ifdef VERSION_JP
+#pragma stale_helper_args(a0, a1)
+#elif defined(VERSION_KR)
 static char hangulLnumStr[103] = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎㄳㄵㄶㄺㄻㄼㄽㄾㄿㅀㅄㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
 
 static char* hangulCodeStr00[21] = {
@@ -572,8 +574,6 @@ static inline int MenuColumn(int no)
     }
     return (int)x;
 }
-#elif defined(VERSION_US)
-#pragma stale_helper_args(a0, a1)
 #endif
 
 int NameEntry_Control::Main()
@@ -1239,17 +1239,6 @@ void NameEntry_Control::DiaMoveCur()
         ccSeOn(17);
     }
 
-#ifdef VERSION_JP
-    else if (CurRepeat(saveData->assignPADok)) {
-        m_SW = 1;
-        ccSeOn(18);
-    }
-
-    else if (CurRepeat(saveData->assignPADcancel)) {
-        m_SW = -1;
-        ccSeOn(19);
-    }
-#else
     else if (ccSys->pad[0].push & saveData->assignPADok) {
         m_SW = 1;
         ccSeOn(18);
@@ -1259,22 +1248,14 @@ void NameEntry_Control::DiaMoveCur()
         m_SW = -1;
         ccSeOn(19);
     }
-#endif
 }
 
 void NameEntry_Control::InfoMoveCur()
 {
-#ifdef VERSION_JP
-    if (CurRepeat(saveData->assignPADok)) {
-        m_SW = 1;
-        ccSeOn(0x12);
-    }
-#else
     if (ccSys->pad[0].push & saveData->assignPADok) {
         m_SW = 1;
         ccSeOn(0x12);
     }
-#endif
 }
 
 int NameEntry_Control::CheckSpace()
@@ -1866,11 +1847,7 @@ void NameEntry_Control::AllTlans()
             }
         }
         m_Windows->SetAlpha(m_Transparency);
-#ifdef VERSION_US
-        return;
-#else
         break;
-#endif
     }
 }
 
@@ -2130,20 +2107,13 @@ void NameEntry_Control::KanjiDraw()
     EntEndFlg = 0;
     MsgFlg = 0;
     AffName = 0;
-#ifndef VERSION_US
     DmyMain = m_MainAct;
-#endif
     switch (m_MainAct) {
     case ACT_SET_NAME_ONE:
     case ACT_SET_NAME_TWO:
     case ACT_SET_NAME_THREE:
         DmyMain = m_TempMainAct;
         break;
-#ifdef VERSION_US
-    default:
-        DmyMain = m_MainAct;
-        break;
-#endif
     }
 
 #ifdef VERSION_KR
@@ -2427,20 +2397,12 @@ void NameEntry_Control::KanjiDraw()
 #else
         if (ReserveACT == -1) {
             for (n = 0; n < 15; n++) {
-#ifdef VERSION_US
-                m_List[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * (n / 3));
-#else
                 pointY = n / 3;
                 m_List[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * pointY);
-#endif
                 if (n == m_NO) {
                     strcpy(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + 30 + pointX * 100 + (m_CurPos.X % 5) * 20;
-#ifdef VERSION_US
-                    m_DispCurPos.Y = m_ListPos.Y + m_hi * (n / 3) - 10;
-#else
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
-#endif
                 }
                 else {
                     strcpy(TempList, KigouBlock[n]);
@@ -2455,20 +2417,12 @@ void NameEntry_Control::KanjiDraw()
         }
         else {
             for (n = 0; n < 15; n++) {
-#ifdef VERSION_US
-                m_DamyList[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * (n / 3));
-#else
                 pointY = n / 3;
                 m_DamyList[n].SetDrawPos(m_ListPos.X + 50 + pointX * 100, m_ListPos.Y + m_hi * pointY);
-#endif
                 if (n == m_NO) {
                     strcpy(TempList, m_Blockbuf[0]);
                     m_DispCurPos.X = m_ListPos.X + 30 + pointX * 100 + (m_CurPos.X % 5) * 20;
-#ifdef VERSION_US
-                    m_DispCurPos.Y = m_ListPos.Y + m_hi * (n / 3) - 10;
-#else
                     m_DispCurPos.Y = m_ListPos.Y + m_hi * pointY - 10;
-#endif
                 }
                 else {
                     strcpy(TempList, KigouBlock[n]);
@@ -2920,23 +2874,14 @@ void NameEntry_Control::DrawCur()
             m_DispCurPos.Y += 20.0f;
         }
 
-#ifdef VERSION_JP
-        m_Windows->DispSelectCursol(m_DispCurPos.X, m_DispCurPos.Y, 1, 1, m_Transparency, 1);
-        m_Windows->SendPacket();
-#else
         if (m_Transparency) {
             m_Windows->DispSelectCursol(m_DispCurPos.X, m_DispCurPos.Y, 1, 1, m_Transparency, 1);
             m_Windows->SendPacket();
         }
-#endif
     }
 }
 
-#ifdef VERSION_US
-inline int NameCount(NameEntry_Control* entry, char* name)
-#else
 static inline int NameCount(NameEntry_Control* entry, char* name)
-#endif
 {
     int num;
     char* cbuf;
@@ -3207,8 +3152,8 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
         "스피리타스", "시아", "도린", "스콩크", "진", "프레아드", "세라턴", "츠쿠네",
         "마티니", "안쵸비", "판체타", "２１１２", "산체", "비아", "빈", "마리건",
         "카즈", "지크", "츠토무", "토오루", "키다", "아카이", "아오야마", "Hｙｂｎｏｓ(♂)",
-        "ＰＩＮＡ（♀）", "아쿠아마린", "타로", "지로", "하나코", "ＪＪ", "시스템관리자", "츠카사",
-        "미미루", "베어", "스바루", "크림", "실버나이트", "ＢＴ", "소라", "Ａ－２０",
+        "ＰＩＮＡ（♀）", "아쿠아마린", "타로", "지로", "하나코", "ＪＪ", "시스템관리자", "라비린",
+        "미미루", "베어", "레지나", "크림", "은한", "ＢＴ", "소라", "Ａ－２０",
         "에마위랜트", "헤럴드휴이크",
     };
 #elif defined(VERSION_PAL)
@@ -3637,9 +3582,7 @@ void NameEntry_Control::Init()
     m_Windows->SetPrim(300, 0);
     m_Windows->SetDrawLayer(m_KanjiLayer);
     m_Windows->SetType(1);
-#ifndef VERSION_JP
     m_Windows->InitCursol(0);
-#endif
 
     m_WinWaku = new ccMenuWindow;
     m_WinWaku->SetPrim(300, 0);
@@ -4128,11 +4071,7 @@ void NameEntry_Control::SetNameOne()
     case 4:
 #endif
         SetKanji();
-#ifdef VERSION_US
-        return;
-#else
         break;
-#endif
     }
 }
 
@@ -4266,11 +4205,7 @@ void NameEntry_Control::SetNameTwo()
     case 4:
 #endif
         SetKanji();
-#ifdef VERSION_US
-        return;
-#else
         break;
-#endif
     }
 }
 
@@ -4444,12 +4379,12 @@ void NameEntry_Control::PlayStartInfoMsg()
 
     if (1 < m_InfoCount) {
         m_Tlans_Act = 2;
-#ifdef VERSION_KR
-        m_MainAct = ACT_SET_HANGUL;
-#elif defined(VERSION_PAL)
-        m_MainAct = ACT_SET_EIGO;
-#else
+#ifdef VERSION_JP
         m_MainAct = ACT_SET_HIRA;
+#elif defined(VERSION_KR)
+        m_MainAct = ACT_SET_HANGUL;
+#else
+        m_MainAct = ACT_SET_EIGO;
 #endif
         m_WinAct = 1;
         m_CurAct = 0;
@@ -4758,11 +4693,7 @@ void NameEntry_Control::SubSetKanji(int mode)
         m_RemitLine = 6;
 
         m_ExKanjiLock = 1;
-#ifdef VERSION_US
-        return;
-#else
         break;
-#endif
     }
 }
 

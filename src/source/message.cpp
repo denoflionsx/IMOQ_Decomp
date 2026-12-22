@@ -14,16 +14,25 @@
 
 ccMessage* ccMsg;
 
-#ifdef VERSION_PAL
+#ifdef VERSION_JP
+#pragma stale_helper_args(a0, a1)
+#elif defined(VERSION_PAL)
 static ccButtonIcon buttonIcon[4];
 static slong buttonIconNum;
-#elif defined(VERSION_US)
-#pragma stale_helper_args(a0, a1)
 #endif
 
 static inline void CopyMessageString(ccMessage* message, int line, const char* source)
 {
+#ifdef VERSION_PAL
+    int len = strlen(source);
+
+    strncpy(message->msgStr[line], source, 72);
+    if (len > 72) {
+        message->msgStr[line][72] = 0;
+    }
+#else
     strcpy(message->msgStr[line], source);
+#endif
     message->msg.str[line] = message->msgStr[line];
 }
 
@@ -387,14 +396,6 @@ void ccMessage::Close()
     kanjiStatus = 4;
 }
 
-#ifdef VERSION_JP
-void ccMessage::CloseInstatnt()
-{
-    mode = 7;
-    kanjiStatus = 0;
-    windowStatus = 0;
-}
-#else
 void ccMessage::CloseInstant()
 {
     mode = 7;
@@ -402,17 +403,15 @@ void ccMessage::CloseInstant()
     windowStatus = 0;
 }
 
-#ifndef VERSION_US
-// FAKEMATCH (KR): opt_lifetimes splits sp's loop web above IRO CSE temp i*4 (flips $s2/$s3)
+#if defined(VERSION_US) || defined(VERSION_KR)
+// FAKEMATCH: opt_lifetimes splits sp's loop web above IRO CSE temp i*4 (flips $s2/$s3)
 #pragma opt_lifetimes on
 #endif
-#endif
-
 void ccMessage::SetMsg(ccMsgData* m, char* n)
 {
     signed short clm;
     int i;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     char** sp;
 #endif
     strCnt = 0;
@@ -433,15 +432,15 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     data = m;
     msg.emode = m->emode;
     msg.chain = m->chain;
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifdef VERSION_JP
+    name = n;
+#else
     sp = &name;
     *sp = n;
-#else
-    name = n;
 #endif
     for (i = 0; i < 4; i++) {
         if (m->str[i]) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             sp = &m->str[i];
 #endif
             sf[i] = ccKanjiStrlen(m->str[i]);
@@ -449,10 +448,6 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
 
 #ifdef VERSION_JP
             if (sf[i] < 37) {
-                CopyMessageString(this, i, m->str[i]);
-            }
-#elif defined(VERSION_US)
-            if (sf[i] < 73) {
                 CopyMessageString(this, i, m->str[i]);
             }
 #else
@@ -493,7 +488,7 @@ void ccMessage::SetMsg(ccMsgData* m, char* n)
     cursol = 0;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#if defined(VERSION_US) || defined(VERSION_KR)
 #pragma opt_lifetimes reset
 #endif
 
@@ -968,7 +963,7 @@ ccChatMsg::~ccChatMsg()
     delete window;
 }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
 template <class T> static inline ccCharBaseParam* BaseOf(T* c)
 {
     return c->base;
@@ -993,10 +988,10 @@ void ccChatMsg::Disp(int t)
         }
         if (cf[i] > 0) {
             if (ccCheckTarget(chatChar[i])) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
-                pos[2] = 0.9f * BaseOf(chatChar[i])->height;
-#else
+#ifdef VERSION_JP
                 pos[2] = 0.9f * chatChar[i]->base->height;
+#else
+                pos[2] = 0.9f * BaseOf(chatChar[i])->height;
 #endif
                 if (ccCalcTagPosChar(chatChar[i], hv, pos, 0)) {
 #ifdef VERSION_JP
@@ -1011,6 +1006,12 @@ void ccChatMsg::Disp(int t)
 
                     df |= 1 << i;
                 }
+
+#ifdef VERSION_PAL
+                if (BaseOf(chatChar[i])->type == 0x1000000 || BaseOf(chatChar[i])->type == 0x2000000 || BaseOf(chatChar[i])->type == 0x4000000) {
+                    scope[i][1] -= 7;
+                }
+#endif
             }
             else {
                 cf[i] = 0;
@@ -1022,14 +1023,14 @@ void ccChatMsg::Disp(int t)
 
     for (int i = 0, col, a; i < 4; i++) {
         if (df & (1 << i)) {
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
             col = 1;
 #endif
             if (chatChar[i] == ccPartyManager.GetMemberChar(0)) {
                 col = 0x12;
             }
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             else {
                 col = 1;
             }

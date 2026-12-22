@@ -10,7 +10,7 @@
 #include "source/vector.h"
 #include "math.h"
 
-#ifdef VERSION_US
+#ifdef VERSION_JP
 #pragma stale_helper_args(a0, a1)
 #endif
 
@@ -350,11 +350,7 @@ void BIRD::Init(ccStream* ccs, char* name, int t)
 {
     type = t;
 
-#ifdef VERSION_US
-    clump = new ccClump((ccClumpChunk*)ccs->GetChunkAdrsF(name, 0));
-#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccs, name));
-#endif
 
     step = 0.031415928f;
     rot = 3.1415927f;

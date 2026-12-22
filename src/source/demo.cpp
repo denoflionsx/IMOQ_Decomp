@@ -71,16 +71,9 @@ void ccThDemo(void* data)
 
     flg = 0;
 #else
-#ifdef VERSION_KR
     saveSys->StartReq(1);
 
-    while (!flg) {
-        tsm->Breath(1);
-        flg = open->PlayBootMemCard();
-    }
-#elif defined(VERSION_PAL)
-    saveSys->StartReq(1);
-
+#ifdef VERSION_PAL
     while (!flg || !padOk) {
         tsm->Breath(1);
         flg = open->PlayBootMemCard();
@@ -205,7 +198,7 @@ void ccThDemo(void* data)
 #endif
 
     ccSqFade(0, 0, 8, 3);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
     saveSys->EndReq();
 #endif
 
