@@ -14,9 +14,15 @@
 #include "system/sprite.h"
 #include "system/system.h"
 #include "imoq/text.h"
+#include <algorithm>
 #include <iterator>
 
 ccMessage* ccMsg;
+
+static float LineScale(int width, int limit)
+{
+    return width > limit ? static_cast<float>(limit) / width : 1.0f;
+}
 
 static inline void CopyMessageString(ccMessage* message, int line, const char* source)
 {
@@ -207,12 +213,8 @@ void ccMessage::Disp()
                             ofs = 14;
                         }
 
-                        if (!(msg.emode & 0x1000)) {
-                            kanji[i]->SetPos(28.0f + x, ofs + (y + i * 21));
-                        }
-                        else {
-                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
-                        }
+                        const int indent = msg.emode & 0x1000 ? 4 : 28;
+                        kanji[i]->SetPos(indent + x, ofs + (y + i * 21));
 
                         if (cursol == 4 && select + 2 == i) {
                             kanji[i]->SetColor(22);
@@ -221,7 +223,8 @@ void ccMessage::Disp()
                             kanji[i]->SetColor(7);
                         }
                         kanji[i]->SetAlpha(kanjiAlpha);
-                        kanji[i]->Disp(msg.str[i], strClm[i], 1.0f, 1.0f);
+                        const int width = ccKanjiStrWidth(msg.str[i], kanji[i]->kt);
+                        kanji[i]->Disp(msg.str[i], strClm[i], LineScale(width, 30 * 14 - indent));
                     }
                 }
             }
@@ -232,19 +235,12 @@ void ccMessage::Disp()
                 if (sf[i]) {
                     kanji[i]->layer = layer;
                     if (kanjiAlpha) {
-                        if (msg.emode & 0x400) {
-                            SetKanjiKt(kanji[i], 0);
-
-                            kanji[i]->SetDrawPos(256 - sf[i] * 4, iy + 12 + i * 21);
-                        }
-                        else {
-                            SetKanjiKt(kanji[i], 2);
-
-                            kanji[i]->SetDrawPos(256 - ccKanjiStrWidth(msgStr[i], 2) / 2, iy + 12 + i * 21);
-                        }
+                        SetKanjiKt(kanji[i], msg.emode & 0x400 ? 0 : 2);
+                        const int width = ccKanjiStrWidth(msg.str[i], kanji[i]->kt);
+                        kanji[i]->SetDrawPos(256 - std::min(width, 29 * 14) / 2, iy + 12 + i * 21);
                         kanji[i]->SetColor(7);
                         kanji[i]->SetAlpha(kanjiAlpha);
-                        kanji[i]->Disp(msg.str[i], -1, 1.0f, 1.0f);
+                        kanji[i]->Disp(msg.str[i], -1, LineScale(width, 29 * 14));
                     }
                 }
             }
@@ -480,8 +476,8 @@ void ccMessage::SetMsg(ccEvMsgData* m, const char* n)
 
 static const ccEvMsgData errorData = {
     0x100,
-    "#R\x82\x64\x82\x71\x82\x71\x82\x6E\x82\x71#W",
-    "#R\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x83\x66\x81\x5B\x83\x5E\x82\xAA\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1#W",
+    "#RERROR#W",
+    "#RMessage data missing.#W",
 };
 
 void ccMessage::Open(ccEvMsgData* m, const char* n, int grp, int msgnum)
@@ -801,7 +797,7 @@ ccChatMsg::ccChatMsg()
     window->SetAlpha(0x60);
     int i;
     for (i = 0; i < std::ssize(chat); i++) {
-        chat[i] = ccInitKanji(16, 0);
+        chat[i] = new ccKanji(3, 16);
         cf[i] = 0;
         chatChar[i] = 0;
         scope[i][3] = 30;
@@ -844,7 +840,7 @@ void ccChatMsg::Disp(int t)
             if (ccCheckTarget(chatChar[i])) {
                 pos[2] = 0.9f * BaseOf(chatChar[i])->height;
                 if (ccCalcTagPosChar(chatChar[i], hv, pos, 0)) {
-                    scope[i][0] = hv[0] - cn[i] / 3;
+                    scope[i][0] = std::clamp(hv[0] - cn[i] / 3, 14, 498 - cn[i]);
                     scope[i][1] = hv[1] - 16;
                     scope[i][2] = cn[i];
 
@@ -879,7 +875,7 @@ void ccChatMsg::Disp(int t)
             chat[i]->SetColor(7);
             chat[i]->SetAlpha(a * 128 / 72);
 
-            chat[i]->Disp(data[i], -1, 1.0f, 1.0f);
+            chat[i]->Disp(data[i], -1, LineScale(ccKanjiStrWidth(data[i], 0), cn[i]));
         }
     }
     window->SendPacket();
@@ -951,7 +947,7 @@ int ccChatMsg::OpenChat(ccChar* c, const char* m)
                 imoq::CopyText(data[i], m);
                 cf[i] = 120;
 
-                cn[i] = ccKanjiStrWidth(m, 0);
+                cn[i] = std::min(ccKanjiStrWidth(data[i], 0), 484);
 
                 chatChar[i] = c;
                 break;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repack DATA.BIN as LZ4 frames and rebuild the Japanese Vol. 1 and 2 cutscene banks."""
+"""Pack the base set's DATA.BIN and rebuild US Vol. 1 and 2 streams for Japanese audio."""
 from __future__ import annotations
 
 import argparse
@@ -18,8 +18,10 @@ from pathlib import Path
 
 if __package__:
     from .build_iso import SECTOR_SIZE, IsoExtent, retail_files
+    from .discs import GAMES, PROGRAMS, STREAMS, configured, stream_banks
 else:
     from build_iso import SECTOR_SIZE, IsoExtent, retail_files
+    from discs import GAMES, PROGRAMS, STREAMS, configured, stream_banks
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -282,23 +284,79 @@ def repack_data_bin(manifest: dict, data_ext: IsoExtent, build_dir: Path, lib: c
     print(f"  Wrote {out_bin} ({size / 1048576:.2f} MiB, delta {(size - data_ext.size) / 1048576:+.2f} MiB) in {time.monotonic() - t0:.1f}s")
 
 
-# ccCd::fpStreamP slots 0-5 retain the retail bank offsets.
-RETAIL_BANKS = {
-    0: ("quarantine", "STREAM/STRCMNE.BIN"),
-    1: ("quarantine", "STREAM/STR1E.BIN"),
-    2: ("quarantine", "STREAM/STR2E.BIN"),
-    3: ("outbreak", "STREAM/STR3E.BIN"),
-    4: ("quarantine", "STREAM/STR4E.BIN"),
-    5: ("quarantine", "STREAM/STRSUBE.BIN"),
+# File offsets of streamTblE (streamTbl in Japan) in each executable.
+STREAM_TABLES = {
+    "pal": (0x108E80, 0x1132C0, 0x11B490, 0x122F10),
+    "kr": (0x204F40, 0x20E540, 0x216450, 0x21E1E0),
+    "jp": (None, None, None, 0x241710),
 }
+STR7000_CHILDREN = ("str7000TblPreE", "str7000TblTownE", "str7000TblTownCE", "str7000TblAfterE")
+
+
+def regional_tables(region, iso_maps, manifest):
+    programs = [iso_maps[game][row["path"]].read() for game, row in zip(GAMES, PROGRAMS[region], strict=True)]
+    executable = programs[-1]
+    position = executable.index(b"FRAMEBUF.CCS" + bytes(20))
+    base = 0
+    entry = struct.Struct("<32sIII")
+    data = manifest["data_bin"]
+    for index, category in enumerate(data["categories"]):
+        data["category_offsets"][index] = base
+        files = {}
+        while True:
+            filename, offset, size, unpacked = entry.unpack_from(executable, position)
+            position += entry.size
+            name = filename.partition(b"\0")[0].decode("ascii")
+            if not name:
+                break
+            files[name] = [name, offset, size, unpacked]
+        position = (position + 15) & -16
+        base += max(align_sector(row[1] + row[2]) for row in files.values())
+        # Alternate PAL assets are stored in LANG.BIN. Japan has 40 fewer wallpapers.
+        rows = category["rows"]
+        if region == "jp" and category["name"] == "desktopCCSTbl":
+            rows = [row for row in rows if not ("XDDWAL56.CCS" <= row[0] <= "XDDWAL95.CCS")]
+        category["rows"] = [files[row[0]] for row in rows[:-1]] + [rows[-1]]
+    if base != iso_maps["quarantine"]["DATA/DATA.BIN"].size:
+        raise ValueError("DATA.BIN does not match the regional file catalog")
+
+    streams = manifest["stream_bins"]
+    arrays = {array["name"]: array for array in streams["arrays"]}
+    entry = struct.Struct("<IIIhhI")
+    load_bias = 0xFFF00
+
+    def read_stream(name, position):
+        rows = []
+        for _ in arrays[name]["rows"]:
+            pointer, offset, size, kind, flags, gzip_size = entry.unpack_from(executable, position)
+            position += entry.size
+            start = pointer - load_bias
+            label = executable[start:executable.index(0, start)].decode("ascii") if pointer else None
+            rows.append([label, offset, size, kind, flags, gzip_size])
+        if not rows[0][0] or rows[-1][0]:
+            raise ValueError(f"Invalid {region} stream table {name}")
+        arrays[name]["rows"] = rows
+        return (position + 15) & -16
+
+    for index, name in enumerate(streams["streamTblE"]):
+        bank = arrays[name]["rows"][0][3]
+        if region == "kr" and (name.startswith("strTitle") or index in (2, 23, 52, 77)):
+            bank = 6
+        volume, _ = STREAMS[region][bank]
+        executable = programs[volume - 1]
+        position = STREAM_TABLES[region][volume - 1] + index * 4
+        pointer, = struct.unpack_from("<I", executable, position)
+        position = read_stream(name, pointer - load_bias)
+        if name == "str7000TblE":
+            for child in STR7000_CHILDREN:
+                position = read_stream(child, position)
+
 
 # Slots 6 and 7 combine English animation with Japanese audio.
 JAPANESE_BANKS = {
     6: (1, range(0, 21), "infection", "STREAM/STR1.BIN"),
     7: (2, range(21, 50), "mutation", "STREAM/STR2.BIN"),
 }
-
-STR7000_CHILDREN = {"str7000TblPreE", "str7000TblTownE", "str7000TblTownCE", "str7000TblAfterE"}
 
 
 def stream_rows(arr: dict) -> list[list]:
@@ -309,7 +367,7 @@ def sub_offset(arr: dict, row: list) -> int:
     return align_sector(arr["rows"][0][1]) + align_sector(row[1])
 
 
-def check_retail_banks(arrs: dict[str, dict], iso_maps) -> int:
+def check_retail_banks(arrs: dict[str, dict], iso_maps, banks) -> int:
     """Check gzip signatures at the catalog offsets of unchanged retail banks."""
     checked = 0
     handles = {}
@@ -318,9 +376,7 @@ def check_retail_banks(arrs: dict[str, dict], iso_maps) -> int:
             if name.startswith(("jpV1_", "jpV2_")) or name in STR7000_CHILDREN:
                 continue
             bank = arr["rows"][0][3]
-            if bank not in RETAIL_BANKS:
-                continue
-            game, rel = RETAIL_BANKS[bank]
+            game, rel = banks[bank]
             ext = iso_maps[game][rel]
             if game not in handles:
                 handles[game] = stack.enter_context(ext.iso_path.open("rb"))
@@ -336,6 +392,7 @@ def check_retail_banks(arrs: dict[str, dict], iso_maps) -> int:
 
 
 def repack_stream_bins(
+    region: str,
     manifest: dict,
     iso_maps: dict[str, dict[str, IsoExtent]],
     build_dir: Path,
@@ -348,17 +405,19 @@ def repack_stream_bins(
     jp_tbl: list[str] = sb["streamTbl"]
     arrs: dict[str, dict] = {a["name"]: a for a in sb["arrays"]}
 
-    checked = check_retail_banks(arrs, iso_maps)
+    banks = stream_banks(region)
+    checked = check_retail_banks(arrs, iso_maps, banks)
     print(f"[2/2] Retail cutscene banks: {checked} sub-streams start gzip members at their catalog offsets")
 
     out_dir = build_dir / "STREAM"
     out_dir.mkdir(parents=True, exist_ok=True)
     jp_arrays: dict[str, list[tuple]] = {}  # Japanese table name -> rebuilt rows
 
-    for bank, (en_bank, ids, jp_iso_k, jp_rel) in JAPANESE_BANKS.items():
+    rebuild = JAPANESE_BANKS if region == "us" else {}
+    for bank, (en_bank, ids, jp_iso_k, jp_rel) in rebuild.items():
         out_name = Path(jp_rel).name
         bt0 = time.monotonic()
-        en_iso_k, en_rel = RETAIL_BANKS[en_bank]
+        en_iso_k, en_rel = banks[en_bank]
         en_ext = iso_maps[en_iso_k][en_rel]
         jp_ext = iso_maps[jp_iso_k][jp_rel]
 
@@ -411,12 +470,7 @@ def repack_stream_bins(
         size = (out_dir / out_name).stat().st_size
         print(f"  STREAM/{out_name:9s}: {len(items):3d} subs -> {size / 1048576:6.1f} MiB (retail {jp_rel} {jp_ext.size / 1048576:.1f} MiB) [{time.monotonic() - bt0:.1f}s]")
 
-    out_lines: list[str] = [
-        "// Cutscene stream tables: banks 0-5 are the retail files (retail offsets), banks 6-7 the\n",
-        "// Japanese Vol 1/2 banks built by tools/repack_assets.py\n",
-        sb["str7000Out_src"],
-        "\n\n",
-    ]
+    out_lines = [sb["str7000Out_src"], "\n\n"]
     for arr in sb["arrays"]:
         aname = arr["name"]
         if aname.startswith(("jpV1_", "jpV2_")):
@@ -433,7 +487,7 @@ def repack_stream_bins(
         out_lines.append("};\n\n")
 
     write_if_changed(table_dir / "strtbl_files.inc", "".join(out_lines))
-    print(f"  Japanese cutscene banks built in {time.monotonic() - t0:.1f}s")
+    print(f"  Cutscene tables built in {time.monotonic() - t0:.1f}s")
 
 
 def main() -> int:
@@ -446,12 +500,16 @@ def main() -> int:
     root_dir = args.root.resolve()
     build_dir = args.build_dir.resolve()
     manifest = json.loads((root_dir / "config/retail_tables.json").read_text(encoding="utf-8"))
-    iso_maps = retail_files(root_dir)
+    region, paths = configured(root_dir, build_dir)
+    iso_maps = retail_files(root_dir, paths)
+    if region != "us":
+        regional_tables(region, iso_maps, manifest)
+    write_if_changed(build_dir / "SYSTEM.CNF", "BOOT2 = cdrom0:\\SLUS_205.64;1\nVER = 1.00\nVMODE = NTSC\n")
     lib = load_lz4_lib(build_dir)
     table_dir = build_dir / "include/source"
     table_dir.mkdir(parents=True, exist_ok=True)
     repack_data_bin(manifest, iso_maps["quarantine"]["DATA/DATA.BIN"], build_dir, lib, args.workers, table_dir)
-    repack_stream_bins(manifest, iso_maps, build_dir, args.workers, table_dir)
+    repack_stream_bins(region, manifest, iso_maps, build_dir, args.workers, table_dir)
     return 0
 
 

@@ -62,6 +62,7 @@ ccFileList wall52[2] = { { 3, "XDDWAL52.CCS" }, { -1, 0 } };
 ccFileList wall53[2] = { { 3, "XDDWAL53.CCS" }, { -1, 0 } };
 ccFileList wall54[2] = { { 3, "XDDWAL54.CCS" }, { -1, 0 } };
 ccFileList wall55[2] = { { 3, "XDDWAL55.CCS" }, { -1, 0 } };
+#ifndef VERSION_JP
 ccFileList wall56[2] = { { 3, "XDDWAL56.CCS" }, { -1, 0 } };
 ccFileList wall57[2] = { { 3, "XDDWAL57.CCS" }, { -1, 0 } };
 ccFileList wall58[2] = { { 3, "XDDWAL58.CCS" }, { -1, 0 } };
@@ -102,6 +103,7 @@ ccFileList wall92[2] = { { 3, "XDDWAL92.CCS" }, { -1, 0 } };
 ccFileList wall93[2] = { { 3, "XDDWAL93.CCS" }, { -1, 0 } };
 ccFileList wall94[2] = { { 3, "XDDWAL94.CCS" }, { -1, 0 } };
 ccFileList wall95[2] = { { 3, "XDDWAL95.CCS" }, { -1, 0 } };
+#endif
 
 WallData WallTbl[] = {
     { "Image 01", 0, wall00, "xddwal00", "ANM_xddwal00_a", "Yoshiyuki Sadamoto\0Kite Color" },
@@ -163,6 +165,7 @@ WallData WallTbl[] = {
     { "Image 54", 56, wall53, "xddwal53", "ANM_xddwal53_a", "Grunty 4" },
     { "Image 55", 57, wall54, "xddwal54", "ANM_xddwal54_a", "Grunty 5" },
     { "Image 56", 58, wall55, "xddwal55", "ANM_xddwal55_a", "Item Completion\0Certificate" },
+#ifndef VERSION_JP
     { "Image 57", 59, wall56, "xddwal56", "ANM_xddwal56_a", "CyberConnect2\0Waiting" },
     { "Image 58", 60, wall57, "xddwal57", "ANM_xddwal57_a", "CyberConnect2\0Lost" },
     { "Image 59", 61, wall58, "xddwal58", "ANM_xddwal58_a", "CyberConnect2\0For a Friend" },
@@ -203,6 +206,7 @@ WallData WallTbl[] = {
     { "Image 94", 96, wall93, "xddwal93", "ANM_xddwal93_a", "CyberConnect2\0Destruction" },
     { "Image 95", 97, wall94, "xddwal94", "ANM_xddwal94_a", "CyberConnect2\0Bracelet" },
     { "Image 96", 98, wall95, "xddwal95", "ANM_xddwal95_a", "CyberConnect2\0Resurrection" },
+#endif
     { DESKTOP_MEDIA_END, -1, 0, "", 0, 0 },
 };
 

@@ -1,8 +1,8 @@
-// Each grid row holds five space-separated characters
 #ifndef NAMECODETBL_H
 #define NAMECODETBL_H
 
-typedef char NameBlock[14];
+// Five keys, two color tags and a terminator.
+typedef char NameBlock[15];
 typedef char NameBlockL[38];
 
 extern NameBlock HiraBlock[];

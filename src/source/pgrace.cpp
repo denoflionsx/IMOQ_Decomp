@@ -4,6 +4,7 @@
 #include "source/ccSaveData.h"
 #include "source/effect.h"
 #include "source/entctrl.h"
+#include "source/filelib.h"
 #include "source/gimmick.h"
 #include "source/menu.h"
 #include "source/mother.h"
@@ -158,22 +159,10 @@ ccPgRace::~ccPgRace()
     delete rapTex[0];
     delete rapTex[1];
     delete rapTex[2];
-    if (cupAnm) {
-        delete cupAnm;
-    }
-
-    if (txtAnm) {
-        delete txtAnm;
-    }
-
-    // Retail tests outRankAnm and toverAnm but deletes cupAnm and txtAnm again.
-    if (outRankAnm) {
-        delete cupAnm;
-    }
-
-    if (toverAnm) {
-        delete txtAnm;
-    }
+    delete cupAnm;
+    delete txtAnm;
+    delete outRankAnm;
+    delete toverAnm;
 }
 
 // Ride tuning by course, and by server for course 0.
@@ -787,6 +776,9 @@ void ccPgRaceTh(void* data)
     tsm->name = "PG_RACE";
     tsm->param[2] = 0;
 
+    // The player can change languages after entering town.
+    ccFileList files[] = { { 15, "xp_text.ccs" }, { 15, "xp_cup.ccs" }, { -1, nullptr } };
+    ccLoadFLAdd(files);
     pgRace = new ccPgRace;
     pgRace->pgNum = tsm->param[0];
     pgRace->pgMain();
@@ -796,6 +788,8 @@ void ccPgRaceTh(void* data)
 
     ccMenu->forbid = 0;
     delete pgRace;
+    ccFileListDeleteOne(&files[0]);
+    ccFileListDeleteOne(&files[1]);
     pgRacePtr = 0;
     pgRace = 0;
     ccDeleteThread(tsm);

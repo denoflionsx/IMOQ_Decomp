@@ -226,6 +226,8 @@ StfRoll4Text stfRoll4Credits[221] = {
 
 StfRoll4Text stfRoll4EndMsg[3] = {
     { 0.0f, 200.0f, "                Project .hack" },
-    { 0.0f, 200.0f, "\x81\x40           \x81\x40www.dothack.com" },
+    { 0.0f, 200.0f, "               www.dothack.com" },
     { -1.0f, -1.0f, 0 },
 };
+
+#include "credits4.inc"

@@ -1,3 +1,4 @@
+#include "imoq/language.h"
 #include "imoq/text.h"
 #include "source/camera.h"
 #include "source/ccSaveData.h"
@@ -62,10 +63,10 @@ static ccMenuElement dtMenuElementData[] = {
     { "Adjust Screen", 0, defNothingMenu },
     { "Sound", 0, defNothingMenu },
     { "Title Screen", 0, defDialogMenu },
-    { "\x83\x74\x83\x46\x81\x5B\x83\x68", 0, defNothingMenu },
-    { "\x83\x5A\x81\x5B\x83\x75\x91\x49\x91\xF0", 0, defDialogMenu },
-    { "\x83\x5A\x81\x5B\x83\x75", 0, defNothingMenu },
-    { "Voiceover", 0, defNothingMenu },
+    { "Fade", 0, defNothingMenu },
+    { "Select save", 0, defDialogMenu },
+    { "Save", 0, defNothingMenu },
+    { "Language", 0, defNothingMenu },
     { "Movie Text", 0, defNothingMenu },
     { 0, 0, defNothingMenu },
 };
@@ -549,7 +550,7 @@ void ccDtMenu::SystemMenu()
         n = CurList(this)->y;
         str[0] = 0;
         for (i = 0; i < n; i++) {
-            ccKanjiStrcat(str, NextName(this, data), 16);
+            ccKanjiStrcat(str, 0xC0, NextName(this, data), 16);
         }
 
         menuKanji->Extract(str);
@@ -830,7 +831,7 @@ void ccDtMenu::ControllerMenuDisp()
     menuWindow->DispSquare(9, 4, 0);
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
-    settingKanji[0]->Extract(ctrlMenuStrBtn);
+    settingKanji[0]->Extract(ctrlMenuStrBtn, imoq::MenuColumns());
     settingKanji[0]->SetClm(16, 0, 0, 1);
     settingKanji[0]->SetColor(7);
     settingKanji[0]->SetAlpha(alpha);
@@ -2317,125 +2318,30 @@ void ccDtMenu::SaveMenuDisp()
 
 void ccDtMenu::VoiceMenu()
 {
-    ccMenuList* ml = &menuListDt[menu];
-    int key;
-    const char* str;
-
-    switch (proccess) {
-    case 0:
-        str = dialogVoice;
-        menuKanji->Extract(str);
-        ml->select = saveData->voice == 1 ? 0 : 1;
-        ml->x = 6;
-        ml->y = 2;
-        if (saveData->voice == 1) {
-            str = ccKanjiStrSeparate(voiceMenuInfo[0], 0);
-        }
-        else {
-            str = ccKanjiStrSeparate(voiceMenuInfo[1], 0);
-        }
-
-        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+    ccMenuList& list = menuListDt[menu];
+    if (!proccess) {
+        imoq::OpenLanguageMenu(list, menuKanji, proccess);
         exceptionDisp = 1;
-        proccess++;
-        [[fallthrough]];
-    case 1:
-        Select(0, 0);
-        if (ccSys->pad[0].push & saveData->assignPADcancel) {
-            if (game->status != 1) {
-                ccSeOn(0x13);
-            }
-            else {
-                ccSeOn(7);
-            }
-
-            key = saveData->assignPADcancel;
-        }
-        else if (ccSys->pad[0].push & saveData->assignPADok) {
-            if (game->status != 1) {
-                ccSeOn(0x12);
-            }
-            else {
-                ccSeOn(4);
-            }
-
-            key = saveData->assignPADok;
-        }
-        else {
-            key = 0;
-        }
-
-        if (key == saveData->assignPADcancel) {
-            ccMsg->Close();
-            menuNext = menuListDt[menu].prev;
-            menuStatus = 3;
-            proccess = 0;
-            waitCount = 0;
-            menuWindow->InitCursol(1);
-        }
-        else if (key == saveData->assignPADok) {
-            if (ml->select == 0) {
-                saveData->voice = 1;
-                str = ccKanjiStrSeparate(voiceMenuInfo[0], 0);
-            }
-            else {
-                saveData->voice = 0;
-                str = ccKanjiStrSeparate(voiceMenuInfo[1], 0);
-            }
-
-            ccMsg->ChangeInfo(str, 0, 0, 0, -1, -1);
-            menuWindow->InitCursol(1);
-        }
-        break;
+    }
+    Select(0, 0);
+    const auto buttons = ccSys->pad[0].push;
+    bool cancel = buttons & saveData->assignPADcancel;
+    if (!cancel && !(buttons & saveData->assignPADok)) {
+        return;
+    }
+    ccSeOn(game->status == 1 ? (cancel ? 7 : 4) : (cancel ? 0x13 : 0x12));
+    menuWindow->InitCursol(1);
+    if (!imoq::ChooseLanguage(list, menuKanji, proccess, cancel)) {
+        menuNext = list.prev;
+        menuStatus = 3;
+        proccess = 0;
+        waitCount = 0;
     }
 }
 
 void ccDtMenu::VoiceMenuDisp()
 {
-    ccMenuList* ml = &menuListDt[menu];
-    int w = ml->x;
-    int i;
-
-    menuWindow->SetPos(200.0f, 248.0f);
-    menuWindow->DispSquare(ml->x, ml->y, 0);
-    menuKanji->SetClm(16, 0, 0, 1);
-    for (i = 0; i < ml->y; i++) {
-        if (game->status == 1) {
-            if (ml->select == i) {
-                menuKanji->SetColor(20);
-            }
-            else {
-                menuKanji->SetColor(7);
-            }
-        }
-        else {
-            if (ml->select == i) {
-                menuWindow->DispSelectCursol(200, i * 20 + 264, w, ml->select, alpha, 3);
-            }
-
-            // Highlight the current setting
-            if (i == 0) {
-                if (saveData->voice == 1) {
-                    menuKanji->SetColor(6);
-                }
-                else {
-                    menuKanji->SetColor(7);
-                }
-            }
-            else {
-                if (!saveData->voice) {
-                    menuKanji->SetColor(6);
-                }
-                else {
-                    menuKanji->SetColor(7);
-                }
-            }
-        }
-
-        menuKanji->SetAlpha(alpha);
-        menuKanji->SetPos(214.0f, i * 20 + 264);
-        menuKanji->MakePacket(i, 1);
-    }
+    imoq::DrawLanguageMenu(menuListDt[menu], menuKanji, menuWindow, proccess, alpha, alpha, game->status == 1);
 }
 
 void ccDtMenu::StrwinMenu()

@@ -5,6 +5,7 @@
 #include "cchalt.h"
 #include "libcdvd.h"
 #include "imoq/vector.h"
+#include "imoq/language.h"
 #include "string.h"
 #include "source/datatbl.h"
 #include "source/filelib.h"
@@ -111,6 +112,10 @@ struct DiscFile {
 
 DiscFile ResolveFile(const FileListEntry& entry)
 {
+    DiscFile localized{};
+    if (imoq::LocalizeFile(entry.name, localized.sector, localized.size)) {
+        return localized;
+    }
     if (entry.category == kDirectCategory) {
         char path[sizeof("\\DATA\\") + sizeof(entry.name) + sizeof(";1")];
         imoq::FormatText(path, "\\DATA\\%s;1", entry.name);
@@ -385,6 +390,7 @@ static void LoadSceneFiles(ccTscb* tsm)
 
         req.added = tsm->param[1] != 0;
         sceCdStStop();
+        imoq::LocalizeArtwork(req.stream);
     }
 
     ccDeleteThread(tsm1);

@@ -2,6 +2,7 @@
 #include "source/testhook.h"
 #endif
 #include "source/itemtbl.h"
+#include "imoq/language.h"
 #include "source/savext.h"
 #include "source/evmng.h"
 #include "cchalt.h"
@@ -4813,11 +4814,10 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                     ccSeOn(74);
                     char str0[64];
 
-                    imoq::CopyText(str0, "#Y");
-                    const char* str1 = ccKanjiStrSeparate(getItemMenuStr, 0);
-                    imoq::AppendText(str0, saveData->GetSpcParam(eos->code)->base.name);
-                    imoq::AppendText(str0, ccKanjiStrSeparate(getItemMenuStr, 6));
-                    DispInfo(str1, str0, 0);
+                    const char* name = saveData->GetSpcParam(eos->code)->base.name;
+                    imoq::FormatText(str0, ccKanjiStrSeparate(getItemMenuStr, 6), name);
+                    const char* prefix = ccKanjiStrSeparate(getItemMenuStr, 13);
+                    DispInfo(imoq::IsCJK() ? str0 : prefix, imoq::IsCJK() ? prefix : str0, 0);
                 }
 
                 SetPartyMemberFlag(saveData, eos->code);
@@ -6088,12 +6088,8 @@ int ccEvent::Execute(signed short*& eot, int grp, int ev, int lv)
                 sceVu0FVECTOR zero;
                 ZERO_VECTOR(zero);
                 sceVu0CopyVector(plw.pw->pos, zero);
-                edFontData = ccCd->Read("\\DATA\\KFED.BIN", 0);
-                edFontAlphaData = ccCd->Read("\\DATA\\KFAED.BIN", 0);
                 ccLoadFLAdd(endingFL);
                 ccStartStaffRoll4();
-                ccFree(edFontData);
-                ccFree(edFontAlphaData);
             }
             break;
         }

@@ -127,8 +127,7 @@ int pgR;
 int pgDIN;
 
 ccCharBaseParam pcgsTbl = {
-    "\x83v\x83`\x83O\x83\\\x82\xC9\x8F\xE6\x82\xC1\x82\xBD\x83J\x83"
-    "C\x83g",
+    "Kite riding a Grunty",
     "cdogbod0",
     0x01000000,
     0,

@@ -10,6 +10,7 @@ static const char* townNameTbl[18] = {
     "Relic City", "Lia Fail", "\x83\xB6",
 };
 
+static const char* serverLabel = "Server";
 static const char* serverNameTbl[6] = {
     "\x83\xA2",
     "\x83\xA6",

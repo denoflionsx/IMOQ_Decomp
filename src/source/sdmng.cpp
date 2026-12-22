@@ -3,6 +3,7 @@
 #endif
 #include <algorithm>
 #include <iterator>
+#include "imoq/language.h"
 #include "source/constants.h"
 #include "source/debugmode.h"
 #include "source/sdmng.h"
@@ -765,11 +766,17 @@ int ccSaveSys::ReadSlot(int vol)
                 saveData->Init(1); // fields earlier volumes did not save
             }
             *saveData = *sd;
+#ifdef VERSION_JP
+            saveData->voice = 0;
+#endif
             if (hasEx) {
                 *saveData4 = *reinterpret_cast<ccSaveData4*>(sd + 1);
             }
             saveExt = loaded;
             ccSyncExtensionFromSave();
+            if (unified) {
+                imoq::RestoreLanguage(sd->reserved);
+            }
 #ifdef IMOQ_DEBUG_MODE
             ccDebugRefill(saveData);
 #endif
@@ -793,6 +800,7 @@ int ccSaveSys::WriteSlot()
     unsigned short sum0;
     ccSaveData* sd = static_cast<ccSaveData*>(ccMalloc(SAVE_SLOT_BYTES));
     *sd = *saveData;
+    imoq::SaveLanguage(sd->reserved);
     *reinterpret_cast<ccSaveData4*>(sd + 1) = *saveData4;
     SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
     const bool written = ccMc->SlotWrite(port, fileNum, ccMcard::kSlotBase, sd, SAVE_SLOT_BYTES) == 0
@@ -1013,8 +1021,6 @@ ccSaveData::~ccSaveData()
 
 ccSaveData* saveData;
 ccSaveData4* saveData4;
-static char ccsNameList[21][32];
-static char spcNameList[20][24];
 
 void ccSaveData::Init(int flag)
 {
@@ -1071,7 +1077,11 @@ void ccSaveData::Init(int flag)
     if (!flag) {
         camType = 0;
         vibration = 1;
+#ifdef VERSION_JP
+        voice = 0;
+#else
         voice = 1;
+#endif
         screenX = 0;
         screenY = 0;
         mainVol = ccSnd->GetMainVol();
@@ -1247,11 +1257,9 @@ void ccSaveData::Init(int flag)
 void ccSaveData::NewGame(int f)
 {
     int i;
-    int j;
     ccSpcParamData* s;
     ccSpcParam* d;
     ccCharBaseParam* base;
-    char* nl;
     ccSpcParamData* volCharTbl = ccGetCharTbl(volumeNum);
     for (i = 0; i < 21; i++) {
         s = &volCharTbl[i];
@@ -1271,35 +1279,9 @@ void ccSaveData::NewGame(int f)
         base = &d->base;
 
         if (i == 0) {
-            nl = plName;
+            imoq::CopyText(plName, base->name);
+            base->name = plName;
         }
-        else {
-            nl = spcNameList[i - 1];
-        }
-        if (base->name) {
-            for (j = 0; j < 20; j++) {
-                if (!(nl[j] = base->name[j])) {
-                    break;
-                }
-            }
-        }
-        else {
-            nl[0] = 0;
-        }
-        base->name = nl;
-
-        nl = ccsNameList[i];
-        if (s->base.ccsname) {
-            for (j = 0; j < 32; j++) {
-                if (!(nl[j] = base->ccsname[j])) {
-                    break;
-                }
-            }
-        }
-        else {
-            nl[0] = 0;
-        }
-        base->ccsname = nl;
 
         if (!f && !i && parodyFlag) {
             switch (volumeNum) {
@@ -1396,12 +1378,6 @@ static void Restore_Trade_Stock(ccItemList* saved, const ccTradeList* previous, 
 
 bool ccSaveData::LoadGame()
 {
-    int i;
-    ccCharBaseParam* base;
-    ccSpcParamData* s;
-    char* nl;
-    int j;
-
     volumeNum = ccGetVolumeFromClearFlag(clearFlag);
     const int first_event = clearFlag * imoq::kEventBankStride;
     const bool start_volume = clearFlag >= 1 && clearFlag < kMaxVolume && !(eventFlag[first_event] & imoq::kEventCompleteBit);
@@ -1428,32 +1404,12 @@ bool ccSaveData::LoadGame()
         bbsList[13][post] = 0;
     }
 
-    ccSpcParamData* volCharTbl = ccGetCharTbl(volumeNum);
-    for (i = 0; i < 21; i++) {
-        base = &GetSpcParam(i)->base;
-        if (i == 0) {
-            base->name = plName;
-        }
-        else {
-            base->name = spcNameList[i - 1];
-        }
-
-        s = &volCharTbl[i];
-
-        nl = ccsNameList[i];
-        if (s->base.ccsname) {
-            for (j = 0; j < 32; j++) {
-                if (!(nl[j] = s->base.ccsname[j])) {
-                    break;
-                }
-            }
-        }
-        else {
-            nl[0] = 0;
-        }
-        base->ccsname = nl;
-
-        GetSpcParam(i)->velocity = s->velocity;
+    const auto* characters = ccGetCharTbl(volumeNum);
+    for (int index = 0; index < 21; index++) {
+        auto* character = GetSpcParam(index);
+        character->base.name = index ? characters[index].base.name : plName;
+        character->base.ccsname = characters[index].base.ccsname;
+        character->velocity = characters[index].velocity;
     }
 
     SetDefaultWord();

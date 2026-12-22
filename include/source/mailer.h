@@ -30,6 +30,7 @@ public:
     /* 0xA4 */ int UpRemit;
     /* 0xA8 */ float IconScale;
     /* 0xAC */ unsigned char IconSFlg;
+    /* 0xAD */ unsigned char MailLanguage;
     /* 0xAE */ signed short NewMailNum;
     /* 0xB0 */ int ResNo;
     /* 0xB4 */ int checkNo;
@@ -40,6 +41,7 @@ public:
     /* 0xC8 */ unsigned char ChangePhotFlg;
     /* 0xC9 */ unsigned char ResW_RDEL_Flg;
     /* 0xCA */ unsigned char ResW_DEL_Flg;
+    /* 0xCB */ unsigned char ReplyLanguage;
     /* 0xCC */ signed short RepeatCount;
     /* 0xD0 */ ccMask* mask;
     /* 0xD4 */ imoq::Vector<ccMailData*> NEWmaillist;

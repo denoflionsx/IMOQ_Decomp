@@ -10,6 +10,7 @@
 #include "source/particle.h"
 #include "source/sndlib.h"
 #include "source/srdata4.h"
+#include "imoq/language.h"
 #include "source/stfroll.h"
 #include "source/vector.h"
 #include "system/font.h"
@@ -287,7 +288,7 @@ void StfRoll4Ctrl::Init(int mode)
             SetKanjiType(&kanji[i], 4);
             kanji[i].SetDrawLayer(textLayer);
             kanji[i].SetColor(7);
-            PushCredit(&stfRoll4Credits[creditIdx]);
+            PushCredit(&gClosingCredits[imoq::TextLanguage()][0][creditIdx]);
         }
         changeCamera(3);
         camPos[1] = -350.0f;
@@ -322,7 +323,7 @@ void StfRoll4Ctrl::Init(int mode)
         fadeAlpha = 0.0f;
         holdTimer = 240;
         creditList.clear();
-        PushCredit(&stfRoll4EndMsg[0]);
+        PushCredit(&gClosingCredits[imoq::TextLanguage()][1][0]);
         break;
 
     case 3:
@@ -891,7 +892,7 @@ void StfRoll4Ctrl::PhaseCheck()
             else if (entry->y < -fontHeight) {
                 creditIdx++;
                 PopCredit();
-                PushCredit(&stfRoll4Credits[creditIdx]);
+                PushCredit(&gClosingCredits[imoq::TextLanguage()][0][creditIdx]);
             }
         }
         break;
@@ -910,7 +911,7 @@ void StfRoll4Ctrl::PhaseCheck()
             holdTimer = 240;
             logoDelay = 180;
             PopCredit();
-            PushCredit(&stfRoll4EndMsg[creditIdx]);
+            PushCredit(&gClosingCredits[imoq::TextLanguage()][1][creditIdx]);
             logoMask->SetTex("ending", "TEX_hack_url", 1);
             if (creditEnd != 0) {
                 Init(3);

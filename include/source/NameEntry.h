@@ -33,6 +33,7 @@ public:
     /* 0x110 */ short m_Pushflg;
     /* 0x112 */ short m_Pushcnt;
     /* 0x114 */ short m_RepeatCount;
+    /* 0x116 */ short m_KeyboardPage;
     /* 0x118 */ ccLayer* m_KanjiLayer;
     /* 0x11C */ ccKanji* m_menu;
     /* 0x120 */ ccKanji* m_List;

@@ -2,7 +2,11 @@
 
 .section .data, "wa"
 dlabel __ps2_klibinfo__
+.ifdef IMOQ_IOP255
+    .ascii "PsIIlibkernl2550"
+.else
     .ascii "PsIIlibkernl2430"
+.endif
 
 .set noat
 .set noreorder

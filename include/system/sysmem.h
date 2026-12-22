@@ -79,6 +79,7 @@ public:
 void* ccMalloc(unsigned int size);
 void* ccMallocB(unsigned int size);
 void* ccMemalign(unsigned int align, unsigned int size);
+void* ccTryMemalign(unsigned int align, unsigned int size);
 void* ccMemalignB(unsigned int align, unsigned int size);
 void ccFree(void* adrs);
 int ccMemReduce(void* adrs, unsigned int newsize);

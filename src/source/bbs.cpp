@@ -12,6 +12,13 @@
 #include <algorithm>
 #include <iterator>
 #include "imoq/text.h"
+#include "imoq/language.h"
+
+static const char* authorLabel = "Author: ";
+static const char* timeLabel = "Time:   ";
+static const char* playerLabel = "Player: ";
+static const char* newPostLabel = "New message";
+static const char* noPostsLabel = "No messages.";
 
 static inline void SetScaleI(ccSprite* s, float w, int h)
 {
@@ -377,12 +384,19 @@ void ccThBBSCtrl::DrawWritingMsgPage()
     my = 216;
 
     pmsg = m_WriteMsgPage.msgObj;
+    if (pmsg->m_language != imoq::TextLanguage()) {
+        pmsg->RefreshText();
+        m_WriteMsgPage.lineIndex = 3;
+        m_WriteMsgPage.startLine = 0;
+        m_WriteMsgPage.strCnt = 0;
+        m_WriteMsgPage.noColLength = pmsg->GetLineLengthNoColor(0);
+    }
 
     m_MsgPage.m_Anm.Draw();
     x = 100;
     y = 100;
     m_WriteMsgPage.kNewMsg.SetDrawPos(x, y);
-    m_WriteMsgPage.kNewMsg.Disp("\x90\x56\x8B\x4B\x93\xFC\x97\xCD\x89\xE6\x96\xCA", -1, 1.0f, 1.0f);
+    m_WriteMsgPage.kNewMsg.Disp(newPostLabel, -1, 1.0f, 1.0f);
 
     frameCnt = m_WriteMsgPage.frameCnt;
     strCnt = m_WriteMsgPage.strCnt;
@@ -638,8 +652,7 @@ void ccThBBSCtrl::DrawMessagePage()
 
     if (!pth->m_maxVisibles) {
         m_MsgPage.m_kNoMsg.SetDrawPos(151, 100);
-        m_MsgPage.m_kNoMsg
-            .Disp("\x83\x81\x83\x62\x83\x5A\x81\x5B\x83\x57\x82\xCD\x88\xEA\x82\xC2\x82\xE0\x82\xA0\x82\xE8\x82\xDC\x82\xB9\x82\xF1\x81\x42", -1, 1.0f, 1.0f);
+        m_MsgPage.m_kNoMsg.Disp(noPostsLabel, -1, 1.0f, 1.0f);
         if ((ccSys->pad[0].push & saveData->assignPADcancel) && dtMenu->CheckMenuType() == -1) {
             ccSeOn(7);
             m_MsgPage.msgLast = m_MsgPage.msgStart = m_MsgPage.iDrawState = m_MsgPage.index = m_MsgPage.thExtra = m_MsgPage.thStart = 0;
@@ -849,6 +862,7 @@ void ccThBBSCtrl::ShowMessage()
 
     pmsg = pth->m_msgTbl[m_MsgPage.index];
 
+    pmsg->RefreshText();
     int n1 = pmsg->m_msgList->maxLines;
     if (m_MsgPage.msgStart > n1 - 7) {
         m_MsgPage.msgStart = n1 - 7;
@@ -1003,7 +1017,7 @@ ccBBSMsgObj::ccBBSMsgObj()
     m_lpParent = 0;
     m_lpTransName = 0;
     m_msgList = 0;
-    m_MaxMsgTbl = 0;
+    m_language = -1;
     m_selectColorF = 7;
 }
 
@@ -1014,26 +1028,28 @@ ccBBSMsgObj::~ccBBSMsgObj()
 
 void ccBBSMsgObj::Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, int state)
 {
-    int i;
-    int buffsize;
     m_lpParent = parent;
     m_logicalindex = logic;
     m_msgList = list;
     m_read = state;
+    RefreshText();
+}
 
-    m_MaxMsgTbl = m_msgList->maxLines + 3;
-    if (m_MaxMsgTbl > 10) {
-        m_MaxMsgTbl = 10;
+void ccBBSMsgObj::RefreshText()
+{
+    if (m_language == imoq::TextLanguage()) {
+        return;
     }
+    m_language = imoq::TextLanguage();
+    m_msgList->maxLines = imoq::MessageLines(m_msgList->message, m_msgList->maxLines);
 
-    buffsize = strlen(m_msgList->transname) + strlen("Author: ") + 1;
+    int buffsize = strlen(m_msgList->transname) + strlen(authorLabel) + 1;
+    delete[] m_lpTransName;
     m_lpTransName = new char[buffsize];
-    strcpy(m_lpTransName, "Author: ");
+    strcpy(m_lpTransName, authorLabel);
     strcat(m_lpTransName, m_msgList->transname);
 
-    for (i = 0; i < std::ssize(m_sentenceTbl); i++) {
-        m_sentenceTbl[i] = 0;
-    }
+    memset(m_sentenceTbl, 0, sizeof(m_sentenceTbl));
     m_sentenceTbl[0] = m_msgList->title;
     m_sentenceTbl[1] = m_lpTransName;
     m_sentenceTbl[2] = 0;
@@ -1043,7 +1059,7 @@ void ccBBSMsgObj::Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, in
     }
     else {
         // Lines past the sentence table are not shown
-        for (i = 3; i < std::min(m_msgList->maxLines + 3, int(std::ssize(m_sentenceTbl))); i++) {
+        for (int i = 3; i < std::min(m_msgList->maxLines + 3, int(std::ssize(m_sentenceTbl))); i++) {
             m_sentenceTbl[i] = GetLineText(i - 3);
         }
     }
@@ -1063,8 +1079,8 @@ void ccBBSMsgObj::_SetupTimeIdolMessage()
         memset(m_timeRankTime[rank], 0, 61);
         memset(m_timeRankName[rank], 0, 61);
 
-        imoq::CopyText(m_timeRankTime[rank], "Time:   ");
-        imoq::CopyText(m_timeRankName[rank], "Player: ");
+        imoq::CopyText(m_timeRankTime[rank], timeLabel);
+        imoq::CopyText(m_timeRankName[rank], playerLabel);
 
         imoq::AppendText(m_timeRankTime[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][1]);
         imoq::AppendText(m_timeRankName[rank], (const char*)(upointer)saveData->timeIdolRankStr[rank][0]);

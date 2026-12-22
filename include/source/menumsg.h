@@ -8,6 +8,7 @@ extern const char* vibrationMenuInfo[];
 extern const char* datadrainDemoMenuInfo[];
 extern const char* ctrlMenuHelp[];
 extern const char* voiceMenuInfo[];
+extern const char* languageMenu[];
 extern const char* strwinMenuInfo[];
 extern const char* ctrlMenuStr;
 extern const char* soundMenuStr;

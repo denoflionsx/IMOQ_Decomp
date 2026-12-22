@@ -667,7 +667,7 @@ void Data_Control::SetLoadPar(ccSaveDataInfo* infoState, int no)
         }
         else if (infoState->parodyFlag) {
             dec2sjis(no + 1, NO, 2, 2);
-            imoq::FormatText(Str_Par, "%s%s\x81\x40\x81\x40%s", STR_DATA, NO, STR_PARODY);
+            imoq::FormatText(Str_Par, "%s%s  %s", STR_DATA, NO, STR_PARODY);
 
             for (n = 0; n < 4; n++) {
                 m_KanjiPar[n].SetColor(18);
@@ -904,10 +904,7 @@ int DataLoad_Control::Main_Control()
 
     switch (m_SlotProc) {
     case 0: {
-        static constexpr const char* kSources[] = {
-            "Load IMOQ", "Import Infection clear data", "Import Mutation clear data", "Import Outbreak clear data",
-        };
-        static_assert(std::size(kSources) == imoq::kUnifiedSaveVolume);
+        static_assert(std::size(importSource) == imoq::kUnifiedSaveVolume);
         if (ccSys->pad[0].push & 0xA000) {
             const int direction = (ccSys->pad[0].push & 0x2000) ? 1 : -1;
             m_ImportVolume = (m_ImportVolume + direction + imoq::kUnifiedSaveVolume) % imoq::kUnifiedSaveVolume;
@@ -915,10 +912,10 @@ int DataLoad_Control::Main_Control()
         }
         m_KanjiPar[0].SetDrawPos(Par_X, Par_Y);
         m_KanjiPar[0].SetColor(6);
-        m_KanjiPar[0].Disp(kSources[m_ImportVolume], -1, 1.0f, 1.0f);
+        m_KanjiPar[0].Disp(importSource[m_ImportVolume], -1, 1.0f, 1.0f);
         m_KanjiPar[1].SetDrawPos(Par_X, Par_Y + m_hi);
         m_KanjiPar[1].SetColor(7);
-        m_KanjiPar[1].Disp("Left/Right to change source.", -1, 1.0f, 1.0f);
+        m_KanjiPar[1].Disp(importHelp, -1, 1.0f, 1.0f);
 
         Slot_Select();
         if (m_SW == -1) {

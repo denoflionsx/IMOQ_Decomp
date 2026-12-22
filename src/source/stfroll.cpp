@@ -1,8 +1,8 @@
 #include "stdlib.h"
 #include "source/calc.h"
 #include "string.h"
-#include "source/ccSaveData.h"
 #include "source/filelib.h"
+#include "imoq/language.h"
 #include "source/mother.h"
 #include "source/sndlib.h"
 #include "source/srdata.h"
@@ -13,11 +13,10 @@
 #include "system/sysview.h"
 #include "system/system.h"
 #include "system/thread.h"
+#include <algorithm>
 #include <iterator>
 
 class ccThStaffRollCtrl;
-
-static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize);
 
 class LINKELEMENT_T {
 public:
@@ -72,11 +71,6 @@ public:
     char* ViewBuffer()
     {
         return m_viewBuffer;
-    }
-
-    char* StrBuild()
-    {
-        return m_strBuild;
     }
 
     char* StrStop()
@@ -214,60 +208,6 @@ static ccFileList stfRollFileList[4] = {
     { 3, "stfroll4" },
 };
 
-static void ccTransCode2Name(unsigned char* outBuffer, unsigned char* inBuffer, int bufferSize)
-{
-    int writeIndex;
-    char* playerName;
-    char* playerRealName;
-    int i;
-    writeIndex = 0;
-
-    for (i = 0; i < (int)(bufferSize & 0xFFFFFFFE) || writeIndex < (int)(bufferSize & 0xFFFFFFFE); i++) {
-        if (inBuffer[i] == 0) {
-            break;
-        }
-        if (inBuffer[i] == '#') {
-            if (inBuffer[i + 1] == '0') {
-                int readIndex = 0;
-                playerName = PlName();
-                for (;;) {
-                    if (writeIndex >= (bufferSize & ~1) || playerName[readIndex] == 0) {
-                        break;
-                    }
-
-                    outBuffer[writeIndex] = playerName[readIndex];
-                    readIndex++;
-                    writeIndex++;
-                }
-                i++;
-            }
-
-            else if (inBuffer[i + 1] == '1') {
-                int readIndex = 0;
-                playerRealName = PlRealName();
-                for (;;) {
-                    if (writeIndex >= (bufferSize & ~1) || playerRealName[readIndex] == 0) {
-                        break;
-                    }
-
-                    outBuffer[writeIndex] = playerRealName[readIndex];
-                    readIndex++;
-                    writeIndex++;
-                }
-                i++;
-            }
-            else {
-                outBuffer[writeIndex] = inBuffer[i];
-                writeIndex++;
-            }
-        }
-        else {
-            outBuffer[writeIndex] = inBuffer[i];
-            writeIndex++;
-        }
-    }
-}
-
 void ccThStaffRollDelete(void* data)
 {
     delete (ccThStaffRollCtrl*)data;
@@ -310,10 +250,7 @@ static inline const char* CcsName()
 
 static inline ccSRDataGrp* ActiveSrDataGrp()
 {
-    if (volumeNum == 1) {
-        return g_srDataGrpVol1;
-    }
-    return volumeNum == 2 ? g_srDataGrpVol2 : g_srDataGrp;
+    return gCreditPages[imoq::TextLanguage()][volumeNum - 1];
 }
 
 ccThStaffRollCtrl::ccThStaffRollCtrl()
@@ -934,65 +871,18 @@ void ccThStaffRollLine::StopChar(int n)
 
 void ccThStaffRollLine::Build()
 {
-    char* buffer;
-    LINKELEMENT_T* link;
-    ccSRData* data;
-    int len, x, bytes, index;
-    char tmpBuffer[46];
-    buffer = StrBuild();
-    link = LinkRoot();
-
-    memset(buffer, 0, 45);
-    if (!link) {
-        return;
+    memset(m_strBuild, 0, sizeof(m_strBuild));
+    for (auto* link = LinkRoot(); link; link = link->Next()) {
+        auto* data = link->data;
+        int cells = std::min(41, ccKanjiStrlen(data->str));
+        int index = data->x == -1 ? (41 - cells) / 2 : data->x == -2 ? 42 - cells : 1;
+        link->convertBuffer[0] = 0;
+        ccKanjiStrcat(link->convertBuffer, data->str, cells);
+        memcpy(m_strBuild + index, link->convertBuffer, cells);
+        link->x = index * 12;
+        link->y = m_y;
     }
-    {
-        while (link) {
-            memset(tmpBuffer, 0, 46);
-
-            data = link->data;
-
-            index = data->x;
-
-            ccTransCode2Name((unsigned char*)tmpBuffer, (unsigned char*)data->str, 44);
-            tmpBuffer[44] = 0;
-            memset(link->convertBuffer, 0, 45);
-
-            len = strlen(tmpBuffer);
-
-            if (index == -1) {
-                index = (41 - len) / 2;
-            }
-            else if (index == -2) {
-                index = 42 - len;
-            }
-            else if (index <= 0) {
-                index = 1;
-            }
-            else if (index >= 42) {
-                goto skip;
-            }
-            bytes = len;
-            if (index + bytes > 42) {
-                bytes = 42 - index;
-            }
-
-            memcpy(buffer + index, tmpBuffer, bytes);
-
-            memcpy(link->convertBuffer, tmpBuffer, bytes);
-
-        skip:
-            x = index * 12;
-            link->x = x;
-            link->y = m_y;
-
-            link = link->Next();
-        }
-
-        buffer[44] = 0;
-
-        memcpy(m_strStop, buffer, 45);
-    }
+    memcpy(m_strStop, m_strBuild, sizeof(m_strStop));
 }
 
 void ccThStaffRollLine::DrawFix()

@@ -26,8 +26,8 @@ STREAMDATA* streamTblE[] = {
     str3200TblE, str3340TblE, str3420TblE, str3430TblE, str3440TblE, str3450TblE, strdummyTblE,
 };
 
-// Japanese-voice tables for the Vol 1/2 streams (banks 6 and 7); 0 where the stream is the same in
-// both languages.
+#ifdef VERSION_US
+// Only the US Vol. 1 and 2 banks store Japanese audio separately.
 STREAMDATA* streamTbl[] = {
     jpV1_strTitle1_1Tbl, jpV1_strTitle1_2Tbl, jpV1_str0001Tbl, jpV1_str0090Tbl, jpV1_str0110Tbl, jpV1_str0120Tbl,
     jpV1_str0130Tbl, jpV1_str0150Tbl, jpV1_str0240Tbl, jpV1_str0250Tbl, jpV1_str0300Tbl, jpV1_str0301Tbl,
@@ -42,6 +42,7 @@ STREAMDATA* streamTbl[] = {
     0, 0, 0, 0, 0, 0, 0, 0,
 };
 static_assert(std::size(streamTbl) == std::size(streamTblE));
+#endif
 
 int ccGetStreamCount()
 {
@@ -53,9 +54,11 @@ STREAMDATA* ccGetStreamData(int code, int voice)
     if (code < 0 || code >= ccGetStreamCount()) {
         return 0;
     }
+#ifdef VERSION_US
     if (voice == 0 && streamTbl[code]) {
         return streamTbl[code];
     }
+#endif
     return streamTblE[code];
 }
 

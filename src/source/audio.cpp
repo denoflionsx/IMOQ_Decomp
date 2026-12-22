@@ -21,6 +21,7 @@
 #include "source/registry.h"
 #include "source/audio.h"
 #include "imoq/text.h"
+#include "imoq/language.h"
 #include <iterator>
 
 static void BgmRead(void* data);
@@ -420,14 +421,11 @@ int Audio_control::SelectMode()
             dec2sjis(volumeNum, NO, 2, 0);
 
             Infokanji[2].SetPos(165.0f, 140.0f);
-            Infokanji[2].Disp(ccKanjiStrSeparate(STR_STR_LOCK, 0));
-
-            imoq::CopyText(STR, ccKanjiStrSeparate(STR_STR_LOCK, 1));
-            imoq::AppendText(STR, NO);
-            imoq::AppendText(STR, ccKanjiStrSeparate(STR_STR_LOCK, 2));
-
             Infokanji[3].SetPos(165.0f, 157.0f);
-            Infokanji[3].Disp(STR);
+            int line = imoq::IsCJK() ? 0 : 1;
+            imoq::FormatText(STR, "%s%s%s", ccKanjiStrSeparate(STR_STR_LOCK, line), NO, ccKanjiStrSeparate(STR_STR_LOCK, line + 1));
+            Infokanji[2].Disp(line ? STR_STR_LOCK : STR);
+            Infokanji[3].Disp(line ? STR : ccKanjiStrSeparate(STR_STR_LOCK, 2));
         }
         break;
     }

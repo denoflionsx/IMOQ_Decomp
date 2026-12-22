@@ -6,6 +6,7 @@
 #include "system/thread.h"
 #include "imoq/text.h"
 #include <iterator>
+#include <type_traits>
 
 static upointer iop_buf;
 ccCdvd* ccCd;
@@ -39,30 +40,19 @@ void ccCdInit()
     while (!sceCdSearchFile(&ccCd->fpData, "\\DATA\\DATA.BIN;1")) {
     }
 
-    // Cutscene banks, indexed by STREAMDATA::type: the retail English and dual-audio banks (0-5)
-    // and the Japanese Vol 1/2 banks (6, 7)
-    while (!sceCdSearchFile(&ccCd->fpStreamP[0], "\\STREAM\\STRCMNE.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[1], "\\STREAM\\STR1E.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[2], "\\STREAM\\STR2E.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[5], "\\STREAM\\STRSUBE.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[3], "\\STREAM\\STR3E.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[4], "\\STREAM\\STR4E.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[6], "\\STREAM\\STR1.BIN;1")) {
-    }
-
-    while (!sceCdSearchFile(&ccCd->fpStreamP[7], "\\STREAM\\STR2.BIN;1")) {
+    static const char* const banks[] = {
+        "\\STREAM\\STRCMNE.BIN;1", "\\STREAM\\STR1E.BIN;1", "\\STREAM\\STR2E.BIN;1",
+        "\\STREAM\\STR3E.BIN;1", "\\STREAM\\STR4E.BIN;1", "\\STREAM\\STRSUBE.BIN;1",
+#ifdef VERSION_US
+        "\\STREAM\\STR1.BIN;1", "\\STREAM\\STR2.BIN;1",
+#elif defined(VERSION_KR)
+        "\\STREAM\\STRKR.BIN;1",
+#endif
+    };
+    static_assert(std::size(banks) <= std::extent_v<decltype(ccCd->fpStreamP)>);
+    for (int index = 0; index < std::ssize(banks); index++) {
+        while (!sceCdSearchFile(&ccCd->fpStreamP[index], banks[index])) {
+        }
     }
 
     sceSifInitRpc(0);

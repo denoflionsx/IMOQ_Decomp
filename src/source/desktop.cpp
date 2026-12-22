@@ -38,10 +38,12 @@ static ccFileList desktopFileList[2] = { { 3, "xddesk01.CCS" }, { -1, 0 } };
 
 void ccAddRequestFileListDesktop()
 {
-    int No = saveData->GetDtWallpaper();
+    if (saveData->dtWallpaper < 0 || saveData->dtWallpaper >= ccGetWallCount()) {
+        saveData->dtWallpaper = ORIGINAL_WALL_1;
+    }
 
     ccAddFileList(desktopFileList);
-    ccAddFileListOne(WallTbl[No].Wall);
+    ccAddFileListOne(WallTbl[saveData->GetDtWallpaper()].Wall);
 }
 
 #ifdef IMOQ_WALKTHROUGH

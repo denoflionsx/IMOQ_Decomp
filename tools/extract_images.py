@@ -7,30 +7,13 @@ from pathlib import Path
 
 MWO3_MAGIC = 0x336F574D
 EE_RAM_LIMIT = 0x01FFE000  # 32 MB minus top kernel/stack margin used by ccHeap::InitFirst
-PT_LOAD = 1
 SHT_SYMTAB = 2
 SHT_NOBITS = 8
 
 
-def check_elf32(raw: bytes):
+def parse_elf32(raw: bytes):
     if len(raw) < 52 or raw[:6] != b'\x7fELF\x01\x01':
         raise ValueError('expected a 32-bit little-endian ELF')
-
-
-def read_first_load_segment(raw: bytes) -> bytes:
-    check_elf32(raw)
-    offset, stride, count = struct.unpack_from('<I10xHH', raw, 28)
-    for index in range(count):
-        kind, start, size = struct.unpack_from('<II8xI', raw, offset + index * stride)
-        if kind == PT_LOAD:
-            if start + size > len(raw):
-                raise ValueError('truncated PT_LOAD segment')
-            return raw[start:start + size]
-    raise ValueError('ELF has no PT_LOAD segment')
-
-
-def parse_elf32(raw: bytes):
-    check_elf32(raw)
     entry, offset, stride, count, names = struct.unpack_from('<I4xI10xHHH', raw, 24)
     headers = [struct.unpack_from('<10I', raw, offset + index * stride) for index in range(count)]
 
@@ -50,9 +33,9 @@ def parse_elf32(raw: bytes):
     labels = contents(names)
     sections = {}
     symbols = {}
-    for index, (label, kind, _, address, start, size, link, _, _, step) in enumerate(headers):
+    for index, (label, kind, _, address, _, size, link, _, _, step) in enumerate(headers):
         data = contents(index)
-        sections[cstr(labels, label)] = {'sh_addr': address, 'sh_offset': start, 'sh_size': size, 'data': data}
+        sections[cstr(labels, label)] = {'sh_addr': address, 'sh_size': size, 'data': data}
         if kind == SHT_SYMTAB and step >= 16:
             strings = contents(link)
             for pos in range(0, size, step):

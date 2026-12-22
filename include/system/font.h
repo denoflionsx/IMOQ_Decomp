@@ -56,7 +56,7 @@ public:
     void Init(int l, int m);
     void Disp(const char* str, int c = -1, float s0 = 1.0f, float s1 = 1.0f);
     void SetClm(int c, int u, int v, int wi);
-    void Extract(const char* str);
+    void Extract(const char* str, int columns = 16);
 }; /* size 0xe0 */
 
 void fontInit();
@@ -74,13 +74,17 @@ extern ccFont* fontSys;
 void fontSetup();
 void fontOnFlip();
 void fontOffFlip();
-void ccKanjiStrcat(char* s0, const char* s1, int m);
+void ccKanjiStrcat(char* destination, unsigned int capacity, const char* source, int cells);
 int sjis2dec(char* sj);
+
+template <unsigned int N>
+inline void ccKanjiStrcat(char (&destination)[N], const char* source, int cells)
+{
+    ccKanjiStrcat(destination, N, source, cells);
+}
 
 extern ccLayer* fontLayer;
 extern ccSprite* fontTex;
-extern void* edFontData;
-extern void* edFontAlphaData;
 
 inline void SetKanjiType(ccKanji* k, int t)
 {

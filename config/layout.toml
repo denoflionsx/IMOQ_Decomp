@@ -9,10 +9,6 @@ _stack_size = 0x00008000
 _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
-[fonts]
-ef12x20 = { offset = 0xf3100, size = 0x3480 }
-ef8x16 = { offset = 0xf6580, size = 0x1c00 }
-
 [targets]
 main = [
     "source/crt0",
@@ -195,6 +191,7 @@ main = [
     "system/oakdebug",
     "system/sprite",
     "system/font",
+    "source/language",
     "system/fade",
     "source/camera",
     "source/filelib",
@@ -227,8 +224,6 @@ main = [
     "source/evWav2",
     "source/tradelst",
     "source/calc",
-    "vu/ef12x20",
-    "vu/ef8x16",
     "source/evWav3",
     "source/evWav4",
     "source/chartbl",

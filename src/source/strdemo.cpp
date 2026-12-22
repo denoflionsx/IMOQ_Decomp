@@ -996,9 +996,7 @@ static int vecWorkCnt;
 class ccStrMsgLine {
 public:
     /* 0x00 */ ccKanji* kanji;
-    /* 0x04 */ int state;
-    /* 0x08 */ int mesNum;
-    /* 0x0C */ char mes[41];
+    /* 0x04 */ char mes[52];
     /* 0x38 */ int xpos;
     /* 0x3C */ int ypos;
 
@@ -1013,8 +1011,7 @@ public:
     /* 0x284 */ float alphaAdd;
     /* 0x288 */ float alphaEnd;
     /* 0x28C */ int lineNum;
-    /* 0x290 */ int fontDx;
-    /* 0x294 */ int fontDy;
+    /* 0x290 */ int fontDy;
 
     ccStrMsg()
     {
@@ -1030,7 +1027,6 @@ public:
         alphaEnd = 0.0f;
         SetAlpha(1.0f);
         SetType(2);
-        fontDx = 20;
         fontDy = 24;
     }
 
@@ -1076,18 +1072,11 @@ public:
         }
     }
 
-    // Centers each line on x; a line of n bytes is n / 2 characters
     void CenterX(int x)
     {
-        int i = 0;
-
-        if (i < 0) {
-            goto centerLine;
-        }
-
-        for (; i < lineNum; i++) {
-        centerLine:
-            ml[i].xpos = x - fontDx * ml[i].mesNum / 2 / 2;
+        for (int index = 0; index < lineNum; index++) {
+            auto& line = ml[index];
+            line.xpos = x - ccKanjiStrWidth(line.mes, line.kanji->kt) / 2;
         }
     }
 
@@ -1137,13 +1126,12 @@ public:
             }
         }
     }
-}; /* size 0x298 */
+}; /* size 0x294 */
 
 ccStrMsgLine::ccStrMsgLine()
 {
     kanji = new ccKanji(3, 8);
     mes[0] = 0;
-    mesNum = 0;
     xpos = 0;
     ypos = 0;
     kanji->SetColor(7);
@@ -1155,7 +1143,6 @@ ccStrMsgLine::~ccStrMsgLine()
     delete kanji;
     kanji = 0;
     mes[0] = 0;
-    mesNum = 0;
 }
 
 // Steps alpha toward alphaEnd and applies it to every line
@@ -1182,86 +1169,27 @@ void ccStrMsg::Ctrl()
     }
 }
 
-// Splits str at newlines into up to 10 lines of at most 40 bytes
 void ccStrMsg::SetMes(const char* mes)
 {
-    int i;
-    int mesNum;
-    int j;
-    const char* mesTop;
-
-    for (i = 0; i < lineNum; i++) {
-        ml[i].mes[0] = 0;
-    }
-    lineNum = 0;
-
-    for (i = 0; i < std::ssize(ml); i++) {
-        mesTop = mes;
-        for (mesNum = 0; *mes != '\n' && *mes != 0; mes++, mesNum++) {
-        }
-
-        if (mesNum > 40) {
-            mesNum = 40;
-        }
-
-        for (j = 0; j < mesNum; j++) {
-            ml[i].mes[j] = mesTop[j];
-        }
-
-        ml[i].mes[j] = 0;
-        ml[i].mesNum = mesNum;
-        ml[i].xpos = 0;
-        ml[i].ypos = fontDy * i;
-        if (*mes == 0) {
-            lineNum = i + 1;
-            return;
-        }
-
-        mes++;
-    }
-
-    lineNum = i;
+    SetMes(mes, -1);
 }
 
-// Takes NUL-separated lines up to line index last
-void ccStrMsg::SetMes(const char* mes, int lnum)
+// Stream tables use NUL separators, inline captions use newlines.
+void ccStrMsg::SetMes(const char* mes, int last)
 {
-    int i;
-    int mesNum;
-    int j;
-    const char* mesTop;
-
-    for (i = 0; i < lineNum; i++) {
-        ml[i].mes[0] = 0;
-    }
     lineNum = 0;
-
-    for (i = 0; i < std::ssize(ml); i++) {
-        mesTop = mes;
-        for (mesNum = 0; *mes != 0; mes++, mesNum++) {
+    while (lineNum < std::ssize(ml)) {
+        auto& line = ml[lineNum];
+        const char* next = last < 0 ? strchr(mes, '\n') : nullptr;
+        int length = next ? next - mes : strlen(mes);
+        imoq::FormatText(line.mes, "%.*s", length, mes);
+        line.xpos = 0;
+        line.ypos = fontDy * lineNum++;
+        if (last < 0 ? !next : lineNum > last) {
+            break;
         }
-
-        if (mesNum > 40) {
-            mesNum = 40;
-        }
-
-        for (j = 0; j < mesNum; j++) {
-            ml[i].mes[j] = mesTop[j];
-        }
-
-        ml[i].mes[j] = 0;
-        ml[i].mesNum = mesNum;
-        ml[i].xpos = 0;
-        ml[i].ypos = fontDy * i;
-        if (i >= lnum) {
-            lineNum = i + 1;
-            return;
-        }
-
-        mes++;
+        mes += length + 1;
     }
-
-    lineNum = i;
 }
 
 class ccStrMsgEasy {
@@ -3393,8 +3321,8 @@ static void Func_str0610(ccTscb* tscb)
 }
 
 // str0710's closing lines, then their parody-mode versions
-static const char str0710mes00[] = "We had come so far,\nbut we knew so little...";
-static const char str0710mes01[] = "And now, the true battle is\nabout to begin...";
+static const char* const str0710mes00 = "We had come so far,\nbut we knew so little...";
+static const char* const str0710mes01 = "And now, the true battle is\nabout to begin...";
 static const char str0710mes00p[] =
     "\x82\xA8\x82\xEA\x82\xBD\x82\xBF\x82\xCD\x81\x41\x89\xBD\x82\xE0\x82\xED\x82\xA9\x82\xC1\x82\xBF\x82\xE1\x82\xA2\x82\xC8\x82\xA9\x82\xC1\x82\xBD\x81\x42";
 static const char str0710mes01p[] = "\x82\xDC\x82\x9F\x81\x41\x82\xBB\x82\xA4\x82\xA2\x82\xA4\x82\xB1\x82\xC6\x81\x63\x81\x63";

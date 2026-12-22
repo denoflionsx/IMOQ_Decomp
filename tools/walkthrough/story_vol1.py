@@ -24,7 +24,7 @@ CHEST_APPROACH = 2
 GIMMICK_ITEM_BOX = 0x4000
 GIMMICK_ITEM_IDOL = 0x100000  # Gott Statue.
 MENU_GATE_HACK = 62  # kMenuGtHack
-STRAY_MENUS = (21, 22, 28)  # kMenuSpc, kMenuPc, kMenuGate.
+STRAY_MENUS = (21, 22, 24, 28)  # kMenuSpc, kMenuPc, kMenuVender, kMenuGate.
 GATE_HACK_MENU = 2  # chaos_gate returned a protected area.
 ATTACK_BUSY = 2  # Target found, previous attack still in progress.
 PORTAL_CLEAR_SECONDS = 600
@@ -431,7 +431,7 @@ class Story:
                 print(f'  floor B{self.floor + (0 if up else 2)}')
                 return
 
-    def goto_point(self, num, *, if_present=False):
+    def goto_point(self, num, *, if_present=False, until=None):
         self.player_ready()
         where = self.cmd('event_point', num)
         if where < 0:
@@ -440,10 +440,10 @@ class Story:
             raise StoryError(f'no event point {num} in this dungeon')
         floor, room = where >> 16, where & 0xFFFF
         start = time.monotonic()
-        self.goto_room(room, floor)
+        self.goto_room(room, floor, until=until)
         print(f'  event point {num} (B{floor + 1} room {room}): {time.monotonic() - start:.1f}s')
 
-    def goto_room(self, room, floor=None):
+    def goto_room(self, room, floor=None, *, until=None):
         """Follow doors to the target room. Some exits lead straight to a boss arena."""
         while floor is not None and self.floor != floor:
             self.leave_floor()
@@ -455,6 +455,8 @@ class Story:
         while True:  # room by room through the doors; 1 once in the room
             if not steps:
                 self.player_ready()
+            if until and until():  # The fight can send Kite back to town before the next door.
+                return
             serial = self.hook['sceneSerial']
             result = self.cmd('goto_room', room)
             if result == 1:
@@ -509,7 +511,7 @@ class Story:
                     self.wait_for_enemy()
                 elif point is not None and not until():
                     # Chasing enemies can cross a door. Event checks run in the original room.
-                    self.goto_point(point, if_present=True)
+                    self.goto_point(point, if_present=True, until=until)
                     self.settle(60)
                 else:
                     self.settle(8)

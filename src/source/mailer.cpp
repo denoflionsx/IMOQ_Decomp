@@ -1,3 +1,4 @@
+#include "imoq/language.h"
 #include "imoq/vector.h"
 #include "string.h"
 #include "stdio.h"
@@ -38,6 +39,10 @@ int MailList_control::MainMailer()
 {
     ccMailData* tempmail;
     int m;
+    if (kMail && MailLanguage != imoq::TextLanguage()) {
+        SetMailData(mail);
+        PrePos = RePos = 0;
+    }
     switch (MailMode) {
     case 0:
         if (maillist.size() == 0) {
@@ -552,62 +557,38 @@ ccMailData* MailList_control::MailList()
     return 0;
 }
 
+template <class Mail>
+static void SetMailLines(Mail* mail, ccLayer* layer, const char**& lines, ccKanji*& fonts)
+{
+    delete[] lines;
+    delete[] fonts;
+    mail->line = imoq::MessageLines(mail->sentence, mail->line);
+    lines = new const char*[mail->line];
+    fonts = new ccKanji[mail->line + 2];
+    const char* line = mail->sentence;
+    for (int index = 0; index < mail->line + 2; index++) {
+        fonts[index].SetDrawLayer(layer);
+        fonts[index].SetColor(7);
+        if (index < mail->line) {
+            lines[index] = line;
+            line += strlen(line) + 1;
+        }
+        else {
+            fonts[index].OffCtrl(0x10);
+        }
+    }
+}
+
 void MailList_control::SetMailData(ccMailData* mail)
 {
-    const char* token;
-    int n;
-    sentence = new const char*[mail->line];
-    kMail = new ccKanji[mail->line + 2];
-    token = mail->sentence;
-
-    for (n = 0; n < mail->line; n++) {
-        sentence[n] = token;
-        token = strchr(token, 0);
-        token++;
-        kMail[n].SetDrawLayer(kanjiLayer);
-        kMail[n].SetColor(7);
-    }
-
-    kMail[mail->line].SetDrawLayer(kanjiLayer);
-
-    kMail[mail->line].SetColor(7);
-
-    kMail[mail->line].OffCtrl(0x10);
-
-    (&(kMail + mail->line)[1])->SetDrawLayer(kanjiLayer);
-
-    (kMail + mail->line)[1].SetColor(7);
-
-    (&(kMail + mail->line)[1])->OffCtrl(0x10);
+    SetMailLines(mail, kanjiLayer, sentence, kMail);
+    MailLanguage = imoq::TextLanguage();
 }
 
 void MailList_control::SetMailData(ccReMailData* mail)
 {
-    const char* token;
-    int n;
-    ResSentence = new const char*[mail->line];
-    ResSen = new ccKanji[mail->line + 2];
-    token = mail->sentence;
-
-    for (n = 0; n < mail->line; n++) {
-        ResSentence[n] = token;
-        token = strchr(token, 0);
-        token++;
-        ResSen[n].SetDrawLayer(kanjiLayer);
-        ResSen[n].SetColor(7);
-    }
-
-    ResSen[mail->line].SetDrawLayer(kanjiLayer);
-
-    ResSen[mail->line].SetColor(7);
-
-    ResSen[mail->line].OffCtrl(0x10);
-
-    (&(ResSen + mail->line)[1])->SetDrawLayer(kanjiLayer);
-
-    (ResSen + mail->line)[1].SetColor(7);
-
-    (&(ResSen + mail->line)[1])->OffCtrl(0x10);
+    SetMailLines(mail, kanjiLayer, ResSentence, ResSen);
+    ReplyLanguage = imoq::TextLanguage();
 }
 
 unsigned char MailList_control::TempResDataDel()
@@ -1258,6 +1239,10 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
     int breakRemit;
     breakRemit = 0;
 
+    if (ResSen && ReplyLanguage != imoq::TextLanguage()) {
+        SetMailData(mail);
+        PreResPos = 0;
+    }
     switch (PreResMode) {
     case 16:
         if (tmp_ResSen == 0) {
@@ -1636,7 +1621,7 @@ int MailList_control::InfoWindow()
 {
     SetViewFrame(resLayer, 160.0f, 50.0f, ressize.wid, ressize.hi, 0.85714287f);
 
-    InfoKanji->SetPos(48.0f, 28.0f);
+    InfoKanji->SetPos((ressize.wid - ccKanjiStrWidth(STR_NEWMAIL, InfoKanji->kt)) * 0.5f, 28.0f);
 
     InfoKanji->Disp(STR_NEWMAIL, -1, 1.0f, 1.0f);
     ResWindow(0, 0);
@@ -1649,7 +1634,7 @@ void MailList_control::InfoWindowEnd()
 {
     SetViewFrame(resLayer, 200.0f, 150.0f, ressize.wid, ressize.hi, 0.85714287f);
 
-    InfoKanji->SetPos(72.0f, 30.0f);
+    InfoKanji->SetPos((ressize.wid - ccKanjiStrWidth(STR_SEND_COMP, InfoKanji->kt)) * 0.5f, 30.0f);
 
     InfoKanji->Disp(STR_SEND_COMP, -1, 1.0f, 1.0f);
     ResWindow(0, 0);

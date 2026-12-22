@@ -19,7 +19,7 @@ const char* optionMenuHelp[8] = {
     "Adjust the screen position.\0\0\0",
     "Change sound settings.\0\0\0",
     "Switch Data Drain demo ON/OFF.\0\0\0",
-    "Switch voiceover language.\0\0\0",
+    "Select text and voice languages.\0\0\0",
     "Switch dialog box in movies ON/OFF.\0\0",
     "Quit the game and return to\0Title Screen.\0\0",
 };
@@ -44,6 +44,13 @@ const char* ctrlMenuHelp[4] = {
     "Current settings: #YA-2#W.\0Camera rotation is opposite A-1.\0",
     "Current settings: #YB-1#W.\0\0\0",
     "Current settings: #YB-2#W.\0Camera rotation is opposite B-1.\0",
+};
+
+const char* languageMenu[] = {
+    "Text language",
+    "Voiceover",
+    "Select the text language.\0\0\0",
+    "Could not load language data.\0\0\0",
 };
 
 const char* voiceMenuInfo[2] = {

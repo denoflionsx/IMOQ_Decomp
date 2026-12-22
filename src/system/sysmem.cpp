@@ -137,7 +137,8 @@ static void* _ccMalloc(unsigned int align, unsigned int size, unsigned int, int 
 
     dif = DIntr();
 
-    size = (align + 0x1F + size) & ~0xF;
+    // Both the heap and its headers are already 16-byte aligned.
+    size = ((align > 16 ? align - 16 : 0) + 0x1F + size) & ~0xF;
 
     if (!(flag & 2)) {
         if ((free = ccHeapFree::SearchFree(size)) == 0) {
@@ -378,6 +379,11 @@ void* ccMallocB(unsigned int size)
 void* ccMemalign(unsigned int align, unsigned int size)
 {
     return _ccMalloc(align, size, 0, 0);
+}
+
+void* ccTryMemalign(unsigned int align, unsigned int size)
+{
+    return _ccMalloc(align, size, 0, 1);
 }
 
 void* ccMemalignB(unsigned int align, unsigned int size)

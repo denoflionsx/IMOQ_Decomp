@@ -155,14 +155,6 @@ static ccFileList chibiFileList[4] = {
     { -1, 0 },
 };
 
-// The guso race's flag, text and cup
-static ccFileList pgRaceFileList[4] = {
-    { 15, "xp_flag.ccs" },
-    { 15, "xp_text.ccs" },
-    { 15, "xp_cup.ccs" },
-    { -1, 0 },
-};
-
 // Race targets for adultMain: by course (from 1), then by runner (from 1)
 static sceVu0FVECTOR pgKizokuNextPos[5] = {
     { 0.0f, 0.0f, 0.0f, 0.0f },        { 1525.75f, -5432.49f, 400.0f, 1.0f }, { 2244.13f, -4440.83f, 447.08f, 1.0f },
@@ -176,35 +168,16 @@ static sceVu0FVECTOR pgAdultNextPos[9] = {
 
 void ccAddRequestFileListInu()
 {
-    switch (game->town) {
-    case 0:
-        break;
-    case 1:
-
-        ccAddFileList(chibiFileList);
-        ccAddFileListName(11, "cdogbod2.ccs");
-        ccAddFileListName(11, "cdogbod3.ccs");
-        ccAddFileList(pgRaceFileList);
-        break;
-    case 2:
-        ccAddFileList(chibiFileList);
-        ccAddFileListName(11, "cdogbod4.ccs");
-        ccAddFileListName(11, "cdogbod5.ccs");
-        ccAddFileList(pgRaceFileList);
-        break;
-    case 3:
-        ccAddFileList(chibiFileList);
-        ccAddFileListName(11, "cdogbod6.ccs");
-        ccAddFileListName(11, "cdogbod7.ccs");
-        ccAddFileList(pgRaceFileList);
-        break;
-    case 4:
-        ccAddFileList(chibiFileList);
-        ccAddFileListName(11, "cdogbod8.ccs");
-        ccAddFileListName(11, "cdogbod9.ccs");
-        ccAddFileList(pgRaceFileList);
-        break;
+    if (game->town < 1 || game->town > 4) {
+        return;
     }
+    ccAddFileList(chibiFileList);
+    char body[] = "cdogbod0.ccs";
+    body[7] += 2 * game->town;
+    ccAddFileListName(11, body);
+    body[7]++;
+    ccAddFileListName(11, body);
+    ccAddFileListName(15, "xp_flag.ccs");
 }
 
 // NPC data for this town's pigs

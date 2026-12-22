@@ -22,6 +22,7 @@
 #include "system/ungzip.h"
 #include "source/effect.h"
 #include "source/particle.h"
+#include "imoq/language.h"
 #include "imoq/text.h"
 
 enum {
@@ -706,6 +707,7 @@ void ccStreamLoadPlay::ccLoadStreamOnMem(STREAMDATA* sd)
             onm->rb0 = 0;
         }
     }
+    imoq::LocalizeArtwork(onm->ccs);
 }
 
 void ccRequestLoadStreamGateHack(int code, int nowArea, int afterArea)

@@ -2244,6 +2244,16 @@ void ccStream::DecodeFrameSection()
                 }
 
                 frameNow = decf;
+#ifdef VERSION_PAL
+                // Keep the script clock at 60 Hz while reading 50 Hz cutscenes.
+                if (readBuff->buffType == 0) {
+                    nowf = (nowf * 5 + 2) / 6;
+                    decf = (decf * 5 + 2) / 6;
+                    if (nowf == decf) {
+                        return;
+                    }
+                }
+#endif
                 decf = DecodeFrameChunk(nowf, decf, 0);
 
                 if (decf == static_cast<unsigned int>(-1)) {
@@ -2388,6 +2398,11 @@ unsigned int ccStream::DecodeFrameChunk(unsigned int nowf, unsigned int decf, in
 void ccStream::Decode_Frame()
 {
     frameEnd = readBuff->ReadU32() - 1;
+#ifdef VERSION_PAL
+    if (readBuff->buffType == 0) {
+        frameEnd = (frameEnd * 6 + 2) / 5;
+    }
+#endif
 }
 
 unsigned int ccStream::DecodeF_Top()
@@ -2406,7 +2421,14 @@ void ccStream::DecodeF_Pcm()
     ccPcmSound* pcm;
     unsigned int* adrs;
 
+#ifdef VERSION_JP
+    s.fsetPcm.myID = readBuff->ReadU32();
+    s.fsetPcm.readID = 0;
+    s.fsetPcm.dataNum = readBuff->ReadU32() & 0xFFFF;
+    s.fsetPcm.dataSize = readBuff->ReadU32();
+#else
     readBuff->ReadStruct(&s, sizeof(s));
+#endif
 
     pcm = ccPcmSound::GetActive();
 

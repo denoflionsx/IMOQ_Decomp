@@ -17,7 +17,10 @@ typedef struct {
     CdFileBytes file;
     char name[256];
     void* addr;
-} CdSearchReq; /* size 0x128 */
+#ifdef IMOQ_IOP255
+    int layer;
+#endif
+} CdSearchReq;
 typedef struct {
     int size1;
     int size2;
@@ -353,12 +356,15 @@ int sceCdSearchFile(sceCdlFILE* fp, const char* name)
 
     req = &_sf_data;
     req->addr = req;
+#ifdef IMOQ_IOP255
+    req->layer = 0;
+#endif
     if (SCE_CD_debug > 0) {
         scePrintf("ee call cmd search %s\n", req->name);
     }
 
-    sceSifWriteBackDCache(req, 0x128);
-    if (sceSifCallRpc(&cdrdsf, 0, 0, req, 0x128, sfrdata, 4, 0, 0) < 0) {
+    sceSifWriteBackDCache(req, sizeof(*req));
+    if (sceSifCallRpc(&cdrdsf, 0, 0, req, sizeof(*req), sfrdata, 4, 0, 0) < 0) {
         SignalSema(CD_SHARED(_sceCd_ncmd_semid));
         return 0;
     }

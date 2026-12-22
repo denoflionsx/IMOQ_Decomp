@@ -5,6 +5,7 @@ from __future__ import annotations
 import ctypes
 import gzip
 import hashlib
+import json
 import re
 import struct
 import subprocess
@@ -12,32 +13,26 @@ import sys
 from pathlib import Path
 
 if __package__:
-    from .build_iso import DEFAULT_ISOS, DVD9_MAX_SECTORS, SECTOR_SIZE, IsoExtent, collect_sources, parse_iso9660_files
+    from .build_iso import DVD9_MAX_SECTORS, SECTOR_SIZE, IsoExtent, collect_sources, parse_iso9660_files
+    from .discs import PROGRAMS, STREAMS, configured
     from .repack_assets import load_lz4_lib, parse_stream_ccs
     from .setup import EE_TARGET, toolchain_exe
 else:
-    from build_iso import DEFAULT_ISOS, DVD9_MAX_SECTORS, SECTOR_SIZE, IsoExtent, collect_sources, parse_iso9660_files
+    from build_iso import DVD9_MAX_SECTORS, SECTOR_SIZE, IsoExtent, collect_sources, parse_iso9660_files
+    from discs import PROGRAMS, STREAMS, configured
     from repack_assets import load_lz4_lib, parse_stream_ccs
     from setup import EE_TARGET, toolchain_exe
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / "build"
 ISO_PATH = BUILD / "IMOQ.iso"
-QUARANTINE_ISO = ROOT / DEFAULT_ISOS["quarantine"]
 LZ4_MAGIC = b"\x04\x22\x4d\x18"
 MAX_STREAM_KBPS = 880  # Retail peaks near 864 KiB/s.
 
 
-def catalog(name: str) -> Path:
-    """Use the generated catalogs for disc builds and the checked-in ones for ELF-only builds."""
-    built = BUILD / "include/source" / name
-    if built.is_file() and all((ROOT / disc).is_file() for disc in DEFAULT_ISOS.values()):
-        return built
-    return ROOT / "include/source" / name
-
-
 class CheckRunner:
     def __init__(self) -> None:
+        self.region, self.discs = configured(ROOT, BUILD)
         self.passed = 0
         self.failed = 0
 
@@ -76,15 +71,113 @@ def lz4_decompress(lib: ctypes.CDLL, comp: bytes, expected_len: int) -> bytes:
     return buf.raw
 
 
-def symbols(path: Path) -> dict[str, tuple[int, str]]:
+def symbols(path: Path) -> dict[str, tuple[int, str, int]]:
     nm = ROOT / toolchain_exe(EE_TARGET + "-nm")
     result = {}
-    for line in subprocess.check_output([nm, path], text=True).splitlines():
+    for line in subprocess.check_output([nm, "-S", path], text=True).splitlines():
         fields = line.split()
-        if len(fields) == 3:
-            address, section, name = fields
-            result[name] = int(address, 16), section
+        if len(fields) in (3, 4):
+            address, *size, section, name = fields
+            result[name] = int(address, 16), section, int(size[0], 16) if size else 0
     return result
+
+
+def verify_languages(r, raw, syms):
+    def table(name, layout, image=raw, base=0x00100000 - 0x80):
+        address, _, size = syms[name]
+        offset = address - base
+        return list(struct.iter_unpack(layout, image[offset:offset + size]))
+
+    def string(address):
+        offset = address - 0x100000 + 0x80
+        return raw[offset:raw.index(0, offset)]
+
+    folder = BUILD / "languages"
+    sets = json.loads((folder / "discs.json").read_text(encoding="utf-8"))
+    regions = ("us", "pal", "pal", "pal", "pal", "pal", "jp", "kr")
+    expected = {index for index, region in enumerate(regions) if region in sets}
+    languages = table("_ZN4imoqL10sLanguagesE", "<4I")
+    ids = [row[0] for row in languages]
+    labels = [string(row[1]) for row in languages]
+    r.check(len(ids) == len(expected) and set(ids) == expected and regions[ids[0]] == r.region,
+            f"Language menu matches the selected disc sets (IDs {ids})")
+    valid = all((len(string(keys)) if keys else 0) == (pages - 1) * 180 for _, _, keys, pages in languages)
+    r.check(valid and all(labels) and len(set(labels)) == len(ids), "Each language has a distinct label and complete keyboard pages")
+
+    overlay = (BUILD / "DATA/GCMN.PRG").read_bytes()
+    address = struct.unpack_from("<I", overlay, 8)[0]
+    pages = table("gCreditPages", "<3I")
+    scroll = table("gClosingCredits", "<2I", overlay, address)
+    valid = len(pages) == len(scroll) == len(regions)
+    for language, (early, final) in enumerate(zip(pages, scroll)):
+        if language in expected:
+            valid &= all(0x100000 <= pointer < 0x100000 + len(raw) - 0x80 for pointer in early)
+            valid &= all(address + 0x40 <= pointer < address + len(overlay) for pointer in final)
+        else:
+            valid &= not any(early + final)
+    r.check(valid, "All four credit sequences are linked for each selected language")
+
+    config = (folder / "languages.inc").read_text(encoding="utf-8")
+    constants = {name: int(value) for name, value in re.findall(r"constexpr int (\w+) = (\d+);", config)}
+    size = constants["kBankSize"]
+    text = constants["kTextBytes"]
+    count = constants["kGlyphCount"]
+    start = syms["gText"][0]
+    offset = start - 0x00100000 + 0x80
+    path = BUILD / "DATA/LANG.BIN"
+    with path.open("rb") as source:
+        banks = [source.read(size) for _ in ids]
+        keyboard = source.read(constants["kKeyboardSectors"] * SECTOR_SIZE)
+    r.check(path.stat().st_size == constants["kLanguageBytes"] and len(ids) * size == constants["kKeyboardSector"] * SECTOR_SIZE
+            and start % 64 == 0 and banks[0] == raw[offset:offset + size], "Boot text and fonts match the first language bank")
+
+    extents = []
+    valid = len(keyboard) == (count * 166 + SECTOR_SIZE - 1) // SECTOR_SIZE * SECTOR_SIZE
+    for name, length, *versions in table("_ZN4imoqL8sArtworkE", "<18I"):
+        if name and length:
+            extents.extend((offset, length) for offset in set(versions[:2 * len(ids):2]))
+    races = set()
+    if "pal" in sets:
+        with path.open("rb") as source:
+            for name, index, offset, length in table("_ZN4imoqL6sFilesE", "<4I"):
+                if not name:
+                    continue
+                filename = string(name)
+                source.seek(offset * SECTOR_SIZE + 8)
+                header = source.read(36).rstrip(b"\0")
+                valid &= header == b"CCSF" + filename[:-4].lower()
+                races.add((ids[index], filename))
+                extents.append((offset, (length + SECTOR_SIZE - 1) // SECTOR_SIZE))
+    r.check(races == {(lang, file) for lang in expected & {2, 3, 4, 5} for file in (b"XP_TEXT.CCS", b"XP_CUP.CCS")},
+            "Localized race countdowns and results match the selected languages")
+    sector = constants["kKeyboardSector"] + constants["kKeyboardSectors"]
+    for offset, length in sorted(extents):
+        valid &= offset == sector
+        sector += length
+    r.check(valid and sector * SECTOR_SIZE == path.stat().st_size, "Keyboard and localized artwork cover the rest of LANG.BIN")
+
+    events = table("eventAreaInfo", "<4xIII68x")
+    for part, letter in enumerate("abc"):
+        words = [word for volume in range(1, 5) for word, in table(f"word_{letter}{volume}", "<I44x")]
+        valid = all(start <= word < start + text for word in words) and all(not row[part] or row[part] in words for row in events)
+        for bank in banks:
+            names = {bank[word - start:bank.index(0, word - start, text)] for word in words}
+            valid &= len(names) == len(words) and b"" not in names
+        r.check(valid, f"All languages resolve the {len(words)} gate keywords in part {letter.upper()} and their event destinations")
+
+    for language, bank in zip(ids, banks, strict=True):
+        positions = struct.unpack_from(f"<{count}I", bank, text)
+        codes = re.findall(rb"[\x81\x83-\x9f][\x28-\xff]", bank[:text] + b"\0".join(labels))
+        used = {(high - 0x84) * 216 + low - 0x28 for high, low in codes if high >= 0x84}
+        valid = all(slot < count and positions[slot] for slot in used)
+        for slot, position in enumerate(positions):
+            if not position:
+                continue
+            mask = int.from_bytes(bank[text + position:text + position + 21], "little")
+            pixels = iter(bank[text + position + 21:text + position + 21 + 164])
+            glyph = bytes(next(pixels) if mask & (1 << byte) else 0 for byte in range(164))
+            valid &= glyph == keyboard[slot * 166 + 2:(slot + 1) * 166]
+        r.check(valid, f"Script and menu glyphs are resident and match the keyboard font for language {language}")
 
 
 def verify_elf_and_overlays(r: CheckRunner) -> None:
@@ -119,6 +212,7 @@ def verify_elf_and_overlays(r: CheckRunner) -> None:
         )
 
     syms = symbols(full_elf)
+    verify_languages(r, raw, syms)
     end_addr = syms.get("_end", (0, ""))[0]
     free_mib = (0x02000000 - end_addr) / (1024 * 1024)
     r.check(0 < end_addr < 0x00800000, f"Static _end=0x{end_addr:08X} ({free_mib:.2f} MiB left before stack and heap reservations)")
@@ -147,13 +241,13 @@ def verify_elf_and_overlays(r: CheckRunner) -> None:
     ]:
         r.check(req_sym in syms, f"Symbol present: {req_sym}")
 
-    if QUARANTINE_ISO.is_file() and "ccInitDL_dsmS" in syms and "ccInitDL_dsmE" in syms:
+    if "ccInitDL_dsmS" in syms and "ccInitDL_dsmE" in syms:
         vu_start = syms["ccInitDL_dsmS"][0]
         vu_end = syms["ccInitDL_dsmE"][0]
         vu_len = vu_end - vu_start
         built_vu = raw[0x80 + (vu_start - 0x00100000) : 0x80 + (vu_end - 0x00100000)]
-        q_files = parse_iso9660_files(QUARANTINE_ISO)
-        q_elf = q_files["SLUS_205.64"].read()
+        q_files = parse_iso9660_files(ROOT / r.discs[-1])
+        q_elf = q_files[PROGRAMS[r.region][-1]["path"]].read()
         r.check(len(built_vu) == vu_len == 15120 and built_vu in q_elf, f"VU1 microcode bit-exact match vs retail ({vu_len} bytes)")
 
     ovl_addr = None
@@ -237,7 +331,7 @@ def verify_iso_structure(r: CheckRunner) -> dict[str, IsoExtent]:
     retail_streams = [src for src in sources if src.iso_rel_path.startswith("STREAM/") and src.iso_extent]
     stream_mismatch = [src.iso_rel_path for src in retail_streams if sha256_extent(iso_files[src.iso_rel_path]) != sha256_extent(src.iso_extent)]
     r.check(
-        len(retail_streams) == 6 and not stream_mismatch,
+        len(retail_streams) == len(STREAMS[r.region]) and not stream_mismatch,
         f"{len(retail_streams)} retail cutscene banks are byte-identical to the retail discs (mismatch={stream_mismatch})",
     )
 
@@ -251,18 +345,28 @@ def verify_iso_structure(r: CheckRunner) -> dict[str, IsoExtent]:
             r.check(bool(matches), f"ISO {src.iso_rel_path} matches {src.disk_path.name} byte-for-byte")
 
     required_assets = [
-        "IOPRP243.IMG", "OUTSIDE.BIN", "DATA/DATA.BIN", "DATA/SNDDATA.BIN", "DATA/ICON.BIN", "DATA/KFED.BIN", "DATA/KFAED.BIN",
+        "IOPRP243.IMG", "DATA/DATA.BIN", "DATA/LANG.BIN", "DATA/SNDDATA.BIN", "DATA/ICON.BIN",
         "PSS/LOGO_B.PSS", "PSS/LOGO_C.PSS", "PSS/LOGO_H.PSS",
         "PSS/OPENING.PSS", "PSS/OPENING2.PSS", "PSS/OPENING3.PSS", "PSS/OPENING4.PSS",
         "STREAM/STRCMNE.BIN", "STREAM/STRSUBE.BIN", "STREAM/STR1E.BIN", "STREAM/STR2E.BIN",
-        "STREAM/STR3E.BIN", "STREAM/STR4E.BIN", "STREAM/STR1.BIN", "STREAM/STR2.BIN",
-        "VOICE/BGM.BIN", "VOICE/BOSSTALK.BIN", "VOICE_E/BSTALK_E.BIN", "VOICE_E/MIAE.BIN",
+        "STREAM/STR3E.BIN", "STREAM/STR4E.BIN", "VOICE/BGM.BIN", "VOICE/BOSSTALK.BIN",
     ]
+    if r.region in ("us", "jp"):
+        required_assets.append("OUTSIDE.BIN")
+    if r.region != "kr":
+        required_assets += ["DATA/KFED.BIN", "DATA/KFAED.BIN"]
+    if r.region == "us":
+        required_assets += ["STREAM/STR1.BIN", "STREAM/STR2.BIN"]
+    if r.region == "kr":
+        required_assets.append("STREAM/STRKR.BIN")
+    if r.region != "jp":
+        required_assets += ["VOICE_E/BSTALK_E.BIN", "VOICE_E/MIAE.BIN"]
     for volume in range(1, 5):
-        required_assets += [
-            f"VOICE/EVVOL{volume}.BIN", f"VOICE/EVVOL{volume}S.BIN",
-            f"VOICE_E/EVVOL{volume}_E.BIN", f"VOICE_E/EVVOL{volume}SE.BIN",
-        ]
+        required_assets += [f"VOICE/EVVOL{volume}.BIN", f"VOICE/EVVOL{volume}S.BIN"]
+        if r.region == "jp":
+            required_assets.append(f"VOICE/EVVOL{volume}P.BIN")
+        else:
+            required_assets += [f"VOICE_E/EVVOL{volume}_E.BIN", f"VOICE_E/EVVOL{volume}SE.BIN"]
     missing = [a for a in required_assets if a not in iso_files]
     r.check(len(missing) == 0, f"All {len(required_assets)} critical 4-volume assets present (missing={missing})")
     return iso_files
@@ -273,8 +377,8 @@ def verify_data_and_streams(r: CheckRunner, iso_files: dict[str, IsoExtent]) -> 
     lib = load_lz4_lib(BUILD)
 
     with ISO_PATH.open("rb") as f:
-        dt_src = catalog("datatbl_files.inc").read_text(encoding="utf-8")
-        dt_ofs_src = catalog("datatbl_offsets.inc").read_text(encoding="utf-8")
+        dt_src = (BUILD / "include/source/datatbl_files.inc").read_text(encoding="utf-8")
+        dt_ofs_src = (BUILD / "include/source/datatbl_offsets.inc").read_text(encoding="utf-8")
         cat_offsets = [int(x, 0) for x in re.findall(r"0x[0-9A-Fa-f]+", dt_ofs_src)]
         cat_blocks = re.findall(r"FILEDATA\s+(\w+)\s*\[\d+\]\s*=\s*\{(.*?)\n\};", dt_src, re.S)
         data_ext = iso_files["DATA/DATA.BIN"]
@@ -302,12 +406,12 @@ def verify_data_and_streams(r: CheckRunner, iso_files: dict[str, IsoExtent]) -> 
                         if struct.unpack_from("<I", dec, 0)[0] == 0xCCCC0001:
                             key_ccs_ok.add(name.upper())
         r.check(
-            dt_total == 1072 and dt_oob == 0 and dt_bad_lz4 == 0,
+            dt_total == (1032 if r.region == "jp" else 1072) and dt_oob == 0 and dt_bad_lz4 == 0,
             f"DATA.BIN: all {dt_total} entries across {len(cat_blocks)} categories in-bounds with valid LZ4 Frame magic (oob={dt_oob}, bad_lz4={dt_bad_lz4})",
         )
         r.check(key_ccs_ok == key_ccs, f"All 8 Vol 1-4 title/credits CCS archives LZ4-decompressed with valid 0xCCCC0001 magic ({len(key_ccs_ok)}/8)")
 
-        st_inc = catalog("strtbl_files.inc").read_text(encoding="utf-8")
+        st_inc = (BUILD / "include/source/strtbl_files.inc").read_text(encoding="utf-8")
         st_cpp = (ROOT / "src/source/strtbl.cpp").read_text(encoding="utf-8")
         sd_pat = re.compile(r"^(?:static\s+)?STREAMDATA\s+(\w+)\s*\[[^\]]*\]\s*=\s*\{(.*?)\n\};", re.M | re.S)
         row_pat = re.compile(
@@ -326,13 +430,14 @@ def verify_data_and_streams(r: CheckRunner, iso_files: dict[str, IsoExtent]) -> 
             return [x.strip() for x in m_tbl.group(1).split(",") if x.strip()]
 
         en_tbl = table_names(r"STREAMDATA\*\s+streamTblE")
-        jp_tbl = table_names(r"STREAMDATA\*\s+streamTbl")
+        jp_tbl = table_names(r"STREAMDATA\*\s+streamTbl") if r.region == "us" else []
         jp_names = [n for n in jp_tbl if n != "0"]
         r.check(len(en_tbl) >= 140 and all(name in arrs for name in en_tbl), f"All retail stream IDs present and all {len(en_tbl)} stream records defined")
-        r.check(
-            len(jp_tbl) == len(en_tbl) and len(jp_names) == 48 and all(name in arrs and arrs[name][0][3] in (6, 7) for name in jp_names),
-            f"Japanese-voice table covers the {len(jp_names)} Vol 1/2 streams, all in banks 6-7",
-        )
+        if r.region == "us":
+            r.check(
+                len(jp_tbl) == len(en_tbl) and len(jp_names) == 48 and all(name in arrs and arrs[name][0][3] in (6, 7) for name in jp_names),
+                f"Japanese-voice table covers the {len(jp_names)} Vol 1/2 streams, all in banks 6-7",
+            )
 
         fp_map = {
             0: iso_files["STREAM/STRCMNE.BIN"],
@@ -341,9 +446,12 @@ def verify_data_and_streams(r: CheckRunner, iso_files: dict[str, IsoExtent]) -> 
             3: iso_files["STREAM/STR3E.BIN"],
             4: iso_files["STREAM/STR4E.BIN"],
             5: iso_files["STREAM/STRSUBE.BIN"],
-            6: iso_files["STREAM/STR1.BIN"],
-            7: iso_files["STREAM/STR2.BIN"],
         }
+        if r.region == "us":
+            fp_map[6] = iso_files["STREAM/STR1.BIN"]
+            fp_map[7] = iso_files["STREAM/STR2.BIN"]
+        elif r.region == "kr":
+            fp_map[6] = iso_files["STREAM/STRKR.BIN"]
 
         def sub_location(table: str, sub) -> tuple[IsoExtent, int]:
             hdr = arrs[table][0]
@@ -382,31 +490,31 @@ def verify_data_and_streams(r: CheckRunner, iso_files: dict[str, IsoExtent]) -> 
         children = ("str7000TblPreE", "str7000TblTownE", "str7000TblTownCE", "str7000TblAfterE")
         gh_checked = sum(check_rows("str7000TblE", arrs[name]) for name in children)
         r.check(
-            oob == 0 and bad_gz == 0 and checked > 300 and gh_checked == 75,
-            f"All 8 STREAM/*.BIN banks: {checked} cutscene + {gh_checked} Gate Hacking sub-streams in-bounds gzip members (oob={oob}, bad={bad_gz})",
+            oob == 0 and bad_gz == 0 and checked == (370 if jp_tbl else 276) and gh_checked == 75,
+            f"All {len(fp_map)} STREAM/*.BIN banks: {checked} cutscene + {gh_checked} Gate Hacking sub-streams in-bounds gzip members (oob={oob}, bad={bad_gz})",
         )
 
         # Voice 0 is Japanese, 1 is English. Dual-audio streams carry both.
         def voices(table: str, row_i: int) -> tuple[set, set, int]:
-            parsed = parse_stream_ccs(read_sub(table, arrs[table][row_i]))
+            parsed = parse_stream_ccs(read_sub(table, arrs[table][row_i]), legacy_pcm=r.region == "jp")
             setup_v = {v for v, _ in parsed["setup_pcms"]}
-            frame_v = {ch[8 + 4] for _, _, cl in parsed["frames"] for t, ch in cl if t == 0x2201}
+            frame_v = {0 if r.region == "jp" else ch[12] for _, _, cl in parsed["frames"] for t, ch in cl if t == 0x2201}
             return setup_v, frame_v, len(parsed["frames"])
 
-        lang_checks = [
-            ("Vol1 English (STR1E.BIN str0090)", en_tbl[3], {1}),
-            ("Vol1 Japanese (STR1.BIN str0090)", jp_tbl[3], {0}),
-            ("Vol1 Japanese multi-part (STR1.BIN str0580)", jp_tbl[15], {0}),
-            ("Vol2 English (STR2E.BIN str0770)", en_tbl[25], {1}),
-            ("Vol2 Japanese (STR2.BIN str0770)", jp_tbl[25], {0}),
-            ("Vol2 Japanese +1 frame (STR2.BIN str9202)", jp_tbl[37], {0}),
-            ("Vol3 dual (STR3E.BIN str1210)", en_tbl[54], {0, 1}),
-            ("Vol4 dual (STR4E.BIN str1800)", en_tbl[78], {0, 1}),
-        ]
-        for label, sname, want in lang_checks:
+        if r.region == "us":
+            lang_checks = [(name, {1}) for name in (en_tbl[3], en_tbl[25])]
+            lang_checks += [(jp_tbl[index], {0}) for index in (3, 15, 25, 37)]
+            lang_checks += [(name, {0, 1}) for name in (en_tbl[54], en_tbl[78])]
+        else:
+            expected = {0} if r.region == "jp" else {0, 1}
+            lang_checks = [(en_tbl[index], expected) for index in (2, 3, 15, 23, 25, 37, 52, 54, 77, 78)]
+        for sname, want in lang_checks:
             row_i = next(i for i, sub in enumerate(arrs[sname]) if i > 0 and sub[4] & 64)
             setup_v, frame_v, frames = voices(sname, row_i)
-            r.check(setup_v == want and frame_v == want, f"{label}: voice {sorted(want)} only (setup={sorted(setup_v)}, frames={sorted(frame_v)}, {frames} frames)")
+            r.check(setup_v == want and frame_v == want, f"{sname}: voice {sorted(want)} only (setup={sorted(setup_v)}, frames={sorted(frame_v)}, {frames} frames)")
+
+        if not jp_names:
+            return
 
         # Check the rebuilt banks against the retail peak with a small margin.
         worst = (0.0, "")
@@ -433,10 +541,13 @@ def verify_voice_banks_and_dialogue(r: CheckRunner, iso_files: dict[str, IsoExte
 
         bank_map = [
             (f"evVoiceDataVol{vol}M", f"VOICE/EVVOL{vol}.BIN"),
-            (f"evVoiceDataVol{vol}ME", f"VOICE_E/EVVOL{vol}_E.BIN"),
             (f"evVoiceDataVol{vol}S", f"VOICE/EVVOL{vol}S.BIN"),
-            (f"evVoiceDataVol{vol}SE", f"VOICE_E/EVVOL{vol}SE.BIN"),
         ]
+        if r.region != "jp":
+            bank_map += [
+                (f"evVoiceDataVol{vol}ME", f"VOICE_E/EVVOL{vol}_E.BIN"),
+                (f"evVoiceDataVol{vol}SE", f"VOICE_E/EVVOL{vol}SE.BIN"),
+            ]
         for ptr_tbl, iso_rel in bank_map:
             m = re.search(rf"VOICE_DATA\*\s+{ptr_tbl}\[[^\]]*\]\s*=\s*\{{(.*?)\}};", src, re.S)
             assert m, f"Missing {ptr_tbl}"

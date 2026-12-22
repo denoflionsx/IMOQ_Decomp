@@ -224,7 +224,7 @@ void ccLoadDisp::serverSetup()
     }
     imoq::CopyText(svname1, serverNameTbl[game->server]);
 
-    imoq::CopyText(svname2, "Server");
+    imoq::CopyText(svname2, serverLabel);
     sx = 364.0f;
     sy = 40.0f;
 }

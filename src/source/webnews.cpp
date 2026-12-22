@@ -17,6 +17,8 @@
 #include "system/thread.h"
 #include "source/webnews.h"
 #include "imoq/text.h"
+#include "imoq/language.h"
+#include <algorithm>
 
 inline void SetViewFrame(ccLayer* l, float x, float y, float w, float h, float ay)
 {
@@ -526,6 +528,8 @@ void Web_control::SetLength()
 
 void Web_control::DrawPage()
 {
+    Html->hight = imoq::ArticleHeight(Html->ccsName, Html->hight);
+    Hi = std::clamp(Hi, 0, std::max(0, Html->hight - static_cast<int>(websize.hi)));
     switch (PreMode) {
     case 0:
         SetWeb();
@@ -582,7 +586,9 @@ void Web_control::SetWebLength()
 
     x = scrweb.x - 1.0f;
     moveY = (Html->hight - websize.hi) / MovePoint;
-    Len = (scrweb.hi - Temp) / moveY;
+    if (moveY > 0) {
+        Len = (scrweb.hi - Temp) / moveY;
+    }
 
     if (Hi) {
         breakRemit = Hi / MovePoint;

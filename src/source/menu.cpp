@@ -68,6 +68,7 @@
 #include "system/thread.h"
 #include "system/thread_cleanup.h"
 #include <iterator>
+#include "imoq/language.h"
 #include "imoq/text.h"
 #include "source/constants.h"
 
@@ -368,7 +369,7 @@ static ccMenuElement menuElementData[] = {
     { "Sound", "SOUND", defNothingMenu },
     { "Title Screen", 0, defDialogMenu },
     { "Data Drain", 0, defNothingMenu },
-    { "Voiceover", 0, defNothingMenu },
+    { "Language", 0, defNothingMenu },
     { "Movie Text", 0, defNothingMenu },
     { 0, 0, defSpcMenu },
     { 0, 0, defPcMenu },
@@ -5846,36 +5847,38 @@ void ccMenuCtrl::ChatMenu3()
                 imoq::AppendText(str, cmndc->base->name);
             }
 
-            imoq::AppendText(str, ccKanjiStrSeparate(chatActionStr[0], 0));
+            const auto phrase = [](int index) { return ccKanjiStrSeparate(chatActionStr[0], index); };
+            const bool suffix = imoq::IsCJK() || imoq::TextLanguage() == imoq::kGerman;
+            imoq::AppendText(str, phrase(0));
             switch (chatAction) {
             case 11:
-                imoq::AppendText(str, ccKanjiStrSeparate(chatActionStr[0], 1));
-                imoq::AppendText(str, cmndt->base->name);
-                imoq::AppendText(str, ccKanjiStrSeparate(chatActionStr[0], 10));
+                imoq::AppendText(str, suffix ? cmndt->base->name : phrase(1));
+                imoq::AppendText(str, suffix ? phrase(1) : cmndt->base->name);
+                if (!suffix) {
+                    imoq::AppendText(str, phrase(10));
+                }
                 OpenChat(plw.pw, str);
                 break;
-            case 5:
+            case 5: {
+                const char* skill = ccGetSkillParam(chatSkill)->name;
+                if (!imoq::IsCJK()) {
+                    if (!suffix) {
+                        imoq::AppendText(str, phrase(4));
+                    }
+                    imoq::AppendText(str, skill);
+                }
                 if (cmndt != plw.pw) {
-                    imoq::AppendText(str, ccKanjiStrSeparate(chatActionStr[0], 4));
-                    imoq::AppendText(str, ccGetSkillParam(chatSkill)->name);
-                    imoq::AppendText(str, ccKanjiStrSeparate(chatActionStr[0], 3));
-                    if (cmndt == cmndc) {
-                        imoq::AppendText(str, ccKanjiStrSeparate(chatActionStr[0], 2));
-                    }
-                    else {
-                        imoq::AppendText(str, cmndt->base->name);
-                    }
-
-                    imoq::AppendText(str, ccKanjiStrSeparate(chatActionStr[0], 10));
+                    const char* target = cmndt == cmndc ? phrase(2) : cmndt->base->name;
+                    imoq::AppendText(str, imoq::IsCJK() ? target : phrase(3));
+                    imoq::AppendText(str, imoq::IsCJK() ? phrase(3) : target);
                 }
-                else {
-                    imoq::AppendText(str, ccKanjiStrSeparate(chatActionStr[0], 4));
-                    imoq::AppendText(str, ccGetSkillParam(chatSkill)->name);
-                    imoq::AppendText(str, ccKanjiStrSeparate(chatActionStr[0], 10));
+                if (imoq::IsCJK()) {
+                    imoq::AppendText(str, skill);
                 }
-
+                imoq::AppendText(str, phrase(suffix ? 4 : 10));
                 OpenChat(plw.pw, str);
                 break;
+            }
             }
 
             ccChangeCmndTarget(0);
@@ -7174,6 +7177,31 @@ void ccMenuCtrl::ImportantItemMenuDisp()
     }
 }
 
+static void OpenItemQuantity(const char* action, const char* item, int count, int price = -1)
+{
+    char text[96];
+    const char* second = ccKanjiStrSeparate(action, 1);
+    if (imoq::IsCJK()) {
+        imoq::FormatText(text, "#G%s%s%d%s", item, action, count, second);
+        if (price >= 0) {
+            char amount[48];
+            imoq::FormatText(amount, "%d%s", price, ccKanjiStrSeparate(action, 2));
+            OpenInfo2(text, amount);
+            return;
+        }
+    }
+    else if (price >= 0) {
+        imoq::FormatText(text, "%s%d #G%s%s%d%s", action, count, item, second, price, ccKanjiStrSeparate(action, 2));
+    }
+    else if (imoq::TextLanguage() == imoq::kGerman) {
+        imoq::FormatText(text, "%d%s#G%s#W%s", count, *second ? action : " ", item, *second ? second : action);
+    }
+    else {
+        imoq::FormatText(text, "%s%d%s#G%s#W.", action, count, *second ? second : " ", item);
+    }
+    OpenInfo1(text);
+}
+
 void ccMenuCtrl::ThrowItemMenu()
 {
     ccMenuList* ml;
@@ -7183,8 +7211,6 @@ void ccMenuCtrl::ThrowItemMenu()
     int x;
     int i;
     int mn;
-    char str[41];
-    char strN[33];
     ml = &menuList[menu];
 
     switch (proccess) {
@@ -7318,15 +7344,7 @@ void ccMenuCtrl::ThrowItemMenu()
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
 
-            str[0] = 0;
-            imoq::AppendText(str, ccKanjiStrSeparate(itemMenuHelp[7], 0));
-            dec2sjis(waitCount, strN, 16, 0);
-            imoq::AppendText(str, strN);
-            imoq::AppendText(str, " #G");
-            imoq::AppendText(str, ccGetItemName(il->category, il->id));
-            imoq::AppendText(str, "#W.");
-
-            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+            OpenItemQuantity(itemMenuHelp[7], ccGetItemName(il->category, il->id), waitCount);
 
             exceptionDisp = 0;
             menuStatus = 1;
@@ -7644,26 +7662,23 @@ void ccMenuCtrl::TargetMenu()
             ccMsgData m;
             int i;
 
-            m.emode = 0x100;
-            switch (ml->prev) {
-            case 4:
-                imoq::CopyText(str, spm->name);
-                imoq::AppendText(str, ccKanjiStrSeparate(targetMenuInfo, 1));
-                m.str[0] = 0;
-                m.str[1] = ccKanjiStrSeparate(targetMenuInfo, 0);
-                m.str[2] = str;
-                m.str[3] = 0;
+            if (ml->prev == 4 || ml->prev == 5) {
+                const char* name = ml->prev == 4 ? spm->name : ipm->name;
+                const char* second = ccKanjiStrSeparate(targetMenuInfo, 1);
+                m.emode = 0x100;
+                m.str[0] = nullptr;
+                if (imoq::IsCJK()) {
+                    imoq::FormatText(str, "%s%s", name, targetMenuInfo);
+                    m.str[1] = str;
+                    m.str[2] = *second ? second : nullptr;
+                }
+                else {
+                    imoq::FormatText(str, "%s%s", name, second);
+                    m.str[1] = targetMenuInfo;
+                    m.str[2] = str;
+                }
+                m.str[3] = nullptr;
                 ccMsg->DispMsg(&m, 0);
-                break;
-            case 5:
-                imoq::CopyText(str, ipm->name);
-                imoq::AppendText(str, ccKanjiStrSeparate(targetMenuInfo, 1));
-                m.str[0] = 0;
-                m.str[1] = ccKanjiStrSeparate(targetMenuInfo, 0);
-                m.str[2] = str;
-                m.str[3] = 0;
-                ccMsg->DispMsg(&m, 0);
-                break;
             }
 
             i = OkCancelPush();
@@ -9470,7 +9485,7 @@ void ccMenuCtrl::StatusMenuDisp()
     menuWindow->SetPos(256.0f, 16.0f);
     menuWindow->DispButton(2);
 
-    settingKanji[7]->Extract(statusMenuStr[5]);
+    settingKanji[7]->Extract(statusMenuStr[5], imoq::MenuColumns());
     settingKanji[7]->SetColor(7);
     settingKanji[7]->SetAlpha(kanjiAlpha);
     settingKanji[7]->SetClm(16, 0, 0, 1);
@@ -10145,11 +10160,11 @@ void ccMenuCtrl::EquipmentMenuDisp()
     settingKanji[6]->SetClm(16, 0, 0, 1);
     settingKanji[6]->SetPos(50.0f, 30.0f);
     settingKanji[6]->MakePacket(0, 1);
-    settingKanji[6]->SetPos(116.0f, 30.0f);
+    settingKanji[6]->SetPos(imoq::TextLanguage() == imoq::kJapanese ? 134.0f : 116.0f, 30.0f);
     settingKanji[6]->MakePacket(1, 1);
     settingKanji[6]->SetPos(50.0f, 86.0f);
     settingKanji[6]->MakePacket(2, 1);
-    settingKanji[6]->SetPos(116.0f, 86.0f);
+    settingKanji[6]->SetPos(imoq::TextLanguage() == imoq::kJapanese ? 120.0f : 116.0f, 86.0f);
     settingKanji[6]->MakePacket(3, 1);
     settingKanji[6]->SetColor(7);
     settingKanji[6]->SetAlpha(alpha);
@@ -10848,11 +10863,16 @@ void ccMenuCtrl::PartyMenu()
     }
 }
 
-// Refused if unreachable or no free slot; joins via ccThPartyAdd
+static void OpenNamePrompt(const char* action, const char* name)
+{
+    char text[80];
+    imoq::FormatText(text, action, name);
+    OpenInfo1(text);
+}
+
 void ccMenuCtrl::PartyInMenu()
 {
     ccMenuList* ml;
-    char str[145];
     int i;
     int y;
 
@@ -10945,10 +10965,7 @@ void ccMenuCtrl::PartyInMenu()
         ml->y = 2;
         ml->select = 0;
         SetKanji(menuKanji, dialogDefault);
-        imoq::CopyText(str, ccKanjiStrSeparate(partyInMenuInfo[0], 0));
-        imoq::AppendText(str, saveData->GetSpcParam(faceNum)->base.name);
-        imoq::AppendText(str, ccKanjiStrSeparate(partyInMenuInfo[0], 1));
-        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+        OpenNamePrompt(partyInMenuInfo[0], saveData->GetSpcParam(faceNum)->base.name);
         menuWindow->InitCursol(1);
         menuWindowPr->InitCursol(1);
         proccess++;
@@ -11244,11 +11261,7 @@ void ccMenuCtrl::PartyOutMenu()
         ml->select = 0;
         SetKanji(menuKanji, dialogDefault);
 
-        imoq::CopyText(str, ccKanjiStrSeparate(partyOutMenuInfo[0], 0));
-        imoq::AppendText(str, CharBaseName(ccPartyManager.memberChar[ml->page]));
-        imoq::AppendText(str, ccKanjiStrSeparate(partyOutMenuInfo[0], 1));
-
-        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+        OpenNamePrompt(partyOutMenuInfo[0], CharBaseName(ccPartyManager.memberChar[ml->page]));
         menuWindow->InitCursol(1);
         menuWindowPr->InitCursol(1);
         proccess++;
@@ -11663,7 +11676,7 @@ void ccMenuCtrl::ControllerMenuDisp()
     menuWindow->SetColor(7);
     menuWindow->SetAlpha(alpha);
 
-    settingKanji[0]->Extract(ctrlMenuStrBtn);
+    settingKanji[0]->Extract(ctrlMenuStrBtn, imoq::MenuColumns());
     settingKanji[0]->SetClm(16, 0, 0, 1);
     settingKanji[0]->SetColor(7);
     settingKanji[0]->SetAlpha(alpha);
@@ -12505,88 +12518,27 @@ void ccMenuCtrl::DataDrainDemoMenuDisp()
 
 void ccMenuCtrl::VoiceMenu()
 {
-    ccMenuList* ml = &menuList[menu];
-    const char* str;
-    int i;
-    switch (proccess) {
-    case 0:
-        SetKanji(menuKanji, dialogVoice);
-        ml->select = saveData->voice == 1 ? 0 : 1;
-        ml->x = 6;
-        ml->y = 2;
-        if (saveData->voice == 1) {
-            str = ccKanjiStrSeparate(voiceMenuInfo[0], 0);
-        }
-        else {
-            str = ccKanjiStrSeparate(voiceMenuInfo[1], 0);
-        }
-        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+    ccMenuList& list = menuList[menu];
+    if (!proccess) {
+        imoq::OpenLanguageMenu(list, menuKanji, proccess);
         exceptionDisp = 1;
-        proccess++;
-        [[fallthrough]];
-
-    case 1:
-        Select(0, 0, 0);
-        i = OkCancelPush();
-        if (i == saveData->assignPADcancel) {
-            ccMsg->Close();
-            BackMenu();
-        }
-        else if (i == saveData->assignPADok) {
-            if (ml->select == 0) {
-                saveData->voice = 1;
-                str = ccKanjiStrSeparate(voiceMenuInfo[0], 0);
-            }
-            else {
-                saveData->voice = 0;
-                str = ccKanjiStrSeparate(voiceMenuInfo[1], 0);
-            }
-            ccMsg->ChangeInfo(str, 0, 0, 0, -1, -1);
-            menuWindow->InitCursol(1);
-            menuWindowPr->InitCursol(1);
-        }
-        break;
+    }
+    Select(0, 0, 0);
+    int key = OkCancelPush();
+    if (!key) {
+        return;
+    }
+    bool cancel = key == saveData->assignPADcancel;
+    menuWindow->InitCursol(1);
+    menuWindowPr->InitCursol(1);
+    if (!imoq::ChooseLanguage(list, menuKanji, proccess, cancel)) {
+        BackMenu();
     }
 }
 
 void ccMenuCtrl::VoiceMenuDisp()
 {
-    ccMenuList* ml;
-    int n0;
-    int n1;
-    int n2;
-    int i;
-    ml = &menuList[menu];
-    n0 = 214;
-    n1 = 264;
-    n2 = ml->x;
-
-    menuWindow->SetPos(200.0f, 248.0f);
-    menuWindow->DispSquare(ml->x, ml->y, 0);
-
-    menuKanji->SetClm(16, 0, 0, 1);
-    for (i = 0; i < ml->y; i++) {
-        if (ml->select == i) {
-            menuWindow->DispSelectCursol(200.0f, i * 20 + n1, n2, ml->select, alpha, 3);
-        } // Colour 6 marks the current setting
-        if (i == 0) {
-            if (saveData->voice == 1) {
-                menuKanji->SetColor(6);
-            }
-            else {
-                menuKanji->SetColor(7);
-            }
-        }
-        else if (!saveData->voice) {
-            menuKanji->SetColor(6);
-        }
-        else {
-            menuKanji->SetColor(7);
-        }
-        menuKanji->SetAlpha(kanjiAlpha);
-        menuKanji->SetPos(n0, i * 20 + n1);
-        menuKanji->MakePacket(i, 1);
-    }
+    imoq::DrawLanguageMenu(menuList[menu], menuKanji, menuWindow, proccess, alpha, kanjiAlpha, false);
 }
 
 void ccMenuCtrl::StrwinMenu()
@@ -13098,6 +13050,7 @@ void ccMenuCtrl::FairyshopMenu()
 // Grunty breeder: trade or one of three lessons
 void ccMenuCtrl::BreederMenu()
 {
+    const int columns = imoq::TextLanguage() == imoq::kSpanish ? 18 : imoq::MenuColumns();
     ccMenuList* ml;
     char str[177];
     short* dt;
@@ -13115,20 +13068,20 @@ void ccMenuCtrl::BreederMenu()
         }
         str[0] = 0;
         dt = ml->data;
-        ccKanjiStrcat(str, NextListName(dt), 16);
+        ccKanjiStrcat(str, NextListName(dt), columns);
         // With the Flag Race open the breeder offers its entry and records
         if (pgRaceAdult < 3 || saveData->mailList[324] < 3) {
-            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 0), 16);
-            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 1), 16);
-            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 2), 16);
+            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 0), columns);
+            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 1), columns);
+            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 2), columns);
             ml->y = 4;
         }
         else {
-            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 3), 16);
-            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 4), 16);
+            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 3), columns);
+            ccKanjiStrcat(str, ccKanjiStrSeparate(breederMenuStr, 4), columns);
             ml->y = 3;
         }
-        menuKanji->Extract(str);
+        menuKanji->Extract(str, columns);
         if (firstTime) {
             base = cmndTarget->GetBaseParam();
             if (base->msg) {
@@ -13217,11 +13170,17 @@ void ccMenuCtrl::BreederMenu()
     }
 }
 
-// A full stack loses the item; no free slot offers a swap
+template <unsigned int N>
+static void ItemMessage(char (&text)[N], int line, const char* item)
+{
+    imoq::FormatText(text, ccKanjiStrSeparate(getItemMenuStr, line), item);
+}
+
+// A full stack loses the item. With no free slot, offer a swap.
 void ccMenuCtrl::GetItemMenu()
 {
     ccMenuList* ml;
-    char str[2][51];
+    char str[2][80];
     char* imp;
     int num;
 
@@ -13232,10 +13191,7 @@ void ccMenuCtrl::GetItemMenu()
         ml->disp = 4;
         menuStatus = 0;
 
-        imoq::CopyText(str[0], ccKanjiStrSeparate(getItemMenuStr, 0));
-        imoq::AppendText(str[0], "#G");
-        imoq::AppendText(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
-        imoq::AppendText(str[0], "#W!");
+        ItemMessage(str[0], 0, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
 
         if ((itemNum >> 16) != 15) {
             ccMsg->OpenInfo(str[0], 0, 0, 0, -1, -1);
@@ -13304,10 +13260,7 @@ void ccMenuCtrl::GetItemMenu()
         break;
     case 10:
 
-        imoq::CopyText(str[0], ccKanjiStrSeparate(getItemMenuStr, 1));
-        imoq::AppendText(str[0], "#G");
-        imoq::AppendText(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
-        imoq::AppendText(str[0], "#W.");
+        ItemMessage(str[0], 1, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
 
         ccMsg->ChangeInfo(str[0], 0, 0, 0, -1, -1);
         waitCount = 0;
@@ -13322,10 +13275,7 @@ void ccMenuCtrl::GetItemMenu()
         break;
     case 12:
         if (ccMsg->Check(0)) {
-            imoq::CopyText(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
-            imoq::AppendText(str[0], "#G");
-            imoq::AppendText(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
-            imoq::AppendText(str[0], "#W.");
+            ItemMessage(str[0], 4, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
 
             ccMsg->ChangeInfo(str[0], 0, 0, 0, -1, -1);
             waitCount = 0;
@@ -13392,10 +13342,7 @@ void ccMenuCtrl::GetItemMenu()
         break;
     case 22:
 
-        imoq::CopyText(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
-        imoq::AppendText(str[0], "#G");
-        imoq::AppendText(str[0], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
-        imoq::AppendText(str[0], "#W.");
+        ItemMessage(str[0], 4, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
 
         ccMsg->ChangeInfo(str[0], 0, 0, 0, -1, -1);
         waitCount = 0;
@@ -13492,7 +13439,7 @@ void ccMenuCtrl::ReplaceItemMenu()
     ccMenuList* mlPrev;
     ccItemList itlist[40];
     ccItemList* il;
-    char str[2][51];
+    char str[2][80];
     int i;
     int x;
     ccMsgData m;
@@ -13561,13 +13508,8 @@ void ccMenuCtrl::ReplaceItemMenu()
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
 
-            imoq::CopyText(str[0], ccKanjiStrSeparate(getItemMenuStr, 11));
-            imoq::AppendText(str[0], "#G");
-            imoq::AppendText(str[0], ccGetItemName(il->category, il->id));
-            imoq::CopyText(str[1], ccKanjiStrSeparate(getItemMenuStr, 12));
-            imoq::AppendText(str[1], "#G");
-            imoq::AppendText(str[1], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
-            imoq::AppendText(str[1], "#W?");
+            ItemMessage(str[0], 11, ccGetItemName(il->category, il->id));
+            ItemMessage(str[1], 12, ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
 
             ccMsg->OpenInfo(str[0], str[1], 0, 0, -1, -1);
             menuWindow->InitCursol(0);
@@ -13617,14 +13559,9 @@ void ccMenuCtrl::ReplaceItemMenu()
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
 
-            imoq::CopyText(str[0], ccKanjiStrSeparate(getItemMenuStr, 5));
-            imoq::AppendText(str[0], "#G");
-            imoq::AppendText(str[0], ccGetItemName(il->category, il->id));
+            ItemMessage(str[0], 5, ccGetItemName(il->category, il->id));
 
-            imoq::CopyText(str[1], ccKanjiStrSeparate(getItemMenuStr, 9));
-            imoq::AppendText(str[1], "#G");
-            imoq::AppendText(str[1], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
-            imoq::AppendText(str[1], "#W!");
+            ItemMessage(str[1], 9, ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
 
             ccMsg->OpenInfo(str[0], str[1], 0, 0, -1, -1);
             waitCount = 0;
@@ -13678,10 +13615,7 @@ void ccMenuCtrl::ReplaceItemMenu()
         if (menuStatus == 0) {
             SetItemList(0, ml->page, itlist, 0);
 
-            imoq::CopyText(str[0], ccKanjiStrSeparate(getItemMenuStr, 10));
-            imoq::AppendText(str[0], "#G");
-            imoq::AppendText(str[0], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
-            imoq::AppendText(str[0], "#W?");
+            ItemMessage(str[0], 10, ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
 
             ccMsg->OpenInfo(str[0], 0, 0, 0, -1, -1);
             menuWindow->InitCursol(0);
@@ -13728,10 +13662,7 @@ void ccMenuCtrl::ReplaceItemMenu()
             ml->x = ml->sx;
             ml->y = ml->sy;
 
-            imoq::CopyText(str[0], ccKanjiStrSeparate(getItemMenuStr, 4));
-            imoq::AppendText(str[0], "#G");
-            imoq::AppendText(str[0], ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
-            imoq::AppendText(str[0], "#W.");
+            ItemMessage(str[0], 4, ccGetItemName(trapNum >> 16, trapNum & 0xFFFF));
 
             ccMsg->ChangeInfo(str[0], 0, 0, 0, -1, -1);
             waitCount = 0;
@@ -14012,8 +13943,6 @@ void ccMenuCtrl::TrapBoxMenu()
 // Reports the skill effect the symbol grants
 void ccMenuCtrl::SymbolMenu()
 {
-    char str[39];
-    ccSkillParam* sk;
     switch (proccess) {
     case 0:
         cmndTargetFix = 1;
@@ -14038,14 +13967,7 @@ void ccMenuCtrl::SymbolMenu()
         }
         break;
     case 2:
-
-        sk = ccGetSkillParam(trapNum);
-
-        imoq::CopyText(str, getSkillMenuStr);
-        imoq::AppendText(str, sk->name);
-        imoq::AppendText(str, "#W!");
-
-        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+        OpenNamePrompt(getSkillMenuStr, ccGetSkillParam(trapNum)->name);
         waitCount = 0;
         proccess++;
         break;
@@ -15708,10 +15630,7 @@ void ccMenuCtrl::BreedingMenu()
     case 14:
 
         if (waitCount++ > 8) {
-            imoq::CopyText(str, ccKanjiStrSeparate(getItemMenuStr, 0));
-            imoq::AppendText(str, "#G");
-            imoq::AppendText(str, ccGetItemName(15, 49));
-            imoq::AppendText(str, "#W!");
+            ItemMessage(str, 0, ccGetItemName(15, 49));
 
             ccMsg->OpenInfo(str, ccKanjiStrSeparate(getItemMenuStr, 8), 0, 0, -1, -1);
             saveData->AddItem(0, 15, 49, 1);
@@ -16415,6 +16334,21 @@ void ccMenuCtrl::TradeMenu()
     }
 }
 
+static void OpenGiftMessage(const char* name, const char* action, const char* item)
+{
+    char first[80];
+    char second[80];
+    if (imoq::TextLanguage() == imoq::kEnglishUS) {
+        imoq::FormatText(first, "%s%s#G%s#W.", name, action, item);
+        OpenInfo1(first);
+        return;
+    }
+    const char* suffix = ccKanjiStrSeparate(action, 1);
+    imoq::FormatText(first, "%s%s", name, action);
+    imoq::FormatText(second, "#G%s%s%s", item, imoq::IsCJK() ? "" : "#W", *suffix ? suffix : ".");
+    OpenInfo2(first, second);
+}
+
 void ccMenuCtrl::TradeSubMenu()
 {
     ccMenuList* ml;
@@ -16874,7 +16808,7 @@ void ccMenuCtrl::TradeSubMenu()
             cmndTargetPrev->EntryAffect(plw.pw, 0, 0, 0, 0);
             {
                 ccCharBaseParam* base;
-                char str[39];
+                char str[80];
 
                 base = BaseOf(cmndTargetPrev);
                 if (base->type & 4) {
@@ -16889,10 +16823,7 @@ void ccMenuCtrl::TradeSubMenu()
                     }
                 }
 
-                imoq::CopyText(str, ccKanjiStrSeparate(getItemMenuStr, 0));
-                imoq::AppendText(str, "#G");
-                imoq::AppendText(str, ccGetItemName(drainItem[0] >> 16, drainItem[0] & 0xFFFF));
-                imoq::AppendText(str, "#W!");
+                ItemMessage(str, 0, ccGetItemName(drainItem[0] >> 16, drainItem[0] & 0xFFFF));
                 ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
             }
 
@@ -16923,19 +16854,13 @@ void ccMenuCtrl::TradeSubMenu()
         for (int i = 1; i <= 3; i++) {
             int ca;
             int in;
-            char str[64];
 
             if (drainItem[i] >= 0) {
                 ca = drainItem[i] >> 16;
                 if (ca == 12) {
                     in = drainItem[i] & 0xFFFF;
                     AddSpcItem(cmndTargetPrev, ca, in, temp[i], 1);
-                    imoq::CopyText(str, CharBaseName(cmndTargetPrev));
-                    imoq::AppendText(str, ccKanjiStrSeparate(presentMenuHelp[5], 0));
-                    imoq::AppendText(str, "#G");
-                    imoq::AppendText(str, ccGetItemName(drainItem[i] >> 16, drainItem[i] & 0xFFFF));
-                    imoq::AppendText(str, "#W.");
-                    ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+                    OpenGiftMessage(CharBaseName(cmndTargetPrev), presentMenuHelp[5], ccGetItemName(drainItem[i] >> 16, drainItem[i] & 0xFFFF));
                     ccSeOn(92);
                     drainItem[i] = -1;
                     proccess++;
@@ -16980,14 +16905,7 @@ void ccMenuCtrl::TradeSubMenu()
 
         if (ix) {
             if (AddSpcItem(cmndTargetPrev, drainItem[ix] >> 16, drainItem[ix] & 0xFFFF, temp[ix], 1) == 1) {
-                char str[64];
-
-                imoq::CopyText(str, CharBaseName(cmndTargetPrev));
-                imoq::AppendText(str, ccKanjiStrSeparate(presentMenuHelp[4], 0));
-                imoq::AppendText(str, "#G");
-                imoq::AppendText(str, ccGetItemName(drainItem[ix] >> 16, drainItem[ix] & 0xFFFF));
-                imoq::AppendText(str, "#W.");
-                ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+                OpenGiftMessage(CharBaseName(cmndTargetPrev), presentMenuHelp[4], ccGetItemName(drainItem[ix] >> 16, drainItem[ix] & 0xFFFF));
                 drainItem[ix] = -1;
                 proccess++;
             }
@@ -17817,19 +17735,10 @@ void ccMenuCtrl::PresentMenu()
     case 3:
 
         if (menuStatus == 0) {
-            char str[41];
-            char strN[33];
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
 
-            imoq::CopyText(str, ccKanjiStrSeparate(presentMenuHelp[1], 0));
-            dec2sjis(waitCount, strN, 16, 0);
-            imoq::AppendText(str, strN);
-            imoq::AppendText(str, " #G");
-            imoq::AppendText(str, ccGetItemName(il->category, il->id));
-            imoq::AppendText(str, "#W.");
-
-            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+            OpenItemQuantity(presentMenuHelp[1], ccGetItemName(il->category, il->id), waitCount);
 
             exceptionDisp = 0;
             menuStatus = 1;
@@ -18094,8 +18003,6 @@ void ccMenuCtrl::PresentMenu()
     case 8:
 
         if (waitCount++ > 8) {
-            char str[64];
-
             // The gift is handed over once the reply has closed
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->index];
@@ -18103,13 +18010,7 @@ void ccMenuCtrl::PresentMenu()
             trapNum = AddSpcItem(cmndTargetPrev, il->category, il->id, temp[0], 1);
             saveData->DelItem(0, il->category, il->id, temp[0]);
 
-            imoq::CopyText(str, CharBaseName(cmndTargetPrev));
-            imoq::AppendText(str, ccKanjiStrSeparate(presentMenuHelp[3 + trapNum], 0));
-
-            imoq::AppendText(str, "#G");
-            imoq::AppendText(str, ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
-            imoq::AppendText(str, "#W.");
-            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+            OpenGiftMessage(CharBaseName(cmndTargetPrev), presentMenuHelp[3 + trapNum], ccGetItemName(itemNum >> 16, itemNum & 0xFFFF));
 
             if (trapNum == 2) {
                 ccSeOn(92);
@@ -18210,8 +18111,6 @@ void ccMenuCtrl::SellMenu()
     int x;
     int i;
     int mn;
-    char str[65];
-    char strN[33];
 
     ml = &menuList[menu];
     switch (proccess) {
@@ -18348,21 +18247,11 @@ void ccMenuCtrl::SellMenu()
         if (!menuStatus) {
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
-            imoq::CopyText(str, ccKanjiStrSeparate(sellMenuHelp[1], 0));
-            dec2sjis(waitCount, strN, 16, 0);
-            imoq::AppendText(str, strN);
-            imoq::AppendText(str, " #G");
-            imoq::AppendText(str, ccGetItemName(il->category, il->id));
-            imoq::AppendText(str, ccKanjiStrSeparate(sellMenuHelp[1], 1));
             i = waitCount * (ccGetItemPrice(il->category, il->id) / 2);
             if (i > imoq::kMaxGold) {
                 i = imoq::kMaxGold;
             }
-
-            dec2sjis(i, strN, 16, 0);
-            imoq::AppendText(str, strN);
-            imoq::AppendText(str, ccKanjiStrSeparate(sellMenuHelp[1], 2));
-            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+            OpenItemQuantity(sellMenuHelp[1], ccGetItemName(il->category, il->id), waitCount, i);
             exceptionDisp = 0;
             menuStatus = 1;
             ml->disp = 11;
@@ -18597,8 +18486,6 @@ void ccMenuCtrl::BuyMenu()
         break;
     case 2:
         int mn;
-        char str[65];
-        char strN[33];
         int gold;
 
         il = &il[ml->select];
@@ -18694,21 +18581,11 @@ void ccMenuCtrl::BuyMenu()
     case 3:
         if (!menuStatus) {
             il = &il[ml->select];
-            imoq::CopyText(str, ccKanjiStrSeparate(buyMenuHelp[1], 0));
-            dec2sjis(waitCount, strN, 16, 0);
-            imoq::AppendText(str, strN);
-            imoq::AppendText(str, " #G");
-            imoq::AppendText(str, ccGetItemName(*il >> 16, *il & 0xFFFF));
-            imoq::AppendText(str, ccKanjiStrSeparate(buyMenuHelp[1], 1));
             i = waitCount * ccGetItemPrice(*il >> 16, *il & 0xFFFF);
             if (i > imoq::kMaxGold) {
                 i = imoq::kMaxGold;
             }
-
-            dec2sjis(i, strN, 16, 0);
-            imoq::AppendText(str, strN);
-            imoq::AppendText(str, ccKanjiStrSeparate(buyMenuHelp[1], 2));
-            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+            OpenItemQuantity(buyMenuHelp[1], ccGetItemName(*il >> 16, *il & 0xFFFF), waitCount, i);
             exceptionDisp = 0;
             menuStatus = 1;
             ml->disp = 11;
@@ -19611,18 +19488,10 @@ void ccMenuCtrl::ItemDepositMenu()
     case 3:
 
         if (!menuStatus) {
-            char str[41];
-            char strN[33];
             SetItemList(0, ml->page, itlist, 0);
             il = &itlist[ml->select];
 
-            imoq::CopyText(str, ccKanjiStrSeparate(itemDepositMenuHelp[1], 0));
-            dec2sjis(waitCount, strN, 16, 0);
-            imoq::AppendText(str, strN);
-            imoq::AppendText(str, " #G");
-            imoq::AppendText(str, ccGetItemName(il->category, il->id));
-            imoq::AppendText(str, "#W.");
-            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+            OpenItemQuantity(itemDepositMenuHelp[1], ccGetItemName(il->category, il->id), waitCount);
 
             exceptionDisp = 0;
             menuStatus = 1;
@@ -19944,18 +19813,10 @@ void ccMenuCtrl::ItemDrawMenu()
     case 3:
 
         if (!menuStatus) {
-            char str[41];
-            char strN[33];
             SetPlItemList(ml->page, itlist, 0);
             il = &itlist[ml->select];
 
-            imoq::CopyText(str, ccKanjiStrSeparate(itemDrawMenuHelp[1], 0));
-            dec2sjis(waitCount, strN, 16, 0);
-            imoq::AppendText(str, strN);
-            imoq::AppendText(str, " #G");
-            imoq::AppendText(str, ccGetItemName(il->category, il->id));
-            imoq::AppendText(str, "#W.");
-            ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+            OpenItemQuantity(itemDrawMenuHelp[1], ccGetItemName(il->category, il->id), waitCount);
 
             exceptionDisp = 0;
             menuStatus = 1;
@@ -21068,7 +20929,7 @@ void ccMenuCtrl::GtNewMenuDisp()
         imoq::AppendText(str, ccKanjiStrSeparate(gtNewStr0, 2));
         imoq::AppendText(str, ccKanjiStrSeparate(gtNewStr0, 3));
         imoq::AppendText(str, ccKanjiStrSeparate(gtNewStr0, worldman->GetFieldAttrb() + 4));
-        ccKanjiStrcat(str, "Area Information", 16);
+        ccKanjiStrcat(str, menuElementData[kMenuAreaInfo].str, 16);
         menuKanji->SetClm(16, 0, 0, 1);
         menuKanji->Extract(str);
         y = yb + 112;
@@ -23130,7 +22991,6 @@ void ccMenuCtrl::PartyInMenuT()
 {
     ccMenuList* ml;
     ccEvMsgData* em;
-    char str[145];
     ml = &menuList[menu];
 
     if (saveData->parodyFlag) {
@@ -23200,11 +23060,7 @@ void ccMenuCtrl::PartyInMenuT()
         reverseHead = 2;
         SetKanji(menuKanji, dialogDefault);
 
-        imoq::CopyText(str, ccKanjiStrSeparate(partyInMenuInfo[0], 0));
-        imoq::AppendText(str, saveData->GetSpcParam(faceNum)->base.name);
-        imoq::AppendText(str, ccKanjiStrSeparate(partyInMenuInfo[0], 1));
-
-        ccMsg->OpenInfo(str, 0, 0, 0, -1, -1);
+        OpenNamePrompt(partyInMenuInfo[0], saveData->GetSpcParam(faceNum)->base.name);
         menuWindow->InitCursol(1);
         menuWindowPr->InitCursol(1);
         proccess++;
@@ -24359,7 +24215,7 @@ void ccMenuCtrl::PgRaceMenu()
         ml->x = 8;
         ml->y = 2;
         ml->my = ml->y;
-        SetKanji(menuKanji, dialogPgRace);
+        menuKanji->Extract(dialogPgRace, imoq::MenuColumns());
         OpenInfo1(ccKanjiStrSeparate(pgRaceMenuHelp[5], 0));
         menuWindow->InitCursol(1);
         menuWindowPr->InitCursol(1);
@@ -24952,6 +24808,15 @@ static int itemCompleteTagCategoryTbl[4][6] = {
 
 // The item registry. Opening it flags everything the player holds, reports the new
 // entries, and completing it once gives a wallpaper, a BGM and seven movies
+static void OpenRegisteredItems(const char* message, int count)
+{
+    char first[80];
+    char second[80];
+    imoq::FormatText(first, message, count);
+    imoq::FormatText(second, ccKanjiStrSeparate(message, 1), count);
+    OpenInfo2(first, second);
+}
+
 void ccMenuCtrl::ItemListMenu()
 {
     ccMenuList* ml;
@@ -24960,7 +24825,7 @@ void ccMenuCtrl::ItemListMenu()
     ccEquipment* eq;
     int id;
     int type;
-    char str[2][80];
+    char str[3][80];
     ccMsgData m;
     char strN[8];
 
@@ -25061,10 +24926,7 @@ void ccMenuCtrl::ItemListMenu()
         break;
     case 3:
         if (itemNum) {
-            dec2sjis(itemNum, strN, 2, 0);
-            imoq::CopyText(str[0], strN);
-            imoq::AppendText(str[0], ccKanjiStrSeparate(itemCompleteMenuHelp[1], 0));
-            OpenInfo2(str[0], ccKanjiStrSeparate(itemCompleteMenuHelp[1], 1));
+            OpenRegisteredItems(itemCompleteMenuHelp[1], itemNum);
             proccess++;
             break;
         }
@@ -25085,10 +24947,7 @@ void ccMenuCtrl::ItemListMenu()
         break;
     case 6:
         if (trapNum) {
-            dec2sjis(trapNum, strN, 2, 0);
-            imoq::CopyText(str[0], strN);
-            imoq::AppendText(str[0], ccKanjiStrSeparate(itemCompleteMenuHelp[2], 0));
-            OpenInfo2(str[0], ccKanjiStrSeparate(itemCompleteMenuHelp[2], 1));
+            OpenRegisteredItems(itemCompleteMenuHelp[2], trapNum);
             proccess++;
             break;
         }
@@ -25251,17 +25110,14 @@ void ccMenuCtrl::ItemListMenu()
             break;
         }
 
-        imoq::CopyText(str[0], ccKanjiStrSeparate(itemCompleteMenuHelp[3], 0));
-        dec2sjis(temp[0], strN, 3, 0);
-        imoq::AppendText(str[0], strN);
-        dec2sjis(temp[1] - temp[0], strN, 3, 0);
-        imoq::CopyText(str[1], strN);
-        imoq::AppendText(str[1], ccKanjiStrSeparate(itemCompleteMenuHelp[3], 1));
+        imoq::FormatText(str[0], itemCompleteMenuHelp[3], temp[0]);
+        imoq::FormatText(str[1], ccKanjiStrSeparate(itemCompleteMenuHelp[3], 1), temp[1] - temp[0]);
+        imoq::FormatText(str[2], ccKanjiStrSeparate(itemCompleteMenuHelp[3], 2), temp[1] - temp[0]);
         m.emode = 0x100;
-        m.str[0] = 0;
+        m.str[0] = nullptr;
         m.str[1] = str[0];
         m.str[2] = str[1];
-        m.str[3] = ccKanjiStrSeparate(itemCompleteMenuHelp[3], 2);
+        m.str[3] = str[2];
         ccMsg->DispMsg(&m, 0);
         break;
     case 42:

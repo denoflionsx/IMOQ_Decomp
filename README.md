@@ -1,12 +1,21 @@
 # .hack//IMOQ
 
-Build Infection, Mutation, Outbreak and Quarantine as a single PS2 DVD-9 image. IMOQ uses the Quarantine engine, all four US discs (`VERSION_US`), Japanese and English audio, and one save directory (`/BASLUS-20564DOTHACK`).
+IMOQ is the nonmatching build of Infection, Mutation, Outbreak and Quarantine on one PS2 DVD-9. It uses the Quarantine engine and one save directory (`/BASLUS-20564DOTHACK`).
 
 For matching retail builds, use the `infection`, `mutation`, `outbreak` or `quarantine` branch. Each supports US, JP, KR and all five PAL languages.
 
 ## Build and verify
 
-Use Python 3.11 or newer and put Clang or GCC on `PATH` for the host LZ4 compressor. Place `infection.iso`, `mutation.iso`, `outbreak.iso` and `quarantine.iso` in the repository root. Run these commands there in a virtual environment.
+Place **one ISO per game from the same region** in the repository root. Any one of the sets below is enough. Filenames can be anything ending in `.iso`. Add another complete set to unlock its text languages.
+
+| Set | Text |
+| --- | --- |
+| US | English (US) |
+| PAL | English (PAL), French, German, Italian, Spanish |
+| KR | Korean |
+| JP | Japanese |
+
+Use Python 3.11 or newer and put Clang or GCC on `PATH` for the host LZ4 compressor. Run these commands in a virtual environment.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -16,17 +25,29 @@ ninja iso
 python tools/verify_superrom.py
 ```
 
-Setup installs ps2dev v2.0.0 (GCC 15.2, C++20, Binutils and `dvp-as`). Configure extracts fonts and writes `build.ninja`. Reconfigure after adding discs. The `--clean` option deletes `build/` and `assets/`, including walkthrough checkpoints.
+Setup installs ps2dev v2.0.0 (GCC 15.2, C++20, Binutils and `dvp-as`). Reconfigure after changing discs. The `--clean` option deletes `build/` and `assets/`, including walkthrough checkpoints.
+
+Configure includes all complete sets and skips partial ones. To select a subset, use `python configure.py --regions pal jp`. Every requested set must be complete.
+
+The first selected set in **US → PAL → KR → JP** order supplies the base game and default language. JP alone has Japanese audio and lacks 40 bonus wallpapers. Other bases include English and Japanese audio.
+
+## Runtime languages
+
+Choose **Option → Language → Text language** on the title screen, desktop or in-game. Changes take effect immediately. US and PAL English are separate choices. Saves remember the language. Use L1/R1 to change keyboard pages during registration.
+
+**Voiceover** is independent. With one text language, the menu opens the available setting directly.
+
+## Build targets
 
 | Target | Output |
 | --- | --- |
 | `ninja` or `ninja elf` | `build/SLUS_205.64` and four `MWo3` overlays under `build/DATA/` |
-| `ninja repack` | LZ4-HC `DATA.BIN`, stream banks and asset catalogs |
-| `ninja iso` | `build/IMOQ.iso` (about 6.1 GiB) |
+| `ninja repack` | LZ4-HC `DATA.BIN`, asset catalogs and rebuilt Vol. 1 and 2 streams for the US base |
+| `ninja iso` | `build/IMOQ.iso` |
 
-For an ELF-only build, `quarantine.iso` or its extracted `iso/SLUS_205.64` supplies the fonts. Without all four discs, the build uses the checked-in catalogs. Repacking and ISO creation require all four discs.
+For a US ELF-only build without a complete set, supply `quarantine.iso` or its extracted `iso/SLUS_205.64`. This uses the checked-in catalogs.
 
-The verifier checks the ELF, VU1 code, overlays, ISO layout, data and stream banks, voices, dialogue, subtitles and source conventions.
+The verifier checks the ELF, VU1 code, overlays, ISO layout, data and stream banks, languages, fonts, gate keywords, voices, dialogue, subtitles and source conventions.
 
 ## PCSX2 walkthrough
 

@@ -157,7 +157,7 @@ static_assert(sizeof(VoTag) == 0x40440);
 
 class VoBuf {
 public:
-    /* 0x00 */ VoData* data;
+    /* 0x00 */ VoData** data;
     /* 0x04 */ VoTag* tag;
     /* 0x08 */ int write;
     /* 0x0C */ volatile int count; // Shared with interrupt handlers
@@ -526,21 +526,27 @@ void proceedAudio()
 
 void voBufCreate(VoBuf* f, int size)
 {
-    int i;
-    f->data = (VoData*)UncAddr(DmaAddr(ccMemalign(0x80, size * sizeof(VoData))));
+    // The heap can be fragmented after a volume conversion.
+    f->data = new VoData*[size];
+    for (int index = 0; index < size; index++) {
+        f->data[index] = reinterpret_cast<VoData*>(UncAddr(DmaAddr(ccMemalign(0x80, sizeof(VoData)))));
+    }
     f->tag = (VoTag*)ccMemalign(0x80, size * sizeof(VoTag));
     f->size = size;
     f->count = 0;
     f->write = 0;
-    for (i = 0; i < size; i++) {
-        f->tag[i].status = 0;
+    for (int index = 0; index < size; index++) {
+        f->tag[index].status = 0;
     }
 }
 
 void voBufDelete(VoBuf* f)
 {
     ccFree(f->tag);
-    ccFree((void*)DmaAddr(f->data));
+    for (int index = 0; index < f->size; index++) {
+        ccFree(reinterpret_cast<void*>(DmaAddr(f->data[index])));
+    }
+    delete[] f->data;
 }
 
 int voBufIsFull(VoBuf* f)
@@ -1518,7 +1524,7 @@ void videoDecMain(VideoDec* vd)
 
 static inline VoData* voBufGetData(VoBuf* f)
 {
-    return voBufIsFull(f) ? 0 : f->data + f->write;
+    return voBufIsFull(f) ? nullptr : f->data[f->write];
 }
 
 static inline void voBufIncCount(VoBuf* f)
@@ -1562,9 +1568,8 @@ int decBs0(VideoDec* vd)
             image_h = mp->height;
 
             for (i = 0; i < voBuf->size; i++) {
-                setImageTag(voBuf->tag[i].v[0], voBuf->data + i, 0, image_w, image_h);
-
-                setImageTag(voBuf->tag[i].v[1], voBuf->data + i, 1, image_w, image_h);
+                setImageTag(voBuf->tag[i].v[0], voBuf->data[i], 0, image_w, image_h);
+                setImageTag(voBuf->tag[i].v[1], voBuf->data[i], 1, image_w, image_h);
             }
         }
 

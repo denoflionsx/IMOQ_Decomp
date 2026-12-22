@@ -1,0 +1,15 @@
+index	pal	french	german	italian	spanish	jp	kr
+dtMenuElementData	13
+0	.	.	4m1BA3E0	4m1BA3D0	4m1BA3B0	4m282148	4m25EFF8
+1	.	4m1BB358	.	4m1BA3D8	4m1BA3C0	.	.
+2	.	.	4m1BA3E0	4m1BA3D0	4m1BA3B0	4m282148	4m25EFF8
+3	.	4m1BB360	.	.	4m1BA3D0	4m282160	4m25F008
+4	4m1BA260	4m1BB368	4m1BA408	4m1BA3F0	4m1BA3D8	4m282170	4m25F018
+5	.	4m1BB378	4m1BA418	4m1BA400	4m1BA3F0	4m282188	4m25F020
+6	.	4m1BB388	4m1BA428	4m1BA410	4m1BA408	4m282198	4m25F030
+7	.	4m1BB390	4m1BA430	4m1BA420	4m1BA410	4m2821A8	4m25F040
+8	.	!Fondu	!Ausblenden	!Dissolvenza	!Fundido	4m2821B8	!페이드
+9	.	!Choix du fichier	!Speicherplatz	!Scegli file	!Elegir partida	4m2821C8	!저장 위치 선택
+10	.	!Sauvegarder	!Speichern	!Salva	!Guardar	4m2821D8	!저장
+11	.	!Langue	!Sprache	!Lingua	!Idioma	!言語設定	!언어 설정
+12	.	4m1BB3D8	4m1BA478	4m1BA468	4m1BA450	!ムービー字幕	4m25F088

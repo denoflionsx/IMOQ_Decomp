@@ -180,7 +180,7 @@ public:
     /* 0x131 */ char m_timeRankTime[5][61];
     /* 0x264 */ ccBBSThreadObj* m_lpParent;
     /* 0x268 */ ccBBSMsgList* m_msgList;
-    /* 0x26C */ int m_MaxMsgTbl;
+    /* 0x26C */ int m_language;
     /* 0x270 */ int m_read;
     /* 0x274 */ const char* m_sentenceTbl[128];
     /* 0x474 */ char* m_lpTransName;
@@ -190,6 +190,7 @@ public:
     ccBBSMsgObj();
     ~ccBBSMsgObj();
     void Init(ccBBSThreadObj* parent, int logic, ccBBSMsgList* list, int state);
+    void RefreshText();
     void _SetupTimeIdolMessage();
     int GetLineLengthNoColor(int line);
     const char* GetLineText(int line);

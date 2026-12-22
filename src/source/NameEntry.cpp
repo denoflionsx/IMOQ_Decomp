@@ -3,6 +3,8 @@
 #include "string.h"
 #include "stdio.h"
 #include "source/ccSaveData.h"
+#include "source/chartbl.h"
+#include "libpad.h"
 #include "source/sndlib.h"
 #include "source/sndSYS.h"
 #include "system/system.h"
@@ -12,6 +14,7 @@
 
 #include "source/namemsg.h"
 #include <iterator>
+#include "imoq/language.h"
 #include "imoq/text.h"
 
 // Action labels follow the handlers in Main.
@@ -203,6 +206,14 @@ void NameEntry_Control::NormalMoveCur()
 {
     unsigned char PushFlg;
     PushFlg = 0;
+
+    if (imoq::KeyboardPages() > 1 && (CurRepeat(SCE_PADL1) || CurRepeat(SCE_PADR1))) {
+        int pages = imoq::KeyboardPages();
+        int step = (ccSys->pad[0].push | ccSys->pad[0].repeat) & SCE_PADL1 ? -1 : 1;
+        m_KeyboardPage = (m_KeyboardPage + pages + step) % pages;
+        ccSeOn(6);
+        return;
+    }
 
     if (CurRepeat(0x1000)) {
         m_CurPos.Y--;
@@ -596,113 +607,38 @@ inline void FillName(char* name, const char* str, int count)
     name[n] = 0;
 }
 
+static int KeySize(char first)
+{
+    u8 code = static_cast<u8>(first);
+    return code >= 0x84 && code <= 0x9F ? 2 : 1;
+}
+
 void NameEntry_Control::SelName()
 {
-    char* mname = nullptr;
-    const char* cbuf;
-
+    char* name = m_NameAct == 2 ? m_GameName : m_NameAct == 1 ? m_SurName : m_MyName;
     if (m_SW == 1 && m_CurAct == 0) {
-        if (m_NowMode != 4) {
-            if (m_MainAct == ACT_PLAY_KANJI) {
-                return;
-            }
-
-            if (m_NameNum < m_StrMaxNum) {
-                switch (m_NameAct) {
-                case 0:
-                    mname = m_MyName;
-                    break;
-                case 1:
-                    mname = m_SurName;
-                    break;
-                case 2:
-                    mname = m_GameName;
-                    break;
-                }
-                mname[m_NameNum] = m_cbuf[0];
-                m_NameNum++;
-            }
+        int size = KeySize(*m_cbuf);
+        if (m_NameNum + size <= m_StrMaxNum) {
+            memcpy(name + m_NameNum, m_cbuf, size);
+            m_NameNum += size;
         }
-
-        else if (m_KanjiFlg == 1) {
-            switch (m_NameAct) {
-            case 0:
-                if (m_NameNum < m_StrMaxNum) {
-                    m_MyName[m_NameNum * 2] = m_cbuf[0];
-                    m_MyName[m_NameNum * 2 + 1] = m_cbuf[1];
-                    m_NameNum++;
-                }
-                break;
-
-            case 1:
-                if (m_NameNum < m_StrMaxNum) {
-                    m_SurName[m_NameNum * 2] = m_cbuf[0];
-                    m_SurName[m_NameNum * 2 + 1] = m_cbuf[1];
-                    m_NameNum++;
-                }
-                break;
-
-            case 2:
-                if (m_NameNum < m_StrMaxNum) {
-                    m_GameName[m_NameNum * 2] = m_cbuf[0];
-                    m_GameName[m_NameNum * 2 + 1] = m_cbuf[1];
-                    m_NameNum++;
-                }
-                break;
-            }
-        }
-
         if (m_NameNum == m_StrMaxNum) {
             m_CurPos.Y = m_Max.Y;
             m_CurAct = 3;
         }
     }
-
-    else if (m_SW == -1 && m_KanjiFlg == 0 && m_CurAct != 4) {
-        cbuf = "_";
-        switch (m_NameAct) {
-        case 0:
-            if (m_NameNum > 0) {
-                m_MyName[m_NameNum - 1] = *cbuf;
-            }
-            break;
-
-        case 1:
-            if (m_NameNum > 0) {
-                m_SurName[m_NameNum - 1] = *cbuf;
-            }
-            break;
-
-        case 2:
-            if (m_NameNum > 0) {
-                m_GameName[m_NameNum - 1] = *cbuf;
-            }
-            break;
+    else if (m_SW == -1 && m_CurAct != 4 && m_NameNum > 0) {
+        int last = 0;
+        for (int index = 0; index < m_NameNum; index += KeySize(name[index])) {
+            last = index;
         }
-
-        m_NameNum--;
-        if (m_NameNum < 0) {
-            m_NameNum = 0;
-        }
+        memset(name + last, '_', m_NameNum - last);
+        m_NameNum = last;
     }
-
-    if (m_SW == 1 && m_CurAct == 1) {
-        switch (m_NameAct) {
-        case 0:
-            m_NameNum = 0;
-            FillName(m_MyName, 7);
-            return;
-
-        case 1:
-            m_NameNum = 0;
-            FillName(m_SurName, 18);
-            return;
-
-        case 2:
-            m_NameNum = 4;
-            FillName(m_GameName, "Kite", 14);
-            break;
-        }
+    else if (m_SW == 1 && m_CurAct == 1) {
+        const char* initial = m_NameAct == 2 ? ccGetCurrentCharTbl()[0].base.name : "";
+        FillName(name, initial, m_StrMaxNum);
+        m_NameNum = strlen(initial);
     }
 }
 
@@ -984,13 +920,6 @@ void NameEntry_Control::KanjiDraw()
     int DmyMain;
     ccKanji* mlist;
 
-    static const char* MenuBlockE[4] = {
-        "Default        One Back        Enter",
-        "#GDefault#W        One Back        Enter",
-        "Default        #GOne Back#W        Enter",
-        "Default        One Back        #GEnter#W",
-    };
-
     pointX = 0;
     pointY = 0;
     NameFlg = 0;
@@ -1112,7 +1041,7 @@ void NameEntry_Control::KanjiDraw()
                 m_DispCurPos.Y = m_ListPos.Y - 14 + m_hi * pointY;
             }
             else {
-                imoq::CopyText(TempList, EigoBlock[n]);
+                imoq::KeyboardBlock(TempList, m_KeyboardPage, n);
             }
 
             mlist[n].Disp(TempList);
@@ -1305,22 +1234,23 @@ void NameEntry_Control::KanjiDraw()
     }
 
     if (EntEndFlg) {
-        m_EnterEnd->SetDrawPos(m_EnterEndPos.X, m_EnterEndPos.Y);
-        m_EnterEnd->Disp(MenuBlockE[m_CurAct]);
-        switch (m_CurAct) {
-        case 1:
-            m_DispCurPos.X = m_EnterEndPos.X - 26;
-            m_DispCurPos.Y = m_EnterEndPos.Y - 16;
-            break;
-        case 2:
-            m_DispCurPos.X = m_EnterEndPos.X + 82;
-            m_DispCurPos.Y = m_EnterEndPos.Y - 16;
-            break;
-        case 3:
-            m_DispCurPos.X = m_EnterEndPos.X + 200;
-            m_DispCurPos.Y = m_EnterEndPos.Y - 16;
-            break;
+        TempList[0] = 0;
+        for (int index = 0; index < std::ssize(nameActions); index++) {
+            if (index) {
+                imoq::AppendText(TempList, "        ");
+            }
+            if (m_CurAct == index + 1) {
+                m_DispCurPos.X = m_EnterEndPos.X + ccKanjiStrWidth(TempList, 0) - 26;
+                m_DispCurPos.Y = m_EnterEndPos.Y - 16;
+                imoq::AppendText(TempList, "#G");
+            }
+            imoq::AppendText(TempList, nameActions[index]);
+            if (m_CurAct == index + 1) {
+                imoq::AppendText(TempList, "#W");
+            }
         }
+        m_EnterEnd->SetDrawPos(m_EnterEndPos.X, m_EnterEndPos.Y);
+        m_EnterEnd->Disp(TempList);
     }
 
     if (MsgFlg) {
@@ -1379,6 +1309,11 @@ void NameEntry_Control::KanjiDraw()
     }
 
     if (NameFlg) {
+        if (imoq::KeyboardPages() > 1) {
+            imoq::FormatText(TempList, "L1   %d / %d   R1", m_KeyboardPage + 1, imoq::KeyboardPages());
+            m_menu->SetDrawPos(185, 115);
+            m_menu->Disp(TempList);
+        }
         m_NamePrev[1].SetDrawPos(m_NamePrevPos.X, m_NamePrevPos.Y);
         m_NamePrev[1].Disp(ccKanjiStrSeparate(NameInfoBlock[m_NameAct], 1));
         m_NamePrev[2].SetDrawPos(m_NamePrevPos.X, m_NamePrevPos.Y + 45);
@@ -1424,19 +1359,13 @@ void NameEntry_Control::DrawCur()
     }
 }
 
-static inline int NameCount(NameEntry_Control* entry, char* name)
+static int NameCount(const NameEntry_Control* entry, const char* name)
 {
-    int num;
-    const char* cbuf;
-
-    num = 0;
-    cbuf = strstr(name, "_");
-    if (cbuf) {
-        num = strlen(cbuf);
+    int size = 0;
+    while (size < entry->m_StrMaxNum && name[size] && name[size] != '_') {
+        size += KeySize(name[size]);
     }
-
-    num = entry->m_StrMaxNum - num;
-    return num;
+    return size;
 }
 
 void NameEntry_Control::JudgmentProcess()
@@ -1592,7 +1521,11 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
     NameBuf J_buf;
 
     imoq::CopyText(J_buf, *TmpName);
-    strlwr(J_buf);
+    for (int index = 0; J_buf[index]; index += KeySize(J_buf[index])) {
+        if (J_buf[index] >= 'A' && J_buf[index] <= 'Z') {
+            J_buf[index] += 'a' - 'A';
+        }
+    }
     name[0] = 0;
 
     for (n = i = 0; n < static_cast<int>(sizeof(name) - 1); n++) {
@@ -1640,10 +1573,13 @@ void NameEntry_Control::SetBufBlock()
         break;
 
     case ACT_PLAY_EIGO:
-        m_NO = m_CurPos.X / 5 + m_CurPos.Y * 3;
-        ARRAY_ASSIGN(m_Blockbuf[0], EigoBlock[m_NO]);
         if (m_CurAct == 0) {
+            m_NO = m_CurPos.X / 5 + m_CurPos.Y * 3;
+            imoq::KeyboardBlock(m_Blockbuf[0], m_KeyboardPage, m_NO);
             CutInBlock(m_Blockbuf[0], m_CurPos.X % 5);
+        }
+        else {
+            m_NO = -1;
         }
         break;
 
@@ -1732,11 +1668,13 @@ void NameEntry_Control::Init()
 {
     int n;
 
+    imoq::OpenKeyboard();
     m_hi = 20;
     m_NO = 0;
     m_Pushflg = 0;
     m_Pushcnt = 0;
     m_RepeatCount = 30;
+    m_KeyboardPage = imoq::IsCJK() && imoq::KeyboardPages() > 1 ? 1 : 0;
 
     m_NowMode = 2;
     m_NameAct = 1;
@@ -1768,7 +1706,7 @@ void NameEntry_Control::Init()
 
     FillName(m_MyName, 7);
     FillName(m_SurName, 18);
-    FillName(m_GameName, "Kite", 14);
+    FillName(m_GameName, ccGetCurrentCharTbl()[0].base.name, 14);
     m_NowMode = 2;
     m_NameNum = NameCount(this, m_SurName);
 
@@ -1893,6 +1831,7 @@ void NameEntry_Control::Init()
 
 void NameEntry_Control::Delete()
 {
+    imoq::CloseKeyboard();
     ccDelMenuWindow();
 
     delete[] m_KanjiList;

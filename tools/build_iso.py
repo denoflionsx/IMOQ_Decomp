@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the IMOQ DVD-9 image from the linked program, repacked banks and four US discs."""
+"""Build the IMOQ DVD-9 image from the linked program, repacked banks and one retail set."""
 from __future__ import annotations
 
 import argparse
@@ -16,30 +16,20 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import BinaryIO
 
+if __package__:
+    from .discs import GAMES, configured, stream_banks
+else:
+    from discs import GAMES, configured, stream_banks
+
 SECTOR_SIZE = 2048
 COPY_CHUNK_BYTES = 4 * 1024 * 1024  # 4 MiB streaming buffer
 DVD9_MAX_SECTORS = 4_173_824        # ~8.54 GB PS2 DVD-9 ceiling
 
-DEFAULT_ISOS = {
-    "infection": "infection.iso",
-    "mutation": "mutation.iso",
-    "outbreak": "outbreak.iso",
-    "quarantine": "quarantine.iso",
-}
-
-# Replace selected Quarantine files with their original volumes' assets.
-OVERRIDES = {
-    "infection": ("PSS/OPENING.PSS", "VOICE/EVVOL1.BIN", "VOICE_E/EVVOL1_E.BIN"),
-    "mutation": ("PSS/OPENING2.PSS", "VOICE/EVVOL2.BIN", "VOICE_E/EVVOL2_E.BIN"),
-    "outbreak": (
-        "PSS/OPENING3.PSS", "VOICE/EVVOL3.BIN", "VOICE_E/EVVOL3_E.BIN",
-        "VOICE/BOSSTALK.BIN", "VOICE_E/BSTALK_E.BIN", "VOICE_E/MIAE.BIN", "STREAM/STR3E.BIN",
-    ),
-}
+VOICE_DIRS = {"VOICE1J": "VOICE", "VOICE1E": "VOICE_E", "VOICE2J": "VOICE2", "VOICE2E": "VOICE2_E"}
 
 BUILT_FILES = (
-    "SLUS_205.64", "DATA/GCMN.PRG", "DATA/DEMO.PRG", "DATA/DESKTOP.PRG",
-    "DATA/TOPPAGE.PRG", "DATA/DATA.BIN", "STREAM/STR1.BIN", "STREAM/STR2.BIN",
+    "SYSTEM.CNF", "SLUS_205.64", "DATA/GCMN.PRG", "DATA/DEMO.PRG", "DATA/DESKTOP.PRG",
+    "DATA/TOPPAGE.PRG", "DATA/DATA.BIN", "DATA/LANG.BIN",
 )
 
 
@@ -107,13 +97,20 @@ def parse_iso9660_files(iso_path: Path) -> dict[str, IsoExtent]:
     return files
 
 
-def retail_files(root_dir: Path) -> dict[str, dict[str, IsoExtent]]:
+def retail_files(root_dir: Path, paths: list[str]) -> dict[str, dict[str, IsoExtent]]:
     files = {}
-    for name, filename in DEFAULT_ISOS.items():
-        path = root_dir / filename
-        if not path.is_file():
-            raise FileNotFoundError(f"Missing retail {name} ISO: {path}")
-        files[name] = parse_iso9660_files(path)
+    for game, path in zip(GAMES, paths, strict=True):
+        entries = {}
+        for name, extent in parse_iso9660_files(root_dir / path).items():
+            folder, slash, filename = name.partition("/")
+            if name == "VOICE1E/BGM.BIN":
+                name = "VOICE/BGM.BIN"
+            elif name == "IOPRP255.IMG":
+                name = "IOPRP243.IMG"
+            elif folder in VOICE_DIRS:
+                name = VOICE_DIRS[folder] + slash + filename
+            entries[name] = extent
+        files[game] = entries
     return files
 
 
@@ -289,20 +286,39 @@ def standalone_ccs(root_dir: Path) -> dict[str, Path]:
 
 
 def collect_sources(root_dir: Path, build_dir: Path) -> list[FileSource]:
-    print("Scanning the four retail discs...")
-    discs = retail_files(root_dir)
-    merged = {
-        name: FileSource(name, entry.size, iso_extent=entry, source_label="Vol4:Quarantine")
-        for name, entry in discs["quarantine"].items()
-    }
-    for volume, (game, names) in enumerate(OVERRIDES.items(), 1):
-        for name in names:
-            if name not in discs[game]:
-                raise KeyError(f"Missing {name} in {DEFAULT_ISOS[game]}")
-            entry = discs[game][name]
-            merged[name] = FileSource(name, entry.size, iso_extent=entry, source_label=f"Vol{volume}:{game.title()}")
+    region, paths = configured(root_dir, build_dir)
+    print(f"Scanning the four {region.upper()} base discs...")
+    discs = retail_files(root_dir, paths)
+    merged = {}
 
-    for name in BUILT_FILES:
+    def add(game, name, target=None):
+        entry = discs[game][name]
+        target = target or name
+        merged[target] = FileSource(target, entry.size, iso_extent=entry, source_label=game.title())
+
+    for name in discs["quarantine"]:
+        if name in ("IOPRP243.IMG", "OUTSIDE.BIN") or name.startswith(("MODULES/", "PSS/", "VOICE", "DATA/")):
+            add("quarantine", name)
+    for volume, game in enumerate(GAMES[:3], 1):
+        add(game, f"PSS/OPENING{volume if volume > 1 else ''}.PSS")
+        add(game, f"VOICE/EVVOL{volume}.BIN")
+        if region == "jp":
+            add(game, f"VOICE/EVVOL{volume}P.BIN")
+        else:
+            add(game, f"VOICE_E/EVVOL{volume}_E.BIN")
+
+    boss_game = "mutation" if region == "pal" else "outbreak"
+    add(boss_game, "VOICE/BOSSTALK.BIN")
+    if region != "jp":
+        add(boss_game, "VOICE_E/BSTALK_E.BIN")
+        add(boss_game, "VOICE_E/MIAE.BIN")
+
+    targets = [name for _, name in stream_banks("us")] + ["STREAM/STRKR.BIN"]
+    for index, (game, name) in enumerate(stream_banks(region)):
+        add(game, name, targets[index])
+
+    rebuilt = ("STREAM/STR1.BIN", "STREAM/STR2.BIN") if region == "us" else ()
+    for name in (*BUILT_FILES, *rebuilt):
         path = build_dir / name
         if not path.is_file():
             raise FileNotFoundError(f"Missing build output {path}. Run ninja first.")
@@ -468,7 +484,7 @@ def write_iso(sources: list[FileSource], output_iso: Path, dry_run: bool = False
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path("."), help="Workspace root containing the 4 retail ISOs")
+    parser.add_argument("--root", type=Path, default=Path("."), help="Project root containing the selected disc sets")
     parser.add_argument("--build-dir", type=Path, default=Path("build"), help="Directory containing built SLUS_205.64 and DATA/*.PRG")
     parser.add_argument("--output", type=Path, default=Path("build/IMOQ.iso"), help="Output ISO path")
     parser.add_argument("--dry-run", action="store_true", help="Validate inputs and print ISO plan without writing")

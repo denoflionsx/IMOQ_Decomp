@@ -7,13 +7,11 @@ import sys
 import tomllib
 from pathlib import Path
 
-from tools.build_iso import DEFAULT_ISOS, parse_iso9660_files
-from tools.buildtools.extract_images import read_first_load_segment
+from tools import build_languages, discs
 from tools.setup import EE_TARGET, PS2DEV_PREFIX, tool_paths
 
 
 SEGMENT_ALIGNMENT = 0x80
-QUARANTINE_ISO = Path(DEFAULT_ISOS['quarantine'])
 PREFIX = 'build/pch/prefix.pch'
 LIBCC3D_PREFIX = 'build/pch/prefix_libcc3d.pch'
 CATALOGS = {
@@ -23,7 +21,7 @@ CATALOGS = {
 }
 COMMON_ARCH_FLAGS = (
     '-EL -march=r5900 -mtune=r5900 -mabi=n32 -mhard-float -msingle-float '
-    '-fno-pic -G0 -mno-check-zero-division -DVERSION_US=1'
+    '-fno-pic -G0 -mno-check-zero-division'
 )
 COMMON_OPT_FLAGS = (
     '-O3 -ffreestanding -fno-strict-aliasing -fwrapv -fno-delete-null-pointer-checks '
@@ -32,9 +30,9 @@ COMMON_OPT_FLAGS = (
 C_FLAGS = f'{COMMON_ARCH_FLAGS} {COMMON_OPT_FLAGS} -std=gnu17 -fgnu89-inline -Iinclude -Isrc -Wno-implicit-function-declaration'
 CXX_FLAGS = (
     f'{COMMON_ARCH_FLAGS} {COMMON_OPT_FLAGS} -Wall -Wno-multichar -Wimplicit-fallthrough -Wsign-compare '
-    '-std=gnu++20 -fno-exceptions -fno-rtti -Iinclude -Isrc'
+    '-std=gnu++20 -fno-exceptions -fno-rtti -iquote build/languages/include -iquote build/languages -Iinclude -Isrc'
 )
-AS_FLAGS = '-EL -march=r5900 -mabi=n32 -msingle-float -call_nonpic -G0 -Iinclude --defsym VERSION_US=1'
+AS_FLAGS = '-EL -march=r5900 -mabi=n32 -msingle-float -call_nonpic -G0 -Iinclude'
 LD_FLAGS = '-EL -nostdlib --gc-sections -z max-page-size=128'
 
 
@@ -79,41 +77,6 @@ def write_file(path, data):
         data = data.encode('utf-8')
     if not path.exists() or path.read_bytes() != data:
         path.write_bytes(data)
-
-
-def extract_fonts(layout):
-    main_basename = layout['game']['main']
-    extracted_elf = Path('iso', main_basename)
-    if extracted_elf.is_file():
-        elf_bytes = extracted_elf.read_bytes()
-    elif QUARANTINE_ISO.is_file():
-        files = parse_iso9660_files(QUARANTINE_ISO)
-        if main_basename.upper() not in files:
-            raise FileNotFoundError(f'{main_basename} not found in {QUARANTINE_ISO}')
-        elf_bytes = files[main_basename.upper()].read()
-    else:
-        raise SystemExit(
-            f'Missing {QUARANTINE_ISO} and {extracted_elf}. '
-            'Place the retail Quarantine ISO in the repository root to extract font bitmaps.'
-        )
-
-    rom_data = read_first_load_segment(elf_bytes)
-    vubins = {}
-    for symbol, font in layout['fonts'].items():
-        unit = f'vu/{symbol}'
-        bin_path = Path(f'assets/{unit}.bin')
-        asm_path = Path(f'build/{unit}.s')
-        data = rom_data[font['offset']:font['offset'] + font['size']]
-        if len(data) != font['size']:
-            raise ValueError(f'{symbol} extends past the end of the load segment')
-        write_file(bin_path, data)
-        write_file(
-            asm_path,
-            f'.section .vutext, "ax"\n.balign 16\n.globl {symbol}\n{symbol}:\n'
-            f'.incbin "{bin_path.as_posix()}"\n.section .vubss, "aw", @nobits\n',
-        )
-        vubins[unit] = (asm_path, bin_path)
-    return vubins
 
 
 def source_path(unit):
@@ -245,7 +208,7 @@ def build_rules(ninja, tools, flags):
         ninja.variable(name, f'"{value}"' if ' ' in value else value)
     ninja.variable('cflags', flags['cc'])
     ninja.variable('cxxflags', flags['cxx'])
-    ninja.variable('asflags', AS_FLAGS)
+    ninja.variable('asflags', flags['as'])
     ninja.variable('ldflags', LD_FLAGS)
     ninja.variable('libgcc', find_libgcc())
 
@@ -255,29 +218,38 @@ def build_rules(ninja, tools, flags):
     ninja.rule('as', '$gas $asflags -o $out $in', 'AS $in')
     ninja.rule('dvp_as', '$dvp_as -o $out $in', 'DVP AS $in')
     ninja.rule('ld', '$ld $ldflags -T $script -Map $map -o $out $in $libgcc', 'LD $out')
-    ninja.rule('extract', '$python -m tools.buildtools.extract_images --full-elf $in --main-elf $main_elf '
+    ninja.rule('extract', '$python tools/extract_images.py --full-elf $in --main-elf $main_elf '
                           '--data-dir build/DATA --objcopy $objcopy --overlays $overlays', 'EXTRACT ELF & OVERLAYS')
     # Unchanged catalogs keep their timestamps.
-    ninja.rule('repack', '$python tools/repack_assets.py --build-dir build', 'REPACK DATA.BIN & JAPANESE CUTSCENE BANKS', restat='1')
+    ninja.rule('repack', '$python tools/repack_assets.py --build-dir build', 'REPACK DATA & CUTSCENES', restat='1')
     ninja.rule('build_iso', '$python tools/build_iso.py --output $out --build-dir build', 'BUILD SUPER-ROM ISO $out')
 
     for prefix in (PREFIX, LIBCC3D_PREFIX):
-        ninja.build(prefix + '.gch', 'pch', 'include/' + Path(prefix).name)
+        ninja.build(prefix + '.gch', 'pch', 'include/' + Path(prefix).name, implicit=['build/languages/include/source/namemsg.h'])
 
 
-def build_objects(ninja, layout, tools, flags, catalogs):
-    fonts = extract_fonts(layout)
+def language_rules(ninja, sets):
+    write_file('build/languages/discs.json', json.dumps(sets) + '\n')
+    sources = build_languages.sources()
+    generated = {path.as_posix(): (build_languages.BUILD / path).as_posix() for path in sources}
+    images = [path for paths in sets.values() for path in paths] or [build_languages.us_executable().as_posix()]
+    inputs = ['tools/discs.py', 'tools/build_languages.py', 'tools/language_fonts.py', 'tools/language_art.py',
+              'tools/language_credits.py', 'tools/build_iso.py', 'config/language_art.tsv', 'config/language_credits.tsv', 'config/languages/discs.tsv',
+              *generated, *(path.as_posix() for path in sources.values() if path), *images]
+    binaries = [f'build/languages/{name}.bin' for name in ('gText', 'gGlyphs')]
+    ninja.rule('languages', '$python -m tools.build_languages', 'PACK TEXT & FONTS', restat='1')
+    ninja.build('build/languages/languages.s', 'languages', 'build/languages/discs.json', implicit=inputs,
+                implicit_outputs=[build_languages.BANK, 'build/languages/languages.inc', 'build/languages/credits.inc', 'build/languages/credits4.inc', *binaries, *generated.values()])
+    ninja.build('build/obj/languages.s.o', 'as', 'build/languages/languages.s', implicit=binaries)
+    return generated
+
+
+def build_objects(ninja, layout, tools, flags, catalogs, localized):
     commands = []
 
     def build_unit(unit):
-        if unit in fonts:
-            assembly, binary = fonts[unit]
-            obj = f'build/obj/{unit}.s.o'
-            ninja.build(obj, 'as', assembly.as_posix(), implicit=[binary.as_posix()])
-            return obj
-
         path = source_path(unit)
-        src = path.as_posix()
+        src = localized.get(path.as_posix(), path.as_posix())
         obj = f'build/obj/src/{unit}{path.suffix}.o'
         if path.suffix == '.dsm':
             ninja.build(obj, 'dvp_as', src)
@@ -292,6 +264,10 @@ def build_objects(ninja, layout, tools, flags, catalogs):
                 prefix = LIBCC3D_PREFIX if unit == 'system/libcc3d' else PREFIX
                 extra = ['-include', prefix]
                 implicit.append(prefix + '.gch')
+            if unit == 'source/language':
+                implicit.append('build/languages/languages.inc')
+            if unit in ('source/srdata', 'source/srdata4'):
+                implicit.append('build/languages/credits4.inc' if unit.endswith('4') else 'build/languages/credits.inc')
             if unit in catalogs:
                 extra = ['-iquote', 'build/include', *extra]
                 implicit.append(catalogs[unit])
@@ -308,15 +284,25 @@ def build_objects(ninja, layout, tools, flags, catalogs):
     return by_target
 
 
-def configure(clean=False, debug_mode=False, walkthrough=False):
+def configure(clean=False, debug_mode=False, walkthrough=False, regions=None):
     tools = tool_paths()
     for path in tools.values():
         if not path.is_file():
             raise SystemExit(f'Missing {path}. Run python tools/setup.py first.')
 
     layout = tomllib.loads(Path('config/layout.toml').read_text(encoding='utf-8'))
-    debug = ' -DIMOQ_DEBUG_MODE' if debug_mode or walkthrough else ''
-    flags = {'cc': C_FLAGS + debug, 'cxx': CXX_FLAGS + debug}
+    sets = discs.discover(Path('.'), regions)
+    if not sets and not build_languages.us_executable().is_file():
+        raise SystemExit('Supply one complete four-disc set (US, PAL, JP or KR), or US Quarantine for an ELF-only build.')
+    base = next(iter(sets), 'us')
+    version = f'VERSION_{base.upper()}=1'
+    defines = f' -D{version}'
+    if debug_mode or walkthrough:
+        defines += ' -DIMOQ_DEBUG_MODE'
+    flags = {'cc': C_FLAGS + defines, 'cxx': CXX_FLAGS + defines, 'as': f'{AS_FLAGS} --defsym {version}'}
+    if base in ('kr', 'pal'):
+        flags['cc'] += ' -DIMOQ_IOP255'
+        flags['as'] += ' --defsym IMOQ_IOP255=1'
     if walkthrough:
         flags['cxx'] += ' -DIMOQ_WALKTHROUGH'
         layout['targets']['main'].append('source/testhook')
@@ -334,13 +320,15 @@ def configure(clean=False, debug_mode=False, walkthrough=False):
             if path.exists():
                 shutil.rmtree(path)
 
-    # With all discs present, use the offsets from this repack. ELF-only builds use the checked-in catalogs.
-    catalogs = CATALOGS if all(Path(disc).is_file() for disc in DEFAULT_ISOS.values()) else {}
+    # ELF-only builds without a full disc set use the checked-in catalogs.
+    catalogs = CATALOGS if sets else {}
     overlays = [name for name in layout['targets'] if name != 'main']
     with open('build.ninja', 'w', encoding='utf-8') as file:
         ninja = NinjaWriter(file)
         build_rules(ninja, tools, flags)
-        by_target = build_objects(ninja, layout, tools, flags, catalogs)
+        localized = language_rules(ninja, sets)
+        by_target = build_objects(ninja, layout, tools, flags, catalogs, localized)
+        by_target['main'].append('build/obj/languages.s.o')
         objects = [obj for group in by_target.values() for obj in group]
         script = 'build/link.ld'
         write_file(script, generate_linker_script(layout, by_target, overlays))
@@ -348,12 +336,15 @@ def configure(clean=False, debug_mode=False, walkthrough=False):
         full_elf = 'build/IMOQ_full.elf'
         main_elf = f'build/{layout["game"]["main"]}'
         programs = [main_elf, *(f'build/DATA/{name.upper()}.PRG' for name in overlays)]
-        assets = ['build/DATA/DATA.BIN', 'build/STREAM/STR1.BIN', 'build/STREAM/STR2.BIN']
+        assets = ['build/DATA/DATA.BIN', 'build/SYSTEM.CNF']
+        if base == 'us':
+            assets += ['build/STREAM/STR1.BIN', 'build/STREAM/STR2.BIN']
         ninja.build(full_elf, 'ld', objects, implicit=[script], implicit_outputs=['build/IMOQ.map'], script=script, map='build/IMOQ.map')
-        ninja.build(programs, 'extract', full_elf, implicit=['tools/buildtools/extract_images.py'], main_elf=main_elf, overlays=' '.join(overlays))
+        ninja.build(programs, 'extract', full_elf, implicit=['tools/extract_images.py'], main_elf=main_elf, overlays=' '.join(overlays))
         ninja.build([*assets, *sorted(catalogs.values())], 'repack', 'config/retail_tables.json',
-                    implicit=['tools/repack_assets.py', 'tools/build_iso.py', 'tools/lz4_hc.c', *DEFAULT_ISOS.values()])
-        ninja.build('build/IMOQ.iso', 'build_iso', [*programs, *assets],
+                    implicit=['tools/repack_assets.py', 'tools/build_iso.py', 'tools/discs.py', 'tools/lz4_hc.c',
+                              'build/languages/discs.json', 'config/languages/discs.tsv', *sets.get(base, [])])
+        ninja.build('build/IMOQ.iso', 'build_iso', [*programs, *assets, build_languages.BANK],
                     implicit=['tools/build_iso.py', 'config/layout.toml', *layout['game'].get('standalone_ccs', [])])
         ninja.build('repack', 'phony', assets)
         ninja.build('elf', 'phony', programs)
@@ -361,8 +352,10 @@ def configure(clean=False, debug_mode=False, walkthrough=False):
         ninja.default('elf')
 
     mode = 'walkthrough' if walkthrough else 'debug' if debug_mode else 'normal'
+    if sets:
+        print(f'Disc base {base.upper()}, text languages {", ".join(build_languages.language_names(sets))}.')
     print(f'Configured IMOQ ({mode}, {len(objects)} objects, {len(overlays)} overlays).')
-    print('Run ninja to build the ELF and overlays or ninja iso to build the disc image.')
+    print('Run ninja iso to build the disc image.' if sets else 'Run ninja to build the ELF and overlays.')
 
 
 if __name__ == '__main__':
@@ -371,5 +364,7 @@ if __name__ == '__main__':
     parser.add_argument('--debug-mode', action='store_true',
                         help='enable debug combat, refill gold and supply Virus Cores once gate hacking is available')
     parser.add_argument('--walkthrough', action='store_true', help='build the PCSX2 story test with debug combat')
+    parser.add_argument('--regions', nargs='+', type=str.lower, choices=discs.REGIONS,
+                        help='include only these four-disc sets (default: all complete sets)')
     args = parser.parse_args()
-    configure(args.clean, args.debug_mode, args.walkthrough)
+    configure(args.clean, args.debug_mode, args.walkthrough, args.regions)

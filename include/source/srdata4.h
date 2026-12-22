@@ -9,5 +9,6 @@ struct StfRoll4Text {
 
 extern StfRoll4Text stfRoll4Credits[221];
 extern StfRoll4Text stfRoll4EndMsg[3];
+extern StfRoll4Text* const gClosingCredits[][2];
 
 #endif

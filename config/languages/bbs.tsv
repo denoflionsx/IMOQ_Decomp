@@ -1,0 +1,11 @@
+index	pal	french	german	italian	spanish	jp	kr
+authorLabel	1
+0	.	4t6460	4t6460	4t6460	4t6460	4t80D0	4t8260
+timeLabel	1
+0	.	4t6470	4t6468	4t6470	4t6468	4t80E0	4t8270
+playerLabel	1
+0	.	4t6480	4t6470	4t6478	4t6478	4t80F0	4t8280
+newPostLabel	1
+0	.	!Nouveau message	!Neuer Beitrag	!Nuovo messaggio	!Nuevo mensaje	!新規入力画面	!새 메시지
+noPostsLabel	1
+0	.	!Aucun message.	!Keine Beiträge.	!Nessun messaggio.	!No hay mensajes.	!メッセージは一つもありません。	!메시지가 없습니다.

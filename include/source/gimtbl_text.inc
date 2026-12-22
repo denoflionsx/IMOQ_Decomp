@@ -29,9 +29,9 @@ ccGimmickTable gimmickTbl[46] = {
     { { { "Chaos Gate", "CHAOS_GATE", 8192, 16, 0, 0, 0, 100.0f, 60.0f, 0 } }, { 0, ccEntryGimGate, 1, 0, 0, 0, 0, "", { 12, "CHGATE.CCS" } } },
     { { { "Symbol", "SYMBOL", 262144, 17, 0, 0, 0, 220.0f, 40.0f, 0 } }, { 0, ccEntryGimSymbol, 1, 0, 0, 0, 0, "", { 12, "XGSYMBOL.CCS" } } },
     { { { "Symbol", "SYMBOL_OBJ", 262144, 18, 0, 0, 0, 60.0f, 200.0f, 0 } }, { 0, ccEntryGimSymbol, 1, 0, 0, 0, 0, "", { 12, "XGBBOX0.CCS" } } },
-    { { { "\x83{\x83X\x97\\\x8D\x90", "WARNING", 0, 19, 0, 0, 0, 0.0f, 0.0f, 0 } }, { 0, ccEntryGimEtc, 1, 0, 0, 0, 0, "", { 12, "XGBBOX0.CCS" } } },
+    { { { "Boss warning", "WARNING", 0, 19, 0, 0, 0, 0.0f, 0.0f, 0 } }, { 0, ccEntryGimEtc, 1, 0, 0, 0, 0, "", { 12, "XGBBOX0.CCS" } } },
     { { { "Spring of Myst", "FOUNTAIN", 4194304, 20, 0, 0, 0, 0.0f, 500.0f, 0 } }, { 0, ccEntryGimEtc, 1, 0, 0, 0, 0, "", { 12, "XGWATER0.CCS" } } },
-    { { { "\x93\xFC\x8C\xFB\x8D\x90\x92m", "ENTRANCE", 0, 21, 0, 0, 0, 0.0f, 0.0f, 0 } }, { 0, ccEntryGimEtc, 1, 0, 0, 0, 0, "", { 12, "XGBBOX0.CCS" } } },
+    { { { "Entrance", "ENTRANCE", 0, 21, 0, 0, 0, 0.0f, 0.0f, 0 } }, { 0, ccEntryGimEtc, 1, 0, 0, 0, 0, "", { 12, "XGBBOX0.CCS" } } },
     { { { "Golden Egg", "FOOD_00", 8388608, 22, 0, 0, 0, 60.0f, 60.0f, 0 } }, { 0, ccEntryGimFood, 1, 0, 0, 0, 0, "", { 12, "XGFOOD00.CCS" } } },
     { { { "Grunt Mints", "FOOD_01", 8388608, 23, 0, 0, 0, 60.0f, 60.0f, 0 } }, { 0, ccEntryGimFood, 1, 0, 0, 0, 0, "", { 12, "XGFOOD01.CCS" } } },
     { { { "Twilight Onion", "FOOD_02", 8388608, 24, 0, 0, 0, 60.0f, 60.0f, 0 } }, { 0, ccEntryGimFood, 1, 0, 0, 0, 0, "", { 12, "XGFOOD02.CCS" } } },
@@ -55,5 +55,5 @@ ccGimmickTable gimmickTbl[46] = {
     { { { "Treasure", "IDOL_SOIL", 1048576, 42, 0, 0, 0, 60.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSEBOD1.CCS" } } },
     { { { "Treasure", "IDOL_DARK", 1048576, 43, 0, 0, 0, 60.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSDBOD1.CCS" } } },
     { { { "Zeit Statue", "IDOL_TIME", 2097152, 44, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryGimIdol, 1, 0, 0, 0, 0, "", { 12, "XGSTBOD1.CCS" } } },
-    { { { "\x8A\xF8\x82\xB6\x82\xE1\x83{\x83P", "PG_FLAG", 0, 45, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryGimPgflag, 1, 0, 0, 0, 0, "", { 15, "XP_FLAG.CCS" } } },
+    { { { "Flag", "PG_FLAG", 0, 45, 0, 0, 0, 200.0f, 200.0f, 0 } }, { 0, ccEntryGimPgflag, 1, 0, 0, 0, 0, "", { 15, "XP_FLAG.CCS" } } },
 };
