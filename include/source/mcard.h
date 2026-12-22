@@ -28,7 +28,7 @@ public:
     int SaveSys(int portNum, int slot, void* buf, int size);
     int DataRead(int portNum, int slot, int fileNum, void* buf, int size, int vol);
     int ReadSys(int portNum, int slot, void* buf, int size, int vol);
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
     int CheckFull(int portNum, int slot);
 #endif
     int CheckPort(int portNum, int slot);
@@ -37,7 +37,7 @@ public:
 typedef char check_size_ccMcard[sizeof(ccMcard) == 0x42c ? 1 : -1];
 
 extern ccMcard* ccMc;
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
 extern int mcDataBroken;
 #endif
 

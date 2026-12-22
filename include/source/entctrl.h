@@ -124,7 +124,9 @@ public:
     ccEntryObj* entryNpc(ccEntryParam* param);
     void restoreEntry();
     ccEntryObj* entryMagicCircle(ccEntryParam* param);
+#ifndef VERSION_JP
     void ctrlAllObject();
+#endif
     void deleteAllObject();
     void deleteEnemy(ccEntryObj* en);
     void ctrlAllEnemy();

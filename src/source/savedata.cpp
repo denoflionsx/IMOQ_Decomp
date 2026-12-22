@@ -620,16 +620,16 @@ void SaveData_control::SlotStateData()
     }
 
     if (pn & 0x3000) {
-#ifdef VERSION_KR
-        if (tempPN && (pn & 0xFFF) == 0x22) {
+#ifdef VERSION_JP
+        if (tempPN && (pn & 0xFFF) == 0x1D) {
             ccSeOn(0x4A);
             tempPN = 0;
         }
-        if (tempPN && (pn & 0xFFF) == 0x26) {
+        if (tempPN && (pn & 0xFFF) == 0x20) {
             ccSeOn(0x4A);
             tempPN = 0;
         }
-        if (ccSys->pad[0].push & saveData->assignPADok) {
+        if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
             ccSeOn(4);
             saveSys->NextProccess(0);
             alpha = 0;
@@ -660,16 +660,6 @@ void SaveData_control::SlotStateData()
             }
         }
 #else
-#ifdef VERSION_JP
-        if (tempPN && (pn & 0xFFF) == 0x1D) {
-            ccSeOn(0x4A);
-            tempPN = 0;
-        }
-        if (tempPN && (pn & 0xFFF) == 0x20) {
-            ccSeOn(0x4A);
-            tempPN = 0;
-        }
-#else
         if (tempPN && (pn & 0xFFF) == 0x22) {
             ccSeOn(0x4A);
             tempPN = 0;
@@ -678,8 +668,7 @@ void SaveData_control::SlotStateData()
             ccSeOn(0x4A);
             tempPN = 0;
         }
-#endif
-        if (ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel)) {
+        if (ccSys->pad[0].push & saveData->assignPADok) {
             ccSeOn(4);
             saveSys->NextProccess(0);
             alpha = 0;

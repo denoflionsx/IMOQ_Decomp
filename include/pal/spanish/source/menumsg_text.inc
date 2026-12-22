@@ -160,8 +160,8 @@ char* dataDrainEvolutionStr[11][4] = {
     { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu VI#W.\0\0", "#GEl Libro Ryu VI#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
     { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu VII#W.\0\0", "#GEl Libro Ryu VII#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
     { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "El brazalete ha generado\0el #GLibro Ryu VIII#W.\0\0", "#GEl Libro Ryu VIII#W se une a la\0lista de #YObjetos Clave#W.\0\0" },
-    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "Puedes usar el #YArco de Absorción#W.\0\0\0", "Selecciónalo dentro de\0#YAbs. de Datos#W en \"Técnicas\"\0¡¡¡¡¡\0\0" },
-    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Nueva mejora del Libro\0de las 1.000!\0\0\0", "Puedes usar #Yla Abs. 2128#W.\0\0\0", "Selecciónalo dentro de\0#YAbs. de Datos#W en \"Técnicas\"\0¡¡¡¡¡\0\0" },
+    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Brazalete mejorado por el\0Libro de 1.000!\0\0\0", "Puedes usar el #YArco de Absorción#W.\0\0\0", "¡¡¡¡¡Selecciónalo dentro de\0#YAbs. de Datos#W en \"Técnicas\"\0!!!!! \0\0" },
+    { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Nueva mejora del Libro\0de las 1.000!\0\0\0", "Puedes usar #Yla Abs. 2128#W.\0\0\0", "¡¡¡¡¡Selecciónalo dentro de\0#YAbs. de Datos#W en \"Técnicas\"\0!!!!!\0\0" },
     { "\0¡¡¡El brazalete brilla...!!!\0\0", "¡Mejora final del Libro\0de las 1.000!\0\0\0", "Puedes usar el #YCorazón de Abs.#W.\0\0\0", "Selecciónalo dentro de\0#YAbs. de Datos#W en \"Técnicas\"\0\0" },
 };
 

@@ -12,13 +12,8 @@ public:
     /* 0x14 */ int NO;
 }; /* size 0x18 */
 
-#ifdef VERSION_JP
-extern int MAX_WAVE_LIST_NUM;
-#endif
 extern int MAX_WAVE_NUM;
-#ifndef VERSION_JP
 extern int Default_WAVE_NUM; // Index of the original track.
-#endif
 extern WaveData Wave[];
 
 #endif

@@ -18,9 +18,16 @@ ccFont* font;
 ccFont* fontDef;
 ccFont* fontSys;
 ccSprite* fontTex;
-#ifdef VERSION_PAL
+#ifdef VERSION_JP
+// Large event font, loaded from KFED.BIN and KFAED.BIN
+void* kfed;
+void* kfaed;
+#elif defined(VERSION_PAL)
 // Button icons in a message: while the flag is set, the glyphs "%5" to "%8" and "%F" to "%I" also report their place
 slong buttonIconFlag;
+void* edFontData;
+void* edFontAlphaData;
+#else
 void* edFontData;
 void* edFontAlphaData;
 #endif
@@ -962,7 +969,7 @@ void ccKanji::Extract(char* str)
                 img = (unsigned char*)kfa20x20;
             }
             else {
-                img = (unsigned char*)kfa20x20;
+                img = (unsigned char*)kfaed;
             }
         }
         else if ((unsigned char)s->hi < 0x80 || ((unsigned char)s->hi >= 0xA0 && (unsigned char)s->hi < 0xE0)) {
@@ -971,8 +978,11 @@ void ccKanji::Extract(char* str)
             if (kt == 0) {
                 img = (unsigned char*)kf14x16;
             }
-            else {
+            else if (kt == 1) {
                 img = (unsigned char*)kf20x20;
+            }
+            else {
+                img = (unsigned char*)kfed;
             }
         }
 #elif defined(VERSION_KR)
@@ -1137,7 +1147,7 @@ void ccKanji::Extract(char* str)
                 img = (unsigned char*)kf20x20;
             }
             else {
-                img = (unsigned char*)kf20x20;
+                img = (unsigned char*)kfed;
             }
             str += 2;
 

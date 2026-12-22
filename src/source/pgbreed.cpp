@@ -635,7 +635,7 @@ ccChar* ccEntryChibiGuso(ccEntry* ent)
 }
 
 // Adults (0x91-0x99) start idle; chicks wander between markers
-#ifndef VERSION_PAL
+#if defined(VERSION_US) || defined(VERSION_KR)
 extern "C" const char pgTrallClumpName[] = "CMP_trall";
 #endif
 
@@ -663,11 +663,7 @@ ccPGuso::ccPGuso(ccEntry* ent)
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 65.0f;
     bodyHit.height = 60.0f;
-#ifdef VERSION_JP
-    bodyHit.type = 2;
-#else
     bodyHit.type = 0x10;
-#endif
 
     bodyHit.HitEnable();
 
@@ -682,10 +678,17 @@ ccPGuso::ccPGuso(ccEntry* ent)
     }
 
     ccsc = ent->ccsc;
+#ifdef VERSION_JP
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+
+    ccscB = ccStream::GetCCSAdrs("cdogbodb");
+    clumpB = new ccClump((ccClumpChunk*)ccscB->GetChunkAdrsF("CMP_trall", 0));
+#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 
     ccscB = ccStream::GetCCSAdrs("cdogbodb");
     clumpB = new ccClump((ccClumpChunk*)GetChunk(ccscB, "CMP_trall"));
+#endif
 
     anmNum = 0;
 
@@ -693,9 +696,15 @@ ccPGuso::ccPGuso(ccEntry* ent)
     anmB = new ccAnm;
 
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF(anmTbl[anmNum], 0), 0);
+#ifdef VERSION_JP
+    NoteFunc(anm) = inuCheckNote;
+    anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(pgAnmTblB[anmNum], 0), 0);
+    NoteFunc(anmB) = inuCheckNote;
+#else
     SetNoteFunc(inuCheckNote, anm);
     anmB->SetAnm((ccAnmChunk*)ccscB->GetChunkAdrsF(pgAnmTblB[anmNum], 0), 0);
     SetNoteFunc(inuCheckNote, anmB);
+#endif
 
     actChange = -1;
     actProcess = 0;
@@ -919,7 +928,6 @@ unsigned char ccPGuso::main()
         return 0;
     }
 
-#ifndef VERSION_JP
     if (actNum != 3 && actNum != 7) {
         sceVu0FVECTOR tp;
 
@@ -927,7 +935,6 @@ unsigned char ccPGuso::main()
         pos[2] = ccLandHitCheck(tp, 0x20000002);
         hitAttribute = checkHitResultAttlibute();
     }
-#endif
 
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
@@ -1026,8 +1033,11 @@ void ccPGuso::adultMain()
     float deg;
 #ifndef VERSION_JP
     float ndeg;
+#endif
     float edeg;
     float degree;
+#ifdef VERSION_JP
+    float ndeg;
 #endif
     unsigned short deg0;
     unsigned short deg1;
@@ -1103,8 +1113,6 @@ void ccPGuso::adultMain()
             }
         }
     }
-
-#ifndef VERSION_JP
     else {
         switch (actProcess) {
         case 1:
@@ -1123,15 +1131,9 @@ void ccPGuso::adultMain()
             break;
         }
     }
-#endif
 
     sceVu0CopyVector(bodyHit.pos, pos);
     if (bodyHit.CollisionDetection()) {
-#ifdef VERSION_JP
-        sceVu0AddVector(pos, pos, bodyHit.offset);
-        sceVu0AddVector(posP, posP, bodyHit.offset);
-        sceVu0CopyVector(bodyHit.pos, pos);
-#endif
         bodyHitFlag = 1;
         bodyHitCnt++;
     }
@@ -2560,14 +2562,10 @@ static void dogAction2(ccChar* p)
     case 14:
 
         inu->msgNum = 7;
-#ifndef VERSION_JP
         inu->actProcess = 1;
-#endif
         break;
     case 0:
-#ifndef VERSION_JP
         inu->actProcess = 2;
-#endif
         break;
     case 11:
         break;

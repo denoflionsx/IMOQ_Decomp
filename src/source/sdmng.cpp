@@ -47,7 +47,7 @@ static char* saveSysMsgMEMFULL =
     "空き容量が不足しています\0\0";
 static char* saveSysMsgMEMFULL2 =
     "このゲームのデータをセーブするには\0"
-    "６５８ＫＢ以上の空き容量が\0"
+    "６８３ＫＢ以上の空き容量が\0"
     "必要です。\0\0";
 static char* saveSysMsgNOFORMAT =
     "”ＰｌａｙＳｔａｔｉｏｎ　２”専用\0"
@@ -178,13 +178,13 @@ static char* saveSysMsgDATA_BRK = "データが壊れています\0\0\0\0";
 static char* saveSysMsgNOCARD_Boot =
     "”ＰｌａｙＳｔａｔｉｏｎ　２”専用メモリーカード（８ＭＢ）が\0"
     "差されていません。\0"
-    "このゲームのデータをセーブするには６５８ＫＢ以上の空き容量が\0"
+    "このゲームのデータをセーブするには６８３ＫＢ以上の空き容量が\0"
     "必要です。\0"
     "このままで開始しますか？\0";
 static char* saveSysMsgMEMFULL_Boot =
     "”ＰｌａｙＳｔａｔｉｏｎ　２”専用メモリーカード（８ＭＢ）の\0"
     "空き容量が不足しています。\0"
-    "このゲームのデータをセーブするには６５８ＫＢ以上の空き容量が\0"
+    "このゲームのデータをセーブするには６８３ＫＢ以上の空き容量が\0"
     "必要です。\0"
     "このままで開始しますか？\0";
 #elif defined(VERSION_KR)
@@ -193,7 +193,7 @@ static char* saveSysMsgNOCARD1 = "메모리 카드(PS2)가\0MEMORY CARD(메모�
 static char* saveSysMsgNOCARD2 = "메모리 카드(PS2)가\0MEMORY CARD(메모리 카드) 슬롯 2에\0삽입되지 않았습니다\0\0";
 static char* saveSysMsgTYPE = "전용 메모리 카드(PS2)가\0아닙니다\0\0\0";
 static char* saveSysMsgMEMFULL = "메모리 카드(PS2)의\0빈 용량이 부족합니다\0\0\0";
-static char* saveSysMsgMEMFULL2 = "이 게임의 데이터를 저장하기 위해서는\000６８２ＫＢ 이상의\0빈 용량이 필요합니다.\0\0";
+static char* saveSysMsgMEMFULL2 = "이 게임의 데이터를 저장하기 위해서는\000６８３ＫＢ 이상의\0빈 용량이 필요합니다.\0\0";
 static char* saveSysMsgNOFORMAT = "메모리 카드(PS2)가\0포맷되지 않았습니다\0\0\0";
 static char* saveSysMsgNOFORMAT2 = "메모리 카드(PS2)를\0포맷하겠습니까?\0\0\0";
 static char* saveSysMsgSLOTSEL = "MEMORY CARD(메모리 카드) 슬롯을\0선택해 주십시오\0\0\0";
@@ -240,10 +240,10 @@ static char* saveSysMsgNODIR_20_LD = ".hack Vol.2의 데이터가 없습니다.\
 static char* saveSysMsgNODIR_30_LD = ".hack Vol.3의 데이터가 없습니다.\0\0\0\0";
 static char* saveSysMsgNODIR_40_LD = ".hack Vol.4의 데이터가 없습니다.\0\0\0\0";
 static char* saveSysMsgDATA_BRK = "데이터가 파손되어 있습니다\0\0\0\0";
-static char* saveSysMsgNOCARD_Boot = "메모리 카드(PS2)가\0삽입되지 않았습니다.\0이 게임의 데이터를 저장하기 위해서는\000６８２ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
-static char* saveSysMsgMEMFULL_Boot = "메모리 카드(PS2)의\0빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000６８２ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
-static char* saveSysMsgMEMFULL_Boot_1 = "메모리 카드(PS2) 슬롯 1에 삽입된\0메모리 카드(PS2)의 빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000６８２ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
-static char* saveSysMsgMEMFULL_Boot_2 = "메모리 카드(PS2) 슬롯 2에 삽입된\0메모리 카드(PS2)의 빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000６８２ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
+static char* saveSysMsgNOCARD_Boot = "메모리 카드(PS2)가\0삽입되지 않았습니다.\0이 게임의 데이터를 저장하기 위해서는\000６８３ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
+static char* saveSysMsgMEMFULL_Boot = "메모리 카드(PS2)의\0빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000６８３ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
+static char* saveSysMsgMEMFULL_Boot_1 = "메모리 카드(PS2) 슬롯 1에 삽입된\0메모리 카드(PS2)의 빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000６８３ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
+static char* saveSysMsgMEMFULL_Boot_2 = "메모리 카드(PS2) 슬롯 2에 삽입된\0메모리 카드(PS2)의 빈 용량이 부족합니다.\0이 게임의 데이터를 저장하기 위해서는\000６８３ＫＢ 이상의 빈 용량이 필요합니다.\0이대로 시작하시겠습니까？\0";
 #elif defined(VERSION_PAL)
 #include "source/sdmng_text.inc"
 #else
@@ -253,7 +253,7 @@ static char* saveSysMsgNOCARD2 = "Memory card (8MB) (for\0PlayStation%E2) is not
 static char* saveSysMsgTYPE = "This is not a memory card (8MB)\0(for PlayStation%E2).\0\0\0";
 static char* saveSysMsgMEMFULL = "There is not enough space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
 static char* saveSysMsgMEMFULL2 = "To save this game, at least\0"
-                                  "682KB is needed.\0\0\0";
+                                  "683KB is needed.\0\0\0";
 static char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
 static char* saveSysMsgNOFORMAT2 = "Format this memory card (8MB)\0(for PlayStation%E2)?\0\0\0";
 static char* saveSysMsgSLOTSEL = "Select MEMORY CARD slot. \0\0\0\0";
@@ -301,9 +301,9 @@ static char* saveSysMsgNODIR_20_LD = "There is no .hack//MUTATION\0saved data.\0
 static char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0\0\0";
 static char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
 static char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
-static char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 682KB is needed to\0save this game.\0Start the game anyway?\0";
+static char* saveSysMsgNOCARD_Boot = "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 683KB is needed to\0save this game.\0Start the game anyway?\0";
 static char* saveSysMsgMEMFULL_Boot =
-    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 682KB\0is needed to save this game.\0Start the game anyway?\0";
+    "There is not enough space in this memory card\0(8MB) (for PlayStation%E2). At least 683KB\0is needed to save this game.\0Start the game anyway?\0";
 #endif
 
 // Indexed by message number
@@ -400,7 +400,10 @@ static char* saveSysMsg[] = {
 };
 typedef char check_size_saveSysMsg[sizeof(saveSysMsg) / sizeof(saveSysMsg[0]) == SAVE_MESSAGE_COUNT ? 1 : -1];
 
-#ifdef VERSION_PAL
+#ifdef VERSION_KR
+const slong LOAD_WAIT = 6;
+static slong loadWait;
+#elif defined(VERSION_PAL)
 const slong LOAD_WAIT = 6;
 static slong loadWait;
 slong mcFormatted; // the card was formatted just now: make its save data next
@@ -422,10 +425,6 @@ static void ccThSaveSys(ccTscb* tscb)
         saveSys->MainProccess();
     }
 }
-
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
 
 ccSaveSys::ccSaveSys()
 {
@@ -621,7 +620,7 @@ static int ccCheckVolumeClear(int vol, int portNum)
 // The same for every volume
 static inline bool ccCheckVolumeClearAll(int portNum)
 {
-    for (int vol = 1; vol <= 3; vol++) {
+    for (int vol = 1; vol <= 4; vol++) {
         ccCheckVolumeClear(vol, portNum);
     }
     return volumeClearFlag;
@@ -728,16 +727,7 @@ void ccSaveSys::BootCheckProccess()
 #endif
 }
 
-#ifdef VERSION_JP
-static inline void SlotChecksum(unsigned short& sum, const void* data, int size)
-{
-    const unsigned char* sdc = static_cast<const unsigned char*>(data);
-    sum = 0;
-    for (int i = 0; i < size; i++) {
-        sum += sdc[i];
-    }
-}
-#endif
+// Whether a memory card holds clear data of this volume or a later one
 int ccSaveSys::ClearFlagCheck()
 {
     ccSaveDataInfo inf[12];
@@ -761,7 +751,15 @@ int ccSaveSys::ClearFlagCheck()
     return 0;
 }
 
-#ifndef VERSION_JP
+#ifdef VERSION_JP
+static inline void SlotChecksum(unsigned short& sum, const void* sdc, int size)
+{
+    sum = 0;
+    for (int i = 0; i < size; i++) {
+        sum += *(unsigned char*)((spointer)sdc + i);
+    }
+}
+#else
 static inline void SlotChecksum(unsigned short& sum, const void* data, int size)
 {
     const unsigned char* sdc = static_cast<const unsigned char*>(data);
@@ -772,7 +770,7 @@ static inline void SlotChecksum(unsigned short& sum, const void* data, int size)
 }
 #endif
 
-#if defined(VERSION_JP) || defined(VERSION_US)
+#ifdef VERSION_JP
 static const int SAVE_READ_RESULT = 0x2000 | SAVE_READ_DONE;
 #else
 static const int SAVE_READ_RESULT = 0x1000 | SAVE_READ_DONE;
@@ -826,14 +824,11 @@ void ccSaveSys::MainProccess()
     ccSaveData* sd;
 #endif
     int vol;
-#ifndef VERSION_JP
     unsigned short sum0;
-#endif
     if (proccess == 0) {
         return;
     }
-
-    // Pause the game during memory card access.
+    // The game is paused around every memory card access
     if (proccess == 16) {
 #ifndef VERSION_JP
         SetPauseFlag(1, game);
@@ -867,7 +862,14 @@ void ccSaveSys::MainProccess()
     if (chk == 0) {
 #ifdef VERSION_JP
         result = 0x2000 | SAVE_NO_CARD_1;
-#elif defined(VERSION_PAL)
+#elif defined(VERSION_US)
+        if (port == 0) {
+            result = 0x2000 | SAVE_NO_CARD_1;
+        }
+        else {
+            result = 0x2000 | SAVE_NO_CARD_2;
+        }
+#else
         if (port == 0) {
             if (proccess == 8) {
                 result = 0x2000 | SAVE_READ_FAILED;
@@ -883,13 +885,6 @@ void ccSaveSys::MainProccess()
             else {
                 result = 0x2000 | SAVE_NO_CARD_2;
             }
-        }
-#else
-        if (port == 0) {
-            result = 0x2000 | SAVE_NO_CARD_1;
-        }
-        else {
-            result = 0x2000 | SAVE_NO_CARD_2;
         }
 #endif
         proccess = 1;
@@ -929,7 +924,7 @@ void ccSaveSys::MainProccess()
                         break;
                     }
                     if (operate == 1) {
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
                         break;
 #else
                         MissingLoadMessage(result, volumeNum);
@@ -1034,48 +1029,17 @@ void ccSaveSys::MainProccess()
         result = 0x8000 | SAVE_CONFIRM_IMPORT;
         break;
     case 8:
-#ifndef VERSION_PAL
-        proccess = 1;
-#endif
-
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         if (game) {
             game->gameCntStop = 1;
         }
-
-#ifdef VERSION_JP
-        result = 0x10000 | SAVE_READING_1;
-
-        sd = (ccSaveData*)ccMalloc(sizeof(ccSaveData));
-        if ((ret = ccMc->DataRead(port, 0, fileNum, sd, sizeof(ccSaveData), volumeNum)) == 5) {
-            result = 0x2000 | SAVE_READ_FAILED;
-        }
-#else
         if (port == 0) {
             result = 0x10000 | SAVE_READING_1;
         }
-#endif
         else {
-#ifdef VERSION_JP
-            unsigned short sum0;
-            info = saveSys->GetInfo(fileNum);
-            SlotChecksum(sum0, sd, sizeof(ccSaveData));
-            unsigned short sum1 = info->sum;
-            if (sum1 == sum0) {
-                *saveData = *sd;
-                result = SAVE_READ_RESULT;
-            }
-            else {
-                result = 0x2000 | SAVE_DATA_CORRUPT;
-            }
-#else
             result = 0x10000 | SAVE_READING_2;
-#endif
         }
 
-#ifndef VERSION_JP
-#ifdef VERSION_KR
-        sd = static_cast<unsigned char*>(ccMalloc(SAVE_SLOT_BYTES));
-#elif defined(VERSION_PAL)
         // The message shows for a few frames before the card is read
         if (loadWait < 0 || loadWait > LOAD_WAIT) {
             loadWait = 1;
@@ -1088,23 +1052,44 @@ void ccSaveSys::MainProccess()
         if (loadWait > 0) {
             return;
         }
+#endif
 
         proccess = 1;
 
+#ifdef VERSION_JP
+        if (game) {
+            game->gameCntStop = 1;
+        }
+        result = 0x10000 | SAVE_READING_1;
+
+        sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
+#elif defined(VERSION_KR)
+        sd = static_cast<unsigned char*>(ccMalloc(SAVE_SLOT_BYTES));
+#elif defined(VERSION_PAL)
         sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
 #else
+        if (game) {
+            game->gameCntStop = 1;
+        }
+        if (port == 0) {
+            result = 0x10000 | SAVE_READING_1;
+        }
+        else {
+            result = 0x10000 | SAVE_READING_2;
+        }
+
         sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
 #endif
         if ((ret = ccMc->DataRead(port, 0, fileNum, sd, SAVE_SLOT_BYTES, volumeNum)) == 5) {
-#ifdef VERSION_PAL
+#if defined(VERSION_JP) || defined(VERSION_US)
+            result = 0x2000 | SAVE_READ_FAILED;
+#else
             if (!mcDataBroken) {
                 result = 0x2000 | SAVE_DATA_CORRUPT;
             }
             else {
                 result = 0x2000 | SAVE_READ_FAILED;
             }
-#else
-            result = 0x2000 | SAVE_READ_FAILED;
 #endif
         }
         else {
@@ -1125,7 +1110,6 @@ void ccSaveSys::MainProccess()
                 result = 0x2000 | SAVE_DATA_CORRUPT;
             }
         }
-#endif
 
         ccFree(sd);
         if (game) {
@@ -1178,9 +1162,6 @@ void ccSaveSys::MainProccess()
         }
 #endif
         else {
-#ifdef VERSION_JP
-            unsigned short sum0;
-#endif
             info = saveSys->GetInfoPrev(fileNum);
 #ifdef VERSION_JP
             SlotChecksum(sum0, sd, sizeof(ccSaveData));
@@ -1247,29 +1228,13 @@ void ccSaveSys::MainProccess()
         break;
     case 12:
     case 13: {
-#ifdef VERSION_JP
-        unsigned short sum0;
-        unsigned char* sdc;
-        int im;
-        int i;
-#endif
         proccess = 1;
 
         if (game) {
             game->gameCntStop = 1;
         }
 
-#ifdef VERSION_JP
-        result = 0x10000 | SAVE_WRITING_1;
-
-        sum0 = 0;
-        sdc = (unsigned char*)saveData;
-
-        for (i = 0; i < (int)sizeof(ccSaveData); i++) {
-            im = sdc[i];
-            sum0 += im;
-        }
-#else
+#ifdef VERSION_KR
         if (port == 0) {
             result = 0x10000 | SAVE_WRITING_1;
         }
@@ -1277,11 +1242,21 @@ void ccSaveSys::MainProccess()
             result = 0x10000 | SAVE_WRITING_2;
         }
 
-#ifdef VERSION_KR
         sd = static_cast<unsigned char*>(ccMalloc(SAVE_SLOT_BYTES));
         *reinterpret_cast<ccSaveData*>(sd) = *saveData;
         *reinterpret_cast<ccSaveData4*>(sd + sizeof(ccSaveData)) = *saveData4;
 #else
+#ifdef VERSION_JP
+        result = 0x10000 | SAVE_WRITING_1;
+#else
+        if (port == 0) {
+            result = 0x10000 | SAVE_WRITING_1;
+        }
+        else {
+            result = 0x10000 | SAVE_WRITING_2;
+        }
+#endif
+
         sd = (ccSaveData*)ccMalloc(SAVE_SLOT_BYTES);
         *sd = *saveData;
         *(ccSaveData4*)(sd + 1) = *saveData4;
@@ -1289,22 +1264,16 @@ void ccSaveSys::MainProccess()
 
         SlotChecksum(sum0, sd, SAVE_SLOT_BYTES);
 
-#ifdef VERSION_PAL
+#if defined(VERSION_KR) || defined(VERSION_PAL)
         // Until the new data is written, the file holds this text
         char broken[] = "corrupted data";
         ccMc->DataWrite(port, 0, fileNum, broken, sizeof(broken));
 #endif
-#endif
 
         info = saveSys->GetInfo(fileNum);
         info->status = 1;
-#ifdef VERSION_JP
-        info->level = saveData->spcParam[0].base.level;
-        strcpy(info->name, saveData->spcParam[0].base.name);
-#else
         info->level = saveData->GetSpcParam(0)->base.level;
         strcpy(info->name, saveData->GetSpcParam(0)->base.name);
-#endif
         info->playtime = saveData->playTime;
         info->clearFlag = saveData->clearFlag;
         info->parodyFlag = saveData->parodyFlag;
@@ -1315,33 +1284,23 @@ void ccSaveSys::MainProccess()
             result = 0x2000 | SAVE_WRITE_FAILED;
         }
         else {
-#ifdef VERSION_JP
-            sd = saveData;
-            if (ccMc->DataWrite(port, 0, fileNum, sd, sizeof(ccSaveData)) == 6) {
-                result = 0x2000 | SAVE_WRITE_FAILED;
-            }
-#elif defined(VERSION_PAL)
             if (ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) == 6) {
+#if defined(VERSION_JP) || defined(VERSION_US)
+                result = 0x2000 | SAVE_WRITE_FAILED;
+#else
                 if (ccMc->CheckFull(port, 0)) {
                     result = 0x2000 | SAVE_CARD_FULL;
                 }
                 else {
                     result = 0x2000 | SAVE_WRITE_FAILED;
                 }
-            }
-#else
-            if (ccMc->DataWrite(port, 0, fileNum, sd, SAVE_SLOT_BYTES) == 6) {
-                result = 0x2000 | SAVE_WRITE_FAILED;
-            }
 #endif
+            }
             else {
                 result = 0x1000 | SAVE_WRITE_DONE;
             }
         }
-
-#ifndef VERSION_JP
         ccFree(sd);
-#endif
         if (game) {
             game->gameCntStop = 0;
         }
@@ -1628,9 +1587,7 @@ ccSaveData::ccSaveData()
 {
     char* sdc;
     int i;
-#ifndef VERSION_JP
     saveData4 = new ccSaveData4;
-#endif
     sdc = (char*)this;
     for (i = 0; i < sizeof(ccSaveData); i++) {
         sdc[i] = 0;
@@ -1640,21 +1597,14 @@ ccSaveData::ccSaveData()
 
 ccSaveData::~ccSaveData()
 {
-#ifndef VERSION_JP
     delete saveData4;
     saveData4 = 0;
-#endif
 }
 
 ccSaveData* saveData;
-#ifdef VERSION_JP
-static char ccsNameList[18][32];
-static char spcNameList[17][24];
-#else
 ccSaveData4* saveData4;
 static char ccsNameList[21][32];
 static char spcNameList[20][24];
-#endif
 
 void ccSaveData::Init(int flag)
 {
@@ -1674,24 +1624,6 @@ void ccSaveData::Init(int flag)
     for (j = 0; j < 320; j++) {
         impItemList[j] = 0;
     }
-
-#ifdef VERSION_JP
-    for (i = 0; i < 18; i++) {
-        il = itemList[i];
-        for (j = 0; j < 40; j++) {
-            il->id = -1;
-            il->category = -1;
-            il->num = 0;
-            il++;
-        }
-
-        sl = skillList[i];
-        for (j = 0; j < 20; j++) {
-            *sl = -1;
-            sl++;
-        }
-    }
-#else
     for (i = 0; i < 21; i++) {
         il = GetItemList(i);
         for (j = 0; j < 40; j++) {
@@ -1706,14 +1638,12 @@ void ccSaveData::Init(int flag)
             sl++;
         }
     }
-#endif
     partyMemberFlag = 0;
     partyMemberCall = 0x3FFFE;
     partyMemberExp = 0;
     partyMemberSave = 0;
     townMoveFlag = 1;
     lastTown = 0;
-
 #ifdef VERSION_PAL
     assignPADaction = 0x40;
 #elif defined(VERSION_US)
@@ -1726,7 +1656,6 @@ void ccSaveData::Init(int flag)
     assignPADchat = 0x80;
     assignPADoption = 0x800;
     assignPADmap = 0x100;
-
 #ifdef VERSION_PAL
     assignPADok = 0x40;
     assignPADcancel = 0x10;
@@ -1796,12 +1725,7 @@ void ccSaveData::Init(int flag)
     for (i = 0; i < 3; i++) {
         dtWallpaperList[i] = 0;
     }
-
-#ifdef VERSION_JP
-    dtBgm = MAX_WAVE_NUM;
-#else
     dtBgm = Default_WAVE_NUM;
-#endif
     for (i = 0; i < 3; i++) {
         dtBgmList[i] = 0;
     }
@@ -1850,16 +1774,9 @@ void ccSaveData::Init(int flag)
         g->type[0] = g->type[1] = g->type[2] = 0;
         g->foodNum = -1;
     }
-
-#ifdef VERSION_JP
-    for (i = 0; i < 18; i++) {
-        talkNum[i] = 0;
-    }
-#else
     for (i = 0; i < 21; i++) {
         SetTalkNum(i, 0);
     }
-#endif
     timeIdolRank = -1;
     for (i = 0; i < 5; i++) {
         for (j = 0; j < 2; j++) {
@@ -1879,12 +1796,6 @@ void ccSaveData::Init(int flag)
     circleCount = 0;
     circleCompleteFieldCount = 0;
     circleCompleteDungeonCount = 0;
-
-#ifdef VERSION_JP
-    for (i = 0; i < 77; i++) {
-        pcTradeCount[i] = -1;
-    }
-#else
     for (i = 1; i < 21; i++) {
         SetTradeCount(4, i, -1);
     }
@@ -1900,7 +1811,6 @@ void ccSaveData::Init(int flag)
     SetTradeCount(8, 183, -1);
     SetTradeCount(8, 121, -1);
     SetTradeCount(8, 120, -1);
-#endif
     for (i = 0; i < 313; i++) {
         enemyKillCount[i] = 0;
         enemyKillArea[i][0] = -1;
@@ -1908,16 +1818,6 @@ void ccSaveData::Init(int flag)
         enemyKillArea[i][2] = -1;
         enemyKillArea[i][3] = -1;
     }
-
-#ifdef VERSION_JP
-    for (i = 0; i < 17; i++) {
-        partyTime[i] = 0;
-    }
-
-    for (i = 0; i < 17; i++) {
-        spcPresent[i] = 0;
-    }
-#else
     // Retail starts at 0, clearing the int before partyTime
     for (i = 0; i < 20; i++) {
         SetPartyTime(i, 0);
@@ -1925,7 +1825,6 @@ void ccSaveData::Init(int flag)
     for (i = 0; i < 20; i++) {
         SetSpcPresent(i, 0);
     }
-#endif
     itemBoxCount = 0;
     itemObjCount = 0;
     symbolCount = 0;
@@ -1941,11 +1840,11 @@ void ccSaveData::Init(int flag)
     mapMode[0] = 0;
     mapMode[1] = 0;
     mapMode[2] = 0;
-#ifndef VERSION_JP
     if (!flag) {
+#ifndef VERSION_JP
         strWinMode = 1;
-    }
 #endif
+    }
     cameraMode = 3;
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 3; j++) {
@@ -1954,10 +1853,7 @@ void ccSaveData::Init(int flag)
             pgRacePrize[i][j] = 0;
         }
     }
-
-#ifndef VERSION_JP
     saveData4->InitItemComplete();
-#endif
 }
 
 #ifdef VERSION_PAL
@@ -1981,12 +1877,6 @@ void ccSaveData::NewGame(int f)
     ccCharBaseParam* base;
     char* nl;
 
-#ifdef VERSION_JP
-    for (i = 0; i < 18; i++) {
-        s = &charTbl[i];
-
-        d = &spcParam[i];
-#else
 #ifdef VERSION_PAL
     ResetMailAndPad();
 #endif
@@ -1994,7 +1884,6 @@ void ccSaveData::NewGame(int f)
         s = &charTbl[i];
 
         d = GetSpcParam(i);
-#endif
 
         d->base = s->base;
         d->maxHP = s->maxHP;
@@ -2067,11 +1956,31 @@ void ccSaveData::NewGame(int f)
         AddItem(0, 15, 5, 1);
     }
     if (!f) {
-#ifdef VERSION_JP
-        AddItem(0, 15, 70, 1);
-#else
         AddItem(0, 15, 0x46, 1);
+#ifndef VERSION_JP
         for (i = 0; i <= 5; i++) {
+            AddItem(0, 15, i, 2);
+        }
+        for (i = 0x1A; i <= 0x29; i++) {
+            AddItem(0, 15, i, 5);
+        }
+#endif
+    }
+    if (!f) {
+        AddItem(0, 15, 0x11D, 1);
+        webnewsList[19] = 3;
+        webnewsList[20] = 3;
+        webnewsList[21] = 3;
+        webnewsList[22] = 3;
+        mailList[57] = 0;
+        mailList[56] = 0;
+        mailList[58] = 0;
+        mailList[59] = 0;
+        mailList[60] = 0;
+        mailList[62] = 0;
+        mailList[63] = 0;
+#ifndef VERSION_JP
+        for (i = 0; i <= 8; i++) {
             AddItem(0, 15, i, 2);
         }
         for (i = 0x1A; i <= 0x29; i++) {
@@ -2097,34 +2006,6 @@ void ccSaveData::LoadGame()
     char* nl;
     int j;
 
-#ifdef VERSION_JP
-    for (i = 0; i < 18; i++) {
-        base = &spcParam[i].base;
-        if (i == 0) {
-            base->name = plName;
-        }
-        else {
-            base->name = spcNameList[i - 1];
-        }
-
-        s = &charTbl[i];
-
-        nl = ccsNameList[i];
-        if (s->base.ccsname) {
-            for (j = 0; j < 32; j++) {
-                if (!(nl[j] = s->base.ccsname[j])) {
-                    break;
-                }
-            }
-        }
-        else {
-            nl[0] = 0;
-        }
-        base->ccsname = nl;
-
-        spcParam[i].velocity = s->velocity;
-    }
-#else
 #ifdef VERSION_PAL
     ResetMailAndPad();
 #endif
@@ -2154,7 +2035,6 @@ void ccSaveData::LoadGame()
 
         GetSpcParam(i)->velocity = s->velocity;
     }
-#endif
 
     SetDefaultWord();
 
@@ -2176,37 +2056,6 @@ void ccSaveData::ConvGame()
     ccItemList* il;
     short* sl;
 
-#ifdef VERSION_JP
-    for (i = 1; i < 18; i++) {
-        if (!(partyMemberFlag & (1 << i))) {
-            s = &charTbl[i];
-            d = &spcParam[i];
-
-            d->base = s->base;
-            d->maxHP = s->maxHP;
-            d->maxSP = s->maxSP;
-            d->elm = s->elm;
-            d->equipment = s->equipment;
-            d->velocity = s->velocity;
-            d->job = s->job;
-            d->friendship = s->friendship;
-
-            il = itemList[i];
-            for (j = 0; j < 40; j++) {
-                il->id = -1;
-                il->category = -1;
-                il->num = 0;
-                il++;
-            }
-
-            sl = skillList[i];
-            for (j = 0; j < 20; j++) {
-                *sl = -1;
-                sl++;
-            }
-        }
-    }
-#else
 #ifdef VERSION_PAL
     ResetMailAndPad();
 #endif
@@ -2236,7 +2085,6 @@ void ccSaveData::ConvGame()
             }
         }
     }
-#endif
     LoadGame();
     saveData->InitTradeItem();
     newGameFlag = 2;
@@ -2424,26 +2272,6 @@ void ccSaveData::InitSpcParam()
     ccSpcParam* spc;
     ccItemList* il;
     if (newGameFlag == 0 || newGameFlag == 2) {
-#ifdef VERSION_JP
-        for (i = 1; i < 18; i++) {
-            if (newGameFlag == 0 || !(partyMemberFlag & (1 << i))) {
-                ChangeEquipment(i, ccGetJobWeaponCategory(spcParam[i].job), -1);
-                ChangeEquipment(i, 6, -1);
-                ChangeEquipment(i, 7, -1);
-                ChangeEquipment(i, 8, -1);
-                ChangeEquipment(i, 9, -1);
-
-                il1 = spcDefaultItemList[i];
-
-                for (j = 0; j < 10; j++) {
-                    if (il1->category >= 0) {
-                        AddItem(i, il1->category, il1->id, il1->num);
-                    }
-                    il1++;
-                }
-            }
-        }
-#else
         for (i = 1; i < 21; i++) {
             if (newGameFlag == 0 || !(partyMemberFlag & (1 << i)) || i == 2) {
                 ChangeEquipment(i, ccGetJobWeaponCategory(GetSpcParam(i)->job), -1);
@@ -2462,15 +2290,10 @@ void ccSaveData::InitSpcParam()
                 }
             }
         }
-#endif
     }
 
     if (newGameFlag == 0) {
-#ifdef VERSION_JP
-        spc = &spcParam[0];
-#else
         spc = GetSpcParam(0);
-#endif
 
         ChangeEquipment(0, ccGetJobWeaponCategory(spc->job), -1);
         ChangeEquipment(0, 6, -1);
@@ -2495,40 +2318,20 @@ void ccSaveData::InitSpcParam()
         if (parodyFlag) {
             switch (volumeNum) {
             default:
-#ifdef VERSION_JP
-                spcParam[0].base.level = 1;
-                ccSetLevelParam(&spcParam[0], 20);
-#else
                 GetSpcParam(0)->base.level = 1;
                 ccSetLevelParam(GetSpcParam(0), 20);
-#endif
                 break;
             case 2:
-#ifdef VERSION_JP
-                spcParam[0].base.level = 30;
-                ccSetLevelParam(&spcParam[0], 50);
-#else
                 GetSpcParam(0)->base.level = 30;
                 ccSetLevelParam(GetSpcParam(0), 50);
-#endif
                 break;
             case 3:
-#ifdef VERSION_JP
-                spcParam[0].base.level = 50;
-                ccSetLevelParam(&spcParam[0], 70);
-#else
                 GetSpcParam(0)->base.level = 50;
                 ccSetLevelParam(GetSpcParam(0), 70);
-#endif
                 break;
             case 4:
-#ifdef VERSION_JP
-                spcParam[0].base.level = 70;
-                ccSetLevelParam(&spcParam[0], 90);
-#else
                 GetSpcParam(0)->base.level = 70;
                 ccSetLevelParam(GetSpcParam(0), 90);
-#endif
                 break;
             }
             AddItem(0, 15, 0, 50);
@@ -2552,27 +2355,16 @@ void ccSaveData::SetSpcBaseMsg()
     int i;
     ccCharBaseParam* base;
 
-#ifdef VERSION_JP
-    for (i = 1; i < 18; i++) {
-        base = &spcParam[i].base;
-        base->msg = spcMsgTbl[i];
-    }
-#else
     for (i = 1; i < 21; i++) {
         base = &GetSpcParam(i)->base;
         base->msg = spcMsgTbl[i];
     }
-#endif
 }
 
 void ccSaveData::SetSpcItemTown()
 {
     int i;
-#ifdef VERSION_JP
-    for (i = 1; i < 18; i++) {
-#else
     for (i = 1; i < 21; i++) {
-#endif
         if ((partyMemberFlag & (1 << i)) && (partyMemberCall & (1 << i))) {
             int j;
             ccItemList* il;
@@ -2583,11 +2375,7 @@ void ccSaveData::SetSpcItemTown()
             int dn;
             int vp;
             int vpn;
-#ifdef VERSION_JP
-            il0 = itemList[i];
-#else
             il0 = GetItemList(i);
-#endif
 
             il1 = spcDefaultItemList[i];
             spc = GetSpcParam(i);
@@ -2638,11 +2426,7 @@ void ccSaveData::SetSpcItemTown()
                         }
                     }
                     if (vpn >= 0) {
-#ifdef VERSION_JP
-                        il = (ccItemList*)saveData->itemList[i] + vpn;
-#else
                         il = saveData->GetItemList(i) + vpn;
-#endif
                         int pr;
                         pr = spc->base.gold + il->num * vp / 2;
                         if (pr > 9999999) {
@@ -2682,33 +2466,6 @@ void ccSaveData::SetSpcItemTown()
 
 void ccSaveData::InitTradeItem()
 {
-#ifdef VERSION_JP
-    for (int i = 1; i < 18; i++) {
-        ccItemList* il;
-        ccTradeList* tl;
-        int j;
-        il = spcTradeList[i - 1];
-        tl = spcDefTradeList[i - 1];
-        for (j = 0; j < 16; j++) {
-            *il = tl->lst;
-            tl++;
-            il++;
-        }
-    }
-
-    for (int i = 0; i < 48; i++) {
-        ccItemList* il;
-        ccTradeList* tl;
-        int j;
-        il = npcTradeList[i];
-        tl = npcDefTradeList[i];
-        for (j = 0; j < 16; j++) {
-            *il = tl->lst;
-            tl++;
-            il++;
-        }
-    }
-#else
     ccItemList* il;
     ccTradeList* tl;
     for (int i = 1; i < 21; i++) {
@@ -2739,7 +2496,6 @@ void ccSaveData::InitTradeItem()
             il++;
         }
     }
-#endif
 
     for (int i = 0; i < 24; i++) {
         int j;
@@ -2756,13 +2512,6 @@ void ccSaveData::InitTradeItem()
 
 void ccSaveData::SetTradeItemTown()
 {
-#ifdef VERSION_JP
-    for (int i = 1; i < 18; i++) {
-        ccItemList* il;
-        ccTradeList* tl;
-        int j;
-        il = spcTradeList[i - 1];
-#else
     ccItemList* il;
     ccTradeList* tl;
     ccItemList* ilt;
@@ -2770,7 +2519,6 @@ void ccSaveData::SetTradeItemTown()
     for (int i = 1; i < 21; i++) {
         int j;
         il = GetSpcTradeList(i - 1);
-#endif
         tl = spcDefTradeList[i - 1];
         for (j = 0; j < 16; j++) {
             if (tl->sw) {
@@ -2781,15 +2529,6 @@ void ccSaveData::SetTradeItemTown()
         }
     }
 
-#ifdef VERSION_JP
-    for (int i = 0; i < 48; i++) {
-        ccItemList* il;
-        ccTradeList* tl;
-        int j;
-        il = npcTradeList[i];
-        tl = npcDefTradeList[i];
-        for (j = 0; j < 15; j++) {
-#else
     for (int i = 0; i < 54; i++) {
         int j;
         if (i >= 48) {
@@ -2803,7 +2542,6 @@ void ccSaveData::SetTradeItemTown()
 
         ilt = il;
         for (j = 0; j < 15; j++) {
-#endif
             if (tl->sw) {
                 *il = tl->lst;
             }
@@ -2901,14 +2639,8 @@ void ccSaveData::SetTradeItemTown()
                     }
                 }
                 if (im == 0) {
-#ifdef VERSION_JP
-                    ccItemList* ilt;
-#endif
                     int j;
                     im = 0;
-#ifdef VERSION_JP
-                    ilt = npcTradeList[i];
-#endif
                     for (j = 0; j < 15; j++) {
                         if (ilt->category == ca && ilt->id == id) {
                             im++;
@@ -2995,11 +2727,7 @@ int ccCheckSkillCount(ccEquipment* eq, int sn, ccSpcParam* d)
 
 int ccSaveData::GetEquipmentNum(int id, int type)
 {
-#ifdef VERSION_JP
-    ccSpcParam* d = &spcParam[id];
-#else
     ccSpcParam* d = GetSpcParam(id);
-#endif
     ccEquipment* eq = &d->equipment;
     return ccGetEquipmentNum(eq, type);
 }
@@ -3037,15 +2765,9 @@ int ccGetEquipmentNum(ccEquipment* eq, int type)
 
 void ccSaveData::ChangeEquipment(int id, int type, int e)
 {
-#ifdef VERSION_JP
-    ccSpcParam* d = &spcParam[id];
-    ccEquipment* eq = &d->equipment;
-    ccChangeEquipment(eq, skillList[id], type, e, d);
-#else
     ccSpcParam* d = GetSpcParam(id);
     ccEquipment* eq = &d->equipment;
     ccChangeEquipment(eq, GetSkillList(id), type, e, d);
-#endif
 }
 
 void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* d)
@@ -3145,11 +2867,7 @@ void ccChangeEquipment(ccEquipment* eq, short* sl, int type, int e, ccSpcParam* 
 
 void ccSaveData::AddSkill(int pid, int n)
 {
-#ifdef VERSION_JP
-    ccAddSkill(skillList[pid], n);
-#else
     ccAddSkill(GetSkillList(pid), n);
-#endif
 }
 
 void ccAddSkill(short* sl, int n)
@@ -3228,11 +2946,7 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
         impItemList[iid] = n;
     }
     else {
-#ifdef VERSION_JP
-        il0 = itemList[pid];
-#else
         il0 = GetItemList(pid);
-#endif
         il1 = 0;
 
         for (int i = 0; i < 40; i++) {
@@ -3261,11 +2975,7 @@ void ccSaveData::AddItem(int pid, int ca, int iid, int n)
             il1->num = in;
         }
 
-#ifdef VERSION_JP
-        il0 = itemList[pid];
-#else
         il0 = GetItemList(pid);
-#endif
 
         for (int c = 0; c < 15; c++) {
             ca = addItemCategoryTbl[c][0];
@@ -3316,11 +3026,7 @@ int ccSaveData::GetItemNum(int pid, int ca, int iid)
         ret = impItemList[iid];
     }
     else {
-#ifdef VERSION_JP
-        il = itemList[pid];
-#else
         il = GetItemList(pid);
-#endif
         for (i = 0; i < 40; i++) {
             if (il->id == iid && il->category == ca) {
                 ret = il->num;
@@ -3340,11 +3046,7 @@ int ccSaveData::GetItemSlot(int pid)
 
     ret = -1;
 
-#ifdef VERSION_JP
-    il = itemList[pid];
-#else
     il = GetItemList(pid);
-#endif
     for (i = 0; i < 40; i++) {
         if (il->id < 0 && il->category < 0) {
             ret = i;
@@ -3389,11 +3091,7 @@ void ccSaveData::DelItem(int pid, int ca, int iid, int n)
         impItemList[iid] = n0;
     }
     else {
-#ifdef VERSION_JP
-        il = itemList[pid];
-#else
         il = GetItemList(pid);
-#endif
         for (i = 0; i < 40; i++) {
             if (il->id == iid && il->category == ca) {
                 if (il->num > n) {
@@ -3525,11 +3223,7 @@ void ccSaveData::AddFriendship(int sid, int num)
 {
     int lim[5] = { 1000, 250, 500, 750, 1000 };
     ccSpcParam* d;
-#ifdef VERSION_JP
-    d = &spcParam[sid];
-#else
     d = GetSpcParam(sid);
-#endif
     d->friendship += num;
     if (d->friendship < 0) {
         d->friendship = 0;
@@ -3543,27 +3237,12 @@ void ccSaveData::DelSpcTradeList(int pid, int n)
 {
     ccItemList* il;
 
-#ifdef VERSION_JP
-    il = &spcTradeList[pid][n];
-#else
     il = &GetSpcTradeList(pid)[n];
-#endif
     il->category = -1;
     il->id = -1;
     il->num = 0;
 }
 
-#ifdef VERSION_JP
-void ccSaveData::DelNpcTradeList(int pid, int n)
-{
-    ccItemList* il;
-
-    il = &npcTradeList[pid][n];
-    il->category = -1;
-    il->id = -1;
-    il->num = 0;
-}
-#else
 void ccSaveData::DelNpcTradeList(int id, int n)
 {
     ccItemList* il;
@@ -3573,7 +3252,6 @@ void ccSaveData::DelNpcTradeList(int id, int n)
     il->id = -1;
     il->num = 0;
 }
-#endif
 
 void ccSaveData::CheckWriteBbs(int& t, int& m)
 {
@@ -3754,16 +3432,12 @@ int ccSaveData::CheckTradeCount(int charType, int id)
 
     ret = -1;
     if (charType & 4) {
-#ifdef VERSION_JP
-        ret = pcTradeCount[id - 1];
-#else
         if (id >= 18) {
             ret = saveData4->pcTradeCount[id - 18];
         }
         else {
             ret = pcTradeCount[id - 1];
         }
-#endif
     }
     else if (charType & 0x18) {
         if (id >= 30 && id < 66) {
@@ -3772,8 +3446,6 @@ int ccSaveData::CheckTradeCount(int charType, int id)
         else if (id >= 66 && id < 80) {
             ret = pcTradeCount[id - 13];
         }
-
-#ifndef VERSION_JP
         else if (id == 181) {
             ret = saveData4->pcTradeCount[3];
         }
@@ -3792,12 +3464,10 @@ int ccSaveData::CheckTradeCount(int charType, int id)
         else if (id == 120) {
             ret = saveData4->pcTradeCount[8];
         }
-#endif
     }
     return ret;
 }
 
-#ifndef VERSION_JP
 void ccSaveData::SetTradeCount(int charType, int id, int n)
 {
     if (charType & 4) {
@@ -3835,20 +3505,12 @@ void ccSaveData::SetTradeCount(int charType, int id, int n)
         }
     }
 }
-#endif
 
 void ccSaveData::AddTradeCount(int charType, int id)
 {
     int idn;
 
-#ifdef VERSION_JP
-    idn = 0;
-#endif
-
     if (charType & 4) {
-#ifdef VERSION_JP
-        idn = id - 1;
-#else
         if (id >= 18) {
             saveData4->AddTradeCount(id - 18);
         }
@@ -3858,29 +3520,22 @@ void ccSaveData::AddTradeCount(int charType, int id)
                 pcTradeCount[id - 1] = 99;
             }
         }
-#endif
     }
     else if (charType & 0x18) {
         if (id >= 30 && id < 66) {
             idn = id - 13;
-#ifndef VERSION_JP
             pcTradeCount[idn]++;
             if (pcTradeCount[idn] > 99) {
                 pcTradeCount[idn] = 99;
             }
-#endif
         }
         else if (id >= 66 && id < 80) {
             idn = id - 13;
-#ifndef VERSION_JP
             pcTradeCount[idn]++;
             if (pcTradeCount[idn] > 99) {
                 pcTradeCount[idn] = 99;
             }
-#endif
         }
-
-#ifndef VERSION_JP
         else if (id == 181) {
             saveData4->AddTradeCount(3);
         }
@@ -3899,15 +3554,7 @@ void ccSaveData::AddTradeCount(int charType, int id)
         else if (id == 120) {
             saveData4->AddTradeCount(8);
         }
-#endif
     }
-
-#ifdef VERSION_JP
-    pcTradeCount[idn]++;
-    if (pcTradeCount[idn] > 99) {
-        pcTradeCount[idn] = 99;
-    }
-#endif
 }
 
 void ccSaveData::AddLvErosion(int n, float f)
@@ -3923,7 +3570,11 @@ void ccSaveData::AddLvErosion(int n, float f)
 
     n = erosionTbl[static_cast<int>(n + 5)];
     f *= n;
+#ifdef VERSION_JP
+    erosion += (int)f;
+#else
     erosion += static_cast<short>(static_cast<int>(f));
+#endif
     if (erosion > 100) {
         erosion = 100;
     }
@@ -4034,9 +3685,14 @@ void ccSaveData::ReadNewMail(int num)
 int ccSaveData::SetPgRaceResult(int tn, short time, short pgid)
 {
     int ret;
+#ifndef VERSION_JP
     int rtime;
+#endif
     int drn;
     pgRaceResult* pgr;
+#ifdef VERSION_JP
+    int rtime;
+#endif
     pgRaceResultTbl* pgrt;
     int i;
     int j;
@@ -4074,7 +3730,6 @@ int ccSaveData::SetPgRaceResult(int tn, short time, short pgid)
     return ret;
 }
 
-#ifndef VERSION_JP
 ccItemList* ccSaveData::GetItemList(int id)
 {
     ccItemList* il;
@@ -4181,16 +3836,22 @@ void ccSaveData::SetTalkNum(int id, int n)
     }
 }
 
+#ifndef VERSION_JP
 static inline int GetPartyTimeEx(ccSaveData4* ex, int n)
 {
     return ex->partyTime[n];
 }
+#endif
 
 int ccSaveData::CheckPartyTime(int id)
 {
     int pt;
     if (id >= 18) {
+#ifdef VERSION_JP
+        pt = saveData4->partyTime[id - 18];
+#else
         pt = GetPartyTimeEx(saveData4, id - 18);
+#endif
     }
     else {
         pt = partyTime[id - 1];
@@ -4230,16 +3891,22 @@ void ccSaveData::AddPartyTime(int id)
     }
 }
 
+#ifndef VERSION_JP
 static inline int GetSpcPresentEx(ccSaveData4* ex, int n)
 {
     return ex->spcPresent[n];
 }
+#endif
 
 int ccSaveData::CheckSpcPresent(int id)
 {
     int pt;
     if (id >= 18) {
+#ifdef VERSION_JP
+        pt = saveData4->spcPresent[id - 18];
+#else
         pt = GetSpcPresentEx(saveData4, id - 18);
+#endif
     }
     else {
         pt = spcPresent[id - 1];
@@ -4384,7 +4051,6 @@ int ccSaveData4::CheckItemComplete(int ca, int id)
 
     return ret;
 }
-#endif
 
 char* ccGetItemName(int category, int id)
 {

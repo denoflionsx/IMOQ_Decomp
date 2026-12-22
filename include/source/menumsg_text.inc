@@ -36,8 +36,8 @@ char* vibrationMenuInfo[2] = {
 };
 
 char* datadrainDemoMenuInfo[2] = {
-    "Demo will run during data drain.\0\0\0",
-    "Demo will not run during data drain.\0\0",
+    "Demo will run during Data Drain.\0\0\0",
+    "Demo will not run during Data Drain.\0\0",
 };
 
 char* ctrlMenuHelp[4] = {
@@ -139,9 +139,9 @@ char* targetMenuInfo = "Select target you wish to use \0.\0\0";
 
 char* targetMenuWarn = "No target in range.\0\0\0";
 
-char* targetMenuDrainWarn = "Cannot data drain!\0Must #YPROTECT BREAK#W the enemy!\0\0";
+char* targetMenuDrainWarn = "Cannot Data Drain!\0Must #YPROTECT BREAK#W the enemy!\0\0";
 
-char* dataDrainWarn = "#YViral infection#W has spread!\0#YData drain out of control!#W\0Everyone's #YHP and SP has recovered#W!\0#YPhysical Attack#W is down!\0#YPhysical Defense#W is down!\0#YPhysical Accuracy#W is down!\0#YMagical Attack#W is down!\0#YMagical Defense#W is down!\0#YMagical Accuracy#W is down!\0#YDuk Lei#W is cast!\0#YSuvi Lei#W is cast!\0#YDek Do#W is cast!\0#YMiu Lei#W is cast!\0#YRanki Lei#W is cast!\0#YMumyn Lei#W is cast!\0#YMaj Lei#W is cast!\0#YDuk Lei#W is cast on all!\0#YSuvi Lei#W is cast on all!\0#YDek Do#W is cast on all!\0#YMiu Lei#W is cast on all!\0#YRanki Lei#W is cast on all!\0#YMumyn Lei#W is cast on all!\0#YMaj Lei#W is cast on all!\0#YHP is drained#W from all!\0#YSP is drained#W from all!\0#Y200 EXP#W is lost!\0#Y400 EXP#W is lost!\0#Y600 EXP#W is lost!\0#Y800 EXP#W is lost!\0#Y1000 EXP#W is lost!\0Everyone's #YHP and SP is 1#W!\0 disappeared!\0#RSYSTEM ERROR#W\0But nothing happened.\0";
+char* dataDrainWarn = "#YViral infection#W has spread!\0#YData Drain out of control!#W\0Everyone's #YHP and SP has recovered#W!\0#YPhysical Attack#W is down!\0#YPhysical Defense#W is down!\0#YPhysical Accuracy#W is down!\0#YMagical Attack#W is down!\0#YMagical Defense#W is down!\0#YMagical Accuracy#W is down!\0#YDuk Lei#W is cast!\0#YSuvi Lei#W is cast!\0#YDek Do#W is cast!\0#YMiu Lei#W is cast!\0#YRanki Lei#W is cast!\0#YMumyn Lei#W is cast!\0#YMaj Lei#W is cast!\0#YDuk Lei#W is cast on all!\0#YSuvi Lei#W is cast on all!\0#YDek Do#W is cast on all!\0#YMiu Lei#W is cast on all!\0#YRanki Lei#W is cast on all!\0#YMumyn Lei#W is cast on all!\0#YMaj Lei#W is cast on all!\0#YHP is drained#W from all!\0#YSP is drained#W from all!\0#Y200 EXP#W is lost!\0#Y400 EXP#W is lost!\0#Y600 EXP#W is lost!\0#Y800 EXP#W is lost!\0#Y1000 EXP#W is lost!\0Everyone's #YHP and SP is 1#W!\0 disappeared!\0#RSYSTEM ERROR#W\0But nothing happened.\0";
 
 char* dataDrainEvolutionStr[11][4] = {
     { "!!!!!\0The bracelet is shining...!!!\0\0", "Bracelet enhanced by Book of 1000!\0\0\0", "#GRyu Book I#W is generated\0by the bracelet.\0\0", "#GRyu Book I#W is added to the\0#YKey Items#W list.\0\0" },
@@ -445,7 +445,7 @@ char* cheatHpStr = "01*#4>67%:";
 
 char* newMailStr = "You have new mail.";
 
-char* kyviaStatusStr = "Physical Tol.\0Magic Tol.\0Earth Tol.\0Water Tol.\0Fire Tol.\0Wood Tol.\0Thunder Tol.\0Darkness Tol.\0";
+char* kyviaStatusStr = "Physical Tol.\0Magic Tol.\0Earth Tol.\0Water Tol.\0Fire Tol.\0Wood Tol.\0Thunder Tol.\0Darkness Tol.\0Supreme Defense\0";
 
 char* pgRaceMenuHelp[8] = {
     "It costs 100GP to participate.\0Proceed?\0\0",
@@ -559,7 +559,7 @@ char* gateWordListMsg[133] = {
     "Area designated by Helba.\0To meet her you must go alone.\0\0",
     "According to Helba's research,\0this area's capacity is expanding.\0Possibly one of the 8 Phases.\0",
     "Area requested by Lios to\0investigate.\0Data pollution is advancing.\0",
-    "Must get the Virus Core without\0data drain in order to get help\0from Lios.\0",
+    "Must get the Virus Core without\0Data Drain in order to get help\0from Lios.\0",
     "Known as the Cursed Area from\0a post on the Board.\0\0",
     "Area posted on the Board where\0a mysterious room was witnessed.\0\0",
     "Area challenged by the Golden\0Goblin to play tag.\0Eleventh Round\0",
@@ -608,7 +608,7 @@ char* gateWordListMsg[133] = {
     "Keyword on the Board.\0A red wand is witnessed here.\0\0",
     "Keyword on the Board.\0A player is calling for Subaru.\0Will she appear?\0",
     "Area invited by Terajima Ryoko.\0There is an interesting item.\0\0",
-    "Area invited by both BlackRose\0and Terajima Ryoko. I have a bad feeling\0about this...\0",
+    "Area invited by both BlackRose\0and Terajima Ryoko. I have a bad\0feeling about this...\0",
     "Keyword from Aura's mail.\0A new life is about to be born in\0this area.\0",
     "Dummy Message\0\0\0",
     "Dummy Message\0\0\0",

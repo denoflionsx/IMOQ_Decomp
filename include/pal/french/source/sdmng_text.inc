@@ -10,7 +10,7 @@ static char* saveSysMsgTYPE_2 = "Pas de memory card (8MB) (pour\0PlayStation%E2)
 static char* saveSysMsgMEMFULL = "Espace insuffisant sur\0cette memory card (8MB) (pour\0PlayStation%E2).\0\0";
 static char* saveSysMsgMEMFULL_1 = "Espace insuffisant sur la memory card\0(8MB) (pour PlayStation%E2) dans\0la fente pour MEMORY CARD N°1.\0\0";
 static char* saveSysMsgMEMFULL_2 = "Espace insuffisant sur la memory card\0(8MB) (pour PlayStation%E2) dans\0la fente pour MEMORY CARD N°2.\0\0";
-static char* saveSysMsgMEMFULL2 = "Pour sauvegarder votre\0partie, au moins\0" "682 KB sont nécessaires.\0\0\0";
+static char* saveSysMsgMEMFULL2 = "Pour sauvegarder votre\0partie, au moins\0" "683 KB sont nécessaires.\0\0\0";
 static char* saveSysMsgNOFORMAT = "Cette memory card (8MB) (pour\0PlayStation%E2) n'est pas\0formatée.\0\0\0";
 static char* saveSysMsgNOFORMAT_1 = "La memory card (8MB) (pour\0PlayStation%E2) dans la fente pour\0MEMORY CARD N°1 n'est pas formatée.\0\0";
 static char* saveSysMsgNOFORMAT_2 = "La memory card (8MB) (pour\0PlayStation%E2) dans la fente pour\0MEMORY CARD N°2 n'est pas formatée.\0\0";
@@ -75,21 +75,21 @@ static char* saveSysMsgNODIR_30_LD = "Pas de données sauvegardées\0pour .hack/
 static char* saveSysMsgNODIR_40_LD = "Pas de données sauvegardées\0pour .hack//QUARANTINE\0\0\0";
 static char* saveSysMsgDATA_BRK = "Données corrompues.\0\0\0\0";
 static char* saveSysMsgNOCARD_Boot =
-    "Pas de memory card (8MB) (pour PlayStation%E2)\0insérée. Au moins 682 KB\0sont nécessaires pour sauvegarder cette partie.\0Commencer quand même ?\0";
+    "Pas de memory card (8MB) (pour PlayStation%E2)\0insérée. Au moins 683 KB\0sont nécessaires pour sauvegarder cette partie.\0Commencer quand même ?\0";
 static char* saveSysMsgMEMFULL_Boot =
     "Espace insuffisant sur la memory card (8MB) (pour\0"
     "PlayStation%E2) dans la fente pour MEMORY CARD Nº1\0ou dans la fente pour MEMORY CARD Nº2.\0"
     "Insérer une memory card (8MB) (pour PlayStation%E2)\0"
-    "avec au moins 709 KB  d'espace libre, ou créer de l'espace\0";
+    "avec au moins 683 KB  d'espace libre, ou créer de l'espace\0";
 char* saveSysMsgMEMFULL_Boot2 = "en utilisant le navigateur interne de la console.\0Commencer quand même ?\0\0\0";
 static char* saveSysMsgMEMFULL_Boot_1 =
     "Espace insuffisant sur la memory card (8MB) (pour\0"
     "PlayStation%E2) dans la fente pour MEMORY CARD Nº1.\0"
-    "Au moins 682 KB sont nécessaires pour sauvegarder\0cette partie. Commencer quand même ?\0";
+    "Au moins 683 KB sont nécessaires pour sauvegarder\0cette partie. Commencer quand même ?\0";
 static char* saveSysMsgMEMFULL_Boot_2 =
     "Espace insuffisant sur la memory card (8MB) (pour\0"
     "PlayStation%E2) dans la fente pour MEMORY CARD Nº2.\0"
-    "Au moins 682 KB sont nécessaires pour sauvegarder\0cette partie. Commencer quand même ?\0";
+    "Au moins 683 KB sont nécessaires pour sauvegarder\0cette partie. Commencer quand même ?\0";
 
 // The texts that name the slot
 static char* saveSysMsgSlot[4][2] = {

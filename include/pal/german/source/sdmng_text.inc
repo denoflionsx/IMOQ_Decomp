@@ -10,7 +10,7 @@ static char* saveSysMsgTYPE_2 = "Keine Memory Card (8MB) (für\0PlayStation%E2) 
 static char* saveSysMsgMEMFULL = "Ungenügend Platz auf\0der Memory Card (8MB) (für\0PlayStation%E2).\0\0";
 static char* saveSysMsgMEMFULL_1 = "Ungenügend Platz auf\0der Memory Card (8MB) (für\0PlayStation%E2) in MEMORY\0CARD-Steckplatz 1.\0\0";
 static char* saveSysMsgMEMFULL_2 = "Ungenügend Platz auf\0der Memory Card (8MB) (für\0PlayStation%E2) in MEMORY\0CARD-Steckplatz 2.\0\0";
-static char* saveSysMsgMEMFULL2 = "Dieses Spiel benötigt mindestens\0" "682 KB freien Speicherplatz,\0um Daten zu speichern.\0\0\0";
+static char* saveSysMsgMEMFULL2 = "Dieses Spiel benötigt mindestens\0" "683 KB freien Speicherplatz,\0um Daten zu speichern.\0\0\0";
 static char* saveSysMsgNOFORMAT = "Diese Memory Card (8MB) (für\0PlayStation%E2) ist nicht\0formatiert.\0\0\0";
 static char* saveSysMsgNOFORMAT_1 = "Die Memory Card (8MB) (für\0PlayStation%E2) in MEMORY CARD-\0Steckplatz 1 ist nicht formatiert.\0\0";
 static char* saveSysMsgNOFORMAT_2 = "Die Memory Card (8MB) (für\0PlayStation%E2) in MEMORY CARD-\0Steckplatz 2 ist nicht formatiert.\0\0";
@@ -75,23 +75,23 @@ static char* saveSysMsgNODIR_30_LD = "Keine Datei für .hack//OUTBREAK\0gefunden
 static char* saveSysMsgNODIR_40_LD = "Keine Datei für .hack//QUARANTINE\0gefunden.\0\0\0";
 static char* saveSysMsgDATA_BRK = "Daten sind beschädigt.\0\0\0\0";
 static char* saveSysMsgNOCARD_Boot =
-    "Keine Memory Card (8MB) (für PlayStation%E2) \0eingelegt. Das Spiel benötigt 682 KB freien\0Speicherplatz, um Daten zu speichern.\0Trotzdem fortfahren?\0";
+    "Keine Memory Card (8MB) (für PlayStation%E2) \0eingelegt. Das Spiel benötigt 683 KB freien\0Speicherplatz, um Daten zu speichern.\0Trotzdem fortfahren?\0";
 static char* saveSysMsgMEMFULL_Boot =
     "Ungenügend Platz auf der Memory Card (8MB) (für\0"
     "PlayStation%E2) in MEMORY CARD-Steckplatz 1\0"
     "oder MEMORY CARD-Steckplatz 2. Bitte eine Memory\0"
-    "Card (8MB) (für PlayStation%E2) mit mindestens 682 KB\0"
+    "Card (8MB) (für PlayStation%E2) mit mindestens 683 KB\0"
     "freiem Speicherplatz einstecken, oder mithilfe\0";
 char* saveSysMsgMEMFULL_Boot2 = "des konsoleneigenen Browsers Platz schaffen.\0Trotzdem mit dem Spiel beginnen?\0\0\0";
 static char* saveSysMsgMEMFULL_Boot_1 =
     "Ungenügend Platz auf der Memory Card (8MB)\0"
     "(für PlayStation%E2) in MEMORY CARD-Steckplatz 1.\0"
-    "Das Spiel benötigt 682 KB freien Speicherplatz,\0"
+    "Das Spiel benötigt 683 KB freien Speicherplatz,\0"
     "um Daten zu speichern. Trotzdem fortfahren?\0";
 static char* saveSysMsgMEMFULL_Boot_2 =
     "Ungenügend Platz auf der Memory Card (8MB)\0"
     "(für PlayStation%E2) in MEMORY CARD-Steckplatz 2.\0"
-    "Das Spiel benötigt 682 KB freien Speicherplatz,\0"
+    "Das Spiel benötigt 683 KB freien Speicherplatz,\0"
     "um Daten zu speichern. Trotzdem fortfahren?\0";
 
 // The texts that name the slot

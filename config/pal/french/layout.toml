@@ -1,11 +1,11 @@
 # Differences from config/pal/layout.toml
 [game]
-main = "HACK.03F"
+main = "HACK.04F"
 language = "french"
 
 [fonts]
-ef12x20 = { offset = 0xf3480, size = 0x7080 }
-ef8x16 = { offset = 0xfa500, size = 0x3c00 }
+ef12x20 = { offset = 0xfaf80, size = 0x7080 }
+ef8x16 = { offset = 0x102000, size = 0x3c00 }
 
 # Units linked just before another one
 [before]

@@ -616,7 +616,7 @@ ccEvMsgData strMsg1500[37] = {
 
 ccEvMsgData strMsg1610[3] = {
     { 0, "Helba", "Das Gebiet #B%2 Plaudernd\0#BSchnarrend Twins#W steht ab\0sofort unter Quarantäne.\0" },
-    { 0, "All", "Ready!\0\0\0" },
+    { 0, "Alle", "Ready!\0\0\0" },
     { 0, "BlackRose", "Wer entwickelt diese seltsamen\0Dinger überhaupt?!\0\0" },
 };
 
@@ -632,9 +632,10 @@ ccEvMsgData strMsg1620[9] = {
     { 0, "#0", "Jetzt zeigt sich der wahre\0Charakter des Spiels, das Harald\0entwickelt hat.\0\0" },
 };
 
-ccEvMsgData strMsg1800[2] = {
+ccEvMsgData strMsg1800[3] = {
     { 0, "Wiseman", "Das signalisiert den Beginn des\0Gegenangriffs.\0\0" },
     { 0, "#0", "Gegenangriff? Nein!\0\0\0" },
+    { 0, "#0", "Wir haben jetzt den wahren Sinn\0des Spiels realisiert, das\0Harald erschaffen hat.\0" },
 };
 
 ccEvMsgData strMsg1930[14] = {
@@ -685,7 +686,7 @@ ccEvMsgData strMsg1980[2] = {
     { 0, "Aura", "Nein! Lauf weg! Du kannst nicht\0gegen Cubia kämpfen...\0\0" },
 };
 
-ccEvMsgData strMsg2020[20] = {
+ccEvMsgData strMsg2020[31] = {
     { 0, "#0", "Das ist Harald?\0\0\0" },
     { 0, "BlackRose", "Was? Hey, du bist nur ein\0blöder Steinbrocken!\0\0" },
     { 0, "BlackRose", "Dann bist du also verantwortlich\0für diese\"Verdammniswelle\"!\0Also, bring es wieder in Ordnung!\0" },
@@ -706,6 +707,17 @@ ccEvMsgData strMsg2020[20] = {
     { 0, "#0", "Wir werden sie vernichten und die\0Sache beenden!\0\0\0" },
     { 0, "Aura", "Nein! Das ist doch...\0\0\0" },
     { 0, "#0", "Cubia....\0\0\0" },
+    { 0, "Harald", "W er ist d a?\0W er sei d  ih r ?\0\0" },
+    { 0, "Harald", "Mein Name ist   Ha   ral  d .\0\0\0" },
+    { 0, "Harald", "Nein.  De r  Flu ss der   Zeit\0i st  unu m keh rb ar.\0\0" },
+    { 0, "Harald", "T od ode r G ebu rt.\0\0\0" },
+    { 0, "Harald", "N ur n o ch di es e A usw ahl\0v erbl ei bt j et zt .\0\0" },
+    { 0, "Harald", "Aur a.  D as K in d de s Li ch ts.\0\0\0" },
+    { 0, "Harald", "E mma   s  To cht er.\0\0\0" },
+    { 0, "Harald", "M  ei ne     To cht er.\0\0\0" },
+    { 0, "Harald", "N ur n och ei n w en ig m eh r.\0\0\0" },
+    { 0, "Harald", "R eis en der,  n i mm di es\0zu H er ze n.\0\0" },
+    { 0, "Harald", "Es i st am d unk e lst en vo r\0d er M or gen d ämm er ung.\0\0" },
 };
 
 ccEvMsgData strMsg2021[20] = {

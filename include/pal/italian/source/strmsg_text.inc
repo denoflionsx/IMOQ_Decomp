@@ -632,9 +632,10 @@ ccEvMsgData strMsg1620[9] = {
     { 0, "#0", "Abbiamo appena compreso la regola\0chiave del gioco di Harald.\0\0" },
 };
 
-ccEvMsgData strMsg1800[2] = {
+ccEvMsgData strMsg1800[3] = {
     { 0, "Saggio", "Questo è il segnale di\0inizio del contrattacco.\0\0" },
     { 0, "#0", "Contrattacco? No!\0\0\0" },
+    { 0, "#0", "Abbiamo appena compreso la regola\0chiave del gioco creato da Harald.\0" },
 };
 
 ccEvMsgData strMsg1930[14] = {
@@ -685,7 +686,7 @@ ccEvMsgData strMsg1980[2] = {
     { 0, "Aura", "No! Devi fuggire! Non puoi\0combattere Cubia...\0\0" },
 };
 
-ccEvMsgData strMsg2020[20] = {
+ccEvMsgData strMsg2020[31] = {
     { 0, "#0", "Questo... questo è Harald?\0\0\0" },
     { 0, "BlackRose", "Cosa? Ehi, sei soltanto un\0pezzo di pietra!\0\0" },
     { 0, "BlackRose", "Tu sei il responsabile\0dell'\"Onda maledetta\", vero?\0Ebbene, sistema questo pasticcio!\0" },
@@ -706,6 +707,17 @@ ccEvMsgData strMsg2020[20] = {
     { 0, "#0", "Lo sconfiggeremo e la faremo\0finita!\0\0\0" },
     { 0, "Aura", "No... no... È...\0\0\0" },
     { 0, "#0", "Cubia....\0\0\0" },
+    { 0, "Harald", "Ch i  v a l à?\0C hi s ei?\0\0" },
+    { 0, "Harald", "Mi chiamo   Ha  ral d.\0\0\0" },
+    { 0, "Harald", "No. Il flu s so del  tempo\0è irr evers   i b il e.\0\0" },
+    { 0, "Harald", "Nas ci  ta o  m o r te.\0\0\0" },
+    { 0, "Harald", "Or a  res t ano  so lo\0que s t e du e  sc elt e.\0\0" },
+    { 0, "Harald", "Aud a l a Fi g lia della L u ce.\0\0\0" },
+    { 0, "Harald", "La fig l i a di E mma.\0\0\0" },
+    { 0, "Harald", "M i a   fi g li a.\0\0\0" },
+    { 0, "Harald", "So lo u na pi cco la cosa.\0\0\0" },
+    { 0, "Harald", "Via n da n te, tie ni sem pre\0pre se n te questo...\0\0" },
+    { 0, "Harald", "Le te ne bre so no più cu p e\0pr i ma de ll'a l ba.\0\0" },
 };
 
 ccEvMsgData strMsg2021[20] = {

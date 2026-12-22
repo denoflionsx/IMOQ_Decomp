@@ -56,18 +56,11 @@ short spcOpnCnt = 60;
 short spcCheckInBattleOld;
 short spcBattleCondition;
 
-#if defined(VERSION_KR) || defined(VERSION_PAL)
 static ccSpcChar* (*ccSpcStart[21])(int, int) = {
     ccPlayerStart,   ccFellow01Start, ccFellow02Start, ccFellow03Start, ccFellow04Start, ccFellow05Start, ccFellow06Start,
     ccFellow07Start, ccFellow08Start, ccFellow09Start, ccFellow10Start, ccFellow11Start, ccFellow12Start, ccFellow13Start,
     ccFellow14Start, ccFellow15Start, ccFellow16Start, ccFellow17Start, ccFellow18Start, ccFellow19Start, ccFellow20Start,
 };
-#else
-static ccSpcChar* (*ccSpcStart[18])(int, int) = {
-    ccPlayerStart,   ccFellow01Start, ccFellow02Start, ccFellow03Start, ccFellow04Start, ccFellow05Start, ccFellow06Start, ccFellow07Start, ccFellow08Start,
-    ccFellow09Start, ccFellow10Start, ccFellow11Start, ccFellow12Start, ccFellow13Start, ccFellow14Start, ccFellow15Start, ccFellow16Start, ccFellow17Start,
-};
-#endif
 
 // Unused
 ccFileList skillFileList[16];
@@ -1153,6 +1146,7 @@ void ccSPC::DelSpc(int listNum)
     registryNum--;
 }
 
+#ifndef VERSION_JP
 ccStream* ccSPC::AddBodyCcs(int spcID)
 {
     if (spcID < 0) {
@@ -1162,13 +1156,10 @@ ccStream* ccSPC::AddBodyCcs(int spcID)
     spcTempFileList.category = 9;
     spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
     ccLoadFLAddOne(&spcTempFileList);
-#ifdef VERSION_JP
-    return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
-#else
     ccStream* ccsc = ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
     return ccsc;
-#endif
 }
+#endif
 
 void ccSPC::DelBodyCcs(int spcID)
 {
@@ -1401,7 +1392,11 @@ void ccGetStartPositions(int f1, int f2, int f3)
     sp[0].pos[1] = sp[0].yp;
     sp[0].pos[2] = sp[0].zp;
     sp[0].pos[3] = 1.0f;
+#ifdef VERSION_JP
+    *(u_long128*)sp[0].dirc = 0;
+#else
     ZeroVector(sp[0].dirc);
+#endif
     sp[0].dirc[2] = sp[0].rot_z;
 
     for (i = 1; i < 5; i++) {
@@ -1412,14 +1407,22 @@ void ccGetStartPositions(int f1, int f2, int f3)
         n = ccPartyManager.CheckMemberID(spcID);
         if (n == -1) {
             ZERO_VECTOR(sp[i].pos);
+#ifdef VERSION_JP
+            *(u_long128*)sp[i].dirc = 0;
+#else
             ZeroVector(sp[i].dirc);
+#endif
             continue;
         }
         sp[i].pos[0] = sp[n].xp;
         sp[i].pos[1] = sp[n].yp;
         sp[i].pos[2] = sp[n].zp;
         sp[i].pos[3] = 1.0f;
+#ifdef VERSION_JP
+        *(u_long128*)sp[i].dirc = 0;
+#else
         ZeroVector(sp[i].dirc);
+#endif
         sp[i].dirc[2] = sp[n].rot_z;
     }
 }
@@ -1553,7 +1556,11 @@ void ccSPC::Sleep(int p)
     }
 
     for (i = 0; i < n; i++) {
+#ifdef VERSION_JP
+        spcID = registry[i].id;
+#else
         spcID = GetSpcID(i);
+#endif
         if (spcID != -1) {
             sp = registry[i].charPtr;
             if (sp->partyFlag == 1) {
@@ -1584,7 +1591,11 @@ void ccSPC::Wakeup(int p)
     // The early continue matters: with Infection's nested test, MWCC's optimizer keeps the
     // dead case labels of ResetArmsEffect's switch and no longer turns num into a movn.
     for (i = 0; i < n; i++) {
+#ifdef VERSION_JP
+        spcID = registry[i].id;
+#else
         spcID = GetSpcID(i);
+#endif
         if (spcID == -1) {
             continue;
         }
@@ -1745,12 +1756,24 @@ ccChar* ccSpcGetCharPtr(int n)
 }
 
 #ifdef VERSION_JP
+inline ccStream* LoadBodyCcs(int spcID)
+{
+    if (spcID < 0) {
+        return 0;
+    }
+
+    spcTempFileList.category = 9;
+    spcTempFileList.name = ccGetCharParam((unsigned short)spcID)->base.ccsname;
+    ccLoadFLAddOne(&spcTempFileList);
+    return ccStream::GetCCSAdrs(ccGetCharParam((unsigned short)spcID)->base.ccsname);
+}
+
 inline void LoadSpcEquipment(int spcID, int listNum)
 {
     ccSPCRegistry* rp;
 
     rp = &ccSpcManager.registry[listNum];
-    rp->body = ccSpcManager.AddBodyCcs(spcID);
+    rp->body = LoadBodyCcs(spcID);
     ccSpcManager.ChangeHelmet(listNum, ccGetCharParam(rp->id)->equipment.head);
     ccSpcManager.ChangeArmor(listNum, ccGetCharParam(rp->id)->equipment.body);
     ccSpcManager.ChangeGlove(listNum, ccGetCharParam(rp->id)->equipment.arm);
@@ -1934,7 +1957,6 @@ void ccAddRequestFileListSpc()
             case 0x5B:
                 gateHackingOutID = 18;
                 break;
-#ifndef VERSION_JP
             case 0x64:
                 gateHackingOutID = 19;
                 break;
@@ -1959,7 +1981,6 @@ void ccAddRequestFileListSpc()
             case 0x6C:
                 gateHackingOutID = 26;
                 break;
-#endif
             default:
                 gateHackingOutID = -1;
                 break;
@@ -2027,38 +2048,6 @@ void ccSpcCheckLevelUp()
     if (game->area == 0) {
         return;
     }
-
-#ifdef VERSION_JP
-    for (n = 1; n < 18; n++) {
-        if (saveData->IsPartyMember(n)) {
-            if (CheckPartyMemberExp(saveData, n)) {
-                if (checkPartyMenberNum(n) == -1) {
-                    p = &saveData->spcParam[n];
-                    tbl = &LevelUpParamTbl[p->base.id];
-                    elm = &p->elm;
-
-                    while (p->base.exp - 999 > 0) {
-                        p->base.exp -= 1000;
-                        p->base.level++;
-
-                        ccAddBattleAbility(&elm->battleAbility, &tbl->battleAbility, 999, 0);
-                        ccAddAttribute(&elm->attribute, &tbl->attribute, 999, 0);
-                        ccAddTolerance(&elm->tolerance, &tbl->tolerance, 999, 0);
-
-                        p->maxHP += tbl->maxHP;
-                        p->maxSP += tbl->maxSP;
-
-                        if (p->base.level >= 99) {
-                            p->base.level = 99;
-                            p->base.exp = 0;
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-    }
-#else
     for (n = 1; n < 21; n++) {
         if (saveData->IsPartyMember(n)) {
             if (CheckPartyMemberExp(saveData, n)) {
@@ -2088,7 +2077,6 @@ void ccSpcCheckLevelUp()
             }
         }
     }
-#endif
 }
 
 void ccSpcShoutOperationName()

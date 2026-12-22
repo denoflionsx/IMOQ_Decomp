@@ -38,13 +38,6 @@ void ccEnemyInfluence(ccChar* p)
     }
 }
 
-#ifdef VERSION_JP
-static inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
-{
-    a->funcNoteProcess = func;
-}
-#endif
-
 void ccEnemyCheckNote(ccAnmNote* note)
 {
     ccEnemy* ene;
@@ -186,7 +179,11 @@ unsigned char ccEnemy::main()
     if (drainFlag) {
         saveData->AddEnemyKill(eneId);
 
+#ifdef VERSION_JP
+        saveData->SetEnemyKillArea(eneId, game->server, worldman->A, worldman->B, worldman->C);
+#else
         saveData->SetEnemyKillArea(eneId, game->GetServer(), worldman->A, worldman->B, worldman->C);
+#endif
 
         clearConditionEnemy();
 
@@ -218,6 +215,15 @@ unsigned char ccEnemy::main()
     return 0;
 }
 
+#ifdef VERSION_JP
+typedef void (*ccNoteFunc)(ccAnmNote*);
+
+inline ccNoteFunc& NoteFunc(ccAnm* a)
+{
+    return a->funcNoteProcess;
+}
+#endif
+
 void ccEnemy::initEnemyCCS(ccEntry* ent)
 {
     int bid;
@@ -226,7 +232,11 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
 
     anmTbl = ent->anm;
 
+#ifdef VERSION_JP
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+#endif
 
     ccEntryChangeCLUT(ent, clump);
 
@@ -237,7 +247,7 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
     anm->SetAnm((ccAnmChunk*)GetChunk(ccsc, ent->anm[6]), 0);
 
 #ifdef VERSION_JP
-    SetNoteProcess(anm, ccEnemyCheckNote);
+    NoteFunc(anm) = ccEnemyCheckNote;
 #else
     anm->funcNoteProcess = ccEnemyCheckNote;
 #endif
@@ -246,7 +256,11 @@ void ccEnemy::initEnemyCCS(ccEntry* ent)
     if (bid >= 0) {
         ccsc2 = ent->ccsc2;
 
+#ifdef VERSION_JP
+        clump2 = new ccClump((ccClumpChunk*)ccsc2->GetChunkAdrsF("CMP_trall", 0));
+#else
         clump2 = new ccClump((ccClumpChunk*)GetChunk(ccsc2, "CMP_trall"));
+#endif
 
         anm2 = new ccAnm;
         anm2->ApplyClump(clump2, ccsc2);
@@ -434,8 +448,10 @@ inline unsigned char ccEnemy::checkSkillTarget(ccChar* t)
 }
 
 // Updates base and target direction and distance
+#ifndef VERSION_JP
 // FAKEMATCH: preserve lbp load order in MWCC 3.0b38
 #pragma opt_propagation off
+#endif
 void ccEnemy::checkEnemy()
 {
     sceVu0FVECTOR mp;
@@ -496,7 +512,9 @@ void ccEnemy::checkEnemy()
     }
 }
 
+#ifndef VERSION_JP
 #pragma opt_propagation reset
+#endif
 void ccEnemy::routineEnemy()
 {
     float lhp;
@@ -1213,11 +1231,7 @@ void ccEnemy::defaultThink()
 
         if (atkNum == 4 || atkNum == 5) {
             if (ccSkillRangeCheck(skillParam, targetDist)) {
-#ifdef VERSION_JP
-                targetPtr->EntryAffect(this, 5, 0, 0, 0);
-#else
                 skillTarget->EntryAffect(this, 5, 0, 0, 0);
-#endif
             }
         }
 
@@ -1310,9 +1324,7 @@ void ccEnemy::interruptThink()
         madFlag = 0;
 
         selectTarget();
-#ifndef VERSION_JP
         setAct(0);
-#endif
     }
 
     if (madFlag) {

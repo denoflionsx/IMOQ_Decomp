@@ -94,7 +94,11 @@ static unsigned short particleThreadStrFlag;
 static unsigned short p2Num;
 
 float DEG2RAD(short d);
+#ifdef VERSION_JP
+int RAD2DEG(float r);
+#else
 short RAD2DEG(float r);
+#endif
 int ccCheckCameraDeg(float* pos, short pdeg);
 
 static sceVu0FVECTOR oneVector = { 1.0f, 1.0f, 1.0f, 0.0f };
@@ -550,10 +554,6 @@ void ccParticleExplode(float* pos, float* speed, float scale, int type)
     }
 }
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
-
 // Returns 1 when a decelerating particle stops
 int ccParticleForceField::Calc(void* p)
 {
@@ -625,7 +625,12 @@ int ccParticleForceField::Calc(void* p)
             }
             tt[2] = 0.0f;
             p2->rotate[1] += param->rotate;
+#ifdef VERSION_JP
+            ss = RAD2DEG(atan2f(tt[1], tt[0]));
+            f1 = DEG2RAD(p2->rotate[1] + ss);
+#else
             f1 = DEG2RAD(p2->rotate[1] + RAD2DEG(atan2f(tt[1], tt[0])));
+#endif
             f2 = sqrtf(sceVu0InnerProduct(tt, tt));
             p2->offset[0] = tt[0] + f2 * cosf(f1);
             p2->offset[1] = tt[1] + f2 * sinf(f1);
@@ -789,7 +794,11 @@ int ccParticleForceField::Calc(void* p)
         if (param->force[0] < 0.0f) {
             if (p2->speed <= 0.0f) {
                 p2->speed = 0.0f;
+#ifdef VERSION_JP
+                *(u_long128*)p2->velocity = 0;
+#else
                 ZeroVector(p2->velocity);
+#endif
                 return 1;
             }
         }
@@ -945,12 +954,18 @@ void* ccParticleGenerator::Generate()
 
     n = rand() >> 3;
 
+#ifdef VERSION_JP
+    if ((i = pTexMod) == -1) {
+        i = param->pTex;
+    }
+#else
     if (pTexMod == -1) {
         i = param->pTex;
     }
     else {
         i = pTexMod;
     }
+#endif
 
     pp->Setup(this, i, param->pPatRnd, distSW);
 
@@ -1325,10 +1340,12 @@ static inline char ParticleAnm(int t)
 }
 
 // Recoloured variants share a base texture via CLUT
+#ifndef VERSION_JP
 static inline void SetEffClut(ccEff* e, ccClutChunk* c)
 {
     e->tex.clutChunk = c;
 }
+#endif
 void ccParticle::Setup(ccParticleGenerator* genPtr, int pTex, int patNum, int distCheck)
 {
     int texture;
@@ -1659,10 +1676,18 @@ retry:
 
         pChar = new ccEff((ccEffChunk*)particleCcsAdrs[texture], 1);
 
+#ifdef VERSION_JP
+        static_cast<ccEff*>(pChar)->SetPrim(static_cast<ccEff*>(pChar)->GetPrim() & ~0x20U);
+#else
         static_cast<ccEff*>(pChar)->prim = static_cast<ccEff*>(pChar)->GetPrim() & ~(ulong)0x20;
+#endif
 
         if (orgCLUT) {
+#ifdef VERSION_JP
+            ((ccEff*)pChar)->tex.clutChunk = (ccClutChunk*)particleCcsAdrs[pTex];
+#else
             SetEffClut((ccEff*)pChar, (ccClutChunk*)particleCcsAdrs[pTex]);
+#endif
         }
 
         break;

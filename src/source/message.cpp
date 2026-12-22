@@ -206,6 +206,13 @@ void ccMessage::Disp()
                 window->SetPos(x, y);
                 window->DispSquareName(0x1D, 3);
             }
+
+#ifdef VERSION_PAL
+            else if (msg.str[1] && msg.str[1][0] == '#' && msg.str[1][1] == 'L') {
+                window->SetPos(-10.0f + x, 8.0f + (16.0f + y));
+                window->DispSquare(0x1F, 3, 0);
+            }
+#endif
             else {
                 window->SetPos(x, 8.0f + (16.0f + y));
                 window->DispSquare(0x1D, 3, 0);
@@ -269,6 +276,9 @@ void ccMessage::Disp()
                         kanji[i]->SetPos(14.0f + x, ofs + (y + i * 21));
 #elif defined(VERSION_PAL)
                         if (msg.emode & 0x1000) {
+                            kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
+                        }
+                        else if (msg.str[1] && msg.str[1][0] == '#' && msg.str[1][1] == 'L') {
                             kanji[i]->SetPos(4.0f + x, ofs + (y + i * 21));
                         }
                         else if (msg.emode & 0x2000) {

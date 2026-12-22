@@ -57,18 +57,30 @@ ccSpcChar* ccFellow19Start(int listNum, int cmd)
 void ccThFellow19Delete(void*)
 {
     int num;
+#ifdef VERSION_JP
+    int del;
+#endif
     int pf;
     int rf;
     num = fw->SpcListNum;
+#ifdef VERSION_JP
+    del = fw->exitFlag; // FAKEMATCH: forces byte 0xE1 load before partyFlag
+#endif
     pf = fw->partyFlag;
     rf = fw->recallFlag;
 
     delete fw;
     fw = 0;
 
+#ifdef VERSION_JP
+    if ((del = pf) != 1 && !rf) {
+        ccSpcManager.DelSpc(num);
+    }
+#else
     if (pf != 1 && !rf) {
         ccSpcManager.DelSpc(num);
     }
+#endif
 }
 
 ccFellow19::ccFellow19(int listNum)

@@ -36,10 +36,6 @@ ccFellow* nowFellowPtr;
 
 typedef void (*ccNoteFunc)(ccAnmNote*);
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
-
 inline ccNoteFunc& NoteFunc(ccAnm* a)
 {
     return a->funcNoteProcess;
@@ -124,11 +120,7 @@ void ccFellow::Initialize(char** mtbl)
 
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = ((ccSpcParam*)personality)->base.width;
-#ifdef VERSION_JP
-    bodyHit.height = ((ccSpcParam*)personality)->base.height / 2.0f;
-#else
     bodyHit.height = ((ccSpcParam*)personality)->base.height / 1.66f;
-#endif
     bodyHit.type = 6;
     bodyHit.mask2 = 0x40000001;
 
@@ -152,17 +144,6 @@ void ccFellow::Initialize(char** mtbl)
         if (!game->areaPrev) {
             info = worldman->GetEventAreaInfo();
 
-#ifdef VERSION_JP
-            if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
-                dispSW = 0;
-
-                dispWait = 0x41;
-
-                SetActNum(2);
-
-                EnableLivingBodyHit(this);
-            }
-#else
             if (ccCheckGtHack() && gateHackingOutID != -1) {
                 dispSW = 0;
 
@@ -172,7 +153,6 @@ void ccFellow::Initialize(char** mtbl)
 
                 EnableLivingBodyHit(this);
             }
-#endif
             else {
                 transferLag = rand() % 4 * 5;
 
@@ -621,11 +601,9 @@ void ccFellow::Influence()
             sp = this->GetMaxSP() / 2;
         }
 
-#ifndef VERSION_JP
         if (ccCheckTarget(affectPerson) && affectPerson->base->id != CharacterIDOf(this)) {
             ai->AffectMessages(affectType, affectPerson, Param1Of(this));
         }
-#endif
         break;
     case 0:
         ai->EndOfTalk();

@@ -6,10 +6,21 @@
 #include "source/sndlib.h"
 #include "system/system.h"
 
+// PAL also checks for a pressure-sensitive DualShock 2.
 static inline int PadConnected(ccPad* pad)
 {
+#ifdef VERSION_PAL
+    if (pad->status == 0) {
+        return 0;
+    }
+    if (pad->id == 7 && pad->press == 1) {
+        return 1;
+    }
+    return 0;
+#else
     int ret = pad->status == 0 ? 0 : 1;
     return ret;
+#endif
 }
 
 // Play the confirmation once per result.

@@ -478,9 +478,9 @@ char* pgRaceStatusStr[4] = {
 char* itemCompleteMenuStr = "Waffen          Rüstung         Gegenstände     Schlüsselgegens.";
 
 char* itemCompleteMenuHelp[4] = {
-    "There are no items you can\0register.\0\0",
-    " items were registered to the\0list from your possession.\0\0",
-    " items were registered to the\0list from Elf's Haven.\0\0",
+    "Keine Gegenstände zum eintragen\0vorhanden.\0\0",
+    " deiner Gegenstände wurden in\0die Liste deines Besitzes eingetragen.\0\0",
+    " deiner Gegenstände wurden in\0die Liste des Elfen Hafens eingetragen.\0\0",
     "Number of items registered:\0#Y more items need to be registered\0to complete the list.\0",
 };
 

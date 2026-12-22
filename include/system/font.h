@@ -83,10 +83,18 @@ int sjis2dec(char* sj);
 
 extern ccLayer* fontLayer;
 extern ccSprite* fontTex;
+#ifdef VERSION_JP
+extern void* kfed;
+extern void* kfaed;
+#elif defined(VERSION_PAL)
+extern void* edFontData;
+extern void* edFontAlphaData;
 
-#ifdef VERSION_PAL
 extern slong buttonIconFlag;
 extern slong buttonIconKt;
+#else
+extern void* edFontData;
+extern void* edFontAlphaData;
 #endif
 
 inline void SetKanjiType(ccKanji* k, int t)

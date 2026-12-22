@@ -239,13 +239,8 @@ void dungeonSel();
 extern char* DungeonName[];
 extern char* DungeonName2[];
 
-#ifdef VERSION_JP
-extern char* TownCCS[5];
-extern char* TownDCCS[5];
-#else
 extern char* TownCCS[6];
 extern char* TownDCCS[6];
-#endif
 extern char* tobjName[5];
 
 #endif

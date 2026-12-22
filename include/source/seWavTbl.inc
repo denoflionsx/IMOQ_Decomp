@@ -3079,18 +3079,6 @@ VOICE_DATA voiceHerubaTbl[] = {
     { 0x0, 0 },
 };
 
-#ifdef VERSION_JP
-VOICE_DATA bgmWavTbl[8] = {
-    { 0, 16941056 },
-    { 16941056, 46073124 },
-    { 63014912, 36421632 },
-    { 99436544, 856064 },
-    { 100292608, 1118208 },
-    { 101410816, 7022592 },
-    { 108433408, 1207296 },
-    { 0, 0 },
-};
-#else
 VOICE_DATA voiceTsukasaTbl[] = {
     { 0x0, 104336 },
     { 0x19800, 104336 },
@@ -3109,6 +3097,7 @@ VOICE_DATA voiceSoraTbl[] = {
     { 0x0, 0 },
 };
 
+#ifndef VERSION_JP
 VOICE_DATA voiceKiteTblE[] = {
     { 0x0, 98208 },
     { 0x18000, 89278 },

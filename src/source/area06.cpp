@@ -89,10 +89,6 @@ EVENTAREA06::EVENTAREA06()
     g = 0x7A;
     b = 0xA7;
 
-#ifdef VERSION_JP
-#pragma stale_hascall(0, 0, 0, 1, 0, 1)
-#endif
-
     unsigned int fogcolor = r | (g << 8) | (b << 16);
     cc3d->SetFog(15000.0f, 35000.0f, 0.0f, 80.0f, fogcolor);
     ccSys->SetClearColor(fogcolor);

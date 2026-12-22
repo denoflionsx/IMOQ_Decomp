@@ -683,31 +683,24 @@ static void ConvALCNum_Camera(ccStreamReader* readPtr, unsigned char*& dataPtr, 
 // Groups of 16-bit vertex triples, each padded to a word
 static void ConvALCNum_ModelVertex(ccStreamReader* readPtr, unsigned char*& dataPtr, ccAnmIndexCntTbl* tbl, unsigned int& num)
 {
-#ifndef VERSION_JP
-    unsigned int mmatNum;
-#endif
-    unsigned int i;
-#ifndef VERSION_JP
-    unsigned int vertexNum;
-#endif
-    unsigned int j;
 #ifdef VERSION_JP
-    unsigned int n;
-    unsigned int m;
+    unsigned int i;
+    unsigned int j;
+#endif
+    unsigned int mmatNum;
+#ifndef VERSION_JP
+    unsigned int i;
+#endif
+    unsigned int vertexNum;
+#ifndef VERSION_JP
+    unsigned int j;
 #endif
     unsigned int alc = GetObjectALCNum(tbl, num, readPtr->ReadU32());
     *((unsigned int*&)dataPtr)++ = alc;
-#ifdef VERSION_JP
-    n = CopyU32(readPtr, dataPtr);
-    for (i = 0; i < n; i++) {
-        m = CopyU32(readPtr, dataPtr);
-        for (j = 0; j < m; j++) {
-#else
     mmatNum = CopyU32(readPtr, dataPtr);
     for (i = 0; i < mmatNum; i++) {
         vertexNum = CopyU32(readPtr, dataPtr);
         for (j = 0; j < vertexNum; j++) {
-#endif
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
             *((unsigned short*&)dataPtr)++ = readPtr->ReadU16();
@@ -1866,10 +1859,6 @@ void ccStream::NoteProcess()
         }
     }
 }
-
-#ifdef VERSION_JP
-void ccStream_DebugPlaySceneThread(ccTscb*);
-#endif
 
 static void ccStream_PlaySceneThread(ccTscb* tscb)
 {

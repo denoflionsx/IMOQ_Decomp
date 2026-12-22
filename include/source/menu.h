@@ -278,11 +278,9 @@ public:
     void PgRaceMenuDisp();
     void PgRaceRankMenu();
     void PgRaceRankMenuDisp();
-#ifndef VERSION_JP
     void ItemCompleteMenu();
     void ItemListMenu();
     void ItemListMenuDisp();
-#endif
 
     void BackMenu();
 

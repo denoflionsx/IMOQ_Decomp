@@ -10,7 +10,7 @@
 
 // Not gp-relative in retail
 #ifndef VERSION_PAL
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 3;
+int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 4;
 #endif
 
 #include "source/camera.h"
@@ -73,7 +73,7 @@ static char* padLostMsg[] = {
               "en el puerto de mando 1."),
     0,
 };
-int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 3;
+int volumeNum __attribute__((section(".rodata"))) __attribute__((aligned(8))) = 4;
 static ccLayer* padLostLayer;
 static slong padLostKanjiNum;
 static slong padLostDisp;
@@ -246,9 +246,6 @@ void ccGame::InitScene()
 
 void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
 {
-#ifdef VERSION_JP
-    int town2server[8] = { 0, 1, 2, 3, 4, 0, 1, 2 };
-#endif
     townPrev = town;
     if (t >= -1) {
         town = t;
@@ -256,13 +253,7 @@ void ccGame::ChangeScene(int a, int t, int fd, int d, int f, int b)
     }
 
     serverPrev = server;
-#ifdef VERSION_JP
-    if (town >= 0) {
-        server = town2server[town];
-    }
-#else
     server = town;
-#endif
 
     fieldPrev = field;
     if (fd >= -1) {
@@ -515,9 +506,16 @@ static inline void DispPadLostMsg()
     }
 }
 
+// A DualShock in analog mode
 static inline int PadConnected(ccPad* pad)
 {
-    return pad->status == 0 ? 0 : 1;
+    if (pad->status == 0) {
+        return 0;
+    }
+    if (pad->id == 7 && pad->press == 1) {
+        return 1;
+    }
+    return 0;
 }
 
 static int padLostCount;
@@ -534,10 +532,7 @@ void ccResetPadLostCount()
 int ccCheckPadLost()
 {
     if (padLostCount) {
-        if (PadConnected(&ccSys->pad[0])) {
-            return 1;
-        }
-        return 0;
+        return PadConnected(&ccSys->pad[0]) ? 1 : 0;
     }
     padLostCount++;
 
@@ -640,7 +635,7 @@ restart:
     saveData->Init(1);
     eventMng->Init();
 
-    ccStartEvent(3, 0);
+    ccStartEvent(4, 0);
     game->ChangeRequest(2, 7);
     while (1) {
         switch (PopRequest(game)) {

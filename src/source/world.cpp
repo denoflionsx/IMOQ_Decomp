@@ -1543,6 +1543,10 @@ char* field_c_etcObj[3] = {
     "CMP_sfc4roc3_00",
 };
 
+#ifdef VERSION_JP
+#pragma stale_helper_args(a0, a1)
+#endif
+
 // Field cell to minimap pixel, across both map halves
 static inline int MiniMapPos(int m, int* pos)
 {
@@ -3373,33 +3377,6 @@ void WORLD::DrawEffect()
             ccTransPosW2P(tmp, firePos[i]);
             ccTransPosP2W(firePos[i], tmp);
             dist = ccGetDist(camPos, firePos[i]);
-
-#ifdef VERSION_JP
-            if (dist < 6500.0f) {
-                if (!(ccSys->count & 1)) {
-                    sceVu0UnitMatrix(lmat);
-                    sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                    sceVu0RotMatrixY(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-                    sceVu0RotMatrixZ(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
-
-                    sceVu0UnitVector(expSpd);
-                    expSpd[0] = 10.0f;
-                    sceVu0ApplyMatrix(expSpd, lmat, expSpd);
-                    sceVu0CopyVector(expPos, firePos[i]);
-                    expPos[0] += expSpd[0];
-                    expPos[1] += expSpd[1];
-                    expPos[2] += expSpd[2];
-
-                    sceVu0UnitVector(expSpd);
-                    expSpd[0] = 1.0f;
-                    sceVu0ApplyMatrix(expSpd, lmat, expSpd);
-
-                    expSpd[2] += 2.5f;
-
-                    effSmoke(expPos, expSpd, 1.0f, 8, 0xD0, 0x200, 0x20);
-                }
-            }
-#else
             if (dist < 6500.0f && !(ccSys->count & 1)) {
                 sceVu0UnitMatrix(lmat);
                 sceVu0RotMatrixX(lmat, lmat, DEG2RAD(ccRand() & 0xFFFF));
@@ -3418,7 +3395,6 @@ void WORLD::DrawEffect()
                 expSpd[2] += 2.5f;
                 effSmoke(expPos, expSpd, 1.0f, 8, 0xD0, 0x200, 0x20);
             }
-#endif
         }
     }
 
@@ -3469,7 +3445,6 @@ void WORLD::DrawEffect()
                 eff2d->MakePacket(0, 1);
                 smoke2d[i].x += smoke2d[i].speedX;
                 smoke2d[i].y += smoke2d[i].speedY;
-
 #ifdef VERSION_JP
                 if (smoke2d[i].x > 512.0f || smoke2d[i].y > 384.0f || smoke2d[i].y < -512) {
                     smoke2d[i].x = fieldrand(512);
@@ -3509,11 +3484,9 @@ void WORLD::DrawEffect()
             }
         }
         else {
-#ifndef VERSION_JP
             if (saveData->eventFlag[314] & 0x4000000000000000L) {
                 return;
             }
-#endif
 
             for (i = 0; i < 5; i++) {
                 firefly[i]->Move();

@@ -630,9 +630,10 @@ ccEvMsgData strMsg1620[9] = {
     { 0, "#0", "Acabamos de entender la auténtica\0regla del juego creado por Harald.\0\0" },
 };
 
-ccEvMsgData strMsg1800[2] = {
+ccEvMsgData strMsg1800[3] = {
     { 0, "Hombre Sabio", "Esto marca el inicio del\0contraataque.\0\0" },
     { 0, "#0", "¿Contraataque? ¡No!\0\0\0" },
+    { 0, "#0", "Acabamos de entender\0la auténtica regla del\0juego creado por Harald.\0" },
 };
 
 ccEvMsgData strMsg1930[14] = {
@@ -683,7 +684,7 @@ ccEvMsgData strMsg1980[2] = {
     { 0, "Aura", "¡No! ¡Debéis correr! No podéis\0luchar con Cubia...\0\0" },
 };
 
-ccEvMsgData strMsg2020[20] = {
+ccEvMsgData strMsg2020[31] = {
     { 0, "#0", "Esto... ¿esto es Harald?\0\0\0" },
     { 0, "BlackRose", "¡¿Cómo?! ¡Oye, pero si no eres más\0que un pedazo de roca!\0\0" },
     { 0, "BlackRose", "Eres el responsable de la \"Ola\0Maldita\", ¿verdad? Bueno, ¡pues\0entonces, arregla esto!\0" },
@@ -704,6 +705,17 @@ ccEvMsgData strMsg2020[20] = {
     { 0, "#0", "¡Lo derrotaremos y acabará todo!\0\0\0" },
     { 0, "Aura", "No. En realidad eso es...\0\0\0" },
     { 0, "#0", "Cubia...\0\0\0" },
+    { 0, "Harald", "¿Qu ién  a n da   a hí?\0¿Q uié n  ere s?\0\0" },
+    { 0, "Harald", "Mi  nombre es   Ha  ral d.\0\0\0" },
+    { 0, "Harald", "No. E l pas o del ti  emp o\0e s  irr evers  i b  le.\0\0" },
+    { 0, "Harald", "Na cimi  ento  o  m u e rte.\0\0\0" },
+    { 0, "Harald", "Ahor a   s olo  q ued an\0esa s   d os   el ecc i one s.\0\0" },
+    { 0, "Harald", "Aur a  l a  n iñ a  de  la  l uz.\0\0\0" },
+    { 0, "Harald", "L a  h ija  de  E mma.\0\0\0" },
+    { 0, "Harald", "M i   h ij a.\0\0\0" },
+    { 0, "Harald", "S olo  un  po co  m ás.\0\0\0" },
+    { 0, "Harald", "V iaj e ro,  lle va  est o  al\0cora zón.\0\0" },
+    { 0, "Harald", "Es  má s  o sc uro  an t es\0del  al b a.\0\0" },
 };
 
 ccEvMsgData strMsg2021[20] = {

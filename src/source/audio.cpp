@@ -139,9 +139,7 @@ int Audio_control::MainAudio_control()
             SimplePlayStream(TempStr->StrNum);
 
             ccWakeAllThread();
-#ifndef VERSION_JP
             scFadeDef->Init();
-#endif
 
             kanji = new ccKanji[Numremit];
             Strkanji = new ccKanji[Numremit];
@@ -395,14 +393,6 @@ void Audio_control::AddWaveList()
             break;
         }
 
-#ifdef VERSION_JP
-        Flg = BgmOn(saveData, checkListNo);
-
-        if (checkListNo < MAX_WAVE_NUM && Flg) {
-            WaveList.push_back(&Wave[checkListNo]);
-            WaveNumber = WaveList.size();
-        }
-#else
         // The original track at Default_WAVE_NUM is appended last, after the tracks that follow it.
         if (checkListNo != Default_WAVE_NUM) {
             Flg = BgmOn(saveData, checkListNo);
@@ -412,16 +402,11 @@ void Audio_control::AddWaveList()
                 WaveNumber = WaveList.size();
             }
         }
-#endif
 
         checkListNo++;
     }
 
-#ifdef VERSION_JP
-    WaveList.push_back(&Wave[MAX_WAVE_NUM]);
-#else
     WaveList.push_back(&Wave[Default_WAVE_NUM]);
-#endif
     WaveNumber = WaveList.size();
 }
 
@@ -663,14 +648,14 @@ void Audio_control::StartStream()
     if (PreviewCount == -1 && (ccSys->pad[0].push & saveData->assignPADok) && dtMenu->CheckMenuType() == -1 && dtMenu->openReqNum < 0) {
         if (StrNumList[listNO] <= ClearFlg) {
 #ifdef VERSION_KR
-            if (saveData->voice == 1 && StrNumList[listNO] < 3) {
+            if (saveData->voice == 1 && StrNumList[listNO] < 4) {
                 ccTscb* tsm = ccStartThread(ccThStrLock, 2, 0x800);
                 tsm->mask |= 2;
                 dtMenu->openReqNum = 7;
                 return;
             }
 #elif defined(VERSION_US) || defined(VERSION_PAL)
-            if (!saveData->voice && StrNumList[listNO] < 3) {
+            if (!saveData->voice && StrNumList[listNO] < 4) {
                 ccTscb* tsm = ccStartThread(ccThStrLock, 2, 0x800);
                 tsm->mask |= 2;
                 dtMenu->openReqNum = 7;
@@ -773,6 +758,7 @@ void Audio_control::SimplePlayStream(int num)
 #ifdef VERSION_PAL
     demoStrNum = num;
     demoFrame = 0;
+    dtMenu->dispFlag = 0;
 #endif
 #endif
 
@@ -820,6 +806,10 @@ void Audio_control::SimplePlayStream(int num)
 
         ccBreathThread(1);
     }
+
+#ifdef VERSION_PAL
+    dtMenu->dispFlag = 1;
+#endif
 
     ccDeleteThread(tsmStrm);
 
@@ -872,17 +862,11 @@ void Audio_control::ChangeWeve()
             bgmLoad->SetParam(1, 0);
             bgmLoad->SetParam(2, NowNum);
             loadFlag = 1;
-#ifdef VERSION_JP
-            NowNum = NO;
-
-            SetDtBgm(saveData, NowNum);
-#else
             // The radio entry (BGM 51) plays without becoming the desktop BGM.
             if (NO != 51) {
                 NowNum = NO;
                 SetDtBgm(saveData, NowNum);
             }
-#endif
 
             game->enableReset = 0;
         }
@@ -1053,11 +1037,11 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
 #else
                 Strkanji[n].SetColor(20);
 #ifdef VERSION_KR
-                if (saveData->voice == 1 && BookLockFlg < 3) {
+                if (saveData->voice == 1 && BookLockFlg < 4) {
                     Strkanji[n].SetColor(12);
                 }
 #else
-                if (!saveData->voice && BookLockFlg < 3) {
+                if (!saveData->voice && BookLockFlg < 4) {
                     Strkanji[n].SetColor(12);
                 }
 #endif
@@ -1088,11 +1072,11 @@ void Audio_control::WriteStrList(int listNO, int MinMax)
             else {
                 Strkanji[n].SetColor(7);
 #ifdef VERSION_KR
-                if (saveData->voice == 1 && BookLockFlg < 3) {
+                if (saveData->voice == 1 && BookLockFlg < 4) {
                     Strkanji[n].SetColor(0);
                 }
 #elif defined(VERSION_US) || defined(VERSION_PAL)
-                if (!saveData->voice && BookLockFlg < 3) {
+                if (!saveData->voice && BookLockFlg < 4) {
                     Strkanji[n].SetColor(0);
                 }
 #endif

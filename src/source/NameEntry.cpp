@@ -3173,7 +3173,7 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
     char cbuf[3];
     char name[18];
     strcpy(name, "\0");
-    char* List[22] = {
+    char* List[25] = {
         "ミア", // mia
         "オルカ", // orca
         "マーロー", // marlo
@@ -3196,6 +3196,9 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
         "バンダイ＠内山田", // bandai@uchiyamada
         "リンダ", // linda
         "タルタルガ", // tartarga
+        "司",
+        "昴",
+        "楚良",
     };
     NameBuf J_buf;
 
@@ -3258,7 +3261,7 @@ int NameEntry_Control::CheckName(NameBuf* TmpName, int NameAct)
 
     if (NameAct == 2) {
 #ifdef VERSION_JP
-        for (n = 0; n < 22; n++) {
+        for (n = 0; n < 25; n++) {
             if (strcmp(name, List[n]) == 0) {
                 return 1;
             }

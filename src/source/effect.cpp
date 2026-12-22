@@ -62,11 +62,6 @@ public:
     /* 0x8 */ int type;
 }; /* size 0xC */
 
-#ifdef VERSION_JP
-static ccFileList effectFileList[12];
-static ccFileList effectFileList2[12];
-#endif
-
 static inline void OverrideEffectLayer(ccEffect* eff, ccLayer* layerPtr)
 {
     if (layerPtr) {
@@ -559,6 +554,11 @@ ccEffectTbl effectStrTbl[4] = {
 #endif
     { 0, 0, 6 },
 };
+#ifdef VERSION_JP
+// Unused
+static ccFileList effectFileList[12];
+static ccFileList effectFileList2[12];
+#endif
 ccParticleForceFieldParam ccpffpSmoke1 = { 1, 0, 6, 0, 0.0f, { 0.5f, 20.0f, 900.0f, 1.0f } };
 ccParticleForceFieldParam ccpffpSmoke2 = { 0, 0, 1, 0, 0.0f, { 0.0f, 0.0f, -0.02f, 1.0f } };
 ccParticleForceFieldParam ccpffpSmoke3 = { 1, 0, 11, 0xFFD0, 0.0f, { 0.0f, 0.0f, 0.0f, 1.0f } };
@@ -627,12 +627,8 @@ void ccSetQuaternion(float* q, float* v, float w)
 
 #ifndef VERSION_JP
 #pragma auto_inline reset
-#endif
 
 // Shortest-arc rotation from b to a
-#ifdef VERSION_JP
-static inline int ccRotationArc(float* q, float* v0, float* v1)
-#else
 static inline void ccSetQuaternionInline(float* q, float* v, float w)
 {
     sceVu0FVECTOR t;
@@ -644,7 +640,6 @@ static inline void ccSetQuaternionInline(float* q, float* v, float w)
 
 #pragma auto_inline off
 int ccRotationArc(float* q, float* v0, float* v1)
-#endif
 {
     float c[4];
     float d;
@@ -656,11 +651,7 @@ int ccRotationArc(float* q, float* v0, float* v1)
     s = sqrtf(2.0f * (1.0f + d));
     if (s == 0.0f) {
         q[2] = 1.0f;
-#ifdef VERSION_JP
-        ccSetQuaternion(q, q, DEG2RAD(0x7FFF));
-#else
         ccSetQuaternionInline(q, q, DEG2RAD(0x7FFF));
-#endif
         return 1;
     }
     else {
@@ -674,29 +665,17 @@ int ccRotationArc(float* q, float* v0, float* v1)
 
     return 0;
 }
-
-#ifdef VERSION_JP
-static inline float ccQuaternion2Angle(float* q)
-#else
 #pragma auto_inline reset
 
 #pragma auto_inline off
-
 float ccQuaternion2Angle(float* q)
-#endif
 {
     return 2.0f * acosf(q[3]);
 }
-
-#ifdef VERSION_JP
-static inline void ccQuaternion2Axis(float* v, float* q)
-#else
 #pragma auto_inline reset
 
 #pragma auto_inline off
-
 void ccQuaternion2Axis(float* v, float* q)
-#endif
 {
     float t[4];
 
@@ -704,8 +683,6 @@ void ccQuaternion2Axis(float* v, float* q)
     t[3] = 1.0f;
     sceVu0CopyVector(v, t);
 }
-
-#ifndef VERSION_JP
 #pragma auto_inline reset
 #endif
 
@@ -743,7 +720,46 @@ void ccQuaternionToMatrix(sceVu0FVECTOR* m, float* q)
     m[0][2] = xz + wy, m[1][2] = yz - wx, m[2][2] = 1.0f - (xx + yy);
 }
 
-#ifndef VERSION_JP
+#ifdef VERSION_JP
+// Shortest-arc rotation from a to b
+static inline void ccRotationArc(float* q, float* v0, float* v1)
+{
+    float c[4];
+    float d;
+    float s;
+
+    sceVu0UnitVector(q);
+    sceVu0OuterProduct(c, v0, v1);
+    d = sceVu0InnerProduct(v0, v1);
+    s = sqrtf(2.0f * (1.0f + d));
+    if (s == 0.0f) {
+        q[2] = 1.0f;
+        ccSetQuaternion(q, q, DEG2RAD(0x7FFF));
+    }
+    else {
+        float ss = 1.0f / s;
+
+        q[0] = c[0] * ss;
+        q[1] = c[1] * ss;
+        q[2] = c[2] * ss;
+        q[3] = 0.5f * s;
+    }
+}
+
+static inline float ccQuaternion2Angle(float* q)
+{
+    return 2.0f * acosf(q[3]);
+}
+
+static inline void ccQuaternion2Axis(float* v, float* q)
+{
+    float t[4];
+
+    sceVu0ScaleVectorXYZ(t, q, 1.0f / sinf(acosf(q[3])));
+    t[3] = 1.0f;
+    sceVu0CopyVector(v, t);
+}
+#else
 #pragma auto_inline reset
 #endif
 
@@ -895,7 +911,11 @@ ccEffectCtrl::ccEffectCtrl(int sw)
         }
 
         effSBL = new ccLayer(60, sysLayer.view);
+#ifdef VERSION_JP
+        effSBL->view->SetFrame(0.0f, 0.0f, 512.0f, 384.0f, 256.0f, 192.0f, 1.0f, 1.0f);
+#else
         effSBL->SetFrame(0, 0, LAYER_W, LAYER_H);
+#endif
     }
 
     ccpfSmoke1.param = &ccpffpSmoke1;
@@ -1126,7 +1146,11 @@ void ccEffect::InitEffect(int effectID, int sw)
     case 4:
     case 5:
         effPtr = new ccEff((ccEffChunk*)cp->adrs[effectID], 1);
+#ifdef VERSION_JP
+        static_cast<ccEff*>(effPtr)->SetPrim(static_cast<ccEff*>(effPtr)->GetPrim() & ~0x20);
+#else
         static_cast<ccEff*>(effPtr)->prim = static_cast<ccEff*>(effPtr)->GetPrim() & ~(ulong)0x20;
+#endif
         break;
     case 1:
 
@@ -2194,7 +2218,11 @@ void ccEffect::Main()
                 }
                 else {
                     sceVu0Normalize(v, v);
+#ifdef VERSION_JP
+                    ccRotationArc(q, v, rot);
+#else
                     ccRotationArc(q, rot, v);
+#endif
                     deg = ccQuaternion2Angle(q);
                     ccQuaternion2Axis(v, q);
                     dd = RAD2DEG(deg);
@@ -3895,6 +3923,13 @@ inline sceVu0FVECTOR* ccChar::CheckPosPtr()
 
 void ccEffect::FadeIn(int fadeInTime, int tt)
 {
+#ifdef VERSION_JP
+    int timeCnt = tt;
+
+    if (timeCnt < 0) {
+        timeCnt = cnt;
+    }
+#else
     int timeCnt;
 
     if (tt < 0) {
@@ -3903,6 +3938,7 @@ void ccEffect::FadeIn(int fadeInTime, int tt)
     else {
         timeCnt = tt;
     }
+#endif
 
     if (timeCnt <= fadeInTime) {
         transparency = (float)timeCnt / fadeInTime;
@@ -4340,7 +4376,11 @@ ccEffect* effStackRangeRing(float* pos, int range)
     ccEffect* eff = 0;
     int life = 9;
 
+#ifdef VERSION_JP
+    eff = AllocEffect(172);
+#else
     eff = effc->NewEffect(172, 0);
+#endif
 
     if (eff) {
         sceVu0CopyVector(eff->pos, pos);
@@ -5601,7 +5641,11 @@ ccEffect* effUpheavalFragment(sceVu0FVECTOR p, sceVu0FVECTOR r, float v, int n, 
             }
 
             if (atr == 2) {
+#ifdef VERSION_JP
+                static_cast<ccEff*>(eff->effPtr)->SetPrim((static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~0x20) | 0x20);
+#else
                 static_cast<ccEff*>(eff->effPtr)->prim = (static_cast<ccEff*>(eff->effPtr)->GetPrim() & ~(ulong)0x20) | 0x20;
+#endif
             }
         }
     }
@@ -7622,7 +7666,11 @@ ccEffect* effSmokeLeaf(float* p, float* r, float v, float s, int n)
             tex = TexOf(eff);
             tex->rotate = DEG2RAD((rand() >> 3) & 0xF100);
 
+#ifdef VERSION_JP
+            tex->SetPrim((tex->GetPrim() & ~0x20) | 0x20);
+#else
             tex->prim = (tex->GetPrim() & ~(ulong)0x20) | 0x20;
+#endif
 
             gp = new ccParticleGenerator(&particleGeneratorTbl[85], 0, 0, 0, 0);
 
@@ -7817,7 +7865,11 @@ ccEffect* effAbilityDown(ccChar* tp, int ab)
 
 int checkEffAbilityColor(int ab)
 {
+#ifdef VERSION_JP
+    int col = 6;
+#else
     int col;
+#endif
 
     switch (ab) {
     case 29:
@@ -7855,9 +7907,11 @@ int checkEffAbilityColor(int ab)
     case 6:
         col = 5;
         break;
+#ifndef VERSION_JP
     default:
         col = 6;
         break;
+#endif
     }
 
     return col;
@@ -8103,9 +8157,7 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
     ccEffect* eff;
     ccAnm* ap;
     sceVu0FVECTOR r;
-#ifndef VERSION_JP
     sceVu0FVECTOR p2;
-#endif
     short ds;
     short dd;
     int i;
@@ -8129,21 +8181,6 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
             r[2] = DEG2RAD(dd + ds + 0x4000);
 
             rd = DEG2RAD(dd + ds + 0x8000);
-#ifdef VERSION_JP
-            p[0] = tcdRadius[size] * cosf(rd);
-            p[1] = tcdRadius[size] * sinf(rd);
-            sceVu0AddVector(p, p, c);
-            p[2] += 300.0f;
-            p[3] = 1.0f;
-            zd = p[2];
-            p[2] = ccLandHitCheck(p, 0x20000001);
-            if (zd == p[2]) {
-                p[2] = zd - 300.0f;
-            }
-            p[2] += -96.5f;
-
-            sceVu0CopyVector(eff->pos, p);
-#else
             sceVu0CopyVector(p2, c);
             p2[0] += tcdRadius[size] * cosf(rd);
             p2[1] += tcdRadius[size] * sinf(rd);
@@ -8157,7 +8194,6 @@ ccEffect* effTCDrillMissile(float* p, float* c, int size)
             p2[2] += -96.5f;
 
             sceVu0CopyVector(eff->pos, p2);
-#endif
             sceVu0CopyVector(eff->posT, c);
             sceVu0CopyVector(eff->rot, r);
             eff->scale[3] = tcdRadius[size];
@@ -8215,7 +8251,9 @@ static inline ccEffect* effTransferRingStr(float* pos, float offZ, ccLayer* laye
     return eff;
 }
 
+#ifndef VERSION_JP
 #pragma auto_inline reset
+#endif
 void ccEffect::MainStr()
 {
     class S {

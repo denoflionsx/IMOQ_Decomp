@@ -28,11 +28,9 @@ extern VOICE_DATA voiceRyoukoTbl[];
 extern VOICE_DATA voiceBlackTbl[];
 extern VOICE_DATA voiceMistTbl[];
 extern VOICE_DATA voiceHerubaTbl[];
-#ifndef VERSION_JP
 extern VOICE_DATA voiceTsukasaTbl[];
 extern VOICE_DATA voiceSubaruTbl[];
 extern VOICE_DATA voiceSoraTbl[];
-#endif
 extern VOICE_DATA bgmWavTbl[];
 extern VOICE_DATA voiceFoodTbl[];
 

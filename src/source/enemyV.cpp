@@ -342,6 +342,9 @@ void ccEnemyV::action()
             actFollow(targetDirc, 0.08f, 0.0f, 0.2f, 0.0f);
         }
         else {
+#ifdef VERSION_JP
+#pragma stale_hascall(0, 1)
+#endif
             ccSetDist(&speed, 0.0f, 0.2f);
         }
         break;

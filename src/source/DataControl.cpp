@@ -68,7 +68,7 @@ void Data_Control::Main()
 
         else if (CurRepeat(saveData->assignPADcancel)) {
             m_SW = -1;
-#if defined(VERSION_US) || defined(VERSION_JP)
+#ifdef VERSION_JP
             if (!(m_Mask & 4)) {
                 ccSeOn(7);
             }
@@ -277,7 +277,7 @@ static inline int ConfirmLoad(int result, int& pending)
         ccSeOn(0x4A);
         pending = 0;
     }
-#if defined(VERSION_JP) || defined(VERSION_US)
+#ifdef VERSION_JP
     return ccSys->pad[0].push & (saveData->assignPADok | saveData->assignPADcancel);
 #else
     return ccSys->pad[0].push & saveData->assignPADok;
@@ -332,7 +332,7 @@ int Data_Control::SlotStateData()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             if (!(m_Mask & 4)) {
                 ccSeOn(7);
             }
@@ -413,7 +413,7 @@ int Data_Control::Data_Select()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             if (!(m_Mask & 4)) {
                 ccSeOn(7);
             }
@@ -441,7 +441,7 @@ int Data_Control::Data_Select()
         }
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             if (!(m_Mask & 4)) {
                 ccSeOn(7);
             }
@@ -526,7 +526,7 @@ void Data_Control::LoadData()
         m_Mask |= 2;
 
         if (ccSys->pad[0].push & saveData->assignPADcancel) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
             if (!(m_Mask & 4)) {
                 ccSeOn(7);
             }
@@ -1336,7 +1336,7 @@ void BootMem_Control::BootCheck()
 
         if (!(m_Mask & 1)) {
             if (ccSys->pad[0].push & saveData->assignPADcancel) {
-#if defined(VERSION_KR) || defined(VERSION_PAL)
+#ifndef VERSION_JP
                 if (!(m_Mask & 4)) {
                     ccSeOn(7);
                 }

@@ -630,9 +630,10 @@ ccEvMsgData strMsg1620[9] = {
     { 0, "#0", "Nous venons de comprendre\0le vrai rôle du jeu créé\0par Harald." },
 };
 
-ccEvMsgData strMsg1800[2] = {
+ccEvMsgData strMsg1800[3] = {
     { 0, "Le Sage", "Ceci marque le début\0de la contre-attaque.\0\0" },
     { 0, "#0", "Contre-attaque ? Non !\0\0\0" },
+    { 0, "#0", "Nous venons de comprendre\0la vraie règle du jeu créé\0par Harald.\0" },
 };
 
 ccEvMsgData strMsg1930[14] = {
@@ -683,7 +684,7 @@ ccEvMsgData strMsg1980[2] = {
     { 0, "Aura", "Non ! Vous devez fuir ! Vous ne\0pouvez pas affronter Cubia.\0\0" },
 };
 
-ccEvMsgData strMsg2020[20] = {
+ccEvMsgData strMsg2020[31] = {
     { 0, "#0", "Ca...c'est Harald ?\0\0\0" },
     { 0, "Rose noire", "Quoi ?\0Mais tu ne ressembles à rien.\0\0" },
     { 0, "Rose noire", "La \"Vague maudite\", c'est de\0ta faute, non ? Bon, alors,\0répare tes bêtises.\0" },
@@ -704,6 +705,17 @@ ccEvMsgData strMsg2020[20] = {
     { 0, "#0", "Nous la battrons et mettrons\0fin à ce cauchemar.\0\0\0" },
     { 0, "Aura", "Non. Ce n'est pas...c'est...\0\0\0" },
     { 0, "#0", "Cubia.\0\0\0" },
+    { 0, "Harald", "Qu i  v a   l à   ?\0Q ui   êt e s  vou s  ?\0\0" },
+    { 0, "Harald", "Je m'appelle Ha   ral  d.\0\0\0" },
+    { 0, "Harald", "Non. L'é c o u  le me n t d u\0t em  ps  e st\0 i r r e v ers  ib le.\0\0" },
+    { 0, "Harald", "La n ai  ssa n c e ou\0l  a m o rt.\0\0\0" },
+    { 0, "Harald", "I l n  e re s t e  q ue\0c es    de u  x ch  oix.\0\0" },
+    { 0, "Harald", "Aur a, E nfa  n t  de\0L u m ière.\0\0\0" },
+    { 0, "Harald", "L a fi ll e d '  E mma.\0\0\0" },
+    { 0, "Harald", "M a  f i l  le.\0\0\0" },
+    { 0, "Harald", "E nc or e   u n pe u.\0\0\0" },
+    { 0, "Harald", "P a ssa nt, e c ou te c e mo  t.\0\0" },
+    { 0, "Harald", "L e  j ou r  s e l è ve  qu a n d\0il n'  y a  plu s  d' e s poi  r.\0\0" },
 };
 
 ccEvMsgData strMsg2021[20] = {

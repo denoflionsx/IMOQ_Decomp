@@ -1,7 +1,7 @@
 #line 2 "include/source/spcchat_text.inc"
-// MessageIndex uses row 18 for character 1 when its talk counter is nonzero.
+// MessageIndex uses row 21 for character 1 when its talk counter is nonzero.
 enum SpcChatTableSize {
-    SpcChatRowCount = 20,
+    SpcChatRowCount = 22,
     SpcChatVariantCount = 3,
 };
 
@@ -24,8 +24,10 @@ char* chatCmdStandbyAcceptMessages[SpcChatRowCount] = {
     "Are you sure you don't need me?",
     "...Then I'll be standing by. ;)",
     "You don't need me in battle?",
+    "I don't care...",
+    "This is not a time for heroes.",
+    "Wh47'5 7h47? 7hi5 iZ 80Rin9!",
     "Eye mu on stand bye? Zat's grate.",
-    0,
 };
 
 char* chatCmdAcceptMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -42,13 +44,15 @@ char* chatCmdAcceptMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "OK.", "All right..", "OK, I'll do it..." },
     { "Yes! I'll do it!", "Yes! I'm fine!", "Yes!" },
     { "All right!", "Gotcha!", "Roger that!" },
-    { "All right, let's do it!", "Yes, I got it", "Roger that!" },
+    { "All right, let's do it!", "Yes, I got it.", "Roger that!" },
     { "Yes, I understand.", "I will do it.", "Yes..." },
     { "OK, #0!", "I got it.", "I got it #0!" },
     { "Roger! :)", "0ooook! ;)", "Yeah, I can do it! :D" },
     { "...All right.", "Sure.", "I can do it." },
+    { "Are you happy now?", "Yeah... I'll do it.", "I guess..." },
+    { "That was my thought as well.", "Then I will do as you say.", "I understand, #0." },
+    { "U d0n'7 h4v3 2 7311 M3333!", "Ooook4y!", "I 937 i7!" },
     { "Oh Kay #0!", "Gat za #0!", "Oh, oh Kay." },
-    { 0, 0, 0 },
 };
 
 char* chatCmdUseAllAttackSkillAcceptMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -63,15 +67,17 @@ char* chatCmdUseAllAttackSkillAcceptMessages[SpcChatRowCount][SpcChatVariantCoun
     { "Limit off!", "Maximum power!", "Full power now!" },
     { "I'll go for it!", "I'll show you my powers!", "Hmph... let's start." },
     { "I'll do my best!", "I'll try!", "Let's get going!" },
-    { "Natsume will do her best!", "I'll do my best!", "#0, I'll show F what I can do!" },
+    { "Natsume will do her best!", "I'll do my best!", "#0, I'll show you what I can do!" },
     { "Here goes nothing!", "Well let's get going!", "I'm ready!" },
     { "I'll show you my skills!", "Just watch.", "Don't mind SP!" },
     { "Attacking at full strength!", "I will try my best!", "Going full strength!" },
     { "OK, here we go!", "Just watch #0!", "Well let's get going!" },
     { "Here I come!! ;)", "You better watch out!", "Okay, let's go! :D" },
     { "...All right.", "...Then I'll go at full strength.", "...I will show you my true powers." },
+    { "Yeah, but I don't want to be commanded by you.", "I know...", "I said I'll do it..." },
+    { "Crim, give me strength...", "For the honor of the Knights...", "In the name of order and justice!" },
+    { "I w0n'7 90 33333345Y!", "7h3n I'11 937 53Ri0u5!", "U d0n'7 h4v3 2 7311 M3!" },
     { "Hear oui goh!", "Eye mu oar 4 it!", "Let zave sum phan!" },
-    { 0, 0, 0 },
 };
 
 char* chatCmdUsePhysicalSkillAcceptMessages[SpcChatRowCount] = {
@@ -93,8 +99,10 @@ char* chatCmdUsePhysicalSkillAcceptMessages[SpcChatRowCount] = {
     "Attack skills, right?",
     0,
     0,
-    "At tacks kills?",
     0,
+    "I should use attack skills?",
+    "y3444Y! I'M 900d wi7h 7h0Z3!",
+    "At tacks kills?",
 };
 
 char* chatCmdUseMagicSkillAcceptMessages[SpcChatRowCount] = {
@@ -116,8 +124,10 @@ char* chatCmdUseMagicSkillAcceptMessages[SpcChatRowCount] = {
     "Magic, right?",
     "Magic! :)",
     "You want me to use magic?",
+    "Just... leave me alone!",
+    "I should use magic?",
+    "mY M49iC iZ 90in9 2 huR7!",
     "Mag ik?",
-    0,
 };
 
 char* chatCmdNotUseSkillAcceptMessages[SpcChatRowCount] = {
@@ -133,14 +143,16 @@ char* chatCmdNotUseSkillAcceptMessages[SpcChatRowCount] = {
     "I'll let you manage SP.",
     "OK, I won't use skills.",
     "Yes! I won't use skills!",
-    "You gotta save 'em SP",
+    "You gotta save 'em SP!",
     "I can't use skills?",
     "It is too bad I cannot use skills.",
     "Just fight with regular attacks, right?",
     "Save up! Saaaave Uuuup!!",
     "I see... saving SP.",
+    "Don't people tell you that you're cheap?",
+    "I should save my SP?",
+    "SP wi11 R3C0v3R 3v3n7u411Y~",
     "Oui ore phi ting with norm all at tacks?",
-    0,
 };
 
 char* chatCmdBuffAcceptMessages[SpcChatRowCount] = {
@@ -161,9 +173,11 @@ char* chatCmdBuffAcceptMessages[SpcChatRowCount] = {
     "Use strengthening skills?",
     "Strengthening skills?",
     "Get stronger! Strooonger! :D",
-    "I see... strengthening skills",
+    "I see... strengthening skills.",
+    "I'll do it so just kill the thing.",
+    "Strength to those with justice!",
+    "B4ng!",
     "String thin inks kills?",
-    0,
 };
 
 char* chatCmdDebuffAcceptMessages[SpcChatRowCount] = {
@@ -185,8 +199,10 @@ char* chatCmdDebuffAcceptMessages[SpcChatRowCount] = {
     "Weakening skills right?",
     "Take that, you bugs!! :)",
     "I see, weakening skills.",
+    "You can't defeat it without doing this?",
+    "Now is the time to strike!",
+    "74k3 7hi5, 4nd 937 w333334k!",
     "Oui kennit?",
-    0,
 };
 
 char* chatCmdHealStartMessages[SpcChatRowCount] = {
@@ -208,8 +224,10 @@ char* chatCmdHealStartMessages[SpcChatRowCount] = {
     "OK, you want to recover, right?",
     "Heal! Heeeeeeal! :D",
     "I'll use recovery skills for you.",
+    "...you okay?",
+    "Are you all right?",
+    "U 907 hi7 700 MuCh!",
     "Ai lure cover Ure HP!",
-    0,
 };
 
 char* chatCmdCureStartMessages[SpcChatRowCount] = {
@@ -231,8 +249,10 @@ char* chatCmdCureStartMessages[SpcChatRowCount] = {
     "OK, healing!",
     "Geeeeeeeet better! ;D",
     "I'll use healing skills for you.",
+    "Why do I have to do this...",
+    "Please pay attention!",
+    "7h47'5 R3411Y n07 mY 57Y13...",
     "Eye ru heel U.",
-    0,
 };
 
 char* chatCmdResurrectStartMessages[SpcChatRowCount] = {
@@ -254,8 +274,10 @@ char* chatCmdResurrectStartMessages[SpcChatRowCount] = {
     "Aw, all right.",
     "Everybody... baaaaack! ;)",
     "I'll restore you.",
+    "It's not as bad as dying when you can't logout...",
+    "Now, stand!",
+    "Ur h01din9 u5 up h3R3!",
     "Brin vak 2 lie phe?",
-    0,
 };
 
 char* shortOfSpMessages[SpcChatRowCount] = {
@@ -277,8 +299,10 @@ char* shortOfSpMessages[SpcChatRowCount] = {
     "Huh? I don't have enough SP...",
     "Ooooh? Hm, I may not have enough SP :/",
     "There isn't enough SP.",
+    "...Can't you tell?",
+    "My SP is... I apologize.",
+    "U5in9 700 M4nY 5ki115!",
     "Saw Lee! Ef ai hud more SP...",
-    0,
 };
 
 char* chatCmdNothingDenyMessages[SpcChatRowCount] = {
@@ -300,8 +324,10 @@ char* chatCmdNothingDenyMessages[SpcChatRowCount] = {
     "I don't have that skill!",
     "No skills. ;\"(",
     "I'm sorry, but I can't execute that.",
+    "I can't do that...",
+    "Unfortunately, I do not have the skills to perform it...",
+    "I C4n'7 u53 7h47 5ki11!",
     "Hm mu, dough nt hab zask ill.",
-    0,
 };
 
 char* chatCmdNoBattleModeDenyMessages[SpcChatRowCount] = {
@@ -323,8 +349,10 @@ char* chatCmdNoBattleModeDenyMessages[SpcChatRowCount] = {
     "What the hell are you talking about?",
     "Ah, I think we need to be in a battle, you know.",
     "We're not in Battle Mode.",
+    "What are you saying?",
+    "What are you implying?",
+    "0h, U w4n7 M3 2 ki11 3v3RY0n3?.",
     "Whom? Oui R nut inn bat tle.",
-    0,
 };
 
 char* chatCmdGhostDenyMessages[SpcChatRowCount] = {
@@ -346,8 +374,10 @@ char* chatCmdGhostDenyMessages[SpcChatRowCount] = {
     "Then bring me back to life NOW!",
     "Aaaaaah, reviiiiiiiiiiiiiive :'(",
     "You should first revive me.",
+    "There's no way...",
+    "Please resurrect me first...",
+    "Ur 50 57uPid!",
     "Kan Yu brin mi bak too lie phe fir st?",
-    0,
 };
 
 char* conditionRedMessages[SpcChatRowCount] = {
@@ -369,8 +399,10 @@ char* conditionRedMessages[SpcChatRowCount] = {
     "That's not my concern!",
     "I'm meeeelting, I'm meeelting... Aaaaaaaah...",
     "You should first cure me.",
+    "What do you want me to do?!",
+    "But my body will not move...",
+    "y0uR h34d Mu57 83 80i1in9...",
     "Aim inn trub lehere 2!",
-    0,
 };
 
 char* thxHealMessages[SpcChatRowCount] = {
@@ -392,8 +424,10 @@ char* thxHealMessages[SpcChatRowCount] = {
     "Great! Thanks!",
     "Yeaaaah thanx xoxox. :D",
     "...thank you.",
+    "Why am I the only one that feels pain?",
+    "I thank you.",
+    "7h4nk U~",
     "Tank #1!",
-    0,
 };
 
 char* thxResurrectMessages[SpcChatRowCount] = {
@@ -415,8 +449,10 @@ char* thxResurrectMessages[SpcChatRowCount] = {
     "All right! Here we go!",
     "Oooookay! I'm up!!!",
     "Thank you. That helped.",
+    "Oh... what was it? My memories are...",
+    "Next time will be different!",
+    "50 wh0 ki113d M3?",
     "Tanks #1!",
-    0,
 };
 
 char* thxBuffMessages[SpcChatRowCount] = {
@@ -438,8 +474,10 @@ char* thxBuffMessages[SpcChatRowCount] = {
     "Hey, thanks #1.",
     "Oooooooooooh thanx! ;D",
     "Thank you.",
+    "This is only for comfort...",
+    "With this... it should be fine!",
+    "H3h h3h... n0 0n3 C4n 570p M3 n0w!",
     "Eye field E pow erwui thin me!",
-    0,
 };
 
 char* chatCmdUseOcarinaMessages[SpcChatRowCount] = {
@@ -461,8 +499,10 @@ char* chatCmdUseOcarinaMessages[SpcChatRowCount] = {
     "OK, we're leaving the dungeon.",
     "I'm using the Ocarina!",
     "I will use the Sprite Ocarina.",
+    "So you finally want to go back?",
+    "Then we shall get out of here.",
+    "I w45 Ju57 9377in9 574R73d!",
     "Oh Kei, oui re go ink ouch za feel D.",
-    0,
 };
 
 char* chatCmdNoOcarinaDenyMessages[SpcChatRowCount] = {
@@ -484,8 +524,10 @@ char* chatCmdNoOcarinaDenyMessages[SpcChatRowCount] = {
     "Huh? I thought you had it?",
     "What's... an Ocarina? :/",
     "I'm sorry, but I don't have one.",
+    "Don't ask me for everything...",
+    "Oh... I have run out...",
+    "I d0n'7 h4v3 0n3. 137'5 p14Y 50m3 m0r3!",
     "Eye dough ntha ve Anne oka Rhena.",
-    0,
 };
 
 char* chatCmdDisableOcarinaDenyMessages[SpcChatRowCount] = {
@@ -507,8 +549,10 @@ char* chatCmdDisableOcarinaDenyMessages[SpcChatRowCount] = {
     "Hey, you can't use it here!",
     "You can't use it here- :/",
     "I'm sorry, but it's impossible here.",
+    "Hey... you can't use it right now...",
+    "Isn't it obvious that it cannot be used here?",
+    "DuM84$$!!!",
     "Whom? U kant you ze itu hear.",
-    0,
 };
 
 char* enteredFieldMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -530,8 +574,10 @@ char* enteredFieldMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "OK, now lead!", "I'm counting on you #0!", "OK, let's go!" },
     { "Let's have some fun ;)", "OoooK, you better lead. :D", "Don't leave meeeee!" },
     { "Show me your lead.", "How good of a leader are you?", "I will back you up." },
+    { "This place... is not good... it feels... awful...", "Are we really going?", "Here?" },
+    { "This place is... too much of a burden on Tsukasa.", "I hope I can be of use...", "This is a strange field..." },
+    { "Wh3R3 4R3 w3?", "000h, I 1ik3 7hi5!", "I7'5 574R7in9, i7'5 574R7in9!" },
     { "Saw, watt newt thin G R U go ink too shone mi 2 dei?", "Eye wander ef the R Amy arrow machic glass.", "Hub ai be in he R bee 4 width Elk?" },
-    { 0, 0, 0 },
 };
 
 char* victoryMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -553,8 +599,10 @@ char* victoryMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "That wasn't much.", "We did it, #0!", "I guess we did it." },
     { "We won? Yeaaaah! :D", "Cool! :)", "We won? That's fantaaaastic! ;)" },
     { "I guess that was it.", "Well, of course...", "There was no reason why we would lose." },
+    { "I'll stop now.", "Did you think you could win against me?", "I won't let you get in my way..." },
+    { "We were able to defeat them...", "It was a good battle.", "I'm glad." },
+    { "7h3Y'R3 700 w34k!!!", "m0n573R5 4R3 9377in9 80Rin9!", "Di3 di3 di3!!1" },
     { "Whe ru, zap wuz yeazy.", "Whale, oui di ditz.", "Zha tt what phan #0!" },
-    { 0, 0, 0 },
 };
 
 char* neutralMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -576,8 +624,10 @@ char* neutralMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "We don't have time!", "What is it, #0?", "Hey, let's go!" },
     { "Come on, let's goooooooo! :/", "I think I'm getting sleeeeeeeeeeeeepy.", "So what are we doooing?" },
     { "Hm...", "So, what's next?", "Time is of the essence." },
+    { "Leave me alone...", "This is the same... it's a ludicrous world...", "I... don't like you." },
+    { "What is it?", "Am I getting in your way?", "One's perceptions change after leaving the Knights..." },
+    { "7h3 5un'5 90in9 2 90 d0wn.", "I w0n'7 137 U 90 un7i1 w3 p14Y m0r3!", "H3Y, h3Y. Wh47'R3 U d0in9~?" },
     { "Watt next #0?", "Its fan be ink width U...", "Diesis pun #0." },
-    { 0, 0, 0 },
 };
 
 char* healPlzMessages[SpcChatRowCount] = {
@@ -599,8 +649,10 @@ char* healPlzMessages[SpcChatRowCount] = {
     "Ah damn! #0 heal me!",
     "Soooooorry, heal me!!!! ;\"(",
     "Heal my HP.",
+    "I... I'm going to die...",
+    "Please recover me!",
+    "83773R d0 50M37hin9 480u7 7h47 HP...",
     "Ma ii HP IZ kai n dah row.",
-    0,
 };
 
 char* treatmentPlzMessages[SpcChatRowCount] = {
@@ -622,8 +674,10 @@ char* treatmentPlzMessages[SpcChatRowCount] = {
     "What the hell is this?! #0, cure me NOW!",
     "Aaaaaaah, cure meeeeeee! thanx!",
     "Cure me.",
+    "You suck.",
+    "You know what I want to say.",
+    "Ur 50 u531355.",
     "Ha? Ma y bod y iz we yard.",
-    0,
 };
 
 char* resurrectPlzMessages[SpcChatRowCount] = {
@@ -645,8 +699,10 @@ char* resurrectPlzMessages[SpcChatRowCount] = {
     "I'm dead!!! Revive me #0!!!",
     "Noooooo, I can't be dead :\"(",
     "Revive me.",
+    "...",
+    "How could I...",
+    "m4n, 7h47 5uCk3d...",
     "Ooh puss, eye dye D.",
-    0,
 };
 
 char* bullMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -668,8 +724,10 @@ char* bullMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "No problem!", "Let's get this over with!", "Come on, let's go!" },
     { "They look...pathetic...", "Are they weak?", "Bye-bye." },
     { "This should be easy.", "This is nothing.", "You can take them on without me." },
+    { "I don't want to play with pests...", "You can kill them by yourself...", "You made me come here to fight this?" },
+    { "Even if they are weak, we should not fool around.", "I'm sorry... please go to sleep...", "Isn't this just cruel and unusual punishment?" },
+    { "Run 4w4Y 83f0R3 I ki11 U!", "Ur R3411Y 90in9 2 90 494in57 7hi5?", "7hi5 iZ 50000 80Rin9!" },
     { "Eye gess it z goud too pray wiz smore L fly z.", "Diss sho Uld B eaz y.", "Zhe E rook really we K." },
-    { 0, 0, 0 },
 };
 
 char* dashForEnemyMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -691,8 +749,10 @@ char* dashForEnemyMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "All right!", "Let's go, #0!", "#0, just leave it to me!" },
     { "Yeaaaah! Gooooo!", "Eeeew... they're disgusting. :(", "Hey, I'm strong too!" },
     { "All right then.", "Let's begin.", "Just leave it to me." },
+    { "You pest...", "Don't bother me...", "I won't go easy on idiots!" },
+    { "Move!", "I will not go easy!", "Your death will bring peace and justice!" },
+    { "I f0und U!", "50R4 14unChin9!", "U'11 137 M3 h4v3 50M3 fun, w0n'7 U?" },
     { "Airu gou pray we Z he M!", "Eye L teiku care oV itt.", "Le T z Hav sum phan." },
-    { 0, 0, 0 },
 };
 
 char* timidMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -714,8 +774,10 @@ char* timidMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "You better know what you're doing!", "Pay attention #0!", "Don't die on me!" },
     { "Eeeeeek! They look naaaaasty :|", "Oooooooh nooooooo, can we win? :\"(", "Do I have to fight too?" },
     { "We must brace ourselves.", "This one is strong, be careful.", "Pay attention, or you will die." },
+    { "It's not my problem...", "How are we supposed to win?", "If you want to die, do it alone..." },
+    { "I am the leader of the Knights!", "Can... can we win?", "Let's fight together!" },
+    { "7hi5 iZ C001!", "57R0n93R 7h3 3n3MY, 7h3 M0R3 3xCi73d I 937!", "y34h!!1" },
     { "Vet tar B care full.", "Diss iz go ink 2 bee intrest in G.", "Zay rouk power full..." },
-    { 0, 0, 0 },
 };
 
 char* smallDamagedMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -737,8 +799,10 @@ char* smallDamagedMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "That hurt!", "I'll pay you back for that one!", "Ouch!" },
     { "La la la la la-", "Hm? Did I get hit?", "Owww!" },
     { "!", "Is that all?", "Ah!" },
+    { "It's nothing. I'm fine.", "You're annoying me...", "Ugh!" },
+    { "It is nothing to worry about.", "It is all right. Do not worry about me.", "Aah!" },
+    { "iZ 7h47 4n 4774Ck?", "4R3 U p4Yin9 4773n7i0n?", "H3Y!" },
     { "Z at z knot ink.", "iz zat ore?", "U o aA!" },
-    { 0, 0, 0 },
 };
 
 char* damagedMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -748,7 +812,7 @@ char* damagedMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "Hey!", "You really want to die, don't you!", "Don't be a smart@$$!" },
     { "I hardly felt that!", "You're pretty good!", "Play time is over!" },
     { "Oh, now you've done it!", "I'm just getting started!", "You better watch it!" },
-    { "This is nothing!", "I can still go on!", "Ugh!" },
+    { "This is nothing!", "I can still go on!", "Argh!" },
     { "...pain!", "...hurt!", "Ugh!" },
     { "What? Attack like a man!!", "I'm not finished yet!", "Attack like you mean it!" },
     { "Ugh!", "Nice strategy!", "So this is the attack power of this monster..." },
@@ -760,8 +824,10 @@ char* damagedMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "Damn you!", "You're pissing me off!", "Ouch!!" },
     { "Ooooooooow! It hurts! ;\"|", "I got hit *sniff*", "You're making me aaaangry!" },
     { "Ah!", "Very good.", "...you'll pay for that." },
+    { "It hurts... Why? Why?", "Stop! Please!", "Don't hurt me..." },
+    { "Ugh! How rude!", "Ugh! ...I'm only getting started!", "Aaah!" },
+    { "U'11 di3 if U d0n'7 p4Y 4773n7i0n!", "000h i'M 50 5C4R3d!", "H3h, h3h, n0w Ur 741kin9!" },
     { "heY! Your gahna pai 4 zat!", "Z at hart s!", "Dough NT Geht co key!" },
-    { 0, 0, 0 },
 };
 
 char* fatalDamagedMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -783,8 +849,10 @@ char* fatalDamagedMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "Aaaaaah!", "Hey! What're you doing?!", "Ow... OK, now I'm pissed off!!" },
     { "HP just went bye bye!!", "Oh no! My HP!!! ;(", "Noooooooooooooo :'(" },
     { "...very good.", "Ugh!", "You've asked for it..." },
+    { "Aaaaaaaaaaaaaaaaah!", "No... it can't be!", "No, no, no!" },
+    { "Ugh! I've made a mistake!", "Do you know that I am Subaru of the Crimson Knights?!", "No!!!" },
+    { "7hi5 Mi9h7 83 84d!", "I R3411Y... d0n'7 1ik3 U...", "570p i7!" },
     { "Hay! Z at wuz an karued 4!", "Aw chi! Zat hearts!", "Me Y bee eye shooed pei moore at tense on.." },
-    { 0, 0, 0 },
 };
 
 char* attackSmallHitMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -806,8 +874,10 @@ char* attackSmallHitMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "Hey, is it taking damage?", "My attacks don't seem to work.", "Oh! This is annoying!" },
     { "Is this enemy strong?????", "Whaaaat, that's all?", "Am I weak? :[" },
     { "This is strange...", "This enemy's defense is high.", "This attack isn't productive." },
+    { "Huh? Why isn't it working?", "Wh - what is with this enemy?", "It's too hard... it's weird..." },
+    { "Is my attack not working?", "Maybe there is another weakness?", "If I had more power!" },
+    { "Huh? iZ 7h3 4774Ck w0Rkin9?", "7hi5 0n3'5 700 h4Rd~", "0h?" },
     { "F mmm? It z nut were king...", "zha T did NT doo ma ti...", "Diss 1 iz heart..." },
-    { 0, 0, 0 },
 };
 
 char* attackHitMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -829,8 +899,10 @@ char* attackHitMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "Aiee ya!", "All right, how's this!?", "Just die already!" },
     { "Take... THAT!!!", "OK, let's get going :)", "Go away! Shoo!!" },
     { "Hm...", "...I'm just getting started.", "How's this attack?" },
+    { "You pest!", "Get out of the way!", "Don't come near me!" },
+    { "Do not come any closer!", "Ha!", "How is this?" },
+    { "sWeeEESh!", "juMp!", "HaaaAAaaaAAAAAaah!!!1" },
     { "Zair!", "Haw z the at!", "Na W!" },
-    { 0, 0, 0 },
 };
 
 char* attackFatalHitMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -852,8 +924,10 @@ char* attackFatalHitMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "That was pretty painful wasn't it?", "Yeah! Right on!", "That attack was good!!" },
     { "Oh, yeah. I'm goood :)", "Ultimate Mistral Attack!!!", "Yeahhy! It hit :D" },
     { "...how was that?", "...did that hurt?", "...that should do it." },
+    { "What... that's all?", "Just... die!", "I can do it too you know!" },
+    { "This is my true worth!", "Who do you think you are?!", "Those that form groups are weak!" },
+    { "BaAAaaNg!", "1uCkY hi7!", "80M8Z 4w4Y!" },
     { "Haw z the At?", "Ha ws my swourds kill?", "Eye M pre-tea goud, R nt eye?" },
-    { 0, 0, 0 },
 };
 
 char* reencounterMessages[SpcChatRowCount][SpcChatVariantCount] = {
@@ -875,8 +949,10 @@ char* reencounterMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "OK, I'm here. You better be thankful!", "Let's go, #0!", "Let's do our best today!" },
     { "Yeaaah let's get going!", "OK, let's have some fun! ;)", "Thanx for inviting me :)" },
     { "You require my assistance?", "Let's get going, #0.", "...good timing. I was getting rather bored." },
+    { "You really were here...", "Where are we going?", "I wanna be alone..." },
+    { "Let us go.", "I apologize for making you wait.", "I may be not much help, but I will lend you a hand." },
+    { "NiC3 2 M337 U!", "I'M C0Min9! 137'5 p14Y!", "G00d M000000Rnin9!" },
     { "Saw U Dee sided 2 coal mi.", "Eye wah z jas T sink ink AB out u!", "Haw Z it GO ink?" },
-    { 0, 0, 0 },
 };
 
 char* gotoWeaponShopMessages[SpcChatRowCount] = {
@@ -898,8 +974,10 @@ char* gotoWeaponShopMessages[SpcChatRowCount] = {
     "I'll go weapon shopping.",
     "Weapon shooooop!! :D",
     "Perhaps I will go look at the weapons.",
+    "...",
+    "Am I well equipped?",
+    "Iz 7h3R3 4 83773R w34p0n?",
     "Wa T wuz inn diss wet pauns  hop AG en?",
-    0,
 };
 
 char* gotoGoodsShopMessages[SpcChatRowCount] = {
@@ -921,8 +999,10 @@ char* gotoGoodsShopMessages[SpcChatRowCount] = {
     "Maybe I should restock on some items.",
     "Items! Items!",
     "Perhaps I will go look at the items.",
+    "I need to buy Ocarina...",
+    "Where is the one that sent me mail?",
+    "I73M 5h0p 01d 9uY!",
     "Wander eF the Y halve A knee in tar E sting eye T m Z.",
-    0,
 };
 
 char* gotoFairyShopMessages[SpcChatRowCount] = {
@@ -944,8 +1024,10 @@ char* gotoFairyShopMessages[SpcChatRowCount] = {
     "You gotta store unneeded items!",
     "Eeeeeelf! :D",
     "Perhaps I will go to the Elf's Haven.",
+    "Did I store... an item?",
+    "Did anything suspicious get stored?",
+    "7R345uR3Z! 7R345uR3Z!",
     "Eye knead 2 s tour Zah arrow machic glass.",
-    0,
 };
 
 char* gotoMagicShopMessages[SpcChatRowCount] = {
@@ -967,8 +1049,10 @@ char* gotoMagicShopMessages[SpcChatRowCount] = {
     "Do they sell magic at the Magic Shop?",
     "Magic, magic!!!",
     "Perhaps I will go to the Magic Shop.",
+    "You just need to use your skills...",
+    "Are the Knights neglecting their rounds?",
+    "c4n'7 7h3Y M4k3 7h3 5CR011z Ch34p3R?",
     "Ree sto K sc rollZ?",
-    0,
 };
 
 char* gotoEtcMessages[SpcChatRowCount] = {
@@ -990,8 +1074,10 @@ char* gotoEtcMessages[SpcChatRowCount] = {
     "Wonder if there's anything interesting...",
     "What, what? Nothing??? :(",
     "I will be going...",
+    "Where... should I go?",
+    "It's private... you do not need to wait for me.",
+    "000h, I Ju57 C4M3 up wi7h 4 9R347 p14n...",
     "Ai sink z eRe's sum thin G oh ver ze ya.",
-    0,
 };
 
 char* byebyeMessages[SpcChatRowCount] = {
@@ -1013,8 +1099,10 @@ char* byebyeMessages[SpcChatRowCount] = {
     "You better call me again!!",
     "Let's play again :D",
     "Farewell then...",
+    "Take a bath... or brush your teeth...",
+    "So long then...",
+    "50 10n9! 8Y3 8Y3.",
     "C u lait eR... ef eye fee L raick it.",
-    0,
 };
 
 char* arriveDeltaMessages[SpcChatRowCount] = {
@@ -1036,8 +1124,10 @@ char* arriveDeltaMessages[SpcChatRowCount] = {
     "Towns are kind of boring...",
     "Ummm, where to?",
     "Mac Anu... Son of a Goddess...",
+    "I hope the Knights aren't here... they're such pests.",
+    "Silver Knight, prepare the boat!",
+    "Wh0 C4R3z 480u7 7h3 70wn. L37'5 90 2 7h3 dun930n!",
     "Oh Kay, weh R 2?",
-    0,
 };
 
 char* arriveLambdaMessages[SpcChatRowCount] = {
@@ -1059,8 +1149,10 @@ char* arriveLambdaMessages[SpcChatRowCount] = {
     "Hm, where to?",
     "Hmmm... where should I go?",
     "Carmina Gadelica... Song of Gael...",
+    "It's like Kabuki-cho...",
+    "I must clear some agenda...",
+    "0h? R U 4110w3d 2 p14Y @ ni73?",
     "Fm, watts hear?",
-    0,
 };
 
 char* arriveSigmaMessages[SpcChatRowCount] = {
@@ -1082,8 +1174,10 @@ char* arriveSigmaMessages[SpcChatRowCount] = {
     "I guess I'll shop...",
     "What to do... What to do...",
     "Fort Ouph... the Elven Fort...",
+    "We're flying...",
+    "There should be Knights stationed here as well...",
+    "H3Y, C4nn0nZ! K3w1!!",
     "Eye geh S airu goh bi equip mint...",
-    0,
 };
 
 char* arriveOmegaMessages[SpcChatRowCount] = {
@@ -1105,8 +1199,10 @@ char* arriveOmegaMessages[SpcChatRowCount] = {
     "This city is dark and depressing...",
     "This is a weird town you know...",
     "Lia Fail... Stone of Destiny...",
+    "Net Slum? Helba?",
+    "This is... Net Slum?",
+    "Wh47 iz 7hi5? Wh3R3 R w3?",
     "Whare shoe D ay g O naw?",
-    0,
 };
 
 char* arriveThetaMessages[SpcChatRowCount] = {
@@ -1128,8 +1224,10 @@ char* arriveThetaMessages[SpcChatRowCount] = {
     "It's so peaceful here...",
     "The sky is so pretty here.",
     "Dun Loireag... Weave Guardian...",
+    "Is... Mimiru here?",
+    "Would Bear be around?",
+    "HmmM... wh47 5h0u1d I d0?",
     "Fm M... Watt z hear?",
-    0,
 };
 
 char* gotoRecordShopMessages[SpcChatRowCount] = {
@@ -1153,6 +1251,8 @@ char* gotoRecordShopMessages[SpcChatRowCount] = {
     "Perhaps I will go save.",
     0,
     0,
+    0,
+    0,
 };
 
 char* changeEquipOkMessages[SpcChatRowCount] = {
@@ -1174,8 +1274,10 @@ char* changeEquipOkMessages[SpcChatRowCount] = {
     "#0, I finished changing!",
     "Fiiiiiiinished changing the equipment!",
     "I finished changing the equipment.",
+    "Why does it matter?",
+    "You would like this equipment?",
+    "I 100k 9R347 in 4nY7hin9!",
     "E que P ment come pleate!",
-    0,
 };
 
 char* changeEquipNotSkillMessages[SpcChatRowCount] = {
@@ -1197,8 +1299,10 @@ char* changeEquipNotSkillMessages[SpcChatRowCount] = {
     "Wait a sec.",
     "Sooooorry. I'm busy right now.",
     "Can you wait one moment?",
+    "Don't be impatient...",
+    "Why are you so impatient?",
+    "Ur 700 5h0R7-73Mp3R3d!",
     "So lee, weight a sect.",
-    0,
 };
 
 char* changeEquipNotEtcMessages[SpcChatRowCount] = {
@@ -1220,8 +1324,10 @@ char* changeEquipNotEtcMessages[SpcChatRowCount] = {
     "Sorry #0, I can't do that right now.",
     "But I can't :'(",
     "That's not possible right now.",
+    "Do you pay any attention?",
+    "Please recognize your surroundings!",
+    "I d0n'7 h4v3 7iM3 f0R 7h47!",
     "Nau IZ knot za thyme.",
-    0,
 };
 
 char* attributeFollowMessages[SpcChatRowCount] = {
@@ -1243,8 +1349,10 @@ char* attributeFollowMessages[SpcChatRowCount] = {
     "#b Element attacks are effective against #a...",
     "This one is #a Element.",
     "This enemy is #a Element.",
+    "Who cares about Elements...",
+    "#b attack enemies with #a Element!",
+    "#b on #a~!",
     "#a Ele ment yee Q pmant iz naught goud wiz diss enemy.",
-    0,
 };
 
 char* attributeGuardMessages[SpcChatRowCount] = {
@@ -1266,8 +1374,10 @@ char* attributeGuardMessages[SpcChatRowCount] = {
     "What?! #a Element attack doesn't work?",
     "Ohhhhh noooooo. I don't think that attack worked.",
     "It's useless to attack with #a Element.",
+    "What is this? Why?",
+    "Now I remember... #a is useless against this enemy.",
+    "#a 4774Ck d035n'7 w0Rk 0n 7hi5 1.",
     "It z an dame Gd bai #a Element at taks!",
-    0,
 };
 
 char* attributeCriticalMessages[SpcChatRowCount] = {
@@ -1289,8 +1399,10 @@ char* attributeCriticalMessages[SpcChatRowCount] = {
     "How was that Elemental Critical?",
     "Yeah! Elemental Critical! :D",
     "...Elemental Critical.",
+    "It's because you pissed me off!",
+    "Was that an Elemental Critical?",
+    "80m8z 4w4Y!!!",
     "Yee yah! Ele mental cri tea call!",
-    0,
 };
 
 char* chatCmdHealPlzAcceptMessages[SpcChatRowCount] = {
@@ -1312,8 +1424,10 @@ char* chatCmdHealPlzAcceptMessages[SpcChatRowCount] = {
     "OK, I'll cure and heal.",
     "Need to be cured or healed?",
     "I'll place healing at top priority.",
+    "All right...",
+    "Oh no! We must recover before its too late...",
+    "0h, 411 Ri9h7...",
     "Lee cover E ez furs T pry or y tee?",
-    0,
 };
 
 char* chatCmdSkillAcceptMessages[SpcChatRowCount] = {
@@ -1335,8 +1449,10 @@ char* chatCmdSkillAcceptMessages[SpcChatRowCount] = {
     "OK, so I just have to use that skill?",
     "OK, I'm using that skill.",
     "You want me to use that skill?",
+    "Shut up... let me do what I want...",
+    "I understand. Is this skill sufficient?",
+    "Ur 700 piCkY... 100k @ wh0 uR 741kin9 2 fiR57...",
     "Oh cay, eye lu dew watt U tale mi.",
-    0,
 };
 
 char* chatCmdAssignAcceptMessages[SpcChatRowCount] = {
@@ -1358,8 +1474,10 @@ char* chatCmdAssignAcceptMessages[SpcChatRowCount] = {
     "Attack that one, right? OK.",
     "Ooookay, that one, right?",
     "This one? All right.",
+    "Why don't you just do it yourself...",
+    "I should just attack this enemy?",
+    "0K, 7hi5 1'z 34zY!",
     "Eye won't D 2 phi T diss 1 2.",
-    0,
 };
 
 char* poisonCurseMessages[SpcChatRowCount] = {
@@ -1381,8 +1499,10 @@ char* poisonCurseMessages[SpcChatRowCount] = {
     "What is this?! #0, cure me!",
     "Sooooooorry, currrrrrrrrrrrrrre meeeeeeeeee! :(",
     "Cure me.",
+    "It hurts... cure me!",
+    "I'm sorry to bother you, but could you cure me?",
+    "c0M3 0n 4nd CuR3 M3~!",
     "Ha uh? Mah y vady ez wee yard...",
-    0,
 };
 
 char* paralysisSleepMessages[SpcChatRowCount] = {
@@ -1404,8 +1524,10 @@ char* paralysisSleepMessages[SpcChatRowCount] = {
     "I - I can't move!",
     "Aaaaah! I can't move!! :'(",
     "There is nothing I can do now.",
+    "What is this? My body is weird...",
+    "I cannot move with this...",
+    "Wh47 iZ 7hi5! 14M3~!",
     "O... eye kant moo V.",
-    0,
 };
 
 char* charmConfusionMessages[SpcChatRowCount] = {
@@ -1427,8 +1549,10 @@ char* charmConfusionMessages[SpcChatRowCount] = {
     "Confusion and charmed are the worst.",
     "Ahhh, I can't control my character :(",
     "Confusion and charmed are annoying...",
+    "I am not... me.",
+    "I'm the one at fault... I...",
+    "i'M 0u7! i'M 90in9 2 837r4Y u.",
     "Ma Y baud y iez move ink bye its elf!",
-    0,
 };
 
 char* waitPlzMessages[SpcChatRowCount] = {
@@ -1450,8 +1574,10 @@ char* waitPlzMessages[SpcChatRowCount] = {
     "Hey, where are you going?!",
     "Don't leave meeeeeeeeeeeee :(",
     "Are you going to leave me?",
+    "Wait... you're so selfish.",
+    "Please wait.",
+    "W4i7! 137'5 p14Y!",
     "Heh e, weight 4 mii.",
-    0,
 };
 
 char* ghostConditionMessages[SpcChatRowCount] = {
@@ -1473,8 +1599,10 @@ char* ghostConditionMessages[SpcChatRowCount] = {
     "What are you doing - revive me!",
     "Revive me or I'll haunt you :/",
     "How long are you going to leave me like this?",
+    "Why am I... the only one...",
+    "Do not make me command you for something like this.",
+    "I7'5 n07 900d 2 n07 R35uRR3C7!",
     "R nt U go ink 2 re vibe me?",
-    0,
 };
 
 char* levelDownMessages[SpcChatRowCount] = {
@@ -1496,7 +1624,9 @@ char* levelDownMessages[SpcChatRowCount] = {
     "What?! My level went down!",
     "Why is my level down???? :(",
     0,
-    0,
+    "It's your fault...",
+    "What?! That is against the system!",
+    "H3Y, h3Y. Wh47 iZ 7hi5...",
     0,
 };
 
@@ -1519,8 +1649,10 @@ char* levelUpMessages[SpcChatRowCount] = {
     "Yeah! I leveled up!",
     "Yeeeeay! I leveled up!!!! :D",
     "There's no need for me to get any stronger...",
+    "Who cares about levels...",
+    "It is all because of our efforts. Thank you.",
+    "K4-Chin9!",
     "Eye rev EL d appu!",
-    0,
 };
 
 char* presentOtherFellowMessages[SpcChatRowCount] = {
@@ -1542,8 +1674,10 @@ char* presentOtherFellowMessages[SpcChatRowCount] = {
     "You are going to give me something too, right?",
     "#1, you're lucky.",
     "What are you going to give me?",
+    "...",
+    "I'm glad #1.",
+    "Huh, wh47, wh47? GimM3 700!",
     "Ef UV gut arrow machic glass kan yu gib e 2 me?",
-    0,
 };
 
 char* deadOtherFellowMessages[SpcChatRowCount] = {
@@ -1565,8 +1699,10 @@ char* deadOtherFellowMessages[SpcChatRowCount] = {
     "What? #1 is dead?",
     "#1! ;\"(",
     "#1, you're already dead?",
+    "Ha ha... ha ha ha... it's your own fault.",
+    "If I had more power...",
+    "pwned!",
     "#1!",
-    0,
 };
 
 char* openTrapBoxMessages[SpcChatRowCount] = {
@@ -1588,8 +1724,10 @@ char* openTrapBoxMessages[SpcChatRowCount] = {
     "What are you doing?!",
     "Heh heh heh, it's not going to run away. :P",
     "You're not a beginner any more...",
+    "Idiot...",
+    "No... that's... difficult...",
+    "U n33d 2 7hink.",
     "Hei phe eh... R yu old light?",
-    0,
 };
 
 char* quitPuccigusoMessages[SpcChatRowCount] = {
@@ -1611,8 +1749,10 @@ char* quitPuccigusoMessages[SpcChatRowCount] = {
     "Grunties have weird faces.",
     "Grunties are useful. :)",
     "Grunty riding goes against my ideology.",
+    "Did this Grunty get immunized?",
+    "I'm used to walking or being on boats, so this is refreshing.",
+    "GRun7i3z R L4m3.",
     "Grunties R inn tar easting any malls.",
-    0,
 };
 
 char* gratsLevelUpMessages[SpcChatRowCount] = {
@@ -1634,8 +1774,10 @@ char* gratsLevelUpMessages[SpcChatRowCount] = {
     "Hey, good job, #1!",
     "#1, congrats! :)",
     "...Congratulations.",
+    "Levels don't matter...",
+    "Congratulations. I'm happy for you.",
+    "c0n9R47z! 8u7 i'M 57R0n93R...",
     "Goo D 4 u, #1!",
-    0,
 };
 
 char* conditionModifyEnemyMessages[SpcChatRowCount] = {
@@ -1657,7 +1799,9 @@ char* conditionModifyEnemyMessages[SpcChatRowCount] = {
     0,
     0,
     "Pay attention to its status magic!",
-    0,
+    "I don't like this one...",
+    "Pay attention to its status magic!",
+    "7hi5 1'z 5747u5 M49iC iZ d4n93R0u5~",
     0,
 };
 
@@ -1680,8 +1824,10 @@ char* openTreasureBoxMessages[SpcChatRowCount] = {
     0,
     "If it's a cool item, give it to me! :)",
     0,
-    "Dee d U ghet Ann allo ma chic gra S?",
+    "I don't want it.",
     0,
+    "FiR57 I'11 937 7h3 7R345uR3, 7h3n I'11 937 u...",
+    "Dee d U ghet Ann allo ma chic gra S?",
 };
 
 char* aLotOfEnemyMessages[SpcChatRowCount] = {
@@ -1703,7 +1849,9 @@ char* aLotOfEnemyMessages[SpcChatRowCount] = {
     "Woah, there's a lot of enemies!!",
     0,
     0,
-    0,
+    "Ha ha ha... they're welcoming us...",
+    "Can we defeat this many?",
+    "u 7hink U C4n win 83C4u53 7h3R3'5 M0r3 0f u?",
     0,
 };
 
@@ -1744,15 +1892,15 @@ char* walkingTalkMessages[SpcChatRowCount][SpcChatVariantCount] = {
     { "I'm counting on you, #0!", "OK, let's get going!", "Let's go!" },
     { "Let's go, #0!", "Yipeee!", "We're off! :D" },
     { "There's nothing to worry.", "I'll cover your back.", "..." },
+    { "You still want to go?", "I'm not... in front of a terminal...", "There's no terminal... for me to reset..." },
+    { "I decided to get involved.", "I'll leave it up to you on where we are going.", "There is a path in the direction you desire... I'm sure." },
+    { "uR 7h3 dRiv3R! i'M 7h3 C0nduC70R!", "I7'5 50 80Rin9 2 90 0n a n0RM41 J0uRn3Y...", "137'5 533 wh0'11 ki11 7h3 M057 M0n573Rz!" },
     { "Diss ease fan, #0,", "R zair eni allow ma tick glass?", "Heh 4eh phe..." },
-    { 0, 0, 0 },
 };
-
-// Tolerance and stock lines for the personal unit
 
 char* physicGuardMessages[SpcChatRowCount] = {
     0,
-    "I see. Physical attacks won't work",
+    "I see. Physical attacks won't work.",
     "Physical tolerance, this is gonna be tough.",
     "Physical tolerance?! Damn it!",
     "Damn it... physical tolerance!",
@@ -1769,8 +1917,10 @@ char* physicGuardMessages[SpcChatRowCount] = {
     "I guess physical attacks won't work...",
     "Noooooooo! Not physical tolerance! :(",
     "Physical attacks won't work.",
+    "Why won't it work?",
+    "Physical attacks seems to be useless!",
+    "PhY5iC41 7013R4nC3 pi5535 M3 0ff!",
     "Ai c. Fiscal at tack Z want war k.",
-    0,
 };
 
 char* magicGuardMessages[SpcChatRowCount] = {
@@ -1792,8 +1942,10 @@ char* magicGuardMessages[SpcChatRowCount] = {
     "I guess magic attacks won't work...",
     "Noooooo! Not magical tolerance! :'(",
     "Magic attacks won't work.",
+    "This is not the only magic I have...",
+    "Magical tolerance?!",
+    "If M49iC d035n'7 w0Rk, I'11 Ju57 h4v3 2 Cu7 U uP!",
     "Ice E. Mah zik attak war nt werk.",
-    0,
 };
 
 char* useItemMessages[SpcChatRowCount] = {
@@ -1815,8 +1967,10 @@ char* useItemMessages[SpcChatRowCount] = {
     "I'll use a #a.",
     "Using #a! :D",
     "Economize when using a #a...",
+    "I'll use a #a...",
+    "Then I shall use a #a.",
+    "U 0w3 M3 1 #a!",
     "Airu you z #a...",
-    0,
 };
 
 char* useLastItemMessages[SpcChatRowCount] = {
@@ -1838,8 +1992,10 @@ char* useLastItemMessages[SpcChatRowCount] = {
     "This is the last #a!",
     "Sorry, this is the last #a! :/",
     "I don't have any more #a after this one...",
+    "Now there's no more #a...",
+    "The #a I have is gone...",
+    "7hi5 iZ 7h3 L457 #a~",
     "Zatz zah rust #a.",
-    0,
 };
 
 char* outOfBuffMessages[SpcChatRowCount] = {
@@ -1861,8 +2017,10 @@ char* outOfBuffMessages[SpcChatRowCount] = {
     "I don't have any more.",
     "Strengthening skills are out of stock. :[",
     "I can't do anything more.",
+    "Isn't that enough?",
+    "I do not have any more strengthening skills...",
+    "84n9! Huh? 4 dUd..?",
     "Diss izza on Lee stren thinning eye halv.",
-    0,
 };
 
 char* outOfDebuffMessages[SpcChatRowCount] = {
@@ -1884,8 +2042,10 @@ char* outOfDebuffMessages[SpcChatRowCount] = {
     "I don't have any more.",
     "Weakening skills are out of stock. :[",
     "I can't do anything more.",
+    "Isn't that enough?",
+    "I do not have any more weakening skills...",
+    "I dId 411 I C4n d0~",
     "Diss izza on Lee we ken ink ski L I hav.",
-    0,
 };
 
 // The Peco Grunty guide's lines, one per breed
@@ -1935,5 +2095,5 @@ char* pgAutoTravelingArrivalMessages[9] = {
     "We're close to the dungeon, glubglub.",
     "Darling, the Magic Portal is close.",
     "We're at the dungeon, baby!",
-    "Heh heh heh... I guess we're close to the Magic Portal...",
+    "I guess we're close to the Magic Portal...",
 };

@@ -1,13 +1,13 @@
-# .hack//Outbreak
+# .hack//Quarantine
 
-The `outbreak` branch matches the retail PS2 program and four overlays (`GCMN`, `DEMO`, `DESKTOP`, `TOPPAGE`). For the combined game and runtime languages, use `IMOQ`.
+The `quarantine` branch matches the retail PS2 program and four overlays (`GCMN`, `DEMO`, `DESKTOP`, `TOPPAGE`). For the combined game and runtime languages, use `IMOQ`.
 
 | Region (`--version`) | Define | Disc program | MWCC |
 | --- | --- | --- | --- |
-| `us` | `VERSION_US` | `SLUS_205.63` | 3.0b38 |
-| `jp` | `VERSION_JP` | `SLPS_251.58` | 3.0.1 |
-| `kr` | `VERSION_KR` | `SLKA_251.45` | 3.0b38 |
-| `pal` | `VERSION_PAL` | `HACK.03{E,F,G,I,S}` | 3.0b52 |
+| `us` | `VERSION_US` | `SLUS_205.64` | 3.0b38 |
+| `jp` | `VERSION_JP` | `SLPS_252.02` | 3.0.1 |
+| `kr` | `VERSION_KR` | `SLKA_251.74` | 3.0b38 |
+| `pal` | `VERSION_PAL` | `HACK.04{E,F,G,I,S}` | 3.0b52 |
 
 ## Build
 
@@ -19,14 +19,14 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 python tools/setup.py
-python configure.py --version us --disc '/path/to/Outbreak.iso'
+python configure.py --version us --disc '/path/to/Quarantine.iso'
 ninja
 ```
 
 US is the default. To change editions, reconfigure with the corresponding disc and run `ninja`. PAL accepts `--language english` (default), `french`, `german`, `italian` or `spanish`.
 
 ```sh
-python configure.py --version pal --language french --disc '/path/to/Outbreak-PAL.iso'
+python configure.py --version pal --language french --disc '/path/to/Quarantine-PAL.iso'
 ninja
 ```
 

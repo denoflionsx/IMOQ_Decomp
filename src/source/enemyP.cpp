@@ -255,7 +255,7 @@ void ccEnemyP::action()
             case 218:
                 if (atkCnt < 16) {
 #ifdef VERSION_JP
-#pragma stale_hascall(0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1)
+#pragma stale_hascall(0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1)
 #endif
                     actFollow(targetDirc, 0.08f, 40.0f, 0.3f, 0.0f);
                 }

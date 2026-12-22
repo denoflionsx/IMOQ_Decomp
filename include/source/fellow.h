@@ -61,10 +61,8 @@ ccSpcChar* ccFellow14Start(int listNum, int cmd);
 ccSpcChar* ccFellow15Start(int listNum, int cmd);
 ccSpcChar* ccFellow16Start(int listNum, int cmd);
 ccSpcChar* ccFellow17Start(int listNum, int cmd);
-#if defined(VERSION_KR) || defined(VERSION_PAL)
 ccSpcChar* ccFellow18Start(int listNum, int cmd);
 ccSpcChar* ccFellow19Start(int listNum, int cmd);
 ccSpcChar* ccFellow20Start(int listNum, int cmd);
-#endif
 
 #endif

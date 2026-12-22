@@ -163,11 +163,7 @@ public:
     int GetPlItemNum(int ca, int iid);
     void AddFriendship(int sid, int num);
     void DelSpcTradeList(int pid, int n);
-#ifdef VERSION_JP
-    void DelNpcTradeList(int pid, int n);
-#else
     void DelNpcTradeList(int id, int n);
-#endif
     int CheckEventEntry(int num);
     void ClearEventEntry(int num);
     void SetGateList(int t, int n);
@@ -196,9 +192,6 @@ public:
 
     void CheckWriteBbs(int& t, int& m);
     void SetSoundEnv();
-#ifdef VERSION_JP
-    int SetPgRaceResult(int tn, short time, short pgid);
-#endif
     int GetItemNum(int pid, int ca, int iid);
     int CheckMail(int num);
     int GetMailStatus(int number) const
@@ -239,26 +232,9 @@ public:
         return partyMemberFlag & (1 << n);
     }
 
-#ifdef VERSION_JP
-    ccItemList* GetItemList(int id)
-    {
-        return itemList[id];
-    }
-
-    short* GetSkillList(int id)
-    {
-        return skillList[id];
-    }
-
-    ccSpcParam* GetSpcParam(int id)
-    {
-        return &spcParam[id];
-    }
-#else
     ccItemList* GetItemList(int id);
     short* GetSkillList(int id);
     ccSpcParam* GetSpcParam(int id);
-#endif
 
     int GetDrainEvolution()
     {
@@ -300,15 +276,8 @@ public:
         return impItemList;
     }
 
-#ifdef VERSION_JP
-    ccItemList* GetSpcTradeList(int id)
-    {
-        return spcTradeList[id];
-    }
-#else
     // Trade rows omit the player. Row 17 is member 18 in ccSaveData4.
     ccItemList* GetSpcTradeList(int id);
-#endif
 
     int GetCircleCount()
     {
@@ -340,14 +309,7 @@ public:
         return mapMode[n];
     }
 
-#ifdef VERSION_JP
-    int CheckTalkNum(int id)
-    {
-        return talkNum[id];
-    }
-#else
     int CheckTalkNum(int id);
-#endif
     int CheckPartyTime(int id);
     void AddPartyTime(int id);
 
@@ -361,15 +323,8 @@ public:
         return webnewsList[id];
     }
 
-#ifdef VERSION_JP
-    ccItemList* GetNpcTradeList(int id)
-    {
-        return npcTradeList[id];
-    }
-#else
     // GetNpcTradeListIndex maps NPC IDs to trade rows.
     ccItemList* GetNpcTradeList(int id);
-#endif
 
     int GetNpcTradeListIndex(int id);
 
@@ -390,22 +345,12 @@ public:
         return pucciFoodCount[n];
     }
 
-#ifdef VERSION_JP
-    void AddSpcPresent(int id, int n)
-    {
-        spcPresent[id - 1] += n;
-        if (spcPresent[id - 1] > 9999999) {
-            spcPresent[id - 1] = 9999999;
-        }
-    }
-#else
     void SetTradeCount(int charType, int id, int n);
     int SetPgRaceResult(int tn, short time, short pgid);
     void SetTalkNum(int id, int n);
     void SetPartyTime(int id, int n);
     void SetSpcPresent(int id, int n);
     void AddSpcPresent(int id, int n);
-#endif
 }; /* size 0x8530 */
 typedef char check_size_ccSaveData[sizeof(ccSaveData) == 0x8530 ? 1 : -1];
 
@@ -415,8 +360,6 @@ inline void SetWordFlag(ccSaveData* data, int id)
 }
 
 extern ccSaveData* saveData;
-
-#ifndef VERSION_JP
 #ifdef VERSION_PAL
 extern slong volumeClearFlag;
 extern slong bootCheckEndFlag;
@@ -492,7 +435,6 @@ typedef char check_size_ccSaveData4[sizeof(ccSaveData4) == 0x854 ? 1 : -1];
 enum { SAVE_SLOT_BYTES = sizeof(ccSaveData) + sizeof(ccSaveData4) };
 
 extern ccSaveData4* saveData4;
-#endif
 
 extern ccItemList tpcTradeList[][3][4];
 
@@ -500,10 +442,8 @@ extern ccTradeList npcDefTradeList[][16];
 extern signed short npcTradeRateTbl[][14];
 extern ccTradeList spcDefTradeList[][16];
 extern signed short spcTradeRateTbl[][14];
-#ifndef VERSION_JP
 extern signed short spcPresentRateTbl[][14];
 extern ccItemList spcPresentExceptList[][16];
-#endif
 
 inline ccSaveData* SaveOf()
 {
@@ -565,11 +505,5 @@ inline short* SkillListOf(ccSaveData* s, int id)
 {
     return s->GetSkillList(id);
 }
-
-#ifdef VERSION_JP
-// By party member (calc.cpp): present values per item kind, and the items one especially values, padded with -1.
-extern short spcPresentRateTbl[17][14];
-extern ccItemList spcPresentExceptList[17][16];
-#endif
 
 #endif

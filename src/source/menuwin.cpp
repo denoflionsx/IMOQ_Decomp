@@ -259,87 +259,79 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
         SetPos(x, y);
         SetType(1);
         break;
-#ifdef VERSION_PAL
-    case 5: {
-        int sx = dx;
-        int sy = dy;
+    case 5:
 
+#ifdef VERSION_PAL
         SetPos(x, -2.0f + (y + sv));
         SetTexPos(176, 92, 4);
         SetTexelSize(14, 8);
 
-        SetScale(su, sv - 1L);
+        SetDrawSize(su, -1.8f + sv);
         MakePacket(4, 1);
 
-        SetScale(su * (spointer)str, sv - 1L);
+        SetDrawSize((float)su * (spointer)str, -1.8f + sv);
         MakePacket(5, 1);
 
-        SetScale(su, sv - 1L);
+        SetDrawSize(su, -1.8f + sv);
         MakePacket(6, 1);
 
-        SetPos(sx, sy);
-        SetTexelSize(14, 16);
-        SetTexPos(176, 84, 4);
-
-        SetTexelSize(14, 16);
-        SetTexPos(176, 84, 4);
-
-        SetScale(su, sv - 2L);
-        MakePacket(1, 1);
-
-        SetScale(su * (spointer)str, sv - 2L);
-        MakePacket(2, 1);
-
-        SetScale(su, sv - 2L);
-        MakePacket(3, 1);
-
-        SetPos(x, 3.0f + (dy + sv));
-
-        SetScale(su, sv - 2L);
-        MakePacket(4, 1);
-
-        SetScale(su * (spointer)str, sv - 2L);
-        MakePacket(5, 1);
-
-        SetScale(su, sv - 2L);
-        MakePacket(6, 1);
-
-        SetPos(x, 3.0f + (dy + sv));
-
-        SetType(1);
-        break;
-    }
-#else
-    case 5:
-
-        SetTexelSize(14, 16);
-        SetTexPos(176, 84, 4);
-
-        SetScale(su, sv);
-        MakePacket(1, 1);
-
-        SetScale(su * (spointer)str, sv);
-        MakePacket(2, 1);
-
-        SetScale(su, sv);
-        MakePacket(3, 1);
-
-        SetPos(x, dy + sv);
-
-        SetScale(su, sv);
-        MakePacket(4, 1);
-
-        SetScale(su * (spointer)str, sv);
-        MakePacket(5, 1);
-
-        SetScale(su, sv);
-        MakePacket(6, 1);
-
-        SetPos(x, dy + sv);
-
-        SetType(1);
-        break;
+        SetPos(x, y);
 #endif
+
+        SetTexelSize(14, 16);
+        SetTexPos(176, 84, 4);
+
+#ifdef VERSION_PAL
+        SetTexelSize(14, 16);
+        SetTexPos(176, 84, 4);
+
+        SetScale(su, sv - 2L);
+        MakePacket(1, 1);
+
+        SetScale(su * (spointer)str, sv - 2L);
+        MakePacket(2, 1);
+
+        SetScale(su, sv - 2L);
+        MakePacket(3, 1);
+
+        SetPos(x, 3.0f + (dy + sv));
+
+        SetScale(su, sv - 2L);
+        MakePacket(4, 1);
+
+        SetScale(su * (spointer)str, sv - 2L);
+        MakePacket(5, 1);
+
+        SetScale(su, sv - 2L);
+        MakePacket(6, 1);
+
+        SetPos(x, 3.0f + (dy + sv));
+#else
+        SetScale(su, sv);
+        MakePacket(1, 1);
+
+        SetScale(su * (spointer)str, sv);
+        MakePacket(2, 1);
+
+        SetScale(su, sv);
+        MakePacket(3, 1);
+
+        SetPos(x, dy + sv);
+
+        SetScale(su, sv);
+        MakePacket(4, 1);
+
+        SetScale(su * (spointer)str, sv);
+        MakePacket(5, 1);
+
+        SetScale(su, sv);
+        MakePacket(6, 1);
+
+        SetPos(x, dy + sv);
+#endif
+
+        SetType(1);
+        break;
     case 6:
         for (;;) {
             code = *str++;
@@ -435,6 +427,33 @@ void ccMenuWindow::DispLine(int cn, int len, char* str)
     case 3:
 
         len = sv + (len - 1) * 20;
+#ifdef VERSION_PAL
+        for (;;) {
+            code = *str++;
+            if (code == -1) {
+                break;
+            }
+            if (code == 0) {
+                w = *str++;
+                dx += su * w;
+                continue;
+            }
+            if (code == 1) {
+                w = *str++;
+                SetScale(su * w, len);
+            }
+            else {
+                SetScale(su, len);
+            }
+            MakePacket(code, 1);
+        }
+
+        SetPos(x, y + len);
+        break;
+    case 's':
+
+        len = sv + (len - 1) * 20 - 8L;
+#endif
         for (;;) {
             code = *str++;
             if (code == -1) {
@@ -515,6 +534,10 @@ void ccMenuWindow::DispSquare(int w, int h, char* str)
     }
 }
 
+#ifdef VERSION_PAL
+static float nameFrameOfs = -8.0f;
+#endif
+
 void ccMenuWindow::DispSquareName(spointer w, int h)
 {
     float x = dx;
@@ -522,11 +545,15 @@ void ccMenuWindow::DispSquareName(spointer w, int h)
 
     SetType(1);
 
+#ifdef VERSION_PAL
+    dy += 20.0f - nameFrameOfs;
+#else
     dy += 20.0f;
+#endif
     if (h > 0) {
         char mc[] = { 8, 1, w, 9, -1 };
 #ifdef VERSION_PAL
-        DispLine(3, h + 1, mc);
+        DispLine('s', h + 1, mc);
 #else
         DrawFrameSides(this, h + 1, mc);
 #endif
@@ -1604,11 +1631,7 @@ void ccFacePanel::Draw(float x, float y, int a)
     int n0;
     float hsx;
     int hp, mhp, sp, msp;
-#ifdef VERSION_JP
-    n0 = ccKanjiStrlen(saveData->spcParam[0].base.name);
-#else
     n0 = ccKanjiStrlen(saveData->GetSpcParam(0)->base.name);
-#endif
 
     win->SetColor(7);
     win->SetAlpha(a);
@@ -1652,11 +1675,7 @@ void ccFacePanel::Draw(float x, float y, int a)
     win->SetTexPos(84, 128, 1);
     win->SetTexelSize(8, 8);
 
-#ifdef VERSION_JP
-    hp = mhp = saveData->spcParam[0].maxHP;
-#else
     hp = mhp = saveData->GetSpcParam(0)->maxHP;
-#endif
     n0 = hp * 56 / mhp;
     win->SetDrawSize(n0, 8.0f);
     win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (24.0f + y));
@@ -1670,11 +1689,7 @@ void ccFacePanel::Draw(float x, float y, int a)
         win->MakePacket(0, 1);
     }
 
-#ifdef VERSION_JP
-    sp = msp = saveData->spcParam[0].maxSP;
-#else
     sp = msp = saveData->GetSpcParam(0)->maxSP;
-#endif
     n0 = sp * 56 / msp;
     win->SetDrawSize(n0, 8.0f);
     win->SetPos(84.0f + (6.0f + hsx) - 56.0f - 2.0f, 4.0f + (52.0f + y));

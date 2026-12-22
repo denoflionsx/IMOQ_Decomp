@@ -40,7 +40,11 @@ static inline void SetLayer(ccSprite* s, ccLayer* l)
 }
 
 #ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
+// Y of a window's bottom tile row
+static inline float BottomRowY(float hi, int y)
+{
+    return hi - 8.0f + y;
+}
 #endif
 
 int MailList_control::MainMailer()
@@ -205,11 +209,9 @@ MailList_control::MailList_control()
     PhotName[24] = "CMP_xddphot25";
     PhotName[25] = "CMP_xddphot26";
     PhotName[26] = "CMP_xddphot27";
-#ifndef VERSION_JP
     PhotName[27] = "CMP_xddphot28";
     PhotName[28] = "CMP_xddphot29";
     PhotName[29] = "CMP_xddphot30";
-#endif
 }
 
 MailList_control::~MailList_control()
@@ -242,15 +244,11 @@ MailList_control::~MailList_control()
 
     if (ResSentence) {
         delete[] ResSentence;
-#ifndef VERSION_JP
         ResSentence = 0;
-#endif
     }
     if (ResSen) {
         delete[] ResSen;
-#ifndef VERSION_JP
         ResSen = 0;
-#endif
     }
 
     TempResDataDel();
@@ -263,7 +261,7 @@ MailList_control::~MailList_control()
 }
 
 #ifdef VERSION_JP
-#pragma stale_hascall(1, 1)
+#pragma stale_hascall(0, 1)
 #endif
 
 void MailList_control::SetBack(ccStream* ccsc, ccLayer* layer, ccMask* mask1)
@@ -495,7 +493,7 @@ int MailList_control::AddMailList()
     parodyFlag = saveData->parodyFlag;
 
 #ifdef VERSION_JP
-    for (no = 0; no < 328; no++) {
+    for (no = 0; no < 374; no++) {
         mn = saveData->GetMailOrder(no);
 
         if (mn < 0) {
@@ -1048,10 +1046,6 @@ void MailList_control::ReplyMail(ccMailData* mail)
 
         SetMailData(mail);
         alpha = 0;
-
-#ifdef VERSION_JP
-#pragma stale_hascall(1)
-#else
         if (ResSentence) {
             delete[] ResSentence;
             ResSentence = 0;
@@ -1061,7 +1055,6 @@ void MailList_control::ReplyMail(ccMailData* mail)
             ResSen = 0;
         }
         PreResMode = 16;
-#endif
 
         SetViewFrame(resLayer, reLaysize.x, reLaysize.y, reLaysize.wid, reLaysize.hi, 0.85714287f);
 
@@ -1515,9 +1508,15 @@ void MailList_control::PreviewRes(ccReMailData* mail, int flg)
     case 17:
         MoveLine(PreResPos, mail->line);
 
+#ifdef VERSION_JP
+        if (Numremit < Numremit + PreResPos) {
+            breakRemit = PreResPos;
+        }
+#else
         if (Numremit < PreResPos + Numremit) {
             breakRemit = PreResPos;
         }
+#endif
         SetLength(PreResPos, breakRemit, mail);
 
         if (ResMode == 13) {
@@ -1584,14 +1583,6 @@ void MailList_control::SetA(ccKanji* kanji, int alpha)
         reskanji[3].SetAlpha(alpha);
     }
 }
-
-#ifdef VERSION_JP
-// Y of a window's bottom tile row
-static inline float BottomRowY(float hi, int y)
-{
-    return hi - 8.0f + y;
-}
-#endif
 
 void MailList_control::ResWindow(RECT* SetSize, int Sety)
 {

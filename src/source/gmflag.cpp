@@ -119,11 +119,7 @@ ccPgflag::ccPgflag(ccEntry* ent)
     anm->SetAnm((ccAnmChunk*)ccsc->GetChunkAdrsF("ANM_xpflnut0", 0), 0);
     anm->SetFogSw(0);
     deleteCmnd(1);
-#ifdef VERSION_JP
-    actNum = 1;
-#else
     actNum = 2;
-#endif
     actProcess = 0;
     touch = 0;
     actCnt = 0;

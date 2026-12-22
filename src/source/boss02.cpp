@@ -2017,11 +2017,7 @@ void ccBoss02::SkillAttack()
         startParticleGenerator(gp);
         ccSeOn3D(225, targetPos);
         ccSeOn3D(225, targetPos);
-#ifdef VERSION_JP
-        ccSeOn3D(241, targetPos);
-#else
         ccSeOn3D(257, targetPos);
-#endif
     }
     else if (cou == 1) {
         LockPlayer(0);

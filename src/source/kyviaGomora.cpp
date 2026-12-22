@@ -18,10 +18,6 @@
 #include "source/effect.h"
 #include "source/skill.h"
 
-#ifdef VERSION_JP
-void ccThkyviaGomoraDelete(void*);
-#endif
-
 struct Vec4 {
     float v[4];
 };
@@ -205,19 +201,13 @@ void kyviaGomora::GomoraInit(int kLv)
     case 3:
         actAnmTbl = kyviaGomoraAnmTbl;
 
-#ifdef VERSION_JP
-        ccsc = ccStream::GetCCSAdrs("x03");
-
-        MasterList = AllGomoraList_1[0];
-#elif defined(VERSION_PAL)
+#ifdef VERSION_PAL
         ccsc = ccStream::GetCCSAdrs("x03" LANGUAGE_SUFFIX);
-
-        MasterList = AllGomoraList_3[0];
 #else
         ccsc = ccStream::GetCCSAdrs("x03");
+#endif
 
         MasterList = AllGomoraList_3[0];
-#endif
         KyviaLV = kLv;
         break;
     case 4:
@@ -256,12 +246,10 @@ int kyviaGomora::GetAttribute()
     signed short* List;
 
     List = MasterList[NowListNum];
-#ifndef VERSION_JP
     if (!List) {
         NowListNum = 0;
         List = MasterList[NowListNum];
     }
-#endif
     return List[slaveID];
 }
 
@@ -973,13 +961,11 @@ void kyviaGomora::ListStepUp(int num)
         }
         break;
 
-#ifndef VERSION_JP
     case 3:
         if (AllGomoraList_3[num]) {
             MasterList = AllGomoraList_3[num];
         }
         break;
-#endif
 
     case 4:
         if (AllGomoraList_4[num]) {

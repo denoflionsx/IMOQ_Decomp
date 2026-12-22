@@ -33,6 +33,11 @@ public:
     }
 
     int Read2(unsigned int lsn, unsigned int sectSize, void* buf);
+#ifdef VERSION_JP
+    void* Read(char* fname, void* buf);
+#else
+    void* Read(char* fname, int);
+#endif
     int ReadSt(unsigned int sectSize, void* buf);
     void StStart(unsigned int lsn);
     void StInit();

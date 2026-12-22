@@ -1019,9 +1019,11 @@ void ccBoss04::OnThinkDrainAtk()
             }
             UnlockPlayer();
             ShowCommandTarget(this);
+#ifndef VERSION_JP
             if (_g_bossEffManager) {
                 _g_bossEffManager->OffCinemaMode();
             }
+#endif
 
             ChangeNextPattern();
         }

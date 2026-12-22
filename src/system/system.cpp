@@ -4,6 +4,9 @@
 #include "system/sysdl.h"
 
 #pragma optimization_level 4
+#ifdef VERSION_JP
+#pragma stale_helper_args(a0, a1)
+#endif
 #include "system/sysmem.cpp"
 #include "system/sysdebug.cpp"
 #include "system/syshelper.cpp"
@@ -48,10 +51,6 @@ struct INTCList {
 extern unsigned int ccInitDL_dsmS __attribute__((section(".vudata")));
 extern unsigned int ccInitDL_dsmE __attribute__((section(".vudata")));
 extern unsigned int mcVu0_Top __attribute__((section(".vudata")));
-
-#ifdef VERSION_JP
-void ccThLoadStream(void*);
-#endif
 static void ccRefrashDL();
 
 sceVu0FVECTOR col255to1Vector = { 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f, 1.0f / 255.0f };
@@ -670,6 +669,14 @@ void ccSystem::SetScreenModeMain()
 
     tailAdrs = zbuffAdrs * 64;
 
+#ifdef VERSION_JP
+    for (adrs = 0; adrs < tailAdrs; adrs += 0x800) {
+        sceGsSetDefLoadImage(&gs_limage, adrs / 64, 1, 0, 0, 0, 64, 32);
+        FlushCache(0);
+        sceGsExecLoadImage(&gs_limage, (u_long128*)clearBuff);
+        sceGsSyncPath(0, 0);
+    }
+#else
     int b;
     int a = 0;
     if (0 < tailAdrs) {
@@ -683,6 +690,7 @@ void ccSystem::SetScreenModeMain()
             b += 32;
         } while (a < tailAdrs);
     }
+#endif
 
     ccFree(clearBuff);
 

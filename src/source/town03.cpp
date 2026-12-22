@@ -203,11 +203,7 @@ void AIRSHIP::Move()
 
             effSmokeN(smokePos, pos2, (float)(fieldrand(3) + 3), fieldrand(40) + 40, 109, 0x200, 0x20);
 
-#ifdef VERSION_JP
-            ccSeOn3D(241, pos);
-#else
             ccSeOn3D(257, pos);
-#endif
 
             smokeSleep = fieldrand(8) + 6;
         }

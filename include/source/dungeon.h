@@ -161,17 +161,6 @@ public:
     /* 0x424 */ GIMPOS* gimPos;
     /* 0x428 */ int directNum;
     /* 0x42C */ int mapHideFlag;
-#ifdef VERSION_JP
-    /* 0x430 */ MAP_INFO realmap[10][80][80];
-    /* 0x2F230 */ ccAnm* room[10][15];
-    /* 0x2F488 */ float rotate[10][15];
-    /* 0x2F6E0 */ sceVu0FVECTOR pos[10][15];
-    /* 0x30040 */ ANIM_INFO animIdx[10][15];
-    /* 0x304F0 */ char flag[10][15];
-    /* 0x30590 */ sceVu0FVECTOR startpos[2][10];
-    /* 0x306D0 */ MINIMAP_INFO minimap[10][15];
-    /* 0x30894 */ ROOMDATA roomdata[150];
-#else
     // Up to 15 floors; the per-floor tables are allocated for maxlevel floors
     /* 0x430 */ int maxlevel;
     /* 0x434 */ MAP_INFO (*realmap)[80][80];
@@ -186,34 +175,28 @@ public:
     /* 0x8B8 */ int UpRoom[15];
     /* 0x8F4 */ int DownRoom[15];
     /* 0x930 */ sceVu0FVECTOR (*startpos)[2];
-#endif
-    /* 0x934, JP 0x3351C */ EDITDUNGEON* edit;
-    /* 0x940, JP 0x33520 */ sceVu0FVECTOR center;
-    /* 0x950, JP 0x33530 */ ccDistantLight* envLight[2];
-#ifdef VERSION_JP
-    /* 0x33538 */ unsigned char smallmap[10][256][256];
-    /* 0xD3538 */ int UpRoom[10];
-    /* 0xD3560 */ int DownRoom[10];
-#endif
-    /* 0x958, JP 0xD3588 */ ccClump* object[10];
-    /* 0x980, JP 0xD35B0 */ ccAnm* anmobj[10];
-    /* 0x9A8, JP 0xD35D8 */ ccAnm* anmobj2[10];
-    /* 0x9D0, JP 0xD3600 */ sceVu0FVECTOR anmPos[10];
-    /* 0xA70, JP 0xD36A0 */ sceVu0FVECTOR anmRot[10];
-    /* 0xB10, JP 0xD3740 */ sceVu0FVECTOR watPos[10];
-    /* 0xBB0, JP 0xD37E0 */ sceVu0FVECTOR watRot[10];
-    /* 0xC50, JP 0xD3880 */ ccClump* blockObject;
-    /* 0xC54, JP 0xD3884 */ ccStream* ccs;
-    /* 0xC58, JP 0xD3888 */ ccStream* spccs;
-    /* 0xC5C, JP 0xD388C */ ccMask* map;
-    /* 0xC60, JP 0xD3890 */ ccMask* map1;
-    /* 0xC64, JP 0xD3894 */ ccMask* map2;
-    /* 0xC68, JP 0xD3898 */ ccMask* map3;
-    /* 0xC6C, JP 0xD389C */ ccKanji* kanji[2];
-    /* 0xC74, JP 0xD38A4 */ ccBltGrpChunk* objTexGrp;
-    /* 0xC78, JP 0xD38A8 */ FIREFLY* firefly[5];
-    /* 0xC8C, JP 0xD38BC */ ccAnm* tree;
-    /* 0xC90, JP 0xD38C0 */ LEAF* leaf[20];
+    /* 0x934 */ EDITDUNGEON* edit;
+    /* 0x940 */ sceVu0FVECTOR center;
+    /* 0x950 */ ccDistantLight* envLight[2];
+    /* 0x958 */ ccClump* object[10];
+    /* 0x980 */ ccAnm* anmobj[10];
+    /* 0x9A8 */ ccAnm* anmobj2[10];
+    /* 0x9D0 */ sceVu0FVECTOR anmPos[10];
+    /* 0xA70 */ sceVu0FVECTOR anmRot[10];
+    /* 0xB10 */ sceVu0FVECTOR watPos[10];
+    /* 0xBB0 */ sceVu0FVECTOR watRot[10];
+    /* 0xC50 */ ccClump* blockObject;
+    /* 0xC54 */ ccStream* ccs;
+    /* 0xC58 */ ccStream* spccs;
+    /* 0xC5C */ ccMask* map;
+    /* 0xC60 */ ccMask* map1;
+    /* 0xC64 */ ccMask* map2;
+    /* 0xC68 */ ccMask* map3;
+    /* 0xC6C */ ccKanji* kanji[2];
+    /* 0xC74 */ ccBltGrpChunk* objTexGrp;
+    /* 0xC78 */ FIREFLY* firefly[5];
+    /* 0xC8C */ ccAnm* tree;
+    /* 0xC90 */ LEAF* leaf[20];
 
     DUNGEON(int c);
     ~DUNGEON();
@@ -271,12 +254,8 @@ public:
     void SetItemBox();
     void SetMagicCircle();
     void EntryBreakObject();
-}; /* size 0xCE0, JP 0xd3910 */
-#ifdef VERSION_JP
-typedef char check_size_DUNGEON[sizeof(DUNGEON) == 0xd3910 ? 1 : -1];
-#else
+}; /* size 0xCE0 */
 typedef char check_size_DUNGEON[sizeof(DUNGEON) == 0xCE0 ? 1 : -1];
-#endif
 
 class GIMPOS {
 public:
@@ -297,11 +276,7 @@ public:
 }; /* size 0x10 */
 typedef char check_size_ROOM_INFO[sizeof(ROOM_INFO) == 0x10 ? 1 : -1];
 
-#ifdef VERSION_JP
-extern EDITDUNGEON EditDungeon[88];
-#else
 extern EDITDUNGEON EditDungeon[90];
-#endif
 extern float dungeonFog[36];
 extern float dungeonFog_C1[36];
 extern float dungeonFog_C2[36];

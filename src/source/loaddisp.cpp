@@ -433,19 +433,16 @@ void ccLoadDisp::serverDisp()
 #endif
         break;
     case 4:
-#if defined(VERSION_US) || defined(VERSION_PAL)
-    case 5:
+#if defined(VERSION_JP) || defined(VERSION_KR)
+        kanji[3]->SetColor(5);
+        break;
 #endif
+    case 5:
         kanji[3]->SetColor(5);
 #if defined(VERSION_US) || defined(VERSION_PAL)
         kanji[4]->SetColor(5);
 #endif
         break;
-#ifdef VERSION_KR
-    case 5:
-        kanji[3]->SetColor(5);
-        break;
-#endif
     }
     kanji[3]->SetAlpha(alpha);
 #ifdef VERSION_PAL

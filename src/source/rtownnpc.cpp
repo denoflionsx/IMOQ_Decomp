@@ -38,174 +38,14 @@ inline float VecLength(float* v)
     return sqrtf(sceVu0InnerProduct(v, v));
 }
 
-#ifdef VERSION_JP
-static char signMarkerTown0[4][4];
-static char signMarkerTown1[4][4];
-static char signMarkerTown2[4][4];
-static char signMarkerTown3[4][4];
-static char signMarkerTown4[4][4];
-static char* signMarkPosTbl[5];
-
-static char* rtpcCcsName[48] = {
-    "ctwit",
-    "ctval",
-    "cth_k",
-    "ctbu2",
-    "ctbu4",
-    "ctbu5",
-    "cthb2",
-    "ctla1",
-    "ctla2",
-    "cttu2",
-    "cttu3",
-    "ctwm1",
-    "ctwm3",
-    "ctwm4",
-    "ctw1",
-    "ctw2",
-    "ctw3",
-    "cts1",
-    "cts2",
-    "cts3",
-    "cts4",
-    "cts5",
-    "cbu2body",
-    "chb2body",
-    "cla1body",
-    "cbu1body",
-    "ctu3body",
-    "cwm3body",
-    "cwm1body",
-    "cwm4body",
-    "aur1body",
-    "aur2body",
-    "csig_wm1",
-    "csig_hb1",
-    "csig_bu4",
-    "csig_ha2",
-    "csig_la1",
-    "csig_bu2",
-    "csig_wm3",
-    "csig_tu3",
-    "csig_tu2",
-    "cha1body",
-    "ctu2body",
-    "cbu5body",
-    "cla2body",
-    "cha2body",
-    "chb1body",
-    "cwm2body",
-};
-#else
 static char* rtpcCcsName[50] = {
     "ctwit",    "ctval",    "cth_k",    "ctbu2",    "ctbu4",    "ctbu5",    "cthb2",    "ctla1",    "ctla2",    "cttu2",    "cttu3",    "ctwm1",    "ctwm3",
     "ctwm4",    "ctw1",     "ctw2",     "ctw3",     "cts1",     "cts2",     "cts3",     "cts4",     "cts5",     "cbu2body", "chb2body", "cla1body", "cbu1body",
     "ctu3body", "cwm3body", "cwm1body", "cwm4body", "aur1body", "aur2body", "csig_wm1", "csig_hb1", "csig_bu4", "csig_ha2", "csig_la1", "csig_bu2", "csig_wm3",
     "csig_tu3", "csig_tu2", "cha1body", "ctu2body", "cbu5body", "cla2body", "cha2body", "chb1body", "cwm2body", "ctbuz",    "ctwmk",
 };
-#endif
 
 static char* rtpcWeaponName[98] = {
-#ifdef VERSION_JP
-    "cw1hsw04",
-    "cw1hst01_1",
-    "cw2hsw00_5",
-    "cw1hst02",
-    "cwdhkn00_6",
-    "cw1hst04",
-    "cw2hax00_4",
-    "cwdhsw02_4",
-    "cw2hpw01",
-    "cw1hsw01",
-    "cw1hst00",
-    "cw2hpw02_1",
-    "cw2hpw03",
-    "cw1hst02",
-    "cw2hax01_2",
-    "cw1hst00",
-    "cw1hsw04",
-    "cw2hpw00_5",
-    "cw1hsw04",
-    "cw1hsw00_1",
-    "cw1hst02",
-    "cw2hkt03",
-    "cw1hsw03_3",
-    "cw1hst00",
-    "cw1hsw01_3",
-    "cw1hsw02",
-    "cw2hpw02",
-    "cw1hst04",
-    "cw2hax04_1",
-    "cw2hkt03_3",
-    "cw1hsw04",
-    "cwdhkn02_1",
-    "cwdhsw01_2",
-    "cw1hst00_5",
-    "cw1hst00_6",
-    "cw2hpw02",
-    "cw1hsw03",
-    "cw1hst03_2",
-    "cwdhsw01",
-    "cw1hst01_6",
-    "cw2hpw01",
-    "cwdhkn02_1",
-    "cw2hsw02_5",
-    "cw1hst00",
-    "cwdhkn03_3",
-    "cw1hst04",
-    "cwdhkn02_5",
-    "cw1hsw04",
-    "cw1hsw01",
-    "cw1hst00",
-    "cw2hax00",
-    "cw1hsw03",
-    "cw2hax03_6",
-    "cw2hpw04",
-    "cwdhkn01",
-    "cw2hpw00",
-    "cw1hsw00_1",
-    "cw2hpw00",
-    "cwdhsw03_6",
-    "cw1hst03",
-    "cw1hst03_6",
-    "cw1hsw00_2",
-    "cw1hst00",
-    "cw1hst01_1",
-    "cw1hsw01",
-    "cw1hst02",
-    "cw1hsw01_6",
-    "cw2hax04",
-    "cwdhkn02_1",
-    "cw2hax01",
-    "cw1hst01_6",
-    "cw1hst02",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "",
-    "cwdhkn00",
-    "cw1hst02",
-    "cw1hst00_5",
-    "cw2hpw01_1",
-    "cw2hax01",
-    "cw1hsw02_1",
-    "cw1hsw02",
-    "cw1hst00_6",
-    "cw2hkt02_2",
-    "cw1hsw03",
-    "cwdhsw03_5",
-    "cw2hpw03",
-    "cw1hsw00",
-    "cw1hst04",
-    "cw1hsw01",
-    "cw2hax00_2",
-    "cwdhkn00",
-    "cw1hst00_6",
-    "cw2hkt03_3",
-    "cw2hpw04_1",
-#else
     "cw1hsw04",   "cw1hst01_1", "cw2hsw00_5", "cw1hst02",   "cwdhkn00_6", "cw1hst04",   "cw2hax00_4", "cwdhsw02_4", "cw2hpw01",   "cw1hsw01",   "cw1hst00",
     "cw2hpw02_1", "cw2hpw03",   "cw1hst02",   "cw2hax01_2", "cw1hst00",   "cw1hsw04",   "cw2hpw00_5", "cw1hsw04",   "cw1hsw00_1", "cw1hst02",   "cw2hkt03",
     "cw1hsw03_3", "cw1hst00",   "cw1hsw01_3", "cw1hsw02",   "cw2hpw02",   "cw1hst04",   "cw2hax04_1", "cw2hkt03_3", "cw1hsw04",   "cwdhkn02_1", "cwdhsw01_2",
@@ -215,7 +55,6 @@ static char* rtpcWeaponName[98] = {
     "cw1hsw01_6", "cw2hax04",   "cwdhkn02_1", "cw2hax01",   "cw1hst01_6", "cw1hst02",   "",           "",           "",           "",           "",
     "",           "cwdhkn00",   "cw1hst02",   "cw1hst00_5", "cw2hpw01_1", "cw2hax01",   "cw1hsw02_1", "cw1hsw02",   "cw2hpw00_2", "cw2hkt02_2", "cw1hsw03",
     "cwdhsw03_5", "cw2hpw03",   "cw1hsw00",   "cw1hst04",   "cw1hsw01",   "cw2hax00_2", "cwdhkn00",   "cw1hst00_6", "cw2hkt03_3", "cw2hpw04_1",
-#endif
 };
 
 static char* tvpcWeaponName[9] = {
@@ -234,37 +73,6 @@ static char* rtpc1AnmTbl[3];
 static char* rtpc2AnmTbl[3];
 static char* rtpc3AnmTbl[3];
 
-#ifdef VERSION_JP
-static char* ctwitAnmTbl[3] = { "ANM_cwitnut4", "ANM_cwitwal0", "ANM_cwitrun0" };
-
-static char* ctvalAnmTbl[3] = { "ANM_cvalnut4", "ANM_cvalwal0", "ANM_cvalrun0" };
-
-static char* cth_kAnmTbl[3] = { "ANM_ch_knut4", "ANM_ch_kwal0", "ANM_ch_krun0" };
-
-static char* ctbu2AnmTbl[3] = { "ANM_cbu2nut4", "ANM_cbu2wal0", "ANM_cbu2run0" };
-
-static char* ctbu4AnmTbl[3] = { "ANM_cbu4nut4", "ANM_cbu4wal0", "ANM_cbu4run0" };
-
-static char* ctbu5AnmTbl[3] = { "ANM_cbu5nut4", "ANM_cbu5wal0", "ANM_cbu5run0" };
-
-static char* cthb2AnmTbl[3] = { "ANM_chb2nut4", "ANM_chb2wal0", "ANM_chb2run0" };
-
-static char* ctla1AnmTbl[3] = { "ANM_cla1nut4", "ANM_cla1wal0", "ANM_cla1run0" };
-
-static char* ctla2AnmTbl[3] = { "ANM_cla2nut4", "ANM_cla2wal0", "ANM_cla2run0" };
-
-static char* cttu2AnmTbl[3] = { "ANM_ctu2nut4", "ANM_ctu2wal0", "ANM_ctu2run0" };
-
-static char* cttu3AnmTbl[3] = { "ANM_ctu3nut4", "ANM_ctu3wal0", "ANM_ctu3run0" };
-
-static char* ctwm1AnmTbl[3] = { "ANM_cwm1nut4", "ANM_cwm1wal0", "ANM_cwm1run0" };
-
-static char* ctwm3AnmTbl[3] = { "ANM_cwm3nut4", "ANM_cwm3wal0", "ANM_cwm3run0" };
-
-static char* ctwm4AnmTbl[3] = { "ANM_cwm4nut4", "ANM_cwm4wal0", "ANM_cwm4run0" };
-
-static char* ctw1AnmTbl[3] = { "ANM_chb2nut4", "ANM_chb2wal0", "ANM_chb2run0" };
-#else
 static char* ctwitAnmTbl[3] = {
     "ANM_cwitnut4",
     "ANM_cwitwal0",
@@ -354,128 +162,11 @@ static char* ctw1AnmTbl[3] = {
     "ANM_chb2wal0",
     "ANM_chb2run0",
 };
-#endif
 
 static char* ctw2AnmTbl[7] = {
     "ANM_cwm3nut4", "ANM_cwm3wal0", "ANM_cwm3run0", "ANM_cwm3nut0", "ANM_cwm3nut1", "ANM_cwm3nut2", "ANM_cwm3nut3",
 };
 
-#ifdef VERSION_JP
-static char* ctw3AnmTbl[3] = { "ANM_cwm1nut4", "ANM_cwm1wal0", "ANM_cwm1run0" };
-
-static char* cts1AnmTbl[3] = { "ANM_cts1nut0", "ANM_cts1nut0", "ANM_cts1nut0" };
-
-static char* cts2AnmTbl[3] = { "ANM_cts2nut0", "ANM_cts2nut0", "ANM_cts2nut0" };
-
-static char* cts3AnmTbl[3] = { "ANM_cts3nut0", "ANM_cts3nut0", "ANM_cts3nut0" };
-
-static char* cts4AnmTbl[3] = { "ANM_cts4nut0", "ANM_cts4nut0", "ANM_cts4nut0" };
-
-static char* cts5AnmTbl[3] = { "ANM_cts5nut0", "ANM_cts5nut0", "ANM_cts5nut0" };
-
-static char* cbu2AnmTbl[3] = { "ANM_cbu2nut2", "ANM_cbu2nut2", "ANM_cbu2nut2" };
-
-static char* chb2AnmTbl[3] = { "ANM_chb2nut4", "ANM_chb2nut4", "ANM_chb2nut4" };
-
-static char* cla1AnmTbl[3] = { "ANM_cla1nut4", "ANM_cla1nut4", "ANM_cla1nut4" };
-
-static char* cbu1AnmTbl[3] = { "ANM_cbu1nut2", "ANM_cbu1nut2", "ANM_cbu1nut2" };
-
-static char* ctu3AnmTbl[3] = { "ANM_ctu3nut2", "ANM_ctu3nut2", "ANM_ctu3nut2" };
-
-static char* cwm3AnmTbl[3] = { "ANM_cwm3nut2", "ANM_cwm3nut2", "ANM_cwm3nut2" };
-
-static char* cwm1AnmTbl[3] = { "ANM_cwm1nut2", "ANM_cwm1nut2", "ANM_cwm1nut2" };
-
-static char* cwm4AnmTbl[3] = { "ANM_cwm4nut2", "ANM_cwm4nut2", "ANM_cwm4nut2" };
-
-static char* aur1AnmTbl[3] = { "ANM_caurnut1", "ANM_caurnut1", "ANM_caurnut1" };
-
-static char* aur2AnmTbl[3] = { "ANM_caurnut2", "ANM_caurnut2", "ANM_caurnut2" };
-
-static char* sign0AnmTbl[3] = { "ANM_cwm1nut4", "ANM_cwm1wal0", "ANM_cwm1run0" };
-
-static char* sign1AnmTbl[3] = { "ANM_chb1nut4", "ANM_chb1wal0", "ANM_chb1run0" };
-
-static char* sign2AnmTbl[3] = { "ANM_cbu4nut4", "ANM_cbu4wal0", "ANM_cbu4run0" };
-
-static char* sign3AnmTbl[3] = { "ANM_cha2nut4", "ANM_cha2wal0", "ANM_cha2run0" };
-
-static char* sign4AnmTbl[3] = { "ANM_cla1nut4", "ANM_cla1wal0", "ANM_cla1run0" };
-
-static char* sign5AnmTbl[3] = { "ANM_cbu2nut4", "ANM_cbu2wal0", "ANM_cbu2run0" };
-
-static char* sign6AnmTbl[3] = { "ANM_cwm3nut4", "ANM_cwm3wal0", "ANM_cwm3run0" };
-
-static char* sign7AnmTbl[3] = { "ANM_ctu3nut4", "ANM_ctu3wal0", "ANM_ctu3run0" };
-
-static char* sign8AnmTbl[3] = { "ANM_ctu2nut4", "ANM_ctu2wal0", "ANM_ctu2run0" };
-
-static char* cha1AnmTbl[3] = { "ANM_cha1nut2", "ANM_cha1nut2", "ANM_cha1nut2" };
-
-static char* ctu2AnmTbl[3] = { "ANM_ctu2nut2", "ANM_ctu2nut2", "ANM_ctu2nut2" };
-
-static char* cbu5AnmTbl[3] = { "ANM_cbu5nut2", "ANM_cbu5nut2", "ANM_cbu5nut2" };
-
-static char* cla2AnmTbl[3] = { "ANM_cla2nut4", "ANM_cla2nut4", "ANM_cla2nut4" };
-
-static char* cha2AnmTbl[3] = { "ANM_cha2nut2", "ANM_cha2nut2", "ANM_cha2nut2" };
-
-static char* chb1AnmTbl[3] = { "ANM_chb1nut2", "ANM_chb1nut2", "ANM_chb1nut2" };
-
-static char* cwm2AnmTbl[3] = { "ANM_cwm2nut2", "ANM_cwm2nut2", "ANM_cwm2nut2" };
-
-static char** rtpcAnmTbl[48] = {
-    ctwitAnmTbl,
-    ctvalAnmTbl,
-    cth_kAnmTbl,
-    ctbu2AnmTbl,
-    ctbu4AnmTbl,
-    ctbu5AnmTbl,
-    cthb2AnmTbl,
-    ctla1AnmTbl,
-    ctla2AnmTbl,
-    cttu2AnmTbl,
-    cttu3AnmTbl,
-    ctwm1AnmTbl,
-    ctwm3AnmTbl,
-    ctwm4AnmTbl,
-    ctw1AnmTbl,
-    ctw2AnmTbl,
-    ctw3AnmTbl,
-    cts1AnmTbl,
-    cts2AnmTbl,
-    cts3AnmTbl,
-    cts4AnmTbl,
-    cts5AnmTbl,
-    cbu2AnmTbl,
-    chb2AnmTbl,
-    cla1AnmTbl,
-    cbu1AnmTbl,
-    ctu3AnmTbl,
-    cwm3AnmTbl,
-    cwm1AnmTbl,
-    cwm4AnmTbl,
-    aur1AnmTbl,
-    aur2AnmTbl,
-    sign0AnmTbl,
-    sign1AnmTbl,
-    sign2AnmTbl,
-    sign3AnmTbl,
-    sign4AnmTbl,
-    sign5AnmTbl,
-    sign6AnmTbl,
-    sign7AnmTbl,
-    sign8AnmTbl,
-    cha1AnmTbl,
-    ctu2AnmTbl,
-    cbu5AnmTbl,
-    cla2AnmTbl,
-    cha2AnmTbl,
-    chb1AnmTbl,
-    cwm2AnmTbl,
-};
-#else
 static char* ctw3AnmTbl[3] = {
     "ANM_cwm1nut4",
     "ANM_cwm1wal0",
@@ -687,7 +378,6 @@ static char** rtpcAnmTbl[50] = {
     aur1AnmTbl,  aur2AnmTbl,  sign0AnmTbl, sign1AnmTbl, sign2AnmTbl, sign3AnmTbl, sign4AnmTbl, sign5AnmTbl, sign6AnmTbl, sign7AnmTbl,
     sign8AnmTbl, cha1AnmTbl,  ctu2AnmTbl,  cbu5AnmTbl,  cla2AnmTbl,  cha2AnmTbl,  chb1AnmTbl,  cwm2AnmTbl,  cbuzAnmTbl,  ctwmkAnmTbl,
 };
-#endif
 
 #include "source/rtownnpc_text.inc"
 
@@ -707,24 +397,6 @@ static char** rtpcChatMes[4] = {
     rtpc4ChatTbl,
 };
 
-#ifdef VERSION_JP
-static const char markerTbl1[5][4] = { { 38, -1, 0, 0 }, { 65, 69, 70, 71 }, { 46, 11, 6, 16 }, { 90, 10, 98, 100 }, { 24, 26, 29, 28 } };
-static const char markerTbl2[5][4] = { { 38, -1, 0, 1 }, { 1, 68, 69, 72 }, { 10, 1, 11, 51 }, { 70, 36, 28, 20 }, { 24, 26, 29, 28 } };
-static const char markerTbl3[5][4] = { { 38, -1, 0, 2 }, { 26, 71, 37, 69 }, { 12, 6, 51, 11 }, { 7, 2, 10, 113 }, { 24, 26, 29, 28 } };
-static const char markerTbl4[5][4] = { { 43, 48, 43, 49 }, { 18, 70, 68, 69 }, { 52, 51, 16, 11 }, { 60, 114, 28, 36 }, { 24, 26, 29, 28 } };
-static const char markerTbl5[5][4] = { { 13, 49, 50, 47 }, { 38, 57, 68, 72 }, { 57, 16, 1, 6 }, { 40, 36, 28, 36 }, { 24, 26, 29, 28 } };
-static const char markerTbl6[5][4] = { { 15, 46, 48, 46 }, { 31, 70, 71, 72 }, { 12, 11, 6, 16 }, { 56, 79, 75, 99 }, { 24, 26, 29, 28 } };
-static const char markerTbl7[5][4] = { { 37, 49, 48, 49 }, { 15, 25, 40, 13 }, { 61, 6, 11, 51 }, { 25, 119, 10, 114 }, { 24, 26, 29, 28 } };
-static const char markerTbl8[5][4] = { { 17, 50, 48, 49 }, { 36, 68, 72, 69 }, { 20, 26, 51, 11 }, { 2, 7, 114, 10 }, { 24, 26, 29, 28 } };
-static const char markerTbl9[5][4] = { { 16, 47, 48, 49 }, { 66, 37, 49, 69 }, { 24, 11, 16, 1 }, { 85, 1, 36, 114 }, { 24, 26, 29, 28 } };
-static const char markerTbl10[5][4] = { { 11, 49, 48, 49 }, { 22, 69, 72, 71 }, { 56, 1, 51, 53 }, { 14, 1, 10, 1 }, { 24, 26, 29, 28 } };
-static const char markerTbl11[5][4] = { { 42, 48, 46, 49 }, { 20, 70, 69, 68 }, { 32, 39, 25, 45 }, { 18, 10, 26, 103 }, { 24, 26, 29, 28 } };
-static const char markerTbl12[5][4] = { { 1, 50, 48, 46 }, { 3, 72, 70, 69 }, { 39, 25, 37, 32 }, { 110, 96, 59, 101 }, { 24, 26, 29, 28 } };
-static const char markerTbl13[5][4] = { { 2, 47, 48, 50 }, { 47, 69, 70, 68 }, { 36, 6, 51, 11 }, { 117, 88, 13, 116 }, { 24, 26, 29, 28 } };
-static const char markerTbl14[5][4] = { { 27, 46, 48, 49 }, { 53, 71, 72, 69 }, { 17, 16, 6, 1 }, { 41, 36, 29, 108 }, { 24, 26, 29, 28 } };
-static const char markerTbl15[5][4] = { { 29, 45, 36, 50 }, { 42, 72, 71, 70 }, { 4, 16, 11, 6 }, { 8, 3, 8, 3 }, { 24, 26, 29, 28 } };
-static const char markerTbl16[5][4] = { { 45, 38, 46, 49 }, { 16, 69, 72, 71 }, { 21, 1, 51, 16 }, { 55, 73, 97, 110 }, { 24, 26, 29, 28 } };
-#else
 static const char markerTbl1[5][4] = { { 38, -1, 0, 0 }, { 65, 69, 70, 71 }, { 46, 11, 6, 16 }, { 90, 10, 98, 100 }, { 11, 12, 14, 19 } };
 static const char markerTbl2[5][4] = { { 38, -1, 0, 1 }, { 1, 68, 69, 72 }, { 10, 1, 11, 51 }, { 70, 36, 28, 20 }, { 20, 38, 40, 27 } };
 static const char markerTbl3[5][4] = { { 38, -1, 0, 2 }, { 26, 71, 37, 69 }, { 12, 6, 51, 11 }, { 7, 2, 10, 113 }, { 41, 45, 38, 23 } };
@@ -741,7 +413,6 @@ static const char markerTbl13[5][4] = { { 2, 47, 48, 50 }, { 47, 69, 70, 68 }, {
 static const char markerTbl14[5][4] = { { 27, 46, 48, 49 }, { 53, 71, 72, 69 }, { 17, 16, 6, 1 }, { 41, 36, 29, 108 }, { 41, 14, 17, 20 } };
 static const char markerTbl15[5][4] = { { 29, 45, 36, 50 }, { 42, 72, 71, 70 }, { 4, 16, 11, 6 }, { 8, 3, 8, 3 }, { 36, 27, 39, 17 } };
 static const char markerTbl16[5][4] = { { 45, 38, 46, 49 }, { 16, 69, 72, 71 }, { 21, 1, 51, 16 }, { 55, 73, 97, 110 }, { 32, 14, 12, 21 } };
-#endif
 
 static char* markPosTbl[16] = {
     (char*)markerTbl1, (char*)markerTbl2,  (char*)markerTbl3,  (char*)markerTbl4,  (char*)markerTbl5,  (char*)markerTbl6,  (char*)markerTbl7,  (char*)markerTbl8,
@@ -749,19 +420,11 @@ static char* markPosTbl[16] = {
 };
 
 static char merchanNum[5][5] = {
-#ifdef VERSION_JP
-    { 48, 49, 46, 47, 50 },
-    { 70, 68, 72, 71, 69 },
-    { 11, 1, 6, 16, 51 },
-    { 27, 36, 1, 10, 114 },
-    { 48, 49, 46, 47, 50 },
-#else
     { 48, 49, 46, 47, 50 }, { 70, 68, 72, 71, 69 }, { 11, 1, 6, 16, 51 }, { 27, 36, 1, 10, 114 }, { 19, 14, 12, 22, 34 },
-#endif
 };
 
 // Landmarks of NPCs 159 to 167, one row per event status; from status 5 on
-// the first entry selects an event marker by name.
+// the first entry indexes the marker names in ccSetRtownSIGN.
 static const char signMarkerTVPC0[6][4] = { { 33, 28, 33, 28 }, { 27, 29, 27, 29 }, { 45, 34, 45, 34 }, { 20, 25, 20, 25 }, { 16, 12, 16, 12 }, { 1, 1, 1, 1 } };
 static const char signMarkerTVPC1[6][4] = { { 33, 28, 33, 28 }, { 25, 26, 25, 26 }, { 61, 21, 61, 21 }, { 22, 23, 22, 23 }, { 13, 16, 13, 16 }, { 0, 0, 0, 0 } };
 static const char signMarkerTVPC2[6][4] = { { 18, 20, 18, 20 }, { 34, 35, 34, 35 }, { 13, 14, 13, 14 }, { 95, 98, 95, 98 }, { 54, 27, 54, 27 }, { 1, 1, 1, 1 } };
@@ -793,6 +456,21 @@ ccChar* ccSetRtownPC(int npcId, int marker)
     ep.id = npcId;
 
     ep.area = game->GetArea();
+#ifdef VERSION_JP
+    switch (game->area) {
+    case 0:
+        ep.areaNum = game->town;
+        break;
+    case 1:
+        ep.areaNum = game->field;
+        break;
+    case 2:
+        ep.areaNum = game->dungeon;
+        break;
+    }
+    ep.floor = game->floor;
+    ep.block = game->block;
+#else
     switch (game->GetArea()) {
     case 0:
         ep.areaNum = game->GetTown();
@@ -806,6 +484,7 @@ ccChar* ccSetRtownPC(int npcId, int marker)
     }
     ep.floor = game->GetFloor();
     ep.block = game->GetBlock();
+#endif
     ep.entRoot = -1;
 
     ep.param[0] = marker;
@@ -905,19 +584,31 @@ ccChar* ccEntryRtownPC(ccEntry* ent)
     return rtpc;
 }
 
+#ifdef VERSION_JP
+inline char* RtpcWeapon(int id)
+#else
 inline char*& RtpcWeapon(int id)
+#endif
 {
     id -= 30;
     return rtpcWeaponName[id];
 }
 
+#ifdef VERSION_JP
+inline char* TvpcWeapon(int id)
+#else
 inline char*& TvpcWeapon(int id)
+#endif
 {
     id -= 159;
     return tvpcWeaponName[id];
 }
 
+#ifdef VERSION_JP
+inline char* RtpcWeaponEx(int id)
+#else
 inline char*& RtpcWeaponEx(int id)
+#endif
 {
     id -= 180;
     return signpcWeaponName[id];
@@ -937,9 +628,7 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
 {
     int i;
     char weaponName[64];
-#ifndef VERSION_JP
     char weaponName2[64];
-#endif
     ccEntryParam* lep;
     unsigned short deg;
     lep = ent->ep;
@@ -958,34 +647,25 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 35.0f;
     bodyHit.height = 120.0f;
-#ifdef VERSION_JP
-    bodyHit.type = 2;
-#else
     bodyHit.type = 8;
-#endif
     bodyHit.mask2 = 0x40000001;
 
     ccsc = ent->ccsc;
 
-#ifdef VERSION_JP
-    for (i = 0; i < 48; i++) {
-        if (strcmp(ccsc->ccsName, rtpcCcsName[i]) == 0) {
-            ccsType = i;
-            break;
-        }
-    }
-#else
     for (i = 0; i < 50; i++) {
         if (strcmp(ccsc->ccsName, rtpcCcsName[i]) == 0) {
             ccsType = i;
             break;
         }
     }
-#endif
 
     anmTbl = rtpcAnmTbl[ccsType];
 
+#ifdef VERSION_JP
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
+#endif
 
     changeTEX(ent, clump);
 
@@ -1050,7 +730,6 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         }
     }
     else if (ccsType < 41) {
-#ifndef VERSION_JP
         // Weapons 180 on come from signpcWeaponName.
         if (lep->id < 180) {
             strcpy(weaponName2, TvpcWeapon(lep->id));
@@ -1058,21 +737,14 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         else {
             strcpy(weaponName2, RtpcWeaponEx(lep->id));
         }
-#endif
 
         switch (ccsType) {
         case 35:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-#ifdef VERSION_JP
-            ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
-            strcpy(weaponName, "MDL_");
-            strcat(weaponName, TvpcWeapon(lep->id));
-#else
             ccsWeapon = ccStream::GetCCSAdrs(weaponName2);
             strcpy(weaponName, "MDL_");
             strcat(weaponName, weaponName2);
-#endif
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
             break;
@@ -1080,27 +752,16 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         case 40:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-#ifdef VERSION_JP
-            ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
-
-            strcpy(weaponName, "MDL_");
-            strcat(weaponName, TvpcWeapon(lep->id));
-#else
             ccsWeapon = ccStream::GetCCSAdrs(weaponName2);
 
             strcpy(weaponName, "MDL_");
             strcat(weaponName, weaponName2);
-#endif
             strcat(weaponName, "l");
             weaponL = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandL->SetModel(weaponL);
 
             strcpy(weaponName, "MDL_");
-#ifdef VERSION_JP
-            strcat(weaponName, TvpcWeapon(lep->id));
-#else
             strcat(weaponName, weaponName2);
-#endif
             strcat(weaponName, "r");
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandR->SetModel(weaponR);
@@ -1108,22 +769,14 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         default:
             objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
             objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
-#ifdef VERSION_JP
-            ccsWeapon = ccStream::GetCCSAdrs(TvpcWeapon(lep->id));
-            strcpy(weaponName, "MDL_");
-            strcat(weaponName, TvpcWeapon(lep->id));
-#else
             ccsWeapon = ccStream::GetCCSAdrs(weaponName2);
             strcpy(weaponName, "MDL_");
             strcat(weaponName, weaponName2);
-#endif
             weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
             objHandR->SetModel(weaponR);
             break;
         }
     }
-
-#ifndef VERSION_JP
     else if (ccsType == 48 || ccsType == 49) {
         objHandL = (ccObj*)clump->GetObjAdrsF("OBJ_t0 l hand", 0, 0);
         objHandR = (ccObj*)clump->GetObjAdrsF("OBJ_t0 r hand", 0, 0);
@@ -1133,7 +786,6 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
         weaponR = new ccModel((ccModelChunk*)ccsWeapon->GetChunkAdrsF(weaponName, 0));
         objHandR->SetModel(weaponR);
     }
-#endif
     else {
         weaponR = 0;
         weaponL = 0;
@@ -1170,9 +822,13 @@ ccRtownPC::ccRtownPC(ccEntry* ent)
     evActProcess = 0;
 
     if (npcNum >= 0) {
+#ifdef VERSION_JP
+        char* posptr = markPosTbl[npcNum];
+#else
         char* posptr;
 
         posptr = markPosTbl[npcNum];
+#endif
         posptr += game->town * 4;
         for (i = 0; i < 4; i++, posptr++) {
             markPos[i] = *posptr;
@@ -2298,11 +1954,7 @@ static void rTownNPCInfluence(ccChar* p)
 void ccAddRtpcWeapon(int id)
 {
     if (id >= 30) {
-#ifdef VERSION_JP
-        if (id <= 137 || id >= 159) {
-#else
         if ((id <= 137 || id >= 159) && (id <= 167 || id >= 180)) {
-#endif
             char* ccs;
 
             if (id < 128) {
@@ -2316,13 +1968,11 @@ void ccAddRtpcWeapon(int id)
                 id -= 159;
                 ccs = tvpcWeaponName[id];
             }
-#ifndef VERSION_JP
             // Weapons 180 to 183
             else if (id >= 180 && id < 184) {
                 id -= 180;
                 ccs = signpcWeaponName[id];
             }
-#endif
             else {
                 return;
             }

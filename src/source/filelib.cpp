@@ -424,19 +424,6 @@ void ccFileExistCheck(int loadtype)
                 dbgList[i].category = -1;
                 strcpy(dbgList[i].name, "NULL");
             }
-
-#ifdef VERSION_JP
-            else {
-                // The stream to release is not the one in the list: stop here
-                while (1) {
-                    ccBreathThread(1);
-                    font->SetType(0);
-                    font->SetColor(7);
-                    font->SetLocate(20.0f, 20.0f);
-                    font->MakePacketStr((char*)"delete error", 0);
-                }
-            }
-#endif
         }
     }
 

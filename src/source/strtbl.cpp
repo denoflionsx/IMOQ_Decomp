@@ -119,7 +119,7 @@ STREAMDATA* streamTbl[140] = {
     str9934Tbl,
     str6100Tbl,
     str7000Tbl,
-    str8000Tbl,
+    strdummyTbl,
     str8100Tbl,
     str8200Tbl,
     str8300Tbl,
@@ -177,9 +177,6 @@ ccGateHackOut str7000Out[28] = {
     { 108, 26 },
     { -1, -1 },
 };
-
-extern STREAMDATA str9103Tbl[3];
-extern STREAMDATA str9901Tbl[3];
 #elif defined(VERSION_KR)
 STREAMDATA* streamTblE[140] = {
     strTitle1_1TblK, strTitle1_1TblK, str0001TblK, str0090TblE, str0110TblE, str0120TblE,

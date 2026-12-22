@@ -3247,7 +3247,6 @@ void ccThunderSummonsElement::Main()
                             effThunderShock(thunder->m_ep, 0);
                         }
 
-#ifndef VERSION_JP
                         shockOn = m_shockSEOne;
                         if (!shockOn) {
                             m_shockSEOne = 1;
@@ -3256,19 +3255,8 @@ void ccThunderSummonsElement::Main()
                             effSkillBreakSE(m_tPos, 0x40);
                             ccSeOn3D(0x29, m_tPos);
                         }
-#endif
 
                         if (checkCameraShakeRange(thunder->m_ep)) {
-#ifdef VERSION_JP
-                            shockOn = m_shockSEOne;
-                            if (!shockOn) {
-                                m_shockSEOne = 1;
-                                ccSeOn3DNote(0x38, m_tPos, 0x48);
-                                ccSeOn3D(0x23, m_tPos);
-                                effSkillBreakSE(m_tPos, 0x40);
-                                ccSeOn3D(0x29, m_tPos);
-                            }
-#endif
                             cameraShake(2, 2, 30, 2);
                         }
 
@@ -3343,7 +3331,6 @@ void ccThunderSummonsElement::Main()
                                     }
                                 }
 
-#ifndef VERSION_JP
                                 shockOn = m_shockSEOne;
                                 if (!shockOn) {
                                     m_shockSEOne = 1;
@@ -3352,19 +3339,8 @@ void ccThunderSummonsElement::Main()
                                     effSkillBreakSE(m_tPos, 0x40);
                                     ccSeOn3D(0x29, m_tPos);
                                 }
-#endif
 
                                 if (checkCameraShakeRange(thunder->m_ep)) {
-#ifdef VERSION_JP
-                                    shockOn = m_shockSEOne;
-                                    if (!shockOn) {
-                                        m_shockSEOne = 1;
-                                        ccSeOn3DNote(0x38, m_tPos, 0x48);
-                                        ccSeOn3D(0x23, m_tPos);
-                                        effSkillBreakSE(m_tPos, 0x40);
-                                        ccSeOn3D(0x29, m_tPos);
-                                    }
-#endif
                                     cameraShake(2, 2, 30, 2);
                                 }
 
@@ -4154,20 +4130,6 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
     }
 
     ROOTS_T* roots = m_rootsTbl;
-#ifdef VERSION_JP
-    float rot = 0.0f; // Retail bug: roots never advances; only entry 0 is set
-    for (int i = 0; i < 8; i++) {
-        sceVu0CopyVector(roots->pos, m_pos);
-
-        roots->pos[0] += 100.0f * cosf(rot);
-        roots->pos[1] += 100.0f * sinf(rot);
-
-        rot += 0.7853982f;
-        if (rot > 3.1415927f) {
-            rot -= 6.2831855f;
-        }
-    }
-#else
     float rot = 0.0f;
     for (int i = 0; i < 8; roots++, i++) {
         sceVu0FVECTOR pP;
@@ -4183,7 +4145,6 @@ ccTreeSummonsElement::ccTreeSummonsElement(ccSkill* skillPtr, int level)
             rot -= 6.2831855f;
         }
     }
-#endif
 }
 
 ccTreeSummonsElement::~ccTreeSummonsElement()

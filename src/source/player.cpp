@@ -249,21 +249,12 @@ ccPlayer::ccPlayer(int listNum)
         if (game->areaPrev == 0) {
             info = worldman->GetEventAreaInfo();
 
-#ifdef VERSION_JP
-            if (ccCheckGtHack() && gateHackingOutID != -1 && volumeNum < 4) {
-                ghoFlag = 1;
-                SetActNum(24);
-
-                EnableLivingBodyHit(this);
-            }
-#else
             if (ccCheckGtHack() && gateHackingOutID != -1) {
                 ghoFlag = 1;
                 SetActNum(24);
 
                 EnableLivingBodyHit(this);
             }
-#endif
             else {
                 transferLag = 1;
                 SetActNum(13);

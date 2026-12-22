@@ -212,10 +212,17 @@ static int boss05NormalActTbl[39] = {
     2, 90, 4, 2, 60, 1, 2, 150, 10, -1, 2, 60, 3, 2, 150, 15, 2, 60, 4, 2, 90, 1, 3, 17, 2, 120, 10, -1, 2, 150, 4, 2, 60, 1, 3, 2, 150, 16, -1,
 };
 
+#ifdef VERSION_JP
+static int boss05SuperActTbl[47] = {
+    2, 90, 18, 2, 120, 3,  4, 2,  60, 1, 3, 10, -1, 4,  1, 2, 120, 17, 2,  150, 4, 2, 90, 1,
+    3, 15, 3,  10, -1, 17, 2, 60, 4,  2, 60, 1, 3,  2, 60, 10, -1, 16, 2, 150, 4, 1, -1,
+};
+#else
 static int boss05SuperActTbl[51] = {
     2, 90, 18, 2, 120, 3,  4, 2,  60, 1, 3,  10, -1, 4, 1,  2,  120, 17, 2,  150, 4, 2,   90, 1, 3,  15,
     3, 10, -1, 2, 45,  17, 2, 60, 4,  2, 60, 1,  3,  2, 60, 10, -1,  2,  45, 16,  2, 150, 4,  1, -1,
 };
+#endif
 
 static int boss05EpitaphActTbl[26] = {
     2, 90, 4, 2, 60, 1, 3, 10, -1, 2, 60, 3, 11, 151, 2, 150, 3, 19, 2, 60, 4, 2, 60, 1, 19, -1,
@@ -1198,6 +1205,11 @@ void ccBoss05::OnThinkMagic()
         LockPlayer(1);
         m_brotherP->EraseCmndTarget();
         HideCommandTarget(m_brotherM);
+#ifdef VERSION_JP
+        if (_g_bossEffManager) {
+            _g_bossEffManager->OnCinemaMode(-1);
+        }
+#endif
 
         actProccess++;
 

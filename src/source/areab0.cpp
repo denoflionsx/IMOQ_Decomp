@@ -3,9 +3,7 @@
 
 #include "eetypes.h"
 #include "source/calc.h"
-#ifndef VERSION_JP
 #include "source/ccSaveData.h"
-#endif
 #include "source/fractal.h"
 #include "source/mother.h"
 #include "source/sobj.h"
@@ -52,10 +50,8 @@ EVENTAREAB0::EVENTAREAB0()
     sw[1] = 1;
 
     layerSw = 0;
-#ifndef VERSION_JP
     lastStage = 0;
     lastStage2 = 0;
-#endif
 
     // The same model and light tables serve all eight boss fields.
     // Bytes 6 and 8 select the scene in both the MDL and LGT chunk names.
@@ -151,7 +147,9 @@ EVENTAREAB0::EVENTAREAB0()
         ccs2 = ccStream::GetCCSAdrs("se4_8");
         lastStage = new ccAnm;
         lastStage->SetAnm((ccAnmChunk*)ccs2->GetChunkAdrsF("ANM_se4_8bac1a", 0), 0);
-#ifndef VERSION_JP
+#ifdef VERSION_JP
+        lastStage2 = new ccClump((ccClumpChunk*)ccs2->GetChunkAdrsF("CMP_se4_8f01", 0));
+#else
         lastStage2 = new ccClump((ccClumpChunk*)GetChunk(ccs2, "CMP_se4_8f01"));
 #endif
         break;
@@ -348,12 +346,10 @@ EVENTAREAB0::EVENTAREAB0()
         }
     }
     stageSW = 0;
-#ifndef VERSION_JP
     // Event status 55 resumes the last field in its second stage.
     if (game->field == 8 && saveData->eventStatus[55]) {
         NextStage();
     }
-#endif
 }
 
 EVENTAREAB0::~EVENTAREAB0()
@@ -362,15 +358,8 @@ EVENTAREAB0::~EVENTAREAB0()
     for (i = 0; i < 54; i++) {
         delete fly[i];
     }
-
-#ifdef VERSION_JP
-    if (game->field == 8) {
-        delete lastStage;
-    }
-#else
     delete lastStage;
     delete lastStage2;
-#endif
 }
 
 void EVENTAREAB0::DrawBG()
@@ -532,24 +521,19 @@ void EVENTAREAB0::Draw()
     }
     else {
         sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
-#ifndef VERSION_JP
         worldman->SetActiveLayer(1);
-#endif
         lastStage->AnimateForward();
         lastStage->SetMatrix_PosRotZYX(pos, rot);
         lastStage->Draw();
-#ifndef VERSION_JP
         worldman->SetActiveLayer(4);
         if (dispFlag) {
             lastStage2->SetMatrix_PosRotZYX(pos, rot);
             lastStage2->Draw();
         }
         worldman->SetActiveLayer(0);
-#endif
     }
 }
 
-#ifndef VERSION_JP
 void EVENTAREAB0::FloorOnOff(int onOffFlag)
 {
     if (onOffFlag == 1) {
@@ -559,7 +543,6 @@ void EVENTAREAB0::FloorOnOff(int onOffFlag)
         dispFlag = 0;
     }
 }
-#endif
 void EVENTAREAB0::NextStage()
 {
     int i;
@@ -580,10 +563,8 @@ void EVENTAREAB0::NextStage()
 #endif
         }
         stageSW = 1;
-#ifndef VERSION_JP
         dispFlag = 1;
         lastStage2->HitEnable();
-#endif
         lastStage->HitEnable();
         lastStage->SetHitMatrix();
     }

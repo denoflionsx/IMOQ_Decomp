@@ -80,6 +80,10 @@ void ccPad::Init(unsigned char _port, unsigned char _slot)
         dmaBuff = dmaBuff0;
     }
 
+#ifdef VERSION_PAL
+    connectCnt = 0;
+#endif
+
     direct = 0;
     repeat = 0;
     unpush = 0;
@@ -368,23 +372,30 @@ void ccPad::Read()
     if (connect != 0) {
         if (connect != 0x50) {
             p0 = 0;
-#ifndef VERSION_JP
             dircR = 0.0f;
             dircL = 0.0f;
             powR = 0;
             powL = 0;
-#endif
             pf = 0;
 
             status = scePadGetState(port, slot);
             switch (status) {
             case 0:
+#ifdef VERSION_PAL
+                connectCnt = 0;
+#endif
 
                 connect = 1;
                 id = 0;
                 break;
             case 6:
             case 2:
+#ifdef VERSION_PAL
+                if (connectCnt < 50) {
+                    connectCnt++;
+                    break;
+                }
+#endif
 
                 if (scePadRead(port, slot, data) == 0) {
                     break;
@@ -407,6 +418,16 @@ void ccPad::Read()
                     break;
                 }
                 p0 = ((data[2] << 8) | data[3]) ^ 0xFFFF;
+
+#ifdef VERSION_PAL
+                if (nowid == 4) {
+                    p0 = 0;
+                }
+                if (nowid == 7 && press != 1) {
+                    p0 = 0;
+                    break;
+                }
+#endif
 
                 if (data[1] == 0x79) {
                     int i;

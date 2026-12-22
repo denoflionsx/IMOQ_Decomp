@@ -10,7 +10,7 @@ static char* saveSysMsgTYPE_2 = "No memory card (8MB) (for\0PlayStation%E2) inse
 static char* saveSysMsgMEMFULL = "There is not enough free space on\0this memory card (8MB) (for\0PlayStation%E2).\0\0";
 static char* saveSysMsgMEMFULL_1 = "There is not enough free space on\0the memory card (8MB) (for\0PlayStation%E2) in MEMORY CARD slot 1.\0\0";
 static char* saveSysMsgMEMFULL_2 = "There is not enough free space on\0the memory card (8MB) (for\0PlayStation%E2) in MEMORY CARD slot 2.\0\0";
-static char* saveSysMsgMEMFULL2 = "To save this game, at least\0" "682 KB is needed.\0\0\0";
+static char* saveSysMsgMEMFULL2 = "To save this game, at least\0" "683 KB is needed.\0\0\0";
 static char* saveSysMsgNOFORMAT = "This memory card (8MB) (for\0PlayStation%E2) is not formatted.\0\0\0";
 static char* saveSysMsgNOFORMAT_1 = "The memory card (8MB) (for\0PlayStation%E2) in MEMORY\0CARD slot 1 is not formatted.\0\0";
 static char* saveSysMsgNOFORMAT_2 = "The memory card (8MB) (for\0PlayStation%E2) in MEMORY\0CARD slot 2 is not formatted.\0\0";
@@ -75,18 +75,18 @@ static char* saveSysMsgNODIR_30_LD = "There is no .hack//OUTBREAK\0saved data.\0
 static char* saveSysMsgNODIR_40_LD = "There is no .hack//QUARANTINE\0saved data.\0\0\0";
 static char* saveSysMsgDATA_BRK = "Data is corrupted.\0\0\0\0";
 static char* saveSysMsgNOCARD_Boot =
-    "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 682 KB is needed to\0save this game.\0Start the game anyway?\0";
+    "Memory card (8MB) (for PlayStation%E2) is not\0inserted. At least 683 KB is needed to\0save this game.\0Start the game anyway?\0";
 static char* saveSysMsgMEMFULL_Boot =
     "Insufficient free space on memory card (8MB) (for\0PlayStation%E2) in MEMORY CARD slot 1 or MEMORY CARD\0"
-    "slot 2. Insert a memory card (8MB) (for PlayStation%E2)\0with at least 682 KB of free space, or create some space\0"
+    "slot 2. Insert a memory card (8MB) (for PlayStation%E2)\0with at least 683 KB of free space, or create some space\0"
     "using the console's internal browser. Start the game anyway?\0";
 char* saveSysMsgMEMFULL_Boot2 = "\0\0\0";
 static char* saveSysMsgMEMFULL_Boot_1 =
     "There is insufficient free space on memory card\0(8MB) (for PlayStation%E 2) in MEMORY CARD slot 1.\0"
-    "At least 682 KB is needed to save this game.\0Start the game anyway?\0";
+    "At least 683 KB is needed to save this game.\0Start the game anyway?\0";
 static char* saveSysMsgMEMFULL_Boot_2 =
     "There is insufficient free space on memory card\0(8MB) (for PlayStation%E2) in MEMORY CARD slot 2.\0"
-    "At least 682 KB is needed to save this game.\0Start the game anyway?\0";
+    "At least 683 KB is needed to save this game.\0Start the game anyway?\0";
 
 // The texts that name the slot
 static char* saveSysMsgSlot[4][2] = {

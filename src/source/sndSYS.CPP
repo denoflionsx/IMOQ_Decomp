@@ -773,11 +773,7 @@ int ccSndSQLoad(int param)
             sqData = &sqDataTown[worldman->GetTownType()];
         }
         else {
-#ifdef VERSION_JP
-            sqData = &sqDataTown[worldman->GetTownType() + 5];
-#else
             sqData = &sqDataTown[worldman->GetTownType() + 6];
-#endif
         }
         ccSnd->battleField = 0;
         ccSnd->playtype = 0;
@@ -814,6 +810,16 @@ int ccSndSQLoad(int param)
                 ccSnd->free[i] = 0;
             }
         }
+
+#ifdef VERSION_JP
+        if (game->field == 0x30) {
+            ccSnd->playtype = 0;
+        }
+
+        else if (game->areaPrev == 2) {
+            ccSnd->playtype = 1;
+        }
+#else
         if (game->GetField() == 0x30) {
             ccSnd->playtype = 0;
         }
@@ -821,6 +827,7 @@ int ccSndSQLoad(int param)
         else if (game->GetAreaPrev() == 2) {
             ccSnd->playtype = 1;
         }
+#endif
         break;
     case 0:
         sqData = sqDataToppage;
@@ -844,27 +851,13 @@ int ccSndSQLoad(int param)
     ccSndCmd3(0x300, ccSnd->playtype);
 
     if (!sqData) {
-#ifdef VERSION_JP
-        for (i = 0; i < 60; i++) {
-            ccSnd->sqNum = 0;
-            ccBreathThread(1);
-        }
-#else
         ccSnd->sqNum = 0;
-#endif
         ccPortVolSet(0, hdSynPortVol[0]);
         ccSnd->initAfterLoad();
         return -1;
     }
     if (sqData->ofs == -1) {
-#ifdef VERSION_JP
-        for (i = 0; i < 60; i++) {
-            ccSnd->sqNum = 0;
-            ccBreathThread(1);
-        }
-#else
         ccSnd->sqNum = 0;
-#endif
         ccPortVolSet(0, hdSynPortVol[0]);
         ccSnd->initAfterLoad();
         return -1;
@@ -946,11 +939,7 @@ int ccSndSQLoad(int param)
             sq = sqVolTblTown[worldman->GetTownType()];
         }
         else {
-#ifdef VERSION_JP
-            sq = sqVolTblTown[worldman->GetTownType() + 5];
-#else
             sq = sqVolTblTown[worldman->GetTownType() + 6];
-#endif
         }
 
         break;
@@ -1283,7 +1272,10 @@ void ccSound::bgmChange()
                             if (playtype != 2) {
                                 ccSqFade(0, 0x100, 30, 1);
                             }
+
+#ifndef VERSION_JP
                             return;
+#endif
                         }
                     }
                 }
@@ -1300,13 +1292,11 @@ void ccSndChangeData(WaveData* wave, int oldNum)
     int i;
     SQTBL* sq;
 
-#ifndef VERSION_JP
     // Wave 0x33 plays as a streamed BGM wave
     if (wave->NO == 0x33) {
         ccSndRadioPlay(oldNum);
         return;
     }
-#endif
 
     switch (oldNum) {
     case -1:

@@ -500,16 +500,12 @@ void kyviaCore::Action()
 
             KillFlg = KillGomora();
             if (GetGomoraState(3)) {
-#ifdef VERSION_JP
-                actProccess++;
-#else
                 if (KyviaLV == 5 && DeadCount == 3) {
                     actProccess = 10;
                 }
                 else {
                     actProccess++;
                 }
-#endif
             }
             break;
         case 2:
@@ -529,13 +525,9 @@ void kyviaCore::Action()
         case 3:
 
             Alpha -= 0.02f;
-#ifdef VERSION_JP
-            CoreVoice(1);
-#else
             if (!KyviaExFlg) {
                 CoreVoice(1);
             }
-#endif
             cameraGetRot(DeadRot, camID);
 
             if (actCount++ == 30) {
@@ -559,8 +551,6 @@ void kyviaCore::Action()
 
                 ChangeAction(0, 1, 4);
             }
-
-#ifndef VERSION_JP
             break;
         case 10:
             Alpha = 0.0f;
@@ -570,7 +560,6 @@ void kyviaCore::Action()
             ResetData();
             ZERO_VECTOR(DeadPos);
             ChangeAction(0, 1, 4);
-#endif
             break;
         }
         break;
@@ -677,7 +666,11 @@ void kyviaCore::Affect()
         switch (affectType) {
         case 1:
         case 3:
+#ifdef VERSION_JP
+            ccEntryFlyFontNew(2, (int)p0, pos, this, 1.0f, 1.0f);
+#else
             ccEntryFlyFontNew(2, p0, pos, this, 1.0f, 1.0f);
+#endif
             if (p0 >= 0) {
                 ccHitMarkDisp(this, GetAffectPerson());
                 if (cheatHP) {
@@ -895,9 +888,6 @@ void kyviaCore::ActionStart_K()
         }
         break;
     case 5:
-#ifdef VERSION_JP
-        DmgWait = 900;
-#else
         DmgCount = maxHP;
         if (DeadCount == 3) {
             DmgWait = 0.3f * maxHP;
@@ -905,7 +895,6 @@ void kyviaCore::ActionStart_K()
         else if (DeadCount == 4) {
             DmgWait = 900;
         }
-#endif
         break;
     }
 }
@@ -1410,33 +1399,20 @@ void kyviaCore::CheckCountGomora()
         GomoraCount++;
     }
 
-#ifdef VERSION_JP
-    if (Gomorahold == 2 && GomoraMeter) {
-        if (GetGomoraState(1)) {
-            GomoraMeter = 0;
-            GomoraCount = 0;
-
-            NowDmgtime += 1200;
-
-            slv = (kyviaGomora*)slaveCtrl[0];
-            for (i = 0; i < 5; i++) {
-                slv->NextGList();
-                slv++;
-            }
-        }
-    }
-#else
     if (Gomorahold == 2 && GomoraMeter && GetGomoraState(1)) {
         GomoraMeter = 0;
         GomoraCount = 0;
+#ifdef VERSION_JP
+        NowDmgtime += 1200;
+#else
         NowDmgtime += 1800;
+#endif
         slv = (kyviaGomora*)slaveCtrl[0];
         for (i = 0; i < 5; i++) {
             slv->NextGList();
             slv++;
         }
     }
-#endif
 }
 
 // Slave phase: Dmgtime frames (kAtkFlg 2) or DmgWait damage (1)

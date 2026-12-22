@@ -20,7 +20,9 @@
 #include "source/world_man.h"
 #include "source/entctrl.h"
 #include "source/sndlib.h"
+#ifndef VERSION_JP
 #include "system/fade.h"
+#endif
 #include "system/system.h"
 #include "system/font.h"
 #include "system/sprite.h"
@@ -68,7 +70,7 @@ static ccChar* ccSelectTarget(int f);
 static int ccCheckInAreaCmnd(ccChar* ch, int type, int dcon, float lim);
 
 #ifdef VERSION_JP
-#pragma stale_helper_args(a0)
+#pragma stale_helper_args(a0, a1)
 #endif
 
 inline void ResetInBattle(ccGame* g)
@@ -405,7 +407,11 @@ void ccThGameCtrl(ccTscb* tsm)
                     if (ccSys->pad[0].push & saveData->assignPADoption) {
                         if (eventMng->CheckOperate(12, 0)) {
                             cmndNum = 3;
+#ifdef VERSION_JP
+                            OpenMenu(ccMenu, 12, 0);
+#else
                             OpenMenu(ccMenu, 0xC, 0);
+#endif
                             break;
                         }
                     }
@@ -537,12 +543,9 @@ void ccThGameCtrl(ccTscb* tsm)
                             else if (fn & 0x1000000) {
                                 OpenTargetMenu(pl, cmndNum, 0x2C, 1);
                             }
-#ifndef VERSION_JP
                             else if (fn & 0x10000000) {
                                 OpenTargetMenu(pl, cmndNum, 0x58, 1);
                             }
-#endif
-
                             else if (fn & 0xE0) {
                                 if (!ccSkillCheck(cmnd)) {
                                     ccSkillRequest(cmnd, cmndTarget, 1);
@@ -953,16 +956,9 @@ static int ccCheckTargetRange(ccChar* cmnd)
                     ds = 400.0f;
                 }
             }
-
-#ifdef VERSION_JP
-            else if (cmnd->base->type & 0x8001F00) {
-                ds = 300.0f;
-            }
-#else
             else if (cmnd->base->type & 0x18001F00) {
                 ds = 300.0f;
             }
-#endif
 
             if ((rd = cmnd->GetCmndDist()) <= base->width + (ds + plbase->width)) {
                 sceVu0CopyVector(dircPl, pl->dirc);
@@ -1468,7 +1464,11 @@ int ccCalcTagPos(sceVu0FVECTOR& pos, sceVu0IVECTOR& hv, float* ofs)
     sceVu0RotTransPers(hv, sysLayer.view->world_screen, pos, 0);
 
     if ((unsigned int)hv[2] < 0xFFFFFFF && hv[2] > 0) {
+#ifdef VERSION_JP
+        hv[0] = hv[0] - 28672.0f;
+#else
         hv[0] -= (2048.0f - LAYER_W / 2.0f) * 16.0f;
+#endif
         hv[0] /= 16;
         hv[1] -= 0x8000;
         hv[1] += 0xE00;

@@ -631,9 +631,10 @@ ccEvMsgData strMsg1620[9] = {
     { 0, "#0", "We have just realised the true\0rule of the game Harald created.\0\0" },
 };
 
-ccEvMsgData strMsg1800[2] = {
+ccEvMsgData strMsg1800[3] = {
     { 0, "Wiseman", "This marks the beginning of the\0counterattack.\0\0" },
     { 0, "#0", "Counterattack? No!\0\0\0" },
+    { 0, "#0", "We have just realised\0the true rule of the game\0that Harald created.\0" },
 };
 
 ccEvMsgData strMsg1930[14] = {
@@ -684,7 +685,7 @@ ccEvMsgData strMsg1980[2] = {
     { 0, "Aura", "No! You must run! You can't fight\0Cubia...\0\0" },
 };
 
-ccEvMsgData strMsg2020[20] = {
+ccEvMsgData strMsg2020[31] = {
     { 0, "#0", "This... This is Harald?\0\0\0" },
     { 0, "BlackRose", "What?! Hey, you're nothing but a\0piece of rock!\0\0" },
     { 0, "BlackRose", "You're responsible for the \"Cursed\0Wave\", aren't you?! All right\0then - fix this thing!\0" },
@@ -705,6 +706,17 @@ ccEvMsgData strMsg2020[20] = {
     { 0, "#0", "We'll defeat it, and end this!\0\0\0" },
     { 0, "Aura", "No. It's not... That is -\0\0\0" },
     { 0, "#0", "Cubia....\0\0\0" },
+    { 0, "Harald", "Wh o  go e s  t her  e?\0W ho  ar e  you ?\0\0" },
+    { 0, "Harald", "My  name  is    Ha   ral  d .\0\0\0" },
+    { 0, "Harald", "No.  Th  e  pass a ge of   time\0i s  irr evers   i b   le.\0\0" },
+    { 0, "Harald", "Bir th   o r  d  e a th.\0\0\0" },
+    { 0, "Harald", "No w  o nly t hes  e  t w o\0 c ho i c es  r e ma  in .\0\0" },
+    { 0, "Harald", "Aur a  t he  C hi ld of  L i ght.\0\0\0" },
+    { 0, "Harald", "E mma '  s  daug h  ter.\0\0\0" },
+    { 0, "Harald", "M  y     d aug  ht e r .\0\0\0" },
+    { 0, "Harald", "J  us t a  li tt le more.\0\0\0" },
+    { 0, "Harald", "T rav e le r,  ta ke  thi s to\0he art.\0\0" },
+    { 0, "Harald", "It   is   da   rke st  b efo r  e\0the da  w n.\0\0" },
 };
 
 ccEvMsgData strMsg2021[20] = {
@@ -802,7 +814,7 @@ ccEvMsgData strMsg2065[3] = {
 };
 
 ccEvMsgData strMsg2070[10] = {
-    { 0, "Helba", "Data stabilized. You did it.\0\0\0" },
+    { 0, "Helba", "Data stabilised. You did it.\0\0\0" },
     { 0, "#0", "I heard... I heard Aura's voice.\0Except she...\0\0" },
     { 0, "Balmung", "She was born. Both her and\0Morganna...\0\0" },
     { 0, "Balmung", "To be born... To be born, they may\0have had to die first.\0\0" },

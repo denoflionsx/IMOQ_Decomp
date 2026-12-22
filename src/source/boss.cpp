@@ -46,11 +46,6 @@ public:
     /* 0x10 */ ccAnm* anmd;
 }; /* size 0x14 */
 
-#ifdef VERSION_JP
-static char* drainBossAnmTbl[8];
-void ccThDrainBossDelete(void*);
-#endif
-
 static void bossAffectFunc(ccChar* ch);
 
 static const float sAreaSize = 3000.0f;

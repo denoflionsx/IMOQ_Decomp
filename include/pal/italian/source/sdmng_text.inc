@@ -10,7 +10,7 @@ static char* saveSysMsgTYPE_2 = "Nessuna memory card (8MB)\0(per PlayStation%E2)
 static char* saveSysMsgMEMFULL = "Spazio insufficiente su\0questa memory card (8MB)\0(per PlayStation%E2).\0\0";
 static char* saveSysMsgMEMFULL_1 = "Spazio insufficiente su\0questa memory card (8MB)\0(per PlayStation%E2)\0nell'ingresso MEMORY CARD 1.\0\0";
 static char* saveSysMsgMEMFULL_2 = "Spazio insufficiente su\0questa memory card (8MB)\0(per PlayStation%E2)\0nell'ingresso MEMORY CARD 2.\0\0";
-static char* saveSysMsgMEMFULL2 = "Per salvare servono almeno\0" "682KB.\0\0\0";
+static char* saveSysMsgMEMFULL2 = "Per salvare servono almeno\0" "683KB.\0\0\0";
 static char* saveSysMsgNOFORMAT = "Questa memory card (8MB) (per\0PlayStation%E2) non è formattata.\0\0";
 static char* saveSysMsgNOFORMAT_1 = "Questa memory card (8MB) (per\0PlayStation%E2) non è formattata.\0\0";
 static char* saveSysMsgNOFORMAT_2 = "Questa memory card (8MB) (per\0PlayStation%E2) non è formattata.\0\0";
@@ -75,20 +75,20 @@ static char* saveSysMsgNODIR_30_LD = "Non c'è alcun salvataggio\0di .hack//OUTB
 static char* saveSysMsgNODIR_40_LD = "Non c'è alcun salvataggio\0di .hack//QUARANTINE.\0\0\0";
 static char* saveSysMsgDATA_BRK = "I dati sono danneggiati.\0\0\0\0";
 static char* saveSysMsgNOCARD_Boot =
-    "Nessuna memory card (8MB) (per PlayStation%E2)\0inserita. Servono almeno 682 KB per\0salvare questa partita.\0Vuoi giocare ugualmente?\0";
+    "Nessuna memory card (8MB) (per PlayStation%E2)\0inserita. Servono almeno 683 KB per\0salvare questa partita.\0Vuoi giocare ugualmente?\0";
 static char* saveSysMsgMEMFULL_Boot =
     "Spazio insufficiente sulla memory card (8MB)\0"
     "(per PlayStation%E2) inserita nell'ingresso MEMORY\0"
     "CARD 1 o nell'ingresso MEMORY CARD 2. Inserisci\0"
     "una memory card (8MB) (per PlayStation%E2) con almeno\0"
-    "709 KB di spazio libero o crea spazio utilizzando\0";
+    "683 KB di spazio libero o crea spazio utilizzando\0";
 char* saveSysMsgMEMFULL_Boot2 = "il browser interno della console. Vuoi giocare\0ugualmente?\0\0\0";
 static char* saveSysMsgMEMFULL_Boot_1 =
     "Spazio insufficiente sulla memory card\0(8MB) (per PlayStation%E2) inserita nell'ingresso\0"
-    "MEMORY CARD 1. Servono almeno 682 KB\0per salvare questa partita.\0Vuoi giocare ugualmente?\0";
+    "MEMORY CARD 1. Servono almeno 683 KB\0per salvare questa partita.\0Vuoi giocare ugualmente?\0";
 static char* saveSysMsgMEMFULL_Boot_2 =
     "Spazio insufficiente sulla memory card\0(8MB) (per PlayStation%E2) inserita nell'ingresso\0"
-    "MEMORY CARD 2. Servono almeno 682 KB\0per salvare questa partita.\0Vuoi giocare ugualmente?\0";
+    "MEMORY CARD 2. Servono almeno 683 KB\0per salvare questa partita.\0Vuoi giocare ugualmente?\0";
 
 // The texts that name the slot
 static char* saveSysMsgSlot[4][2] = {

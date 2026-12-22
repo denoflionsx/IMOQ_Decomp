@@ -64,31 +64,25 @@ public:
     /* 0x0014 */ ccKanji* title;
     /* 0x0018 */ ccKanji* msg[140];
     /* 0x0248 */ int sel;
-#ifdef VERSION_JP
-    /* 0x024C */ CHARINFO charData[68];
-#else
     /* 0x024C */ CHARINFO charData[77];
-#endif
-    /* 0x2664, JP 0x222C */ ENEMYINFO enemyData[303];
-    /* 0x5100, JP 0x4CC8 */ int scrollTop;
-    /* 0x5104, JP 0x4CCC */ int isSubWinOpen;
-    /* 0x5108, JP 0x4CD0 */ int now;
-    /* 0x510C, JP 0x4CD4 */ int wait;
-    /* 0x5110, JP 0x4CD8 */ int msgDispFlag;
-    /* 0x5114, JP 0x4CDC */ int countOver;
-    /* 0x5118, JP 0x4CE0 */ int checkValue[5];
-    /* 0x512C, JP 0x4CF4 */ int helpDisp;
-    /* 0x5130, JP 0x4CF8 */ SCROLL_INFO scrollInfo;
-    /* 0x5144, JP 0x4D0C */ int keyWait;
-    /* 0x5148, JP 0x4D10 */ int curX;
-    /* 0x514C, JP 0x4D14 */ int curY;
-    /* 0x5150, JP 0x4D18 */ int selMax;
-    /* 0x5154, JP 0x4D1C */ int cancelFlag;
-#ifndef VERSION_JP
+    /* 0x2664 */ ENEMYINFO enemyData[303];
+    /* 0x5100 */ int scrollTop;
+    /* 0x5104 */ int isSubWinOpen;
+    /* 0x5108 */ int now;
+    /* 0x510C */ int wait;
+    /* 0x5110 */ int msgDispFlag;
+    /* 0x5114 */ int countOver;
+    /* 0x5118 */ int checkValue[5];
+    /* 0x512C */ int helpDisp;
+    /* 0x5130 */ SCROLL_INFO scrollInfo;
+    /* 0x5144 */ int keyWait;
+    /* 0x5148 */ int curX;
+    /* 0x514C */ int curY;
+    /* 0x5150 */ int selMax;
+    /* 0x5154 */ int cancelFlag;
     // Set while book 8 shows its first reward message
     /* 0x5158 */ int puchigusoFlg;
-#endif
-    /* 0x515C, JP 0x4D20 */ int exit;
+    /* 0x515C */ int exit;
 
     BOOK(int t);
     ~BOOK()
@@ -144,12 +138,8 @@ public:
     void Disp06();
     void Disp07();
     void Disp08();
-}; /* size 0x5160, JP 0x4D24 */
-#ifdef VERSION_JP
-typedef char check_size_BOOK[sizeof(BOOK) == 0x4D24 ? 1 : -1];
-#else
+}; /* size 0x5160 */
 typedef char check_size_BOOK[sizeof(BOOK) == 0x5160 ? 1 : -1];
-#endif
 
 extern BOOK* book;
 

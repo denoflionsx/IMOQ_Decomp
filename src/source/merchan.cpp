@@ -2,9 +2,7 @@
 #include "source/merchan.h"
 
 #include "source/calc.h"
-#ifndef VERSION_JP
 #include "source/ccSaveData.h"
-#endif
 #include "source/effect.h"
 #include "source/entctrl.h"
 #include "source/gimmick.h"
@@ -45,9 +43,7 @@ sceVu0FVECTOR breederCamView[4] = {
 };
 
 static void breederInfluence(ccChar* p);
-#ifndef VERSION_JP
 static void itemInfluence(ccChar* p);
-#endif
 
 void ccRegisterMerchant()
 {
@@ -89,7 +85,6 @@ void ccRegisterMerchant()
         break;
     }
 
-#ifndef VERSION_JP
     // Event status 52 adds one event merchant to each town.
     if (saveData->eventStatus[52]) {
         switch (game->town) {
@@ -110,7 +105,6 @@ void ccRegisterMerchant()
             break;
         }
     }
-#endif
 }
 
 #ifdef VERSION_JP
@@ -210,8 +204,6 @@ static ccEntryObj* setMerchant(int npcId)
         dmy = (ccDummyPosRotChunk*)worldman->roottown->ccs->GetChunkAdrsF("DMY_merchant6", 0);
         break;
     }
-
-#ifndef VERSION_JP
     // The event merchants stand at event markers.
     if (npcId >= 0xAF) {
         switch (npcId) {
@@ -232,7 +224,6 @@ static ccEntryObj* setMerchant(int npcId)
             break;
         }
     }
-#endif
     if (npcId != 0x1D && npcId != 0x9E) {
         sceVu0CopyVector(ep.pos, dmy->pos);
         sceVu0CopyVector(ep.dirc, dmy->rot);
@@ -292,10 +283,13 @@ ccEntryObj* ccSetMerchant(int flag)
             e = setMerchant(28);
             break;
         }
-#ifndef VERSION_JP
 
         if (saveData->eventStatus[52]) {
+#ifdef VERSION_JP
+            switch (game->town) {
+#else
             switch (game->GetTown()) {
+#endif
             case 0:
                 e = setMerchant(0xAF);
                 break;
@@ -313,7 +307,6 @@ ccEntryObj* ccSetMerchant(int flag)
                 break;
             }
         }
-#endif
     }
     else {
         switch (flag) {
@@ -356,15 +349,12 @@ ccMerchan::ccMerchan(ccEntry* ent)
     sceVu0CopyVector(bodyHit.pos, pos);
     bodyHit.radius = 35.0f;
     bodyHit.height = 120.0f;
-#ifdef VERSION_JP
-    bodyHit.type = 2;
-
-    ccsc = ent->ccsc;
-    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
-#else
     bodyHit.type = 0x10;
 
     ccsc = ent->ccsc;
+#ifdef VERSION_JP
+    clump = new ccClump((ccClumpChunk*)ccsc->GetChunkAdrsF("CMP_trall", 0));
+#else
     clump = new ccClump((ccClumpChunk*)GetChunk(ccsc, "CMP_trall"));
 #endif
 
@@ -383,9 +373,7 @@ ccMerchan::ccMerchan(ccEntry* ent)
             switch (npcNum) {
             case 23:
             case 24:
-#ifndef VERSION_JP
             case 0xB3:
-#endif
                 anmTbl = merchanAnmPtr[1];
                 break;
             case 25:
@@ -412,7 +400,6 @@ ccMerchan::ccMerchan(ccEntry* ent)
 
         affectFunc = breederInfluence;
         break;
-#ifndef VERSION_JP
     case 0xAF:
     case 0xB0:
     case 0xB1:
@@ -421,7 +408,6 @@ ccMerchan::ccMerchan(ccEntry* ent)
         bodyHit.HitEnable();
         affectFunc = itemInfluence;
         break;
-#endif
     default:
         bodyHit.HitDisable();
         break;
@@ -445,35 +431,13 @@ unsigned char ccMerchan::main()
 {
     int camFlag;
     float l;
-#ifndef VERSION_JP
     int npcType = 0;
-#endif
     ccTransPosW2P(posP, pos);
 
     l = sqrt(posP[0] * posP[0] + posP[1] * posP[1] + posP[2] * posP[2]);
 
     camFlag = ccCheckCameraDeg(pos, 0x3000);
 
-#ifdef VERSION_JP
-    if (npcID == 0x1D || npcID == 0x9E) {
-        if (sysopeAct()) {
-            return 1;
-        }
-    }
-    else {
-        breederAct();
-    }
-
-    sceVu0CopyVector(bodyHit.pos, pos);
-    if (bodyHit.CollisionDetection()) {
-        bodyHitFlag = 1;
-        bodyHitCnt++;
-    }
-    else {
-        bodyHitFlag = 0;
-        bodyHitCnt = 0;
-    }
-#else
     // Only the breeders, the system operator, the quiz man and the event
     // merchants act and take body hits.
     switch (npcID) {
@@ -514,7 +478,6 @@ unsigned char ccMerchan::main()
             bodyHitCnt = 0;
         }
     }
-#endif
 
     if (l < 4600.0f && camFlag) {
 #ifdef VERSION_PAL
@@ -724,7 +687,6 @@ static void breederInfluence(ccChar* p)
     }
 }
 
-#ifndef VERSION_JP
 static void itemInfluence(ccChar* p)
 {
     ccMerchan* mp;
@@ -819,4 +781,3 @@ int ccMerchan::itemAct()
     }
     return 0;
 }
-#endif

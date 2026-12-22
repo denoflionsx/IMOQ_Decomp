@@ -140,7 +140,6 @@ int ccSkillCostCheck(ccChar* cp, ccSkillParam* param)
     return cp->SP >= param->cost;
 }
 
-#ifndef VERSION_JP
 int ccSkillCostCheckMax(ccChar* cp, int id)
 {
     return ccSkillCostCheckMax(cp, ccGetSkillParam(id));
@@ -150,7 +149,6 @@ int ccSkillCostCheckMax(ccChar* cp, ccSkillParam* param)
 {
     return cp->maxSP >= param->cost;
 }
-#endif
 
 int ccSkillAttributeCheck(int id)
 {
@@ -359,9 +357,7 @@ ccSkill* _ccSkillRequest(ccChar* cp, ccChar* tp, int id, int type)
 
         if (ccCheckTarget(tp)) {
             sceVu0CopyVector(sp->tPos, tp->pos);
-#ifndef VERSION_JP
             sceVu0CopyVector(sp->tPos0, tp->pos);
-#endif
             sp->tType = tp->base->type;
 
             if (cp != tp && id != 1 && !(ccGetSkillParam(id)->type & 0x30000) && id != 178 && id != 179 && id != 180 && (type == 0 || type == 2)) {
@@ -2756,24 +2752,14 @@ void ccSkill::TornadoSystem()
     else {
         if (count == START_1) {
             ZERO_VECTOR(offset);
-#ifdef VERSION_JP
-            effSkillTornadeSmoke(tPos, offset, param->type & 0xFC, level);
-#else
             effSkillTornadeSmoke(tPos0, offset, param->type & 0xFC, level);
-#endif
         }
         else if (count == START_2) {
             int sndcode[4] = { 59, 59, 60, 61 };
 
-#ifdef VERSION_JP
-            ccSeOn3D(sndcode[level - 1], tPos);
-
-            effSkillTornadeRingsPos(tPos, param->type & 0xFC, level);
-#else
             ccSeOn3D(sndcode[level - 1], tPos0);
 
             effSkillTornadeRingsPos(tPos0, param->type & 0xFC, level);
-#endif
         }
         else if (count == TC1 || count == TC2 || count == TC3 || count == TC4 || count == TC5 || count == TC6 || count == TC7 || count == TC8 || count == TC9) {
 #ifdef VERSION_JP
@@ -2786,28 +2772,16 @@ void ccSkill::TornadoSystem()
             }
 #endif
             else {
-#ifdef VERSION_JP
-                ccSkillDamage(creator, tPos, tType, ID);
-#else
                 ccSkillDamage(creator, tPos0, tType, ID);
-#endif
             }
         }
 
         if (count == BLUR) {
-#ifdef VERSION_JP
-            if (checkCameraShakeRange(tPos)) {
-                ccMenu->menuNoiz->SetNoizBs(20);
-
-                cameraShake(0, 2, 20, 2);
-            }
-#else
             if (checkCameraShakeRange(tPos0)) {
                 ccMenu->menuNoiz->SetNoizBs(20);
 
                 cameraShake(0, 2, 20, 2);
             }
-#endif
         }
 
         if (count > TC9) {
@@ -2887,11 +2861,7 @@ void ccSkill::FallSystem()
         }
         else if ((count - TC1) % fsDelay[level - 1] == 0) {
             if (target && ccCheckTarget(target)) {
-#ifdef VERSION_JP
-                sceVu0CopyVector(p, tPos);
-#else
                 sceVu0CopyVector(p, tPos0);
-#endif
                 zz = p[2];
                 n = rand() >> 3;
                 r = target->base->width;
@@ -2918,11 +2888,7 @@ void ccSkill::FallSystem()
                 effPtr[effNum] = effMeteoFireBall2(p, target, param->type & 0xFC);
                 effNum++;
                 step++;
-#ifdef VERSION_JP
-                ccSeOn3D(57, tPos);
-#else
                 ccSeOn3D(57, tPos0);
-#endif
             }
             else {
                 if (count < FREE) {
@@ -2965,11 +2931,7 @@ void ccSkill::FallSystem()
             if (effPtr[i] && effPtr[i]->endFlag) {
                 effPtr[i] = 0;
                 tempCnt--;
-#ifdef VERSION_JP
-                ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
-#else
                 ccSkillDamage2(creator, target, tPos0, tType, acFlag, ID);
-#endif
             }
         }
 
@@ -3036,23 +2998,14 @@ void ccSkill::ConvergenceSystem()
     }
     else if (count == START) {
         if (target && ccCheckTarget(target)) {
-#ifdef VERSION_JP
-            sceVu0CopyVector(tp, target->pos);
-            sceVu0CopyVector(tPos, target->pos);
-#else
             sceVu0CopyVector(tPos0, target->pos);
             sceVu0CopyVector(tPos0, target->pos);
-#endif
             if (level >= 3) {
                 m_effElm = ccConvergenceElementGenerate(this, param->type & 0xFC, level);
             }
             else {
                 effPtr[0] = effSkillChargeObject(target, param->type, level);
-#ifdef VERSION_JP
-                ccSeOn3D(63, tPos);
-#else
                 ccSeOn3D(63, tPos0);
-#endif
             }
         }
         else {
@@ -3065,11 +3018,7 @@ void ccSkill::ConvergenceSystem()
     }
     else if (count == MOVE) {
         if (level < 3) {
-#ifdef VERSION_JP
-            ccSeOn3D(64, tPos);
-#else
             ccSeOn3D(64, tPos0);
-#endif
         }
     }
     else if (count == FIRE) {
@@ -3138,24 +3087,13 @@ void ccSkill::ConvergenceSystem()
                     }
 
                     ccSkillDamage(creator, target, acFlag, ID);
-#ifdef VERSION_JP
-                    if (checkCameraShakeRange(tPos)) {
-                        ccMenu->menuNoiz->SetNoizBs(10);
-                        cameraShake(0, 2, 10, 0);
-                    }
-#else
                     if (checkCameraShakeRange(tPos0)) {
                         ccMenu->menuNoiz->SetNoizBs(10);
                         cameraShake(0, 2, 10, 0);
                     }
-#endif
 
                     if ((param->type & 0xFC) == 8) {
-#ifdef VERSION_JP
-                        ccSeOn3DNote(66, tPos, 52);
-#else
                         ccSeOn3DNote(66, tPos0, 52);
-#endif
                     }
                     else {
                         effSkillBreakSE(tp, param->type & 0xFC);
@@ -3255,12 +3193,7 @@ void ccSkill::UpheavalSystem()
         ZeroVector(pp);
         pp[2] = 40.0f;
         sceVu0CopyVector(gp->offset, pp);
-
-#ifdef VERSION_JP
-        sceVu0CopyVector(gp->pos, tPos);
-#else
         sceVu0CopyVector(gp->pos, tPos0);
-#endif
         startParticleGenerator(gp);
     }
 
@@ -3321,11 +3254,7 @@ void ccSkill::UpheavalSystem()
             }
 
             d = DEG2RAD(pillarDegTbl[s - 1]);
-#ifdef VERSION_JP
-            sceVu0CopyVector(pp, tPos);
-#else
             sceVu0CopyVector(pp, tPos0);
-#endif
             pp[0] += r * cosf(d);
             pp[1] += r * sinf(d);
             sceVu0CopyVector(eff->offset, pp);
@@ -3337,21 +3266,11 @@ void ccSkill::UpheavalSystem()
     }
 
     if ((level < 3 && count == TC1 + TD) || (level == 2 && count == TC2 + TD)) {
-#ifdef VERSION_JP
-        ccSkillDamage2(creator, target, tPos, tType, acFlag, ID, dmg);
-
-        ccSeOn3DNote(56, tPos, 67);
-
-        if (checkCameraShakeRange(tPos)) {
-            cameraShake(0, 2, 10, 0);
-        }
-#else
         ccSkillDamage2(creator, target, tPos0, tType, acFlag, ID, dmg);
         ccSeOn3DNote(56, tPos0, 67);
         if (checkCameraShakeRange(tPos0)) {
             cameraShake(0, 2, 10, 0);
         }
-#endif
     }
 
     if (count == RELEASE) {
@@ -3397,11 +3316,7 @@ void ccSkill::SummonsSystem()
 
     if (count == 0) {
         if (target && ccCheckTarget(target)) {
-#ifdef VERSION_JP
-            ccSeOn3D(62, tPos);
-#else
             ccSeOn3D(62, tPos0);
-#endif
             effMagicAttackSign(target, param->type & 0xFC);
         }
         else {
@@ -3442,21 +3357,13 @@ void ccSkill::SummonsSystem()
         }
     }
     else if (count == START) {
-#ifdef VERSION_JP
-        ccSeOn3D(62, tPos);
-#else
         ccSeOn3D(62, tPos0);
-#endif
         if (ID == 289) {
             sp = 1;
         }
         if (ID == 290) {
             sp = 2;
-#ifdef VERSION_JP
-            sceVu0CopyVector(vp, tPos);
-#else
             sceVu0CopyVector(vp, tPos0);
-#endif
             if (ccCheckTarget(target)) {
                 vp[2] += 0.5f * target->base->height;
             }
@@ -3482,11 +3389,7 @@ void ccSkill::SummonsSystem()
                 }
             }
 
-#ifdef VERSION_JP
-            effTCDrillMissile(cPos, tPos, s);
-#else
             effTCDrillMissile(cPos, tPos0, s);
-#endif
         }
 
         if (level >= 3 && ID != 289 && ID != 290) {
@@ -3525,11 +3428,7 @@ void ccSkill::SummonsSystem()
         }
         else {
             if (count == DAMAGE) {
-#ifdef VERSION_JP
-                ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
-#else
                 ccSkillDamage2(creator, target, tPos0, tType, acFlag, ID);
-#endif
                 if (checkCameraShakeRange(cPos)) {
                     if (level == 1) {
                         cameraShake(0, 2, 20, 0);
@@ -3555,11 +3454,7 @@ void ccSkill::SummonsSystem()
     }
     else {
         if (count == DAMAGE) {
-#ifdef VERSION_JP
-            ccSkillDamage2(creator, target, tPos, tType, acFlag, ID);
-#else
             ccSkillDamage2(creator, target, tPos0, tType, acFlag, ID);
-#endif
         }
 
         if (count == FREE && ccCheckTarget(creator) && (type == 0 || type == 2)) {

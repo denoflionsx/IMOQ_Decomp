@@ -28,13 +28,6 @@ void ccPuccigusoSetPos(float* p, float* d);
 
 // Positions by server: the ride's start, the goal, the goal camera and the
 // player's place after the race.
-
-#ifdef VERSION_JP
-static sceVu0FVECTOR camPosStartDef[5];
-static sceVu0FVECTOR camViewStartDef[5];
-static short myRapTime[5][3];
-static char* pgName[9];
-#endif
 static sceVu0FVECTOR playerStartPos[5] = {
     { 0.0f, 0.0f, 0.0f, 1.0f },          { -1053.387f, -6024.298f, 0.0f, 1.0f }, { -2902.544f, -3602.701f, 1.0f, 1.0f },
     { 0.0f, -6612.764f, -400.0f, 1.0f }, { 1000.0f, -3363.56f, 0.0f, 1.0f },
@@ -232,11 +225,7 @@ specTable pgSpecTbl[9] = {
     { 62.0f, 1.0f, 0.08f, 0.08f }, { 70.0f, 0.2f, 0.04f, 0.03f }, { 60.0f, 1.0f, 0.04f, 0.08f }, { 53.0f, 1.0f, 0.08f, 0.1f },
 };
 specTable pgKizokuSpecTbl[5] = {
-#ifdef VERSION_JP
-    { 0.0f, 0.0f, 0.0f, 0.0f }, { 55.0f, 0.6f, 0.06f, 0.09f }, { 52.0f, 0.4f, 0.06f, 0.09f }, { 65.0f, 0.8f, 0.05f, 0.05f }, { 58.0f, 0.6f, 0.06f, 0.125f },
-#else
     { 0.0f, 0.0f, 0.0f, 0.0f }, { 55.0f, 0.6f, 0.06f, 0.09f }, { 52.0f, 0.4f, 0.06f, 0.09f }, { 65.0f, 0.8f, 0.05f, 0.05f }, { 56.0f, 0.6f, 0.05f, 0.08f },
-#endif
 };
 
 void ccPgRace::pgInit()
@@ -982,10 +971,10 @@ static void pgDispCamFront(float* p, float* d, float dist, float zpos)
 
 #ifdef VERSION_JP
 pgRaceResultTbl pgRaceResultDefault[4][3] = {
-    { { "バルムンク", 0x267, 0x92 }, { "ガルデニア", 0x28A, 0x92 }, { "シーマ", 0x29E, 0x93 } },
-    { { "バルムンク", 0x23F, 0x94 }, { "月長石", 0x256, 0x95 }, { "エダジマ", 0x265, 0x91 } },
-    { { "バルムンク", 0x1F4, 0x91 }, { "ニューク兎丸", 0x216, 0x96 }, { "ハヤテ", 0x21D, 0x97 } },
-    { { "バルムンク", 0xFF, 0x98 }, { "クリム", 0x116, 0x98 }, { "クルフフ", 0x13E, 0x99 } },
+    { { "バルムンク", 615, 146 }, { "ガルデニア", 650, 146 }, { "シーマ", 670, 147 } },
+    { { "バルムンク", 575, 148 }, { "月長石", 598, 149 }, { "エダジマ", 613, 145 } },
+    { { "バルムンク", 500, 145 }, { "ニューク兎丸", 534, 150 }, { "ハヤテ", 541, 151 } },
+    { { "バルムンク", 255, 152 }, { "クリム", 278, 152 }, { "クルフフ", 291, 153 } },
 };
 #elif defined(VERSION_KR)
 pgRaceResultTbl pgRaceResultDefault[4][3] = {
@@ -1003,12 +992,15 @@ pgRaceResultTbl pgRaceResultDefault[4][3] = {
 };
 #endif
 pgRaceStatusTbl pgRaceStatus[4][3] = {
+#ifdef VERSION_JP
+    { { 146, 3, 1, 1 }, { 147, 1, 3, 3 }, { 145, 2, 2, 2 } },
+    { { 148, 3, 0, 0 }, { 149, 1, 3, 3 }, { 145, 2, 1, 2 } },
+    { { 150, 1, 3, 3 }, { 151, 3, 0, 0 }, { 145, 2, 2, 1 } },
+    { { 152, 3, 2, 0 }, { 153, 1, 3, 3 }, { 145, 2, 1, 3 } },
+#else
     { { 0x92, 3, 1, 1 }, { 0x93, 1, 3, 3 }, { 0x91, 2, 2, 2 } },
     { { 0x94, 3, 0, 0 }, { 0x95, 1, 3, 3 }, { 0x91, 2, 1, 2 } },
     { { 0x96, 1, 3, 3 }, { 0x97, 3, 0, 0 }, { 0x91, 2, 2, 1 } },
-#ifdef VERSION_JP
-    { { 0x98, 3, 3, 0 }, { 0x99, 1, 2, 3 }, { 0x91, 2, 1, 3 } },
-#else
     { { 0x98, 3, 2, 0 }, { 0x99, 1, 3, 3 }, { 0x91, 2, 1, 3 } },
 #endif
 };

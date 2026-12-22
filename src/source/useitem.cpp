@@ -31,90 +31,183 @@
 #include "source/menumsg.h"
 
 #ifdef VERSION_JP
-// Each page holds up to three NUL-separated lines. Outbreak blanks the "p" pages and translates
-// 02-04; some of those pages carry extra empty lines, which retail literal sizes require.
+// Each page holds up to three NUL-separated lines
 char* epitaphStr00[2] = {
-    "#R“波”に蹂躙されし麦畑に背を向けて\0#R影持つ娘のつぶやける\0#R“きっと、きっと帰るゆえ”\0",
-    "#Rされど、娘は知らざるなり。\0#R旅路の果てに待つ真実を。\0#R彼女らの地の常しえに喪われしを\0",
+    "#R“波”に蹂躙されし麦畑に背を向けて\0"
+    "#R影持つ娘のつぶやける\0"
+    "#R“きっと、きっと帰るゆえ”\0",
+    "#Rされど、娘は知らざるなり。\0"
+    "#R旅路の果てに待つ真実を。\0"
+    "#R彼女らの地の常しえに喪われしを\0",
 };
 char* epitaphStr00p[2] = {
-    "#Rみるみる頭がよくなる！\0#R驚異のパワー！！\0#RＮＡＳΔ開発の新素材使用！\0",
-    "#Rこれで友だちに差をつけよう！\0#Rクラスの人気者になること絶対確実！\0#R分割あり\0",
+    "#Rみるみる頭がよくなる！\0"
+    "#R驚異のパワー！！\0"
+    "#RＮＡＳΔ開発の新素材使用！\0",
+    "#Rこれで友だちに差をつけよう！\0"
+    "#Rクラスの人気者になること絶対確実！\0"
+    "#R分割あり\0",
 };
 char* epitaphStr01[1] = {
-    "#R指が月を示しとき\0#R愚かなる者\0#R指先を見ん\0",
+    "#R指が月を示しとき\0"
+    "#R愚かなる者\0"
+    "#R指先を見ん\0",
 };
 char* epitaphStr01p[1] = {
-    "#R指が月を示しとき\0#R愚かなる者\0#R指先を見ん\0",
+    "#R指が月を示しとき\0"
+    "#R愚かなる者\0"
+    "#R指先を見ん\0",
 };
 char* epitaphStr02[3] = {
-    "#R系の改変、能（あた）わず\0#R我ら、その機会をすでに失してあり\0\0",
-    "#R残されし刻の、あまりに少なきゆえに\0#R我ら道を過てり\0#R今にして思う\0",
-    "#R我らが成すべきは、系の変更にあらず\0#R個の変化なりしかと\0\0",
+    "#R系の改変、能（あた）わず\0"
+    "#R我ら、その機会をすでに失してあり\0"
+    "\0",
+    "#R残されし刻の、あまりに少なきゆえに\0"
+    "#R我ら道を過てり\0"
+    "#R今にして思う\0",
+    "#R我らが成すべきは、系の変更にあらず\0"
+    "#R個の変化なりしかと\0"
+    "\0",
 };
 char* epitaphStr02p[3] = {
-    "#R系の改変、能（あた）わず\0#R我ら、その機会をすでに失してあり\0\0",
-    "#R残されし刻の、あまりに少なきゆえに\0#R我ら道を過てり\0#R今にして思う\0",
-    "#R我らが成すべきは、系の変更にあらず\0#R個の変化なりしかと\0\0",
+    "#R系の改変、能（あた）わず\0"
+    "#R我ら、その機会をすでに失してあり\0"
+    "\0",
+    "#R残されし刻の、あまりに少なきゆえに\0"
+    "#R我ら道を過てり\0"
+    "#R今にして思う\0",
+    "#R我らが成すべきは、系の変更にあらず\0"
+    "#R個の変化なりしかと\0"
+    "\0",
 };
 char* epitaphStr03[2] = {
-    "#R天を摩す“波”視界を覆いて余りあり。\0#R遍在する力に抗すべくもなく、\0#R影なきものたち、ただ嘆息す。\0",
-    "#Rなにゆえに“波”なるか。\0#Rせめて波涛のひとつともあれば\0#R一矢報いんものを\0",
+    "#R天を摩す“波”視界を覆いて余りあり。\0"
+    "#R遍在する力に抗すべくもなく、\0"
+    "#R影なきものたち、ただ嘆息す。\0",
+    "#Rなにゆえに“波”なるか。\0"
+    "#Rせめて波涛のひとつともあれば\0"
+    "#R一矢報いんものを\0",
 };
 char* epitaphStr03p[2] = {
-    "#R天を摩す“波”視界を覆いて余りあり。\0#R遍在する力に抗すべくもなく、\0#R影なきものたち、ただ嘆息す。\0",
-    "#Rなにゆえに“波”なるか。\0#Rせめて波涛のひとつともあれば\0#R一矢報いんものを\0",
+    "#R天を摩す“波”視界を覆いて余りあり。\0"
+    "#R遍在する力に抗すべくもなく、\0"
+    "#R影なきものたち、ただ嘆息す。\0",
+    "#Rなにゆえに“波”なるか。\0"
+    "#Rせめて波涛のひとつともあれば\0"
+    "#R一矢報いんものを\0",
 };
 char* epitaphStr04[3] = {
-    "#R竜骨山脈を越えしおり\0#R一同、人語を解する猿に出会う。\0#Rその猿の問うていわく、\0",
-    "#R“汝につきまとうものあり？\0#Rそのもの、およそ汝には耐えがたく\0#R受け入れがたきものなり。\0",
-    "#Rされど、汝とは不可分の\0#Rそのものの名を唱（とな）えよ”\0#Rと\0",
+    "#R竜骨山脈を越えしおり\0"
+    "#R一同、人語を解する猿に出会う。\0"
+    "#Rその猿の問うていわく、\0",
+    "#R“汝につきまとうものあり？\0"
+    "#Rそのもの、およそ汝には耐えがたく\0"
+    "#R受け入れがたきものなり。\0",
+    "#Rされど、汝とは不可分の\0"
+    "#Rそのものの名を唱（とな）えよ”\0"
+    "#Rと\0",
 };
 char* epitaphStr04p[3] = {
-    "#R竜骨山脈を越えしおり\0#R一同、人語を解する猿に出会う。\0#Rその猿の問うていわく、\0",
-    "#R“汝につきまとうものあり？\0#Rそのもの、およそ汝には耐えがたく\0#R受け入れがたきものなり。\0",
-    "#Rされど、汝とは不可分の\0#Rそのものの名を唱（とな）えよ”\0#Rと\0",
+    "#R竜骨山脈を越えしおり\0"
+    "#R一同、人語を解する猿に出会う。\0"
+    "#Rその猿の問うていわく、\0",
+    "#R“汝につきまとうものあり？\0"
+    "#Rそのもの、およそ汝には耐えがたく\0"
+    "#R受け入れがたきものなり。\0",
+    "#Rされど、汝とは不可分の\0"
+    "#Rそのものの名を唱（とな）えよ”\0"
+    "#Rと\0",
 };
 char* epitaphStr10[3] = {
-    "#Rだから私は、彼女をアウラと名付けよう。#W\0#R君なしに、この子はありえなかった。#W\0#R光り輝く子、アウラ。#W\0",
-    "#R彼女に私たちの意志を託そう#W\0\0\0",
-    "#R彼女に私たちの未来を託そう#W\0#R彼女こそ私たちの…#W\0\0",
+    "#Rだから私は、彼女をアウラと名付けよう。#W\0"
+    "#R君なしに、この子はありえなかった。#W\0"
+    "#R光り輝く子、アウラ。#W\0",
+    "#R彼女に私たちの意志を託そう#W\0"
+    "\0"
+    "\0",
+    "#R彼女に私たちの未来を託そう#W\0"
+    "#R彼女こそ私たちの…#W\0"
+    "\0",
 };
 char* epitaphStr10p[3] = {
-    "#R白い、大きな大きな\0#R小さい黒い犬が\0#Rマサカリかついで\0",
-    "#Rどんぶらこぉ　どんぶらこぉ\0\0\0",
-    "\0#Rおぼれました\0\0",
+    "#R白い、大きな大きな\0"
+    "#R小さい黒い犬が\0"
+    "#Rマサカリかついで\0",
+    "#Rどんぶらこぉ　どんぶらこぉ\0"
+    "\0"
+    "\0",
+    "\0"
+    "#Rおぼれました\0"
+    "\0",
 };
 char* epitaphStr11[4] = {
-    "#Rどうしても……\0#Rモルガナと話し合う必要がある。\0\0",
-    "#R彼女のところに行くには、\0#R生身の身体が邪魔になる。\0\0",
-    "#Rだとしても、行かなくては。\0#R私たちのアウラのために。\0\0",
-    "#Rエマ、私にあと少しの勇気を――\0\0\0",
+    "#Rどうしても……\0"
+    "#Rモルガナと話し合う必要がある。\0"
+    "\0",
+    "#R彼女のところに行くには、\0"
+    "#R生身の身体が邪魔になる。\0"
+    "\0",
+    "#Rだとしても、行かなくては。\0"
+    "#R私たちのアウラのために。\0"
+    "\0",
+    "#Rエマ、私にあと少しの勇気を――\0"
+    "\0"
+    "\0",
 };
 char* epitaphStr11p[4] = {
-    "#Rおかあさん……\0#Rとうとう、あなたに逢えなかった。\0\0",
-    "#Rそれでも、ぼくは、存在しています。\0#Rここに、こうして！\0\0",
-    "#Rおかあさん……\0#Rぼくは、あなたを愛しています。\0\0",
-    "#R心から？――\0\0\0",
+    "#Rおかあさん……\0"
+    "#Rとうとう、あなたに逢えなかった。\0"
+    "\0",
+    "#Rそれでも、ぼくは、存在しています。\0"
+    "#Rここに、こうして！\0"
+    "\0",
+    "#Rおかあさん……\0"
+    "#Rぼくは、あなたを愛しています。\0"
+    "\0",
+    "#R心から？――\0"
+    "\0"
+    "\0",
 };
 char* epitaphStrM0[3] = {
-    "#Rログアウトできないんじゃなくて\0#Rしなくていいんだと思えば\0#R―――どってことない\0",
-    "#Rだって…\0#Rあのクソみたいな世界に帰らなくて\0#Rいいんだから。\0",
-    "#Rこれはこれで悪くない。\0\0\0",
+    "#Rログアウトできないんじゃなくて\0"
+    "#Rしなくていいんだと思えば\0"
+    "#R―――どってことない\0",
+    "#Rだって…\0"
+    "#Rあのクソみたいな世界に帰らなくて\0"
+    "#Rいいんだから。\0",
+    "#Rこれはこれで悪くない。\0"
+    "\0"
+    "\0",
 };
 char* epitaphStrM1[3] = {
-    "#Rキー　オブ　ザ　トワイライト…\0#Rあんた”あれ”が欲しいんでしょ？\0\0",
-    "#Rオレ発見者になりたいだけ。\0#Rアイテムそのものに興味ない。\0\0",
-    "#Rだから、あげる\0#Rでも…。\0\0",
+    "#Rキー　オブ　ザ　トワイライト…\0"
+    "#Rあんた”あれ”が欲しいんでしょ？\0"
+    "\0",
+    "#Rオレ発見者になりたいだけ。\0"
+    "#Rアイテムそのものに興味ない。\0"
+    "\0",
+    "#Rだから、あげる\0"
+    "#Rでも…。\0"
+    "\0",
 };
 char* epitaphStrM2[3] = {
-    "#R…私たちは未だ、大きな流れの源も、\0#R行き着く先も知らずにいます。\0\0",
-    "#Rでも、\0#Rこの途方もない流れに気づいて\0#Rいる者は、いるのですね…。\0",
-    "#R…おそらくは、フィアナの末裔たる\0#R蒼天のバルムンク、蒼海のオルカの\0#Rお二人も…。\0",
+    "#R…私たちは未だ、大きな流れの源も、\0"
+    "#R行き着く先も知らずにいます。\0"
+    "\0",
+    "#Rでも、\0"
+    "#Rこの途方もない流れに気づいて\0"
+    "#Rいる者は、いるのですね…。\0",
+    "#R…おそらくは、フィアナの末裔たる\0"
+    "#R蒼天のバルムンク、蒼海のオルカの\0"
+    "#Rお二人も…。\0",
 };
 char* epitaphStrM3[2] = {
-    "#Rすべてを覆す鍵で、この世界に\0#Rリセットをかけようとする神…\0\0",
-    "#R嫌いだな。\0#R俺はそんな神様の片棒をかつぐつもりは\0#Rない！\0",
+    "#Rすべてを覆す鍵で、この世界に\0"
+    "#Rリセットをかけようとする神…\0"
+    "\0",
+    "#R嫌いだな。\0"
+    "#R俺はそんな神様の片棒をかつぐつもりは\0"
+    "#Rない！\0",
 };
 #elif defined(VERSION_KR)
 // Up to three NUL-separated lines per page.
@@ -133,9 +226,9 @@ char* epitaphStr03[2] = {
     "#R어이해 “파도”가 되는가\0#R하다못해 파문 하나 정도라면\0#R반격이라도 가능하거늘\0",
 };
 char* epitaphStr04[3] = {
-    "#ROver the Keel Mountains,\0#RMeets an ape with human speech.\0#RThe ape asks,\0",
-    "#R\"What clings to you?\0#RBear it - you cannot.\0#RAccept it - you cannot.\0",
-    "#RBut hidden - it is from you.\0#RRecite its name.\"\0\0",
+    "#R용골산맥을 넘는 중에\0#R일동, 사람의 말을 아는 원숭이를 만나니\0#R그 원숭이가 묻기를\0",
+    "#R“그대를 귀찮게 하는 자 있나니\0#R그대는 견디기 힘들 것이며\0#R받아 들이기도 힘들 것이리라\0",
+    "#R허나, 어쩔 수 없이 그대는\0#R그자의 이름을 읊는다”\0#R라고 하였다\0",
 };
 char* epitaphStr10[3] = {
     "#R그래서, 나는 그녀를 아우라라 이름짓는다#W\0#R그대 없이 이 아이는 있을 수 없었으니#W\0#R눈부시게 빛나는 아이, 아우라.#W\0",
@@ -434,12 +527,10 @@ int ccCheckSkillUseful(int sid)
                     sceVu0CopyVector(pos, cmnd->pos);
                     if (ccCheckCameraDeg(pos, 0x1400)) {
                         if (sid == 2 || sid == 3 || sid == 4 || sid == 5) {
-#ifndef VERSION_JP
                             if (saveData->eventStatus[40]) {
                                 cmnd = cmnd->cmndSort;
                                 continue;
                             }
-#endif
                             if (cmnd->base->type & 0x60) {
                                 ccEnemyParam* ep = (ccEnemyParam*)cmnd->personality;
                                 if (ep->PPcount == 0) {
@@ -502,28 +593,11 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
             if (ccCheckTarget(tp)) {
                 switch (id) {
                 case 21:
-#ifdef VERSION_JP
-                case 22: {
-                    int i;
-                    effHeal(tp, 1);
-                    tp->EntryAffect(cp, 7, tp->GetMaxHP(), 0, 0);
-
-                    ccMenu->CloseMenuDisp();
-                    for (i = 0; i < 10; i++) {
-                        ccMenu->Disp();
-                        ccBreathThread(1);
-                    }
-
-                    tp->EntryAffect(cp, 8, tp->GetMaxSP(), 0, 0);
-                    break;
-                }
-#else
                 case 22:
                     effHeal(tp, 1);
                     tp->EntryAffect(cp, 7, tp->GetMaxHP(), 0, 0);
                     tp->EntryAffect(cp, 8, tp->GetMaxSP(), 0, 0);
                     break;
-#endif
                 case 20:
                     tp->EntryAffect(cp, 8, tp->GetMaxSP(), 0, 0);
                     effHeal(tp, 1);
@@ -847,11 +921,9 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 30:
                 spc->maxHP += 30;
-#ifndef VERSION_JP
                 if (spc->maxHP > 9999) {
                     spc->maxHP = 9999;
                 }
-#endif
 
                 sn = tp->HP;
                 sn += 30;
@@ -865,11 +937,9 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 31:
                 spc->maxSP += 15;
-#ifndef VERSION_JP
                 if (spc->maxSP > 999) {
                     spc->maxSP = 999;
                 }
-#endif
 
                 sn = tp->SP;
                 sn += 15;
@@ -883,11 +953,9 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 32:
                 spc->maxHP += 10;
-#ifndef VERSION_JP
                 if (spc->maxHP > 9999) {
                     spc->maxHP = 9999;
                 }
-#endif
 
                 sn = tp->HP;
                 sn += 10;
@@ -901,11 +969,9 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 break;
             case 33:
                 spc->maxSP += 5;
-#ifndef VERSION_JP
                 if (spc->maxSP > 999) {
                     spc->maxSP = 999;
                 }
-#endif
 
                 sn = tp->SP;
                 sn += 5;
@@ -1021,23 +1087,11 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 ccSeOn(0x60);
                 dneFlag = 1;
                 ccDisableThEvent();
-
-#ifdef VERSION_JP
-                if (cp == plw.pw) {
-                    if (plw.pw->CheckControlMode() == 0) {
-                        plw.pw->ManualModeAI(1);
-
-                        ccAISysMsgSend(6, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 1);
-                        ccAISysMsgSend(7, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 50);
-                    }
-                }
-#else
                 if (cp == plw.pw && plw.pw->CheckControlMode() == 0) {
                     plw.pw->ManualModeAI(1);
                     ccAISysMsgSend(6, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 1);
                     ccAISysMsgSend(7, -1, plw.pw->CheckSysMsgID(), 0xFFFF, 0, 50);
                 }
-#endif
 
                 for (i = 0; i < 3; i++) {
                     ch = (ccSpcChar*)ccPartyManager.GetMemberChar(i);
@@ -1058,18 +1112,10 @@ void ccUseItemRequest(ccChar* cp, ccChar* tp, int itemID, int pn)
                 int cnt;
 
                 ccSeOn(0x61);
-#ifdef VERSION_JP
-                cnt = 0;
-                for (; cnt < 7; cnt++) {
-                    ccMenu->Disp();
-                    ccBreathThread(1);
-                }
-#else
                 for (cnt = 0; cnt < 7; cnt++) {
                     ccMenu->Disp();
                     ccBreathThread(1);
                 }
-#endif
 
                 OpenInfoMsg(showMapInfo, 0, 0);
                 for (cnt = 0; cnt < 7; cnt++) {

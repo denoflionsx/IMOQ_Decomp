@@ -688,20 +688,14 @@ void cameraPosCalc(float* target, CAMERA* cam)
 
 #ifdef VERSION_JP
         *(u_long128*)mp = 0;
-        sceVu0CopyVector(pp, cp);
-
-        if (ccModelHitCheckQZ(mp, pp, 25.0f, 1, 0) != -1.0f) {
-            sceVu0AddVector(cp, cp, mp);
-            cp[3] = 1.0f;
-        }
 #else
         ZeroVector(mp);
+#endif
         sceVu0CopyVector(pp, cp);
         if (ccModelHitCheckQZ(mp, pp, 25.0f, 4, 0) != -1.0f) {
             sceVu0AddVector(cp, cp, mp);
             cp[3] = 1.0f;
         }
-#endif
     }
 
     sceVu0CopyVector(cam->pos, cp);

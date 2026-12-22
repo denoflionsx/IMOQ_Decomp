@@ -1,10 +1,8 @@
 #line 2 "D:\\usr\\RpgUS\\prog\\source\\town05.cpp"
 #include "libvu0.h"
 #include "math.h"
-#ifndef VERSION_JP
 #include "stdio.h"
 #include "string.h"
-#endif
 #include "source/camera.h"
 #include "source/ccSaveData.h"
 #include "source/player.h"
@@ -105,9 +103,7 @@ ROOTTOWN05::ROOTTOWN05()
     sceVu0FVECTOR pos = { 0.0f, 4200.0f, 0.0f, 1.0f };
     sceVu0FVECTOR rot = { 0.0f, 0.0f, 0.0f, 1.0f };
     unsigned int fogcolor;
-#ifndef VERSION_JP
     char effPosName[32];
-#endif
     townCode = 4;
 
     cloudFlag = 0;
@@ -227,7 +223,6 @@ ROOTTOWN05::ROOTTOWN05()
     LensFlare[4] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_6", 0), 1);
     LensFlare[5] = new ccEff((ccEffChunk*)effccs->GetChunkAdrsF("EFF_sflenz_1", 0), 1);
 
-#ifndef VERSION_JP
     // Each omni light point flickers on its own timer.
     for (i = 0; i < 19; i++) {
         eff[i] = new ccEff((ccEffChunk*)ccs->GetChunkAdrsF("EFF_se1_1ef1", 0), 1);
@@ -241,7 +236,6 @@ ROOTTOWN05::ROOTTOWN05()
         sprintf(effPosName, "DMY_omnpoint%.2d", i + 1);
         sceVu0CopyVector(effPos[i], ((ccDummyPosChunk*)ccs->GetChunkAdrsF(effPosName, 0))->pos);
     }
-#endif
 }
 
 ROOTTOWN05::~ROOTTOWN05()
@@ -259,11 +253,9 @@ ROOTTOWN05::~ROOTTOWN05()
 
     delete mapLayer2;
     delete flagLayer;
-#ifndef VERSION_JP
     for (i = 0; i < 19; i++) {
         delete eff[i];
     }
-#endif
 }
 
 void ROOTTOWN05::DrawBG()
@@ -695,7 +687,6 @@ void ROOTTOWN05::Draw()
         }
     }
 
-#ifndef VERSION_JP
     worldman->SetActiveLayer(3);
     for (i = 0; i < 19; i++) {
         if (effLife[i] == 0) {
@@ -715,7 +706,6 @@ void ROOTTOWN05::Draw()
             }
         }
     }
-#endif
 
     worldman->SetActiveLayer(0);
 }

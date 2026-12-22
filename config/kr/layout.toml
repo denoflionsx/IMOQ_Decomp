@@ -3,7 +3,7 @@ mwcc = "3.0b38"
 newlib = "2.96-1"
 clear_registers = true
 bss_align = "after"
-main = "SLKA_251.45"
+main = "SLKA_251.74"
 origin = 0x100000
 gp_mode = "outbreak"
 
@@ -12,7 +12,7 @@ gp_mode = "outbreak"
 graphics = ["system/fade", "system/sprite", "system/system"]
 enemies = ["source/bosscam", "source/bosseff", "source/boss01", "source/boss02", "source/boss03"]
 kyvia = ["source/kyvia02", "source/kyvia03"]
-field = ["source/player", "source/world"]
+field = ["source/player", "source/world", "source/stfroll4"]
 
 [symbols]
 # EE process startup defaults (-1 lets the kernel select stack/heap bounds).
@@ -21,8 +21,8 @@ _stack = 0xFFFFFFFF
 _heap_size = 0xFFFFFFFF
 
 [fonts]
-cf14x16 = { offset = 0xeb780, size = 0x62700 }
-cf20x20 = { offset = 0x14de80, size = 0xafc80 }
+cf14x16 = { offset = 0xf3500, size = 0x62700 }
+cf20x20 = { offset = 0x155c00, size = 0xafc80 }
 
 [align.text]
 "sdk/libc/memchr" = 8
@@ -52,18 +52,6 @@ cf20x20 = { offset = 0x14de80, size = 0xafc80 }
     "__ct__9ccBltDataFv",
     "AddBltGrp__10ccTexChunkFP12ccChunkIndex",
 ]
-
-[[pads]]
-target = "main"
-section = ".text"
-after = "source/calc"
-size = 0x80
-
-[[pads]]
-target = "desktop"
-section = ".text"
-after = "source/NameEntry"
-size = 0x80
 
 [targets]
 main = [
@@ -464,6 +452,8 @@ gcmn = [
     "source/fellow20",
     "source/fellow18",
     "source/fellow19",
+    "source/stfroll4",
+    "source/srdata4",
 ]
 demo = [
     "source/demo",
@@ -485,8 +475,6 @@ desktop = [
     "source/mailtblp",
     "source/walltbl",
     "source/wavetbl",
-    "source/stfroll",
-    "source/srdata",
     "source/NameEntry",
     "source/NameCodeTbl",
 ]

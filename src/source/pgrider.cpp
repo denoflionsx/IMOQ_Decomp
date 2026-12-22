@@ -162,10 +162,6 @@ static void ccThPuccigusoDelete(void*);
 static void ccPuccigusoExit();
 static void ccPuccigusoCheckNote(ccAnmNote* note);
 
-#ifdef VERSION_JP
-#pragma stale_helper_args(a0, a1)
-#endif
-
 inline void SetNoteProcess(ccAnm* a, void (*func)(ccAnmNote*))
 {
     a->funcNoteProcess = func;
@@ -1224,11 +1220,7 @@ void ccPucciguso::CollisionTest()
 {
     posP[2] = pos[2] = ccLandHitCheck(pos, 0x20000001);
 
-#ifdef VERSION_JP
-    if (!dneFlag && hitResultNum) {
-#else
     if (game->area && !dneFlag && hitResultNum) {
-#endif
         if (hitResultNearest.face.attlibute & 0x80000) {
             pgR = 0;
             pgDIN = 1;

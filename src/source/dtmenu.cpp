@@ -255,20 +255,12 @@ ccDtMenu::ccDtMenu()
         ccLayer* layer = menuLayer;
         float origin = 0.0f;
         float width = 512.0f;
-#ifndef VERSION_JP
         float height = 384.0f;
-#endif
         float centerX = 256.0f;
-#ifndef VERSION_JP
         float centerY = 192.0f;
-#endif
         float scaleX = 1.0f;
 
-#ifdef VERSION_JP
-        layer->SetFrame(origin, origin, width, 384.0f, centerX, 192.0f, scaleX, 0.85714287f);
-#else
         layer->SetFrame(origin, origin, width, height, centerX, centerY, scaleX, 0.85714287f);
-#endif
     }
 
     ccInitMenuWindow(menuLayer);
@@ -2323,11 +2315,7 @@ void ccDtMenu::FadeMenu()
         break;
     case 1:
         if (externFlag) {
-#ifdef VERSION_JP
-            menuFade->ContinueFade(fade, 6, 0);
-#else
             menuFade->ContinueFade(fade, 10, 0);
-#endif
             proccess++;
         }
         break;

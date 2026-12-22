@@ -41,15 +41,15 @@ public:
     /* 0x6C */ int conditionNum;
 }; /* size 0x70 */
 
-#ifdef VERSION_JP
-static ccStoreCondition storeCondition[18];
-#else
 static ccStoreCondition storeCondition[21];
-#endif
 
 short expCalcTbl[21] = { 1, 2, 3, 4, 6, 8, 13, 28, 40, 50, 60, 70, 80, 100, 130, 170, 220, 280, 350, 430, 520 };
 // Unused
 int drainItemRate[11][3];
+
+#ifdef VERSION_JP
+#pragma stale_helper_args(a0, a1)
+#endif
 
 ccChar::ccChar()
 {
@@ -357,11 +357,16 @@ void ccChar::SetBaseParam(ccBossParamData* d, ccBossParam* b)
 void ccChar::CalcReal(int flag)
 {
     if (base->type & 7) {
+#ifdef VERSION_JP
+        ccSpcParam* b;
+#endif
         ccEquipmentParam* eq;
         ccCharParamElement* elm;
         ccCharParamElement* real;
         ccCharParamElement* tune;
+#ifndef VERSION_JP
         ccSpcParam* b;
+#endif
 
         b = (ccSpcParam*)GetPersonality();
         elm = &b->elm;
@@ -877,11 +882,7 @@ void ccChar::ClearCondition(ccEnemyParam* ep)
 
 void ccStoreSpcCondition()
 {
-#ifdef VERSION_JP
-    for (int i = 0; i < 18; i++) {
-#else
     for (int i = 0; i < 21; i++) {
-#endif
         int id = ccSpcManager.CheckSpc(i);
         if (id >= 0) {
             ccChar* ch = ccSpcManager.registry[id].charPtr;
@@ -920,7 +921,7 @@ void ccRestoreSpcCondition(ccChar* ch)
     ccSpcParam* param;
 
 #ifdef VERSION_JP
-    if (game->area != 1 || game->GetField() != 13 || saveData->eventStatus[39] != 1) {
+    if (!(game->area == 1 && game->GetField() == 13 && saveData->eventStatus[39] == 1)) {
 #else
     if (game->area == 1 && game->GetField() == 13 && saveData->eventStatus[39] == 1) {
         ch->HP = ch->maxHP;
@@ -947,31 +948,24 @@ void ccRestoreSpcCondition(ccChar* ch)
     }
 }
 
-#ifdef VERSION_JP
-void ccClearSpcCondition()
-{
-    int i;
-    int id;
-    ccSpcChar* ch;
-    ccCondition* con;
-    int df;
-    ccSpcConditionEffectOFF();
-
-    for (i = 0; i < 18; i++) {
-#else
+#ifndef VERSION_JP
 #pragma opt_propagation off
-
+#endif
 void ccClearSpcCondition()
 {
     int i;
     int id;
+#ifndef VERSION_JP
     int df;
+#endif
     ccSpcChar* ch;
     ccCondition* con;
+#ifdef VERSION_JP
+    int df;
+#endif
     ccSpcConditionEffectOFF();
 
     for (i = 0; i < 21; i++) {
-#endif
         id = ccSpcManager.CheckSpc(i);
         if (id >= 0) {
             ch = ccSpcManager.GetCharPtr(id);
@@ -992,7 +986,10 @@ void ccClearSpcCondition()
         }
     }
 }
+
+#ifndef VERSION_JP
 #pragma opt_propagation on
+#endif
 
 int ccChar::CheckLevelUp()
 {
@@ -1165,9 +1162,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     ccAttribute* tat;
     ccAttribute* tatElm;
     int adef;
-#ifndef VERSION_JP
     int exdef;
-#endif
     int d0;
     int d1;
     int asodmg;
@@ -1254,17 +1249,9 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
 
     npd = 0;
     spc = (ccSpcChar*)this;
-#ifdef VERSION_JP
-    if (charType & 7) {
-        if (spc->noDeathFlag) {
-            npd = 1;
-        }
-    }
-#else
     if ((charType & 7) && spc->noDeathFlag) {
         npd = 1;
     }
-#endif
 
     if (ccMenu->forbid) {
         npd = 1;
@@ -1274,9 +1261,7 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
     tbtElm = 0;
     tatElm = 0;
     adef = 0;
-#ifndef VERSION_JP
     exdef = 0;
-#endif
     if (charType & 7) {
         tbt = &((ccSpcParam*)t->personality)->real.battleAbility;
         tat = &((ccSpcParam*)t->personality)->real.attribute;
@@ -1286,36 +1271,19 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
         tbtElm = &ccGetEnemyParam(t->base->id)->elm.battleAbility;
         tat = &((ccEnemyParam*)t->personality)->real.attribute;
         tatElm = &ccGetEnemyParam(t->base->id)->elm.attribute;
-#ifdef VERSION_JP
-        adef = ccGetEnemyParam(t->base->id)->Exdefense;
-#else
         exdef = ccGetEnemyParam(t->base->id)->Exdefense;
-#endif
     }
     else if (charType & 0x80) {
         tbt = &BossParamOf(t)->real.battleAbility;
         tbtElm = &ccGetBossParam(t->base->id)->elm.battleAbility;
         tat = &((ccBossParam*)t->personality)->real.attribute;
         tatElm = &ccGetBossParam(t->base->id)->elm.attribute;
-#ifdef VERSION_JP
-        adef = ccGetBossParam(t->base->id)->Exdefense;
-#else
         exdef = ccGetBossParam(t->base->id)->Exdefense;
-#endif
     }
     else {
         return -1;
     }
 
-#ifdef VERSION_JP
-    if (!adef
-        || (!((adef & 1) && (sk->type & 1) && tbt->pDef >= tbtElm->pDef) && !((adef & 2) && (sk->type & 2) && tbt->mDef >= tbtElm->mDef)
-            && !((adef & 0x4) && (sk->type & 0x4) && tat->soil >= tatElm->soil) && !((adef & 0x8) && (sk->type & 0x8) && tat->water >= tatElm->water)
-            && !((adef & 0x10) && (sk->type & 0x10) && tat->fire >= tatElm->fire) && !((adef & 0x20) && (sk->type & 0x20) && tat->wind >= tatElm->wind)
-            && !((adef & 0x40) && (sk->type & 0x40) && tat->thunder >= tatElm->thunder) && !((adef & 0x80) && (sk->type & 0x80) && tat->dark >= tatElm->dark))) {
-        adef = 0;
-    }
-#else
     if (exdef) {
         if ((exdef & 1) && (sk->type & 1) && tbt->pDef >= tbtElm->pDef) {
             adef |= 1;
@@ -1353,7 +1321,6 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
             adef = 0;
         }
     }
-#endif
 
     asodmg = 0;
     awadmg = 0;
@@ -1532,66 +1499,6 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                 ccCondition* con = GetCondition();
                 ccEnemy* en = (ccEnemy*)t;
 
-#ifdef VERSION_JP
-                if (con->critical) {
-                    if (rand() % 100 <= con->critical) {
-                        dmg += dmg;
-                        ccParticleCritical(t);
-                    }
-                }
-
-                if (con->dying) {
-                    if (!(charType & 0x80) && en->entParam.entRoot) {
-                        if (rand() % 100 <= con->dying) {
-                            int hp = t->HP * 3 / 4;
-
-                            if (dmg < hp) {
-                                dmg = hp;
-                                ccParticleDying(t);
-                            }
-                        }
-                    }
-                }
-
-                if (con->drainHP) {
-                    if (rand() % 100 <= con->drainHP) {
-                        int dhp = (dmg + 1) / 2;
-
-                        if (t->HP < dmg) {
-                            dhp = (t->HP + 1) / 2;
-                        }
-
-                        EntryAffect(t, 9, dhp, 0, 0);
-                        effDrainCtrl(this, t, 0, 5, 5);
-                    }
-                }
-
-                if (con->drainSP) {
-                    if (rand() % 100 <= con->drainSP) {
-                        int dsp = (dmg + 1) / 2;
-
-                        if (t->HP < dmg) {
-                            dsp = (t->HP + 1) / 2;
-                        }
-
-                        if (t->SP < dsp) {
-                            dsp = t->SP;
-                        }
-
-                        EntryAffect(t, 10, dsp, 0, 0);
-                        t->EntryAffect(this, 4, dsp, 0, 0);
-                        effDrainCtrl(this, t, 1, 5, 5);
-                    }
-                }
-
-                // Retail: target's flag, attacker's chance
-                if (t->condition.invincible) {
-                    if (rand() % 100 <= con->invincible) {
-                        dmg = 0;
-                        ccParticleNoDamage(t);
-                    }
-                }
-#else
                 if (con->critical && rand() % 100 <= con->critical) {
                     dmg += dmg;
                     ccParticleCritical(t);
@@ -1638,7 +1545,6 @@ int ccChar::CalcBattleDamage(ccChar* t, ccSkillParam* sk, float mag, int h)
                     dmg = 0;
                     ccParticleNoDamage(t);
                 }
-#endif
             }
         }
     }
@@ -2638,11 +2544,7 @@ void ccSetBeffToCondition(ccCondition* d, ccBattleEffect* s)
 
 ccSpcParam* ccGetCharParam(int i)
 {
-#ifdef VERSION_JP
-    return &saveData->spcParam[i];
-#else
     return saveData->GetSpcParam(i);
-#endif
 }
 
 ccEnemyParamData* ccGetEnemyParam(int i)
@@ -2864,11 +2766,19 @@ inline void ReduceErosion(ccSaveData* data, int erosion)
     }
 }
 
+#ifdef VERSION_JP
+inline void AddExperience(ccCharBaseParam* base, int exp)
+{
+    exp += base->exp;
+    base->exp = exp;
+}
+#else
 inline void AddExperience(ccChar* c, int exp)
 {
     exp += c->base->exp;
     c->base->exp = exp;
 }
+#endif
 
 void ccExpDistributor(short lv)
 {
@@ -2878,11 +2788,7 @@ void ccExpDistributor(short lv)
     int n;
 
     ReduceErosion(saveData, ccSys->count % 3 + 2);
-#ifdef VERSION_JP
-    for (i = 0; i < 18; i++) {
-#else
     for (i = 0; i < 21; i++) {
-#endif
         n = checkPartyMenberNum(i);
         if (n != -1) {
             pc = ccPartyManager.GetMemberChar(n);
@@ -2900,21 +2806,22 @@ void ccExpDistributor(short lv)
                 }
 
                 exp = expCalcTbl[10 + dlv];
+#ifdef VERSION_JP
+                AddExperience(pc->base, exp);
+#else
                 AddExperience(pc, exp);
+#endif
                 sceVu0CopyVector(pos, pc->pos);
                 ccEntryFlyFontNewExp(19, exp, pos, pc);
             }
         }
         else if (saveData->IsPartyMember(i) && CheckPartyMemberExp(saveData, i)) {
-#ifdef VERSION_JP
-            sp = &saveData->spcParam[i];
-            if (sp->base.level < 99) {
-                int dlv;
-                int exp;
-#else
             sp = saveData->GetSpcParam(i);
             if (sp->base.level < 99) {
                 int dlv;
+#ifdef VERSION_JP
+                int exp;
+#else
                 short exp;
 #endif
 
