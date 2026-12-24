@@ -1,0 +1,29 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": ".hack//Quarantine",
+  "wikidata": "Q2806419",
+  "system": "PS2",
+  "type": "decomp",
+  "original": {
+    "region": "USA"
+  },
+  "project": "IMOQ_Decomp",
+  "status": "complete",
+  "approach": "Matching decompilation: the quarantine branch rebuilds the retail program and its four overlays byte for byte with the original Metrowerks compiler",
+  "maintainers": [
+    {
+      "name": "denoflionsx",
+      "link": "https://github.com/denoflionsx"
+    },
+    {
+      "name": "Drahsid",
+      "link": "https://github.com/Drahsid"
+    }
+  ],
+  "links": [
+    {
+      "label": "Source port (Aura)",
+      "url": "https://github.com/denoflionsx/Aura"
+    }
+  ]
+}
